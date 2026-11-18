@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Terminal sign board"
+albedo_color = Color(0.09, 0.1, 0.09, 1)
+roughness = 0.55
+metallic = 0.25

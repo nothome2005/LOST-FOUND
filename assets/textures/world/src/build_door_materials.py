@@ -1,0 +1,348 @@
+"""Author the hangar exit door Material Maker graphs and export their PBR maps.
+
+Run: python build_door_materials.py  (writes *.ptex next to this script)
+Then export with the Material Maker CLI:
+  material_maker.exe --export-material --target Godot -o <out_dir> <ptex files>
+
+Sources are sampled in object space by hangar_surface.gdshader because the door
+leaf is animated; the frame reuses the same materials so both stay in sync.
+"""
+
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SIZE = 10  # 1024 px
+
+OP_ADD = 0
+OP_SUB = 1
+OP_MUL = 2
+
+BLEND_NORMAL = 0
+BLEND_MULTIPLY = 2
+BLEND_SCREEN = 3
+
+
+class Graph:
+    def __init__(self, name):
+        self.name = name
+        self.nodes = []
+        self.connections = []
+        self._x = 0
+
+    def node(self, name, type_, params=None, seed=None):
+        n = {
+            "name": name,
+            "node_position": {"x": self._x * 180, "y": (len(self.nodes) % 9) * 140},
+            "parameters": params or {},
+            "type": type_,
+        }
+        if seed is not None:
+            n["seed_int"] = seed
+        self.nodes.append(n)
+        self._x += 1
+        return name
+
+    def link(self, src, sport, dst, dport):
+        self.connections.append(
+            {"from": src, "from_port": sport, "to": dst, "to_port": dport}
+        )
+
+    def material(self):
+        self.node(
+            "Material",
+            "material",
+            {
+                "albedo_color": {"a": 1, "b": 1, "g": 1, "r": 1, "type": "Color"},
+                "ao": 1,
+                "depth_scale": 0,
+                "emission_energy": 1,
+                "flags_transparent": False,
+                "metallic": 1,
+                "normal": 1,
+                "roughness": 1,
+                "size": SIZE,
+                "sss": 0,
+            },
+        )
+
+    def save(self):
+        data = {
+            "connections": self.connections,
+            "label": "Graph",
+            "name": self.name,
+            "node_position": {"x": 0, "y": 0},
+            "parameters": {},
+            "type": "graph",
+            "nodes": self.nodes,
+        }
+        path = os.path.join(HERE, self.name + ".ptex")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1)
+        print("wrote", path)
+
+
+def color(hex_value):
+    value = hex_value.lstrip("#")
+    return {
+        "a": 1,
+        "r": int(value[0:2], 16) / 255,
+        "g": int(value[2:4], 16) / 255,
+        "b": int(value[4:6], 16) / 255,
+        "type": "Color",
+    }
+
+
+def colorize(g, name, stops):
+    points = []
+    for pos, hex_value in stops:
+        c = color(hex_value)
+        points.append({"pos": pos, "a": 1, "r": c["r"], "g": c["g"], "b": c["b"]})
+    return g.node(
+        name,
+        "colorize",
+        {"gradient": {"interpolation": 1, "points": points, "type": "Gradient"}},
+    )
+
+
+def math(g, name, op, a=None, b=None, default_a=0.0, default_b=0.0):
+    node = g.node(
+        name, "math",
+        {"clamp": True, "default_in1": default_a, "default_in2": default_b, "op": op},
+    )
+    if a is not None:
+        g.link(a, 0, node, 0)
+    if b is not None:
+        g.link(b, 0, node, 1)
+    return node
+
+
+def remap(g, name, field, in_lo, in_hi, out_lo=0.0, out_hi=1.0):
+    t = math(g, name + "_shift", OP_SUB, field, default_b=in_lo)
+    t = math(g, name + "_norm", OP_MUL, t, default_b=1.0 / (in_hi - in_lo))
+    t = math(g, name + "_scale", OP_MUL, t, default_b=out_hi - out_lo)
+    return math(g, name, OP_ADD, t, default_b=out_lo)
+
+
+def blend(g, name, mode, background, foreground, mask=None):
+    node = g.node(name, "blend", {"amount": 1.0, "blend_type": mode})
+    g.link(foreground, 0, node, 0)
+    g.link(background, 0, node, 1)
+    if mask is not None:
+        g.link(mask, 0, node, 2)
+    return node
+
+
+def uniform(g, name, hex_value):
+    return g.node(name, "uniform", {"color": color(hex_value)})
+
+
+def normal_map(g, name, height, strength):
+    node = g.node(
+        name, "normal_map2", {"buffer": 1, "param2": 0, "size": SIZE, "strength": strength}
+    )
+    g.link(height, 0, node, 0)
+    return node
+
+
+def fbm(g, name, seed, scale_x, scale_y, iterations=4, persistence=0.55):
+    return g.node(
+        name, "fbm4",
+        {
+            "folds": 0,
+            "iterations": iterations,
+            "lacunarity": 2,
+            "noise": 2,  # Simplex
+            "offset": 0,
+            "persistence": persistence,
+            "scale_x": scale_x,
+            "scale_y": scale_y,
+        },
+        seed=seed,
+    )
+
+
+def perlin(g, name, seed, scale_x, scale_y, iterations=4, persistence=0.55):
+    return g.node(
+        name, "perlin",
+        {
+            "iterations": iterations,
+            "persistence": persistence,
+            "scale_x": scale_x,
+            "scale_y": scale_y,
+        },
+        seed=seed,
+    )
+
+
+def scratches(g, name, seed):
+    return g.node(
+        name, "scratches2",
+        {
+            "angle": -1,
+            "layers": 4,
+            "length": 0.35,
+            "randomness": 0.9,
+            "waviness": 0.55,
+            "width": 0.03,
+        },
+        seed=seed,
+    )
+
+
+def build_door_paint():
+    g = Graph("hangar_door_paint")
+
+    tone = perlin(g, "tone", 41, 3, 3, iterations=4, persistence=0.6)
+    patch = fbm(g, "patch", 42, 7, 7, iterations=5, persistence=0.55)
+    grain = fbm(g, "grain", 43, 120, 120, iterations=3)
+    micro = fbm(g, "micro", 44, 320, 320, iterations=2, persistence=0.5)
+
+    chips_src = fbm(g, "chips_src", 45, 22, 22, iterations=5, persistence=0.6)
+    chips = remap(g, "chips", chips_src, 0.605, 0.685, 0.0, 0.9)
+    chip_worn = remap(g, "chip_worn", fbm(g, "chip_worn_src", 46, 5, 5, iterations=4),
+                      0.42, 0.56, 0.25, 1.0)
+    chips = math(g, "chips_masked", OP_MUL, chips, chip_worn, default_b=1.0)
+
+    scuff_src = scratches(g, "scuff_src", 47)
+    scuffs = remap(g, "scuffs", scuff_src, 0.03, 0.12, 0.0, 0.3)
+
+    rust_src = fbm(g, "rust_src", 48, 11, 11, iterations=4, persistence=0.6)
+    rust = remap(g, "rust", rust_src, 0.65, 0.73, 0.0, 0.3)
+    rust = math(g, "rust_masked", OP_MUL, rust, chips, default_b=0.8)
+
+    tone_w = math(g, "tone_w", OP_MUL, tone, default_b=0.45)
+    patch_w = math(g, "patch_w", OP_MUL, patch, default_b=0.35)
+    sum_w = math(g, "tone_sum", OP_ADD, tone_w, patch_w)
+    sum_w = math(g, "tone_sum2", OP_ADD, sum_w, math(g, "grain_w", OP_MUL, grain, default_b=0.15))
+    tone_norm = remap(g, "tone_norm", sum_w, 0.28, 0.55)
+
+    paint = colorize(g, "paint", [
+        (0.0, "#3d4d44"),
+        (0.5, "#5b6d61"),
+        (1.0, "#7f9183"),
+    ])
+    g.link(tone_norm, 0, paint, 0)
+
+    bare_src = fbm(g, "bare_src", 49, 60, 60, iterations=3)
+    bare = colorize(g, "bare", [(0.0, "#6f736c"), (1.0, "#a4a69c")])
+    g.link(bare_src, 0, bare, 0)
+    paint = blend(g, "paint_chips", BLEND_NORMAL, paint, bare, chips)
+
+    rust_col = colorize(g, "rust_col", [(0.0, "#6b4a35"), (1.0, "#4d3325")])
+    g.link(rust_src, 0, rust_col, 0)
+    paint = blend(g, "paint_rust", BLEND_NORMAL, paint, rust_col, rust)
+
+    scuff_col = uniform(g, "scuff_col", "#9fa89b")
+    paint = blend(g, "paint_scuffs", BLEND_SCREEN, paint, scuff_col, scuffs)
+
+    roughness = remap(g, "rough_base", tone_norm, 0.0, 1.0, 0.47, 0.62)
+    rough_chips = math(g, "rough_chips", OP_MUL, chips, default_b=0.24)
+    roughness = math(g, "rough_1", OP_ADD, roughness, rough_chips)
+    rough_rust = math(g, "rough_rust", OP_MUL, rust, default_b=0.18)
+    roughness = math(g, "rough_2", OP_ADD, roughness, rough_rust)
+    rough_scuffs = math(g, "rough_scuffs", OP_MUL, scuffs, default_b=0.04)
+    roughness = math(g, "rough_3", OP_ADD, roughness, rough_scuffs)
+
+    height = math(g, "h_base", OP_ADD, math(g, "h_micro", OP_MUL, micro, default_b=0.03), default_b=0.5)
+    h_grain = math(g, "h_grain", OP_MUL, grain, default_b=0.02)
+    height = math(g, "h_1", OP_ADD, height, h_grain)
+    h_chips = math(g, "h_chips", OP_MUL, chips, default_b=0.35)
+    height = math(g, "h_2", OP_SUB, height, h_chips)
+    h_scuffs = math(g, "h_scuffs", OP_MUL, scuffs, default_b=0.02)
+    height = math(g, "h_3", OP_SUB, height, h_scuffs)
+    normal = normal_map(g, "normal", height, 0.7)
+
+    ao_chips = math(g, "ao_chips", OP_MUL, chips, default_b=0.16)
+    ao_rust = math(g, "ao_rust", OP_MUL, rust, default_b=0.05)
+    occlusion = math(g, "occlusion", OP_ADD, ao_chips, ao_rust)
+    occlusion = math(g, "occlusion_inv", OP_SUB, None, occlusion, default_a=1.0)
+
+    metallic = math(g, "metallic", OP_MUL, chips, default_b=0.85)
+
+    g.material()
+    g.link(paint, 0, "Material", 0)
+    g.link(metallic, 0, "Material", 1)
+    g.link(roughness, 0, "Material", 2)
+    g.link(normal, 0, "Material", 4)
+    g.link(occlusion, 0, "Material", 5)
+    g.link(height, 0, "Material", 6)
+    g.save()
+
+
+def build_door_steel():
+    g = Graph("hangar_door_steel")
+
+    tone = perlin(g, "tone", 51, 2.5, 2.5, iterations=4, persistence=0.6)
+    patch = fbm(g, "patch", 52, 6, 6, iterations=5, persistence=0.55)
+    grain = fbm(g, "grain", 53, 180, 180, iterations=3)
+    brush_src = fbm(g, "brush_src", 54, 300, 10, iterations=3, persistence=0.5)
+    brush = remap(g, "brush", brush_src, 0.42, 0.62, 0.0, 0.5)
+
+    dent_src = fbm(g, "dent_src", 55, 13, 13, iterations=4, persistence=0.6)
+    dents = remap(g, "dents", dent_src, 0.60, 0.70, 0.0, 0.3)
+
+    scuff_src = scratches(g, "scuff_src", 56)
+    scuffs = remap(g, "scuffs", scuff_src, 0.03, 0.12, 0.0, 0.32)
+
+    stain_src = fbm(g, "stain_src", 57, 8, 8, iterations=4, persistence=0.6)
+    stain = remap(g, "stain", stain_src, 0.62, 0.72, 0.0, 0.3)
+
+    tone_w = math(g, "tone_w", OP_MUL, tone, default_b=0.4)
+    patch_w = math(g, "patch_w", OP_MUL, patch, default_b=0.3)
+    brush_w = math(g, "brush_w", OP_MUL, brush, default_b=0.3)
+    sum_w = math(g, "tone_sum", OP_ADD, tone_w, patch_w)
+    sum_w = math(g, "tone_sum2", OP_ADD, sum_w, brush_w)
+    tone_norm = remap(g, "tone_norm", sum_w, 0.3, 0.52)
+
+    albedo = colorize(g, "albedo", [
+        (0.0, "#4b514e"),
+        (0.5, "#69706b"),
+        (1.0, "#8d928c"),
+    ])
+    g.link(tone_norm, 0, albedo, 0)
+
+    stain_col = colorize(g, "stain_col", [(0.0, "#4a4038"), (1.0, "#332c26")])
+    g.link(stain, 0, stain_col, 0)
+    albedo = blend(g, "albedo_stain", BLEND_MULTIPLY, albedo, stain_col, stain)
+
+    scuff_col = uniform(g, "scuff_col", "#b6b9af")
+    albedo = blend(g, "albedo_scuffs", BLEND_SCREEN, albedo, scuff_col, scuffs)
+
+    roughness = remap(g, "rough_base", tone_norm, 0.0, 1.0, 0.33, 0.50)
+    rough_dents = math(g, "rough_dents", OP_MUL, dents, default_b=0.08)
+    roughness = math(g, "rough_1", OP_ADD, roughness, rough_dents)
+    rough_stain = math(g, "rough_stain", OP_MUL, stain, default_b=0.1)
+    roughness = math(g, "rough_2", OP_ADD, roughness, rough_stain)
+    rough_scuffs = math(g, "rough_scuffs", OP_MUL, scuffs, default_b=0.03)
+    roughness = math(g, "rough_3", OP_ADD, roughness, rough_scuffs)
+
+    height = math(g, "h_base", OP_ADD, math(g, "h_grain", OP_MUL, grain, default_b=0.02), default_b=0.5)
+    h_brush = math(g, "h_brush", OP_MUL, brush, default_b=0.015)
+    height = math(g, "h_1", OP_ADD, height, h_brush)
+    h_dents = math(g, "h_dents", OP_MUL, dents, default_b=0.06)
+    height = math(g, "h_2", OP_SUB, height, h_dents)
+    h_scuffs = math(g, "h_scuffs", OP_MUL, scuffs, default_b=0.02)
+    height = math(g, "h_3", OP_SUB, height, h_scuffs)
+    normal = normal_map(g, "normal", height, 0.8)
+
+    ao_dents = math(g, "ao_dents", OP_MUL, dents, default_b=0.14)
+    ao_stain = math(g, "ao_stain", OP_MUL, stain, default_b=0.06)
+    occlusion = math(g, "occlusion", OP_ADD, ao_dents, ao_stain)
+    occlusion = math(g, "occlusion_inv", OP_SUB, None, occlusion, default_a=1.0)
+
+    metallic = uniform(g, "metallic", "#ebebeb")
+
+    g.material()
+    g.link(albedo, 0, "Material", 0)
+    g.link(metallic, 0, "Material", 1)
+    g.link(roughness, 0, "Material", 2)
+    g.link(normal, 0, "Material", 4)
+    g.link(occlusion, 0, "Material", 5)
+    g.link(height, 0, "Material", 6)
+    g.save()
+
+
+if __name__ == "__main__":
+    build_door_paint()
+    build_door_steel()

@@ -1,7 +1,8 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scenes/world/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/hangar.tscn" id="2_hangar"]
+[ext_resource type="PackedScene" path="res://scenes/world/hangar_yard.tscn" id="2_yard"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://scenes/items/spinner_suitcase.tscn" id="5_spinner"]
@@ -19,6 +20,9 @@ process_mode = 3
 script = ExtResource("1_main")
 
 [node name="Hangar" parent="." instance=ExtResource("2_hangar")]
+process_mode = 1
+
+[node name="Yard" parent="." instance=ExtResource("2_yard")]
 process_mode = 1
 
 [node name="WarehouseStyle" type="MeshInstance3D" parent="."]

@@ -1,0 +1,132 @@
+[gd_scene load_steps=13 format=3 uid="uid://dq0w4m8x2v7te"]
+
+[ext_resource type="PackedScene" uid="uid://l7k3jb6tu51e" path="res://assets/3d/environment/hangar_door/hangar_door.glb" id="1_model"]
+[ext_resource type="Script" path="res://scenes/world/hangar_door.gd" id="2_script"]
+
+[sub_resource type="BoxShape3D" id="Box_jamb"]
+size = Vector3(0.09, 2.2, 0.23)
+
+[sub_resource type="BoxShape3D" id="Box_header"]
+size = Vector3(1.24, 0.11, 0.23)
+
+[sub_resource type="BoxShape3D" id="Box_threshold"]
+size = Vector3(1.24, 0.04, 0.23)
+
+[sub_resource type="BoxShape3D" id="Box_leaf"]
+size = Vector3(1.06, 2.12, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_stoop"]
+size = Vector3(2.1, 0.3, 1.92)
+
+[sub_resource type="BoxShape3D" id="Box_rail_side"]
+size = Vector3(0.06, 1.05, 1.92)
+
+[sub_resource type="Animation" id="Animation_open"]
+resource_name = "open"
+length = 1.25
+tracks/0/type = "value"
+tracks/0/path = NodePath("LeafCollision:rotation")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.45, 0.78, 1.05, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.0698132, 0), Vector3(0, -0.4363323, 0), Vector3(0, -1.134464, 0), Vector3(0, -1.6057029, 0), Vector3(0, -1.7453293, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Model/HangarDoor/DoorLeaf:rotation")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.45, 0.78, 1.05, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.0698132, 0), Vector3(0, -0.4363323, 0), Vector3(0, -1.134464, 0), Vector3(0, -1.6057029, 0), Vector3(0, -1.7453293, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_close"]
+resource_name = "close"
+length = 0.88
+tracks/0/type = "value"
+tracks/0/path = NodePath("LeafCollision:rotation")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.4, 0.7, 0.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -1.7453293, 0), Vector3(0, -1.5707963, 0), Vector3(0, -0.9599311, 0), Vector3(0, -0.2094395, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Model/HangarDoor/DoorLeaf:rotation")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.4, 0.7, 0.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -1.7453293, 0), Vector3(0, -1.5707963, 0), Vector3(0, -0.9599311, 0), Vector3(0, -0.2094395, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_door"]
+_data = {&"close": SubResource("Animation_close"), &"open": SubResource("Animation_open")}
+
+[node name="HangarDoor" type="Node3D" groups=["door"]]
+script = ExtResource("2_script")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" index="0"]
+gi_mode = 0
+
+[node name="FrameCollision" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="LeftJamb" type="CollisionShape3D" parent="FrameCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.575, 1.1, -0.015)
+shape = SubResource("Box_jamb")
+
+[node name="RightJamb" type="CollisionShape3D" parent="FrameCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575, 1.1, -0.015)
+shape = SubResource("Box_jamb")
+
+[node name="Header" type="CollisionShape3D" parent="FrameCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.205, -0.015)
+shape = SubResource("Box_header")
+
+[node name="Threshold" type="CollisionShape3D" parent="FrameCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.015)
+shape = SubResource("Box_threshold")
+
+[node name="LeafCollision" type="AnimatableBody3D" parent="." groups=["door_leaf"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeafCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 1.1, -0.015)
+shape = SubResource("Box_leaf")
+
+[node name="SiteCollision" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Stoop" type="CollisionShape3D" parent="SiteCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.94)
+shape = SubResource("Box_stoop")
+
+[node name="RailLeft" type="CollisionShape3D" parent="SiteCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99, 0.525, 0.96)
+shape = SubResource("Box_rail_side")
+
+[node name="RailRight" type="CollisionShape3D" parent="SiteCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 0.525, 0.96)
+shape = SubResource("Box_rail_side")
+
+[node name="ExteriorLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46, 0.36)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.35
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 0.2
+light_specular = 0.4
+omni_range = 4.5
+omni_attenuation = 1.1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {&"": SubResource("AnimationLibrary_door")}
+
+[editable path="Model"]

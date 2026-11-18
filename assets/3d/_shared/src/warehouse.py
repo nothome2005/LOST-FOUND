@@ -337,6 +337,119 @@ def _hangar_window(root, m):
     box("InteriorSill", (0, .14, 2.19), (3.9, .10, .05), m["steel"], root, .004)
 
 
+_PIXEL_FONT = {
+    "E": ("#####", "#....", "#....", "####.", "#....", "#....", "#####"),
+    "X": ("#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"),
+    "I": ("#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"),
+    "T": ("#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."),
+}
+
+
+def _pixel_text(root, text, center_x, center_z, pixel, y, mat, flip_x=False):
+    width = (len(text) * 5 + (len(text) - 1) * 1.5) * pixel
+    cursor = center_x - width / 2
+    top = center_z + 3.5 * pixel
+    for character in text:
+        rows = _PIXEL_FONT[character]
+        for row, line in enumerate(rows):
+            for column, cell in enumerate(line):
+                if cell == "#":
+                    cell_x = cursor + (column + .5) * pixel
+                    if flip_x:
+                        cell_x = 2 * center_x - cell_x
+                    box("SignPixel", (cell_x, y, top - (row + .5) * pixel),
+                        (.9 * pixel, .006, .9 * pixel), mat, root, 0)
+        cursor += 6.5 * pixel
+
+
+def _hangar_door(root, m):
+    # Wall module with a recessed exit doorway at its centre.
+    for side in (-1, 1):
+        x = side * 1.31
+        box("ConcreteKickwall", (x, 0, .52), (1.38, .22, 1.04), m["concrete"], root, .012)
+        box("WallCladding", (x, 0, 2.59), (1.38, .129, 3.13), m["wall"], root, .010)
+        for z in (1.01, 2.09):
+            box("HorizontalRail", (x, .129, z), (1.38, .071, .088), m["steel_dark"], root, .004)
+    box("WallCladding", (0, 0, 3.2075), (1.24, .129, 1.895), m["wall"], root, .010)
+    for i in range(20):
+        x = -1.9 + .20 * i
+        if abs(x) <= .5:
+            box("Corrugation", (x, .072, 3.2075), (.067, .042, 1.895), m["wall"], root, .008)
+        else:
+            box("Corrugation", (x, .072, 2.59), (.067, .042, 3.13), m["wall"], root, .008)
+    box("HorizontalRail", (0, .129, 4.13), (4.0, .071, .088), m["steel_dark"], root, .004)
+    for x in (-1.943, 1.943):
+        box("WallPost", (x, .112, 2.08), (.114, .154, 4.16), m["steel_dark"], root, .009)
+    for x in (-.675, .675):
+        box("DoorPost", (x, .112, 2.08), (.11, .154, 4.16), m["steel_dark"], root, .009)
+
+    # Steel frame around the structural opening.
+    for x in (-.575, .575):
+        box("DoorJamb", (x, .015, 1.10), (.09, .23, 2.20), m["door_steel"], root, .004)
+    box("DoorHead", (0, .015, 2.205), (1.24, .23, .11), m["door_steel"], root, .004)
+    box("DoorThreshold", (0, .015, .02), (1.24, .23, .04), m["door_steel"], root, .002)
+    for x in (-.60, .60):
+        box("OuterCasing", (x, -.118, 1.15), (.051, .025, 2.30), m["door_steel"], root, .003)
+    box("OuterCasingTop", (0, -.118, 2.245), (1.25, .025, .051), m["door_steel"], root, .003)
+
+    # Hinge barrels stay on the frame while the leaf swings out.
+    for z in (.35, 1.10, 1.85):
+        cylinder("HingeBarrel", (-.54, -.055, z), .028, .16, m["door_steel"], root, sides=10)
+        cylinder("HingeCap", (-.54, -.055, z + .085), .034, .012, m["steel_dark"], root, sides=10)
+
+    leaf = empty("DoorLeaf", (-.54, 0, 0), root)
+    box("LeafBottom", (.53, .015, .66), (1.06, .06, 1.24), m["door_paint"], leaf, .005)
+    box("LeafTop", (.53, .015, 1.97), (1.06, .06, .38), m["door_paint"], leaf, .005)
+    box("LeafLeft", (.11, .015, 1.53), (.22, .06, .50), m["door_paint"], leaf, .005)
+    box("LeafRight", (.89, .015, 1.53), (.34, .06, .50), m["door_paint"], leaf, .005)
+    for z in (1.26, 1.80):
+        box("VisionFrame", (.47, .015, z), (.58, .09, .04), m["door_steel"], leaf, .003)
+    for x in (.20, .74):
+        box("VisionFrame", (x, .015, 1.53), (.04, .09, .58), m["door_steel"], leaf, .003)
+    box("VisionGlass", (.47, .015, 1.53), (.50, .02, .50), m["door_glass"], leaf, 0)
+    for z in (1.40, 1.53, 1.66):
+        box("GlassWire", (.47, .027, z), (.49, .004, .008), m["door_steel"], leaf, 0)
+    for x in (.385, .47, .555):
+        box("GlassWire", (x, .027, 1.53), (.008, .004, .49), m["door_steel"], leaf, 0)
+    for z in (.35, 1.10, 1.85):
+        box("HingeStrap", (.075, -.037, z), (.15, .012, .09), m["door_steel"], leaf, .003)
+    box("KickPlateIn", (.53, .050, .20), (1.00, .008, .30), m["door_steel"], leaf, .002)
+    box("KickPlateOut", (.53, -.020, .20), (1.00, .008, .30), m["door_steel"], leaf, .002)
+
+    # Panic push bar inside, lever handle outside.
+    tube("PanicBar", [(.12, .088, 1.02), (.94, .088, 1.02)], .021, m["door_steel"], leaf, sides=8)
+    for x in (.18, .88):
+        box("PanicBracket", (x, .060, 1.02), (.06, .056, .09), m["door_steel"], leaf, .003)
+    box("PanicPlate", (.53, .0465, 1.02), (.30, .009, .14), m["door_steel"], leaf, .002)
+    box("OutsidePlate", (.93, -.032, 1.02), (.11, .014, .24), m["door_steel"], leaf, .003)
+    cylinder("LeverSpindle", (.93, -.063, 1.02), .014, .075, m["door_steel"], leaf, axis="Y", sides=8)
+    tube("LeverHandle", [(.93, -.098, 1.02), (.86, -.098, 1.02), (.80, -.082, 1.02)],
+         .016, m["door_steel"], leaf, sides=8)
+
+    # Illuminated EXIT sign over the door on the interior face.
+    box("ExitHousing", (0, .105, 2.52), (.62, .05, .24), m["exit_sign"], root, .004)
+    _pixel_text(root, "EXIT", 0, 2.52, .0215, .134, m["exit_letters"], flip_x=True)
+
+    # Bulkhead lamp over the exterior side.
+    box("LampMount", (0, -.115, 2.60), (.30, .03, .16), m["door_steel"], root, .003)
+    box("LampHousing", (0, -.165, 2.58), (.24, .13, .10), m["steel_dark"], root, .006)
+    box("LampHood", (0, -.19, 2.65), (.34, .20, .03), m["steel_dark"], root, .004,
+        rotation=(math.radians(16), 0, 0))
+    box("LampGlass", (0, -.228, 2.56), (.19, .02, .075), m["door_lamp"], root, .002)
+
+    # Concrete stoop and guard rails outside the door.
+    box("StoopSlab", (0, -.94, -.15), (2.10, 1.92, .30), m["concrete"], root, .006)
+    box("StoopNosing", (0, -1.895, -.10), (2.10, .03, .20), m["steel_dark"], root, .002)
+    box("HazardStripe", (0, -1.80, .0015), (2.04, .09, .003), m["yellow"], root, 0)
+    for x in (-.99, .99):
+        for y in (-.22, -1.82):
+            box("RailPost", (x, y, .51), (.06, .06, 1.02), m["yellow"], root, .004)
+            box("RailFoot", (x, y, .012), (.14, .14, .024), m["steel_dark"], root, .003)
+        box("RailTop", (x, -1.02, 1.00), (.055, 1.66, .055), m["yellow"], root, .004)
+        box("RailMid", (x, -1.02, .55), (.045, 1.66, .045), m["yellow"], root, .004)
+    box("StepNosing", (0, -1.86, -.02), (2.04, .10, .04), m["concrete"], root, .008)
+
+
 def _wrench(root, m, x, z, length):
     tube("Shaft", [(x, .045, z - length / 2), (x, .045, z + length / 2)], .011, m["steel"], root, sides=6)
     cylinder("RingEnd", (x, .045, z - length / 2 - .012), .024, .018, m["steel"], root, axis="Y")
@@ -669,7 +782,7 @@ BUILDERS = {
     "conveyor_diverter": _conveyor_diverter, "sorting_robot": _sorting_robot, "intake_tray": _intake_tray,
     "claims_board": _claims_board, "hangar_floor": _hangar_floor, "hangar_wall": _hangar_wall,
     "hangar_frame": _hangar_frame, "hangar_roof": _hangar_roof, "hangar_window": _hangar_window,
-    "hangar_gable": _hangar_gable,
+    "hangar_gable": _hangar_gable, "hangar_door": _hangar_door,
     "pegboard": _pegboard, "toolbox": _toolbox, "notice_board": _notice_board,
     "ceiling_duct": _ceiling_duct, "wall_conduit": _wall_conduit,
     "electrical_panel": _electrical_panel, "fire_extinguisher": _fire_extinguisher,
@@ -721,5 +834,11 @@ def build_warehouse_model(root, kind):
         "clock_rim": material("Clock rim", "2E2F2A", .45, .30),
         "panel": material("Panel enamel", "8D938B", .50, .20),
         "bulb": material("Warm bulb", "FFE3A8", .35, 0, emission=1.2),
+        "door_paint": material("Door paint", "5B6D61", .55, .10),
+        "door_steel": material("Door steel", "6E7570", .40, .55),
+        "door_glass": material("Door glass", "A9C4B8", .10, .05),
+        "exit_sign": material("Exit sign", "1E5A32", .50, 0, emission=.8),
+        "exit_letters": material("Exit letters", "F4FFF6", .40, 0, emission=1.8),
+        "door_lamp": material("Door lamp", "FFE0A8", .35, 0, emission=1.4),
     }
     BUILDERS[kind](root, materials)

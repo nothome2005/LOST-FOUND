@@ -1,0 +1,1390 @@
+{
+ "connections": [
+  {
+   "from": "brush_src",
+   "from_port": 0,
+   "to": "brush_shift",
+   "to_port": 0
+  },
+  {
+   "from": "brush_shift",
+   "from_port": 0,
+   "to": "brush_norm",
+   "to_port": 0
+  },
+  {
+   "from": "brush_norm",
+   "from_port": 0,
+   "to": "brush_scale",
+   "to_port": 0
+  },
+  {
+   "from": "brush_scale",
+   "from_port": 0,
+   "to": "brush",
+   "to_port": 0
+  },
+  {
+   "from": "dent_src",
+   "from_port": 0,
+   "to": "dents_shift",
+   "to_port": 0
+  },
+  {
+   "from": "dents_shift",
+   "from_port": 0,
+   "to": "dents_norm",
+   "to_port": 0
+  },
+  {
+   "from": "dents_norm",
+   "from_port": 0,
+   "to": "dents_scale",
+   "to_port": 0
+  },
+  {
+   "from": "dents_scale",
+   "from_port": 0,
+   "to": "dents",
+   "to_port": 0
+  },
+  {
+   "from": "scuff_src",
+   "from_port": 0,
+   "to": "scuffs_shift",
+   "to_port": 0
+  },
+  {
+   "from": "scuffs_shift",
+   "from_port": 0,
+   "to": "scuffs_norm",
+   "to_port": 0
+  },
+  {
+   "from": "scuffs_norm",
+   "from_port": 0,
+   "to": "scuffs_scale",
+   "to_port": 0
+  },
+  {
+   "from": "scuffs_scale",
+   "from_port": 0,
+   "to": "scuffs",
+   "to_port": 0
+  },
+  {
+   "from": "stain_src",
+   "from_port": 0,
+   "to": "stain_shift",
+   "to_port": 0
+  },
+  {
+   "from": "stain_shift",
+   "from_port": 0,
+   "to": "stain_norm",
+   "to_port": 0
+  },
+  {
+   "from": "stain_norm",
+   "from_port": 0,
+   "to": "stain_scale",
+   "to_port": 0
+  },
+  {
+   "from": "stain_scale",
+   "from_port": 0,
+   "to": "stain",
+   "to_port": 0
+  },
+  {
+   "from": "tone",
+   "from_port": 0,
+   "to": "tone_w",
+   "to_port": 0
+  },
+  {
+   "from": "patch",
+   "from_port": 0,
+   "to": "patch_w",
+   "to_port": 0
+  },
+  {
+   "from": "brush",
+   "from_port": 0,
+   "to": "brush_w",
+   "to_port": 0
+  },
+  {
+   "from": "tone_w",
+   "from_port": 0,
+   "to": "tone_sum",
+   "to_port": 0
+  },
+  {
+   "from": "patch_w",
+   "from_port": 0,
+   "to": "tone_sum",
+   "to_port": 1
+  },
+  {
+   "from": "tone_sum",
+   "from_port": 0,
+   "to": "tone_sum2",
+   "to_port": 0
+  },
+  {
+   "from": "brush_w",
+   "from_port": 0,
+   "to": "tone_sum2",
+   "to_port": 1
+  },
+  {
+   "from": "tone_sum2",
+   "from_port": 0,
+   "to": "tone_norm_shift",
+   "to_port": 0
+  },
+  {
+   "from": "tone_norm_shift",
+   "from_port": 0,
+   "to": "tone_norm_norm",
+   "to_port": 0
+  },
+  {
+   "from": "tone_norm_norm",
+   "from_port": 0,
+   "to": "tone_norm_scale",
+   "to_port": 0
+  },
+  {
+   "from": "tone_norm_scale",
+   "from_port": 0,
+   "to": "tone_norm",
+   "to_port": 0
+  },
+  {
+   "from": "tone_norm",
+   "from_port": 0,
+   "to": "albedo",
+   "to_port": 0
+  },
+  {
+   "from": "stain",
+   "from_port": 0,
+   "to": "stain_col",
+   "to_port": 0
+  },
+  {
+   "from": "stain_col",
+   "from_port": 0,
+   "to": "albedo_stain",
+   "to_port": 0
+  },
+  {
+   "from": "albedo",
+   "from_port": 0,
+   "to": "albedo_stain",
+   "to_port": 1
+  },
+  {
+   "from": "stain",
+   "from_port": 0,
+   "to": "albedo_stain",
+   "to_port": 2
+  },
+  {
+   "from": "scuff_col",
+   "from_port": 0,
+   "to": "albedo_scuffs",
+   "to_port": 0
+  },
+  {
+   "from": "albedo_stain",
+   "from_port": 0,
+   "to": "albedo_scuffs",
+   "to_port": 1
+  },
+  {
+   "from": "scuffs",
+   "from_port": 0,
+   "to": "albedo_scuffs",
+   "to_port": 2
+  },
+  {
+   "from": "tone_norm",
+   "from_port": 0,
+   "to": "rough_base_shift",
+   "to_port": 0
+  },
+  {
+   "from": "rough_base_shift",
+   "from_port": 0,
+   "to": "rough_base_norm",
+   "to_port": 0
+  },
+  {
+   "from": "rough_base_norm",
+   "from_port": 0,
+   "to": "rough_base_scale",
+   "to_port": 0
+  },
+  {
+   "from": "rough_base_scale",
+   "from_port": 0,
+   "to": "rough_base",
+   "to_port": 0
+  },
+  {
+   "from": "dents",
+   "from_port": 0,
+   "to": "rough_dents",
+   "to_port": 0
+  },
+  {
+   "from": "rough_base",
+   "from_port": 0,
+   "to": "rough_1",
+   "to_port": 0
+  },
+  {
+   "from": "rough_dents",
+   "from_port": 0,
+   "to": "rough_1",
+   "to_port": 1
+  },
+  {
+   "from": "stain",
+   "from_port": 0,
+   "to": "rough_stain",
+   "to_port": 0
+  },
+  {
+   "from": "rough_1",
+   "from_port": 0,
+   "to": "rough_2",
+   "to_port": 0
+  },
+  {
+   "from": "rough_stain",
+   "from_port": 0,
+   "to": "rough_2",
+   "to_port": 1
+  },
+  {
+   "from": "scuffs",
+   "from_port": 0,
+   "to": "rough_scuffs",
+   "to_port": 0
+  },
+  {
+   "from": "rough_2",
+   "from_port": 0,
+   "to": "rough_3",
+   "to_port": 0
+  },
+  {
+   "from": "rough_scuffs",
+   "from_port": 0,
+   "to": "rough_3",
+   "to_port": 1
+  },
+  {
+   "from": "grain",
+   "from_port": 0,
+   "to": "h_grain",
+   "to_port": 0
+  },
+  {
+   "from": "h_grain",
+   "from_port": 0,
+   "to": "h_base",
+   "to_port": 0
+  },
+  {
+   "from": "brush",
+   "from_port": 0,
+   "to": "h_brush",
+   "to_port": 0
+  },
+  {
+   "from": "h_base",
+   "from_port": 0,
+   "to": "h_1",
+   "to_port": 0
+  },
+  {
+   "from": "h_brush",
+   "from_port": 0,
+   "to": "h_1",
+   "to_port": 1
+  },
+  {
+   "from": "dents",
+   "from_port": 0,
+   "to": "h_dents",
+   "to_port": 0
+  },
+  {
+   "from": "h_1",
+   "from_port": 0,
+   "to": "h_2",
+   "to_port": 0
+  },
+  {
+   "from": "h_dents",
+   "from_port": 0,
+   "to": "h_2",
+   "to_port": 1
+  },
+  {
+   "from": "scuffs",
+   "from_port": 0,
+   "to": "h_scuffs",
+   "to_port": 0
+  },
+  {
+   "from": "h_2",
+   "from_port": 0,
+   "to": "h_3",
+   "to_port": 0
+  },
+  {
+   "from": "h_scuffs",
+   "from_port": 0,
+   "to": "h_3",
+   "to_port": 1
+  },
+  {
+   "from": "h_3",
+   "from_port": 0,
+   "to": "normal",
+   "to_port": 0
+  },
+  {
+   "from": "dents",
+   "from_port": 0,
+   "to": "ao_dents",
+   "to_port": 0
+  },
+  {
+   "from": "stain",
+   "from_port": 0,
+   "to": "ao_stain",
+   "to_port": 0
+  },
+  {
+   "from": "ao_dents",
+   "from_port": 0,
+   "to": "occlusion",
+   "to_port": 0
+  },
+  {
+   "from": "ao_stain",
+   "from_port": 0,
+   "to": "occlusion",
+   "to_port": 1
+  },
+  {
+   "from": "occlusion",
+   "from_port": 0,
+   "to": "occlusion_inv",
+   "to_port": 1
+  },
+  {
+   "from": "albedo_scuffs",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "metallic",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 1
+  },
+  {
+   "from": "rough_3",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 2
+  },
+  {
+   "from": "normal",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 4
+  },
+  {
+   "from": "occlusion_inv",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 5
+  },
+  {
+   "from": "h_3",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 6
+  }
+ ],
+ "label": "Graph",
+ "name": "hangar_door_steel",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "parameters": {},
+ "type": "graph",
+ "nodes": [
+  {
+   "name": "tone",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "iterations": 4,
+    "persistence": 0.6,
+    "scale_x": 2.5,
+    "scale_y": 2.5
+   },
+   "type": "perlin",
+   "seed_int": 51
+  },
+  {
+   "name": "patch",
+   "node_position": {
+    "x": 180,
+    "y": 140
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 5,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.55,
+    "scale_x": 6,
+    "scale_y": 6
+   },
+   "type": "fbm4",
+   "seed_int": 52
+  },
+  {
+   "name": "grain",
+   "node_position": {
+    "x": 360,
+    "y": 280
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 3,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.55,
+    "scale_x": 180,
+    "scale_y": 180
+   },
+   "type": "fbm4",
+   "seed_int": 53
+  },
+  {
+   "name": "brush_src",
+   "node_position": {
+    "x": 540,
+    "y": 420
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 3,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.5,
+    "scale_x": 300,
+    "scale_y": 10
+   },
+   "type": "fbm4",
+   "seed_int": 54
+  },
+  {
+   "name": "brush_shift",
+   "node_position": {
+    "x": 720,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.42,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "brush_norm",
+   "node_position": {
+    "x": 900,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 5.0,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "brush_scale",
+   "node_position": {
+    "x": 1080,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.5,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "brush",
+   "node_position": {
+    "x": 1260,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "dent_src",
+   "node_position": {
+    "x": 1440,
+    "y": 1120
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 4,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.6,
+    "scale_x": 13,
+    "scale_y": 13
+   },
+   "type": "fbm4",
+   "seed_int": 55
+  },
+  {
+   "name": "dents_shift",
+   "node_position": {
+    "x": 1620,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.6,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "dents_norm",
+   "node_position": {
+    "x": 1800,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 10.000000000000002,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "dents_scale",
+   "node_position": {
+    "x": 1980,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.3,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "dents",
+   "node_position": {
+    "x": 2160,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "scuff_src",
+   "node_position": {
+    "x": 2340,
+    "y": 560
+   },
+   "parameters": {
+    "angle": -1,
+    "layers": 4,
+    "length": 0.35,
+    "randomness": 0.9,
+    "waviness": 0.55,
+    "width": 0.03
+   },
+   "type": "scratches2",
+   "seed_int": 56
+  },
+  {
+   "name": "scuffs_shift",
+   "node_position": {
+    "x": 2520,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.03,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "scuffs_norm",
+   "node_position": {
+    "x": 2700,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 11.11111111111111,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "scuffs_scale",
+   "node_position": {
+    "x": 2880,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.32,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "scuffs",
+   "node_position": {
+    "x": 3060,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_src",
+   "node_position": {
+    "x": 3240,
+    "y": 0
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 4,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.6,
+    "scale_x": 8,
+    "scale_y": 8
+   },
+   "type": "fbm4",
+   "seed_int": 57
+  },
+  {
+   "name": "stain_shift",
+   "node_position": {
+    "x": 3420,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.62,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_norm",
+   "node_position": {
+    "x": 3600,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 10.000000000000002,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_scale",
+   "node_position": {
+    "x": 3780,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.3,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain",
+   "node_position": {
+    "x": 3960,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_w",
+   "node_position": {
+    "x": 4140,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.4,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "patch_w",
+   "node_position": {
+    "x": 4320,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.3,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "brush_w",
+   "node_position": {
+    "x": 4500,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.3,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_sum",
+   "node_position": {
+    "x": 4680,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_sum2",
+   "node_position": {
+    "x": 4860,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_norm_shift",
+   "node_position": {
+    "x": 5040,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.3,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_norm_norm",
+   "node_position": {
+    "x": 5220,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 4.545454545454545,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_norm_scale",
+   "node_position": {
+    "x": 5400,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 1.0,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_norm",
+   "node_position": {
+    "x": 5580,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "albedo",
+   "node_position": {
+    "x": 5760,
+    "y": 700
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "a": 1,
+       "r": 0.29411764705882354,
+       "g": 0.3176470588235294,
+       "b": 0.3058823529411765
+      },
+      {
+       "pos": 0.5,
+       "a": 1,
+       "r": 0.4117647058823529,
+       "g": 0.4392156862745098,
+       "b": 0.4196078431372549
+      },
+      {
+       "pos": 1.0,
+       "a": 1,
+       "r": 0.5529411764705883,
+       "g": 0.5725490196078431,
+       "b": 0.5490196078431373
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "stain_col",
+   "node_position": {
+    "x": 5940,
+    "y": 840
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "a": 1,
+       "r": 0.2901960784313726,
+       "g": 0.25098039215686274,
+       "b": 0.2196078431372549
+      },
+      {
+       "pos": 1.0,
+       "a": 1,
+       "r": 0.2,
+       "g": 0.17254901960784313,
+       "b": 0.14901960784313725
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "albedo_stain",
+   "node_position": {
+    "x": 6120,
+    "y": 980
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 2
+   },
+   "type": "blend"
+  },
+  {
+   "name": "scuff_col",
+   "node_position": {
+    "x": 6300,
+    "y": 1120
+   },
+   "parameters": {
+    "color": {
+     "a": 1,
+     "r": 0.7137254901960784,
+     "g": 0.7254901960784313,
+     "b": 0.6862745098039216,
+     "type": "Color"
+    }
+   },
+   "type": "uniform"
+  },
+  {
+   "name": "albedo_scuffs",
+   "node_position": {
+    "x": 6480,
+    "y": 0
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 3
+   },
+   "type": "blend"
+  },
+  {
+   "name": "rough_base_shift",
+   "node_position": {
+    "x": 6660,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_base_norm",
+   "node_position": {
+    "x": 6840,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 1.0,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_base_scale",
+   "node_position": {
+    "x": 7020,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.16999999999999998,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_base",
+   "node_position": {
+    "x": 7200,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.33,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_dents",
+   "node_position": {
+    "x": 7380,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.08,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_1",
+   "node_position": {
+    "x": 7560,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_stain",
+   "node_position": {
+    "x": 7740,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.1,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_2",
+   "node_position": {
+    "x": 7920,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_scuffs",
+   "node_position": {
+    "x": 8100,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.03,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_3",
+   "node_position": {
+    "x": 8280,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_grain",
+   "node_position": {
+    "x": 8460,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.02,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_base",
+   "node_position": {
+    "x": 8640,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.5,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_brush",
+   "node_position": {
+    "x": 8820,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.015,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_1",
+   "node_position": {
+    "x": 9000,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_dents",
+   "node_position": {
+    "x": 9180,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.06,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_2",
+   "node_position": {
+    "x": 9360,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_scuffs",
+   "node_position": {
+    "x": 9540,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.02,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_3",
+   "node_position": {
+    "x": 9720,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "normal",
+   "node_position": {
+    "x": 9900,
+    "y": 140
+   },
+   "parameters": {
+    "buffer": 1,
+    "param2": 0,
+    "size": 10,
+    "strength": 0.8
+   },
+   "type": "normal_map2"
+  },
+  {
+   "name": "ao_dents",
+   "node_position": {
+    "x": 10080,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.14,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "ao_stain",
+   "node_position": {
+    "x": 10260,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.06,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "occlusion",
+   "node_position": {
+    "x": 10440,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "occlusion_inv",
+   "node_position": {
+    "x": 10620,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 1.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "metallic",
+   "node_position": {
+    "x": 10800,
+    "y": 840
+   },
+   "parameters": {
+    "color": {
+     "a": 1,
+     "r": 0.9215686274509803,
+     "g": 0.9215686274509803,
+     "b": 0.9215686274509803,
+     "type": "Color"
+    }
+   },
+   "type": "uniform"
+  },
+  {
+   "name": "Material",
+   "node_position": {
+    "x": 10980,
+    "y": 980
+   },
+   "parameters": {
+    "albedo_color": {
+     "a": 1,
+     "b": 1,
+     "g": 1,
+     "r": 1,
+     "type": "Color"
+    },
+    "ao": 1,
+    "depth_scale": 0,
+    "emission_energy": 1,
+    "flags_transparent": false,
+    "metallic": 1,
+    "normal": 1,
+    "roughness": 1,
+    "size": 10,
+    "sss": 0
+   },
+   "type": "material"
+  }
+ ]
+}
