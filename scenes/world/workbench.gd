@@ -2,6 +2,8 @@ extends StaticBody3D
 
 ## Resting pose used for docking and opening a case.
 @export var slot: Marker3D
+## Camera pose from which the player works on the docked case.
+@export var inspection_view: Marker3D
 
 ## Current occupant. Its pickup signal frees the slot.
 var item: RigidBody3D
@@ -16,7 +18,7 @@ func place_item(candidate: RigidBody3D) -> bool:
 		return false
 	item = candidate
 	item.picked_up.connect(_on_item_picked_up, CONNECT_ONE_SHOT)
-	item.dock(slot)
+	item.dock(slot, inspection_view)
 	return true
 
 func _on_item_picked_up() -> void:

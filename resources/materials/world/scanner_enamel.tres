@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://resources/materials/world/weathered_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://resources/materials/world/weathering_noise.tres" id="2_noise"]
+
+[resource]
+resource_name = "Worn scanner enamel"
+shader = ExtResource("1_shader")
+shader_parameter/wear_noise = ExtResource("2_noise")
+shader_parameter/surface_color = Color(0.72, 0.69, 0.60, 1)
+shader_parameter/worn_color = Color(0.60, 0.565, 0.48, 1)
+shader_parameter/patch_scale = Vector2(0.33, 0.37)
+shader_parameter/grain_scale = Vector2(2.35, 1.7)
+shader_parameter/roughness = 0.39
+shader_parameter/worn_roughness = 0.77
+shader_parameter/metallic = 0.12
+shader_parameter/grain_relief = 0.00022

@@ -45,7 +45,15 @@ _subresources={
 "Shell": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/baggage/fabric_sage.tres",
-"use_external/path": "res://resources/materials/baggage/fabric_sage.tres"
+"use_external/path": "uid://bbd72ytl0t3xg"
+}
+},
+"nodes": {
+"PATH:TravelDuffel/FrontFlap/ZipperLowerRow": {
+"mesh_instance/cast_shadow": 0
+},
+"PATH:TravelDuffel/Lid/ZipperUpperRow": {
+"mesh_instance/cast_shadow": 0
 }
 }
 }

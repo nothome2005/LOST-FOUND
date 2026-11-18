@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cfvckk7t4q34s"]
+
+[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://dj3ugpos7q67y" path="res://assets/textures/world/hangar_lane_paint_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://dcnikcahw8nkp" path="res://assets/textures/world/hangar_lane_paint_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" uid="uid://dc6nxn4g3dcrg" path="res://assets/textures/world/hangar_lane_paint_normal.png" id="4_normal"]
+
+[resource]
+resource_name = "Abraded safety paint"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/albedo_texture = ExtResource("2_albedo")
+shader_parameter/orm_texture = ExtResource("3_orm")
+shader_parameter/normal_texture = ExtResource("4_normal")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/tile_scale = Vector2(2.2, 0.4)
+shader_parameter/macro_scale = Vector2(0.06, 0.06)
+shader_parameter/macro_strength = 0.25
+shader_parameter/macro_roughness = 0.1
+shader_parameter/normal_strength = 1.0
+shader_parameter/roughness_scale = 1.1
+shader_parameter/metallic_scale = 1.0
+shader_parameter/ao_strength = 0.7
+shader_parameter/triplanar_sharpness = 6.0

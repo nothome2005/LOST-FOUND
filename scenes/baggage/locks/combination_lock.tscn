@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
-size = Vector3(0.03, 0.04, 0.037)
+size = Vector3(0.032, 0.033, 0.034)
 
 [node name="CombinationLock" type="Node3D" node_paths=PackedStringArray("targets", "dials")]
 script = ExtResource("2_lock")
@@ -17,7 +17,7 @@ combination = Vector3i(1, 2, 3)
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
 [node name="Dial01Area" type="Area3D" parent="."]
-position = Vector3(-0.033, 0, -0.037)
+position = Vector3(0.033, 0.024, -0.047)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -27,7 +27,7 @@ monitorable = false
 shape = SubResource("BoxShape3D_pick")
 
 [node name="Dial02Area" type="Area3D" parent="."]
-position = Vector3(0, 0, -0.037)
+position = Vector3(0, 0.024, -0.047)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -37,7 +37,7 @@ monitorable = false
 shape = SubResource("BoxShape3D_pick")
 
 [node name="Dial03Area" type="Area3D" parent="."]
-position = Vector3(0.033, 0, -0.037)
+position = Vector3(-0.033, 0.024, -0.047)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

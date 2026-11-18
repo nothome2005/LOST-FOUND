@@ -1,7 +1,20 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvnwaky268j60"]
+
+[ext_resource type="Texture2D" uid="uid://bgordkymy8txn" path="res://assets/textures/baggage/polymer_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://cwaofa8vvwvpk" path="res://assets/textures/baggage/polymer_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://c4r3d6o78sgdp" path="res://assets/textures/baggage/polymer_roughness.png" id="3_surface"]
 
 [resource]
 resource_name = "Polymer · Ocean"
-albedo_color = Color(0.274510, 0.474510, 0.564706, 1)
-metallic = 0
-roughness = 0.43
+albedo_color = Color(0.245, 0.415, 0.46, 1)
+albedo_texture = ExtResource("1_albedo")
+roughness_texture = ExtResource("3_surface")
+normal_enabled = true
+normal_scale = 0.52
+normal_texture = ExtResource("2_normal")
+clearcoat_enabled = true
+clearcoat = 0.2
+clearcoat_roughness = 0.32
+uv1_scale = Vector3(1.34, 1.34, 1.34)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 3.0

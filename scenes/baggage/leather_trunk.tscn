@@ -13,6 +13,7 @@ script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/LeatherTrunk/Lid/LidGrip")
 locks = Array[NodePath]([NodePath("Model/LeatherTrunk/LockMount/CombinationLock")])
+lid_pop_progress = 0.10
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://resources/materials/world/hangar_glazing.gdshader" id="1_glazing"]
+
+[resource]
+resource_name = "Dusty sunlit glazing"
+shader = ExtResource("1_glazing")

@@ -1,7 +1,20 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://eobfn4qya07v"]
+
+[ext_resource type="Texture2D" uid="uid://dp20rpmkkbsnm" path="res://assets/textures/baggage/ripstop_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://d1n3m0ww0swif" path="res://assets/textures/baggage/ripstop_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://foc83hki73u4" path="res://assets/textures/baggage/ripstop_roughness.png" id="3_surface"]
 
 [resource]
 resource_name = "Fabric · Rose"
-albedo_color = Color(0.772549, 0.388235, 0.537255, 1)
-metallic = 0
-roughness = 0.84
+albedo_color = Color(0.75, 0.42, 0.433, 1)
+albedo_texture = ExtResource("1_albedo")
+roughness_texture = ExtResource("3_surface")
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("2_normal")
+rim_enabled = true
+rim = 0.18
+rim_tint = 0.35
+uv1_scale = Vector3(1.7, 1.7, 1.7)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 3.0

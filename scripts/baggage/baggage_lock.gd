@@ -21,6 +21,8 @@ signal released
 @export var dials: Array[Node3D]
 ## Three digits in the order of the aim regions.
 @export var combination: Vector3i
+## Time for a combination dial to settle into the next detent.
+@export_range(0.05, 0.5, 0.01, "suffix:s") var dial_turn_duration: float = 0.18
 ## Optional slider route in the lock mount's local coordinates.
 @export var drag_path: Curve3D
 ## The exterior side of the tape along the forward route.
@@ -36,14 +38,17 @@ signal released
 
 var _available: bool = false
 var _released: bool = false
-var _digits: Vector3i = Vector3i.ZERO
+## Unwrapped steps keep rapid turns and the 9-to-0 transition moving forward.
+var _dial_steps: Vector3i = Vector3i.ZERO
+var _dial_tweens: Array[Tween]
 var _dragging: bool = false
 var _releasing: bool = false
 var _progress: float = 0.0
 
 
-## Initializes each zipper in the fully joined pose.
+## Prepares the dial animations and initializes zippers in the fully joined pose.
 func _ready() -> void:
+	_dial_tweens.resize(dials.size())
 	if drag_path != null:
 		release_animation.assigned_animation = &"Release"
 		_apply_zipper_pose()
@@ -61,14 +66,14 @@ func can_operate(target: Area3D) -> bool:
 
 
 ## Returns the input hint for the targeted part of the mechanism.
-func get_prompt(target: Area3D) -> String:
+func get_prompt(_target: Area3D) -> String:
 	if drag_path != null:
 		return "Удерживайте ЛКМ и потяните"
 	if dials.is_empty():
 		return "ЛКМ  ·  Отщёлкнуть"
-	var index: int = targets.find(target)
-	return "ЛКМ  ·  Цифра %d  ·  Код %d%d%d" % [
-		_digits[index], combination.x, combination.y, combination.z,
+	var digits: Vector3i = _current_combination()
+	return "ЛКМ  ·  Повернуть кольцо  ·  Набрано %d%d%d\nКод для проверки  %d%d%d" % [
+		digits.x, digits.y, digits.z, combination.x, combination.y, combination.z,
 	]
 
 
@@ -82,10 +87,23 @@ func operate(target: Area3D) -> void:
 		release_animation.play(&"Release")
 		return
 	var index: int = targets.find(target)
-	_digits[index] = (_digits[index] + 1) % 10
-	dials[index].rotation.x = float(_digits[index]) * TAU / 10.0
-	if _digits == combination:
-		_finish_release()
+	_dial_steps[index] += 1
+	if _dial_tweens[index] != null:
+		_dial_tweens[index].kill()
+	var turn: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	turn.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_dial_tweens[index] = turn
+	var angle: float = _dial_steps[index] * TAU / 10.0
+	turn.tween_property(dials[index], "rotation:x", angle, dial_turn_duration)
+	if _current_combination() == combination:
+		_releasing = true
+		_update_targets()
+		turn.finished.connect(_finish_release)
+
+
+## Reads the three digits at the selected detents.
+func _current_combination() -> Vector3i:
+	return Vector3i(_dial_steps.x % 10, _dial_steps.y % 10, _dial_steps.z % 10)
 
 
 ## Grabs the mechanism at its current position without releasing it.
@@ -111,6 +129,9 @@ func drag(motion: Vector2, camera: Camera3D) -> void:
 		if is_equal_approx(_progress, 1.0):
 			_progress = 1.0
 			break
+	# Discrete screen-space steps can stop a fraction short of the route end.
+	if _progress > 0.999:
+		_progress = 1.0
 	_apply_zipper_pose()
 	if _progress == 1.0:
 		_finish_release()
@@ -153,7 +174,11 @@ func reset_lock() -> void:
 		return_tween.tween_method(_set_zipper_progress, _progress, 0.0, zipper_return_duration)
 		await return_tween.finished
 	_released = false
-	_digits = Vector3i.ZERO
+	_dial_steps = Vector3i.ZERO
+	for turn: Tween in _dial_tweens:
+		if turn != null:
+			turn.kill()
+	_dial_tweens.fill(null)
 	for dial: Node3D in dials:
 		dial.rotation.x = 0.0
 	if release_animation != null:

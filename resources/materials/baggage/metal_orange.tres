@@ -1,7 +1,20 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://btkawvnls7dnl"]
+
+[ext_resource type="Texture2D" uid="uid://lelutj7m4300" path="res://assets/textures/baggage/painted_metal_orange_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://cwxitoxh078ft" path="res://assets/textures/baggage/painted_metal_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://cgrqlee5hcudy" path="res://assets/textures/baggage/painted_metal_surface.png" id="3_surface"]
 
 [resource]
 resource_name = "Painted aluminum · Orange"
-albedo_color = Color(0.827451, 0.545098, 0.333333, 1)
-metallic = 0.24
-roughness = 0.55
+albedo_texture = ExtResource("1_albedo")
+metallic = 1.0
+metallic_texture = ExtResource("3_surface")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_surface")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = ExtResource("2_normal")
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 3.0
