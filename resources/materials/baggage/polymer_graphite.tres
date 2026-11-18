@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Polymer · Graphite"
+albedo_color = Color(0.329412, 0.349020, 0.388235, 1)
+metallic = 0
+roughness = 0.43

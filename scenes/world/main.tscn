@@ -1,0 +1,88 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/world/hangar.tscn" id="2_hangar"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/items/spinner_suitcase.tscn" id="5_spinner"]
+[ext_resource type="PackedScene" path="res://scenes/items/duck_bag.tscn" id="6_duck"]
+[ext_resource type="PackedScene" path="res://scenes/items/leather_trunk.tscn" id="7_trunk"]
+[ext_resource type="PackedScene" path="res://scenes/items/metal_case.tscn" id="8_metal"]
+[ext_resource type="PackedScene" path="res://scenes/items/travel_duffel.tscn" id="9_duffel"]
+
+[node name="Main" type="Node3D"]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="Hangar" parent="." instance=ExtResource("2_hangar")]
+process_mode = 1
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+unique_name_in_owner = true
+position = Vector3(0, 0.05, 4.5)
+
+[node name="Baggage" type="Node3D" parent="."]
+process_mode = 1
+
+[node name="StarterCase" parent="Baggage" instance=ExtResource("5_spinner")]
+position = Vector3(1.45, 0.03, 2.2)
+rotation = Vector3(0, -0.28, 0)
+
+[node name="PinkBag" parent="Baggage" instance=ExtResource("6_duck")]
+position = Vector3(0.7, 0.03, 1.2)
+rotation = Vector3(0, 0.28, 0)
+
+[node name="ArrivingDuffel" parent="Baggage" instance=ExtResource("9_duffel")]
+position = Vector3(-2.65, 0.99, 1.4)
+rotation = Vector3(0, 0.08, 0)
+
+[node name="PileTrunkA" parent="Baggage" instance=ExtResource("7_trunk")]
+position = Vector3(-2.9, 0.03, -2.8)
+rotation = Vector3(0, 0.12, 0)
+
+[node name="PileTrunkB" parent="Baggage" instance=ExtResource("7_trunk")]
+position = Vector3(-2.05, 0.03, -2.9)
+rotation = Vector3(0, -0.1, 0)
+
+[node name="PileSpinnerA" parent="Baggage" instance=ExtResource("5_spinner")]
+position = Vector3(-2.9, 0.36, -2.8)
+rotation = Vector3(0, 1.3, 0)
+
+[node name="PileMetalA" parent="Baggage" instance=ExtResource("8_metal")]
+position = Vector3(-2.05, 0.36, -2.9)
+rotation = Vector3(0, 0.17, 0)
+
+[node name="PileDuck" parent="Baggage" instance=ExtResource("6_duck")]
+position = Vector3(-2.08, 0.59, -2.9)
+rotation = Vector3(0, -0.25, 0)
+
+[node name="PileDuffel" parent="Baggage" instance=ExtResource("9_duffel")]
+position = Vector3(-2.85, 0.7, -2.8)
+rotation = Vector3(0, 0.24, 0)
+
+[node name="PileMetalB" parent="Baggage" instance=ExtResource("8_metal")]
+position = Vector3(-3.08, 0.03, -1.9)
+rotation = Vector3(0, -0.27, 0)
+
+[node name="PileTrunkC" parent="Baggage" instance=ExtResource("7_trunk")]
+position = Vector3(-2.2, 0.03, -1.95)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="PileSpinnerB" parent="Baggage" instance=ExtResource("5_spinner")]
+position = Vector3(-2.25, 0.37, -1.96)
+rotation = Vector3(0, 1.45, 0)
+
+[node name="LooseDuffel" parent="Baggage" instance=ExtResource("9_duffel")]
+position = Vector3(-1.4, 0.03, -2.25)
+rotation = Vector3(0, -0.3, 0)
+
+[node name="LooseMetal" parent="Baggage" instance=ExtResource("8_metal")]
+position = Vector3(-1.5, 0.03, -3.3)
+rotation = Vector3(0, 0.45, 0)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+unique_name_in_owner = true
+
+[connection signal="context_changed" from="Player/Camera3D/Interaction" to="HUD" method="show_context"]
+[connection signal="resume_requested" from="HUD" to="." method="_on_resume_requested"]
+[connection signal="quit_requested" from="HUD" to="." method="_on_quit_requested"]

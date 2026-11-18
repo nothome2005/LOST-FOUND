@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Leather · Umber"
+albedo_color = Color(0.439216, 0.286275, 0.254902, 1)
+metallic = 0
+roughness = 0.74

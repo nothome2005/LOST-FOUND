@@ -1,0 +1,198 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_script"]
+[ext_resource type="Theme" path="res://resources/ui/hud_theme.tres" id="2_theme"]
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="Layout" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="Rows" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="HBoxContainer" parent="Layout/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Brand" type="VBoxContainer" parent="Layout/Rows/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Layout/Rows/Header/Brand"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "LOST & FOUND"
+
+[node name="Subtitle" type="Label" parent="Layout/Rows/Header/Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.75, 0.48, 1)
+theme_override_font_sizes/font_size = 13
+text = "СЛУЖБА ПОТЕРЯННОГО БАГАЖА"
+
+[node name="Terminal" type="VBoxContainer" parent="Layout/Rows/Header"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="TerminalName" type="Label" parent="Layout/Rows/Header/Terminal"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "ТЕРМИНАЛ 04  /  УТРЕННЯЯ СМЕНА"
+horizontal_alignment = 2
+
+[node name="CarryStatus" type="Label" parent="Layout/Rows/Header/Terminal"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.83, 0.79, 1)
+theme_override_font_sizes/font_size = 12
+text = "РУКИ СВОБОДНЫ"
+horizontal_alignment = 2
+
+[node name="Space" type="Control" parent="Layout/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ContextPanel" type="PanelContainer" parent="Layout/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Context" type="VBoxContainer" parent="Layout/Rows/ContextPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="ItemName" type="Label" parent="Layout/Rows/ContextPanel/Context"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Чемодан"
+horizontal_alignment = 1
+
+[node name="Action" type="Label" parent="Layout/Rows/ContextPanel/Context"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "E  ·  Взять"
+horizontal_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="Layout/Rows"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Goal" type="VBoxContainer" parent="Layout/Rows/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="GoalTitle" type="Label" parent="Layout/Rows/Footer/Goal"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "У каждой вещи — своя история."
+
+[node name="GoalHint" type="Label" parent="Layout/Rows/Footer/Goal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.81, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "Возьмите чемодан и перенесите его на рабочий стол."
+
+[node name="Controls" type="Label" parent="Layout/Rows/Footer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.81, 0.85, 0.81, 1)
+theme_override_font_sizes/font_size = 13
+text = "WASD  ходьба    SHIFT  быстрее    E  взять / поставить    ESC  пауза"
+horizontal_alignment = 2
+
+[node name="CrosshairCenter" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Crosshair" type="Label" parent="CrosshairCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "·"
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.035, 0.04, 0.78)
+theme = ExtResource("2_theme")
+
+[node name="Center" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseOverlay/Center"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="PauseOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="PauseOverlay/Center/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Небольшой перерыв"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="PauseOverlay/Center/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.79, 1)
+theme_override_font_sizes/font_size = 15
+text = "Багаж никуда не торопится."
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Продолжить"
+
+[node name="QuitButton" type="Button" parent="PauseOverlay/Center/Panel/Content"]
+layout_mode = 2
+text = "Выйти из игры"
+
+[node name="PrototypeNote" type="Label" parent="PauseOverlay/Center/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "MVP  ·  Свободная игра без сохранения прогресса"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="PauseOverlay/Center/Panel/Content/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/Panel/Content/QuitButton" to="." method="_on_quit_pressed"]

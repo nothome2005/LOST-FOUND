@@ -1,0 +1,33 @@
+[gd_resource type="Environment" format=3 uid="uid://c3ep5b2c8r4h2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_warehouse"]
+sky_top_color = Color(0.58, 0.63, 0.67, 1)
+sky_horizon_color = Color(0.8, 0.78, 0.72, 1)
+sky_curve = 0.22
+sky_energy_multiplier = 0.7
+ground_bottom_color = Color(0.36, 0.37, 0.36, 1)
+ground_horizon_color = Color(0.8, 0.78, 0.72, 1)
+ground_energy_multiplier = 0.65
+
+[sub_resource type="Sky" id="Sky_warehouse"]
+sky_material = SubResource("ProceduralSkyMaterial_warehouse")
+radiance_size = 2
+
+[resource]
+resource_name = "Warm Warehouse Interior"
+background_mode = 2
+sky = SubResource("Sky_warehouse")
+ambient_light_source = 2
+ambient_light_color = Color(0.83, 0.82, 0.76, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.65
+reflected_light_source = 2
+tonemap_mode = 2
+tonemap_exposure = 1.12
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 0.65
+ssao_intensity = 1.1
+ssao_power = 1.25
+ssao_detail = 0.3
+ssao_light_affect = 0.05

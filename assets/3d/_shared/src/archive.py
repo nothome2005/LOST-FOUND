@@ -1,0 +1,177 @@
+"""Heavy transport and the old terminal's archive set."""
+
+import math
+
+from modeling import box, cylinder, empty, material, panel, tube
+
+
+def _forklift(root, m):
+    box("Chassis", (0, -.257, .349), (1.004, 1.65, .448), m["dark"], root, .083)
+    box("Counterweight", (0, -.976, .548), (1.032, .437, .515), m["yellow"], root, .086)
+    box("BatteryCover", (0, -.534, .685), (.938, .887, .274), m["yellow"], root, .041)
+    box("Step", (.460, -.082, .336), (.204, .39, .096), m["steel"], root, .021)
+    for i, (y, radius) in enumerate(((-.73, .175), (.42, .242))):
+        for side in (-1, 1):
+            wheel = empty(f"Wheel{'Front' if i else 'Rear'}{'L' if side < 0 else 'R'}",
+                          (side * .457, y, radius), root)
+            cylinder("Tire", (0, 0, 0), radius, .185, m["rubber"], wheel, sides=16, axis="X")
+            cylinder("Hub", (0, 0, 0), radius * .53, .192, m["steel"], wheel, sides=12, axis="X")
+    box("SeatCushion", (0, -.487, .865), (.475, .432, .155), m["rubber"], root, .036)
+    box("SeatBack", (0, -.678, 1.096), (.463, .145, .381), m["rubber"], root, .041,
+        rotation=(.15, 0, 0))
+    box("Dashboard", (0, .251, .952), (.904, .235, .261), m["dark"], root, .027)
+    tube("SteeringColumn", [(0, .232, .941), (0, .116, 1.133)], .036, m["steel"], root)
+    wheel = [(0.121 * math.cos(i * math.tau / 16), .100 + .108 * math.sin(i * math.tau / 16),
+              1.142 + .041 * math.sin(i * math.tau / 16)) for i in range(16)]
+    tube("SteeringWheel", wheel, .013, m["rubber"], root, sides=8, closed=True)
+    tube("WheelSpoke", [wheel[0], (0, .1, 1.142), wheel[8]], .012, m["steel"], root)
+    for x in (-.416, .416):
+        tube("GuardPost", [(x, -.901, .707), (x, -.734, 1.923), (x, -.647, 2.008),
+                           (x, .216, 2.008), (x, .317, 1.898), (x, .36, .747)],
+             .034, m["steel"], root, sides=4)
+    for y in (-.538, -.29, -.041, .207):
+        box("OverheadGuard", (0, y, 2.007), (.897, .079, .067), m["steel"], root)
+    for x in (-.345, .345):
+        box("MastRail", (x, .661, 1.020), (.127, .157, 1.944), m["steel"], root, .009)
+        cylinder("LiftCylinder", (x * .625, .672, .782), .040, 1.188, m["dark"], root)
+        cylinder("LiftRod", (x * .625, .672, 1.524), .026, .561, m["metal"], root)
+    box("MastCrossbar", (0, .661, 1.987), (.767, .156, .087), m["steel"], root)
+    lift = empty("LiftCarriage", (0, .767, .183), root)
+    box("CarriagePlate", (0, 0, .135), (.815, .134, .319), m["dark"], lift, .012)
+    for x in (-.263, .263):
+        box("ForkBack", (x, .102, .119), (.132, .148, .322), m["steel"], lift, .008)
+        box("ForkBlade", (x, .525, -.013), (.134, .900, .073), m["steel"], lift, .014)
+        box("ForkTip", (x, .994, -.030), (.132, .128, .032), m["steel"], lift, .007)
+    empty("LoadPoint", (0, .432, .027), lift)
+    cylinder("Beacon", (.352, -.583, 2.074), .044, .124, m["yellow"], root, upper=.031)
+
+
+def _mesh_panel(root, m, width, depth, height):
+    for x in (-width / 2, width / 2):
+        box("PanelPost", (x, 0, height / 2), (.058, depth, height), m["steel"], root, .004)
+    for z in (.055, height / 2, height - .055):
+        box("PanelRail", (0, 0, z), (width, depth, .056), m["steel"], root, .004)
+    cells = round(width / .145)
+    for i in range(1, cells):
+        x = -width / 2 + width * i / cells
+        cylinder("Wire", (x, 0, height / 2), .008, height - .13, m["metal"], root, sides=6)
+    cells = round(height / .145)
+    for i in range(1, cells):
+        z = height * i / cells
+        cylinder("Wire", (0, 0, z), .008, width, m["metal"], root, sides=6, axis="X")
+
+
+def _archive_cage(root, m):
+    width, depth, height = 2.40, 1.86, 2.20
+    for name, at, span, angle in (
+        ("RearPanel", (0, -.93, 0), width, 0.0),
+        ("LeftPanel", (-1.2, 0, 0), depth, math.pi / 2),
+        ("RightPanel", (1.2, 0, 0), depth, math.pi / 2),
+        ("FrontInfill", (-.916, .93, 0), .565, 0.0),
+    ):
+        frame = empty(name, at, root)
+        frame.rotation_euler.z = angle
+        _mesh_panel(frame, m, span, .060, height)
+    door = empty("DoorPivot", (1.166, .964, .038), root)
+    leaf = empty("Gate", (-.885, 0, 0), door)
+    _mesh_panel(leaf, m, 1.77, .062, 2.113)
+    for z in (.34, 1.804):
+        cylinder("Hinge", (0, 0, z), .035, .158, m["dark"], door)
+    tube("GatePull", [(-1.633, .037, 1.02), (-1.633, .101, 1.055),
+                      (-1.633, .101, 1.222), (-1.633, .037, 1.257)], .018, m["yellow"], door)
+    box("LatchPlate", (-1.724, .041, 1.142), (.124, .040, .173), m["dark"], door)
+    empty("SealMount", (-1.741, .075, 1.097), door)
+    box("RoofRail", (0, 0, 2.19), (.081, depth, .087), m["steel"], root, .006)
+    stamped = material("Archive enamel", "875B5C")
+    box("SignPlate", (-.916, .983, 1.788), (.427, .038, .280), stamped, root, .012)
+    for z in (1.736, 1.793, 1.850):
+        box("SignRule", (-.916, 1.005, z), (.310, .010, .014), m["paper"], root, .002)
+    empty("CasePlace", (0, -.20, .002), root)
+
+
+def _archive_tag(root, m):
+    face = material("Archive tag enamel", "A26860")
+    points = [(-.035, -.075), (.035, -.075), (.035, .066), (.021, .088),
+              (-.021, .088), (-.035, .066)]
+    panel("TamperTag", points, .002, .008, face, root)
+    cylinder("Eyelet", (0, .066, .009), .014, .006, m["metal"], root)
+    tube("SealWire", [(0, .067, .012), (.015, .102, .005), (.010, .133, .002),
+                     (-.016, .134, .002), (-.017, .102, .005), (0, .067, .012)],
+         .002, m["steel"], root, sides=6)
+    box("PrintedPatch", (0, -.019, .010), (.055, .079, .002), m["paper"], root, .002)
+    for i, x in enumerate((-.017, -.012, -.006, .002, .009, .016)):
+        box("Barcode", (x, -.021, .012), (.003 if i % 2 else .0018, .025, .001), m["steel"], root, 0)
+    box("ArchiveStripe", (0, .010, .012), (.045, .008, .0011), face, root, 0)
+    alternatives = {}
+    for i, color in enumerate(("577A84", "996C49"), 2):
+        variant = material(f"Archive tag {i}", color)
+        variant.use_fake_user = True
+        alternatives[f"color_{i:02}"] = (face, variant)
+    return alternatives
+
+
+def _flight_log(root, m):
+    cover = material("Worn archive cloth", "5E6663")
+    cloth = material("Binding cloth", "3F4A4D")
+    box("PaperBlock", (0, 0, .024), (.215, .306, .038), m["paper"], root, .004)
+    for z in (.004, .051):
+        box("Cover", (0, 0, z), (.231, .320, .008), cover, root, .004)
+        box("CornerGuard", (.102, .142, z), (.039, .038, .009), m["metal"], root, .002)
+        box("CornerGuard", (.102, -.142, z), (.039, .038, .009), m["metal"], root, .002)
+    box("Spine", (-.109, 0, .028), (.029, .325, .056), cloth, root, .008)
+    box("LedgerPlate", (.017, .061, .058), (.132, .098, .006), m["metal"], root, .004)
+    box("LedgerLabel", (.017, .061, .062), (.114, .080, .002), m["paper"], root, .003)
+    for i in range(3):
+        box("TitleRule", (.017, .080 - i * .017, .064), (.081 - .010 * i, .006, .002), cloth, root, 0)
+    box("Ribbon", (.046, .167, .025), (.012, .041, .002), material("Ribbon", "A65954"), root, 0,
+        rotation=(0, 0, -.26))
+
+
+def _display_shelf(root, m):
+    blue = material("Exhibit frame", "426677")
+    box("Plinth", (0, 0, .122), (1.42, .51, .244), m["dark"], root, .016)
+    for x in (-.681, .681):
+        box("SideJamb", (x, -.016, .988), (.055, .48, 1.92), blue, root, .009)
+    box("Backing", (0, -.228, 1.082), (1.32, .040, 1.67), blue, root)
+    box("Canopy", (0, 0, 1.940), (1.42, .51, .064), m["dark"], root)
+    light = material("Light strips", "F2E9CD", emission=.28)
+    for row, z in enumerate((.532, 1.037, 1.542), 1):
+        box("Shelf", (0, 0, z), (1.33, .452, .055), m["steel"], root, .009)
+        box("Lighting", (0, .13, z - .031), (1.21, .060, .019), light, root, .004)
+        for column, x in enumerate((-.414, 0, .414), 1):
+            box("CaptionPlate", (x, .193, z + .035), (.212, .045, .007), m["paper"], root, .002)
+            empty(f"Exhibit{row}{column}", (x, -.023, z + .030), root)
+
+
+def _flight_board(root, m):
+    box("Frame", (0, 0, .553), (2.20, .190, 1.106), m["steel"], root, .019)
+    box("BoardFace", (0, .103, .546), (2.08, .032, .975), m["dark"], root, .009)
+    for x in (-.936, .936):
+        box("Mount", (x, -.114, .548), (.142, .108, .913), m["steel"], root, .009)
+    amber = material("Split-flap lettering", "DFB866")
+    for row in range(4):
+        row_node = empty(f"FlightRow{row + 1:02}", (0, .136, .757 - row * .153), root)
+        for i in range(13):
+            x = (i - 6) * .137
+            for side in (-1, 1):
+                box("Flap", (x, 0, side * .030), (.123, .029, .055), m["rubber"], row_node, .004)
+            if (2 * i + row) % 4 != 0:
+                box("Indicium", (x, .016, .015), (.067, .003, .008), amber, row_node, 0)
+                box("Indicium", (x - .023, .016, -.010), (.009, .003, .058), amber, row_node, 0)
+    box("Header", (0, .127, .947), (2.037, .043, .091), amber, root, .005)
+
+
+BUILDERS = {
+    "forklift": _forklift, "archive_cage": _archive_cage, "archive_tag": _archive_tag,
+    "flight_log": _flight_log, "display_shelf": _display_shelf, "flight_board": _flight_board,
+}
+
+
+def build_archive_model(root, kind):
+    materials = {
+        "dark": material("Graphite frame", "25343D"), "rubber": material("Rubber", "394045"),
+        "steel": material("Slate steel", "51666F", .58, .28),
+        "metal": material("Satin metal", "9C9B89", .43, .50),
+        "yellow": material("Safety yellow", "EAC45F"), "paper": material("Warm paper", "EBDBB8"),
+    }
+    return BUILDERS[kind](root, materials)

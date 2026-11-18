@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Fabric · Sage"
+albedo_color = Color(0.317647, 0.486275, 0.439216, 1)
+metallic = 0
+roughness = 0.84

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Fabric · Slate"
+albedo_color = Color(0.325490, 0.411765, 0.505882, 1)
+metallic = 0
+roughness = 0.84
