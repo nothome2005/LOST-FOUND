@@ -1,9 +1,9 @@
 [gd_resource type="Curve3D" format=3]
 
 [resource]
-bake_interval = 0.004
+bake_interval = 0.002
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.4284, 0),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.4966, 0, 0),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2

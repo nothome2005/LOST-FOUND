@@ -1,6 +1,7 @@
 """Lining, dividers and opening motions for the five baggage bodies."""
 
 import math
+import bpy
 from mathutils import Matrix, Vector
 
 from modeling import box, cylinder, empty, material, rings, tube
@@ -136,9 +137,16 @@ def _spinner(interior, lid, w, d, h, lining, trim):
 
 
 def _bake_track(obj, keys, prop="rotation_euler"):
-    for frame, value in keys:
-        setattr(obj, prop, value)
-        obj.keyframe_insert(data_path=prop, frame=frame)
+    # Godot samples the clip under the player's grip. Travel must be reversible.
+    settings = bpy.context.preferences.edit
+    interpolation = settings.keyframe_new_interpolation_type
+    settings.keyframe_new_interpolation_type = "LINEAR"
+    try:
+        for frame, value in keys:
+            setattr(obj, prop, value)
+            obj.keyframe_insert(data_path=prop, frame=frame)
+    finally:
+        settings.keyframe_new_interpolation_type = interpolation
 
 
 def _rotations(obj, keys):
@@ -155,7 +163,7 @@ def _as_open_clip(*objects):
         animation.action = None
 
 
-def _support_arms(interior, kind, w, d, base, hinge, keys, trim):
+def _support_arms(interior, kind, w, d, base, hinge, last_frame, open_angle, trim):
     metal = kind == "metal_case"
     rod = material("Strut piston", "8DA6B2", .44, .51) if metal else trim
     arms = []
@@ -170,8 +178,8 @@ def _support_arms(interior, kind, w, d, base, hinge, keys, trim):
             box("StayStrap", (0, 0, .051), (.019, .0045, .102), rod, arm, .002)
         rotations, lengths = [], []
         arm_base = interior.location + arm.location
-        for frame, pose in keys:
-            angle = math.radians(pose[0])
+        for frame in range(1, last_frame + 1):
+            angle = math.radians(open_angle) * (frame - 1) / (last_frame - 1)
             target = hinge.location + Matrix.Rotation(angle, 3, "X") @ Vector((x, d * .37, .008))
             segment = target - arm_base
             rotations.append((frame, (math.atan2(-segment.y, segment.z), 0, 0)))
@@ -185,37 +193,30 @@ def _support_arms(interior, kind, w, d, base, hinge, keys, trim):
 def build_interior_and_open(kind, interior, hinge, lid, front, w, d, base, h, lining, trim):
     if kind == "duck_bag":
         lip = _duck(interior, lid, w, d, h)
-        _rotations(hinge, [(1, (0, 0, 0)), (7, (12, 1, 0)), (15, (97, -2, 2)),
-                           (23, (133, 2, -2)), (30, (124, 0, 0))])
-        _rotations(lip, [(1, (0, 0, 0)), (12, (-21, 0, 0)), (23, (12, 0, 0)), (30, (-9, 0, 0))])
+        _rotations(hinge, [(1, (0, 0, 0)), (30, (124, 0, 0))])
+        _rotations(lip, [(1, (0, 0, 0)), (30, (-9, 0, 0))])
         _as_open_clip(hinge, lip)
         return 30
     if kind == "travel_duffel":
         _duffel(interior, lid, front, w, d, h, lining)
-        _rotations(hinge, [(1, (0, 0, 0)), (13, (8, 0, 0)), (30, (116, 0, 0)), (43, (126, 0, 0))])
-        _rotations(front, [(1, (0, 0, 0)), (10, (-36, 0, 0)), (24, (-121, 0, 0)),
-                           (34, (-128, 0, 0)), (43, (-117, 0, 0))])
+        _rotations(hinge, [(1, (0, 0, 0)), (43, (126, 0, 0))])
+        _rotations(front, [(1, (0, 0, 0)), (43, (-117, 0, 0))])
         _as_open_clip(hinge, front)
         return 43
     if kind == "metal_case":
         _metal(interior, lid, w, d, h)
-        keys = [(1, (0, 0, 0)), (7, (9, 0, 0)), (12, (9, 0, 0)),
-                (28, (102, 0, 0)), (36, (98, 0, 0))]
-        _rotations(hinge, keys)
-        arms = _support_arms(interior, kind, w, d, base, hinge, keys, trim)
+        _rotations(hinge, [(1, (0, 0, 0)), (36, (98, 0, 0))])
+        arms = _support_arms(interior, kind, w, d, base, hinge, 36, 98, trim)
         _as_open_clip(hinge, *arms)
         return 36
     if kind == "leather_trunk":
         _trunk(interior, lid, w, d, h, trim)
-        keys = [(1, (0, 0, 0)), (12, (5, 0, 0)), (25, (33, 0, 0)),
-                (41, (88, 0, 0)), (47, (101, 0, 0)), (55, (96, 0, 0))]
-        _rotations(hinge, keys)
-        arms = _support_arms(interior, kind, w, d, base, hinge, keys, trim)
+        _rotations(hinge, [(1, (0, 0, 0)), (55, (96, 0, 0))])
+        arms = _support_arms(interior, kind, w, d, base, hinge, 55, 96, trim)
         _as_open_clip(hinge, *arms)
         return 55
     divider = _spinner(interior, lid, w, d, h, lining, trim)
-    _rotations(hinge, [(1, (0, 0, 0)), (12, (0, -27, 0)), (29, (0, -137, 0)),
-                       (40, (0, -176, 0)), (51, (0, -176, 0))])
-    _rotations(divider, [(1, (0, 0, 0)), (32, (0, 0, 0)), (51, (0, 54, 0))])
+    _rotations(hinge, [(1, (0, 0, 0)), (51, (0, -176, 0))])
+    _rotations(divider, [(1, (0, 0, 0)), (36, (0, 0, 0)), (51, (0, 54, 0))])
     _as_open_clip(hinge, divider)
     return 51

@@ -1,0 +1,71 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+PASS: The opening action uses the left mouse button
+PASS: The spinner zipper wraps around all three unhinged sides
+PASS: Clicking a lock on the floor leaves the baggage closed
+PASS: The lid grip is inactive away from the workbench
+PASS: The player picks up the original starter case
+PASS: Placing the case on the mat enables its zipper target
+PASS: Pausing releases the grabbed mechanism
+PASS: A case cannot be picked up while its zipper is grabbed
+PASS: Holding the zipper still does not unlock it
+PASS: A partial pull moves the zipper and leaves the case closed
+PASS: Both rows split at the partially pulled slider
+PASS: Dragging backward joins the teeth again
+PASS: Unzipping the spinner does not lift its lid
+PASS: StarterCase has a grabbable lid
+PASS: StarterCase lid can be grabbed after unlocking
+PASS: StarterCase lid stays still under a stationary grip
+PASS: StarterCase lid stops partway on release
+PASS: StarterCase can be grabbed again and opened fully
+PASS: The spinner's zipper stays on the body seam while the lid swings sideways
+PASS: Both rows stay fully apart while the lid is open
+PASS: The spinner's zipper stays on the body seam with the lid fully open
+PASS: An open case cannot be picked up
+PASS: The slider reconnects the seam before the zipper can be grabbed again
+PASS: Closing restores the original lid and zipper positions
+PASS: Closing reconnects the spinner's zipper teeth
+PASS: The workbench accepts LooseMetal
+PASS: Clicking a latch does not grab the mouse
+PASS: A click flicks the lever open without any mouse motion
+PASS: One released latch keeps the metal case closed
+PASS: Releasing both latches keeps the metal lid shut
+PASS: LooseMetal has a grabbable lid
+PASS: LooseMetal lid can be grabbed after unlocking
+PASS: LooseMetal lid stays still under a stationary grip
+PASS: LooseMetal lid stops partway on release
+PASS: LooseMetal can be grabbed again and opened fully
+PASS: Closing the case resets the latches
+PASS: The workbench accepts PileTrunkA
+PASS: An incomplete code keeps the trunk closed
+PASS: Entering the code keeps the trunk lid shut
+PASS: PileTrunkA has a grabbable lid
+PASS: PileTrunkA lid can be grabbed after unlocking
+PASS: PileTrunkA lid stays still under a stationary grip
+PASS: PileTrunkA lid stops partway on release
+PASS: PileTrunkA can be grabbed again and opened fully
+PASS: The workbench accepts PinkBag
+PASS: The duck bag zipper reaches the rear of both sides
+PASS: Unzipping PinkBag leaves its lid shut
+PASS: PinkBag has a grabbable lid
+PASS: PinkBag lid can be grabbed after unlocking
+PASS: PinkBag lid stays still under a stationary grip
+PASS: PinkBag lid stops partway on release
+PASS: PinkBag can be grabbed again and opened fully
+PASS: PinkBag opens both rows of zipper teeth
+PASS: The duck bag's zipper stays on the body seam with the lid fully open
+PASS: Closing PinkBag restores the zipper's starting pose and interaction
+PASS: Closing PinkBag reconnects both rows
+PASS: The workbench accepts LooseDuffel
+PASS: The duffel zipper lies between the top flaps from end to end
+PASS: Unzipping LooseDuffel leaves its lid shut
+PASS: LooseDuffel has a grabbable lid
+PASS: LooseDuffel lid can be grabbed after unlocking
+PASS: LooseDuffel lid stays still under a stationary grip
+PASS: LooseDuffel lid stops partway on release
+PASS: LooseDuffel can be grabbed again and opened fully
+PASS: LooseDuffel opens both rows of zipper teeth
+PASS: The duffel zipper stays within 1 cm of the rear flap's tape when opened
+PASS: Closing LooseDuffel restores the zipper's starting pose and interaction
+PASS: Closing LooseDuffel reconnects both rows
+BAGGAGE OPENING: PASS

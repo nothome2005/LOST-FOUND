@@ -114,6 +114,10 @@ def _details(kind, root, lid, front, w, d, h, seam, trim, metal, shell):
                                 (.108, y, top + .045), (w * .272, y, top)],
                  .013, trim, flap, sides=4)
     elif kind == "metal_case":
+        alloy = material("Lock alloy", "9BAAB0", .39, .61)
+        for x in (-w * .31, w * .31):
+            catch = box("LatchCatch", (x, d + .008, .014), (.040, .019, .021), alloy, lid, .004)
+            catch["merge_name"] = "LatchCatches"
         for y in (-.25, -.08, .09, .26):
             box("PressedRib", (0, center + d * y, top), (w * .80, .022, .011), metal, lid, .004)
         _saturn_sticker(lid, top + .005, (w * .276, center + d * .035))

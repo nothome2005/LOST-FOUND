@@ -1,7 +1,7 @@
 Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
 
 PASS: The opening action uses the left mouse button
-FAIL: The spinner zipper wraps around all three unhinged sides
+PASS: The spinner zipper wraps around all three unhinged sides
 PASS: Clicking a lock on the floor leaves the baggage closed
 PASS: The lid grip is inactive away from the workbench
 PASS: The player picks up the original starter case
@@ -29,6 +29,8 @@ PASS: The workbench accepts LooseMetal
 PASS: Clicking a latch does not grab the mouse
 PASS: A click flicks the lever open without any mouse motion
 PASS: One released latch keeps the metal case closed
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+   at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:124)
 PASS: Releasing both latches keeps the metal lid shut
 PASS: LooseMetal has a grabbable lid
 PASS: LooseMetal lid can be grabbed after unlocking
@@ -45,7 +47,7 @@ PASS: PileTrunkA lid stays still under a stationary grip
 PASS: PileTrunkA lid stops partway on release
 PASS: PileTrunkA can be grabbed again and opened fully
 PASS: The workbench accepts PinkBag
-FAIL: The duck bag zipper reaches the rear of both sides
+PASS: The duck bag zipper reaches the rear of both sides
 PASS: Unzipping PinkBag leaves its lid shut
 PASS: PinkBag has a grabbable lid
 PASS: PinkBag lid can be grabbed after unlocking
@@ -57,7 +59,7 @@ PASS: The duck bag's zipper stays on the body seam with the lid fully open
 PASS: Closing PinkBag restores the zipper's starting pose and interaction
 PASS: Closing PinkBag reconnects both rows
 PASS: The workbench accepts LooseDuffel
-FAIL: The duffel zipper lies between the top flaps from end to end
+PASS: The duffel zipper lies between the top flaps from end to end
 PASS: Unzipping LooseDuffel leaves its lid shut
 PASS: LooseDuffel has a grabbable lid
 PASS: LooseDuffel lid can be grabbed after unlocking
@@ -65,7 +67,7 @@ PASS: LooseDuffel lid stays still under a stationary grip
 PASS: LooseDuffel lid stops partway on release
 PASS: LooseDuffel can be grabbed again and opened fully
 PASS: LooseDuffel opens both rows of zipper teeth
-FAIL: The duffel zipper stays within 1 cm of the rear flap's tape when opened
+PASS: The duffel zipper stays within 1 cm of the rear flap's tape when opened
 PASS: Closing LooseDuffel restores the zipper's starting pose and interaction
 PASS: Closing LooseDuffel reconnects both rows
-BAGGAGE OPENING: FAIL
+BAGGAGE OPENING: PASS

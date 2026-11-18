@@ -1,0 +1,29 @@
+Info: Saved as "duck_bag.blend"
+INFO Draco is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_meshopt_bridge.dll
+10:54:21 | INFO: Starting glTF 2.0 export
+10:54:21 | INFO: Extracting primitive: BodyPaint.001
+10:54:21 | INFO: Primitives created: 1
+10:54:21 | INFO: Extracting primitive: DuckBagMesh
+10:54:21 | INFO: Primitives created: 3
+10:54:21 | INFO: Extracting primitive: HandleMesh
+10:54:21 | INFO: Primitives created: 1
+10:54:21 | INFO: Extracting primitive: InteriorMesh
+10:54:21 | INFO: Primitives created: 3
+10:54:21 | INFO: Extracting primitive: BaggageTagMesh
+10:54:21 | INFO: Primitives created: 2
+10:54:21 | INFO: Extracting primitive: LidMesh
+10:54:21 | INFO: Primitives created: 9
+10:54:21 | INFO: Extracting primitive: LidPaint.001
+10:54:21 | INFO: Primitives created: 1
+10:54:21 | INFO: Extracting primitive: FoldedPocketLip.001
+10:54:21 | INFO: Primitives created: 1
+10:54:21 | INFO: Extracting primitive: ZipperUpperRow
+10:54:21 | INFO: Primitives created: 2
+10:54:21 | INFO: Extracting primitive: ZipperLowerRow
+10:54:21 | INFO: Primitives created: 2
+10:54:21 | INFO: Finished glTF 2.0 export in 0.1458275318145752 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

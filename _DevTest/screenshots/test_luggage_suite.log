@@ -1,0 +1,23 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+PASS: spinner_suitcase rejects occupied space
+PASS: spinner_suitcase accepts clear space
+PASS: spinner_suitcase survives release during pickup animation
+PASS: spinner_suitcase does not snap back to the hand after release
+PASS: duck_bag rejects occupied space
+PASS: duck_bag accepts clear space
+PASS: duck_bag survives release during pickup animation
+PASS: duck_bag does not snap back to the hand after release
+PASS: leather_trunk rejects occupied space
+PASS: leather_trunk accepts clear space
+PASS: leather_trunk survives release during pickup animation
+PASS: leather_trunk does not snap back to the hand after release
+PASS: metal_case rejects occupied space
+PASS: metal_case accepts clear space
+PASS: metal_case survives release during pickup animation
+PASS: metal_case does not snap back to the hand after release
+PASS: travel_duffel rejects occupied space
+PASS: travel_duffel accepts clear space
+PASS: travel_duffel survives release during pickup animation
+PASS: travel_duffel does not snap back to the hand after release
+LUGGAGE TESTS: PASS

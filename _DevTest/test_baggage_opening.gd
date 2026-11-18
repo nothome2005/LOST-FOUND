@@ -84,6 +84,8 @@ func _run() -> void:
 	_check(_zipper_pose_relative_to(zipper, starter).is_equal_approx(released_pose),
 		"The spinner's zipper stays on the body seam while the lid swings sideways")
 	_check(_rows_at_progress(spinner_rows, 0.99, 1.0), "Both rows stay fully apart while the lid is open")
+	_check(absf(starter.to_local(spinner_lock.slider.global_position).y - (spinner_end.y - 0.0105)) < 0.002,
+		"The spinner slider stays seated on the lower zipper tape")
 	_check(_zipper_pose_relative_to(zipper, starter).is_equal_approx(released_pose),
 		"The spinner's zipper stays on the body seam with the lid fully open")
 
@@ -106,6 +108,9 @@ func _run() -> void:
 	_place_fixture(bench, metal)
 	await _frames(12)
 	var metal_lid: Node3D = metal.find_child("Lid", true, false) as Node3D
+	var catches: MeshInstance3D = metal.find_child("LatchCatches", true, false) as MeshInstance3D
+	_check(catches != null and catches.get_parent() == metal_lid,
+		"The two latch catches move with the metal lid")
 	var metal_closed: Quaternion = metal_lid.quaternion
 	var latches: Array[Node] = metal.find_children("PickArea", "Area3D", true, false)
 	_aim(camera, (latches[0] as Area3D).global_position)
@@ -148,6 +153,10 @@ func _run() -> void:
 	await _frames(130)
 	_check(trunk_lid.quaternion.is_equal_approx(trunk_closed), "Entering the code keeps the trunk lid shut")
 	await _exercise_lid_grip(interaction, camera, trunk, trunk_lid, trunk_closed)
+	_move_lid(interaction, camera, trunk, 0.5)
+	await _frames(4)
+	_check(trunk_lid.quaternion.is_equal_approx(trunk_closed) and (dials[0] as Area3D).get_collision_layer_value(4),
+		"Closing the trunk restores its combination lock")
 	trunk.queue_free()
 	await _frames(3)
 
@@ -181,12 +190,12 @@ func _run() -> void:
 		if bag_name == "PinkBag":
 			_check(_zipper_pose_relative_to(pull, bag).is_equal_approx(bag_released_pose),
 				"The duck bag's zipper stays on the body seam with the lid fully open")
+			_check(absf(bag.to_local(lock.slider.global_position).y - (route_end.y - 0.0105)) < 0.002,
+				"The duck bag slider stays seated on the lower zipper tape")
 		else:
-			var slider: Node3D = (pull.owner as BaggageLock).slider
-			# The rear duffel flap's zipper tape runs along its inner edge at this endpoint.
-			var tape_end: Vector3 = Vector3(-0.248, 0.069, -0.17)
-			_check(bag_lid.to_local(slider.global_position).distance_to(tape_end) < 0.01,
-				"The duffel zipper stays within 1 cm of the rear flap's tape when opened")
+			var tape_end: Vector3 = Vector3(-0.2483, 0.067, -0.159)
+			_check(bag_lid.to_local(lock.slider.global_position).distance_to(tape_end) < 0.002,
+				"The duffel slider stays seated on the rear flap's zipper tape")
 		_move_lid(interaction, camera, bag, 0.5)
 		await _frames(35)
 		_check(pull.global_transform.is_equal_approx(pull_start) and pull.get_collision_layer_value(4),

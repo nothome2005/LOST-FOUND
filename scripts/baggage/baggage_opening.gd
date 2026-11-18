@@ -50,7 +50,7 @@ func get_prompt() -> String:
 		return "Замки закрываются"
 	if _at_workbench:
 		if _unlocked:
-			return get_grip_prompt()
+			return "Наведитесь на край крышки"
 		return "ЛКМ по замку  ·  E взять"
 	return "E  ·  Взять"
 
@@ -63,10 +63,10 @@ func can_grab_lid(target: Area3D) -> bool:
 ## Describes the action available at the lid edge.
 func get_grip_prompt() -> String:
 	if _lid_progress == 0.0:
-		return "Крышка  ·  Удерживайте ЛКМ и потяните вверх"
+		return "Удерживайте ЛКМ и потяните вверх"
 	if _lid_progress == 1.0:
-		return "Крышка  ·  Удерживайте ЛКМ и потяните вниз"
-	return "Крышка  ·  Удерживайте ЛКМ и потяните"
+		return "Удерживайте ЛКМ и потяните вниз"
+	return "Удерживайте ЛКМ и потяните вверх или вниз"
 
 
 ## Attaches the mouse to the lid without moving it.

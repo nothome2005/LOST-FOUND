@@ -1,0 +1,13 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+
+Initial player position facing +X wall: (1.5, -0.003711, 3.2)
+Frame 0: Player pos: (1.505, -0.003711, 3.2), Anchor local: (0.42, -0.55, -0.95), Z: -0.950
+Frame 20: Player pos: (2.396666, -0.003711, 3.2), Anchor local: (0.118535, -0.155225, -0.268115), Z: -0.268
+Frame 40: Player pos: (2.453332, -0.003711, 3.2), Anchor local: (0.093311, -0.122192, -0.21106), Z: -0.211
+Frame 60: Player pos: (2.453332, -0.003711, 3.2), Anchor local: (0.093311, -0.122192, -0.21106), Z: -0.211
+Frame 79: Player pos: (2.453332, -0.003711, 3.2), Anchor local: (0.093311, -0.122192, -0.21106), Z: -0.211
+After walking backward, Player pos: (-0.861667, -0.003711, 3.2), Anchor local: (0.42, -0.55, -0.95), Z: -0.950
+Backed away check: true
+Max X reached: 2.453 (Wall is at 3.81, Player capsule radius 0.28)
+Behind player frames: 0
+WALL WALK TEST: PASS

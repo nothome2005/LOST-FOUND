@@ -20,7 +20,6 @@ def _toggle(root, dark, metal, highlight):
     box("MountingPlate", (0, .008, -.023), (.056, .019, .045), dark, root, .004)
     for x in (-.018, .018):
         cylinder("Rivet", (x, .021, -.036), .004, .005, highlight, root, sides=8, axis="Y")
-    box("Catch", (0, .008, .017), (.040, .019, .021), metal, root, .004)
     lever = empty("Lever", (0, .022, -.035), root)
     cylinder("HingePin", (0, 0, 0), .006, .053, highlight, lever, sides=10, axis="X")
     box("ToggleLever", (0, .007, .019), (.037, .012, .046), metal, lever, .005)
