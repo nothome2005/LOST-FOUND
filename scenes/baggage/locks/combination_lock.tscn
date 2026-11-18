@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/3d/locks/combination_lock/combination_lock.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
+size = Vector3(0.03, 0.04, 0.037)
+
+[node name="CombinationLock" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Dial01Area" type="Area3D" parent="."]
+position = Vector3(-0.033, 0, -0.037)
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial01Area"]
+shape = SubResource("BoxShape3D_pick")
+
+[node name="Dial02Area" type="Area3D" parent="."]
+position = Vector3(0, 0, -0.037)
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial02Area"]
+shape = SubResource("BoxShape3D_pick")
+
+[node name="Dial03Area" type="Area3D" parent="."]
+position = Vector3(0.033, 0, -0.037)
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial03Area"]
+shape = SubResource("BoxShape3D_pick")

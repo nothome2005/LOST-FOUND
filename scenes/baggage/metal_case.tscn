@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/3d/baggage/metal_case/metal_case.glb" id="1_model"]
+[ext_resource type="PackedScene" path="res://scenes/baggage/locks/toggle_latch.tscn" id="2_lock"]
+
+[node name="MetalCase" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="ToggleLatch" parent="Model/LockMountLeft" instance=ExtResource("2_lock")]
+
+[node name="ToggleLatch" parent="Model/LockMountRight" instance=ExtResource("2_lock")]
+
+[editable path="Model"]

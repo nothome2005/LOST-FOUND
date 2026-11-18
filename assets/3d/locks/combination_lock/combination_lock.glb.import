@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bkouorftpgdf4"
-path="res://.godot/imported/spinner_suitcase_color_02.glb-b373dd41e4de7489452a13d3209e41d6.scn"
+uid="uid://78wyvct5clvg"
+path="res://.godot/imported/combination_lock.glb-55795350274efe7c1f7877d6adb3055b.scn"
 
 [deps]
 
-source_file="res://assets/3d/baggage/spinner_suitcase/spinner_suitcase_color_02.glb"
-dest_files=["res://.godot/imported/spinner_suitcase_color_02.glb-b373dd41e4de7489452a13d3209e41d6.scn"]
+source_file="res://assets/3d/locks/combination_lock/combination_lock.glb"
+dest_files=["res://.godot/imported/combination_lock.glb-55795350274efe7c1f7877d6adb3055b.scn"]
 
 [params]
 

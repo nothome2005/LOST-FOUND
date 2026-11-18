@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/3d/baggage/duck_bag/duck_bag.glb" id="1_model"]
+[ext_resource type="PackedScene" path="res://scenes/baggage/locks/zipper_pull.tscn" id="2_lock"]
+
+[node name="DuckBag" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="ZipperPull" parent="Model/LockMount" instance=ExtResource("2_lock")]
+
+[editable path="Model"]

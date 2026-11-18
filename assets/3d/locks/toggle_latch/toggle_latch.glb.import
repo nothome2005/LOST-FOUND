@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dmhxafkqccbdm"
-path="res://.godot/imported/travel_duffel_color_03.glb-add12e270132d10215015a263846e623.scn"
+uid="uid://b27q8a7n24l7n"
+path="res://.godot/imported/toggle_latch.glb-322d45b6c0f8a4b709d285d5892d0092.scn"
 
 [deps]
 
-source_file="res://assets/3d/baggage/travel_duffel/travel_duffel_color_03.glb"
-dest_files=["res://.godot/imported/travel_duffel_color_03.glb-add12e270132d10215015a263846e623.scn"]
+source_file="res://assets/3d/locks/toggle_latch/toggle_latch.glb"
+dest_files=["res://.godot/imported/toggle_latch.glb-322d45b6c0f8a4b709d285d5892d0092.scn"]
 
 [params]
 

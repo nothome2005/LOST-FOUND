@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b15plwb3kv4fl"
-path="res://.godot/imported/leather_trunk_color_04.glb-6f225ac2bbf49a18f8ca7bb1b4b451f0.scn"
+uid="uid://dtyax8fporyab"
+path="res://.godot/imported/zipper_pull.glb-00e8a86133efced2cc007ef862de72e6.scn"
 
 [deps]
 
-source_file="res://assets/3d/baggage/leather_trunk/leather_trunk_color_04.glb"
-dest_files=["res://.godot/imported/leather_trunk_color_04.glb-6f225ac2bbf49a18f8ca7bb1b4b451f0.scn"]
+source_file="res://assets/3d/locks/zipper_pull/zipper_pull.glb"
+dest_files=["res://.godot/imported/zipper_pull.glb-00e8a86133efced2cc007ef862de72e6.scn"]
 
 [params]
 
