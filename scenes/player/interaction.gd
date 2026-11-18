@@ -5,6 +5,8 @@ signal context_changed(item_name: String, action: String, carrying: bool)
 @export var carry_anchor: Marker3D
 @export var carry_clearance: ShapeCast3D
 
+@onready var _carry_origin: Vector3 = carry_clearance.position
+
 var held_item: RigidBody3D
 var _target: RigidBody3D
 var _placement: Transform3D
@@ -35,9 +37,7 @@ func _update_context() -> void:
 	var item_name: String = ""
 	var action: String = ""
 	if held_item != null:
-		carry_clearance.force_shapecast_update()
-		var fraction: float = carry_clearance.get_closest_collision_safe_fraction()
-		carry_anchor.position = carry_clearance.target_position * fraction
+		_update_carry_position()
 		item_name = held_item.display_name
 		_can_place = false
 		if is_colliding() and get_collision_normal().dot(Vector3.UP) > 0.7:
@@ -52,3 +52,22 @@ func _update_context() -> void:
 	if context != _last_context:
 		_last_context = context
 		context_changed.emit(item_name, action, held_item != null)
+
+func _update_carry_position() -> void:
+	carry_clearance.position = _carry_origin
+	var target: Vector3 = carry_clearance.target_position
+	carry_clearance.target_position = Vector3.ZERO
+	var sphere: SphereShape3D = carry_clearance.shape
+	for attempt: int in range(3):
+		carry_clearance.force_shapecast_update()
+		if not carry_clearance.is_colliding():
+			break
+		for index: int in range(carry_clearance.get_collision_count()):
+			var normal: Vector3 = carry_clearance.get_collision_normal(index)
+			var point: Vector3 = carry_clearance.get_collision_point(index)
+			var distance: float = (carry_clearance.global_position - point).dot(normal)
+			carry_clearance.global_position += normal * maxf(0.0, sphere.radius + 0.03 - distance)
+	carry_clearance.target_position = target
+	carry_clearance.force_shapecast_update()
+	var fraction: float = carry_clearance.get_closest_collision_safe_fraction()
+	carry_anchor.position = carry_clearance.position - _carry_origin + carry_clearance.target_position * fraction

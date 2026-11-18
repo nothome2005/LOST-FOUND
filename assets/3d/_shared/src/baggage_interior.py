@@ -19,19 +19,17 @@ def _seam(name, parent, a, b, ink):
 
 def _pocket(parent, x, y, z, w, d, body, rim, *, inside_lid=False):
     sign = -1 if inside_lid else 1
-    pocket = rings("PocketPanel",
-                   [(0, w, d, .018), (.012, w - .012, d - .010, .016)],
-                   body, (x, y, z), parent, direction=sign)
+    rings("PocketPanel", [(0, w, d, .018), (.012, w - .012, d - .010, .016)],
+          body, (x, y, z), parent, direction=sign)
     front = y + d * .30
     tube("PocketBinding", [(x - w * .447, front - .006, z + sign * .010),
                            (x - w * .37, front, z + sign * .013),
                            (x + w * .37, front, z + sign * .013),
                            (x + w * .447, front - .006, z + sign * .010)],
          .0026, rim, parent)
-    return pocket
 
 
-def _duck(interior, lid, w, d, h, lining, trim):
+def _duck(interior, lid, w, d, h):
     quilt = material("Dusty rose padding", "A97084")
     seam = material("Pink lining thread", "DF9EAE")
     powder = material("Pink pocket binding", "D6A1AD")
@@ -50,7 +48,7 @@ def _duck(interior, lid, w, d, h, lining, trim):
     return lip
 
 
-def _duffel(interior, lid, front, w, d, h, lining, trim):
+def _duffel(interior, lid, front, w, d, h, lining):
     canvas = material("Canvas lining", "668477")
     seams = material("Sage lining thread", "9BAE94")
     _pad("CanvasFloor", interior, 0, 0, .002, w * .76, d * .65, canvas, .009)
@@ -67,7 +65,7 @@ def _duffel(interior, lid, front, w, d, h, lining, trim):
         _pocket(cover, 0, y, h - .015, w * .67, d * .28, canvas, seams, inside_lid=True)
 
 
-def _metal(interior, lid, w, d, h, lining, trim):
+def _metal(interior, lid, w, d, h):
     foam = material("Cut foam", "364552", .98)
     rails = material("Foam bevels", "52616D", .98)
     for y in (-d * .205, d * .205):
@@ -89,8 +87,6 @@ def _quilt(parent, center, width, depth, z, mat):
     half_w, half_d = width / 2, depth / 2
     for step in (-3, -2, -1, 0, 1, 2, 3):
         m = step * .25
-        spread = 1 - abs(m)
-        x0, x1 = -(spread + m) * half_w + half_w * m, (spread + m) * half_w + half_w * m
         if m < 0:
             x0, x1 = -half_w, half_w * (1 + 2 * m)
         else:
@@ -100,7 +96,7 @@ def _quilt(parent, center, width, depth, z, mat):
         _seam("QuiltStitch", parent, (-x0, center + v0, z), (-x1, center + v1, z), mat)
 
 
-def _trunk(interior, lid, w, d, h, lining, trim):
+def _trunk(interior, lid, w, d, h, trim):
     wool = material("Warm trunk felt", "9D805E")
     thread = material("Golden trunk thread", "BF9B70")
     brass = material("Brass lining fasteners", "CFA46C", .45, .52)
@@ -188,21 +184,21 @@ def _support_arms(interior, kind, w, d, base, hinge, keys, trim):
 
 def build_interior_and_open(kind, interior, hinge, lid, front, w, d, base, h, lining, trim):
     if kind == "duck_bag":
-        lip = _duck(interior, lid, w, d, h, lining, trim)
+        lip = _duck(interior, lid, w, d, h)
         _rotations(hinge, [(1, (0, 0, 0)), (7, (12, 1, 0)), (15, (97, -2, 2)),
                            (23, (133, 2, -2)), (30, (124, 0, 0))])
         _rotations(lip, [(1, (0, 0, 0)), (12, (-21, 0, 0)), (23, (12, 0, 0)), (30, (-9, 0, 0))])
         _as_open_clip(hinge, lip)
         return 30
     if kind == "travel_duffel":
-        _duffel(interior, lid, front, w, d, h, lining, trim)
+        _duffel(interior, lid, front, w, d, h, lining)
         _rotations(hinge, [(1, (0, 0, 0)), (13, (8, 0, 0)), (30, (116, 0, 0)), (43, (126, 0, 0))])
         _rotations(front, [(1, (0, 0, 0)), (10, (-36, 0, 0)), (24, (-121, 0, 0)),
                            (34, (-128, 0, 0)), (43, (-117, 0, 0))])
         _as_open_clip(hinge, front)
         return 43
     if kind == "metal_case":
-        _metal(interior, lid, w, d, h, lining, trim)
+        _metal(interior, lid, w, d, h)
         keys = [(1, (0, 0, 0)), (7, (9, 0, 0)), (12, (9, 0, 0)),
                 (28, (102, 0, 0)), (36, (98, 0, 0))]
         _rotations(hinge, keys)
@@ -210,7 +206,7 @@ def build_interior_and_open(kind, interior, hinge, lid, front, w, d, base, h, li
         _as_open_clip(hinge, *arms)
         return 36
     if kind == "leather_trunk":
-        _trunk(interior, lid, w, d, h, lining, trim)
+        _trunk(interior, lid, w, d, h, trim)
         keys = [(1, (0, 0, 0)), (12, (5, 0, 0)), (25, (33, 0, 0)),
                 (41, (88, 0, 0)), (47, (101, 0, 0)), (55, (96, 0, 0))]
         _rotations(hinge, keys)

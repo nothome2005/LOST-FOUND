@@ -60,7 +60,12 @@ func _run() -> void:
 	await _capture("06_luggage_pile")
 	await _press("pause")
 	await _capture("07_pause")
-	world.call("set_paused", false)
+	await _press("ui_accept")
+	if paused:
+		printerr("FAIL: Resume button did not unpause the game")
+		quit(1)
+		return
+	print("PASS: focused Resume button restores gameplay")
 	root.size = Vector2i(960, 600)
 	await _wait_frames(10)
 	await _capture("08_small_window")
