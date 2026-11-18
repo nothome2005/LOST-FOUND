@@ -220,7 +220,7 @@ def build_concrete():
     crack = math(g, "crack", OP_MUL, crack_line, crack_break, default_b=0.5)
 
     pores_src = fbm(g, "pores_src", 18, 420, 420, iterations=2, persistence=0.55)
-    pores = remap(g, "pores", pores_src, 0.67, 0.77, 0.0, 0.3)
+    pores = remap(g, "pores", pores_src, 0.69, 0.79, 0.0, 0.2)
 
     scuff_src = scratches(g, "scuff_src", 19)
     scuffs = remap(g, "scuffs", scuff_src, 0.04, 0.13, 0.0, 0.3)
@@ -229,10 +229,10 @@ def build_concrete():
     drag = remap(g, "drag", drag_src, 0.66, 0.74, 0.0, 0.3)
 
     stain_src = fbm(g, "stain_src", 21, 4.5, 4.5, iterations=5, persistence=0.6)
-    stain = remap(g, "stain", stain_src, 0.60, 0.70, 0.0, 0.45)
+    stain = remap(g, "stain", stain_src, 0.62, 0.72, 0.0, 0.3)
 
     oil_src = perlin(g, "oil_src", 22, 2.2, 2.2, iterations=4, persistence=0.6)
-    oil = remap(g, "oil", oil_src, 0.475, 0.55, 0.0, 0.55)
+    oil = remap(g, "oil", oil_src, 0.49, 0.57, 0.0, 0.38)
 
     # Shared tonal field drives albedo and the roughness base.
     tone_w = math(g, "tone_w", OP_MUL, tone, default_b=0.45)
@@ -244,24 +244,24 @@ def build_concrete():
 
     # Albedo layers.
     albedo = colorize(g, "albedo_base", [
-        (0.0, "#4c463e"),
-        (0.5, "#6a6358"),
-        (1.0, "#918878"),
+        (0.0, "#5b5a55"),
+        (0.5, "#787771"),
+        (1.0, "#9b9a93"),
     ])
     g.link(tone_norm, 0, albedo, 0)
 
     specks = uniform(g, "specks", "#938b7c")
     albedo = blend(g, "albedo_specks", BLEND_SCREEN, albedo, specks, aggregate)
 
-    drag_col = colorize(g, "drag_col", [(0.0, "#8a8275"), (1.0, "#6f6960")])
+    drag_col = colorize(g, "drag_col", [(0.0, "#8b8a83"), (1.0, "#706f69")])
     g.link(drag, 0, drag_col, 0)
     albedo = blend(g, "albedo_drag", BLEND_MULTIPLY, albedo, drag_col, drag)
 
-    stain_col = colorize(g, "stain_col", [(0.0, "#5a5247"), (1.0, "#39332b")])
+    stain_col = colorize(g, "stain_col", [(0.0, "#5d5c55"), (1.0, "#3d3c37")])
     g.link(stain, 0, stain_col, 0)
     albedo = blend(g, "albedo_stain", BLEND_NORMAL, albedo, stain_col, stain)
 
-    oil_col = colorize(g, "oil_col", [(0.0, "#4a443c"), (1.0, "#2e2a25")])
+    oil_col = colorize(g, "oil_col", [(0.0, "#4d4c46"), (1.0, "#31302c")])
     g.link(oil, 0, oil_col, 0)
     albedo = blend(g, "albedo_oil", BLEND_NORMAL, albedo, oil_col, oil)
 
@@ -269,7 +269,7 @@ def build_concrete():
     g.link(crack, 0, crack_col, 0)
     albedo = blend(g, "albedo_crack", BLEND_NORMAL, albedo, crack_col, crack)
 
-    pore_col = colorize(g, "pore_col", [(0.0, "#4a443c"), (1.0, "#37322c")])
+    pore_col = colorize(g, "pore_col", [(0.0, "#565550"), (1.0, "#41403b")])
     g.link(pores, 0, pore_col, 0)
     albedo = blend(g, "albedo_pores", BLEND_NORMAL, albedo, pore_col, pores)
 

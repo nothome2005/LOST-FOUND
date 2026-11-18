@@ -44,8 +44,10 @@ func _run() -> void:
 	_check(yard.get_node_or_null("HangarExterior/RollingDoor") != null, "Rolling door is placed on the front gable")
 	_check(yard.get_node_or_null("Background/AirlinerA") != null, "Background airfield is present")
 	_check(_ray(world, Vector3(10, 3, 10), Vector3(10, -1, 10)).get("collider") != null, "Yard ground has collision")
-	var fence_hit: Dictionary = _ray(world, Vector3(26, 1.2, 10.5), Vector3(31, 1.2, 10.5))
+	var fence_hit: Dictionary = _ray(world, Vector3(26, 1.2, 20.0), Vector3(31, 1.2, 20.0))
 	_check(fence_hit.get("collider") != null, "East fence blocks the compound boundary")
+	var gate_hit: Dictionary = _ray(world, Vector3(26, 1.2, 10.5), Vector3(31, 1.2, 10.5))
+	_check(gate_hit.is_empty(), "The east gate is open for the landing crew")
 
 	await _shot(Vector3(34, 16, 26), Vector3(8, 2, 10), "yard_overview")
 	await _shot(Vector3(5.3, 1.7, 4.0), Vector3(14, 1.0, 9.5), "yard_exit")

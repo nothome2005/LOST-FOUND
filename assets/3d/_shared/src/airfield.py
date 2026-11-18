@@ -2,6 +2,7 @@
 
 import math
 
+from airliner_model import build_airliner
 from modeling import box, cylinder, empty, material, mesh, panel, rings, sphere, tube
 
 
@@ -28,6 +29,13 @@ def _colors():
         "wood": "9a7648",
         "wood_dark": "6d5332",
         "green": "4d6040",
+        "door_paint": "4d7068",
+        "gas_body": "8b9092",
+        "brass": "a98a45",
+        "scale_white": "dedbd0",
+        "scale_slat": "c8a867",
+        "screen": "2f4b40",
+        "lamp_red": "e0462a",
     }
 
 
@@ -48,9 +56,18 @@ def _chainlink_fence(root, m):
         cylinder("Post", (x, 0, 1.10), .045, 2.20, m["galvanized"], root, sides=10)
         cylinder("PostCap", (x, 0, 2.225), .054, .055, m["galvanized"], root, sides=10)
         box("BasePlate", (x, 0, .012), (.17, .17, .024), m["concrete_dark"], root, .004)
+        for side in (-1, 1):
+            tube("BarbArm", [(x, 0, 2.19), (x, side * .24, 2.40)],
+                 .014, m["galvanized"], root, sides=6)
     tube("TopRail", [(-1.5, 0, 2.09), (1.5, 0, 2.09)], .026, m["galvanized"], root, sides=8)
     tube("BottomWire", [(-1.5, 0, .13), (1.5, 0, .13)], .011, m["galvanized"], root, sides=6)
     _uv_plane("ChainMesh", 2.97, 1.96, m["chain"], root, pos=(0, 0, .10))
+    for y, z in ((-.24, 2.40), (0, 2.50), (.24, 2.40)):
+        tube("BarbWire", [(-1.5, y, z), (1.5, y, z)], .005, m["galvanized"], root, sides=4)
+        for i in range(9):
+            x = -1.36 + i * .34
+            box("Barb", (x, y, z), (.030, .003, .030), m["galvanized"], root, 0,
+                rotation=(0, math.radians(38), math.radians(20)))
 
 
 def _chainlink_gate(root, m):
@@ -111,38 +128,7 @@ def _floodlight_mast(root, m):
 
 
 def _airliner(root, m):
-    cylinder("Fuselage", (0, 0, 2.55), 1.88, 31.0, m["skin"], root, axis="X", sides=16)
-    cylinder("NoseCone", (16.6, 0, 2.55), 1.88, 2.2, m["skin"], root, axis="X",
-             sides=16, upper=.62)
-    cylinder("TailCone", (-16.4, 0, 2.55), .35, 3.2, m["skin"], root, axis="X",
-             sides=16, upper=1.88)
-    box("BellyStripe", (0, 0, 1.05), (30.5, 3.15, .60), m["livery"], root, .01)
-    for side in (-1, 1):
-        box("WindowBand", (-.5, side * 1.845, 2.98), (23.0, .035, .20), m["glass"], root, 0)
-        box("CheatLine", (-.5, side * 1.93, 1.55), (27.0, .03, .28), m["livery"], root, 0)
-    for side in (-1, 1):
-        wing = empty("Wing", (-1.2, side * 4.4, 2.12), root)
-        wing.rotation_euler.x = side * math.radians(3)
-        wing.rotation_euler.z = side * math.radians(17)
-        box("WingPanel", (0, 0, 0), (7.4, 8.4, .30), m["skin"], wing, .01)
-        box("Winglet", (0, side * 4.2, .55), (2.2, .12, 1.4), m["livery"], wing, .006,
-            rotation=(0, 0, math.radians(8)))
-        engine = empty("Engine", (2.2, side * 4.4, -.42), wing)
-        cylinder("Nacelle", (0, 0, 0), .78, 3.4, m["skin"], engine, axis="X", sides=12)
-        cylinder("Intake", (1.72, 0, 0), .70, .18, m["dark"], engine, axis="X", sides=12)
-        cylinder("Exhaust", (-1.72, 0, 0), .60, .12, m["steel_dark"], engine, axis="X", sides=10)
-        box("Pylon", (.2, 0, .68), (2.2, .22, .95), m["skin"], engine, .01)
-    box("Fin", (-14.2, 0, 4.65), (3.4, .28, 4.6), m["livery"], root, .008,
-        rotation=(0, math.radians(-12), 0))
-    box("Stabilizer", (-14.3, 0, 2.95), (2.6, 7.0, .24), m["skin"], root, .008,
-        rotation=(0, 0, math.radians(9)))
-    for x in (-14.2, -13.8):
-        box("FinFlash", (x, 0, 5.9), (.06, .30, 1.2), m["white"], root, 0)
-    for x in (-8.5, 6.8):
-        for side in (-1, 1):
-            cylinder("GearLeg", (x, side * 1.25, 1.05), .09, .9, m["steel_dark"], root, sides=8)
-            cylinder("GearWheel", (x, side * 1.38, .45), .45, .24, m["rubber"], root,
-                     axis="Y", sides=12)
+    build_airliner(root, m)
 
 
 def _control_tower(root, m):
@@ -224,21 +210,70 @@ def _wooden_bench(root, m):
     box("SeatRail", (0, 0, .40), (1.60, .46, .05), m["wood_dark"], root, .004)
 
 
+def _fan_duct(name, pos, outer_back, outer_front, inner_back, inner_front, depth, sides, mat, parent):
+    """Open-ended hollow duct along -Y with a closed lip at the mouth."""
+    def ring(y, r_out, r_in):
+        return ([(r_out * math.cos(k * math.tau / sides), y, r_out * math.sin(k * math.tau / sides))
+                 for k in range(sides)]
+                + [(r_in * math.cos(k * math.tau / sides), y, r_in * math.sin(k * math.tau / sides))
+                   for k in range(sides)])
+    vertices = ring(-depth, outer_front, inner_front) + ring(0.0, outer_back, inner_back)
+    faces = []
+    for k in range(sides):
+        m = (k + 1) % sides
+        f_out, f_in, b_out, b_in = k, sides + k, 2 * sides + k, 3 * sides + k
+        g_out, g_in, e_out, e_in = m, sides + m, 2 * sides + m, 3 * sides + m
+        faces.append((f_out, g_out, e_out, b_out))
+        faces.append((g_in, f_in, b_in, e_in))
+        faces.append((f_out, g_out, g_in, f_in))
+        faces.append((b_in, e_in, e_out, b_out))
+    return mesh(name, vertices, faces, mat, pos, parent)
+
+
 def _hangar_vent_fan(root, m):
-    box("FanBack", (0, .04, 0), (1.24, .08, 1.24), m["galvanized"], root, .012)
-    cylinder("FanRing", (0, -.02, 0), .58, .10, m["steel_dark"], root, axis="Y", sides=20)
-    cylinder("FanRecess", (0, -.055, 0), .52, .03, m["dark"], root, axis="Y", sides=20)
-    cylinder("FanHub", (0, -.085, 0), .12, .07, m["galvanized"], root, axis="Y", sides=12)
+    # Wall-mounted axial fan: the wall plane is XZ, -Y is outdoors.
+    box("FanFlange", (0, -.022, 0), (1.30, .055, 1.30), m["steel_dark"], root, .018)
+    for x in (-.555, .555):
+        for z in (-.555, .555):
+            cylinder("FanBolt", (x, -.058, z), .024, .032, m["galvanized"], root,
+                     axis="Y", sides=8)
+    _fan_duct("FanShroud", (0, 0, 0), .575, .588, .548, .560, .195, 28,
+              m["steel_dark"], root)
+    _fan_duct("FanLip", (0, -.176, 0), .596, .592, .572, .566, .034, 28,
+              m["galvanized"], root)
+    cylinder("FanBack", (0, -.052, 0), .536, .014, m["dark"], root,
+             axis="Y", sides=28)
+    cylinder("FanHub", (0, -.108, 0), .128, .095, m["steel_dark"], root,
+             axis="Y", sides=20)
+    cylinder("FanNose", (0, -.168, 0), .020, .042, m["galvanized"], root,
+             axis="Y", sides=16, upper=.104)
     for i in range(5):
-        blade = empty("Blade", (0, -.09, 0), root)
+        blade = empty("Blade", (0, -.112, 0), root)
         blade.rotation_euler.y = i * math.tau / 5
-        box("BladePanel", (.25, 0, 0), (.34, .018, .13), m["galvanized"], blade, .004,
-            rotation=(0, math.radians(22), 0))
-    for z in (-.34, 0.0, .34):
-        box("GrilleBar", (0, -.135, z), (1.04, .022, .035), m["steel_dark"], root, .002)
-    box("GrilleCross", (0, -.138, 0), (.05, .022, 1.04), m["steel_dark"], root, .002)
-    for x in (-.56, .56):
-        box("Hinge", (x, -.02, -.62), (.11, .14, .16), m["steel_dark"], root, .004)
+        box("BladeInner", (.180, 0, 0), (.170, .012, .150), m["galvanized"], blade, .004,
+            rotation=(math.radians(36), 0, 0))
+        box("BladeOuter", (.385, 0, 0), (.220, .012, .136), m["galvanized"], blade, .004,
+            rotation=(math.radians(26), 0, 0))
+    for radius in (.200, .400, .585):
+        ring = [(radius * math.cos(k * math.tau / 32), -.218, radius * math.sin(k * math.tau / 32))
+                for k in range(32)]
+        tube("GuardRing", ring, .011, m["steel_dark"], root, sides=6, closed=True)
+    for angle in (0.0, math.pi / 3, math.tau / 3):
+        spoke = [(-.585 * math.cos(angle), -.223, -.585 * math.sin(angle)),
+                 (.585 * math.cos(angle), -.223, .585 * math.sin(angle))]
+        tube("GuardSpoke", spoke, .011, m["steel_dark"], root, sides=6)
+    cylinder("GuardCap", (0, -.225, 0), .052, .020, m["steel_dark"], root,
+             axis="Y", sides=12)
+    # Rain hood: a sloped canopy that sits on the flange top and sheds outward.
+    tilt = math.radians(12)
+    box("FanHood", (0, -.112, .672), (1.30, .260, .024), m["steel_dark"], root, .005,
+        rotation=(tilt, 0, 0))
+    box("FanHoodFascia", (0, -.236, .644), (1.30, .020, .058), m["steel_dark"], root, .004)
+    for x in (-.640, .640):
+        box("HoodCheek", (x, -.112, .652), (.020, .255, .052), m["steel_dark"], root, .004,
+            rotation=(tilt, 0, 0))
+    for x in (-.500, .500):
+        box("HoodStay", (x, -.040, .646), (.050, .070, .022), m["steel_dark"], root, .004)
 
 
 def _hangar_trim(root, m):
@@ -284,7 +319,7 @@ def _hangar_roof_ladder(root, m):
 
 
 def _hangar_rolling_door(root, m):
-    box("DoorLeaf", (0, .02, 2.10), (6.80, .07, 4.16), m["steel"], root, .006)
+    box("DoorLeaf", (0, .02, 2.10), (6.80, .07, 4.16), m["door_paint"], root, .006)
     for i in range(13):
         z = .18 + i * .315
         box("DoorRib", (0, -.035, z), (6.82, .035, .085), m["steel_dark"], root, .003)
@@ -303,6 +338,94 @@ def _hangar_rolling_door(root, m):
         rotation=(0, 0, math.radians(18)))
 
 
+def _baggage_scale(root, m):
+    box("BaseSkirt", (0, 0, .05), (1.30, .94, .10), m["steel_dark"], root, .008)
+    for x in (-.56, .56):
+        box("Foot", (x, 0, .035), (.20, .78, .07), m["rubber"], root, .004)
+    box("Housing", (0, 0, .60), (1.24, .82, .94), m["scale_white"], root, .02)
+    box("HousingSeam", (0, -.415, .60), (1.26, .02, .05), m["steel"], root, .002)
+    box("FrontFrame", (0, -.44, .40), (1.06, .09, .62), m["steel_dark"], root, .006)
+    for i in range(6):
+        x = -.45 + i * .18
+        box("FrontBar", (x, -.495, .40), (.045, .03, .54), m["steel_dark"], root, .002)
+    for i in range(5):
+        z = .18 + i * .11
+        box("FrontSlat", (0, -.492, z), (.94, .018, .065), m["scale_slat"], root, .002)
+    box("HazardPanel", (.628, .02, .58), (.02, .60, .46), m["dark"], root, 0)
+    for i in range(4):
+        box("HazardStripe", (.640, .02, .38 + i * .13), (.012, .58, .055), m["yellow"],
+            root, 0, rotation=(math.radians(-32), 0, 0))
+    console = empty("Console", (0, .02, 1.055), root)
+    console.rotation_euler.x = math.radians(20)
+    box("ConsoleDeck", (0, 0, 0), (1.24, .82, .11), m["scale_white"], console, .016)
+    box("ConsoleTrim", (0, 0, -.045), (1.26, .84, .06), m["steel"], console, .006)
+    box("DisplayBezel", (.24, -.20, .065), (.40, .28, .035), m["dark"], console, .004)
+    box("DisplayScreen", (.24, -.20, .086), (.32, .20, .01), m["screen"], console, 0)
+    box("DisplayBar", (.24, -.20, .094), (.22, .012, .012), m["green"], console, 0)
+    box("BrandPlate", (-.36, -.24, .062), (.30, .10, .012), m["brass"], console, 0)
+    box("GripRail", (0, -.455, .91), (1.10, .06, .06), m["galvanized"], root, .006)
+    for x in (-.56, .56):
+        box("Upright", (x, -.44, .95), (.08, .08, .30), m["galvanized"], root, .004)
+
+
+def _runway_guard(root, m):
+    for x in (-.86, .86):
+        box("Foot", (x, 0, .05), (.30, .40, .10), m["concrete_dark"], root, .008)
+        cylinder("Post", (x, 0, .52), .042, .90, m["galvanized"], root, sides=10)
+        cylinder("PostCap", (x, 0, .985), .054, .06, m["steel_dark"], root, sides=10)
+        tube("Brace", [(x, 0, .14), (x * .55, 0, .84)], .022, m["steel_dark"], root, sides=6)
+    box("CrossBar", (0, 0, .88), (1.72, .07, .07), m["galvanized"], root, .006)
+    box("HazardPlate", (0, -.012, .88), (1.20, .012, .10), m["yellow"], root, .002)
+    for x in (-.54, -.18, .18, .54):
+        cylinder("LampBase", (x, 0, .965), .055, .06, m["steel_dark"], root, sides=10)
+        sphere("Lamp", (x, 0, 1.03), (.15, .15, .17), m["lamp_red"], root, segments=10, belts=6)
+        cylinder("LampHood", (x, 0, 1.10), .10, .035, m["steel_dark"], root, sides=10)
+
+
+def _runway_edge_light(root, m):
+    box("Base", (0, 0, .10), (.24, .24, .20), m["concrete"], root, .006)
+    cylinder("Stem", (0, 0, .28), .035, .18, m["galvanized"], root, sides=8)
+    sphere("Lamp", (0, 0, .42), (.17, .17, .20), m["lamp_red"], root, segments=10, belts=6)
+    cylinder("LampCap", (0, 0, .53), .06, .05, m["steel_dark"], root, sides=8)
+
+
+def _gas_cylinder(root, m):
+    box("BaseRing", (0, 0, .05), (.46, .46, .10), m["steel_dark"], root, .012)
+    cylinder("Body", (0, 0, .55), .21, 1.00, m["gas_body"], root, sides=16)
+    sphere("Shoulder", (0, 0, 1.04), (.42, .42, .30), m["gas_body"], root, segments=16, belts=5)
+    cylinder("Neck", (0, 0, 1.18), .065, .12, m["steel"], root, sides=10)
+    box("Valve", (0, 0, 1.28), (.13, .13, .10), m["brass"], root, .006)
+    cylinder("ValveStem", (0, 0, 1.35), .022, .10, m["brass"], root, sides=6)
+    tube("GuardRing", [(math.cos(a * math.tau / 12) * .12,
+                        math.sin(a * math.tau / 12) * .12, 1.22)
+                       for a in range(12)], .018, m["steel_dark"], root, sides=5,
+         closed=True)
+    for z in (.28, .90):
+        cylinder("Band", (0, 0, z), .216, .035, m["steel"], root, sides=16)
+    box("Label", (0, -.202, .70), (.20, .02, .26), m["white"], root, .002)
+
+
+def _terminal_block(root, m):
+    box("Plinth", (0, 0, .12), (18.0, 8.0, .24), m["concrete_dark"], root, .01)
+    box("Body", (0, 0, 2.10), (17.6, 7.6, 3.9), m["wall_light"], root, .014)
+    box("PlinthBand", (0, 0, .55), (17.66, 7.66, .55), m["concrete"], root, .006)
+    for y in (-3.82, 3.82):
+        for x in (-8.0, -4.0, 0.0, 4.0, 8.0):
+            box("WallRib", (x, y, 2.1), (.16, .12, 3.9), m["steel"], root, .004)
+    for y in (-3.84, 3.84):
+        box("WindowBand", (0, y, 2.55), (16.4, .06, 1.10), m["glass"], root, .004)
+        for x in (-7.0, -3.5, 0.0, 3.5, 7.0):
+            box("WindowMullion", (x, y * 1.01, 2.55), (.09, .05, 1.16), m["white"], root, 0)
+    box("Parapet", (0, 0, 4.12), (17.9, 7.9, .35), m["steel"], root, .008)
+    box("RoofDeck", (0, 0, 3.94), (17.4, 7.4, .06), m["roof_grey"], root, .004)
+    for x in (-5.5, 5.5):
+        box("RoofUnit", (x, 0, 4.42), (2.6, 2.0, .62), m["galvanized"], root, .012)
+        cylinder("RoofFan", (x, 0, 4.78), .55, .10, m["steel_dark"], root, sides=14)
+    box("DoorCanopy", (0, -4.02, 2.55), (3.2, .55, .12), m["steel_dark"], root, .006)
+    box("Door", (0, -3.86, 1.55), (1.6, .08, 2.2), m["glass"], root, .008)
+    box("DoorFrame", (0, -3.90, 1.55), (1.76, .06, 2.32), m["steel"], root, .006)
+
+
 BUILDERS = {
     "chainlink_fence": _chainlink_fence,
     "chainlink_gate": _chainlink_gate,
@@ -311,6 +434,7 @@ BUILDERS = {
     "airliner": _airliner,
     "control_tower": _control_tower,
     "background_hangar": _background_hangar,
+    "terminal_block": _terminal_block,
     "taxiway_sign": _taxiway_sign,
     "wooden_bench": _wooden_bench,
     "hangar_vent_fan": _hangar_vent_fan,
@@ -318,6 +442,10 @@ BUILDERS = {
     "hangar_trim_mirror": _hangar_trim_mirror,
     "hangar_roof_ladder": _hangar_roof_ladder,
     "hangar_rolling_door": _hangar_rolling_door,
+    "baggage_scale": _baggage_scale,
+    "runway_guard": _runway_guard,
+    "runway_edge_light": _runway_edge_light,
+    "gas_cylinder": _gas_cylinder,
 }
 
 ROUGHNESS = {
@@ -325,16 +453,26 @@ ROUGHNESS = {
     "concrete": .9, "concrete_dark": .92, "rubber": .92, "dark": .7,
     "yellow": .55, "yellow_dark": .6, "white": .5, "blue": .6, "blue_dark": .6,
     "glass": .18, "skin": .35, "livery": .4, "wall_light": .55, "roof_grey": .6,
-    "wood": .78, "wood_dark": .82, "green": .65,
+    "wood": .78, "wood_dark": .82, "green": .65, "door_paint": .62,
+    "gas_body": .48, "brass": .38, "scale_white": .52, "scale_slat": .82,
+    "screen": .22, "lamp_red": .3,
 }
 METALLIC = {
     "steel": .65, "steel_dark": .6, "galvanized": .7, "chain": .6,
     "glass": .4, "skin": .25, "livery": .2, "yellow": .15,
+    "door_paint": .28, "gas_body": .62, "brass": .78, "scale_white": .05,
+    "screen": .1,
 }
 
 
 def build_airfield_model(root, kind):
     m = {}
     for key, hex_color in _colors().items():
+        if key == "lamp_red":
+            continue
         m[key] = material(key, hex_color, ROUGHNESS.get(key, .65), METALLIC.get(key, 0.0))
-    BUILDERS[kind](root, m)
+    m["lamp_red"] = material("lamp_red", _colors()["lamp_red"], .3, 0.0, emission=3.0)
+    variants = BUILDERS[kind](root, m) or {}
+    if kind == "gas_cylinder":
+        variants["red"] = (m["gas_body"], material("gas_body_red", "a63a2e", .48, .55))
+    return variants

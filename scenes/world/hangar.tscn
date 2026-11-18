@@ -885,10 +885,10 @@ omni_range = 5.2
 omni_attenuation = 1.15
 
 [node name="Sun" type="DirectionalLight3D" parent="Lighting" unique_id=1028045526]
-transform = Transform3D(0.27712092, -0.45219386, 0.84777635, 0, 0.88233286, 0.4706259, -0.96083504, -0.13042028, 0.24451289, 0, 0, 0)
-light_color = Color(1, 0.86, 0.7, 1)
-light_energy = 2.6
-light_volumetric_fog_energy = 1.4
+transform = Transform3D(-0.6337, 0, 0.7734, 0.2784, 0.9307, 0.2281, -0.72, 0.36, -0.59, 0, 0, 0)
+light_color = Color(1, 0.83, 0.65, 1)
+light_energy = 3.1
+light_volumetric_fog_energy = 1.6
 light_angular_distance = 0.5
 shadow_enabled = true
 shadow_bias = 0.06

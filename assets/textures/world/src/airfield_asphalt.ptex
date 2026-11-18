@@ -50,12 +50,12 @@
   },
   {
    "from": "cracks_cells",
-   "from_port": 0,
-   "to": "cracks_inv",
-   "to_port": 1
+   "from_port": 1,
+   "to": "cracks_edge",
+   "to_port": 0
   },
   {
-   "from": "cracks_inv",
+   "from": "cracks_edge",
    "from_port": 0,
    "to": "cracks_line_shift",
    "to_port": 0
@@ -742,11 +742,11 @@
     "stretch_x": 1,
     "stretch_y": 1
    },
-   "type": "voronoi2",
+   "type": "voronoi",
    "seed_int": 205
   },
   {
-   "name": "cracks_inv",
+   "name": "cracks_edge",
    "node_position": {
     "x": 2340,
     "y": 560
@@ -768,7 +768,7 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 0.975,
+    "default_in2": 0.978,
     "op": 1
    },
    "type": "math"
@@ -782,7 +782,7 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 39.999999999999964,
+    "default_in2": 45.45454545454542,
     "op": 2
    },
    "type": "math"
@@ -843,7 +843,7 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 0.4,
+    "default_in2": 0.28,
     "op": 1
    },
    "type": "math"
@@ -857,7 +857,7 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 4.545454545454546,
+    "default_in2": 5.555555555555555,
     "op": 2
    },
    "type": "math"

@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scenes/player/focus_highlight.gd" id="3_highlight"]
 [ext_resource type="Material" path="res://resources/materials/baggage/interaction_highlight.tres" id="4_highlight_material"]
 [ext_resource type="Script" path="res://scenes/player/aim_assist.gd" id="5_aim_assist"]
+[ext_resource type="Script" path="res://scenes/player/camera_shake.gd" id="6_camera_shake"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.28
@@ -24,7 +25,10 @@ script = ExtResource("1_player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("Capsule_player")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1557535393]
+[node name="ShakePivot" type="Node3D" parent="."]
+script = ExtResource("6_camera_shake")
+
+[node name="Camera3D" type="Camera3D" parent="ShakePivot" unique_id=1557535393]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 1.62, 0)
 current = true
@@ -32,7 +36,7 @@ fov = 78.0
 near = 0.04
 far = 2200.0
 
-[node name="Interaction" type="RayCast3D" parent="Camera3D" unique_id=1234503092 node_paths=PackedStringArray("carry_anchor", "carry_clearance", "lock_ray")]
+[node name="Interaction" type="RayCast3D" parent="ShakePivot/Camera3D" unique_id=1234503092 node_paths=PackedStringArray("carry_anchor", "carry_clearance", "lock_ray")]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -3.2)
 collision_mask = 35
@@ -41,17 +45,17 @@ carry_anchor = NodePath("../CarryAnchor")
 carry_clearance = NodePath("../CarryClearance")
 lock_ray = NodePath("../LockRay")
 
-[node name="LockRay" type="RayCast3D" parent="Camera3D" unique_id=917692507]
+[node name="LockRay" type="RayCast3D" parent="ShakePivot/Camera3D" unique_id=917692507]
 target_position = Vector3(0, 0, -3.2)
 collision_mask = 8
 collide_with_areas = true
 collide_with_bodies = false
 
-[node name="CarryAnchor" type="Marker3D" parent="Camera3D" unique_id=371718836]
+[node name="CarryAnchor" type="Marker3D" parent="ShakePivot/Camera3D" unique_id=371718836]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, -0.55, -0.95)
 
-[node name="CarryClearance" type="ShapeCast3D" parent="Camera3D" unique_id=611737812]
+[node name="CarryClearance" type="ShapeCast3D" parent="ShakePivot/Camera3D" unique_id=611737812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
 shape = SubResource("Sphere_carry")
 target_position = Vector3(0.42, -0.55, -0.95)
@@ -66,4 +70,4 @@ highlight_material = ExtResource("4_highlight_material")
 unique_name_in_owner = true
 script = ExtResource("5_aim_assist")
 
-[connection signal="focus_changed" from="Camera3D/Interaction" to="FocusHighlight" method="set_focus"]
+[connection signal="focus_changed" from="ShakePivot/Camera3D/Interaction" to="FocusHighlight" method="set_focus"]

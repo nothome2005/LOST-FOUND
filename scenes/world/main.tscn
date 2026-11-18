@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scenes/world/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/hangar.tscn" id="2_hangar"]
@@ -11,6 +11,10 @@
 [ext_resource type="PackedScene" path="res://scenes/items/metal_case.tscn" id="8_metal"]
 [ext_resource type="PackedScene" path="res://scenes/items/travel_duffel.tscn" id="9_duffel"]
 [ext_resource type="Material" path="res://resources/materials/world/warehouse_style.tres" id="15_style"]
+[ext_resource type="PackedScene" path="res://scenes/world/an225_mriya.tscn" id="16_aircraft"]
+[ext_resource type="Script" path="res://scenes/world/landing_sequence.gd" id="17_sequence"]
+[ext_resource type="AudioStream" path="res://assets/audio/aircraft_rumble.wav" id="18_rumble"]
+[ext_resource type="AudioStream" path="res://assets/audio/landing_thud.wav" id="19_thud"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -24,6 +28,12 @@ process_mode = 1
 
 [node name="Yard" parent="." instance=ExtResource("2_yard")]
 process_mode = 1
+
+[node name="Aircraft" parent="." instance=ExtResource("16_aircraft")]
+process_mode = 1
+visible = false
+position = Vector3(400, 0, 8)
+rotation = Vector3(0, 1.5707964, 0)
 
 [node name="WarehouseStyle" type="MeshInstance3D" parent="."]
 unique_name_in_owner = true
@@ -332,11 +342,40 @@ freeze = true
 collision_layer = 32
 collision_mask = 0
 
-[connection signal="context_changed" from="Player/Camera3D/Interaction" to="HUD" method="show_context"]
-[connection signal="focus_changed" from="Player/Camera3D/Interaction" to="HUD" method="show_focus_target"]
-[connection signal="inspection_cursor_changed" from="Player/Camera3D/Interaction" to="HUD" method="show_inspection_cursor"]
+[node name="LandingSequence" type="Node" parent="." node_paths=PackedStringArray("bag_root", "door", "aircraft", "shake", "rumble", "thud")]
+process_mode = 1
+script = ExtResource("17_sequence")
+bag_root = NodePath("../Baggage")
+door = NodePath("../Hangar/Architecture/Walls/RightFront")
+aircraft = NodePath("../Aircraft")
+shake = NodePath("../Player/ShakePivot")
+rumble = NodePath("../AircraftRumble")
+thud = NodePath("../LandingThud")
+lock_duration = 7.5
+
+[node name="UnlockTimer" type="Timer" parent="LandingSequence"]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="AircraftRumble" type="AudioStreamPlayer" parent="."]
+process_mode = 1
+stream = ExtResource("18_rumble")
+volume_db = -60.0
+
+[node name="LandingThud" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 8)
+stream = ExtResource("19_thud")
+volume_db = 3.0
+unit_size = 36.0
+max_distance = 500.0
+
+[connection signal="context_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_context"]
+[connection signal="focus_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_focus_target"]
+[connection signal="inspection_cursor_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_inspection_cursor"]
+[connection signal="item_picked_up" from="Player/ShakePivot/Camera3D/Interaction" to="LandingSequence" method="_on_item_picked_up"]
 [connection signal="inspection_changed" from="Player" to="HUD" method="show_inspection"]
 [connection signal="resume_requested" from="HUD" to="." method="_on_resume_requested"]
 [connection signal="quit_requested" from="HUD" to="." method="_on_quit_requested"]
+[connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 
 [editable path="Player"]

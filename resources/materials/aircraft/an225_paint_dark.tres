@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/aircraft/aircraft_paint_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/aircraft/aircraft_paint_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/aircraft/aircraft_paint_normal.png" id="4_normal"]
+
+[resource]
+resource_name = "an225_paint_dark"
+shader = ExtResource("1_shader")
+shader_parameter/albedo_texture = ExtResource("2_albedo")
+shader_parameter/orm_texture = ExtResource("3_orm")
+shader_parameter/normal_texture = ExtResource("4_normal")
+shader_parameter/tint = Color(0.1600, 0.1800, 0.2100, 1)
+shader_parameter/tile_scale = Vector2(0.450, 0.450)
+shader_parameter/macro_scale = Vector2(0.03, 0.03)
+shader_parameter/macro_strength = 0.160
+shader_parameter/macro_roughness = 0.060
+shader_parameter/normal_strength = 0.650
+shader_parameter/roughness_scale = 1.000
+shader_parameter/metallic_scale = 1.000
+shader_parameter/ao_strength = 0.800
+shader_parameter/triplanar_sharpness = 8.0
+shader_parameter/object_space = false

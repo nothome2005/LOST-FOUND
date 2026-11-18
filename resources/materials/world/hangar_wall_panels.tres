@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d0g6yr1msfyyr"]
+
+[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://b54ia36u715cm" path="res://assets/textures/world/hangar_wall_panels_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://d0hy5xur2w3r7" path="res://assets/textures/world/hangar_wall_panels_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" uid="uid://b8o30ib7o4kf2" path="res://assets/textures/world/hangar_wall_panels_normal.png" id="4_normal"]
+
+[resource]
+resource_name = "Grey wall panels"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/albedo_texture = ExtResource("2_albedo")
+shader_parameter/orm_texture = ExtResource("3_orm")
+shader_parameter/normal_texture = ExtResource("4_normal")
+shader_parameter/tint = Color(0.97, 1, 1, 1)
+shader_parameter/tile_scale = Vector2(0.55, 0.55)
+shader_parameter/macro_scale = Vector2(0.05, 0.05)
+shader_parameter/macro_strength = 0.22
+shader_parameter/macro_roughness = 0.09
+shader_parameter/normal_strength = 0.8
+shader_parameter/roughness_scale = 1.0
+shader_parameter/metallic_scale = 1.0
+shader_parameter/ao_strength = 0.85
+shader_parameter/triplanar_sharpness = 6.0
+shader_parameter/object_space = false

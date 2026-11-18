@@ -105,15 +105,15 @@ def colorize(g, name, stops):
     )
 
 
-def math(g, name, op, a=None, b=None, default_a=0.0, default_b=0.0):
+def math(g, name, op, a=None, b=None, default_a=0.0, default_b=0.0, a_port=0, b_port=0):
     node = g.node(
         name, "math",
         {"clamp": True, "default_in1": default_a, "default_in2": default_b, "op": op},
     )
     if a is not None:
-        g.link(a, 0, node, 0)
+        g.link(a, a_port, node, 0)
     if b is not None:
-        g.link(b, 0, node, 1)
+        g.link(b, b_port, node, 1)
     return node
 
 
@@ -177,7 +177,7 @@ def perlin(g, name, seed, scale_x, scale_y, iterations=4, persistence=0.55):
 
 def voronoi(g, name, seed, scale_x, scale_y):
     return g.node(
-        name, "voronoi2",
+        name, "voronoi",
         {"intensity": 0.7, "randomness": 0.9, "scale_x": scale_x, "scale_y": scale_y,
          "stretch_x": 1, "stretch_y": 1},
         seed=seed,
@@ -199,12 +199,13 @@ def scratches(g, name, seed, length=0.4, width=0.03):
     )
 
 
-def crack_field(g, name, seed, scale_x, scale_y, thin, coverage):
+def crack_field(g, name, seed, scale_x, scale_y, width, coverage):
+    # voronoi2 alpha holds the distance to the nearest cell border, so invert it to get lines.
     cells = voronoi(g, name + "_cells", seed, scale_x, scale_y)
-    inverted = math(g, name + "_inv", OP_SUB, None, cells, default_a=1.0)
-    line = remap(g, name + "_line", inverted, thin, 1.0)
+    edge = math(g, name + "_edge", OP_SUB, cells, default_a=1.0, a_port=1)
+    line = remap(g, name + "_line", edge, 1.0 - width, 1.0)
     breakup = remap(g, name + "_break", fbm(g, name + "_noise", seed + 1, 9, 8, iterations=3),
-                    0.40, 0.62)
+                    0.28, 0.46)
     return math(g, name, OP_MUL, line, breakup, default_b=coverage)
 
 
@@ -216,14 +217,14 @@ def build_apron():
     grain = fbm(g, "grain", 103, 90, 90, iterations=4)
     micro = fbm(g, "micro", 104, 260, 260, iterations=2, persistence=0.5)
     aggregate = remap(g, "aggregate", fbm(g, "aggregate_src", 105, 360, 360, iterations=2),
-                      0.62, 0.76, 0.0, 0.4)
+                      0.66, 0.78, 0.0, 0.22)
 
-    wide_cracks = crack_field(g, "wide_cracks", 106, 3, 3.5, 0.955, 0.9)
-    fine_cracks = crack_field(g, "fine_cracks", 107, 7, 8, 0.972, 0.45)
+    wide_cracks = crack_field(g, "wide_cracks", 106, 3, 3.5, 0.028, 1.0)
+    fine_cracks = crack_field(g, "fine_cracks", 107, 7, 8, 0.016, 0.65)
     crack = math(g, "cracks", OP_ADD, wide_cracks, fine_cracks)
 
     spall_src = fbm(g, "spall_src", 108, 26, 26, iterations=4, persistence=0.55)
-    spall = remap(g, "spall", spall_src, 0.64, 0.71, 0.0, 0.4)
+    spall = remap(g, "spall", spall_src, 0.70, 0.77, 0.0, 0.18)
     spall = math(g, "spall_masked", OP_MUL, spall,
                  remap(g, "spall_zone", wide_cracks, 0.0, 0.4, 0.25, 1.0), default_b=1.0)
 
@@ -231,44 +232,44 @@ def build_apron():
     drags = remap(g, "drags", drag_src, 0.03, 0.12, 0.0, 0.26)
 
     stain_src = fbm(g, "stain_src", 110, 3.2, 3.2, iterations=5, persistence=0.6)
-    stain = remap(g, "stain", stain_src, 0.58, 0.70, 0.0, 0.34)
+    stain = remap(g, "stain", stain_src, 0.66, 0.76, 0.0, 0.14)
 
     oil_src = perlin(g, "oil_src", 111, 1.8, 1.8, iterations=4, persistence=0.6)
-    oil = remap(g, "oil", oil_src, 0.475, 0.55, 0.0, 0.42)
+    oil = remap(g, "oil", oil_src, 0.52, 0.60, 0.0, 0.2)
 
     pores_src = fbm(g, "pores_src", 112, 420, 420, iterations=2, persistence=0.55)
-    pores = remap(g, "pores", pores_src, 0.67, 0.77, 0.0, 0.25)
+    pores = remap(g, "pores", pores_src, 0.74, 0.82, 0.0, 0.06)
 
-    tone_w = math(g, "tone_w", OP_MUL, tone, default_b=0.42)
-    patch_w = math(g, "patch_w", OP_MUL, patch, default_b=0.34)
-    grain_w = math(g, "grain_w", OP_MUL, grain, default_b=0.18)
+    tone_w = math(g, "tone_w", OP_MUL, tone, default_b=0.3)
+    patch_w = math(g, "patch_w", OP_MUL, patch, default_b=0.2)
+    grain_w = math(g, "grain_w", OP_MUL, grain, default_b=0.12)
     tone_sum = math(g, "tone_sum", OP_ADD, tone_w, patch_w)
     tone_sum = math(g, "tone_sum2", OP_ADD, tone_sum, grain_w)
     tone_norm = remap(g, "tone_norm", tone_sum, 0.33, 0.56)
 
     albedo = colorize(g, "albedo_base", [
-        (0.0, "#827a6c"),
-        (0.45, "#a0978a"),
-        (1.0, "#c1b7a4"),
+        (0.0, "#70716d"),
+        (0.45, "#8b8c87"),
+        (1.0, "#a9aaa4"),
     ])
     g.link(tone_norm, 0, albedo, 0)
 
-    specks = uniform(g, "specks", "#d2c9b6")
+    specks = uniform(g, "specks", "#c5bfb2")
     albedo = blend(g, "albedo_specks", BLEND_SCREEN, albedo, specks, aggregate)
 
     spall_col = colorize(g, "spall_col", [(0.0, "#736a5d"), (1.0, "#8e8474")])
     g.link(spall_src, 0, spall_col, 0)
     albedo = blend(g, "albedo_spall", BLEND_NORMAL, albedo, spall_col, spall)
 
-    stain_col = colorize(g, "stain_col", [(0.0, "#6f6657"), (1.0, "#4e463b")])
+    stain_col = colorize(g, "stain_col", [(0.0, "#6f6f67"), (1.0, "#585952")])
     g.link(stain, 0, stain_col, 0)
     albedo = blend(g, "albedo_stain", BLEND_NORMAL, albedo, stain_col, stain)
 
-    oil_col = colorize(g, "oil_col", [(0.0, "#5c554a"), (1.0, "#36312b")])
+    oil_col = colorize(g, "oil_col", [(0.0, "#64645d"), (1.0, "#4b4c46")])
     g.link(oil, 0, oil_col, 0)
     albedo = blend(g, "albedo_oil", BLEND_NORMAL, albedo, oil_col, oil)
 
-    crack_col = colorize(g, "crack_col", [(0.0, "#4a433a"), (1.0, "#2a2723")])
+    crack_col = colorize(g, "crack_col", [(0.0, "#44443c"), (1.0, "#292923")])
     g.link(crack, 0, crack_col, 0)
     albedo = blend(g, "albedo_crack", BLEND_NORMAL, albedo, crack_col, crack)
 
@@ -276,14 +277,14 @@ def build_apron():
     g.link(drags, 0, drag_col, 0)
     albedo = blend(g, "albedo_drags", BLEND_MULTIPLY, albedo, drag_col, drags)
 
-    pore_col = colorize(g, "pore_col", [(0.0, "#6c6458"), (1.0, "#4d463d")])
+    pore_col = colorize(g, "pore_col", [(0.0, "#756e62"), (1.0, "#5f584d")])
     g.link(pores, 0, pore_col, 0)
     albedo = blend(g, "albedo_pores", BLEND_NORMAL, albedo, pore_col, pores)
 
     scuff_col = uniform(g, "scuff_col", "#bcb2a0")
     albedo = blend(g, "albedo_scuffs", BLEND_SCREEN, albedo, scuff_col, drags)
 
-    roughness = remap(g, "rough_base", tone_norm, 0.0, 1.0, 0.74, 0.9)
+    roughness = remap(g, "rough_base", tone_norm, 0.0, 1.0, 0.7, 0.86)
     roughness = math(g, "rough_1", OP_SUB, roughness, math(g, "rough_oil", OP_MUL, oil, default_b=0.14))
     roughness = math(g, "rough_2", OP_SUB, roughness, math(g, "rough_drag", OP_MUL, drags, default_b=0.05))
     roughness = math(g, "rough_3", OP_ADD, roughness, math(g, "rough_crack", OP_MUL, crack, default_b=0.05))
@@ -294,12 +295,12 @@ def build_apron():
     height = math(g, "h_2", OP_ADD, height, math(g, "h_micro", OP_MUL, micro, default_b=0.015))
     height = math(g, "h_3", OP_ADD, height, math(g, "h_aggregate", OP_MUL, aggregate, default_b=0.02))
     height = math(g, "h_4", OP_ADD, height, default_b=0.35)
-    height = math(g, "h_5", OP_SUB, height, math(g, "h_crack", OP_MUL, crack, default_b=0.4))
+    height = math(g, "h_5", OP_SUB, height, math(g, "h_crack", OP_MUL, crack, default_b=0.42))
     height = math(g, "h_6", OP_SUB, height, math(g, "h_spall", OP_MUL, spall, default_b=0.1))
     height = math(g, "h_7", OP_SUB, height, math(g, "h_pores", OP_MUL, pores, default_b=0.06))
     normal = normal_map(g, "normal", height, 1.1)
 
-    occlusion = math(g, "ao_crack", OP_MUL, crack, default_b=0.2)
+    occlusion = math(g, "ao_crack", OP_MUL, crack, default_b=0.3)
     occlusion = math(g, "ao_all", OP_ADD, occlusion, math(g, "ao_pores", OP_MUL, pores, default_b=0.05))
     occlusion = math(g, "ao_all2", OP_ADD, occlusion, math(g, "ao_stain", OP_MUL, stain, default_b=0.05))
     occlusion = math(g, "occlusion", OP_SUB, None, occlusion, default_a=1.0)
@@ -324,7 +325,7 @@ def build_asphalt():
     chips = remap(g, "chips", fbm(g, "chips_src", 204, 180, 180, iterations=3),
                   0.66, 0.75, 0.0, 0.3)
 
-    crack = crack_field(g, "cracks", 205, 5, 6, 0.975, 0.5)
+    crack = crack_field(g, "cracks", 205, 5, 6, 0.022, 0.5)
     patch_seam = remap(g, "patch_seam", fbm(g, "patch_seam_src", 206, 4, 12, iterations=4),
                        0.62, 0.72, 0.0, 0.25)
 
@@ -395,7 +396,7 @@ def build_grass():
     tone = fbm(g, "tone", 302, 16, 16, iterations=4, persistence=0.55)
     blades = fbm(g, "blades", 303, 260, 70, iterations=3, persistence=0.5)
     dry = remap(g, "dry", fbm(g, "dry_src", 304, 2.4, 2.4, iterations=4, persistence=0.6),
-                0.46, 0.62, 0.0, 0.6)
+                0.40, 0.58, 0.0, 0.68)
     dirt = remap(g, "dirt", fbm(g, "dirt_src", 305, 3.4, 3.4, iterations=4, persistence=0.6),
                  0.62, 0.72, 0.0, 0.35)
 
@@ -405,13 +406,13 @@ def build_grass():
     tone_norm = remap(g, "tone_norm", tone_sum, 0.3, 0.55)
 
     albedo = colorize(g, "albedo_base", [
-        (0.0, "#59683a"),
-        (0.5, "#74813f"),
-        (1.0, "#93954f"),
+        (0.0, "#5e6a3b"),
+        (0.5, "#7e8445"),
+        (1.0, "#9c9a55"),
     ])
     g.link(tone_norm, 0, albedo, 0)
 
-    dry_col = colorize(g, "dry_col", [(0.0, "#a09455"), (1.0, "#b2a565")])
+    dry_col = colorize(g, "dry_col", [(0.0, "#a99a58"), (1.0, "#c2b06c")])
     g.link(dry, 0, dry_col, 0)
     albedo = blend(g, "albedo_dry", BLEND_NORMAL, albedo, dry_col, dry)
 
@@ -419,7 +420,7 @@ def build_grass():
     g.link(dirt, 0, dirt_col, 0)
     albedo = blend(g, "albedo_dirt", BLEND_NORMAL, albedo, dirt_col, dirt)
 
-    blade_col = uniform(g, "blade_col", "#9ba55c")
+    blade_col = uniform(g, "blade_col", "#a8ac63")
     albedo = blend(g, "albedo_blades", BLEND_SCREEN, albedo, blade_col,
                    math(g, "blade_mask", OP_MUL, blades, default_b=0.18))
 

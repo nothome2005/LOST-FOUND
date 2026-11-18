@@ -313,11 +313,19 @@ def _hangar_roof(root, m):
     for side in (-1, 1):
         roof = empty("Slope", (side * 2.02, 0, 4.665), root)
         roof.rotation_euler.y = side * pitch
-        box("Cladding", (0, 0, 0), (4.17, 4.0, .139), m["wall"], roof, .008)
+        box("Cladding", (0, 0, 0), (4.17, 4.0, .139), m["roof"], roof, .008)
         for i in range(16):
             x = (-1.935 + i * .258)
-            box("RoofRib", (x, 0, .087), (.078, 4.0, .068), m["wall"], roof, .006)
+            box("RoofRib", (x, 0, .087), (.078, 4.0, .068), m["roof"], roof, .006)
     box("RoofCap", (0, 0, 5.17), (.40, 4.0, .100), m["steel_dark"], root)
+    box("RidgeVent", (0, 0, 5.28), (.46, 3.50, .22), m["roof"], root, .012)
+    box("RidgeVentLip", (0, 0, 5.42), (.66, 3.66, .06), m["steel_dark"], root, .006)
+    for side in (-1, 1):
+        box("VentLouvre", (side * .245, 0, 5.30), (.02, 3.44, .06), m["steel_dark"], root, 0)
+    for y in (-1.55, 0.0, 1.55):
+        box("VentRib", (0, y, 5.30), (.50, .06, .20), m["steel_dark"], root, .002)
+    for x in (-.30, .30):
+        box("VentPost", (x, 0, 5.20), (.05, .05, .12), m["steel_dark"], root, .002)
 
 
 def _hangar_window(root, m):
@@ -806,6 +814,7 @@ def build_warehouse_model(root, kind):
         "red_lit": material("Fault light", "E06A4A", emission=.8),
         "cream": material("Warm labels", "EEE1C3"), "yellow": material("Safety yellow", "E0A83C"),
         "concrete": material("Concrete", "8D8579", .91), "wall": material("Metal cladding", "716C5F", .74, .16),
+        "roof": material("Rusted roof steel", "6B6053", .76, .18),
         "cork": material("Cork", "A3825F", .89), "screen": material("Screen glass", "365C6B", .25, .2),
         "lamp": material("Diffuser", "E8EEDE", .64, emission=.32),
         "wood": material("Worn wood top", "9C7A50", .78), "wood_dark": material("Stained wood", "6E5138", .80),
