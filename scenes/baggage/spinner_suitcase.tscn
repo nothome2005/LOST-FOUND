@@ -7,6 +7,6 @@
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
-[node name="ZipperPull" parent="Model/LockMount" instance=ExtResource("2_lock")]
+[node name="ZipperPull" parent="Model/SpinnerSuitcase/LockMount" instance=ExtResource("2_lock")]
 
 [editable path="Model"]

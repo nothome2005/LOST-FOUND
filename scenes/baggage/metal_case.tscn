@@ -7,8 +7,8 @@
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
-[node name="ToggleLatch" parent="Model/LockMountLeft" instance=ExtResource("2_lock")]
+[node name="ToggleLatch" parent="Model/MetalCase/LockMountLeft" instance=ExtResource("2_lock")]
 
-[node name="ToggleLatch" parent="Model/LockMountRight" instance=ExtResource("2_lock")]
+[node name="ToggleLatch" parent="Model/MetalCase/LockMountRight" instance=ExtResource("2_lock")]
 
 [editable path="Model"]
