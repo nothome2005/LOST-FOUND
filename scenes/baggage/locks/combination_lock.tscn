@@ -1,16 +1,24 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://assets/3d/locks/combination_lock/combination_lock.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.03, 0.04, 0.037)
 
-[node name="CombinationLock" type="Node3D"]
+[node name="CombinationLock" type="Node3D" node_paths=PackedStringArray("targets", "dials")]
+script = ExtResource("2_lock")
+display_name = "Кодовый замок"
+targets = Array[NodePath]([NodePath("Dial01Area"), NodePath("Dial02Area"), NodePath("Dial03Area")])
+interaction_layer = 8
+dials = Array[NodePath]([NodePath("Model/CombinationLock/Dial01"), NodePath("Model/CombinationLock/Dial02"), NodePath("Model/CombinationLock/Dial03")])
+combination = Vector3i(1, 2, 3)
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
 [node name="Dial01Area" type="Area3D" parent="."]
 position = Vector3(-0.033, 0, -0.037)
+collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
@@ -20,6 +28,7 @@ shape = SubResource("BoxShape3D_pick")
 
 [node name="Dial02Area" type="Area3D" parent="."]
 position = Vector3(0, 0, -0.037)
+collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
@@ -29,6 +38,7 @@ shape = SubResource("BoxShape3D_pick")
 
 [node name="Dial03Area" type="Area3D" parent="."]
 position = Vector3(0.033, 0, -0.037)
+collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false

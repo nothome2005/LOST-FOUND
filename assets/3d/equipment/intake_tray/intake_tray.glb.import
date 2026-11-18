@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c7ispkcmycvc7"
+uid="uid://c7c0mt7heq0uh"
 path="res://.godot/imported/intake_tray.glb-b5f2fbcf7df6511cd39d150beeb5fd05.scn"
 
 [deps]
@@ -36,7 +36,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://scripts/import/lightmap_post_import.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""

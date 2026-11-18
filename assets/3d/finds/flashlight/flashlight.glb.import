@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://oqci3kx0undp"
+uid="uid://cxxk7h2rvvtlq"
 path="res://.godot/imported/flashlight.glb-706b8167287b4a354a24dde1cab2c80f.scn"
 
 [deps]
@@ -36,7 +36,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://scripts/import/lightmap_post_import.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""

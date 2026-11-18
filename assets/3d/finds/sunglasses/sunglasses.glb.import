@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://wq82p4pijqka"
+uid="uid://csiqa1jll43rf"
 path="res://.godot/imported/sunglasses.glb-4a3c158520ef01dc67bf1854c32f3c5a.scn"
 
 [deps]
@@ -36,7 +36,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://scripts/import/lightmap_post_import.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""

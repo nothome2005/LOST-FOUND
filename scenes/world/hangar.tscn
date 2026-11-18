@@ -1,27 +1,29 @@
 [gd_scene format=3 uid="uid://c4ycpxexd2glp"]
 
+[ext_resource type="LightmapGIData" uid="uid://ctgubuhfyr0yq" path="res://scenes/world/hangar.lmbake" id="1_2sy7e"]
 [ext_resource type="Environment" uid="uid://c3ep5b2c8r4h2" path="res://resources/world/hangar_environment.tres" id="1_environment"]
 [ext_resource type="PackedScene" uid="uid://c21tthtiudmql" path="res://assets/3d/environment/hangar_floor/hangar_floor.glb" id="2_floor"]
-[ext_resource type="PackedScene" uid="uid://e63umnwlwy1g" path="res://assets/3d/environment/hangar_wall/hangar_wall.glb" id="3_wall"]
-[ext_resource type="PackedScene" uid="uid://c0qmssibffgws" path="res://assets/3d/environment/hangar_frame/hangar_frame.glb" id="4_frame"]
-[ext_resource type="PackedScene" uid="uid://brrav7srjw8ob" path="res://assets/3d/environment/hangar_roof/hangar_roof.glb" id="5_roof"]
-[ext_resource type="PackedScene" uid="uid://b2b2xajwtkl7v" path="res://assets/3d/equipment/workbench/workbench.glb" id="6_workbench"]
-[ext_resource type="PackedScene" uid="uid://dmf0ogcnpcw2c" path="res://assets/3d/equipment/conveyor_straight/conveyor_straight.glb" id="7_conveyor"]
-[ext_resource type="PackedScene" uid="uid://d0fw6axxqcnw0" path="res://assets/3d/equipment/baggage_scanner/baggage_scanner.glb" id="8_scanner"]
-[ext_resource type="PackedScene" uid="uid://c7ispkcmycvc7" path="res://assets/3d/equipment/intake_tray/intake_tray.glb" id="9_intake"]
-[ext_resource type="PackedScene" uid="uid://brwnvpiuqicwx" path="res://assets/3d/equipment/claims_board/claims_board.glb" id="10_claims"]
-[ext_resource type="PackedScene" uid="uid://dksc4qr0p7y67" path="res://assets/3d/archive/display_shelf/display_shelf.glb" id="11_shelf"]
-[ext_resource type="PackedScene" uid="uid://bxaxml2nbldkr" path="res://assets/3d/archive/archive_cage/archive_cage.glb" id="12_cage"]
-[ext_resource type="PackedScene" uid="uid://c6xnmx4uoh8jb" path="res://assets/3d/archive/flight_board/flight_board.glb" id="13_flights"]
-[ext_resource type="PackedScene" uid="uid://cdp8gq34y47fd" path="res://assets/3d/finds/pocket_notebook/pocket_notebook.glb" id="14_notebook"]
-[ext_resource type="PackedScene" uid="uid://dawedg2s05x2t" path="res://assets/3d/finds/travel_mug/travel_mug.glb" id="15_mug"]
-[ext_resource type="PackedScene" uid="uid://c4maidnijh7p7" path="res://assets/3d/finds/travel_camera/travel_camera.glb" id="16_camera"]
-[ext_resource type="PackedScene" uid="uid://mwbrh8arhp51" path="res://assets/3d/finds/alarm_clock/alarm_clock.glb" id="17_clock"]
-[ext_resource type="PackedScene" uid="uid://dj55h1p2cqsgg" path="res://assets/3d/finds/ceramic_cat/ceramic_cat.glb" id="18_cat"]
-[ext_resource type="PackedScene" uid="uid://hs7q3ex8855j" path="res://assets/3d/finds/toy_train/toy_train.glb" id="19_train"]
-[ext_resource type="PackedScene" uid="uid://pa3r0213g8oe" path="res://assets/3d/finds/folded_scarf/folded_scarf.glb" id="20_scarf"]
-[ext_resource type="PackedScene" uid="uid://d0yjxb2q3bprx" path="res://assets/3d/finds/terminal_souvenir/terminal_souvenir.glb" id="21_souvenir"]
-[ext_resource type="PackedScene" uid="uid://bcrima1hp3psn" path="res://assets/3d/finds/moon_lamp/moon_lamp.glb" id="22_moon"]
+[ext_resource type="PackedScene" uid="uid://b2hqc41wm7oob" path="res://assets/3d/environment/hangar_wall/hangar_wall.glb" id="3_wall"]
+[ext_resource type="PackedScene" uid="uid://2l81oydve0ip" path="res://assets/3d/environment/hangar_frame/hangar_frame.glb" id="4_frame"]
+[ext_resource type="PackedScene" uid="uid://bfwocb0f7xa0k" path="res://assets/3d/environment/hangar_roof/hangar_roof.glb" id="5_roof"]
+[ext_resource type="PackedScene" uid="uid://bwri27as77gru" path="res://assets/3d/equipment/workbench/workbench.glb" id="6_workbench"]
+[ext_resource type="PackedScene" uid="uid://c0dft5yn0noes" path="res://assets/3d/equipment/conveyor_straight/conveyor_straight.glb" id="7_conveyor"]
+[ext_resource type="PackedScene" uid="uid://cmlc3ntpgee2o" path="res://assets/3d/equipment/baggage_scanner/baggage_scanner.glb" id="8_scanner"]
+[ext_resource type="PackedScene" uid="uid://c7c0mt7heq0uh" path="res://assets/3d/equipment/intake_tray/intake_tray.glb" id="9_intake"]
+[ext_resource type="PackedScene" uid="uid://be1kuqukp6oe" path="res://assets/3d/equipment/claims_board/claims_board.glb" id="10_claims"]
+[ext_resource type="PackedScene" uid="uid://delkpej6pom66" path="res://assets/3d/archive/display_shelf/display_shelf.glb" id="11_shelf"]
+[ext_resource type="PackedScene" uid="uid://cmn03moh0t1g6" path="res://assets/3d/archive/archive_cage/archive_cage.glb" id="12_cage"]
+[ext_resource type="PackedScene" uid="uid://bb7qcy8tqgp7f" path="res://assets/3d/archive/flight_board/flight_board.glb" id="13_flights"]
+[ext_resource type="PackedScene" uid="uid://pxcdlqiee51u" path="res://assets/3d/finds/pocket_notebook/pocket_notebook.glb" id="14_notebook"]
+[ext_resource type="PackedScene" uid="uid://ubcf0j1l0jiq" path="res://assets/3d/finds/travel_mug/travel_mug.glb" id="15_mug"]
+[ext_resource type="PackedScene" uid="uid://cakmfgrbc8gp0" path="res://assets/3d/finds/travel_camera/travel_camera.glb" id="16_camera"]
+[ext_resource type="PackedScene" uid="uid://dwlif64e7r1ix" path="res://assets/3d/finds/alarm_clock/alarm_clock.glb" id="17_clock"]
+[ext_resource type="PackedScene" uid="uid://oap2iowavajc" path="res://assets/3d/finds/ceramic_cat/ceramic_cat.glb" id="18_cat"]
+[ext_resource type="PackedScene" uid="uid://b1dco8chfxbsg" path="res://assets/3d/finds/toy_train/toy_train.glb" id="19_train"]
+[ext_resource type="PackedScene" uid="uid://bhu841qkli67a" path="res://assets/3d/finds/folded_scarf/folded_scarf.glb" id="20_scarf"]
+[ext_resource type="PackedScene" uid="uid://7ja1ea7w764x" path="res://assets/3d/finds/terminal_souvenir/terminal_souvenir.glb" id="21_souvenir"]
+[ext_resource type="PackedScene" uid="uid://dijya8ganm21c" path="res://assets/3d/finds/moon_lamp/moon_lamp.glb" id="22_moon"]
+[ext_resource type="Script" uid="uid://cy11c17ape7xn" path="res://scenes/world/workbench.gd" id="23_workbench"]
 
 [sub_resource type="BoxShape3D" id="Box_floor"]
 size = Vector3(8, 0.18, 12)
@@ -96,6 +98,10 @@ size = Vector3(2.46, 2.2, 0.085)
 size = Vector3(2.2, 1.106, 0.32)
 
 [node name="Hangar" type="Node3D" unique_id=591060251]
+
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1878055460]
+visible = false
+light_data = ExtResource("1_2sy7e")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1955949026]
 environment = ExtResource("1_environment")
@@ -294,10 +300,15 @@ shape = SubResource("Box_roof")
 
 [node name="Equipment" type="Node3D" parent="." unique_id=1418147151]
 
-[node name="Workbench" type="StaticBody3D" parent="Equipment" unique_id=1342347345]
+[node name="Workbench" type="StaticBody3D" parent="Equipment" unique_id=1342347345 node_paths=PackedStringArray("slot")]
 unique_name_in_owner = true
 transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 2.65, 0, 0)
 collision_mask = 0
+script = ExtResource("23_workbench")
+slot = NodePath("BaggageSlot")
+
+[node name="BaggageSlot" type="Marker3D" parent="Equipment/Workbench" unique_id=401070616]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.16, 0.916, 0.057)
 
 [node name="Model" parent="Equipment/Workbench" unique_id=341534137 instance=ExtResource("6_workbench")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -557,7 +568,6 @@ light_energy = 2.0
 light_indirect_energy = 0.0
 light_size = 0.45
 light_specular = 0.45
-shadow_enabled = true
 shadow_blur = 1.5
 spot_range = 6.4
 spot_attenuation = 0.8
@@ -571,7 +581,6 @@ light_energy = 2.1
 light_indirect_energy = 0.0
 light_size = 0.45
 light_specular = 0.45
-shadow_enabled = true
 shadow_blur = 1.5
 spot_range = 6.4
 spot_attenuation = 0.8
@@ -585,7 +594,6 @@ light_energy = 2.0
 light_indirect_energy = 0.0
 light_size = 0.45
 light_specular = 0.45
-shadow_enabled = true
 shadow_blur = 1.5
 spot_range = 6.4
 spot_attenuation = 0.8
@@ -599,7 +607,6 @@ light_energy = 2.1
 light_indirect_energy = 0.0
 light_size = 0.45
 light_specular = 0.45
-shadow_enabled = true
 shadow_blur = 1.5
 spot_range = 6.4
 spot_attenuation = 0.8

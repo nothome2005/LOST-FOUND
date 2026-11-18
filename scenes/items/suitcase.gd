@@ -1,6 +1,10 @@
 extends RigidBody3D
 
+signal picked_up
+
 @export var display_name: String = "Чемодан"
+## The assembled body's locks and lid grip.
+@export var opening: BaggageOpening
 
 @onready var collision: CollisionShape3D = %CollisionShape3D
 
@@ -8,6 +12,9 @@ var _home: Node
 var _pickup_tween: Tween
 
 func pick_up(anchor: Node3D) -> void:
+	if not can_pick_up():
+		return
+	opening.set_at_workbench(false)
 	_home = get_parent()
 	freeze = true
 	collision_layer = 0
@@ -19,6 +26,15 @@ func pick_up(anchor: Node3D) -> void:
 	_pickup_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_pickup_tween.tween_property(self, "position", Vector3.ZERO, 0.18)
 	_pickup_tween.tween_property(self, "rotation", Vector3.ZERO, 0.18)
+	picked_up.emit()
+
+## Keeps the larger, open geometry from being carried with the closed collision shape.
+func can_pick_up() -> bool:
+	return opening.can_carry()
+
+## Exposes the case's current action to the interaction ray.
+func get_opening_prompt() -> String:
+	return opening.get_prompt()
 
 func can_place(at: Transform3D) -> bool:
 	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
@@ -30,13 +46,22 @@ func can_place(at: Transform3D) -> bool:
 	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 func place(at: Transform3D) -> void:
+	_set_down(at, false)
+
+## Fixes the bag at the workbench slot while the player operates the locks.
+func dock(slot: Marker3D) -> void:
+	_set_down(slot.global_transform, true)
+	opening.set_at_workbench(true)
+
+func _set_down(at: Transform3D, docked: bool) -> void:
 	if _pickup_tween != null and _pickup_tween.is_running():
 		_pickup_tween.kill()
-	reparent(_home)
+	if _home != null and get_parent() != _home:
+		reparent(_home)
 	global_transform = at
 	collision_layer = 2
 	collision_mask = 7
-	freeze = false
+	freeze = docked
 	sleeping = false
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO

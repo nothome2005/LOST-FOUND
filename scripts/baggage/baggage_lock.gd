@@ -1,0 +1,217 @@
+class_name BaggageLock
+extends Node3D
+
+## Operates one mechanism and signals when it has released.
+enum ZipperFace { TOP, ROUTE_RIGHT, ROUTE_LEFT }
+
+signal released
+
+@export_group("Interaction")
+## Name shown while a player aims at this mechanism.
+@export var display_name: String
+## Aim regions in dial order when the mechanism uses a combination.
+@export var targets: Array[Area3D]
+## Physics layer used by the player's dedicated lock ray.
+@export_flags_3d_physics var interaction_layer: int = 0
+
+@export_group("Mechanism")
+## Optional player containing a Release clip.
+@export var release_animation: AnimationPlayer
+## The three independently rotating dials, if present.
+@export var dials: Array[Node3D]
+## Three digits in the order of the aim regions.
+@export var combination: Vector3i
+## Optional slider route in the lock mount's local coordinates.
+@export var drag_path: Curve3D
+## The exterior side of the tape along the forward route.
+@export var zipper_face: ZipperFace = ZipperFace.TOP
+## Slider and hitbox that move together along the route.
+@export var slider: Node3D
+## The two zipper rows attached to the parts they seal.
+@export var zipper_rows: Array[MeshInstance3D]
+## Time for the slider to return after the lid shuts.
+@export_range(0.1, 1.0, 0.01, "suffix:s") var zipper_return_duration: float = 0.38
+
+var _available: bool = false
+var _released: bool = false
+var _digits: Vector3i = Vector3i.ZERO
+var _dragging: bool = false
+var _releasing: bool = false
+var _progress: float = 0.0
+
+
+## Initializes each zipper in the fully joined pose.
+func _ready() -> void:
+	if drag_path != null:
+		release_animation.assigned_animation = &"Release"
+		_apply_zipper_pose()
+
+
+## Enables or hides the aim regions without changing the mechanism's progress.
+func set_available(value: bool) -> void:
+	_available = value
+	_update_targets()
+
+
+## Returns whether the given region can currently be operated.
+func can_operate(target: Area3D) -> bool:
+	return _available and not _releasing and not _released and targets.has(target)
+
+
+## Returns the input hint for the targeted part of the mechanism.
+func get_prompt(target: Area3D) -> String:
+	if drag_path != null:
+		return "Удерживайте ЛКМ и потяните"
+	if dials.is_empty():
+		return "ЛКМ  ·  Отщёлкнуть"
+	var index: int = targets.find(target)
+	return "ЛКМ  ·  Цифра %d  ·  Код %d%d%d" % [
+		_digits[index], combination.x, combination.y, combination.z,
+	]
+
+
+## Releases a latch on click or advances the targeted combination dial.
+func operate(target: Area3D) -> void:
+	if drag_path != null or not can_operate(target):
+		return
+	if dials.is_empty():
+		_releasing = true
+		_update_targets()
+		release_animation.play(&"Release")
+		return
+	var index: int = targets.find(target)
+	_digits[index] = (_digits[index] + 1) % 10
+	dials[index].rotation.x = float(_digits[index]) * TAU / 10.0
+	if _digits == combination:
+		_finish_release()
+
+
+## Grabs the mechanism at its current position without releasing it.
+func begin_drag(target: Area3D) -> bool:
+	if drag_path == null or _dragging or not can_operate(target):
+		return false
+	_dragging = true
+	return true
+
+
+## Projects mouse motion onto the current segment so corners must be followed.
+func drag(motion: Vector2, camera: Camera3D) -> void:
+	if not _dragging or motion.is_zero_approx():
+		return
+	var steps: int = clampi(ceili(motion.length() / 5.0), 1, 64)
+	var step: Vector2 = motion / float(steps)
+	for sample: int in range(steps):
+		var travel: Vector2 = _screen_travel(camera)
+		if travel.length_squared() < 0.001:
+			break
+		var distance: float = maxf(travel.length(), 1.0)
+		_progress = clampf(_progress + step.dot(travel.normalized()) / distance, 0.0, 1.0)
+		if is_equal_approx(_progress, 1.0):
+			_progress = 1.0
+			break
+	_apply_zipper_pose()
+	if _progress == 1.0:
+		_finish_release()
+
+
+## Leaves the zipper at its current position.
+func end_drag() -> void:
+	_dragging = false
+
+
+## Shows the direction to continue pulling in the current camera view.
+func get_drag_prompt(camera: Camera3D) -> String:
+	if _released:
+		return "Замок освобождён"
+	if camera == null:
+		return "Тяните бегунок вдоль молнии"
+	var direction: Vector2 = _screen_travel(camera)
+	var arrow: String = "→" if direction.x >= 0.0 else "←"
+	if absf(direction.y) > absf(direction.x):
+		arrow = "↓" if direction.y >= 0.0 else "↑"
+	return "Тяните %s  ·  %d%%" % [arrow, floori(_progress * 100.0)]
+
+
+## Reports completion to the baggage assembly.
+func is_released() -> bool:
+	return _released
+
+
+## The mechanism is being pulled or playing its release animation.
+func is_releasing() -> bool:
+	return _dragging or _releasing
+
+
+## Returns the mechanism to its closed position, rejoining the teeth behind the slider.
+func reset_lock() -> void:
+	_dragging = false
+	_releasing = false
+	if drag_path != null and _progress > 0.0:
+		var return_tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		return_tween.tween_method(_set_zipper_progress, _progress, 0.0, zipper_return_duration)
+		await return_tween.finished
+	_released = false
+	_digits = Vector3i.ZERO
+	for dial: Node3D in dials:
+		dial.rotation.x = 0.0
+	if release_animation != null:
+		release_animation.stop(true)
+		release_animation.assigned_animation = &"Release"
+		release_animation.seek(0.0, true)
+	_update_targets()
+
+
+func _on_release_animation_finished(animation_name: StringName) -> void:
+	if animation_name == &"Release" and _releasing:
+		_finish_release()
+
+
+func _finish_release() -> void:
+	_dragging = false
+	_releasing = false
+	_released = true
+	_update_targets()
+	released.emit()
+
+
+func _update_targets() -> void:
+	for target: Area3D in targets:
+		target.set_deferred("collision_layer", interaction_layer if can_operate(target) else 0)
+
+
+func _screen_travel(camera: Camera3D) -> Vector2:
+	var from: float = clampf(_progress - 0.01, 0.0, 0.98)
+	var length: float = drag_path.get_baked_length()
+	var start: Vector3 = to_global(drag_path.sample_baked(from * length))
+	var end: Vector3 = to_global(drag_path.sample_baked((from + 0.02) * length))
+	return (camera.unproject_position(end) - camera.unproject_position(start)) / 0.02
+
+
+## Moves the slider and the seam together during the closing tween.
+func _set_zipper_progress(progress: float) -> void:
+	_progress = progress
+	_apply_zipper_pose()
+
+
+## Applies the same path progress to the slider pose and both rows of teeth.
+func _apply_zipper_pose() -> void:
+	release_animation.seek(_progress * _release_length(), true)
+	for row: MeshInstance3D in zipper_rows:
+		row.set_instance_shader_parameter(&"unzip_progress", _progress)
+	var length: float = drag_path.get_baked_length()
+	var distance: float = _progress * length
+	slider.position = drag_path.sample_baked(distance)
+	var start: Vector3 = drag_path.sample_baked(maxf(distance - 0.007, 0.0))
+	var end: Vector3 = drag_path.sample_baked(minf(distance + 0.007, length))
+	var tangent: Vector3 = start.direction_to(end)
+	var outward: Vector3 = Vector3.UP
+	match zipper_face:
+		ZipperFace.ROUTE_RIGHT:
+			outward = tangent.cross(Vector3.UP)
+		ZipperFace.ROUTE_LEFT:
+			outward = Vector3.UP.cross(tangent)
+	slider.basis = Basis(outward.cross(tangent), tangent, -outward)
+
+
+func _release_length() -> float:
+	return release_animation.get_animation(&"Release").length

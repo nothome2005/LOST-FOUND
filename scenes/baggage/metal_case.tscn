@@ -3,12 +3,34 @@
 [ext_resource type="PackedScene" path="res://assets/3d/baggage/metal_case/metal_case.glb" id="1_model"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/toggle_latch.tscn" id="2_lock"]
 
-[node name="MetalCase" type="Node3D"]
+[ext_resource type="Script" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
+size = Vector3(0.30, 0.082, 0.092)
+
+[node name="MetalCase" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks")]
+script = ExtResource("3_opening")
+lid_animation = NodePath("Model/AnimationPlayer")
+lid_grip = NodePath("Model/MetalCase/Lid/LidGrip")
+locks = Array[NodePath]([NodePath("Model/MetalCase/LockMountLeft/ToggleLatch"), NodePath("Model/MetalCase/LockMountRight/ToggleLatch")])
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
 [node name="ToggleLatch" parent="Model/MetalCase/LockMountLeft" instance=ExtResource("2_lock")]
 
 [node name="ToggleLatch" parent="Model/MetalCase/LockMountRight" instance=ExtResource("2_lock")]
+
+[node name="LidGrip" type="Area3D" parent="Model/MetalCase/Lid"]
+position = Vector3(0, 0.026, -0.321)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/MetalCase/Lid/LidGrip"]
+shape = SubResource("BoxShape3D_lid_grip")
+
+[connection signal="released" from="Model/MetalCase/LockMountLeft/ToggleLatch" to="." method="_on_lock_released"]
+[connection signal="released" from="Model/MetalCase/LockMountRight/ToggleLatch" to="." method="_on_lock_released"]
 
 [editable path="Model"]
