@@ -16,13 +16,20 @@ uniform float roughness_scale : hint_range(0.2, 2.0) = 1.0;
 uniform float metallic_scale : hint_range(0.0, 4.0) = 1.0;
 uniform float ao_strength : hint_range(0.0, 1.0) = 0.8;
 uniform float triplanar_sharpness : hint_range(1.0, 12.0) = 6.0;
+// Moving parts (the door leaf) must keep their texture locked to the mesh.
+uniform bool object_space = false;
 
-varying vec3 world_position;
-varying vec3 world_normal;
+varying vec3 surface_position;
+varying vec3 surface_normal;
 
 void vertex() {
-	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	world_normal = MODEL_NORMAL_MATRIX * NORMAL;
+	if (object_space) {
+		surface_position = VERTEX;
+		surface_normal = NORMAL;
+	} else {
+		surface_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		surface_normal = MODEL_NORMAL_MATRIX * NORMAL;
+	}
 }
 
 // facing (-1 or 1 per axis) mirrors u on opposite sides, so both faces read the same.
@@ -50,19 +57,23 @@ vec3 triplanar_normal(vec3 pos, vec3 facing, vec3 weights) {
 }
 
 void fragment() {
-	vec3 pn = normalize(world_normal);
+	vec3 pn = normalize(surface_normal);
 	vec3 facing = sign(pn);
 	vec3 weights = pow(abs(pn), vec3(triplanar_sharpness));
 	weights /= weights.x + weights.y + weights.z;
 
-	float macro = triplanar_sample(albedo_texture, world_position, facing, weights, macro_scale).r;
-	vec3 albedo = triplanar_sample(albedo_texture, world_position, facing, weights, tile_scale).rgb;
-	vec4 orm = triplanar_sample(orm_texture, world_position, facing, weights, tile_scale);
+	float macro = triplanar_sample(albedo_texture, surface_position, facing, weights, macro_scale).r;
+	vec3 albedo = triplanar_sample(albedo_texture, surface_position, facing, weights, tile_scale).rgb;
+	vec4 orm = triplanar_sample(orm_texture, surface_position, facing, weights, tile_scale);
 
 	ALBEDO = albedo * tint.rgb * mix(1.0 - macro_strength, 1.0 + macro_strength, macro);
 	ROUGHNESS = clamp(orm.g * roughness_scale + (macro - 0.5) * macro_roughness * 2.0, 0.02, 1.0);
 	METALLIC = clamp(orm.b * metallic_scale, 0.0, 1.0);
 	AO = mix(1.0, orm.r, ao_strength);
 	// Fragment normals are expressed in view space.
-	NORMAL = normalize(mat3(VIEW_MATRIX) * triplanar_normal(world_position, facing, weights));
+	vec3 surface_tangent_normal = triplanar_normal(surface_position, facing, weights);
+	vec3 view_normal = object_space
+			? mat3(VIEW_MATRIX) * (MODEL_NORMAL_MATRIX * surface_tangent_normal)
+			: mat3(VIEW_MATRIX) * surface_tangent_normal;
+	NORMAL = normalize(view_normal);
 }

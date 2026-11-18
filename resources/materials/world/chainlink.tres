@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://resources/materials/world/chainlink.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "Yard chain-link mesh"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/wire_color = Color(0.47, 0.5, 0.48, 1)
+shader_parameter/cell_count = Vector2(52, 34)
+shader_parameter/wire_width = 0.075
+shader_parameter/metallic_amount = 0.65
+shader_parameter/roughness_value = 0.48
+shader_parameter/rust_amount = 0.25

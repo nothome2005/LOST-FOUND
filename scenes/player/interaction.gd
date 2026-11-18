@@ -21,6 +21,7 @@ signal inspection_cursor_changed(cursor: StringName)
 var held_item: RigidBody3D
 var _target: RigidBody3D
 var _workbench: StaticBody3D
+var _door: Node3D
 var _placement: Transform3D
 var _can_place: bool = false
 var _last_context: String = ""
@@ -105,7 +106,21 @@ func interact() -> void:
 		held_item = _target
 		carry_clearance.add_exception(held_item)
 		held_item.pick_up(carry_anchor)
+	elif _door != null:
+		_door.call("toggle_door")
 	_update_context()
+
+
+## Walks up from the aimed door leaf to the door that owns it.
+func _aimed_door(collider: Object) -> Node3D:
+	var node: Node = collider as Node
+	if node == null or not node.is_in_group("door_leaf"):
+		return null
+	while node != null:
+		if node.is_in_group("door") and node.has_method("toggle_door"):
+			return node as Node3D
+		node = node.get_parent()
+	return null
 
 ## Grabs the aimed lid or operates a lock.
 func operate_baggage() -> void:
@@ -196,6 +211,7 @@ func _update_context() -> void:
 	var inspecting: bool = is_instance_valid(_inspection_item)
 	var cursor: StringName = &"pointer"
 	_workbench = null
+	_door = null
 	if held_item != null:
 		_update_carry_position()
 		item_name = held_item.display_name
@@ -247,6 +263,11 @@ func _update_context() -> void:
 			elif _target != null:
 				item_name = _target.display_name
 				action = _target.get_opening_prompt()
+			else:
+				_door = _aimed_door(collider)
+				if _door != null:
+					item_name = _door.call("get_door_name")
+					action = _door.call("get_door_prompt")
 	if inspecting:
 		action += "\nEsc  ·  Выйти"
 		if _pressed_lock_cursor != &"":

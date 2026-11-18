@@ -1,0 +1,19 @@
+[gd_resource type="Sky" format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_morning"]
+sky_top_color = Color(0.33, 0.47, 0.65, 1)
+sky_horizon_color = Color(0.94, 0.84, 0.7, 1)
+sky_curve = 0.2
+sky_energy_multiplier = 0.75
+ground_bottom_color = Color(0.24, 0.26, 0.23, 1)
+ground_horizon_color = Color(0.86, 0.78, 0.66, 1)
+ground_curve = 0.02
+ground_energy_multiplier = 0.6
+sun_angle_max = 8.0
+sun_curve = 0.08
+use_debanding = true
+
+[resource]
+resource_name = "Morning Airfield"
+sky_material = SubResource("ProceduralSkyMaterial_morning")
+radiance_size = 3
