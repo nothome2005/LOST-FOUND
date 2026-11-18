@@ -1,6 +1,8 @@
 extends RayCast3D
 
 signal context_changed(item_name: String, action: String, carrying: bool)
+## A pile bag left its parent slot; emitted before the carry reparent.
+signal item_picked_up(item: RigidBody3D)
 ## The luggage highlighted by the reticle, or null when nothing is aimed at.
 signal focus_changed(target: RigidBody3D)
 ## Selects the workbench cursor. An empty name restores the system cursor.
@@ -105,6 +107,7 @@ func interact() -> void:
 	elif _target != null and _target.can_pick_up():
 		held_item = _target
 		carry_clearance.add_exception(held_item)
+		item_picked_up.emit(held_item)
 		held_item.pick_up(carry_anchor)
 	elif _door != null:
 		_door.call("toggle_door")

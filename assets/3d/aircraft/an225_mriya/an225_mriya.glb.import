@@ -1,0 +1,119 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://csagedsxb32u7"
+path="res://.godot/imported/an225_mriya.glb-1d58275b05a97c96069c774afea2f389.scn"
+
+[deps]
+
+source_file="res://assets/3d/aircraft/an225_mriya/an225_mriya.glb"
+dest_files=["res://.godot/imported/an225_mriya.glb-1d58275b05a97c96069c774afea2f389.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Mriya Dark Metal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_dark_metal.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_dark_metal.tres"
+},
+"Mriya Glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_glass.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_glass.tres"
+},
+"Mriya Interior": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_interior.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_interior.tres"
+},
+"Mriya Interior Dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_interior_dark.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_interior_dark.tres"
+},
+"Mriya Interior Ramp": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_interior_ramp.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_interior_ramp.tres"
+},
+"Mriya Light": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_light.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_light.tres"
+},
+"Mriya Metal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_metal.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_metal.tres"
+},
+"Mriya Paint": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_paint.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_paint.tres"
+},
+"Mriya Paint Blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_blue.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_paint_blue.tres"
+},
+"Mriya Paint Dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_dark.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_paint_dark.tres"
+},
+"Mriya Paint Grey": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_grey.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_paint_grey.tres"
+},
+"Mriya Paint Ramp": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_ramp.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_paint_ramp.tres"
+},
+"Mriya Paint Yellow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_yellow.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_paint_yellow.tres"
+},
+"Mriya Rubber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/aircraft/an225_rubber.tres",
+"use_external/path": "res://resources/materials/aircraft/an225_rubber.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

@@ -1,0 +1,56 @@
+class_name CameraShake
+extends Node3D
+
+## Adds engine and touchdown shake to the first-person camera without touching aim input.
+
+@export_group("Limits")
+## Maximum pivot sway in meters at full energy.
+@export var max_offset: Vector3 = Vector3(0.055, 0.045, 0.02)
+## Maximum yaw and roll sway in degrees at full energy.
+@export var max_angles: Vector2 = Vector2(0.85, 0.55)
+## How quickly a one-off trauma burst fades.
+@export_range(0.2, 5.0, 0.1) var trauma_decay: float = 1.6
+
+var _trauma: float = 0.0
+var _sustain: float = 0.0
+var _time: float = 0.0
+var _noise: FastNoiseLite = FastNoiseLite.new()
+
+
+func _ready() -> void:
+	_noise.frequency = 0.055
+	_noise.fractal_octaves = 2
+	_noise.seed = 11
+
+
+## Kicks a short burst that decays on its own.
+func add_trauma(amount: float) -> void:
+	_trauma = clampf(_trauma + amount, 0.0, 1.0)
+
+
+## Holds a steady level, used while the aircraft is rolling in.
+func set_sustain(amount: float) -> void:
+	_sustain = clampf(amount, 0.0, 1.0)
+
+
+func _process(delta: float) -> void:
+	_trauma = maxf(_trauma - trauma_decay * delta, 0.0)
+	var energy: float = maxf(_trauma, _sustain)
+	if energy <= 0.001:
+		position = Vector3.ZERO
+		rotation = Vector3.ZERO
+		return
+	_time += delta * (1.0 + energy * 2.0)
+	var strength: float = energy * energy
+	var sway: Vector3 = Vector3(
+			_noise.get_noise_2d(_time * 41.0, 0.0),
+			_noise.get_noise_2d(0.0, _time * 37.0),
+			_noise.get_noise_2d(_time * 29.0, _time * 33.0))
+	position = Vector3(
+			sway.x * max_offset.x,
+			sway.y * max_offset.y,
+			sway.z * max_offset.z) * strength
+	rotation = Vector3(
+			sway.y * deg_to_rad(max_angles.x),
+			sway.z * deg_to_rad(max_angles.x * 0.35),
+			sway.x * deg_to_rad(max_angles.y)) * strength
