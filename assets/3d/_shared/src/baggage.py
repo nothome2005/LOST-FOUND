@@ -4,6 +4,7 @@ import math
 import bpy
 
 from baggage_interior import build_interior_and_open
+from baggage_zipper import build_zipper
 from modeling import box, cylinder, empty, material, mesh, outline, rings, sphere, tube
 
 
@@ -50,17 +51,12 @@ def _handle(parent, w, d, seam, dark):
         box("GripMount", (x, 0, 0), (0.048, 0.024, 0.039), dark, handle, 0.005)
 
 
-def _lock_mounts(root, kind, w, d, seam, h):
+def _lock_mounts(root, kind, w, d, seam):
     if kind == "metal_case":
         empty("LockMountLeft", (-w * .31, d / 2, seam), root)
         empty("LockMountRight", (w * .31, d / 2, seam), root)
     elif kind == "leather_trunk":
         empty("LockMount", (0, d / 2, seam), root)
-    elif kind == "travel_duffel":
-        mount = empty("LockMount", (w * .34, 0, seam + h + .003), root)
-        mount.rotation_euler = (math.pi / 2, 0, -math.pi / 2)
-    else:
-        empty("LockMount", (w * .25, d / 2 + .007, seam + .002), root)
 
 
 def _duck_sticker(lid, z, center):
@@ -117,11 +113,6 @@ def _details(kind, root, lid, front, w, d, h, seam, trim, metal, shell):
                                 (-.052, y, top + .075), (.052, y, top + .075),
                                 (.108, y, top + .045), (w * .272, y, top)],
                  .013, trim, flap, sides=4)
-            tube("ZipTape", [(-w * .410, d * .485 * side, h - .016),
-                             (-w * .366, d * .485 * side, top),
-                             (w * .366, d * .485 * side, top),
-                             (w * .410, d * .485 * side, h - .016)],
-                 .0036, trim, flap)
     elif kind == "metal_case":
         for y in (-.25, -.08, .09, .26):
             box("PressedRib", (0, center + d * y, top), (w * .80, .022, .011), metal, lid, .004)
@@ -174,9 +165,12 @@ def build_case(root, kind):
             _shell(name, w, d * .485, h, .052, shell, lining, (0, side * d * .2525, h), flap, -1)
     else:
         _shell("Lid", w, d, h, r, shell, lining, (0, d / 2, h), lid, -1)
-    tube("ClosureTrack", [(x, y, seam) for x, y in outline(w, d, r)], .0055, trim, root, closed=True)
+    if kind not in ("duck_bag", "spinner_suitcase"):
+        tube("ClosureTrack", [(x, y, seam) for x, y in outline(w, d, r)], .0055, trim, root, closed=True)
     _handle(root, w, d, seam, trim)
-    _lock_mounts(root, kind, w, d, seam, h)
+    _lock_mounts(root, kind, w, d, seam)
+    if kind in ("duck_bag", "travel_duffel", "spinner_suitcase"):
+        build_zipper(kind, root, lid, front, w, d, seam, h, r, trim, metal)
     _details(kind, root, lid, front, w, d, h, seam, trim, metal, shell)
     for x in (-w * .30, w * .30):
         if kind in ("metal_case", "leather_trunk"):

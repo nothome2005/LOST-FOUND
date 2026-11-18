@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bs8e5jryqoo2l"
+uid="uid://4770to6qctyl"
 path="res://.godot/imported/conveyor_diverter.glb-07d6b94837437aa73447aa15f21a5242.scn"
 
 [deps]
@@ -36,7 +36,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://scripts/import/lightmap_post_import.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""

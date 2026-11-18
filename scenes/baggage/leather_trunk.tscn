@@ -3,10 +3,31 @@
 [ext_resource type="PackedScene" path="res://assets/3d/baggage/leather_trunk/leather_trunk.glb" id="1_model"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/combination_lock.tscn" id="2_lock"]
 
-[node name="LeatherTrunk" type="Node3D"]
+[ext_resource type="Script" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
+size = Vector3(0.36, 0.108, 0.11)
+
+[node name="LeatherTrunk" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks")]
+script = ExtResource("3_opening")
+lid_animation = NodePath("Model/AnimationPlayer")
+lid_grip = NodePath("Model/LeatherTrunk/Lid/LidGrip")
+locks = Array[NodePath]([NodePath("Model/LeatherTrunk/LockMount/CombinationLock")])
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
 [node name="CombinationLock" parent="Model/LeatherTrunk/LockMount" instance=ExtResource("2_lock")]
+
+[node name="LidGrip" type="Area3D" parent="Model/LeatherTrunk/Lid"]
+position = Vector3(0, 0.039, -0.382)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/LeatherTrunk/Lid/LidGrip"]
+shape = SubResource("BoxShape3D_lid_grip")
+
+[connection signal="released" from="Model/LeatherTrunk/LockMount/CombinationLock" to="." method="_on_lock_released"]
 
 [editable path="Model"]

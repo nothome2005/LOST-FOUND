@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b27q8a7n24l7n"
+uid="uid://cvsv5ivwyq46v"
 path="res://.godot/imported/toggle_latch.glb-322d45b6c0f8a4b709d285d5892d0092.scn"
 
 [deps]
@@ -36,7 +36,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://scripts/import/lightmap_post_import.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""

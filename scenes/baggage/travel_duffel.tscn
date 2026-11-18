@@ -3,10 +3,47 @@
 [ext_resource type="PackedScene" path="res://assets/3d/baggage/travel_duffel/travel_duffel.glb" id="1_model"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/zipper_pull.tscn" id="2_lock"]
 
-[node name="TravelDuffel" type="Node3D"]
+[ext_resource type="Script" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
+[ext_resource type="Curve3D" path="res://resources/baggage/travel_duffel_zipper.tres" id="4_zipper_path"]
+[ext_resource type="Material" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
+size = Vector3(0.30, 0.08, 0.063)
+
+[node name="TravelDuffel" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks")]
+script = ExtResource("3_opening")
+lid_animation = NodePath("Model/AnimationPlayer")
+lid_grip = NodePath("Model/TravelDuffel/Lid/LidGrip")
+locks = Array[NodePath]([NodePath("Model/TravelDuffel/Lid/LockMount/ZipperPull")])
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
-[node name="ZipperPull" parent="Model/TravelDuffel/LockMount" instance=ExtResource("2_lock")]
+[node name="ZipperUpperRow" parent="Model/TravelDuffel/Lid" index="3"]
+material_override = ExtResource("5_zipper_teeth")
+gi_mode = 2
+extra_cull_margin = 0.02
+instance_shader_parameters/unzip_offset = Vector3(0, 0, 0.011)
+
+[node name="ZipperLowerRow" parent="Model/TravelDuffel/FrontFlap" index="2"]
+material_override = ExtResource("5_zipper_teeth")
+gi_mode = 2
+extra_cull_margin = 0.02
+instance_shader_parameters/unzip_offset = Vector3(0, 0, -0.011)
+
+[node name="ZipperPull" parent="Model/TravelDuffel/Lid/LockMount" node_paths=PackedStringArray("zipper_rows") instance=ExtResource("2_lock")]
+drag_path = ExtResource("4_zipper_path")
+zipper_rows = Array[NodePath]([NodePath("../../ZipperUpperRow"), NodePath("../../../FrontFlap/ZipperLowerRow")])
+
+[node name="LidGrip" type="Area3D" parent="Model/TravelDuffel/Lid"]
+position = Vector3(0, 0.055, -0.139)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/TravelDuffel/Lid/LidGrip"]
+shape = SubResource("BoxShape3D_lid_grip")
+
+[connection signal="released" from="Model/TravelDuffel/Lid/LockMount/ZipperPull" to="." method="_on_lock_released"]
 
 [editable path="Model"]

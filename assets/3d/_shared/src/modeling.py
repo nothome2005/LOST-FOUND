@@ -183,7 +183,7 @@ def _merge_export_meshes(scene):
     """Bake rigid pieces into one mesh per moving part for the game export."""
     groups = {}
     for obj in scene.objects:
-        if obj.type == "MESH":
+        if obj.type == "MESH" and not obj.get("preserve_uvs"):
             groups.setdefault((obj.parent, obj.get("merge_name", "")), []).append(obj)
     depsgraph = bpy.context.evaluated_depsgraph_get()
     batches = []
@@ -234,13 +234,14 @@ def build_asset(source, builder, *, animation_mode="ACTIONS"):
     root.select_set(True)
     bpy.ops.wm.save_as_mainfile(filepath=str(source.with_suffix(".blend")))
     _merge_export_meshes(scene)
+    has_uvs = any(obj.type == "MESH" and obj.data.uv_layers for obj in scene.objects)
 
     def export(suffix=""):
         target = source.parents[1] / (source.stem + suffix + ".glb")
         bpy.ops.export_scene.gltf(filepath=str(target), export_format="GLB",
                                   export_yup=True, export_apply=True,
                                   export_animations=True, export_animation_mode=animation_mode,
-                                  export_texcoords=False)
+                                  export_texcoords=has_uvs)
 
     export()
     for suffix, (original, replacement) in variants.items():
