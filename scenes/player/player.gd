@@ -1,44 +1,127 @@
 extends CharacterBody3D
 
+## Updates the HUD when the player switches to or from the inspection view.
+signal inspection_changed(active: bool)
+
 @export_group("Movement")
 @export_range(1.0, 8.0, 0.1, "suffix:m/s") var walk_speed: float = 3.4
 @export_range(1.0, 10.0, 0.1, "suffix:m/s") var sprint_speed: float = 5.2
 @export_range(1.0, 40.0, 0.5) var acceleration: float = 18.0
 @export_group("Look")
 @export_range(0.0005, 0.01, 0.0001) var mouse_sensitivity: float = 0.0022
+## Duration of the transition between first-person and the workbench view.
+@export_range(0.1, 0.8, 0.01, "suffix:s") var inspection_transition: float = 0.28
+## Field of view used to frame the case and its opened lid.
+@export_range(25.0, 75.0, 1.0, "degrees") var inspection_fov: float = 45.0
 
 @onready var camera: Camera3D = %Camera3D
 @onready var interaction: RayCast3D = %Interaction
 
+var _inspection_item: RigidBody3D
+var _walk_view: Transform3D
+var _walk_fov: float
+var _view_tween: Tween
+
 func _unhandled_input(event: InputEvent) -> void:
+	if is_inspecting():
+		_handle_inspection_input(event)
+		return
+	if _view_tween != null and _view_tween.is_running():
+		return
+	if event.is_action_pressed("inspect_baggage"):
+		_begin_inspection()
+		get_viewport().set_input_as_handled()
+		return
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 	if event is InputEventMouseMotion:
-		if interaction.is_dragging():
-			interaction.drag_baggage(event.relative, camera)
-			get_viewport().set_input_as_handled()
-			return
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		camera.rotation.x = clampf(camera.rotation.x - event.relative.y * mouse_sensitivity, -1.35, 1.35)
+		_handle_mouse_motion(event)
 	elif event.is_action_pressed("interact"):
 		interaction.interact()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("operate_baggage"):
-		interaction.operate_baggage()
+
+## Rotates the first-person view while exploring the hangar.
+func _handle_mouse_motion(event: InputEventMouseMotion) -> void:
+	rotate_y(-event.relative.x * mouse_sensitivity)
+	camera.rotation.x = clampf(camera.rotation.x - event.relative.y * mouse_sensitivity, -1.35, 1.35)
+
+
+## Returns whether the player is working on a docked case.
+func is_inspecting() -> bool:
+	return is_instance_valid(_inspection_item)
+
+
+func _begin_inspection() -> void:
+	var item: RigidBody3D = interaction.get_inspection_item()
+	if item == null:
+		return
+	var viewpoint: Marker3D = item.get("inspection_view") as Marker3D
+	_inspection_item = item
+	_walk_view = camera.transform
+	_walk_fov = camera.fov
+	interaction.set_inspection_item(item)
+	inspection_changed.emit(true)
+	_slide_camera(global_transform.affine_inverse() * viewpoint.global_transform, inspection_fov)
+	_view_tween.finished.connect(_show_inspection_pointer)
+
+
+func _show_inspection_pointer() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	interaction.aim_inspection_pointer(get_viewport().get_mouse_position(), camera)
+
+
+func _end_inspection(animate: bool) -> void:
+	if _view_tween != null:
+		_view_tween.kill()
+	_inspection_item = null
+	interaction.set_inspection_item(null)
+	inspection_changed.emit(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_CAPTURED
+	if animate:
+		_slide_camera(_walk_view, _walk_fov)
+	else:
+		camera.transform = _walk_view
+		camera.fov = _walk_fov
+
+
+func _slide_camera(pose: Transform3D, fov: float) -> void:
+	_view_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_view_tween.tween_property(camera, "transform", pose, inspection_transition)
+	_view_tween.tween_property(camera, "fov", fov, inspection_transition)
+
+
+func _handle_inspection_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") or event.is_action_pressed("inspect_baggage"):
+		_end_inspection(true)
 		get_viewport().set_input_as_handled()
-	elif event.is_action_released("operate_baggage"):
-		interaction.release_baggage()
+		return
+	if _view_tween.is_running():
+		return
+	if event is InputEventMouseMotion:
+		interaction.aim_inspection_pointer(event.position, camera)
+		interaction.drag_baggage(event.relative, camera)
+		interaction.update_lid_grip()
+	elif event is InputEventMouseButton and event.is_action("operate_baggage"):
+		interaction.aim_inspection_pointer(event.position, camera)
+		if event.pressed:
+			interaction.operate_baggage()
+		else:
+			interaction.update_lid_grip()
+			interaction.release_baggage()
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED and is_node_ready():
-		interaction.release_baggage()
+		if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
+			_end_inspection(false)
+		else:
+			interaction.release_baggage()
 
 func _physics_process(delta: float) -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction: Vector3 = global_basis * Vector3(input.x, 0.0, input.y)
 	var speed: float = sprint_speed if Input.is_action_pressed("sprint") else walk_speed
-	if interaction.is_dragging():
+	if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 		velocity.x = 0.0
 		velocity.z = 0.0
 	else:

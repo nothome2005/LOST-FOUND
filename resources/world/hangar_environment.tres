@@ -1,12 +1,12 @@
 [gd_resource type="Environment" format=3 uid="uid://c3ep5b2c8r4h2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_warehouse"]
-sky_top_color = Color(0.58, 0.63, 0.67, 1)
-sky_horizon_color = Color(0.8, 0.78, 0.72, 1)
+sky_top_color = Color(0.62, 0.6, 0.55, 1)
+sky_horizon_color = Color(0.85, 0.75, 0.6, 1)
 sky_curve = 0.22
 sky_energy_multiplier = 0.7
-ground_bottom_color = Color(0.36, 0.37, 0.36, 1)
-ground_horizon_color = Color(0.8, 0.78, 0.72, 1)
+ground_bottom_color = Color(0.38, 0.35, 0.31, 1)
+ground_horizon_color = Color(0.85, 0.75, 0.6, 1)
 ground_energy_multiplier = 0.65
 
 [sub_resource type="Sky" id="Sky_warehouse"]
@@ -18,16 +18,28 @@ resource_name = "Warm Warehouse Interior"
 background_mode = 2
 sky = SubResource("Sky_warehouse")
 ambient_light_source = 2
-ambient_light_color = Color(0.83, 0.82, 0.76, 1)
+ambient_light_color = Color(0.95, 0.86, 0.75, 1)
 ambient_light_sky_contribution = 0.0
-ambient_light_energy = 0.65
+ambient_light_energy = 0.4
 reflected_light_source = 2
-tonemap_mode = 2
-tonemap_exposure = 1.12
-tonemap_white = 6.0
+tonemap_mode = 4
+tonemap_exposure = 1.16
+tonemap_agx_white = 8.0
+tonemap_agx_contrast = 1.22
 ssao_enabled = true
-ssao_radius = 0.65
-ssao_intensity = 1.1
-ssao_power = 1.25
-ssao_detail = 0.3
-ssao_light_affect = 0.05
+ssao_radius = 0.54
+ssao_intensity = 2.15
+ssao_detail = 0.82
+ssao_light_affect = 0.3
+ssil_enabled = true
+ssil_radius = 2.2
+ssil_intensity = 0.8
+glow_enabled = true
+glow_intensity = 0.16
+glow_hdr_threshold = 1.4
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.028
+volumetric_fog_albedo = Color(0.88, 0.82, 0.73, 1)
+volumetric_fog_gi_inject = 0.0
+volumetric_fog_anisotropy = 0.23
+volumetric_fog_length = 18.0

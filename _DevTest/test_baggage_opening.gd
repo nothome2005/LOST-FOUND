@@ -92,7 +92,7 @@ func _run() -> void:
 	_aim(camera, starter.global_position + Vector3.UP * 0.12)
 	interaction.call("interact")
 	_check(interaction.get("held_item") == null, "An open case cannot be picked up")
-	_move_lid(interaction, camera, starter, 0.5)
+	_move_lid(interaction, camera, starter, 0.0)
 	await _frames(10)
 	_check(_rows_at_progress(spinner_rows, 0.05, 0.95) and not zipper.get_collision_layer_value(4),
 		"The slider reconnects the seam before the zipper can be grabbed again")
@@ -130,7 +130,7 @@ func _run() -> void:
 	await _frames(120)
 	_check(metal_lid.quaternion.is_equal_approx(metal_closed), "Releasing both latches keeps the metal lid shut")
 	await _exercise_lid_grip(interaction, camera, metal, metal_lid, metal_closed)
-	_move_lid(interaction, camera, metal, 0.5)
+	_move_lid(interaction, camera, metal, 0.0)
 	await _frames(4)
 	_check(lever.quaternion.is_equal_approx(lever_closed)
 		and latch.get_collision_layer_value(4), "Closing the case resets the latches")
@@ -142,20 +142,51 @@ func _run() -> void:
 	await _frames(12)
 	var trunk_lid: Node3D = trunk.find_child("Lid", true, false) as Node3D
 	var trunk_closed: Quaternion = trunk_lid.quaternion
-	var dials: Array[Node] = trunk.find_children("Dial*Area", "Area3D", true, false)
-	for dial_index: int in range(dials.size()):
-		_aim(camera, (dials[dial_index] as Area3D).global_position)
+	var trunk_opening: BaggageOpening = trunk.get("opening") as BaggageOpening
+	var combination_lock: BaggageLock = trunk_opening.locks[0]
+	var dial_at_rest: Quaternion = combination_lock.dials[0].quaternion
+	_aim(camera, trunk.global_position + Vector3.UP * 0.15)
+	var inspect: InputEventAction = InputEventAction.new()
+	inspect.action = &"inspect_baggage"
+	inspect.pressed = true
+	root.push_input(inspect, true)
+	await _frames(25)
+	_check(player.call("is_inspecting"), "The trunk enters workbench inspection through the input action")
+	var digits: Array[Vector2] = []
+	for target: Area3D in combination_lock.targets:
+		digits.append(camera.unproject_position(target.global_position))
+	digits.sort_custom(func(left: Vector2, right: Vector2) -> bool: return left.x < right.x)
+	_click_inspection(digits[0])
+	_check(combination_lock.dials[0].quaternion.is_equal_approx(dial_at_rest),
+		"The left dial begins its rotation without snapping")
+	await _frames(5)
+	var angle: float = dial_at_rest.angle_to(combination_lock.dials[0].quaternion)
+	_check(angle > 0.03 and angle < TAU / 10.0, "The left dial turns visibly between detents")
+	for turn: int in range(9):
+		_click_inspection(digits[0])
+	await _frames(18)
+	_check(combination_lock.dials[0].quaternion.is_equal_approx(dial_at_rest),
+		"Ten clicks on the left dial return it to zero even during a turn")
+	for dial_index: int in range(digits.size()):
 		for turn: int in range(dial_index + 1):
-			interaction.call("operate_baggage")
+			_click_inspection(digits[dial_index])
 		if dial_index == 1:
-			await _frames(8)
-			_check(trunk_lid.quaternion.is_equal_approx(trunk_closed), "An incomplete code keeps the trunk closed")
-	await _frames(130)
-	_check(trunk_lid.quaternion.is_equal_approx(trunk_closed), "Entering the code keeps the trunk lid shut")
+			await _frames(14)
+			_check(trunk_lid.quaternion.is_equal_approx(trunk_closed) and not combination_lock.is_released(),
+				"The incomplete code 120 keeps the trunk closed")
+	await _frames(34)
+	_check(combination_lock.is_released(), "Reading 123 from left to right releases the trunk lock")
+	var lid_angle: float = trunk_closed.angle_to(trunk_lid.quaternion)
+	_check(lid_angle > 0.02 and lid_angle < 0.07,
+		"The unlocked trunk lid softly pops ajar (%.1f degrees)" % rad_to_deg(lid_angle))
+	var action: Label = world.get_node("%HUD").get_node("%Action")
+	_check(action.text.contains("Замок открыт"), "Inspection confirms that the trunk lock opened")
+	player.call("_end_inspection", false)
 	await _exercise_lid_grip(interaction, camera, trunk, trunk_lid, trunk_closed)
-	_move_lid(interaction, camera, trunk, 0.5)
+	_move_lid(interaction, camera, trunk, 0.0)
 	await _frames(4)
-	_check(trunk_lid.quaternion.is_equal_approx(trunk_closed) and (dials[0] as Area3D).get_collision_layer_value(4),
+	_check(trunk_lid.quaternion.is_equal_approx(trunk_closed) and combination_lock.targets[0].get_collision_layer_value(4)
+		and combination_lock.dials[0].quaternion.is_equal_approx(dial_at_rest),
 		"Closing the trunk restores its combination lock")
 	trunk.queue_free()
 	await _frames(3)
@@ -196,7 +227,7 @@ func _run() -> void:
 			var tape_end: Vector3 = Vector3(-0.2483, 0.067, -0.159)
 			_check(bag_lid.to_local(lock.slider.global_position).distance_to(tape_end) < 0.002,
 				"The duffel slider stays seated on the rear flap's zipper tape")
-		_move_lid(interaction, camera, bag, 0.5)
+		_move_lid(interaction, camera, bag, 0.0)
 		await _frames(35)
 		_check(pull.global_transform.is_equal_approx(pull_start) and pull.get_collision_layer_value(4),
 			"Closing %s restores the zipper's starting pose and interaction" % bag_name)
@@ -209,6 +240,17 @@ func _run() -> void:
 	quit(int(_failures > 0))
 
 
+## Sends a click through the player's inspection input at a projected dial position.
+func _click_inspection(pointer: Vector2) -> void:
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = pointer
+	click.pressed = true
+	root.push_input(click, true)
+	click.pressed = false
+	root.push_input(click, true)
+
+
 ## Checks the grip through the same ray and mouse route as the player uses.
 func _exercise_lid_grip(interaction: RayCast3D, camera: Camera3D, bag: Node3D,
 		lid: Node3D, closed: Quaternion) -> void:
@@ -219,29 +261,48 @@ func _exercise_lid_grip(interaction: RayCast3D, camera: Camera3D, bag: Node3D,
 	_aim(camera, grip.global_position)
 	interaction.call("operate_baggage")
 	_check(interaction.call("is_dragging"), "%s lid can be grabbed after unlocking" % bag.name)
+	var ray: RayCast3D = interaction.get("lock_ray") as RayCast3D
+	var held_point: Vector3 = grip.to_local(ray.get_collision_point())
+	var resting_pose: Quaternion = lid.quaternion
 	await _frames(8)
-	_check(lid.quaternion.is_equal_approx(closed), "%s lid stays still under a stationary grip" % bag.name)
-	interaction.call("drag_baggage", Vector2(0, -camera.get_viewport().get_visible_rect().size.y * 0.11), camera)
+	_check(lid.quaternion.is_equal_approx(resting_pose), "%s lid stays still under a stationary grip" % bag.name)
+	_aim_held_point(interaction, camera, bag, grip, held_point, 0.375)
 	_release(interaction)
 	var partial: Quaternion = lid.quaternion
 	await _frames(8)
 	_check(closed.angle_to(partial) > 0.1 and lid.quaternion.is_equal_approx(partial),
 		"%s lid stops partway on release" % bag.name)
-	_move_lid(interaction, camera, bag, -0.5)
+	_move_lid(interaction, camera, bag, 1.0)
 	_check(partial.angle_to(lid.quaternion) > 0.25 and closed.angle_to(lid.quaternion) > 1.0,
 		"%s can be grabbed again and opened fully" % bag.name)
 	await _frames(2)
 
 
-## Presses, drags and releases the lid in the supplied screen direction.
-func _move_lid(interaction: RayCast3D, camera: Camera3D, bag: Node3D, height_fraction: float) -> void:
+## Grabs the edge and aims along the hinge arc to the desired pose.
+func _move_lid(interaction: RayCast3D, camera: Camera3D, bag: Node3D, progress: float) -> void:
 	var grip: Area3D = bag.find_child("LidGrip", true, false) as Area3D
 	if grip == null:
 		return
 	_aim(camera, grip.global_position)
 	interaction.call("operate_baggage")
-	interaction.call("drag_baggage", Vector2(0, camera.get_viewport().get_visible_rect().size.y * height_fraction), camera)
+	var ray: RayCast3D = interaction.get("lock_ray") as RayCast3D
+	_aim_held_point(interaction, camera, bag, grip, grip.to_local(ray.get_collision_point()), progress)
 	_release(interaction)
+
+
+## Aims at the place where the clicked point should be at the given pose.
+func _aim_held_point(interaction: RayCast3D, camera: Camera3D, bag: Node3D,
+		grip: Area3D, local_point: Vector3, progress: float) -> void:
+	var opening: BaggageOpening = bag.get("opening") as BaggageOpening
+	var player: AnimationPlayer = opening.lid_animation
+	var previous_time: float = player.current_animation_position
+	player.seek(player.get_animation(&"Open").length * progress, true)
+	var expected: Vector3 = grip.to_global(local_point)
+	player.seek(previous_time, true)
+	_aim(camera, expected)
+	interaction.call("update_lid_grip")
+	_check(grip.to_global(local_point).distance_to(expected) < 0.012,
+		"%s holds the same point at the reticle" % bag.name)
 
 
 ## Finds the two modelled rows on the production baggage scene.

@@ -45,7 +45,15 @@ _subresources={
 "Shell": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/baggage/polymer_ocean.tres",
-"use_external/path": "res://resources/materials/baggage/polymer_ocean.tres"
+"use_external/path": "uid://cvnwaky268j60"
+}
+},
+"nodes": {
+"PATH:SpinnerSuitcase/Lid/LidFrame/ZipperUpperRow": {
+"mesh_instance/cast_shadow": 0
+},
+"PATH:SpinnerSuitcase/ZipperLowerRow": {
+"mesh_instance/cast_shadow": 0
 }
 }
 }

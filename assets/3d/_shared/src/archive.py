@@ -155,9 +155,6 @@ def _flight_board(root, m):
             x = (i - 6) * .137
             for side in (-1, 1):
                 box("Flap", (x, 0, side * .030), (.123, .029, .055), m["rubber"], row_node, .004)
-            if (2 * i + row) % 4 != 0:
-                box("Indicium", (x, .016, .015), (.067, .003, .008), amber, row_node, 0)
-                box("Indicium", (x - .023, .016, -.010), (.009, .003, .058), amber, row_node, 0)
     box("Header", (0, .127, .947), (2.037, .043, .091), amber, root, .005)
 
 

@@ -56,7 +56,7 @@ func _run() -> void:
 	Input.action_release("move_backward")
 	await _frames(15)
 	_check(bag.global_position.distance_to(held_position) > 0.3, "Luggage travels with the walking player")
-	camera.look_at(Vector3(0, 0, 1.2))
+	camera.look_at(Vector3(1.1, 0, 2.2))
 	await _frames(5)
 	interaction.call("interact")
 	await _frames(45)

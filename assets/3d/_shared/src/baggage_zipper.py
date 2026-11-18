@@ -73,8 +73,11 @@ def _row(kind, name, parent, side, route, distances, trim, metal):
     anchor = .027 if kind == "travel_duffel" else .017
     tape_profile = ((.0032, -.0010, 1), (anchor, -.0105, 0), (anchor, -.0085, 0),
                     (.012, -.0018, .26), (.0076, .0028, .8), (.0032, .0023, 1))
-    samples = sorted(set(distances + [length * i / (tooth_count * 2)
-                                     for i in range(tooth_count * 2)]))
+    # Keep the path's corners and sample independently of the number of teeth.
+    # Two segments span the shader's 4% separation zone behind the slider.
+    tape_segments = 50
+    samples = sorted(set(distances + [length * i / tape_segments
+                                     for i in range(1, tape_segments)]))
     for distance in samples:
         center = _sample(route, distances, distance)
         tangent, edge, facing = _frame(route, distances, distance, kind, side)
@@ -85,21 +88,21 @@ def _row(kind, name, parent, side, route, distances, trim, metal):
     faces.extend(_extrusion_faces(0, len(tape_profile), len(samples)))
     tape_faces = len(faces)
 
-    # Stagger the two rows by half a pitch. The narrow heads reach between the opposing teeth.
-    tooth_profile = ((-.21, -.0026), (.21, -.0026), (.21, .0026), (.34, .0042),
-                     (.30, .0074), (-.30, .0074), (-.34, .0042), (-.21, .0026))
+    # Stagger the two rows by half a pitch. Taper each tooth from its wider base to its top.
+    tooth_profile = ((-.21, -.0026), (.21, -.0026), (.30, .0074), (-.30, .0074))
+    tooth_rings = ((.0007, 1), (.0062, .87))
     for index in range(tooth_count):
         distance = pitch * (index + (.25 if side > 0 else .75))
         center = _sample(route, distances, distance)
         tangent, edge, facing = _frame(route, distances, distance, kind, side)
         profile = tooth_profile if tangent.cross(edge).dot(facing) > 0 else tooth_profile[::-1]
         first = len(vertices)
-        for depth, scale in ((.0007, .86), (.0045, 1), (.0062, .79)):
+        for depth, scale in tooth_rings:
             for along, across in profile:
                 vertices.append(center + tangent * (along * pitch * scale)
                                 + edge * (.002 + (across - .002) * scale) + facing * depth)
                 coordinates.append((distance / length, .75))
-        faces.extend(_extrusion_faces(first, len(profile), 3))
+        faces.extend(_extrusion_faces(first, len(profile), len(tooth_rings)))
 
     local = parent.matrix_world.inverted()
     row = mesh(name, [local @ vertex for vertex in vertices], faces, trim, (0, 0, 0), parent)

@@ -1,0 +1,11 @@
+Info: Saved as "pegboard.blend"
+INFO Draco is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_meshopt_bridge.dll
+11:23:25 | INFO: Starting glTF 2.0 export
+11:23:25 | INFO: Extracting primitive: PegboardMesh
+11:23:25 | INFO: Primitives created: 9
+11:23:25 | INFO: Finished glTF 2.0 export in 0.03466510772705078 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,10 @@
+[gd_resource type="NoiseTexture2D" format=3 uid="uid://c2q56uc1rm2bt"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wear"]
+noise_type = 3
+frequency = 0.085
+
+[resource]
+resource_name = "Surface wear and grain"
+noise = SubResource("FastNoiseLite_wear")
+seamless = true

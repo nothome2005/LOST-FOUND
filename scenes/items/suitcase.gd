@@ -10,11 +10,14 @@ signal picked_up
 
 var _home: Node
 var _pickup_tween: Tween
+## The workbench's inspection viewpoint while the item is docked.
+var inspection_view: Marker3D
 
 func pick_up(anchor: Node3D) -> void:
 	if not can_pick_up():
 		return
 	opening.set_at_workbench(false)
+	inspection_view = null
 	_home = get_parent()
 	freeze = true
 	collision_layer = 0
@@ -49,8 +52,9 @@ func place(at: Transform3D) -> void:
 	_set_down(at, false)
 
 ## Fixes the bag at the workbench slot while the player operates the locks.
-func dock(slot: Marker3D) -> void:
+func dock(slot: Marker3D, view: Marker3D) -> void:
 	_set_down(slot.global_transform, true)
+	inspection_view = view
 	opening.set_at_workbench(true)
 
 func _set_down(at: Transform3D, docked: bool) -> void:

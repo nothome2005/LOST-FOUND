@@ -1,0 +1,35 @@
+Info: Saved as "notice_board.blend"
+INFO Draco is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_meshopt_bridge.dll
+11:23:28 | INFO: Starting glTF 2.0 export
+11:23:28 | INFO: Extracting primitive: NoticeBoardMesh
+11:23:28 | INFO: Primitives created: 4
+11:23:28 | INFO: Extracting primitive: Paper01Mesh
+11:23:28 | INFO: Primitives created: 3
+11:23:28 | INFO: Extracting primitive: Paper02Mesh
+11:23:28 | INFO: Primitives created: 3
+11:23:28 | INFO: Extracting primitive: Paper03Mesh
+11:23:28 | INFO: Primitives created: 3
+11:23:28 | INFO: Extracting primitive: Paper04Mesh
+11:23:28 | INFO: Primitives created: 3
+11:23:28 | INFO: Extracting primitive: Paper05Mesh
+11:23:28 | INFO: Primitives created: 3
+11:23:28 | INFO: Extracting primitive: Paper06Mesh
+11:23:28 | INFO: Primitives created: 3
+11:23:28 | INFO: Extracting primitive: Note.006
+11:23:28 | INFO: Primitives created: 1
+11:23:28 | INFO: Extracting primitive: Note.007
+11:23:28 | INFO: Primitives created: 1
+11:23:28 | INFO: Extracting primitive: Note.008
+11:23:28 | INFO: Primitives created: 1
+11:23:28 | INFO: Extracting primitive: Note.009
+11:23:28 | INFO: Primitives created: 1
+11:23:28 | INFO: Extracting primitive: Note.010
+11:23:28 | INFO: Primitives created: 1
+11:23:28 | INFO: Extracting primitive: Note.011
+11:23:28 | INFO: Primitives created: 1
+11:23:28 | INFO: Finished glTF 2.0 export in 0.06200098991394043 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,6 +1,10 @@
 extends RayCast3D
 
 signal context_changed(item_name: String, action: String, carrying: bool)
+## The luggage highlighted by the reticle, or null when nothing is aimed at.
+signal focus_changed(target: RigidBody3D)
+## Selects the workbench cursor. An empty name restores the system cursor.
+signal inspection_cursor_changed(cursor: StringName)
 
 @export var carry_anchor: Marker3D
 @export var carry_clearance: ShapeCast3D
@@ -10,6 +14,9 @@ signal context_changed(item_name: String, action: String, carrying: bool)
 @onready var _carry_origin: Vector3 = carry_clearance.position
 @onready var _carry_target: Vector3 = carry_clearance.target_position
 @onready var _extended_anchor: Vector3 = _carry_origin + _carry_target
+@onready var _body_ray_target: Vector3 = target_position
+@onready var _lock_ray_target: Vector3 = lock_ray.target_position
+@onready var _aim_assist: AimAssist = %AimAssist
 
 var held_item: RigidBody3D
 var _target: RigidBody3D
@@ -17,15 +24,67 @@ var _workbench: StaticBody3D
 var _placement: Transform3D
 var _can_place: bool = false
 var _last_context: String = ""
+## Last luggage announced through focus_changed.
+var _last_focus: RigidBody3D
+## Last cursor sent to the HUD.
+var _last_inspection_cursor: StringName
+## Gesture shown while the mouse button is down on a click-operated lock.
+var _pressed_lock_cursor: StringName
 ## The mechanism held until the player releases the mouse button.
 var _grabbed_lock: BaggageLock
 ## The lid held until the player releases the mouse button.
 var _grabbed_lid: BaggageOpening
 ## Camera used to display the current pull direction.
 var _drag_view: Camera3D
+## The docked case that can be manipulated with the free cursor.
+var _inspection_item: RigidBody3D
 
 func _physics_process(_delta: float) -> void:
 	_update_context()
+
+## Finds the docked case the player is looking at, even when part of its lid protrudes.
+func get_inspection_item() -> RigidBody3D:
+	if held_item != null:
+		return null
+	force_raycast_update()
+	lock_ray.force_raycast_update()
+	_update_context()
+	if _target != null and is_instance_valid(_target.get("inspection_view")):
+		return _target
+	var area: Area3D = _aimed_baggage_area()
+	return _docked_ancestor(area)
+
+
+## Restricts the pointer to the selected case and restores the first-person rays on exit.
+func set_inspection_item(item: RigidBody3D) -> void:
+	release_baggage()
+	_inspection_item = item
+	target_position = _body_ray_target
+	lock_ray.target_position = _lock_ray_target
+	force_raycast_update()
+	lock_ray.force_raycast_update()
+	_update_context()
+
+
+## Directs the interaction rays through the cursor in the fixed camera view.
+func aim_inspection_pointer(pointer: Vector2, camera: Camera3D) -> void:
+	var direction: Vector3 = camera.project_ray_normal(pointer)
+	target_position = to_local(global_position + direction * _body_ray_target.length())
+	lock_ray.target_position = lock_ray.to_local(lock_ray.global_position + direction * _lock_ray_target.length())
+	force_raycast_update()
+	lock_ray.force_raycast_update()
+	_update_context()
+
+
+## Walks up from a mechanism to the docked item that owns it.
+func _docked_ancestor(area: Area3D) -> RigidBody3D:
+	var node: Node = area
+	while node != null:
+		if node.is_in_group("luggage") and is_instance_valid(node.get("inspection_view")):
+			return node as RigidBody3D
+		node = node.get_parent()
+	return null
+
 
 func interact() -> void:
 	if is_dragging():
@@ -65,28 +124,36 @@ func operate_baggage() -> void:
 			_grabbed_lock = lock
 		else:
 			lock.operate(area)
-	elif opening != null and opening.begin_lid_drag(area):
+			if is_instance_valid(_inspection_item):
+				_pressed_lock_cursor = &"latch_held" if lock.dials.is_empty() else &"dial_held"
+	elif opening != null and opening.begin_lid_drag(area, lock_ray.get_collision_point()):
 		_grabbed_lid = opening
 	_update_context()
 
-## Suppresses the regular controls while a mechanism is held.
+## Keeps the player in reach while holding a mechanism.
 func is_dragging() -> bool:
 	return is_instance_valid(_grabbed_lock) or is_instance_valid(_grabbed_lid)
 
-## Routes mouse movement to the held mechanism even after it moves away from the reticle.
+## Holds the view steady while the player traces a zipper seam.
+func is_dragging_zipper() -> bool:
+	return is_instance_valid(_grabbed_lock)
+
+## Routes mouse movement to the held zipper even after it moves away from the reticle.
 func drag_baggage(motion: Vector2, camera: Camera3D) -> void:
-	if not is_dragging():
+	if not is_dragging_zipper():
 		return
-	if is_instance_valid(_grabbed_lock):
-		_drag_view = camera
-		_grabbed_lock.drag(motion, camera)
-	else:
-		_grabbed_lid.drag_lid(motion, camera)
+	_drag_view = camera
+	_grabbed_lock.drag(motion, camera)
 	_update_context()
+
+## Moves the gripped point along the hinge after the player turns the camera.
+func update_lid_grip() -> void:
+	if is_instance_valid(_grabbed_lid):
+		_grabbed_lid.aim_held_lid(lock_ray.global_position, lock_ray.to_global(lock_ray.target_position))
 
 ## Releases the grip on mouse-up or when the game pauses.
 func release_baggage() -> void:
-	if not is_dragging():
+	if not is_dragging() and _pressed_lock_cursor == &"":
 		return
 	if is_instance_valid(_grabbed_lock):
 		_grabbed_lock.end_drag()
@@ -95,11 +162,14 @@ func release_baggage() -> void:
 	_grabbed_lock = null
 	_grabbed_lid = null
 	_drag_view = null
+	_pressed_lock_cursor = &""
 	_update_context()
 
 func _aimed_baggage_area() -> Area3D:
 	var area: Area3D = lock_ray.get_collider() as Area3D
 	if area == null:
+		return null
+	if is_instance_valid(_inspection_item) and not _inspection_item.is_ancestor_of(area):
 		return null
 	var lock: BaggageLock = area.owner as BaggageLock
 	var opening: BaggageOpening = area.owner as BaggageOpening
@@ -112,17 +182,26 @@ func _aimed_baggage_area() -> Area3D:
 			return null
 	return area
 
+## Frozen pile luggage is aim-only until taken, so it cannot support a placed bag.
+func _is_frozen_luggage(body: Object) -> bool:
+	var rigid: RigidBody3D = body as RigidBody3D
+	return rigid != null and rigid.freeze
+
+
 func _update_context() -> void:
 	var collider: Object = get_collider() if is_colliding() else null
 	_target = collider as RigidBody3D if collider is Node and collider.is_in_group("luggage") else null
 	var item_name: String = ""
 	var action: String = ""
+	var inspecting: bool = is_instance_valid(_inspection_item)
+	var cursor: StringName = &"pointer"
 	_workbench = null
 	if held_item != null:
 		_update_carry_position()
 		item_name = held_item.display_name
 		_can_place = false
-		if is_colliding() and get_collision_normal().dot(Vector3.UP) > 0.7:
+		if is_colliding() and get_collision_normal().dot(Vector3.UP) > 0.7 \
+				and not _is_frozen_luggage(collider):
 			if collider is StaticBody3D and collider.has_method("can_accept"):
 				_workbench = collider as StaticBody3D
 				_can_place = _workbench.can_accept(held_item)
@@ -137,26 +216,59 @@ func _update_context() -> void:
 	elif is_instance_valid(_grabbed_lock):
 		item_name = _grabbed_lock.display_name
 		action = _grabbed_lock.get_drag_prompt(_drag_view)
+		cursor = &"zipper_held"
 	elif is_instance_valid(_grabbed_lid):
-		item_name = "Крышка"
-		action = _grabbed_lid.get_drag_prompt()
+		item_name = "Держите крышку"
+		cursor = &"lid_held"
 	else:
 		var area: Area3D = _aimed_baggage_area()
 		var lock: BaggageLock = area.owner as BaggageLock if area != null else null
 		var opening: BaggageOpening = area.owner as BaggageOpening if area != null else null
-		if lock != null:
+		if inspecting and lock != null:
 			item_name = lock.display_name
 			action = lock.get_prompt(area)
-		elif opening != null:
+			if lock.drag_path != null:
+				cursor = &"zipper"
+			else:
+				cursor = &"latch" if lock.dials.is_empty() else &"dial"
+		elif inspecting and opening != null:
 			item_name = "Крышка"
 			action = opening.get_grip_prompt()
-		elif _target != null:
-			item_name = _target.display_name
-			action = _target.get_opening_prompt()
+			cursor = &"lid"
+		elif inspecting:
+			item_name = _inspection_item.display_name
+			action = _inspection_item.get_opening_prompt()
+		else:
+			if _target == null:
+				_target = _aim_assist.probe(_body_ray_target.length())
+			if _target != null and is_instance_valid(_target.get("inspection_view")):
+				item_name = _target.display_name
+				action = "F  ·  Осмотреть    E  ·  Взять" if _target.can_pick_up() else "F  ·  Осмотреть"
+			elif _target != null:
+				item_name = _target.display_name
+				action = _target.get_opening_prompt()
+	if inspecting:
+		action += "\nEsc  ·  Выйти"
+		if _pressed_lock_cursor != &"":
+			cursor = _pressed_lock_cursor
+	else:
+		cursor = &""
+	if cursor != _last_inspection_cursor:
+		_last_inspection_cursor = cursor
+		inspection_cursor_changed.emit(cursor)
 	var context: String = item_name + action + str(held_item != null)
 	if context != _last_context:
 		_last_context = context
 		context_changed.emit(item_name, action, held_item != null)
+	var focus_target: RigidBody3D = null
+	if not inspecting and held_item == null and _target != null:
+		if not is_instance_valid(_target.get("inspection_view")):
+			focus_target = _target
+	if not is_instance_valid(_last_focus):
+		_last_focus = null
+	if focus_target != _last_focus:
+		_last_focus = focus_target
+		focus_changed.emit(focus_target)
 
 ## Constrains player movement velocity into blocking obstacles while carrying luggage.
 func constrain_carry_velocity(vel: Vector3) -> Vector3:

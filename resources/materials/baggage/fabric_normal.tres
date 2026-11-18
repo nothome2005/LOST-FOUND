@@ -1,0 +1,15 @@
+[gd_resource type="NoiseTexture2D" format=3 uid="uid://dh34pxrw23xgr"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fabric"]
+noise_type = 3
+frequency = 0.44
+fractal_octaves = 2
+
+[resource]
+resource_name = "Fabric fibers"
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_fabric")
+seamless = true
+as_normal_map = true
+bump_strength = 1.5

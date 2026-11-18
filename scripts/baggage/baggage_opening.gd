@@ -1,7 +1,11 @@
 class_name BaggageOpening
 extends Node3D
 
-## Coordinates the locks and lets the player scrub the lid's movement.
+## Coordinates the locks and constrains the point held by the player to the lid's arc.
+const GRIP_ARC_SEGMENTS: int = 32
+## Grip tolerance at each end of the clip, in metres.
+const GRIP_END_TOLERANCE: float = 0.003
+
 @export_group("Opening")
 ## Imported animation player containing the case's Open clip.
 @export var lid_animation: AnimationPlayer
@@ -9,18 +13,22 @@ extends Node3D
 @export var lid_grip: Area3D
 ## Every mechanism that must release before the lid can move.
 @export var locks: Array[BaggageLock]
-## Fraction of the viewport height the player drags to lift the lid fully.
-@export_range(0.1, 0.6, 0.01) var lid_drag_distance: float = 0.28
+## Initial lift as a fraction of the Open clip when the final lock releases.
+@export_range(0.0, 0.25, 0.01) var lid_pop_progress: float = 0.0
+## Time for the lid to pop ajar.
+@export_range(0.05, 0.5, 0.01, "suffix:s") var lid_pop_duration: float = 0.2
 ## Physics layer used by the baggage mechanism ray.
 @export_flags_3d_physics var interaction_layer: int = 8
 
 var _at_workbench: bool = false
 var _unlocked: bool = false
 var _grabbed: bool = false
+var _popping_lid: bool = false
 var _resetting_locks: bool = false
 var _lifted_during_grip: bool = false
 var _lid_progress: float = 0.0
 var _clip_length: float = 0.0
+var _grip_arc: PackedVector3Array
 
 
 func _ready() -> void:
@@ -36,7 +44,7 @@ func set_at_workbench(value: bool) -> void:
 
 ## The body uses a collision shape sized for the closed case.
 func can_carry() -> bool:
-	if _grabbed or _resetting_locks or _lid_progress > 0.0:
+	if _grabbed or _popping_lid or _resetting_locks or _lid_progress > 0.0:
 		return false
 	for lock: BaggageLock in locks:
 		if lock.is_releasing():
@@ -50,48 +58,91 @@ func get_prompt() -> String:
 		return "Замки закрываются"
 	if _at_workbench:
 		if _unlocked:
+			if lid_pop_progress > 0.0 and _lid_progress <= lid_pop_progress:
+				return "Замок открыт  ·  Наведитесь на край крышки"
 			return "Наведитесь на край крышки"
-		return "ЛКМ по замку  ·  E взять"
+		return "Наведитесь на замок"
 	return "E  ·  Взять"
 
 
 ## Returns whether the aimed lid grip is currently available.
 func can_grab_lid(target: Area3D) -> bool:
-	return target == lid_grip and _at_workbench and _unlocked and not _resetting_locks
+	return target == lid_grip and _at_workbench and _unlocked and not _popping_lid and not _resetting_locks
 
 
 ## Describes the action available at the lid edge.
 func get_grip_prompt() -> String:
-	if _lid_progress == 0.0:
-		return "Удерживайте ЛКМ и потяните вверх"
-	if _lid_progress == 1.0:
-		return "Удерживайте ЛКМ и потяните вниз"
-	return "Удерживайте ЛКМ и потяните вверх или вниз"
+	if lid_pop_progress > 0.0 and _lid_progress <= lid_pop_progress:
+		return "Замок открыт  ·  Удерживайте ЛКМ и потяните крышку"
+	return "Удерживайте ЛКМ, чтобы взяться за край"
 
 
-## Attaches the mouse to the lid without moving it.
-func begin_lid_drag(target: Area3D) -> bool:
+## Records how the exact point under the reticle travels around the hinge.
+func begin_lid_drag(target: Area3D, hit_position: Vector3) -> bool:
 	if _grabbed or not can_grab_lid(target):
 		return false
 	_grabbed = true
 	_lifted_during_grip = _lid_progress > 0.0
+	var local_grip: Vector3 = lid_grip.to_local(hit_position)
+	_grip_arc.resize(GRIP_ARC_SEGMENTS + 1)
+	for index: int in range(GRIP_ARC_SEGMENTS + 1):
+		var progress: float = float(index) / GRIP_ARC_SEGMENTS
+		lid_animation.seek(progress * _clip_length, true, true)
+		_grip_arc[index] = lid_grip.to_global(local_grip)
+	lid_animation.seek(_lid_progress * _clip_length, true, true)
 	return true
 
 
-## Moves the lid only while the player supplies vertical mouse motion.
-func drag_lid(motion: Vector2, camera: Camera3D) -> void:
-	if not _grabbed or is_zero_approx(motion.y):
+## Fits the held point on the hinge arc to the player's current sightline.
+func aim_held_lid(ray_start: Vector3, ray_end: Vector3) -> void:
+	if not _grabbed:
 		return
-	var travel: float = camera.get_viewport().get_visible_rect().size.y * lid_drag_distance
-	_lid_progress = clampf(_lid_progress - motion.y / maxf(travel, 1.0), 0.0, 1.0)
-	_lifted_during_grip = _lifted_during_grip or _lid_progress > 0.0
-	lid_animation.seek(_lid_progress * _clip_length, true)
+	var best_distance: float = INF
+	var best_progress: float = _lid_progress
+	var best_point: Vector3 = Vector3.ZERO
+	for index: int in range(GRIP_ARC_SEGMENTS):
+		var start: Vector3 = _grip_arc[index]
+		var end: Vector3 = _grip_arc[index + 1]
+		var segment: Vector3 = end - start
+		var segment_length: float = segment.length_squared()
+		if segment_length < 0.00000001:
+			continue
+		var closest: PackedVector3Array = Geometry3D.get_closest_points_between_segments(
+			ray_start, ray_end, start, end)
+		if closest[0].is_equal_approx(ray_start):
+			continue
+		var distance: float = closest[0].distance_squared_to(closest[1])
+		var fraction: float = clampf((closest[1] - start).dot(segment) / segment_length, 0.0, 1.0)
+		var progress: float = (index + fraction) / GRIP_ARC_SEGMENTS
+		if absf(distance - best_distance) < 0.00000001:
+			if absf(progress - _lid_progress) >= absf(best_progress - _lid_progress):
+				continue
+		elif distance > best_distance:
+			continue
+		best_distance = distance
+		best_progress = progress
+		best_point = closest[1]
+	if not is_finite(best_distance):
+		return
+	# The imported clip can hold its end pose across multiple frames.
+	var end_interval: float = 1.0 / GRIP_ARC_SEGMENTS
+	if best_progress <= end_interval and best_point.distance_to(_grip_arc[0]) <= GRIP_END_TOLERANCE:
+		best_progress = 0.0
+	elif best_progress >= 1.0 - end_interval and best_point.distance_to(_grip_arc[-1]) <= GRIP_END_TOLERANCE:
+		best_progress = 1.0
+	_lifted_during_grip = _lifted_during_grip or best_progress > 0.0
+	_set_lid_progress(best_progress)
 
 
 ## Keeps the current pose and resets the locks only after the lid is fully shut.
 func end_lid_drag() -> void:
 	_grabbed = false
-	if not _lifted_during_grip or _lid_progress > 0.0:
+	if not _lifted_during_grip:
+		return
+	# The fitted release point can sit a segment past the closed end.
+	if _lid_progress <= 2.0 / GRIP_ARC_SEGMENTS:
+		_set_lid_progress(0.0)
+	if _lid_progress > 0.0:
 		return
 	_unlocked = false
 	_resetting_locks = true
@@ -102,11 +153,6 @@ func end_lid_drag() -> void:
 	_update_targets()
 
 
-## Shows how far the held lid has moved.
-func get_drag_prompt() -> String:
-	return "Вверх / вниз  ·  %d%%" % roundi(_lid_progress * 100.0)
-
-
 func _on_lock_released() -> void:
 	if not _at_workbench:
 		return
@@ -114,7 +160,20 @@ func _on_lock_released() -> void:
 		if not lock.is_released():
 			return
 	_unlocked = true
+	if lid_pop_progress > 0.0:
+		_popping_lid = true
+		var pop: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		pop.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		pop.tween_method(_set_lid_progress, _lid_progress, lid_pop_progress, lid_pop_duration)
+		await pop.finished
+		_popping_lid = false
 	_update_targets()
+
+
+## Keeps the stored progress and the animated lid pose in sync.
+func _set_lid_progress(progress: float) -> void:
+	_lid_progress = progress
+	lid_animation.seek(progress * _clip_length, true, true)
 
 
 func _update_targets() -> void:

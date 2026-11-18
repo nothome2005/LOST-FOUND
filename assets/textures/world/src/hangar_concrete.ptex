@@ -1,0 +1,2340 @@
+{
+ "connections": [
+  {
+   "from": "aggregate_src",
+   "from_port": 0,
+   "to": "aggregate_shift",
+   "to_port": 0
+  },
+  {
+   "from": "aggregate_shift",
+   "from_port": 0,
+   "to": "aggregate_norm",
+   "to_port": 0
+  },
+  {
+   "from": "aggregate_norm",
+   "from_port": 0,
+   "to": "aggregate_scale",
+   "to_port": 0
+  },
+  {
+   "from": "aggregate_scale",
+   "from_port": 0,
+   "to": "aggregate",
+   "to_port": 0
+  },
+  {
+   "from": "crack_cells",
+   "from_port": 0,
+   "to": "crack_inv",
+   "to_port": 1
+  },
+  {
+   "from": "crack_inv",
+   "from_port": 0,
+   "to": "crack_line_shift",
+   "to_port": 0
+  },
+  {
+   "from": "crack_line_shift",
+   "from_port": 0,
+   "to": "crack_line_norm",
+   "to_port": 0
+  },
+  {
+   "from": "crack_line_norm",
+   "from_port": 0,
+   "to": "crack_line_scale",
+   "to_port": 0
+  },
+  {
+   "from": "crack_line_scale",
+   "from_port": 0,
+   "to": "crack_line",
+   "to_port": 0
+  },
+  {
+   "from": "crack_noise",
+   "from_port": 0,
+   "to": "crack_break_shift",
+   "to_port": 0
+  },
+  {
+   "from": "crack_break_shift",
+   "from_port": 0,
+   "to": "crack_break_norm",
+   "to_port": 0
+  },
+  {
+   "from": "crack_break_norm",
+   "from_port": 0,
+   "to": "crack_break_scale",
+   "to_port": 0
+  },
+  {
+   "from": "crack_break_scale",
+   "from_port": 0,
+   "to": "crack_break",
+   "to_port": 0
+  },
+  {
+   "from": "crack_line",
+   "from_port": 0,
+   "to": "crack",
+   "to_port": 0
+  },
+  {
+   "from": "crack_break",
+   "from_port": 0,
+   "to": "crack",
+   "to_port": 1
+  },
+  {
+   "from": "pores_src",
+   "from_port": 0,
+   "to": "pores_shift",
+   "to_port": 0
+  },
+  {
+   "from": "pores_shift",
+   "from_port": 0,
+   "to": "pores_norm",
+   "to_port": 0
+  },
+  {
+   "from": "pores_norm",
+   "from_port": 0,
+   "to": "pores_scale",
+   "to_port": 0
+  },
+  {
+   "from": "pores_scale",
+   "from_port": 0,
+   "to": "pores",
+   "to_port": 0
+  },
+  {
+   "from": "scuff_src",
+   "from_port": 0,
+   "to": "scuffs_shift",
+   "to_port": 0
+  },
+  {
+   "from": "scuffs_shift",
+   "from_port": 0,
+   "to": "scuffs_norm",
+   "to_port": 0
+  },
+  {
+   "from": "scuffs_norm",
+   "from_port": 0,
+   "to": "scuffs_scale",
+   "to_port": 0
+  },
+  {
+   "from": "scuffs_scale",
+   "from_port": 0,
+   "to": "scuffs",
+   "to_port": 0
+  },
+  {
+   "from": "drag_src",
+   "from_port": 0,
+   "to": "drag_shift",
+   "to_port": 0
+  },
+  {
+   "from": "drag_shift",
+   "from_port": 0,
+   "to": "drag_norm",
+   "to_port": 0
+  },
+  {
+   "from": "drag_norm",
+   "from_port": 0,
+   "to": "drag_scale",
+   "to_port": 0
+  },
+  {
+   "from": "drag_scale",
+   "from_port": 0,
+   "to": "drag",
+   "to_port": 0
+  },
+  {
+   "from": "stain_src",
+   "from_port": 0,
+   "to": "stain_shift",
+   "to_port": 0
+  },
+  {
+   "from": "stain_shift",
+   "from_port": 0,
+   "to": "stain_norm",
+   "to_port": 0
+  },
+  {
+   "from": "stain_norm",
+   "from_port": 0,
+   "to": "stain_scale",
+   "to_port": 0
+  },
+  {
+   "from": "stain_scale",
+   "from_port": 0,
+   "to": "stain",
+   "to_port": 0
+  },
+  {
+   "from": "oil_src",
+   "from_port": 0,
+   "to": "oil_shift",
+   "to_port": 0
+  },
+  {
+   "from": "oil_shift",
+   "from_port": 0,
+   "to": "oil_norm",
+   "to_port": 0
+  },
+  {
+   "from": "oil_norm",
+   "from_port": 0,
+   "to": "oil_scale",
+   "to_port": 0
+  },
+  {
+   "from": "oil_scale",
+   "from_port": 0,
+   "to": "oil",
+   "to_port": 0
+  },
+  {
+   "from": "tone",
+   "from_port": 0,
+   "to": "tone_w",
+   "to_port": 0
+  },
+  {
+   "from": "patch",
+   "from_port": 0,
+   "to": "patch_w",
+   "to_port": 0
+  },
+  {
+   "from": "grain",
+   "from_port": 0,
+   "to": "grain_w",
+   "to_port": 0
+  },
+  {
+   "from": "tone_w",
+   "from_port": 0,
+   "to": "tone_sum",
+   "to_port": 0
+  },
+  {
+   "from": "patch_w",
+   "from_port": 0,
+   "to": "tone_sum",
+   "to_port": 1
+  },
+  {
+   "from": "tone_sum",
+   "from_port": 0,
+   "to": "tone_sum2",
+   "to_port": 0
+  },
+  {
+   "from": "grain_w",
+   "from_port": 0,
+   "to": "tone_sum2",
+   "to_port": 1
+  },
+  {
+   "from": "tone_sum2",
+   "from_port": 0,
+   "to": "tone_norm_shift",
+   "to_port": 0
+  },
+  {
+   "from": "tone_norm_shift",
+   "from_port": 0,
+   "to": "tone_norm_norm",
+   "to_port": 0
+  },
+  {
+   "from": "tone_norm_norm",
+   "from_port": 0,
+   "to": "tone_norm_scale",
+   "to_port": 0
+  },
+  {
+   "from": "tone_norm_scale",
+   "from_port": 0,
+   "to": "tone_norm",
+   "to_port": 0
+  },
+  {
+   "from": "tone_norm",
+   "from_port": 0,
+   "to": "albedo_base",
+   "to_port": 0
+  },
+  {
+   "from": "specks",
+   "from_port": 0,
+   "to": "albedo_specks",
+   "to_port": 0
+  },
+  {
+   "from": "albedo_base",
+   "from_port": 0,
+   "to": "albedo_specks",
+   "to_port": 1
+  },
+  {
+   "from": "aggregate",
+   "from_port": 0,
+   "to": "albedo_specks",
+   "to_port": 2
+  },
+  {
+   "from": "drag",
+   "from_port": 0,
+   "to": "drag_col",
+   "to_port": 0
+  },
+  {
+   "from": "drag_col",
+   "from_port": 0,
+   "to": "albedo_drag",
+   "to_port": 0
+  },
+  {
+   "from": "albedo_specks",
+   "from_port": 0,
+   "to": "albedo_drag",
+   "to_port": 1
+  },
+  {
+   "from": "drag",
+   "from_port": 0,
+   "to": "albedo_drag",
+   "to_port": 2
+  },
+  {
+   "from": "stain",
+   "from_port": 0,
+   "to": "stain_col",
+   "to_port": 0
+  },
+  {
+   "from": "stain_col",
+   "from_port": 0,
+   "to": "albedo_stain",
+   "to_port": 0
+  },
+  {
+   "from": "albedo_drag",
+   "from_port": 0,
+   "to": "albedo_stain",
+   "to_port": 1
+  },
+  {
+   "from": "stain",
+   "from_port": 0,
+   "to": "albedo_stain",
+   "to_port": 2
+  },
+  {
+   "from": "oil",
+   "from_port": 0,
+   "to": "oil_col",
+   "to_port": 0
+  },
+  {
+   "from": "oil_col",
+   "from_port": 0,
+   "to": "albedo_oil",
+   "to_port": 0
+  },
+  {
+   "from": "albedo_stain",
+   "from_port": 0,
+   "to": "albedo_oil",
+   "to_port": 1
+  },
+  {
+   "from": "oil",
+   "from_port": 0,
+   "to": "albedo_oil",
+   "to_port": 2
+  },
+  {
+   "from": "crack",
+   "from_port": 0,
+   "to": "crack_col",
+   "to_port": 0
+  },
+  {
+   "from": "crack_col",
+   "from_port": 0,
+   "to": "albedo_crack",
+   "to_port": 0
+  },
+  {
+   "from": "albedo_oil",
+   "from_port": 0,
+   "to": "albedo_crack",
+   "to_port": 1
+  },
+  {
+   "from": "crack",
+   "from_port": 0,
+   "to": "albedo_crack",
+   "to_port": 2
+  },
+  {
+   "from": "pores",
+   "from_port": 0,
+   "to": "pore_col",
+   "to_port": 0
+  },
+  {
+   "from": "pore_col",
+   "from_port": 0,
+   "to": "albedo_pores",
+   "to_port": 0
+  },
+  {
+   "from": "albedo_crack",
+   "from_port": 0,
+   "to": "albedo_pores",
+   "to_port": 1
+  },
+  {
+   "from": "pores",
+   "from_port": 0,
+   "to": "albedo_pores",
+   "to_port": 2
+  },
+  {
+   "from": "scuff_col",
+   "from_port": 0,
+   "to": "albedo_scuffs",
+   "to_port": 0
+  },
+  {
+   "from": "albedo_pores",
+   "from_port": 0,
+   "to": "albedo_scuffs",
+   "to_port": 1
+  },
+  {
+   "from": "scuffs",
+   "from_port": 0,
+   "to": "albedo_scuffs",
+   "to_port": 2
+  },
+  {
+   "from": "tone_norm",
+   "from_port": 0,
+   "to": "rough_base_shift",
+   "to_port": 0
+  },
+  {
+   "from": "rough_base_shift",
+   "from_port": 0,
+   "to": "rough_base_norm",
+   "to_port": 0
+  },
+  {
+   "from": "rough_base_norm",
+   "from_port": 0,
+   "to": "rough_base_scale",
+   "to_port": 0
+  },
+  {
+   "from": "rough_base_scale",
+   "from_port": 0,
+   "to": "rough_base",
+   "to_port": 0
+  },
+  {
+   "from": "oil",
+   "from_port": 0,
+   "to": "rough_oil",
+   "to_port": 0
+  },
+  {
+   "from": "rough_base",
+   "from_port": 0,
+   "to": "rough_1",
+   "to_port": 0
+  },
+  {
+   "from": "rough_oil",
+   "from_port": 0,
+   "to": "rough_1",
+   "to_port": 1
+  },
+  {
+   "from": "drag",
+   "from_port": 0,
+   "to": "rough_drag",
+   "to_port": 0
+  },
+  {
+   "from": "rough_1",
+   "from_port": 0,
+   "to": "rough_2",
+   "to_port": 0
+  },
+  {
+   "from": "rough_drag",
+   "from_port": 0,
+   "to": "rough_2",
+   "to_port": 1
+  },
+  {
+   "from": "pores",
+   "from_port": 0,
+   "to": "rough_pores",
+   "to_port": 0
+  },
+  {
+   "from": "rough_2",
+   "from_port": 0,
+   "to": "rough_3",
+   "to_port": 0
+  },
+  {
+   "from": "rough_pores",
+   "from_port": 0,
+   "to": "rough_3",
+   "to_port": 1
+  },
+  {
+   "from": "scuffs",
+   "from_port": 0,
+   "to": "rough_scuffs",
+   "to_port": 0
+  },
+  {
+   "from": "rough_3",
+   "from_port": 0,
+   "to": "rough_4",
+   "to_port": 0
+  },
+  {
+   "from": "rough_scuffs",
+   "from_port": 0,
+   "to": "rough_4",
+   "to_port": 1
+  },
+  {
+   "from": "grain",
+   "from_port": 0,
+   "to": "h_base",
+   "to_port": 0
+  },
+  {
+   "from": "patch",
+   "from_port": 0,
+   "to": "h_patch",
+   "to_port": 0
+  },
+  {
+   "from": "h_base",
+   "from_port": 0,
+   "to": "h_1",
+   "to_port": 0
+  },
+  {
+   "from": "h_patch",
+   "from_port": 0,
+   "to": "h_1",
+   "to_port": 1
+  },
+  {
+   "from": "micro",
+   "from_port": 0,
+   "to": "h_micro",
+   "to_port": 0
+  },
+  {
+   "from": "h_1",
+   "from_port": 0,
+   "to": "h_2",
+   "to_port": 0
+  },
+  {
+   "from": "h_micro",
+   "from_port": 0,
+   "to": "h_2",
+   "to_port": 1
+  },
+  {
+   "from": "aggregate",
+   "from_port": 0,
+   "to": "h_aggregate",
+   "to_port": 0
+  },
+  {
+   "from": "h_2",
+   "from_port": 0,
+   "to": "h_3",
+   "to_port": 0
+  },
+  {
+   "from": "h_aggregate",
+   "from_port": 0,
+   "to": "h_3",
+   "to_port": 1
+  },
+  {
+   "from": "h_3",
+   "from_port": 0,
+   "to": "h_4",
+   "to_port": 0
+  },
+  {
+   "from": "crack",
+   "from_port": 0,
+   "to": "h_crack",
+   "to_port": 0
+  },
+  {
+   "from": "h_4",
+   "from_port": 0,
+   "to": "h_5",
+   "to_port": 0
+  },
+  {
+   "from": "h_crack",
+   "from_port": 0,
+   "to": "h_5",
+   "to_port": 1
+  },
+  {
+   "from": "pores",
+   "from_port": 0,
+   "to": "h_pores",
+   "to_port": 0
+  },
+  {
+   "from": "h_5",
+   "from_port": 0,
+   "to": "h_6",
+   "to_port": 0
+  },
+  {
+   "from": "h_pores",
+   "from_port": 0,
+   "to": "h_6",
+   "to_port": 1
+  },
+  {
+   "from": "h_6",
+   "from_port": 0,
+   "to": "normal",
+   "to_port": 0
+  },
+  {
+   "from": "crack",
+   "from_port": 0,
+   "to": "ao_crack",
+   "to_port": 0
+  },
+  {
+   "from": "pores",
+   "from_port": 0,
+   "to": "ao_pores",
+   "to_port": 0
+  },
+  {
+   "from": "stain",
+   "from_port": 0,
+   "to": "ao_stain",
+   "to_port": 0
+  },
+  {
+   "from": "ao_crack",
+   "from_port": 0,
+   "to": "occlusion",
+   "to_port": 0
+  },
+  {
+   "from": "ao_pores",
+   "from_port": 0,
+   "to": "occlusion",
+   "to_port": 1
+  },
+  {
+   "from": "occlusion",
+   "from_port": 0,
+   "to": "occlusion_2",
+   "to_port": 0
+  },
+  {
+   "from": "ao_stain",
+   "from_port": 0,
+   "to": "occlusion_2",
+   "to_port": 1
+  },
+  {
+   "from": "occlusion_2",
+   "from_port": 0,
+   "to": "occlusion_inv",
+   "to_port": 1
+  },
+  {
+   "from": "albedo_scuffs",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "metallic",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 1
+  },
+  {
+   "from": "rough_4",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 2
+  },
+  {
+   "from": "normal",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 4
+  },
+  {
+   "from": "occlusion_inv",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 5
+  },
+  {
+   "from": "h_6",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 6
+  }
+ ],
+ "label": "Graph",
+ "name": "hangar_concrete",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "parameters": {},
+ "type": "graph",
+ "nodes": [
+  {
+   "name": "tone",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "iterations": 4,
+    "persistence": 0.6,
+    "scale_x": 3,
+    "scale_y": 3
+   },
+   "type": "perlin",
+   "seed_int": 11
+  },
+  {
+   "name": "patch",
+   "node_position": {
+    "x": 180,
+    "y": 140
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 5,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.55,
+    "scale_x": 7,
+    "scale_y": 7
+   },
+   "type": "fbm4",
+   "seed_int": 12
+  },
+  {
+   "name": "grain",
+   "node_position": {
+    "x": 360,
+    "y": 280
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 4,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.55,
+    "scale_x": 85,
+    "scale_y": 85
+   },
+   "type": "fbm4",
+   "seed_int": 13
+  },
+  {
+   "name": "micro",
+   "node_position": {
+    "x": 540,
+    "y": 420
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 2,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.5,
+    "scale_x": 240,
+    "scale_y": 240
+   },
+   "type": "fbm4",
+   "seed_int": 14
+  },
+  {
+   "name": "aggregate_src",
+   "node_position": {
+    "x": 720,
+    "y": 560
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 2,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.6,
+    "scale_x": 330,
+    "scale_y": 330
+   },
+   "type": "fbm4",
+   "seed_int": 15
+  },
+  {
+   "name": "aggregate_shift",
+   "node_position": {
+    "x": 900,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.62,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "aggregate_norm",
+   "node_position": {
+    "x": 1080,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 8.333333333333334,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "aggregate_scale",
+   "node_position": {
+    "x": 1260,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.45,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "aggregate",
+   "node_position": {
+    "x": 1440,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_cells",
+   "node_position": {
+    "x": 1620,
+    "y": 0
+   },
+   "parameters": {
+    "intensity": 0.7,
+    "randomness": 0.9,
+    "scale_x": 4,
+    "scale_y": 5,
+    "stretch_x": 1,
+    "stretch_y": 1
+   },
+   "type": "voronoi2",
+   "seed_int": 16
+  },
+  {
+   "name": "crack_inv",
+   "node_position": {
+    "x": 1800,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 1.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_line_shift",
+   "node_position": {
+    "x": 1980,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.94,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_line_norm",
+   "node_position": {
+    "x": 2160,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 19.999999999999982,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_line_scale",
+   "node_position": {
+    "x": 2340,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 1.0,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_line",
+   "node_position": {
+    "x": 2520,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_noise",
+   "node_position": {
+    "x": 2700,
+    "y": 840
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 3,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.55,
+    "scale_x": 9,
+    "scale_y": 8
+   },
+   "type": "fbm4",
+   "seed_int": 17
+  },
+  {
+   "name": "crack_break_shift",
+   "node_position": {
+    "x": 2880,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.42,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_break_norm",
+   "node_position": {
+    "x": 3060,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 6.250000000000001,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_break_scale",
+   "node_position": {
+    "x": 3240,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 1.0,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack_break",
+   "node_position": {
+    "x": 3420,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "crack",
+   "node_position": {
+    "x": 3600,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.5,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "pores_src",
+   "node_position": {
+    "x": 3780,
+    "y": 420
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 2,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.55,
+    "scale_x": 420,
+    "scale_y": 420
+   },
+   "type": "fbm4",
+   "seed_int": 18
+  },
+  {
+   "name": "pores_shift",
+   "node_position": {
+    "x": 3960,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.67,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "pores_norm",
+   "node_position": {
+    "x": 4140,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 10.000000000000002,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "pores_scale",
+   "node_position": {
+    "x": 4320,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.3,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "pores",
+   "node_position": {
+    "x": 4500,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "scuff_src",
+   "node_position": {
+    "x": 4680,
+    "y": 1120
+   },
+   "parameters": {
+    "angle": -1,
+    "layers": 4,
+    "length": 0.4,
+    "randomness": 0.9,
+    "waviness": 0.6,
+    "width": 0.03
+   },
+   "type": "scratches2",
+   "seed_int": 19
+  },
+  {
+   "name": "scuffs_shift",
+   "node_position": {
+    "x": 4860,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.04,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "scuffs_norm",
+   "node_position": {
+    "x": 5040,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 11.11111111111111,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "scuffs_scale",
+   "node_position": {
+    "x": 5220,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.3,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "scuffs",
+   "node_position": {
+    "x": 5400,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "drag_src",
+   "node_position": {
+    "x": 5580,
+    "y": 560
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 4,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.55,
+    "scale_x": 40,
+    "scale_y": 3
+   },
+   "type": "fbm4",
+   "seed_int": 20
+  },
+  {
+   "name": "drag_shift",
+   "node_position": {
+    "x": 5760,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.66,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "drag_norm",
+   "node_position": {
+    "x": 5940,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 12.500000000000007,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "drag_scale",
+   "node_position": {
+    "x": 6120,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.3,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "drag",
+   "node_position": {
+    "x": 6300,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_src",
+   "node_position": {
+    "x": 6480,
+    "y": 0
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 5,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.6,
+    "scale_x": 4.5,
+    "scale_y": 4.5
+   },
+   "type": "fbm4",
+   "seed_int": 21
+  },
+  {
+   "name": "stain_shift",
+   "node_position": {
+    "x": 6660,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.6,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_norm",
+   "node_position": {
+    "x": 6840,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 10.000000000000002,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_scale",
+   "node_position": {
+    "x": 7020,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.45,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain",
+   "node_position": {
+    "x": 7200,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "oil_src",
+   "node_position": {
+    "x": 7380,
+    "y": 700
+   },
+   "parameters": {
+    "iterations": 4,
+    "persistence": 0.6,
+    "scale_x": 2.2,
+    "scale_y": 2.2
+   },
+   "type": "perlin",
+   "seed_int": 22
+  },
+  {
+   "name": "oil_shift",
+   "node_position": {
+    "x": 7560,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.475,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "oil_norm",
+   "node_position": {
+    "x": 7740,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 13.333333333333321,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "oil_scale",
+   "node_position": {
+    "x": 7920,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.55,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "oil",
+   "node_position": {
+    "x": 8100,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_w",
+   "node_position": {
+    "x": 8280,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.45,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "patch_w",
+   "node_position": {
+    "x": 8460,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.35,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "grain_w",
+   "node_position": {
+    "x": 8640,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.2,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_sum",
+   "node_position": {
+    "x": 8820,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_sum2",
+   "node_position": {
+    "x": 9000,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_norm_shift",
+   "node_position": {
+    "x": 9180,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.35,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_norm_norm",
+   "node_position": {
+    "x": 9360,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 4.347826086956522,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_norm_scale",
+   "node_position": {
+    "x": 9540,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 1.0,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "tone_norm",
+   "node_position": {
+    "x": 9720,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "albedo_base",
+   "node_position": {
+    "x": 9900,
+    "y": 140
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "a": 1,
+       "r": 0.2980392156862745,
+       "g": 0.27450980392156865,
+       "b": 0.24313725490196078
+      },
+      {
+       "pos": 0.5,
+       "a": 1,
+       "r": 0.41568627450980394,
+       "g": 0.38823529411764707,
+       "b": 0.34509803921568627
+      },
+      {
+       "pos": 1.0,
+       "a": 1,
+       "r": 0.5686274509803921,
+       "g": 0.5333333333333333,
+       "b": 0.47058823529411764
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "specks",
+   "node_position": {
+    "x": 10080,
+    "y": 280
+   },
+   "parameters": {
+    "color": {
+     "a": 1,
+     "r": 0.5764705882352941,
+     "g": 0.5450980392156862,
+     "b": 0.48627450980392156,
+     "type": "Color"
+    }
+   },
+   "type": "uniform"
+  },
+  {
+   "name": "albedo_specks",
+   "node_position": {
+    "x": 10260,
+    "y": 420
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 3
+   },
+   "type": "blend"
+  },
+  {
+   "name": "drag_col",
+   "node_position": {
+    "x": 10440,
+    "y": 560
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "a": 1,
+       "r": 0.5411764705882353,
+       "g": 0.5098039215686274,
+       "b": 0.4588235294117647
+      },
+      {
+       "pos": 1.0,
+       "a": 1,
+       "r": 0.43529411764705883,
+       "g": 0.4117647058823529,
+       "b": 0.3764705882352941
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "albedo_drag",
+   "node_position": {
+    "x": 10620,
+    "y": 700
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 2
+   },
+   "type": "blend"
+  },
+  {
+   "name": "stain_col",
+   "node_position": {
+    "x": 10800,
+    "y": 840
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "a": 1,
+       "r": 0.35294117647058826,
+       "g": 0.3215686274509804,
+       "b": 0.2784313725490196
+      },
+      {
+       "pos": 1.0,
+       "a": 1,
+       "r": 0.2235294117647059,
+       "g": 0.2,
+       "b": 0.16862745098039217
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "albedo_stain",
+   "node_position": {
+    "x": 10980,
+    "y": 980
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 0
+   },
+   "type": "blend"
+  },
+  {
+   "name": "oil_col",
+   "node_position": {
+    "x": 11160,
+    "y": 1120
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "a": 1,
+       "r": 0.2901960784313726,
+       "g": 0.26666666666666666,
+       "b": 0.23529411764705882
+      },
+      {
+       "pos": 1.0,
+       "a": 1,
+       "r": 0.1803921568627451,
+       "g": 0.16470588235294117,
+       "b": 0.1450980392156863
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "albedo_oil",
+   "node_position": {
+    "x": 11340,
+    "y": 0
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 0
+   },
+   "type": "blend"
+  },
+  {
+   "name": "crack_col",
+   "node_position": {
+    "x": 11520,
+    "y": 140
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "a": 1,
+       "r": 0.23137254901960785,
+       "g": 0.21176470588235294,
+       "b": 0.1843137254901961
+      },
+      {
+       "pos": 1.0,
+       "a": 1,
+       "r": 0.14901960784313725,
+       "g": 0.13333333333333333,
+       "b": 0.12549019607843137
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "albedo_crack",
+   "node_position": {
+    "x": 11700,
+    "y": 280
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 0
+   },
+   "type": "blend"
+  },
+  {
+   "name": "pore_col",
+   "node_position": {
+    "x": 11880,
+    "y": 420
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "a": 1,
+       "r": 0.2901960784313726,
+       "g": 0.26666666666666666,
+       "b": 0.23529411764705882
+      },
+      {
+       "pos": 1.0,
+       "a": 1,
+       "r": 0.21568627450980393,
+       "g": 0.19607843137254902,
+       "b": 0.17254901960784313
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "albedo_pores",
+   "node_position": {
+    "x": 12060,
+    "y": 560
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 0
+   },
+   "type": "blend"
+  },
+  {
+   "name": "scuff_col",
+   "node_position": {
+    "x": 12240,
+    "y": 700
+   },
+   "parameters": {
+    "color": {
+     "a": 1,
+     "r": 0.6431372549019608,
+     "g": 0.6078431372549019,
+     "b": 0.5490196078431373,
+     "type": "Color"
+    }
+   },
+   "type": "uniform"
+  },
+  {
+   "name": "albedo_scuffs",
+   "node_position": {
+    "x": 12420,
+    "y": 840
+   },
+   "parameters": {
+    "amount": 1.0,
+    "blend_type": 3
+   },
+   "type": "blend"
+  },
+  {
+   "name": "rough_base_shift",
+   "node_position": {
+    "x": 12600,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_base_norm",
+   "node_position": {
+    "x": 12780,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 1.0,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_base_scale",
+   "node_position": {
+    "x": 12960,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.12,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_base",
+   "node_position": {
+    "x": 13140,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.74,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_oil",
+   "node_position": {
+    "x": 13320,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.14,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_1",
+   "node_position": {
+    "x": 13500,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_drag",
+   "node_position": {
+    "x": 13680,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.04,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_2",
+   "node_position": {
+    "x": 13860,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_pores",
+   "node_position": {
+    "x": 14040,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.05,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_3",
+   "node_position": {
+    "x": 14220,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_scuffs",
+   "node_position": {
+    "x": 14400,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.03,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "rough_4",
+   "node_position": {
+    "x": 14580,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_base",
+   "node_position": {
+    "x": 14760,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.05,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_patch",
+   "node_position": {
+    "x": 14940,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.05,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_1",
+   "node_position": {
+    "x": 15120,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_micro",
+   "node_position": {
+    "x": 15300,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.015,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_2",
+   "node_position": {
+    "x": 15480,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_aggregate",
+   "node_position": {
+    "x": 15660,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.02,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_3",
+   "node_position": {
+    "x": 15840,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_4",
+   "node_position": {
+    "x": 16020,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.35,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_crack",
+   "node_position": {
+    "x": 16200,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.4,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_5",
+   "node_position": {
+    "x": 16380,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_pores",
+   "node_position": {
+    "x": 16560,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.08,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "h_6",
+   "node_position": {
+    "x": 16740,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "normal",
+   "node_position": {
+    "x": 16920,
+    "y": 560
+   },
+   "parameters": {
+    "buffer": 1,
+    "param2": 0,
+    "size": 11,
+    "strength": 1.0
+   },
+   "type": "normal_map2"
+  },
+  {
+   "name": "ao_crack",
+   "node_position": {
+    "x": 17100,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.18,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "ao_pores",
+   "node_position": {
+    "x": 17280,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.05,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "ao_stain",
+   "node_position": {
+    "x": 17460,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.06,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "occlusion",
+   "node_position": {
+    "x": 17640,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "occlusion_2",
+   "node_position": {
+    "x": 17820,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "occlusion_inv",
+   "node_position": {
+    "x": 18000,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 1.0,
+    "default_in2": 0.0,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "metallic",
+   "node_position": {
+    "x": 18180,
+    "y": 280
+   },
+   "parameters": {
+    "color": {
+     "a": 1,
+     "r": 0.0,
+     "g": 0.0,
+     "b": 0.0,
+     "type": "Color"
+    }
+   },
+   "type": "uniform"
+  },
+  {
+   "name": "Material",
+   "node_position": {
+    "x": 18360,
+    "y": 420
+   },
+   "parameters": {
+    "albedo_color": {
+     "a": 1,
+     "b": 1,
+     "g": 1,
+     "r": 1,
+     "type": "Color"
+    },
+    "ao": 1,
+    "depth_scale": 0,
+    "emission_energy": 1,
+    "flags_transparent": false,
+    "metallic": 1,
+    "normal": 1,
+    "roughness": 1,
+    "size": 11,
+    "sss": 0
+   },
+   "type": "material"
+  }
+ ]
+}

@@ -2,7 +2,9 @@
 
 import math
 
-from modeling import box, cylinder, empty, material, tube
+import bpy
+
+from modeling import box, cylinder, empty, material, mesh, tube
 
 
 def _zipper(root, dark, metal, highlight):
@@ -31,42 +33,73 @@ def _toggle(root, dark, metal, highlight):
     lever.animation_data.action.name = "Release"
 
 
-SEGMENTS = (
-    (0, .0037), (.0030, .0018), (.0030, -.0018), (0, -.0037),
-    (-.0030, -.0018), (-.0030, .0018), (0, 0),
-)
-DIGITS = (
-    (0, 1, 2, 3, 4, 5), (1, 2), (0, 1, 6, 4, 3), (0, 1, 6, 2, 3),
-    (5, 6, 1, 2), (0, 5, 6, 2, 3), (0, 5, 4, 3, 2, 6),
-    (0, 1, 2), (0, 1, 2, 3, 4, 5, 6), (0, 1, 2, 3, 5, 6),
-)
+def _number(dial, digit, angle, radius, ink):
+    name = f"Number{digit}"
+    font = bpy.data.curves.new(name, "FONT")
+    font.body = str(digit)
+    font.offset = .02
+    text = bpy.data.objects.new(name, font)
+    bpy.context.collection.objects.link(text)
+    evaluated = text.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    glyph = bpy.data.meshes.new_from_object(evaluated)
+    bpy.data.objects.remove(text, do_unlink=True)
+    bpy.data.curves.remove(font)
 
-
-def _number(dial, digit, angle, ink):
-    radius = .0179
-    for index in DIGITS[digit]:
-        x, v = SEGMENTS[index]
-        size = (.005, .0007, .00105) if index in (0, 3, 6) else (.00105, .0007, .0030)
-        y = radius * math.cos(angle) - v * math.sin(angle)
-        z = radius * math.sin(angle) + v * math.cos(angle)
-        box("DigitSegment", (x, y, z), size, ink, dial, 0, rotation=(angle, 0, 0))
+    left = min(vertex.co.x for vertex in glyph.vertices)
+    right = max(vertex.co.x for vertex in glyph.vertices)
+    bottom = min(vertex.co.y for vertex in glyph.vertices)
+    top = max(vertex.co.y for vertex in glyph.vertices)
+    scale = .0155 / (top - bottom)
+    for vertex in glyph.vertices:
+        vertex.co.x = (vertex.co.x - (left + right) / 2) * scale
+        vertex.co.y = (vertex.co.y - (bottom + top) / 2) * scale
+    glyph.materials.append(ink)
+    number = bpy.data.objects.new(name, glyph)
+    bpy.context.collection.objects.link(number)
+    number.parent = dial
+    number.location = (0, radius * math.cos(angle), radius * math.sin(angle))
+    number.rotation_euler = (-math.pi / 2 - angle, math.pi, 0)
 
 
 def _combination(root, dark, metal, highlight):
-    box("Backplate", (0, .006, 0), (.118, .016, .047), metal, root, .005)
-    for z in (-.021, .021):
-        box("Bezel", (0, .019, z), (.113, .025, .007), metal, root, .003)
-    for x in (-.056, .055):
-        box("EndCap", (x, .022, 0), (.009, .026, .041), metal, root, .003)
-    ink = material("Legible dial digits", "F6DFAC", .62)
-    for index, x in enumerate((-.033, 0, .033), 1):
-        dial = empty(f"Dial{index:02}", (x, .025, 0), root)
-        cylinder("NumberDrum", (0, 0, 0), .0175, .026, dark, dial, sides=20, axis="X")
+    drum_center = (0, .029, .002)
+    read_angle = math.radians(50)
+    radius = .027
+    step = math.tau / 10
+    face_radius = radius * math.cos(step / 2)
+    box("Backplate", (0, .005, 0), (.121, .015, .054), metal, root, .004)
+    for x in (-.055, .055):
+        cylinder("EndCap", (x, *drum_center[1:]), .031, .009, metal, root, sides=24, axis="X")
+
+    # The case is inspected from the lock side, so +X is on the player's left.
+    ink = material("Ivory dial markings", "FFF1D7", .78, emission=.6)
+    dial_angles = [read_angle + (index - .5) * step for index in range(10)]
+    for index, x in enumerate((.033, 0, -.033), 1):
+        dial = empty(f"Dial{index:02}", (x, *drum_center[1:]), root)
+        vertices = [(side * .013, radius * math.cos(angle), radius * math.sin(angle))
+                    for side in (-1, 1) for angle in dial_angles]
+        faces = [(i, (i + 1) % 10, (i + 1) % 10 + 10, i + 10) for i in range(10)]
+        mesh("NumberDrum", vertices, faces, dark, (0, 0, 0), dial)
         for side in (-1, 1):
-            cylinder("DrumRim", (side * .012, 0, 0), .019, .004, highlight, dial, sides=20, axis="X")
+            cylinder("DrumRim", (side * .013, 0, 0), .0275, .0025, highlight, dial, sides=30, axis="X")
         for digit in range(10):
-            _number(dial, digit, -digit * math.tau / 10, ink)
-        box("IndexLine", (x, .033, -.024), (.010, .003, .003), highlight, root, .001)
+            _number(dial, digit, read_angle - digit * step, face_radius + .0003, ink)
+
+    # The housing covers the neighbouring digits and frames the active row.
+    opening = math.radians(23)
+    angles = [read_angle + opening + (math.tau - 2 * opening) * index / 28 for index in range(29)]
+    vertices = [(x, r * math.cos(angle), r * math.sin(angle))
+                for x, r in ((-.051, .031), (.051, .031), (.051, .0285), (-.051, .0285))
+                for angle in angles]
+    stride = len(angles)
+    faces = []
+    for side in range(4):
+        a = side * stride
+        b = (side + 1) % 4 * stride
+        faces.extend((a + i, a + i + 1, b + i + 1, b + i) for i in range(stride - 1))
+    faces.extend([(0, stride, stride * 2, stride * 3),
+                  (stride * 4 - 1, stride * 3 - 1, stride * 2 - 1, stride - 1)])
+    mesh("ReadoutHousing", vertices, faces, metal, drum_center, root)
 
 
 LOCKS = {"zipper_pull": _zipper, "toggle_latch": _toggle, "combination_lock": _combination}

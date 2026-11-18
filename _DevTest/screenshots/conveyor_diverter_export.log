@@ -1,0 +1,15 @@
+Info: Saved as "conveyor_diverter.blend"
+INFO Draco is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_meshopt_bridge.dll
+11:23:20 | INFO: Starting glTF 2.0 export
+11:23:20 | INFO: Extracting primitive: BranchMesh
+11:23:20 | INFO: Primitives created: 4
+11:23:20 | INFO: Extracting primitive: ConveyorDiverterMesh
+11:23:20 | INFO: Primitives created: 5
+11:23:20 | INFO: Extracting primitive: GatePivotMesh
+11:23:20 | INFO: Primitives created: 3
+11:23:20 | INFO: Finished glTF 2.0 export in 0.046205759048461914 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

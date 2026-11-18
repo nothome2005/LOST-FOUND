@@ -1,27 +1,28 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cunxbv38lkgpt"]
 
-[ext_resource type="Script" path="res://scenes/items/suitcase.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dmdmopm724f3f" path="res://scenes/items/suitcase.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/leather_trunk.tscn" id="2_model"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
-size = Vector3(0.67, 0.30, 0.51)
+size = Vector3(0.67, 0.3, 0.51)
 
-[node name="LeatherTrunk" type="RigidBody3D" node_paths=PackedStringArray("opening") groups=["luggage"]]
+[node name="LeatherTrunk" type="RigidBody3D" unique_id=1349393604 node_paths=PackedStringArray("opening") groups=["luggage"]]
 collision_layer = 2
 collision_mask = 7
 mass = 6.0
+continuous_cd = true
 linear_damp = 1.5
 angular_damp = 4.0
-continuous_cd = true
 script = ExtResource("1_script")
 display_name = "Кожаный дорожный кофр"
 opening = NodePath("Model")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=312603657]
 unique_name_in_owner = true
-position = Vector3(0, 0.155, -0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.025)
 shape = SubResource("Box_case")
 
-[node name="Model" parent="." instance=ExtResource("2_model")]
+[node name="Model" parent="." unique_id=1453333235 instance=ExtResource("2_model")]
 
 [editable path="Model"]
+[editable path="Model/Model"]

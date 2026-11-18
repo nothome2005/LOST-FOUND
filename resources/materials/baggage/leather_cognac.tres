@@ -1,7 +1,20 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://csy6bqw6ro6n0"]
+
+[ext_resource type="Texture2D" uid="uid://dbu1uydo1r4a" path="res://assets/textures/baggage/leather_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://dtitwsk6553rv" path="res://assets/textures/baggage/leather_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://btiqo1ex2v8qu" path="res://assets/textures/baggage/leather_roughness.png" id="3_surface"]
 
 [resource]
 resource_name = "Leather · Cognac"
-albedo_color = Color(0.600000, 0.400000, 0.258824, 1)
-metallic = 0
-roughness = 0.72
+albedo_color = Color(0.6, 0.4, 0.258824, 1)
+albedo_texture = ExtResource("1_albedo")
+roughness_texture = ExtResource("3_surface")
+normal_enabled = true
+normal_scale = 0.58
+normal_texture = ExtResource("2_normal")
+clearcoat_enabled = true
+clearcoat = 0.12
+clearcoat_roughness = 0.56
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 3.0

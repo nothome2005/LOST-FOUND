@@ -2,12 +2,13 @@
 
 import math
 
-from modeling import box, cylinder, empty, material, panel, tube
+from modeling import box, cylinder, empty, material, mesh, panel, sphere, tube
 
 
 BELT_TOP = .900
 BELT_WIDTH = .760
 MODULE_LENGTH = 2.0
+HANGAR_PITCH = math.atan2(.92, 3.88)
 
 
 def _table_frame(root, m, width, depth, height, finish):
@@ -20,11 +21,15 @@ def _table_frame(root, m, width, depth, height, finish):
 
 
 def _workbench(root, m):
-    _table_frame(root, m, 1.80, .82, .86, m["blue"])
-    box("WorkbenchApron", (0, 0, .814), (1.68, .698, .132), m["blue"], root)
-    box("WorkSurface", (0, 0, .876), (1.80, .82, .064), m["dark"], root, .017)
+    _table_frame(root, m, 1.80, .82, .86, m["wood_dark"])
+    box("WorkbenchApron", (0, 0, .814), (1.68, .698, .132), m["wood_dark"], root)
+    box("WorkSurface", (0, 0, .876), (1.80, .82, .064), m["wood"], root, .017)
     box("OpeningMat", (-.16, .057, .904), (1.14, .64, .015), m["blue_light"], root, .012)
-    box("RearStop", (0, -.381, .943), (1.75, .038, .095), m["blue"], root)
+    box("RearStop", (0, -.381, .943), (1.75, .038, .095), m["wood_dark"], root)
+    tablet = empty("Tablet", (-.55, .02, .916), root)
+    tablet.rotation_euler.z = .18
+    box("TabletBody", (0, 0, 0), (.26, .18, .014), m["dark"], tablet, .006)
+    box("TabletScreen", (0, 0, .008), (.225, .145, .004), m["tablet"], tablet, .002)
     drawer = empty("Drawer", (.547, .353, .746), root)
     box("DrawerFront", (0, .006, 0), (.49, .053, .140), m["steel"], drawer)
     box("DrawerBody", (0, -.160, -.037), (.46, .337, .062), m["steel"], drawer)
@@ -107,13 +112,13 @@ def _conveyor_straight(root, m):
 def _baggage_scanner(root, m):
     for side in (-1, 1):
         x = .512 * side
-        box("PortalUpright", (x, 0, .789), (.185, .65, 1.514), m["steel_dark"], root, .023)
+        box("PortalUpright", (x, 0, .789), (.185, .65, 1.514), m["machine"], root, .023)
         box("FloorFlange", (x, 0, .041), (.235, .76, .082), m["dark"], root)
         box("SafetyBar", (x, .333, 1.132), (.09, .025, .38), m["yellow"], root, .005)
         for z in (1.00, 1.09, 1.18, 1.27):
             box("PaintStripe", (x, .348, z), (.105, .008, .027), m["dark"], root, .002,
                 rotation=(0, -.42, 0))
-    box("TunnelHood", (0, 0, 1.604), (1.228, .71, .309), m["blue"], root, .029)
+    box("TunnelHood", (0, 0, 1.604), (1.228, .71, .309), m["machine"], root, .029)
     box("TunnelCeiling", (0, 0, 1.435), (.871, .675, .062), m["dark"], root, .006)
     for side in (-1, 1):
         for i in range(7):
@@ -122,7 +127,22 @@ def _baggage_scanner(root, m):
             box("CurtainStrip", (x, side * .307, 1.408 - length / 2), (.110, .021, length),
                 m["rubber"], root, .004)
     box("ControlHousing", (-.335, .362, 1.595), (.315, .063, .148), m["dark"], root, .011)
-    box("ScreenBlank", (-.351, .399, 1.603), (.217, .015, .098), m["screen"], root, .005)
+    box("ScreenBlank", (-.351, .399, 1.603), (.217, .015, .098), m["xray"], root, .005)
+    for i, x in enumerate((.10, .17, .24, .31)):
+        cylinder("StatusLamp", (x, .358, 1.60), .014, .014,
+                 m["green_lit"] if i < 3 else m["red_lit"], root, axis="Y")
+    cylinder("MonitorStand", (-.32, .05, 1.845), .030, .170, m["steel_dark"], root)
+    monitor = empty("Monitor", (-.32, .10, 1.975), root)
+    monitor.rotation_euler.x = .10
+    box("MonitorHousing", (0, 0, 0), (.42, .06, .30), m["dark"], monitor, .012)
+    box("MonitorScreen", (0, .031, 0), (.36, .012, .24), m["xray"], monitor, .004)
+    outline_pts = [(-.10, -.075), (.10, -.075), (.10, .055), (-.10, .055)]
+    tube("XrayCase", [(x, .040, z) for x, z in outline_pts], .004, m["xray_line"],
+         monitor, sides=4, closed=True)
+    tube("XrayHandle", [(-.035, .040, .055), (-.035, .040, .075), (.035, .040, .075),
+                        (.035, .040, .055)], .004, m["xray_line"], monitor, sides=4)
+    for z in (-.035, .005):
+        box("XrayRib", (0, .040, z), (.19, .004, .006), m["xray_line"], monitor, 0)
     indicator = empty("StatusLight", (.379, 0, 1.786), root)
     cylinder("BeaconBase", (0, 0, 0), .052, .027, m["dark"], indicator)
     cylinder("Beacon", (0, 0, .037), .037, .063, m["green_lit"], indicator, upper=.027)
@@ -206,9 +226,6 @@ def _claims_board(root, m):
         card.rotation_euler.y = tilt
         box("Paper", (0, 0, 0), (.300, .006, .396), m["cream"], card, .002)
         box("Picture", (0, .004, .046), (.232, .003, .165), (m["blue"], m["green"], m["yellow"])[i - 1], card, .002)
-        for row in range(3):
-            box("PrintedLine", (-.019 * row, .004, -.067 - row * .031),
-                (.206 - row * .038, .003, .008), m["steel_dark"], card, .001)
         cylinder("Pin", (0, .009, .173), .011, .022, m["yellow"], card, axis="Y")
 
 
@@ -234,6 +251,17 @@ def _hangar_wall(root, m):
         box("WallPost", (x, .112, 2.08), (.114, .154, 4.16), m["steel_dark"], root, .009)
 
 
+def _profile_prism(name, profile, y_min, y_max, mat, parent):
+    """Extrude a counterclockwise XZ profile between two Y planes."""
+    count = len(profile)
+    vertices = [(x, y_min, z) for x, z in profile] + [(x, y_max, z) for x, z in profile]
+    faces = [tuple(range(count)), tuple(reversed(range(count, count * 2)))]
+    for i in range(count):
+        j = (i + 1) % count
+        faces.append((j, i, i + count, j + count))
+    return mesh(name, vertices, faces, mat, (0, 0, 0), parent)
+
+
 def _hangar_frame(root, m):
     pitch = math.atan2(.92, 3.88)
     for x in (-3.88, 3.88):
@@ -249,6 +277,35 @@ def _hangar_frame(root, m):
     for x in (-2.0, 2.0):
         box("Luminaire", (x, 0, 4.420), (.757, .215, .090), m["dark"], root)
         box("Diffuser", (x, 0, 4.371), (.666, .145, .019), m["lamp"], root, .004)
+        roof_z = 5.0726 - math.tan(pitch) * abs(x)
+        for offset in (-.26, .26):
+            tube("LampRod", [(x + offset, 0, 4.465), (x + offset, 0, roof_z + .02)],
+                 .010, m["steel_dark"], root, sides=6)
+
+
+def _hangar_gable(root, m):
+    slope = math.tan(HANGAR_PITCH)
+    half_width = 4.03
+    base = 3.90
+    cladding_y = -.04
+
+    def top_at(x):
+        # Follows the underside of the roof cladding, tucked 25 mm into it.
+        return 5.0726 - slope * abs(x) + .025
+
+    profile = [(-half_width, base), (half_width, base),
+               (half_width, top_at(half_width)), (0, top_at(0)),
+               (-half_width, top_at(half_width))]
+    _profile_prism("GableCladding", profile, cladding_y - .0645, cladding_y + .0645,
+                   m["wall"], root)
+    for i in range(40):
+        x = -3.9 + .2 * i
+        height = top_at(x) - base - .02
+        box("GableRib", (x, cladding_y + .0855, base + height / 2), (.067, .042, height),
+            m["wall"], root, .004)
+    for side in (-1, 1):
+        box("RakeBeam", (side * 2.01, cladding_y + .10, 4.586), (4.14, .07, .11),
+            m["steel_dark"], root, .004, rotation=(0, side * HANGAR_PITCH, 0))
 
 
 def _hangar_roof(root, m):
@@ -263,25 +320,406 @@ def _hangar_roof(root, m):
     box("RoofCap", (0, 0, 5.17), (.40, 4.0, .100), m["steel_dark"], root)
 
 
+def _hangar_window(root, m):
+    box("ConcreteKickwall", (0, 0, .52), (4.0, .22, 1.04), m["concrete"], root, .012)
+    box("LowerCladding", (0, 0, 1.57), (4.0, .129, 1.06), m["wall"], root, .010)
+    for i in range(20):
+        x = -1.9 + .20 * i
+        box("Corrugation", (x, .072, 1.57), (.067, .042, 1.06), m["wall"], root, .008)
+    box("SillRail", (0, .10, 2.12), (4.0, .16, .10), m["steel_dark"], root, .006)
+    box("HeaderRail", (0, .10, 4.10), (4.0, .16, .12), m["steel_dark"], root, .006)
+    for x in (-1.943, 1.943):
+        box("WindowPost", (x, .08, 3.11), (.114, .154, 2.06), m["steel_dark"], root, .009)
+    box("Glazing", (0, .02, 3.11), (3.78, .03, 1.90), m["glass_lit"], root, 0)
+    for i in range(1, 8):
+        box("Mullion", (-1.943 + .4858 * i, .06, 3.11), (.045, .07, 1.90), m["steel_dark"], root, .003)
+    box("Transom", (0, .06, 3.11), (3.78, .07, .045), m["steel_dark"], root, .003)
+    box("InteriorSill", (0, .14, 2.19), (3.9, .10, .05), m["steel"], root, .004)
+
+
+def _wrench(root, m, x, z, length):
+    tube("Shaft", [(x, .045, z - length / 2), (x, .045, z + length / 2)], .011, m["steel"], root, sides=6)
+    cylinder("RingEnd", (x, .045, z - length / 2 - .012), .024, .018, m["steel"], root, axis="Y")
+    for side in (-1, 1):
+        box("Jaw", (x + side * .017, .045, z + length / 2 + .018), (.013, .018, .042), m["steel"], root, .003)
+
+
+def _screwdriver(root, m, x, z, handle_mat):
+    cylinder("Handle", (x, .048, z + .095), .016, .09, handle_mat, root)
+    tube("Blade", [(x, .048, z + .05), (x, .048, z - .075)], .006, m["steel"], root, sides=6)
+    box("Tip", (x, .048, z - .085), (.016, .008, .022), m["steel"], root, .002)
+
+
+def _pegboard(root, m):
+    box("Board", (0, 0, .5), (1.7, .03, 1.0), m["wood_dark"], root, .008)
+    for z in (.02, .98):
+        box("Trim", (0, .005, z), (1.7, .04, .04), m["wood"], root, .004)
+    for ix in range(12):
+        for iz in range(7):
+            box("Hole", (-.75 + ix * .136, .017, .12 + iz * .126), (.014, .006, .014), m["dark"], root, 0)
+    _wrench(root, m, -.62, .55, .20)
+    _wrench(root, m, -.48, .50, .16)
+    _screwdriver(root, m, -.25, .52, m["red"])
+    _screwdriver(root, m, -.15, .52, m["yellow"])
+    _screwdriver(root, m, -.05, .52, m["blue"])
+    tube("HammerHandle", [(.18, .045, .36), (.18, .045, .62)], .012, m["wood"], root, sides=6)
+    box("HammerHead", (.18, .045, .64), (.10, .035, .045), m["steel"], root, .006)
+    for side in (-1, 1):
+        tube("PlierJaw", [(.42 + side * .012, .045, .60), (.42 - side * .008, .045, .50)],
+             .008, m["steel"], root, sides=4)
+        tube("PlierGrip", [(.42 - side * .008, .045, .50), (.42 + side * .030, .045, .36)],
+             .011, m["red"], root, sides=6)
+    cylinder("TapeRoll", (.62, .05, .45), .040, .030, m["cream"], root, axis="Y")
+    box("SquareBlade", (-.425, .045, .16), (.25, .008, .04), m["steel"], root, .002)
+    box("SquareStock", (-.53, .045, .26), (.04, .008, .24), m["steel"], root, .002)
+    tube("LevelBody", [(.05, .045, .20), (.55, .045, .20)], .018, m["yellow"], root, sides=4)
+    box("LevelVial", (.30, .062, .20), (.06, .012, .024), m["glass_lit"], root, .003)
+
+
+def _toolbox(root, m):
+    box("Bottom", (0, 0, .011), (.50, .24, .022), m["red"], root, .006)
+    box("FrontWall", (0, .109, .111), (.50, .022, .178), m["red"], root, .006)
+    box("BackWall", (0, -.109, .111), (.50, .022, .178), m["red"], root, .006)
+    for side in (-1, 1):
+        box("SideWall", (side * .239, 0, .111), (.022, .196, .178), m["red"], root, .006)
+        box("RimSide", (side * .246, 0, .196), (.028, .252, .020), m["red"], root, .004)
+        box("LatchPlate", (side * .155, .127, .150), (.056, .014, .070), m["steel"], root, .003)
+        box("LatchClasp", (side * .155, .1265, .104), (.032, .012, .026), m["steel_dark"], root, .002)
+        tube("SideHandle", [(side * .252, -.040, .150), (side * .275, -.006, .150),
+                            (side * .275, .006, .150), (side * .252, .040, .150)],
+             .009, m["dark"], root, sides=6)
+        cylinder("HingeKnuckle", (side * .155, -.121, .207), .012, .034,
+                 m["steel_dark"], root, axis="X")
+    box("RimFront", (0, .112, .196), (.464, .028, .020), m["red"], root, .004)
+    box("RimBack", (0, -.112, .196), (.464, .028, .020), m["red"], root, .004)
+    box("TrayFloor", (0, 0, .199), (.452, .194, .012), m["dark"], root, .003)
+    for side in (-1, 1):
+        box("TrayDivider", (side * .075, 0, .193), (.010, .192, .024), m["dark"], root, .002)
+    box("LabelPlate", (0, .1215, .163), (.100, .004, .032), m["cream"], root, .001)
+    box("LabelLine", (0, .1245, .163), (.072, .002, .006), m["dark"], root, 0)
+    box("HingeStrip", (0, -.121, .209), (.340, .010, .012), m["steel_dark"], root, .002)
+    tube("StandScrewdriverBlade", [(-.160, .058, .206), (-.146, .046, .284)], .005,
+         m["steel"], root, sides=6)
+    tube("StandScrewdriverHandle", [(-.146, .046, .284), (-.132, .034, .368)], .017,
+         m["yellow"], root, sides=8)
+    tube("StandScrewdriverBBlade", [(-.088, .068, .206), (-.080, .056, .272)], .004,
+         m["steel"], root, sides=6)
+    tube("StandScrewdriverBHandle", [(-.080, .056, .272), (-.072, .044, .342)], .014,
+         m["blue"], root, sides=8)
+    tube("WrenchBody", [(-.115, -.055, .213), (.105, -.055, .213)], .008, m["steel"], root, sides=6)
+    for end, outward in ((-.115, -1), (.105, 1)):
+        tube("WrenchJaw", [(end, -.055, .213), (end + outward * .028, -.072, .213)], .007,
+             m["steel"], root, sides=5)
+        tube("WrenchJaw", [(end, -.055, .213), (end + outward * .028, -.038, .213)], .007,
+             m["steel"], root, sides=5)
+    tube("PlierGrip", [(.125, -.040, .214), (.218, .030, .214)], .009, m["red"], root, sides=6)
+    tube("PlierGrip", [(.125, .030, .214), (.218, -.040, .214)], .009, m["red"], root, sides=6)
+    tube("PlierNose", [(.125, -.040, .214), (.078, -.068, .206)], .005, m["steel"], root, sides=5)
+    tube("PlierNose", [(.125, .030, .214), (.078, .058, .206)], .005, m["steel"], root, sides=5)
+    lid = empty("Lid", (0, -.118, .208), root)
+    lid.rotation_euler.x = 1.95
+    box("LidPanel", (0, .125, .011), (.52, .250, .022), m["red"], lid, .006)
+    box("LidFront", (0, .244, -.020), (.496, .012, .040), m["red"], lid, .004)
+    for side in (-1, 1):
+        box("LidSide", (side * .254, .125, -.020), (.012, .250, .040), m["red"], lid, .004)
+    tube("LidHandle", [(-.060, .262, -.015), (0, .272, -.008), (.060, .262, -.015)],
+         .009, m["dark"], lid, sides=6)
+
+
+def _notice_board(root, m):
+    box("Frame", (0, 0, .5), (1.5, .04, 1.0), m["wood_dark"], root, .010)
+    box("Cork", (0, .022, .5), (1.40, .012, .90), m["cork"], root, .004)
+    papers = ((-.52, .62, .05), (-.20, .68, -.04), (.12, .60, .03), (.45, .66, -.06),
+              (-.35, .28, .04), (.30, .25, -.05))
+    for i, (x, z, tilt) in enumerate(papers, 1):
+        paper = empty(f"Paper{i:02}", (x, .030, z), root)
+        paper.rotation_euler.y = tilt
+        box("Sheet", (0, 0, 0), (.21, .004, .28), m["paper"], paper, .001)
+        cylinder("Pin", (0, .006, .12), .008, .014, m["red"] if i % 2 else m["yellow"], paper, axis="Y")
+    stickies = ((-.05, .30, "sticky"), (.55, .35, "sticky"), (-.60, .30, "sticky_pink"),
+                (.05, .86, "sticky_blue"), (.60, .86, "sticky"), (-.55, .86, "sticky"))
+    for i, (x, z, key) in enumerate(stickies, 1):
+        note = empty(f"Sticky{i:02}", (x, .031, z), root)
+        note.rotation_euler.y = .12 * (i % 3 - 1)
+        box("Note", (0, 0, 0), (.075, .005, .075), m[key], note, .001)
+    for x, z in ((.18, .42), (-.12, .45)):
+        box("PhotoBorder", (x, .031, z), (.16, .004, .13), m["paper"], root, .001)
+        box("Photo", (x, .034, z + .008), (.13, .003, .095), m["screen"], root, 0)
+
+
+def _ceiling_duct(root, m):
+    box("DuctBody", (0, 0, 0), (.62, 3.90, .52), m["steel"], root, .012)
+    for y in (-1.925, 0.0, 1.925):
+        box("DuctFlange", (0, y, 0), (.68, .055, .58), m["steel_dark"], root, .005)
+    for y in (-1.30, 1.30):
+        for x in (-.20, .20):
+            tube("HangerRod", [(x, y, .26), (x, y, .62)], .011, m["steel_dark"], root, sides=6)
+        box("HangerBracket", (0, y, .635), (.55, .05, .03), m["steel_dark"], root, .004)
+    box("VentFrame", (.318, -.55, -.045), (.022, .80, .40), m["steel_dark"], root, .004)
+    for i in range(6):
+        box("VentSlat", (.332, -.55, -.205 + i * .064), (.014, .72, .02), m["dark"], root, .002)
+    cylinder("BranchCollar", (-.335, .9, .02), .10, .06, m["steel_dark"], root, axis="X")
+    cylinder("BranchBlind", (-.368, .9, .02), .082, .015, m["dark"], root, axis="X")
+    box("StencilPlate", (.318, .95, .15), (.008, .28, .12), m["yellow"], root, .002)
+
+
+def _wall_conduit(root, m):
+    tube("MainConduit", [(-1.92, .075, 0), (1.92, .075, 0)], .032, m["steel_dark"], root, sides=8)
+    tube("LowConduit", [(-1.92, .075, -.16), (1.92, .075, -.16)], .016, m["steel_dark"], root, sides=6)
+    for x in (-1.5, -.2, 1.1):
+        box("ClampPlate", (x, .032, -.075), (.05, .064, .25), m["steel_dark"], root, .003)
+        box("StrapTop", (x, .075, 0), (.056, .036, .086), m["steel_dark"], root, .003)
+        box("StrapLow", (x, .075, -.16), (.038, .034, .052), m["steel_dark"], root, .002)
+    box("JunctionBox", (1.52, .058, .17), (.26, .10, .32), m["panel"], root, .008)
+    box("JunctionDoor", (1.52, .112, .17), (.21, .012, .27), m["panel"], root, .004)
+    box("PipeStub", (1.52, .075, .015), (.05, .05, .04), m["steel_dark"], root, .003)
+    cylinder("Indicator", (1.44, .122, .24), .014, .012, m["green_lit"], root, axis="Y")
+
+
+def _electrical_panel(root, m):
+    box("Cabinet", (0, .065, .53), (.78, .13, 1.06), m["panel"], root, .010)
+    box("Door", (0, .137, .53), (.69, .022, .93), m["panel"], root, .006)
+    box("DoorInset", (0, .150, .53), (.60, .006, .84), m["steel_dark"], root, .003)
+    box("Handle", (.27, .152, .46), (.035, .028, .16), m["dark"], root, .004)
+    box("LabelPlate", (0, .157, .90), (.30, .006, .072), m["cream"], root, .002)
+    box("WarningTag", (-.24, .157, .74), (.08, .006, .11), m["yellow"], root, .002)
+    for side in (-1, 1):
+        for z in (.42, .66):
+            box("Hinge", (side * .335, .148, z), (.035, .022, .10), m["dark"], root, .002)
+    for i in range(5):
+        box("VentSlat", (0, .155, .155 + i * .03), (.44, .006, .013), m["dark"], root, .001)
+    cylinder("Indicator", (.20, .155, .86), .013, .010, m["green_lit"], root, axis="Y")
+    for x in (-.22, .22):
+        cylinder("StubPipe", (x, .04, -.03), .026, .08, m["steel_dark"], root)
+
+
+def _fire_extinguisher(root, m):
+    box("Bracket", (0, .018, 0), (.20, .036, .30), m["steel_dark"], root, .004)
+    box("BracketArm", (0, .058, 0), (.06, .05, .05), m["steel_dark"], root, .003)
+    cylinder("Body", (0, .115, -.10), .075, .50, m["red"], root, sides=14)
+    cylinder("Shoulder", (0, .115, .165), .075, .045, m["red"], root, upper=.032)
+    cylinder("Neck", (0, .115, .21), .024, .05, m["dark"], root)
+    box("Valve", (0, .115, .247), (.07, .05, .04), m["dark"], root, .004)
+    box("Lever", (0, .135, .272), (.045, .09, .014), m["dark"], root, .003)
+    tube("Hose", [(.055, .19, .24), (.12, .205, .10), (.125, .19, -.22), (.10, .185, -.30)],
+         .012, m["rubber"], root, sides=6)
+    box("Nozzle", (.10, .185, -.325), (.035, .03, .06), m["dark"], root, .003)
+    box("Sign", (0, .012, .43), (.19, .014, .22), m["cream"], root, .002)
+    box("SignHead", (0, .022, .505), (.19, .004, .06), m["red"], root, .001)
+    box("SignMark", (0, .022, .41), (.055, .005, .09), m["red"], root, .001)
+    box("SignLabel", (0, .022, .35), (.11, .005, .02), m["dark"], root, .001)
+
+
+def _wall_clock(root, m):
+    cylinder("Rim", (0, .035, 0), .235, .07, m["clock_rim"], root, axis="Y", sides=24)
+    cylinder("Face", (0, .074, 0), .205, .014, m["clock_face"], root, axis="Y", sides=24)
+    for i in range(12):
+        angle = i * math.tau / 12
+        length = .040 if i % 3 == 0 else .026
+        box("Tick", (math.sin(angle) * .166, .084, math.cos(angle) * .166),
+            (.016 if i % 3 == 0 else .011, .006, length), m["dark"], root, 0,
+            rotation=(0, angle, 0))
+    hour_hand = empty("HourHand", (0, .089, 0), root)
+    hour_mesh = box("HourHandMesh", (0, 0, .054), (.020, .008, .108), m["dark"], hour_hand, .002)
+    hour_mesh["merge_name"] = "HourHandMesh"
+    minute_hand = empty("MinuteHand", (0, .089, 0), root)
+    minute_mesh = box("MinuteHandMesh", (0, 0, .082), (.014, .008, .164), m["dark"], minute_hand, .002)
+    minute_mesh["merge_name"] = "MinuteHandMesh"
+    second_hand = empty("SecondHand", (0, .100, 0), root)
+    second_mesh = box("SecondHandBlade", (0, 0, .072), (.009, .006, .160), m["red"], second_hand, .001)
+    second_mesh["merge_name"] = "SecondHandMesh"
+    second_tail = box("SecondHandTail", (0, 0, -.026), (.009, .006, .040), m["red"], second_hand, .001)
+    second_tail["merge_name"] = "SecondHandMesh"
+    cylinder("Hub", (0, .090, 0), .019, .014, m["yellow"], root, axis="Y", sides=10)
+
+
+def _pendant_lamp(root, m):
+    box("CeilingCap", (0, 0, -.018), (.11, .11, .036), m["steel_dark"], root)
+    tube("DropCable", [(0, 0, -.03), (0, 0, -1.04)], .007, m["rubber"], root, sides=6)
+    cylinder("Socket", (0, 0, -1.075), .048, .10, m["dark"], root)
+    cylinder("Shade", (0, 0, -1.26), .30, .23, m["steel_dark"], root, upper=.075)
+    cylinder("ShadeRim", (0, 0, -1.375), .303, .024, m["dark"], root)
+    cylinder("BulbStem", (0, 0, -1.40), .026, .05, m["dark"], root)
+    cylinder("Bulb", (0, 0, -1.455), .060, .085, m["bulb"], root, upper=.042)
+
+
+def _shelving_rack(root, m):
+    for x in (-1.06, 1.06):
+        for y in (-.255, .255):
+            box("Post", (x, y, 1.10), (.055, .055, 2.20), m["steel_dark"], root, .004)
+            box("FootPlate", (x, y, .015), (.16, .12, .03), m["dark"], root, .004)
+    for z in (.22, .80, 1.38, 1.96):
+        box("ShelfPanel", (0, 0, z), (2.12, .56, .032), m["steel"], root, .004)
+        box("ShelfLip", (0, .288, z + .015), (2.12, .022, .058), m["steel_dark"], root, .003)
+        for side in (-1, 1):
+            box("ShelfBeam", (side * 1.03, 0, z - .043), (.056, .55, .068), m["steel_dark"], root, .003)
+    tube("BackBraceA", [(-1.06, -.262, .30), (1.06, -.262, 1.90)], .012, m["steel_dark"], root, sides=4)
+    tube("BackBraceB", [(1.06, -.262, .30), (-1.06, -.262, 1.90)], .012, m["steel_dark"], root, sides=4)
+    box("TopCap", (0, .255, 2.205), (2.12, .03, .03), m["steel_dark"], root, .002)
+
+
+def _cardboard_box(root, m):
+    box("BoxBody", (0, 0, .17), (.52, .40, .34), m["cardboard"], root, .006)
+    box("TapeTop", (0, 0, .342), (.075, .402, .006), m["tape"], root, .001)
+    box("FlapSeam", (0, 0, .341), (.526, .004, .004), m["cardboard_dark"], root, 0)
+    box("Label", (.16, .202, .24), (.12, .004, .09), m["paper"], root, .001)
+    box("LabelLine", (.16, .205, .225), (.08, .002, .012), m["dark"], root, 0)
+    box("SideMark", (-.263, .07, .19), (.004, .09, .05), m["cardboard_dark"], root, 0)
+
+
+def _cardboard_box_open(root, m):
+    box("BoxBody", (0, 0, .17), (.52, .40, .34), m["cardboard"], root, .006)
+    box("BoxInterior", (0, 0, .336), (.47, .35, .01), m["cardboard_dark"], root, 0)
+    box("FrontFlap", (0, .212, .425), (.52, .018, .175), m["cardboard"], root, .003)
+    box("BackFlap", (0, -.212, .425), (.52, .018, .175), m["cardboard"], root, .003)
+    box("LeftFlap", (-.268, 0, .42), (.018, .36, .165), m["cardboard"], root, .003)
+    box("RightFlap", (.268, 0, .42), (.018, .36, .165), m["cardboard"], root, .003)
+    sphere("PackingPaper", (0, 0, .315), (.30, .24, .14), m["paper"], root, segments=10, belts=5)
+    box("Tag", (.18, .205, .39), (.09, .004, .06), m["paper"], root, .001)
+
+
+def _wooden_pallet(root, m):
+    for x in (-.52, 0, .52):
+        box("Stringer", (x, 0, .06), (.10, .80, .10), m["wood_dark"], root, .004)
+    for y in (-.34, 0, .34):
+        box("BottomBoard", (0, y, .011), (1.20, .13, .022), m["wood_dark"], root, .003)
+    for x in (-.55, -.183, .183, .55):
+        box("DeckBoard", (x, 0, .122), (.145, .80, .024), m["wood"], root, .003)
+    for x in (-.52, .52):
+        for y in (-.34, .34):
+            cylinder("Nail", (x, y, .136), .007, .008, m["steel_dark"], root, sides=6)
+
+
+def _steel_drum(root, m):
+    cylinder("Body", (0, 0, .43), .285, .86, m["drum"], root, sides=20)
+    for z in (.20, .62):
+        cylinder("Hoop", (0, 0, z), .298, .045, m["drum_dark"], root, sides=20)
+    cylinder("BottomRim", (0, 0, .022), .295, .045, m["drum_dark"], root, sides=20)
+    cylinder("TopRim", (0, 0, .855), .295, .035, m["drum_dark"], root, sides=20)
+    cylinder("Lid", (0, 0, .878), .268, .016, m["drum"], root, sides=20)
+    for x in (-.13, .13):
+        cylinder("Bung", (x, 0, .89), .028, .016, m["drum_dark"], root, sides=8)
+    box("Label", (0, -.292, .50), (.18, .006, .10), m["yellow"], root, .001)
+
+
+def _traffic_cone(root, m):
+    box("Base", (0, 0, .016), (.34, .34, .032), m["dark"], root, .006)
+    cylinder("Cone", (0, 0, .285), .145, .51, m["cone"], root, upper=.022, sides=14)
+    cylinder("Band", (0, 0, .335), .088, .075, m["reflective"], root, upper=.069, sides=14)
+    cylinder("Tip", (0, 0, .548), .022, .02, m["cone"], root, sides=10)
+
+
+def _trash_bin(root, m):
+    cylinder("Body", (0, 0, .32), .255, .64, m["bin"], root, sides=18)
+    cylinder("BottomRim", (0, 0, .028), .265, .056, m["dark"], root, sides=18)
+    cylinder("TopRim", (0, 0, .642), .262, .05, m["dark"], root, sides=18)
+    cylinder("Liner", (0, 0, .652), .205, .028, m["liner"], root, sides=14)
+    for x, y, size in ((.34, .10, (.105, .095, .09)), (.28, -.12, (.085, .07, .07)),
+                       (-.30, .16, (.07, .06, .05))):
+        sphere("PaperWad", (x, y, .045), size, m["paper"], root, segments=8, belts=4)
+
+
+def _canvas_sack(root, m):
+    sphere("SackBody", (0, 0, .30), (.58, .46, .60), m["sack"], root, segments=12, belts=6)
+    sphere("SackLump", (-.16, .08, .42), (.26, .22, .24), m["sack"], root, segments=10, belts=5)
+    cylinder("Neck", (0, .01, .60), .105, .10, m["sack"], root, sides=10, upper=.075)
+    cylinder("Tie", (0, .01, .588), .112, .034, m["rope"], root, sides=10)
+    cylinder("TopKnot", (0, .01, .662), .055, .06, m["sack"], root, sides=8, upper=.02)
+    box("Tag", (.115, .155, .54), (.07, .006, .10), m["paper"], root, .001, rotation=(0, .25, 0))
+
+
+def _fire_hose_reel(root, m):
+    box("BracketPlate", (0, .015, 0), (.42, .03, .50), m["steel_dark"], root, .004)
+    box("BracketArm", (0, .10, 0), (.10, .18, .08), m["steel_dark"], root, .004)
+    cylinder("ReelBack", (0, .13, 0), .27, .03, m["red"], root, axis="Y", sides=24)
+    cylinder("ReelDrum", (0, .22, 0), .15, .19, m["rubber"], root, axis="Y", sides=16)
+    cylinder("ReelFront", (0, .315, 0), .27, .03, m["red"], root, axis="Y", sides=24)
+    cylinder("Hub", (0, .335, 0), .065, .03, m["dark"], root, axis="Y", sides=10)
+    tube("HoseTail", [(0, .34, .20), (.05, .37, .33), (.02, .36, .44)], .022, m["rubber"], root, sides=6)
+    box("Nozzle", (.02, .36, .47), (.05, .05, .10), m["steel_dark"], root, .004)
+    box("Label", (0, .018, .32), (.18, .006, .07), m["yellow"], root, .001)
+
+
+def _wall_speaker(root, m):
+    box("MountPlate", (0, .012, 0), (.20, .024, .24), m["steel_dark"], root, .003)
+    box("Bracket", (0, .045, 0), (.07, .06, .07), m["steel_dark"], root, .003)
+    box("Body", (0, .115, 0), (.34, .14, .23), m["machine"], root, .010)
+    box("Grille", (0, .190, 0), (.30, .012, .19), m["dark"], root, .003)
+    for i in range(3):
+        box("GrilleBar", (0, .198, -.06 + i * .06), (.30, .006, .012), m["steel_dark"], root, .001)
+    cylinder("Driver", (0, .03, 0), .085, .05, m["steel_dark"], root, axis="Y", sides=10)
+    box("Label", (-.10, .201, .075), (.06, .004, .05), m["yellow"], root, .001)
+
+
+def _security_camera(root, m):
+    box("MountPlate", (0, .012, 0), (.16, .024, .20), m["steel_dark"], root, .003)
+    tube("Arm", [(0, .03, 0), (0, .17, .05)], .022, m["steel_dark"], root, sides=6)
+    camera = empty("Camera", (0, .21, .06), root)
+    camera.rotation_euler.x = math.radians(-25)
+    box("Housing", (0, 0, 0), (.14, .26, .13), m["machine"], camera, .010)
+    box("Visor", (0, .12, .045), (.16, .09, .022), m["dark"], camera, .003)
+    cylinder("Lens", (0, .14, -.005), .045, .03, m["dark"], camera, axis="Y", sides=12)
+    cylinder("LensGlass", (0, .157, -.005), .028, .008, m["screen"], camera, axis="Y", sides=10)
+    box("StatusLED", (-.045, .138, .055), (.02, .006, .012), m["red_lit"], camera, .001)
+
+
 BUILDERS = {
     "workbench": _workbench, "floor_scale": _floor_scale, "baggage_cart": _baggage_cart,
     "conveyor_straight": _conveyor_straight, "baggage_scanner": _baggage_scanner,
     "conveyor_diverter": _conveyor_diverter, "sorting_robot": _sorting_robot, "intake_tray": _intake_tray,
     "claims_board": _claims_board, "hangar_floor": _hangar_floor, "hangar_wall": _hangar_wall,
-    "hangar_frame": _hangar_frame, "hangar_roof": _hangar_roof,
+    "hangar_frame": _hangar_frame, "hangar_roof": _hangar_roof, "hangar_window": _hangar_window,
+    "hangar_gable": _hangar_gable,
+    "pegboard": _pegboard, "toolbox": _toolbox, "notice_board": _notice_board,
+    "ceiling_duct": _ceiling_duct, "wall_conduit": _wall_conduit,
+    "electrical_panel": _electrical_panel, "fire_extinguisher": _fire_extinguisher,
+    "wall_clock": _wall_clock, "pendant_lamp": _pendant_lamp,
+    "shelving_rack": _shelving_rack, "cardboard_box": _cardboard_box,
+    "cardboard_box_open": _cardboard_box_open, "wooden_pallet": _wooden_pallet,
+    "steel_drum": _steel_drum, "traffic_cone": _traffic_cone,
+    "trash_bin": _trash_bin, "canvas_sack": _canvas_sack,
+    "fire_hose_reel": _fire_hose_reel, "wall_speaker": _wall_speaker,
+    "security_camera": _security_camera,
 }
 
 
 def build_warehouse_model(root, kind):
     materials = {
-        "dark": material("Graphite frame", "25343D"), "rubber": material("Textured rubber", "353D43", .88),
-        "steel": material("Galvanized steel", "8597A2", .45, .40),
-        "steel_dark": material("Powder-coated steel", "4B616C", .60, .26),
-        "blue": material("Workbench blue", "467B94"), "blue_light": material("Blue rubber mat", "6AA0B4", .88),
-        "green": material("Intake green", "4E7F69"), "green_lit": material("Ready light", "79C69B", emission=.32),
-        "cream": material("Warm labels", "EEE1C3"), "yellow": material("Safety yellow", "EAC45F"),
-        "concrete": material("Concrete", "78888F", .91), "wall": material("Metal cladding", "637780", .74, .16),
+        "dark": material("Graphite frame", "2B2A26"), "rubber": material("Textured rubber", "3A3833", .88),
+        "steel": material("Galvanized steel", "9C9A90", .45, .40),
+        "steel_dark": material("Powder-coated steel", "565B52", .60, .26),
+        "blue": material("Teal accent", "4E7D8C"), "blue_light": material("Worn leather mat", "6B4F35", .88),
+        "green": material("Intake green", "5A6B54"), "green_lit": material("Ready light", "79C69B", emission=.32),
+        "red_lit": material("Fault light", "E06A4A", emission=.8),
+        "cream": material("Warm labels", "EEE1C3"), "yellow": material("Safety yellow", "E0A83C"),
+        "concrete": material("Concrete", "8D8579", .91), "wall": material("Metal cladding", "716C5F", .74, .16),
         "cork": material("Cork", "A3825F", .89), "screen": material("Screen glass", "365C6B", .25, .2),
         "lamp": material("Diffuser", "E8EEDE", .64, emission=.32),
+        "wood": material("Worn wood top", "9C7A50", .78), "wood_dark": material("Stained wood", "6E5138", .80),
+        "machine": material("Machine cream", "C7C0AE", .55, .10),
+        "red": material("Toolbox red", "B03A2E", .62),
+        "glass_lit": material("Sunlit glazing", "FFD9A0", .40, emission=.85),
+        "xray": material("X-ray screen", "123C3C", .30, emission=.55),
+        "xray_line": material("X-ray trace", "8FF2E0", .30, emission=1.6),
+        "tablet": material("Tablet glow", "BFE3EE", .30, emission=.6),
+        "paper": material("Office paper", "F2EAD6", .85),
+        "sticky": material("Sticky yellow", "F2C94C", .85),
+        "sticky_pink": material("Sticky pink", "E88BA0", .85),
+        "sticky_blue": material("Sticky blue", "7FB6C9", .85),
+        "cardboard": material("Cardboard", "B08A5E", .92),
+        "cardboard_dark": material("Cardboard interior", "7A5C3C", .93),
+        "tape": material("Packing tape", "C7B183", .48),
+        "sack": material("Canvas sack", "6F654A", .95),
+        "rope": material("Sack rope", "564B38", .90),
+        "drum": material("Steel drum enamel", "4E666B", .55, .35),
+        "drum_dark": material("Steel drum rim", "36474A", .50, .45),
+        "cone": material("Traffic cone", "C1522F", .72),
+        "reflective": material("Reflective band", "E9E0C6", .35, .05, emission=.10),
+        "bin": material("Bin enamel", "62726F", .50, .35),
+        "liner": material("Trash liner", "2A2B28", .88),
+        "clock_face": material("Clock face", "EFE8D5", .55),
+        "clock_rim": material("Clock rim", "2E2F2A", .45, .30),
+        "panel": material("Panel enamel", "8D938B", .50, .20),
+        "bulb": material("Warm bulb", "FFE3A8", .35, 0, emission=1.2),
     }
     BUILDERS[kind](root, materials)
