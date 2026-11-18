@@ -30,9 +30,10 @@ gi_mode = 2
 extra_cull_margin = 0.02
 instance_shader_parameters/unzip_offset = Vector3(0, 0, -0.011)
 
-[node name="ZipperPull" parent="Model/TravelDuffel/Lid/LockMount" node_paths=PackedStringArray("zipper_rows") instance=ExtResource("2_lock")]
+[node name="ZipperPull" parent="Model/TravelDuffel/Lid/LockMount" node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
 drag_path = ExtResource("4_zipper_path")
 zipper_rows = Array[NodePath]([NodePath("../../ZipperUpperRow"), NodePath("../../../FrontFlap/ZipperLowerRow")])
+zipper_slider_row = NodePath("../../ZipperUpperRow")
 
 [node name="LidGrip" type="Area3D" parent="Model/TravelDuffel/Lid"]
 position = Vector3(0, 0.055, -0.139)

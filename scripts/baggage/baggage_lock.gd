@@ -29,6 +29,8 @@ signal released
 @export var slider: Node3D
 ## The two zipper rows attached to the parts they seal.
 @export var zipper_rows: Array[MeshInstance3D]
+## The zipper row that retains the slider when the seam is fully open.
+@export var zipper_slider_row: MeshInstance3D
 ## Time for the slider to return after the lid shuts.
 @export_range(0.1, 1.0, 0.01, "suffix:s") var zipper_return_duration: float = 0.38
 
@@ -201,6 +203,9 @@ func _apply_zipper_pose() -> void:
 	var length: float = drag_path.get_baked_length()
 	var distance: float = _progress * length
 	slider.position = drag_path.sample_baked(distance)
+	var row_offset: Vector3 = zipper_slider_row.get_instance_shader_parameter(&"unzip_offset")
+	var parking_offset: Vector3 = global_basis.inverse() * (zipper_slider_row.global_basis * row_offset)
+	slider.position += parking_offset * smoothstep(0.96, 1.0, _progress)
 	var start: Vector3 = drag_path.sample_baked(maxf(distance - 0.007, 0.0))
 	var end: Vector3 = drag_path.sample_baked(minf(distance + 0.007, length))
 	var tangent: Vector3 = start.direction_to(end)

@@ -86,6 +86,8 @@ func drag_baggage(motion: Vector2, camera: Camera3D) -> void:
 
 ## Releases the grip on mouse-up or when the game pauses.
 func release_baggage() -> void:
+	if not is_dragging():
+		return
 	if is_instance_valid(_grabbed_lock):
 		_grabbed_lock.end_drag()
 	if is_instance_valid(_grabbed_lid):
