@@ -13,7 +13,7 @@ height = 1.75
 [sub_resource type="SphereShape3D" id="Sphere_carry"]
 radius = 0.48
 
-[node name="Player" type="CharacterBody3D" unique_id=187561972]
+[node name="Player" type="CharacterBody3D" unique_id=187561972 groups=["player"]]
 process_mode = 1
 collision_layer = 4
 collision_mask = 3
@@ -30,7 +30,7 @@ transform = Transform3D(1, 0, 0, 0, 0.99280864, 0.119712204, 0, -0.119712204, 0.
 current = true
 fov = 78.0
 near = 0.04
-far = 80.0
+far = 2200.0
 
 [node name="Interaction" type="RayCast3D" parent="Camera3D" unique_id=1234503092 node_paths=PackedStringArray("carry_anchor", "carry_clearance", "lock_ray")]
 unique_name_in_owner = true

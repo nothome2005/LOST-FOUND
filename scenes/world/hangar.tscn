@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://c4ycpxexd2glp"]
 
 [ext_resource type="LightmapGIData" uid="uid://ctgubuhfyr0yq" path="res://scenes/world/hangar.lmbake" id="1_2sy7e"]
+[ext_resource type="Environment" uid="uid://c5u2kq8lx8os1" path="res://resources/world/airfield_environment.tres" id="1_environment"]
+[ext_resource type="Script" uid="uid://dpeg1fyhfev7w" path="res://scripts/world/environment_blender.gd" id="2_env_blender"]
 [ext_resource type="PackedScene" uid="uid://c21tthtiudmql" path="res://assets/3d/environment/hangar_floor/hangar_floor.glb" id="2_floor"]
+[ext_resource type="Environment" uid="uid://c3ep5b2c8r4h2" path="res://resources/world/hangar_environment.tres" id="3_interior_environment"]
 [ext_resource type="PackedScene" uid="uid://b2hqc41wm7oob" path="res://assets/3d/environment/hangar_wall/hangar_wall.glb" id="3_wall"]
 [ext_resource type="PackedScene" uid="uid://2l81oydve0ip" path="res://assets/3d/environment/hangar_frame/hangar_frame.glb" id="4_frame"]
 [ext_resource type="PackedScene" uid="uid://bfwocb0f7xa0k" path="res://assets/3d/environment/hangar_roof/hangar_roof.glb" id="5_roof"]
@@ -51,6 +54,9 @@
 [ext_resource type="PackedScene" uid="uid://dyux1ccgt15dd" path="res://assets/3d/environment/wall_speaker/wall_speaker.glb" id="50_speaker"]
 [ext_resource type="PackedScene" uid="uid://pg3foqh5fxub" path="res://assets/3d/environment/security_camera/security_camera.glb" id="51_camera"]
 [ext_resource type="PackedScene" uid="uid://dq0w4m8x2v7te" path="res://scenes/world/hangar_door.tscn" id="52_door"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_interior_zone"]
+size = Vector3(7.8, 4.4, 11.9)
 
 [sub_resource type="BoxShape3D" id="Box_floor"]
 size = Vector3(8, 0.18, 12)
@@ -199,6 +205,21 @@ supersampling = true
 directional = true
 interior = true
 light_data = ExtResource("1_2sy7e")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1955949026]
+environment = ExtResource("1_environment")
+script = ExtResource("2_env_blender")
+interior_environment = ExtResource("3_interior_environment")
+
+[node name="InteriorZone" type="Area3D" parent="." unique_id=1225779983]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteriorZone" unique_id=816587996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("BoxShape_interior_zone")
 
 [node name="Architecture" type="Node3D" parent="." unique_id=1909259248]
 
@@ -767,20 +788,11 @@ box_projection = true
 interior = true
 enable_shadows = true
 
-[node name="InteriorHaze" type="FogVolume" parent="Lighting" unique_id=2127540118]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
-shape = 3
-size = Vector3(7.8, 4.5, 11.9)
-density = 0.025
-albedo = Color(0.92, 0.86, 0.77, 1)
-edge_fade = 0.35
-
 [node name="RearLeftFill" type="OmniLight3D" parent="Lighting" unique_id=471290713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.1, -5.72)
 light_color = Color(1, 0.92, 0.79, 1)
 light_energy = 0.44
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.5
 light_specular = 0.35
 omni_range = 5.2
@@ -791,7 +803,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.1, -5.72)
 light_color = Color(1, 0.94, 0.85, 1)
 light_energy = 0.44
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.5
 light_specular = 0.35
 omni_range = 5.2
@@ -802,7 +813,6 @@ transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, -2, 4.1,
 light_color = Color(1, 0.93, 0.83, 1)
 light_energy = 1.5
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.45
 light_specular = 0.45
 shadow_blur = 1.5
@@ -816,7 +826,6 @@ transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, 2, 4.1, 
 light_color = Color(1, 0.96, 0.88, 1)
 light_energy = 1.5
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.45
 light_specular = 0.45
 shadow_blur = 1.5
@@ -830,7 +839,6 @@ transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, -2, 4.1,
 light_color = Color(1, 0.95, 0.85, 1)
 light_energy = 2.15
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.45
 light_specular = 0.45
 shadow_enabled = true
@@ -846,7 +854,6 @@ transform = Transform3D(-0.45217612, -0.62727505, 0.63408417, 0, 0.71091354, 0.7
 light_color = Color(1, 0.89, 0.74, 1)
 light_energy = 2.3
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.45
 light_specular = 0.45
 shadow_enabled = true
@@ -862,7 +869,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4.1, 5.72)
 light_color = Color(1, 0.92, 0.79, 1)
 light_energy = 0.54
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.5
 light_specular = 0.35
 omni_range = 5.2
@@ -873,7 +879,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.1, 5.72)
 light_color = Color(1, 0.94, 0.85, 1)
 light_energy = 0.54
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.5
 light_specular = 0.35
 omni_range = 5.2
@@ -896,7 +901,6 @@ transform = Transform3D(-3.6199901e-06, -0.8075581, 0.589788, 0, 0.589788, 0.807
 light_color = Color(1, 0.95, 0.85, 1)
 light_energy = 2.3
 light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
 light_size = 0.24
 shadow_enabled = true
 shadow_bias = 0.045
@@ -927,3 +931,6 @@ visibility_aabb = AABB(-2.8, -0.95, -1.95, 5.6, 1.9, 3.9)
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_dust")
 draw_pass_1 = SubResource("QuadMesh_dust")
+
+[connection signal="body_entered" from="InteriorZone" to="WorldEnvironment" method="_on_interior_zone_body_entered"]
+[connection signal="body_exited" from="InteriorZone" to="WorldEnvironment" method="_on_interior_zone_body_exited"]
