@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=3]
+[gd_scene format=3 uid="uid://cyhi1gvfhqags"]
 
 [ext_resource type="Material" path="res://resources/materials/world/hangar_apron.tres" id="1_apron"]
 [ext_resource type="Material" path="res://resources/materials/world/airfield_asphalt.tres" id="2_asphalt"]
@@ -6,33 +6,33 @@
 [ext_resource type="Material" path="res://resources/materials/world/runway_paint_white.tres" id="4_white"]
 [ext_resource type="Material" path="res://resources/materials/world/taxiway_paint_yellow.tres" id="5_yellow"]
 [ext_resource type="Material" path="res://resources/materials/world/sign_board.tres" id="6_signmat"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/chainlink_fence/chainlink_fence.glb" id="10_fence"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/chainlink_gate/chainlink_gate.glb" id="11_gate"]
-[ext_resource type="PackedScene" path="res://assets/3d/props/baggage_tug/baggage_tug.glb" id="12_tug"]
-[ext_resource type="PackedScene" path="res://assets/3d/equipment/baggage_cart/baggage_cart.glb" id="13_cart"]
-[ext_resource type="PackedScene" path="res://assets/3d/archive/archive_cage/archive_cage.glb" id="14_cage"]
-[ext_resource type="PackedScene" path="res://assets/3d/props/cardboard_box/cardboard_box.glb" id="15_box"]
-[ext_resource type="PackedScene" path="res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb" id="16_boxopen"]
-[ext_resource type="PackedScene" path="res://assets/3d/props/steel_drum/steel_drum.glb" id="17_drum"]
-[ext_resource type="PackedScene" path="res://assets/3d/props/traffic_cone/traffic_cone.glb" id="18_cone"]
-[ext_resource type="PackedScene" path="res://assets/3d/props/wooden_pallet/wooden_pallet.glb" id="19_pallet"]
-[ext_resource type="PackedScene" path="res://assets/3d/props/trash_bin/trash_bin.glb" id="20_bin"]
-[ext_resource type="PackedScene" path="res://assets/3d/props/wooden_bench/wooden_bench.glb" id="21_bench"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/floodlight_mast/floodlight_mast.glb" id="22_flood"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/taxiway_sign/taxiway_sign.glb" id="23_taxisign"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/airliner/airliner.glb" id="24_airliner"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/control_tower/control_tower.glb" id="25_tower"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/background_hangar/background_hangar.glb" id="26_bghangar"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/hangar_rolling_door/hangar_rolling_door.glb" id="27_rdoor"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/hangar_trim/hangar_trim.glb" id="28_trim"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/hangar_trim_mirror/hangar_trim_mirror.glb" id="29_trimmirror"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/hangar_vent_fan/hangar_vent_fan.glb" id="30_fan"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/hangar_roof_ladder/hangar_roof_ladder.glb" id="31_ladder"]
-[ext_resource type="PackedScene" path="res://assets/3d/environment/security_camera/security_camera.glb" id="32_camera"]
+[ext_resource type="PackedScene" uid="uid://frsb14tbhbf4" path="res://assets/3d/environment/chainlink_fence/chainlink_fence.glb" id="10_fence"]
+[ext_resource type="PackedScene" uid="uid://bmcrepqufspma" path="res://assets/3d/environment/chainlink_gate/chainlink_gate.glb" id="11_gate"]
+[ext_resource type="PackedScene" uid="uid://crifd4atad8t8" path="res://assets/3d/props/baggage_tug/baggage_tug.glb" id="12_tug"]
+[ext_resource type="PackedScene" uid="uid://biu0wfkx4y3yt" path="res://assets/3d/equipment/baggage_cart/baggage_cart.glb" id="13_cart"]
+[ext_resource type="PackedScene" uid="uid://cmn03moh0t1g6" path="res://assets/3d/archive/archive_cage/archive_cage.glb" id="14_cage"]
+[ext_resource type="PackedScene" uid="uid://bybv4nhkqw8nd" path="res://assets/3d/props/cardboard_box/cardboard_box.glb" id="15_box"]
+[ext_resource type="PackedScene" uid="uid://csrwrt0ccj4j1" path="res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb" id="16_boxopen"]
+[ext_resource type="PackedScene" uid="uid://dcuxnnr6do40m" path="res://assets/3d/props/steel_drum/steel_drum.glb" id="17_drum"]
+[ext_resource type="PackedScene" uid="uid://be4k4ykco2bh3" path="res://assets/3d/props/traffic_cone/traffic_cone.glb" id="18_cone"]
+[ext_resource type="PackedScene" uid="uid://bpbtock8123dq" path="res://assets/3d/props/wooden_pallet/wooden_pallet.glb" id="19_pallet"]
+[ext_resource type="PackedScene" uid="uid://cjyon31swko16" path="res://assets/3d/props/trash_bin/trash_bin.glb" id="20_bin"]
+[ext_resource type="PackedScene" uid="uid://djf2itg2b4yio" path="res://assets/3d/props/wooden_bench/wooden_bench.glb" id="21_bench"]
+[ext_resource type="PackedScene" uid="uid://by2kvesc5esok" path="res://assets/3d/environment/floodlight_mast/floodlight_mast.glb" id="22_flood"]
+[ext_resource type="PackedScene" uid="uid://btx4c2xmfxtqs" path="res://assets/3d/environment/taxiway_sign/taxiway_sign.glb" id="23_taxisign"]
+[ext_resource type="PackedScene" uid="uid://fr6yth24k04s" path="res://assets/3d/environment/airliner/airliner.glb" id="24_airliner"]
+[ext_resource type="PackedScene" uid="uid://dlphopqyr01tu" path="res://assets/3d/environment/control_tower/control_tower.glb" id="25_tower"]
+[ext_resource type="PackedScene" uid="uid://0juw73r8y1c6" path="res://assets/3d/environment/background_hangar/background_hangar.glb" id="26_bghangar"]
+[ext_resource type="PackedScene" uid="uid://bjy2t0i5pon4v" path="res://assets/3d/environment/hangar_rolling_door/hangar_rolling_door.glb" id="27_rdoor"]
+[ext_resource type="PackedScene" uid="uid://c20pl1mnh7ycd" path="res://assets/3d/environment/hangar_trim/hangar_trim.glb" id="28_trim"]
+[ext_resource type="PackedScene" uid="uid://b8ipwvgs54n6k" path="res://assets/3d/environment/hangar_trim_mirror/hangar_trim_mirror.glb" id="29_trimmirror"]
+[ext_resource type="PackedScene" uid="uid://b2boym17cj5ln" path="res://assets/3d/environment/hangar_vent_fan/hangar_vent_fan.glb" id="30_fan"]
+[ext_resource type="PackedScene" uid="uid://cq44wful36gbk" path="res://assets/3d/environment/hangar_roof_ladder/hangar_roof_ladder.glb" id="31_ladder"]
+[ext_resource type="PackedScene" uid="uid://pg3foqh5fxub" path="res://assets/3d/environment/security_camera/security_camera.glb" id="32_camera"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_grass"]
 material = ExtResource("3_grass")
-size = Vector2(600, 600)
+size = Vector2(6000, 6000)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_apron_front"]
 material = ExtResource("1_apron")
@@ -46,6 +46,10 @@ size = Vector2(14.85, 14.1)
 material = ExtResource("2_asphalt")
 size = Vector2(7.5, 39)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_gate_lane"]
+material = ExtResource("2_asphalt")
+size = Vector2(6.5, 9)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_road"]
 material = ExtResource("2_asphalt")
 size = Vector2(8, 90)
@@ -58,28 +62,16 @@ size = Vector2(67, 110)
 material = ExtResource("2_asphalt")
 size = Vector2(16, 160)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_runway"]
-material = ExtResource("2_asphalt")
-size = Vector2(30, 240)
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_connector"]
 material = ExtResource("2_asphalt")
 size = Vector2(22, 16)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_runway"]
+material = ExtResource("2_asphalt")
+size = Vector2(30, 240)
+
 [sub_resource type="BoxShape3D" id="BoxShape_ground"]
 size = Vector3(600, 2, 600)
-
-[sub_resource type="BoxShape3D" id="Box_fence_long"]
-size = Vector3(0.15, 2.2, 45)
-
-[sub_resource type="BoxShape3D" id="Box_fence_short"]
-size = Vector3(40, 2.2, 0.15)
-
-[sub_resource type="BoxMesh" id="BoxMesh_dash"]
-size = Vector3(1, 0.015, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_sign"]
-size = Vector3(2.8, 0.45, 0.06)
 
 [sub_resource type="SphereMesh" id="SphereMesh_hill"]
 material = ExtResource("3_grass")
@@ -88,23 +80,32 @@ height = 2.0
 radial_segments = 48
 rings = 24
 
+[sub_resource type="BoxMesh" id="BoxMesh_dash"]
+size = Vector3(1, 0.015, 1)
+
+[sub_resource type="BoxShape3D" id="Box_fence_long"]
+size = Vector3(0.15, 2.2, 45)
+
+[sub_resource type="BoxShape3D" id="Box_fence_short"]
+size = Vector3(40, 2.2, 0.15)
+
 [sub_resource type="BoxShape3D" id="BoxShape_tug"]
 size = Vector3(3.2, 1.7, 1.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape_cart"]
-size = Vector3(0.8, 1.05, 1.0)
+size = Vector3(0.8, 1.05, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape_cage"]
 size = Vector3(2.5, 2.25, 2.1)
 
-[sub_resource type="BoxShape3D" id="BoxShape_drum"]
-size = Vector3(0.65, 0.95, 0.65)
-
 [sub_resource type="BoxShape3D" id="BoxShape_bench"]
-size = Vector3(0.6, 1.0, 1.8)
+size = Vector3(0.6, 1, 1.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape_bin"]
 size = Vector3(0.55, 0.7, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape_drum"]
+size = Vector3(0.65, 0.95, 0.65)
 
 [sub_resource type="BoxShape3D" id="BoxShape_pallet"]
 size = Vector3(1.3, 0.32, 0.95)
@@ -115,796 +116,818 @@ size = Vector3(0.95, 0.35, 0.95)
 [sub_resource type="BoxShape3D" id="BoxShape_mast_pole"]
 size = Vector3(0.25, 6.2, 0.25)
 
-[node name="HangarYard" type="Node3D"]
+[sub_resource type="BoxMesh" id="BoxMesh_sign"]
+size = Vector3(2.8, 0.45, 0.06)
 
-[node name="Ground" type="Node3D" parent="."]
+[node name="HangarYard" type="Node3D" unique_id=40704949]
 
-[node name="Grass" type="MeshInstance3D" parent="Ground"]
-cast_shadow = 0
+[node name="Ground" type="Node3D" parent="." unique_id=1411515655]
+
+[node name="Grass" type="MeshInstance3D" parent="Ground" unique_id=1538709423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.03, 20)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_grass")
 
-[node name="ApronFront" type="MeshInstance3D" parent="Ground"]
-cast_shadow = 0
+[node name="ApronFront" type="MeshInstance3D" parent="Ground" unique_id=1023781446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.001, 18.55)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_apron_front")
 
-[node name="ApronSide" type="MeshInstance3D" parent="Ground"]
-cast_shadow = 0
+[node name="ApronSide" type="MeshInstance3D" parent="Ground" unique_id=601750799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.575, 0.001, -0.95)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_apron_side")
 
-[node name="Driveway" type="MeshInstance3D" parent="Ground"]
-cast_shadow = 0
+[node name="Driveway" type="MeshInstance3D" parent="Ground" unique_id=88471262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 0, 11.5)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_driveway")
 
-[node name="PerimeterRoad" type="MeshInstance3D" parent="Ground"]
+[node name="GateLane" type="MeshInstance3D" parent="Ground" unique_id=1720346681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.75, 0.002, 10.5)
 cast_shadow = 0
+mesh = SubResource("PlaneMesh_gate_lane")
+
+[node name="PerimeterRoad" type="MeshInstance3D" parent="Ground" unique_id=1105987068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0, 10)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_road")
 
-[node name="AirfieldApron" type="MeshInstance3D" parent="Ground"]
-cast_shadow = 0
+[node name="AirfieldApron" type="MeshInstance3D" parent="Ground" unique_id=1044376955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.5, 0, 15)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_airfield")
 
-[node name="Taxiway" type="MeshInstance3D" parent="Ground"]
-cast_shadow = 0
+[node name="Taxiway" type="MeshInstance3D" parent="Ground" unique_id=1117737181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0.01, 0)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_taxiway")
 
-[node name="Connector" type="MeshInstance3D" parent="Ground"]
-cast_shadow = 0
+[node name="Connector" type="MeshInstance3D" parent="Ground" unique_id=209255479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0.01, 8)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_connector")
 
-[node name="Runway" type="MeshInstance3D" parent="Ground"]
-cast_shadow = 0
+[node name="Runway" type="MeshInstance3D" parent="Ground" unique_id=1483284279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 0.01, 0)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_runway")
 
-[node name="GroundCollision" type="StaticBody3D" parent="Ground"]
+[node name="GroundCollision" type="StaticBody3D" parent="Ground" unique_id=1376308716]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GroundCollision"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=312673808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, 20)
 shape = SubResource("BoxShape_ground")
 
-[node name="Hills" type="Node3D" parent="."]
+[node name="Hills" type="Node3D" parent="." unique_id=1851295696]
 
-[node name="HillEast" type="MeshInstance3D" parent="Hills"]
-cast_shadow = 0
+[node name="HillEast" type="MeshInstance3D" parent="Hills" unique_id=594795550]
 transform = Transform3D(110, 0, 0, 0, 16, 0, 0, 0, 55, 60, -8, 150)
+cast_shadow = 0
 mesh = SubResource("SphereMesh_hill")
 
-[node name="HillNorthEast" type="MeshInstance3D" parent="Hills"]
-cast_shadow = 0
+[node name="HillNorthEast" type="MeshInstance3D" parent="Hills" unique_id=1336057072]
 transform = Transform3D(80, 0, 0, 0, 14, 0, 0, 0, 40, 170, -10, 110)
+cast_shadow = 0
 mesh = SubResource("SphereMesh_hill")
 
-[node name="HillWest" type="MeshInstance3D" parent="Hills"]
-cast_shadow = 0
+[node name="HillWest" type="MeshInstance3D" parent="Hills" unique_id=1308606494]
 transform = Transform3D(90, 0, 0, 0, 12, 0, 0, 0, 45, -90, -9, 100)
+cast_shadow = 0
 mesh = SubResource("SphereMesh_hill")
 
-[node name="Markings" type="Node3D" parent="."]
-
-[node name="DriveDash01" type="MeshInstance3D" parent="Markings"]
+[node name="HillEastFar" type="MeshInstance3D" parent="Hills" unique_id=1682087063]
+transform = Transform3D(170, 0, 0, 0, 28, 0, 0, 0, 75, 240, -12, -30)
 cast_shadow = 0
+mesh = SubResource("SphereMesh_hill")
+
+[node name="HillSouthEast" type="MeshInstance3D" parent="Hills" unique_id=1055034664]
+transform = Transform3D(140, 0, 0, 0, 22, 0, 0, 0, 60, 180, -10, -120)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_hill")
+
+[node name="HillSouth" type="MeshInstance3D" parent="Hills" unique_id=2003737115]
+transform = Transform3D(200, 0, 0, 0, 26, 0, 0, 0, 80, 100, -12, -170)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_hill")
+
+[node name="Markings" type="Node3D" parent="." unique_id=914453090]
+
+[node name="DriveDash01" type="MeshInstance3D" parent="Markings" unique_id=829779164]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 2.4, 22.75, 0.02, -4)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="DriveDash02" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="DriveDash02" type="MeshInstance3D" parent="Markings" unique_id=812913585]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 2.4, 22.75, 0.02, 1)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="DriveDash03" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="DriveDash03" type="MeshInstance3D" parent="Markings" unique_id=1503382763]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 2.4, 22.75, 0.02, 6)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="DriveDash04" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="DriveDash04" type="MeshInstance3D" parent="Markings" unique_id=775946959]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 2.4, 22.75, 0.02, 11)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="DriveDash05" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="DriveDash05" type="MeshInstance3D" parent="Markings" unique_id=1146328261]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 2.4, 22.75, 0.02, 16)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="DriveDash06" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="DriveDash06" type="MeshInstance3D" parent="Markings" unique_id=2052101332]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 2.4, 22.75, 0.02, 21)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="DriveDash07" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="DriveDash07" type="MeshInstance3D" parent="Markings" unique_id=1618319059]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 2.4, 22.75, 0.02, 26)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash01" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash01" type="MeshInstance3D" parent="Markings" unique_id=711428854]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, -30)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash02" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash02" type="MeshInstance3D" parent="Markings" unique_id=1338914438]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, -24)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash03" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash03" type="MeshInstance3D" parent="Markings" unique_id=1087532835]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, -18)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash04" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash04" type="MeshInstance3D" parent="Markings" unique_id=2125915486]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, -12)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash05" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash05" type="MeshInstance3D" parent="Markings" unique_id=672620642]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, -6)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash06" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash06" type="MeshInstance3D" parent="Markings" unique_id=1303355719]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 0)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash07" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash07" type="MeshInstance3D" parent="Markings" unique_id=409808842]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 6)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash08" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash08" type="MeshInstance3D" parent="Markings" unique_id=922461385]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 12)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash09" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash09" type="MeshInstance3D" parent="Markings" unique_id=1894562058]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 18)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash10" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash10" type="MeshInstance3D" parent="Markings" unique_id=1865315871]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 24)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash11" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash11" type="MeshInstance3D" parent="Markings" unique_id=86647380]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 30)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash12" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash12" type="MeshInstance3D" parent="Markings" unique_id=1378567762]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 36)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash13" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash13" type="MeshInstance3D" parent="Markings" unique_id=1384260220]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 42)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RoadDash14" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RoadDash14" type="MeshInstance3D" parent="Markings" unique_id=1296257301]
 transform = Transform3D(0.16, 0, 0, 0, 1, 0, 0, 0, 3, 37, 0.02, 48)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="TaxiDash01" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash01" type="MeshInstance3D" parent="Markings" unique_id=882711460]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, -66)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash02" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash02" type="MeshInstance3D" parent="Markings" unique_id=571261630]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, -54)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash03" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash03" type="MeshInstance3D" parent="Markings" unique_id=830659679]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, -42)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash04" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash04" type="MeshInstance3D" parent="Markings" unique_id=75752413]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, -30)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash05" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash05" type="MeshInstance3D" parent="Markings" unique_id=1127334845]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, -18)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash06" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash06" type="MeshInstance3D" parent="Markings" unique_id=1945393]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, -6)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash07" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash07" type="MeshInstance3D" parent="Markings" unique_id=1917437868]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, 6)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash08" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash08" type="MeshInstance3D" parent="Markings" unique_id=1023800959]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, 18)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash09" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash09" type="MeshInstance3D" parent="Markings" unique_id=57734793]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, 30)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash10" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash10" type="MeshInstance3D" parent="Markings" unique_id=188245933]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, 42)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash11" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash11" type="MeshInstance3D" parent="Markings" unique_id=515243782]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, 54)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="TaxiDash12" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="TaxiDash12" type="MeshInstance3D" parent="Markings" unique_id=1460850302]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 6, 100, 0.02, 66)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("5_yellow")
 
-[node name="RunwayEdgeWest" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RunwayEdgeWest" type="MeshInstance3D" parent="Markings" unique_id=755375916]
 transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 220, 130.5, 0.02, 0)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="RunwayEdgeEast" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="RunwayEdgeEast" type="MeshInstance3D" parent="Markings" unique_id=1923127537]
 transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 220, 159.5, 0.02, 0)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdSouth01" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdSouth01" type="MeshInstance3D" parent="Markings" unique_id=600539196]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 137.5, 0.02, -112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdSouth02" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdSouth02" type="MeshInstance3D" parent="Markings" unique_id=2018886104]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 140.5, 0.02, -112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdSouth03" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdSouth03" type="MeshInstance3D" parent="Markings" unique_id=633112135]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 143.5, 0.02, -112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdSouth04" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdSouth04" type="MeshInstance3D" parent="Markings" unique_id=283226955]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 146.5, 0.02, -112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdSouth05" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdSouth05" type="MeshInstance3D" parent="Markings" unique_id=1595935100]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 149.5, 0.02, -112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdSouth06" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdSouth06" type="MeshInstance3D" parent="Markings" unique_id=1397751565]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 152.5, 0.02, -112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdNorth01" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdNorth01" type="MeshInstance3D" parent="Markings" unique_id=1163567934]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 137.5, 0.02, 112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdNorth02" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdNorth02" type="MeshInstance3D" parent="Markings" unique_id=101261430]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 140.5, 0.02, 112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdNorth03" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdNorth03" type="MeshInstance3D" parent="Markings" unique_id=1213536265]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 143.5, 0.02, 112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdNorth04" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdNorth04" type="MeshInstance3D" parent="Markings" unique_id=2094847794]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 146.5, 0.02, 112)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="ThresholdNorth05" type="MeshInstance3D" parent="Markings"]
-cast_shadow = 0
+[node name="ThresholdNorth05" type="MeshInstance3D" parent="Markings" unique_id=1551310502]
 transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 149.5, 0.02, 112)
-mesh = SubResource("BoxMesh_dash")
-surface_material_override/0 = ExtResource("4_white")
-
-[node name="ThresholdNorth06" type="MeshInstance3D" parent="Markings"]
 cast_shadow = 0
-transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 152.5, 0.02, 112)
 mesh = SubResource("BoxMesh_dash")
 surface_material_override/0 = ExtResource("4_white")
 
-[node name="Fence" type="Node3D" parent="."]
+[node name="ThresholdNorth06" type="MeshInstance3D" parent="Markings" unique_id=1159396870]
+transform = Transform3D(1.2, 0, 0, 0, 1, 0, 0, 0, 7, 152.5, 0.02, 112)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_dash")
+surface_material_override/0 = ExtResource("4_white")
 
-[node name="East" type="Node3D" parent="Fence"]
+[node name="Fence" type="Node3D" parent="." unique_id=1100982357]
 
-[node name="Module01" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="East" type="Node3D" parent="Fence" unique_id=1138226330]
+
+[node name="Module01" parent="Fence/East" unique_id=716275807 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, -10.5)
 
-[node name="Module02" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module02" parent="Fence/East" unique_id=2086227786 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, -7.5)
 
-[node name="Module03" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module03" parent="Fence/East" unique_id=151071892 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, -4.5)
 
-[node name="Module04" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module04" parent="Fence/East" unique_id=519486602 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, -1.5)
 
-[node name="Module05" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module05" parent="Fence/East" unique_id=1346649858 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 1.5)
 
-[node name="Module06" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module06" parent="Fence/East" unique_id=180050122 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 4.5)
 
-[node name="Module07" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module07" parent="Fence/East" unique_id=479903543 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 7.5)
 
-[node name="Gate" parent="Fence/East" instance=ExtResource("11_gate")]
+[node name="Gate" parent="Fence/East" unique_id=1822965226 instance=ExtResource("11_gate")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 10.5)
 
-[node name="Module08" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module08" parent="Fence/East" unique_id=1859984434 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 13.5)
 
-[node name="Module09" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module09" parent="Fence/East" unique_id=995354907 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 16.5)
 
-[node name="Module10" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module10" parent="Fence/East" unique_id=363686809 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 19.5)
 
-[node name="Module11" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module11" parent="Fence/East" unique_id=979853175 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 22.5)
 
-[node name="Module12" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module12" parent="Fence/East" unique_id=1826015887 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 25.5)
 
-[node name="Module13" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module13" parent="Fence/East" unique_id=1323264095 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 28.5)
 
-[node name="Module14" parent="Fence/East" instance=ExtResource("10_fence")]
+[node name="Module14" parent="Fence/East" unique_id=215557067 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 28, -0.03, 31.5)
 
-[node name="North" type="Node3D" parent="Fence"]
+[node name="North" type="Node3D" parent="Fence" unique_id=473924880]
 
-[node name="Module01" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module01" parent="Fence/North" unique_id=306046010 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, -0.03, 33)
 
-[node name="Module02" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module02" parent="Fence/North" unique_id=1173685600 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.03, 33)
 
-[node name="Module03" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module03" parent="Fence/North" unique_id=959015125 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.03, 33)
 
-[node name="Module04" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module04" parent="Fence/North" unique_id=1714027925 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.03, 33)
 
-[node name="Module05" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module05" parent="Fence/North" unique_id=1342294757 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.03, 33)
 
-[node name="Module06" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module06" parent="Fence/North" unique_id=2124323497 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -0.03, 33)
 
-[node name="Module07" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module07" parent="Fence/North" unique_id=562466401 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.03, 33)
 
-[node name="Module08" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module08" parent="Fence/North" unique_id=801539545 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, -0.03, 33)
 
-[node name="Module09" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module09" parent="Fence/North" unique_id=1329882675 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -0.03, 33)
 
-[node name="Module10" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module10" parent="Fence/North" unique_id=786123087 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, -0.03, 33)
 
-[node name="Module11" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module11" parent="Fence/North" unique_id=156426724 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -0.03, 33)
 
-[node name="Module12" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module12" parent="Fence/North" unique_id=1837514566 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, -0.03, 33)
 
-[node name="Module13" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module13" parent="Fence/North" unique_id=986034611 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, -0.03, 33)
 
-[node name="Module14" parent="Fence/North" instance=ExtResource("10_fence")]
+[node name="Module14" parent="Fence/North" unique_id=1390931622 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, -0.03, 33)
 
-[node name="West" type="Node3D" parent="Fence"]
+[node name="West" type="Node3D" parent="Fence" unique_id=1891711040]
 
-[node name="Module01" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module01" parent="Fence/West" unique_id=1362297909 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, -10.5)
 
-[node name="Module02" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module02" parent="Fence/West" unique_id=1578958049 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, -7.5)
 
-[node name="Module03" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module03" parent="Fence/West" unique_id=87482888 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, -4.5)
 
-[node name="Module04" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module04" parent="Fence/West" unique_id=1305698677 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, -1.5)
 
-[node name="Module05" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module05" parent="Fence/West" unique_id=1881513751 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 1.5)
 
-[node name="Module06" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module06" parent="Fence/West" unique_id=1072725128 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 4.5)
 
-[node name="Module07" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module07" parent="Fence/West" unique_id=76272011 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 7.5)
 
-[node name="Module08" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module08" parent="Fence/West" unique_id=257704164 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 10.5)
 
-[node name="Module09" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module09" parent="Fence/West" unique_id=465597318 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 13.5)
 
-[node name="Module10" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module10" parent="Fence/West" unique_id=195320190 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 16.5)
 
-[node name="Module11" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module11" parent="Fence/West" unique_id=1992452644 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 19.5)
 
-[node name="Module12" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module12" parent="Fence/West" unique_id=1414494242 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 22.5)
 
-[node name="Module13" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module13" parent="Fence/West" unique_id=157957261 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 25.5)
 
-[node name="Module14" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module14" parent="Fence/West" unique_id=1016402755 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 28.5)
 
-[node name="Module15" parent="Fence/West" instance=ExtResource("10_fence")]
+[node name="Module15" parent="Fence/West" unique_id=1698280374 instance=ExtResource("10_fence")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12, -0.03, 31.5)
 
-[node name="South" type="Node3D" parent="Fence"]
+[node name="South" type="Node3D" parent="Fence" unique_id=853238434]
 
-[node name="Module01" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module01" parent="Fence/South" unique_id=1384848102 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, -0.03, -12)
 
-[node name="Module02" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module02" parent="Fence/South" unique_id=1516651069 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.03, -12)
 
-[node name="Module03" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module03" parent="Fence/South" unique_id=576283931 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -0.03, -12)
 
-[node name="Module04" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module04" parent="Fence/South" unique_id=1000888163 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.03, -12)
 
-[node name="Module05" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module05" parent="Fence/South" unique_id=2040600619 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.03, -12)
 
-[node name="Module06" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module06" parent="Fence/South" unique_id=1259593181 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -0.03, -12)
 
-[node name="Module07" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module07" parent="Fence/South" unique_id=141089199 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.03, -12)
 
-[node name="Module08" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module08" parent="Fence/South" unique_id=685964233 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, -0.03, -12)
 
-[node name="Module09" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module09" parent="Fence/South" unique_id=2056691790 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -0.03, -12)
 
-[node name="Module10" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module10" parent="Fence/South" unique_id=1829215475 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, -0.03, -12)
 
-[node name="Module11" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module11" parent="Fence/South" unique_id=292330488 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -0.03, -12)
 
-[node name="Module12" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module12" parent="Fence/South" unique_id=372441675 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, -0.03, -12)
 
-[node name="Module13" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module13" parent="Fence/South" unique_id=2130237153 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, -0.03, -12)
 
-[node name="Module14" parent="Fence/South" instance=ExtResource("10_fence")]
+[node name="Module14" parent="Fence/South" unique_id=1694565455 instance=ExtResource("10_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, -0.03, -12)
 
-[node name="FenceCollision" type="StaticBody3D" parent="Fence"]
+[node name="FenceCollision" type="StaticBody3D" parent="Fence" unique_id=930650835]
 collision_mask = 0
 
-[node name="East" type="CollisionShape3D" parent="Fence/FenceCollision"]
+[node name="East" type="CollisionShape3D" parent="Fence/FenceCollision" unique_id=1037503946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.1, 10.5)
 shape = SubResource("Box_fence_long")
 
-[node name="West" type="CollisionShape3D" parent="Fence/FenceCollision"]
+[node name="West" type="CollisionShape3D" parent="Fence/FenceCollision" unique_id=82862398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.1, 10.5)
 shape = SubResource("Box_fence_long")
 
-[node name="North" type="CollisionShape3D" parent="Fence/FenceCollision"]
+[node name="North" type="CollisionShape3D" parent="Fence/FenceCollision" unique_id=437079669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.1, 33)
 shape = SubResource("Box_fence_short")
 
-[node name="South" type="CollisionShape3D" parent="Fence/FenceCollision"]
+[node name="South" type="CollisionShape3D" parent="Fence/FenceCollision" unique_id=102551616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.1, -12)
 shape = SubResource("Box_fence_short")
 
-[node name="Props" type="Node3D" parent="."]
+[node name="Props" type="Node3D" parent="." unique_id=914989110]
 
-[node name="Tug" parent="Props" instance=ExtResource("12_tug")]
+[node name="Tug" parent="Props" unique_id=79622939 instance=ExtResource("12_tug")]
 transform = Transform3D(0.8253, 0, 0.5646, 0, 1, 0, -0.5646, 0, 0.8253, 13.5, 0, 11.5)
 
-[node name="Cart01" parent="Props" instance=ExtResource("13_cart")]
+[node name="Cart01" parent="Props" unique_id=1832706996 instance=ExtResource("13_cart")]
 transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 11.9, 0, 10.36)
 
-[node name="Cart02" parent="Props" instance=ExtResource("13_cart")]
+[node name="Cart02" parent="Props" unique_id=1593307287 instance=ExtResource("13_cart")]
 transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 10.25, 0, 9.23)
 
-[node name="Cart03" parent="Props" instance=ExtResource("13_cart")]
+[node name="Cart03" parent="Props" unique_id=1851052438 instance=ExtResource("13_cart")]
 transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 8.6, 0, 8.1)
 
-[node name="CageA" parent="Props" instance=ExtResource("14_cage")]
+[node name="CageA" parent="Props" unique_id=805172577 instance=ExtResource("14_cage")]
 transform = Transform3D(0.9888, 0, -0.1494, 0, 1, 0, 0.1494, 0, 0.9888, 16, 0, 19)
 
-[node name="CageB" parent="Props" instance=ExtResource("14_cage")]
+[node name="CageB" parent="Props" unique_id=862798974 instance=ExtResource("14_cage")]
 transform = Transform3D(0.995, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.995, 18.8, 0, 19.4)
 
-[node name="Bench" parent="Props" instance=ExtResource("21_bench")]
+[node name="Bench" parent="Props" unique_id=196670943 instance=ExtResource("21_bench")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.75, 0, 1.2)
 
-[node name="Bin" parent="Props" instance=ExtResource("20_bin")]
+[node name="Bin" parent="Props" unique_id=1113776520 instance=ExtResource("20_bin")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -0.2)
 
-[node name="DrumA" parent="Props" instance=ExtResource("17_drum")]
+[node name="DrumA" parent="Props" unique_id=58357059 instance=ExtResource("17_drum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -2.6)
 
-[node name="DrumB" parent="Props" instance=ExtResource("17_drum")]
+[node name="DrumB" parent="Props" unique_id=1902439496 instance=ExtResource("17_drum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0, -2.05)
 
-[node name="DrumC" parent="Props" instance=ExtResource("17_drum")]
+[node name="DrumC" parent="Props" unique_id=514863155 instance=ExtResource("17_drum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0, -1.45)
 
-[node name="DrumD" parent="Props" instance=ExtResource("17_drum")]
+[node name="DrumD" parent="Props" unique_id=1680541019 instance=ExtResource("17_drum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 18.3)
 
-[node name="DrumE" parent="Props" instance=ExtResource("17_drum")]
+[node name="DrumE" parent="Props" unique_id=1380014231 instance=ExtResource("17_drum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.9, 0, 19.1)
 
-[node name="PalletA" parent="Props" instance=ExtResource("19_pallet")]
-transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 6.2, 0, 8.0)
+[node name="PalletA" parent="Props" unique_id=308227259 instance=ExtResource("19_pallet")]
+transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 6.2, 0, 8)
 
-[node name="BoxA" parent="Props" instance=ExtResource("15_box")]
+[node name="BoxA" parent="Props" unique_id=382279678 instance=ExtResource("15_box")]
 transform = Transform3D(0.8776, 0, -0.4794, 0, 1, 0, 0.4794, 0, 0.8776, 5.95, 0.14, 7.95)
 
-[node name="BoxB" parent="Props" instance=ExtResource("15_box")]
+[node name="BoxB" parent="Props" unique_id=246268833 instance=ExtResource("15_box")]
 transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, 6.5, 0.14, 8.05)
 
-[node name="PalletB" parent="Props" instance=ExtResource("19_pallet")]
+[node name="PalletB" parent="Props" unique_id=1483077403 instance=ExtResource("19_pallet")]
 transform = Transform3D(0.9888, 0, 0.1494, 0, 1, 0, -0.1494, 0, 0.9888, 17.2, 0, 8.6)
 
-[node name="BoxOpen" parent="Props" instance=ExtResource("16_boxopen")]
+[node name="BoxOpen" parent="Props" unique_id=1501494063 instance=ExtResource("16_boxopen")]
 transform = Transform3D(0.9888, 0, 0.1494, 0, 1, 0, -0.1494, 0, 0.9888, 17.15, 0.14, 8.6)
 
-[node name="ConeA" parent="Props" instance=ExtResource("18_cone")]
+[node name="ConeA" parent="Props" unique_id=640027313 instance=ExtResource("18_cone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.2, 0, 7.6)
 
-[node name="ConeB" parent="Props" instance=ExtResource("18_cone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 0, 9.0)
+[node name="ConeB" parent="Props" unique_id=2034386867 instance=ExtResource("18_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 0, 9)
 
-[node name="ConeC" parent="Props" instance=ExtResource("18_cone")]
+[node name="ConeC" parent="Props" unique_id=454425601 instance=ExtResource("18_cone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.9, 0, 12.8)
 
-[node name="ConeD" parent="Props" instance=ExtResource("18_cone")]
+[node name="ConeD" parent="Props" unique_id=1260550924 instance=ExtResource("18_cone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 6.9)
 
-[node name="ConeE" parent="Props" instance=ExtResource("18_cone")]
+[node name="ConeE" parent="Props" unique_id=382520239 instance=ExtResource("18_cone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, 6.9)
 
-[node name="ConeF" parent="Props" instance=ExtResource("18_cone")]
+[node name="ConeF" parent="Props" unique_id=612652142 instance=ExtResource("18_cone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 10.5)
 
-[node name="ConeG" parent="Props" instance=ExtResource("18_cone")]
+[node name="ConeG" parent="Props" unique_id=1187384856 instance=ExtResource("18_cone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 0, 26.5)
 
-[node name="FloodlightYardA" parent="Props" instance=ExtResource("22_flood")]
+[node name="FloodlightYardA" parent="Props" unique_id=771518361 instance=ExtResource("22_flood")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 0, 28)
 
-[node name="FloodlightYardB" parent="Props" instance=ExtResource("22_flood")]
+[node name="FloodlightYardB" parent="Props" unique_id=1586301522 instance=ExtResource("22_flood")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24, 0, -8)
 
-[node name="PropCollision" type="StaticBody3D" parent="."]
+[node name="PropCollision" type="StaticBody3D" parent="." unique_id=1333685513]
 collision_mask = 0
 
-[node name="Tug" type="CollisionShape3D" parent="PropCollision"]
+[node name="Tug" type="CollisionShape3D" parent="PropCollision" unique_id=487099326]
 transform = Transform3D(0.8253, 0, 0.5646, 0, 1, 0, -0.5646, 0, 0.8253, 13.5, 0.85, 11.5)
 shape = SubResource("BoxShape_tug")
 
-[node name="Cart01" type="CollisionShape3D" parent="PropCollision"]
+[node name="Cart01" type="CollisionShape3D" parent="PropCollision" unique_id=1613643536]
 transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 11.9, 0.53, 10.36)
 shape = SubResource("BoxShape_cart")
 
-[node name="Cart02" type="CollisionShape3D" parent="PropCollision"]
+[node name="Cart02" type="CollisionShape3D" parent="PropCollision" unique_id=1641252507]
 transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 10.25, 0.53, 9.23)
 shape = SubResource("BoxShape_cart")
 
-[node name="Cart03" type="CollisionShape3D" parent="PropCollision"]
+[node name="Cart03" type="CollisionShape3D" parent="PropCollision" unique_id=346348129]
 transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 8.6, 0.53, 8.1)
 shape = SubResource("BoxShape_cart")
 
-[node name="CageA" type="CollisionShape3D" parent="PropCollision"]
+[node name="CageA" type="CollisionShape3D" parent="PropCollision" unique_id=9892178]
 transform = Transform3D(0.9888, 0, -0.1494, 0, 1, 0, 0.1494, 0, 0.9888, 16, 1.12, 19)
 shape = SubResource("BoxShape_cage")
 
-[node name="CageB" type="CollisionShape3D" parent="PropCollision"]
+[node name="CageB" type="CollisionShape3D" parent="PropCollision" unique_id=909693033]
 transform = Transform3D(0.995, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.995, 18.8, 1.12, 19.4)
 shape = SubResource("BoxShape_cage")
 
-[node name="Bench" type="CollisionShape3D" parent="PropCollision"]
+[node name="Bench" type="CollisionShape3D" parent="PropCollision" unique_id=1471005876]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.75, 0.5, 1.2)
 shape = SubResource("BoxShape_bench")
 
-[node name="Bin" type="CollisionShape3D" parent="PropCollision"]
+[node name="Bin" type="CollisionShape3D" parent="PropCollision" unique_id=1954493894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.35, -0.2)
 shape = SubResource("BoxShape_bin")
 
-[node name="DrumA" type="CollisionShape3D" parent="PropCollision"]
+[node name="DrumA" type="CollisionShape3D" parent="PropCollision" unique_id=1907034324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.475, -2.6)
 shape = SubResource("BoxShape_drum")
 
-[node name="DrumB" type="CollisionShape3D" parent="PropCollision"]
+[node name="DrumB" type="CollisionShape3D" parent="PropCollision" unique_id=908877167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0.475, -2.05)
 shape = SubResource("BoxShape_drum")
 
-[node name="DrumC" type="CollisionShape3D" parent="PropCollision"]
+[node name="DrumC" type="CollisionShape3D" parent="PropCollision" unique_id=13812897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0.475, -1.45)
 shape = SubResource("BoxShape_drum")
 
-[node name="DrumD" type="CollisionShape3D" parent="PropCollision"]
+[node name="DrumD" type="CollisionShape3D" parent="PropCollision" unique_id=1036301879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0.475, 18.3)
 shape = SubResource("BoxShape_drum")
 
-[node name="DrumE" type="CollisionShape3D" parent="PropCollision"]
+[node name="DrumE" type="CollisionShape3D" parent="PropCollision" unique_id=979756699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.9, 0.475, 19.1)
 shape = SubResource("BoxShape_drum")
 
-[node name="PalletA" type="CollisionShape3D" parent="PropCollision"]
-transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 6.2, 0.16, 8.0)
+[node name="PalletA" type="CollisionShape3D" parent="PropCollision" unique_id=1733658225]
+transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 6.2, 0.16, 8)
 shape = SubResource("BoxShape_pallet")
 
-[node name="PalletB" type="CollisionShape3D" parent="PropCollision"]
+[node name="PalletB" type="CollisionShape3D" parent="PropCollision" unique_id=874053882]
 transform = Transform3D(0.9888, 0, 0.1494, 0, 1, 0, -0.1494, 0, 0.9888, 17.2, 0.16, 8.6)
 shape = SubResource("BoxShape_pallet")
 
-[node name="FloodlightA" type="CollisionShape3D" parent="PropCollision"]
+[node name="FloodlightA" type="CollisionShape3D" parent="PropCollision" unique_id=1000118112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.175, 28)
 shape = SubResource("BoxShape_mast_base")
 
-[node name="FloodlightPoleA" type="CollisionShape3D" parent="PropCollision"]
+[node name="FloodlightPoleA" type="CollisionShape3D" parent="PropCollision" unique_id=1018833277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.4, 28)
 shape = SubResource("BoxShape_mast_pole")
 
-[node name="FloodlightB" type="CollisionShape3D" parent="PropCollision"]
+[node name="FloodlightB" type="CollisionShape3D" parent="PropCollision" unique_id=833593274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.175, -8)
 shape = SubResource("BoxShape_mast_base")
 
-[node name="FloodlightPoleB" type="CollisionShape3D" parent="PropCollision"]
+[node name="FloodlightPoleB" type="CollisionShape3D" parent="PropCollision" unique_id=1159096041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.4, -8)
 shape = SubResource("BoxShape_mast_pole")
 
-[node name="HangarExterior" type="Node3D" parent="."]
+[node name="HangarExterior" type="Node3D" parent="." unique_id=92867371]
 
-[node name="RollingDoor" parent="HangarExterior" instance=ExtResource("27_rdoor")]
+[node name="RollingDoor" parent="HangarExterior" unique_id=2123232318 instance=ExtResource("27_rdoor")]
 transform = Transform3D(0.96, 0, 0, 0, 0.93, 0, 0, 0, 1, 0, 0, 6.19)
 
-[node name="SignBoard" type="MeshInstance3D" parent="HangarExterior"]
+[node name="SignBoard" type="MeshInstance3D" parent="HangarExterior" unique_id=858196806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.62, 6.16)
 mesh = SubResource("BoxMesh_sign")
 surface_material_override/0 = ExtResource("6_signmat")
 
-[node name="SignLabel" type="Label3D" parent="HangarExterior"]
+[node name="SignLabel" type="Label3D" parent="HangarExterior" unique_id=1446964141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.62, 6.2)
+pixel_size = 0.0045
 modulate = Color(0.93, 0.8, 0.49, 1)
 outline_modulate = Color(0.06, 0.05, 0.04, 1)
 text = "ТЕРМИНАЛ 04"
 font_size = 64
-outline_size = 12
-pixel_size = 0.0045
 
-[node name="TrimFrontLeft" parent="HangarExterior" instance=ExtResource("28_trim")]
+[node name="TrimFrontLeft" parent="HangarExterior" unique_id=1343105325 instance=ExtResource("28_trim")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, 6.15)
 
-[node name="TrimFrontRight" parent="HangarExterior" instance=ExtResource("29_trimmirror")]
+[node name="TrimFrontRight" parent="HangarExterior" unique_id=2088371688 instance=ExtResource("29_trimmirror")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 6.15)
 
-[node name="TrimRightBack" parent="HangarExterior" instance=ExtResource("28_trim")]
+[node name="TrimRightBack" parent="HangarExterior" unique_id=997865296 instance=ExtResource("28_trim")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.16, 0, -4)
 
-[node name="TrimRightMiddle" parent="HangarExterior" instance=ExtResource("28_trim")]
+[node name="TrimRightMiddle" parent="HangarExterior" unique_id=1142376586 instance=ExtResource("28_trim")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.16, 0, 0)
 
-[node name="TrimRightFront" parent="HangarExterior" instance=ExtResource("28_trim")]
+[node name="TrimRightFront" parent="HangarExterior" unique_id=1663741174 instance=ExtResource("28_trim")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.16, 0, 4)
 
-[node name="VentFan" parent="HangarExterior" instance=ExtResource("30_fan")]
+[node name="VentFan" parent="HangarExterior" unique_id=821557637 instance=ExtResource("30_fan")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.16, 3.2, 0)
 
-[node name="RoofLadder" parent="HangarExterior" instance=ExtResource("31_ladder")]
+[node name="RoofLadder" parent="HangarExterior" unique_id=682989342 instance=ExtResource("31_ladder")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.14, 0, -5)
 
-[node name="SecurityCamera" parent="HangarExterior" instance=ExtResource("32_camera")]
+[node name="SecurityCamera" parent="HangarExterior" unique_id=279047900 instance=ExtResource("32_camera")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.16, 2.85, 4)
 
-[node name="Background" type="Node3D" parent="."]
+[node name="Background" type="Node3D" parent="." unique_id=637208888]
 
-[node name="AirlinerA" parent="Background" instance=ExtResource("24_airliner")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 62, 0, 2)
+[node name="AirlinerA" parent="Background" unique_id=1093765182 instance=ExtResource("24_airliner")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 88, 0, -4)
 
-[node name="AirlinerB" parent="Background" instance=ExtResource("24_airliner")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, 30)
+[node name="AirlinerB" parent="Background" unique_id=1663687028 instance=ExtResource("24_airliner")]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, 98, 0, 44)
 
-[node name="Tower" parent="Background" instance=ExtResource("25_tower")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 24)
+[node name="Tower" parent="Background" unique_id=287823976 instance=ExtResource("25_tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114, 0, 36)
 
-[node name="HangarA" parent="Background" instance=ExtResource("26_bghangar")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 48, 0, 58)
+[node name="HangarA" parent="Background" unique_id=1765209734 instance=ExtResource("26_bghangar")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 56, 0, 84)
 
-[node name="HangarB" parent="Background" instance=ExtResource("26_bghangar")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 78, 0, 58)
+[node name="HangarB" parent="Background" unique_id=1276080073 instance=ExtResource("26_bghangar")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 90, 0, 84)
 
-[node name="FloodlightNorth" parent="Background" instance=ExtResource("22_flood")]
+[node name="FloodlightNorth" parent="Background" unique_id=1036758518 instance=ExtResource("22_flood")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 44, 0, 34)
 
-[node name="FloodlightSouth" parent="Background" instance=ExtResource("22_flood")]
+[node name="FloodlightSouth" parent="Background" unique_id=291871639 instance=ExtResource("22_flood")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 44, 0, -6)
 
-[node name="TaxiwaySignA" parent="Background" instance=ExtResource("23_taxisign")]
+[node name="TaxiwaySignA" parent="Background" unique_id=896007262 instance=ExtResource("23_taxisign")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 34.5, 0, 14)
 
-[node name="TaxiwaySignB" parent="Background" instance=ExtResource("23_taxisign")]
+[node name="TaxiwaySignB" parent="Background" unique_id=1129855184 instance=ExtResource("23_taxisign")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 34.5, 0, -2)

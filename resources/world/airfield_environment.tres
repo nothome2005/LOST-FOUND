@@ -1,41 +1,38 @@
-[gd_resource type="Environment" format=3]
+[gd_resource type="Environment" format=3 uid="uid://c5u2kq8lx8os1"]
 
-[ext_resource type="Sky" path="res://resources/world/morning_sky.tres" id="1_sky"]
+[ext_resource type="Sky" uid="uid://bn4htovhr6yxt" path="res://resources/world/morning_sky.tres" id="1_sky"]
 
 [resource]
 resource_name = "Morning Airfield"
 background_mode = 2
 sky = ExtResource("1_sky")
-ambient_light_source = 3
-ambient_light_sky_contribution = 1.0
-ambient_light_energy = 0.9
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.78, 0.74, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.7
 reflected_light_source = 2
 tonemap_mode = 4
-tonemap_exposure = 0.95
 tonemap_agx_white = 6.0
-tonemap_agx_contrast = 1.15
+tonemap_agx_contrast = 1.2
 ssao_enabled = true
 ssao_radius = 0.7
-ssao_intensity = 1.4
+ssao_intensity = 1.8
 ssao_detail = 0.7
 ssao_light_affect = 0.35
 ssil_enabled = true
 ssil_radius = 3.0
 ssil_intensity = 0.6
 glow_enabled = true
-glow_intensity = 0.3
+glow_intensity = 0.35
 glow_bloom = 0.05
-glow_hdr_threshold = 1.0
 fog_enabled = true
-fog_light_color = Color(0.84, 0.85, 0.88, 1)
-fog_light_energy = 1.0
-fog_sun_scatter = 0.15
-fog_density = 0.0018
-fog_sky_affect = 0.3
-fog_aerial_perspective = 0.4
+fog_light_color = Color(0.74, 0.8, 0.88, 1)
+fog_sun_scatter = 0.1
+fog_density = 0.001
+fog_aerial_perspective = 0.3
+fog_sky_affect = 0.1
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.0012
+volumetric_fog_density = 0.0007
 volumetric_fog_albedo = Color(0.95, 0.92, 0.87, 1)
 volumetric_fog_gi_inject = 0.0
 volumetric_fog_anisotropy = 0.3
-volumetric_fog_length = 64.0
