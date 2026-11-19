@@ -8,8 +8,9 @@ longest are trimmed and crossfaded into seamless loops. Two extra recordings hol
 short zip strokes; their strokes are level-matched, joined into longer textures and
 wrapped into more loop takes so BaggageLock has a wider random pool while the
 player drags the slider. The footstep recordings are split into single steps, and
-the lock recording is cut into individual combination-dial clicks plus the louder
-release clunks used when the code opens the lock. Two more zipper recordings widen
+the lock recording is cut into individual combination-dial clicks, the louder
+release clunks used when the code opens the lock, and two crisp snaps for the
+metal case's toggle latches. Two more zipper recordings widen
 the drag pool, the door recording is split into hinge creaks and the closing
 slam with its latch rattle, the suitcase handle recording yields the clean
 two-stage release clicks played when a lid starts to open, and the jacket foley
@@ -72,7 +73,9 @@ FOOTSTEP_THRESHOLD = 0.2
 
 LOCK_DIAL_PEAK = 0.7
 LOCK_UNLOCK_PEAK = 0.85
+LATCH_CLICK_PEAK = 0.8
 LOCK_DIAL_TIMES = (32.16, 34.44, 35.66, 45.78)
+LATCH_CLICK_TIMES = (42.171, 141.730)
 LOCK_UNLOCK_TIMES = (92.89, 121.19)
 LOCK_DIAL_HIGHPASS_HZ = 100.0
 LOCK_UNLOCK_HIGHPASS_HZ = 50.0
@@ -544,12 +547,16 @@ def footsteps():
 
 
 def lock_audio():
-    """Cuts the dial detents and the two loudest release clunks of the lock recording."""
+    """Cuts the dial detents, the latch snaps and the release clunks of the lock recording."""
     signal = _load_mono(LOCK_SOURCE)
     for index, time_s in enumerate(LOCK_DIAL_TIMES, start=1):
         _write_wav("lock_dial_%d.wav" % index,
                    _cut(signal, time_s, 0.12, 0.012, LOCK_DIAL_HIGHPASS_HZ,
                         LOCK_DIAL_PEAK, 0.02))
+    for index, time_s in enumerate(LATCH_CLICK_TIMES, start=1):
+        _write_wav("latch_click_%d.wav" % index,
+                   _cut(signal, time_s, 0.16, 0.012, LOCK_DIAL_HIGHPASS_HZ,
+                        LATCH_CLICK_PEAK, 0.04))
     for index, time_s in enumerate(LOCK_UNLOCK_TIMES, start=1):
         _write_wav("lock_unlock_%d.wav" % index,
                    _cut(signal, time_s, 0.55, 0.025, LOCK_UNLOCK_HIGHPASS_HZ,

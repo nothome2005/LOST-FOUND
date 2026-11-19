@@ -62,31 +62,74 @@ def _mesh_panel(root, m, width, depth, height):
 
 
 def _archive_cage(root, m):
-    width, depth, height = 2.40, 1.86, 2.20
+    width, depth, total_height = 2.40, 1.86, 2.20
+    base_height = 0.12
+    panel_height = total_height - base_height
+
+    # --- Industrial Pallet Platform with Forklift Pockets ---
+    # Solid steel floor deck
+    box("FloorDeck", (0, 0, .111), (width, depth, .018), m["steel"], root, .004)
+
+    # Outer and center longitudinal skids (support rails)
+    box("SkidL", (-1.16, 0, .051), (.08, depth, .102), m["steel"], root, .004)
+    box("SkidR", (1.16, 0, .051), (.08, depth, .102), m["steel"], root, .004)
+    box("SkidC", (0, 0, .051), (.12, depth, .102), m["steel"], root, .004)
+
+    # Cross sills at front and rear (between outer skids and fork pockets)
+    for y in (-.91, .91):
+        box(f"BaseSillL_{y > 0}", (-.75, y, .051), (.74, .04, .102), m["steel"], root, .004)
+        box(f"BaseSillR_{y > 0}", (.75, y, .051), (.74, .04, .102), m["steel"], root, .004)
+
+    # Forklift pockets (aligned with forklift forks spacing at x = +-0.27)
+    for x, side in ((-.27, "L"), (.27, "R")):
+        box(f"ForkPocketBottom_{side}", (x, 0, .012), (.22, depth, .024), m["steel"], root, .004)
+        box(f"ForkPocketWall1_{side}", (x - .10, 0, .062), (.02, depth, .076), m["steel"], root, .002)
+        box(f"ForkPocketWall2_{side}", (x + .10, 0, .062), (.02, depth, .076), m["steel"], root, .002)
+        # High-visibility yellow safety entry collars for forklift forks
+        box(f"PocketRimF_{side}", (x, .928, .062), (.24, .014, .092), m["yellow"], root, .002)
+        box(f"PocketRimR_{side}", (x, -.928, .062), (.24, .014, .092), m["yellow"], root, .002)
+
+    # Protective kick plates along floor perimeter
+    box("KickboardRear", (0, -.915, .155), (width, .03, .07), m["dark"], root, .004)
+    box("KickboardLeft", (-1.185, 0, .155), (.03, depth, .07), m["dark"], root, .004)
+    box("KickboardRight", (1.185, 0, .155), (.03, depth, .07), m["dark"], root, .004)
+    box("KickboardFrontInfill", (-.916, .915, .155), (.565, .03, .07), m["dark"], root, .004)
+    box("ThresholdFront", (.285, .92, .125), (1.81, .03, .010), m["steel"], root, .002)
+
+    # --- Wire Mesh Panels on Base ---
     for name, at, span, angle in (
-        ("RearPanel", (0, -.93, 0), width, 0.0),
-        ("LeftPanel", (-1.2, 0, 0), depth, math.pi / 2),
-        ("RightPanel", (1.2, 0, 0), depth, math.pi / 2),
-        ("FrontInfill", (-.916, .93, 0), .565, 0.0),
+        ("RearPanel", (0, -.93, base_height), width, 0.0),
+        ("LeftPanel", (-1.2, 0, base_height), depth, math.pi / 2),
+        ("RightPanel", (1.2, 0, base_height), depth, math.pi / 2),
+        ("FrontInfill", (-.916, .93, base_height), .565, 0.0),
     ):
         frame = empty(name, at, root)
         frame.rotation_euler.z = angle
-        _mesh_panel(frame, m, span, .060, height)
-    door = empty("DoorPivot", (1.166, .964, .038), root)
+        _mesh_panel(frame, m, span, .060, panel_height)
+
+    # --- Gate and Door Hardware ---
+    door_clearance = 0.015
+    door_z = base_height + door_clearance
+    door = empty("DoorPivot", (1.166, .964, door_z), root)
     leaf = empty("Gate", (-.885, 0, 0), door)
-    _mesh_panel(leaf, m, 1.77, .062, 2.113)
-    for z in (.34, 1.804):
+    gate_height = panel_height - door_clearance - 0.025
+    _mesh_panel(leaf, m, 1.77, .062, gate_height)
+    for z in (.25, 1.75):
         cylinder("Hinge", (0, 0, z), .035, .158, m["dark"], door)
-    tube("GatePull", [(-1.633, .037, 1.02), (-1.633, .101, 1.055),
-                      (-1.633, .101, 1.222), (-1.633, .037, 1.257)], .018, m["yellow"], door)
-    box("LatchPlate", (-1.724, .041, 1.142), (.124, .040, .173), m["dark"], door)
-    empty("SealMount", (-1.741, .075, 1.097), door)
+    tube("GatePull", [(-1.633, .037, .95), (-1.633, .101, .985),
+                      (-1.633, .101, 1.152), (-1.633, .037, 1.187)], .018, m["yellow"], door)
+    box("LatchPlate", (-1.724, .041, 1.07), (.124, .040, .173), m["dark"], door)
+    empty("SealMount", (-1.741, .075, 1.025), door)
+
+    # --- Roof & Signage ---
     box("RoofRail", (0, 0, 2.19), (.081, depth, .087), m["steel"], root, .006)
     stamped = material("Archive enamel", "875B5C")
     box("SignPlate", (-.916, .983, 1.788), (.427, .038, .280), stamped, root, .012)
     for z in (1.736, 1.793, 1.850):
         box("SignRule", (-.916, 1.005, z), (.310, .010, .014), m["paper"], root, .002)
-    empty("CasePlace", (0, -.20, .002), root)
+
+    # Case placement marker resting directly on the steel deck
+    empty("CasePlace", (0, -.20, base_height + 0.002), root)
 
 
 def _archive_tag(root, m):

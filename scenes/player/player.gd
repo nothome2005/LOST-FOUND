@@ -22,6 +22,7 @@ var _inspection_item: RigidBody3D
 var _walk_view: Transform3D
 var _walk_fov: float
 var _view_tween: Tween
+var _is_rotating_held_item: bool = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_inspecting():
@@ -35,12 +36,36 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
+	if event is InputEventMouseButton and interaction.held_item != null:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			_is_rotating_held_item = event.pressed
+			get_viewport().set_input_as_handled()
+			return
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			interaction.zoom_carry(1.0)
+			get_viewport().set_input_as_handled()
+			return
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			interaction.zoom_carry(-1.0)
+			get_viewport().set_input_as_handled()
+			return
+		elif event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed:
+			interaction.reset_carry_inspection()
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventMouseMotion:
-		_handle_mouse_motion(event)
+		if _is_rotating_held_item and interaction.held_item != null:
+			interaction.rotate_held_item(event.relative)
+			get_viewport().set_input_as_handled()
+		else:
+			_is_rotating_held_item = false
+			_handle_mouse_motion(event)
 	elif event.is_action_pressed("interact"):
+		_is_rotating_held_item = false
 		interaction.interact()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("throw_item"):
+		_is_rotating_held_item = false
 		interaction.throw_item()
 		get_viewport().set_input_as_handled()
 
@@ -101,7 +126,7 @@ func _handle_inspection_input(event: InputEvent) -> void:
 		_end_inspection(true)
 		get_viewport().set_input_as_handled()
 		return
-	if _view_tween.is_running():
+	if _view_tween != null and _view_tween.is_running():
 		return
 	if event is InputEventMouseMotion:
 		interaction.aim_inspection_pointer(event.position, camera)
@@ -115,9 +140,17 @@ func _handle_inspection_input(event: InputEvent) -> void:
 			interaction.update_lid_grip()
 			interaction.release_baggage()
 		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			camera.fov = maxf(25.0, camera.fov - 3.0)
+			get_viewport().set_input_as_handled()
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			camera.fov = minf(55.0, camera.fov + 3.0)
+			get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED and is_node_ready():
+		_is_rotating_held_item = false
 		if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 			_end_inspection(false)
 		else:

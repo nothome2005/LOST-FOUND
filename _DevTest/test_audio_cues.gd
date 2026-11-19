@@ -1,9 +1,10 @@
 extends Node3D
 
 ## Headless checks for the wall-clock tick pair, the looping zipper pull,
-## the surface-aware footsteps, the combination lock clicks, the exit door,
-## the lid release click of the baggage, the fabric swishes and rustles,
-## the cardboard set-down thuds and throw impacts, and the outdoor garden ambience.
+## the surface-aware footsteps, the combination lock clicks and the toggle
+## latch snaps, the exit door, the lid release click of the baggage, the fabric
+## swishes and rustles, the cardboard set-down thuds and throw impacts, and the
+## outdoor garden ambience.
 
 const CLOCK_SCENE: PackedScene = preload("res://scenes/world/wall_clock.tscn")
 const ZIPPER_SCENE: PackedScene = preload("res://scenes/baggage/duck_bag.tscn")
@@ -14,6 +15,8 @@ const BAG_SCENE: PackedScene = preload("res://scenes/baggage/duck_bag.tscn")
 const DUCK_ITEM_SCENE: PackedScene = preload("res://scenes/items/duck_bag.tscn")
 const DUFFEL_ITEM_SCENE: PackedScene = preload("res://scenes/items/travel_duffel.tscn")
 const METAL_ITEM_SCENE: PackedScene = preload("res://scenes/items/metal_case.tscn")
+const METAL_CASE_SCENE: PackedScene = preload("res://scenes/baggage/metal_case.tscn")
+const PILE_TRUNK_SCENE: PackedScene = preload("res://scenes/items/leather_trunk_pile.tscn")
 
 var _failures: int = 0
 
@@ -24,6 +27,7 @@ func _ready() -> void:
 	await _check_zipper()
 	await _check_footsteps()
 	await _check_lock()
+	await _check_latch()
 	await _check_door()
 	await _check_bag_opening()
 	await _check_cloth()
@@ -68,6 +72,8 @@ func _check_imported_streams() -> void:
 		_check_shot_stream("res://assets/audio/lock_dial_%d.wav" % index, "dial click", 0.1, 0.15)
 	for index: int in range(1, 3):
 		_check_shot_stream("res://assets/audio/lock_unlock_%d.wav" % index, "release clunk", 0.5, 0.6)
+	for index: int in range(1, 3):
+		_check_shot_stream("res://assets/audio/latch_click_%d.wav" % index, "latch snap", 0.14, 0.19)
 	for index: int in range(1, 3):
 		_check_shot_stream("res://assets/audio/door_hinge_%d.wav" % index, "hinge creak", 0.35, 0.5)
 	for index: int in range(1, 3):
@@ -247,6 +253,30 @@ func _check_lock() -> void:
 	await get_tree().process_frame
 
 
+func _check_latch() -> void:
+	var metal_case: BaggageOpening = METAL_CASE_SCENE.instantiate()
+	add_child(metal_case)
+	var latch: BaggageLock = metal_case.get_node("Model/MetalCase/LockMountLeft/ToggleLatch")
+	for path: String in [
+			"Model/MetalCase/LockMountLeft/ToggleLatch",
+			"Model/MetalCase/LockMountRight/ToggleLatch",
+	]:
+		var mechanism: BaggageLock = metal_case.get_node(path)
+		var audio: AudioStreamPlayer3D = mechanism.get_node("UnlockAudio")
+		var pool: AudioStreamRandomizer = audio.stream as AudioStreamRandomizer
+		_check(mechanism.unlock_audio == audio, "%s wires its latch snap" % path)
+		_check(pool != null and pool.streams_count == 2, "%s holds two latch snaps" % path)
+	latch.set_available(true)
+	latch.operate(latch.targets[0])
+	_check(latch.is_releasing(), "the latch starts its release flip")
+	await get_tree().create_timer(0.55).timeout
+	_check(latch.is_released(), "the latch finishes its release flip")
+	var snap: AudioStreamPlayer3D = latch.get_node("UnlockAudio")
+	_check(snap.playing, "the latch snaps as it settles open")
+	metal_case.queue_free()
+	await get_tree().process_frame
+
+
 func _check_door() -> void:
 	var door: HangarDoor = DOOR_SCENE.instantiate()
 	add_child(door)
@@ -416,6 +446,24 @@ func _check_bag_impacts() -> void:
 				"%s wires its landing strike" % path)
 		bag.free()
 
+	for path: String in [
+			"res://scenes/items/duck_bag_pile.tscn",
+			"res://scenes/items/travel_duffel_pile.tscn",
+			"res://scenes/items/leather_trunk_pile.tscn",
+			"res://scenes/items/metal_case_pile.tscn",
+			"res://scenes/items/spinner_suitcase_pile.tscn",
+	]:
+		var scene: PackedScene = load(path)
+		var pile: RigidBody3D = scene.instantiate()
+		add_child(pile)
+		var pile_drop: AudioStreamPlayer3D = pile.get_node("DropAudio")
+		var pile_hit: AudioStreamPlayer3D = pile.get_node("ImpactAudio")
+		_check(pile.get("drop_audio") == pile_drop and pile_drop.stream == drop_pool,
+				"%s wires its set-down thud" % path)
+		_check(pile.get("impact_audio") == pile_hit and pile_hit.stream == hit_pool,
+				"%s wires its landing strike" % path)
+		pile.free()
+
 	var floor_body: StaticBody3D = StaticBody3D.new()
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	var box: BoxShape3D = BoxShape3D.new()
@@ -447,6 +495,24 @@ func _check_bag_impacts() -> void:
 	_check(struck, "the landing strike plays when the thrown bag hits the floor")
 	await get_tree().physics_frame
 	_check(not metal.contact_monitor, "landing watch stops after the first impact")
+
+	var pile_trunk: RigidBody3D = PILE_TRUNK_SCENE.instantiate()
+	add_child(pile_trunk)
+	var pile_impact: AudioStreamPlayer3D = pile_trunk.get_node("ImpactAudio")
+	pile_trunk.global_position = Vector3(9.0, 2.0, 9.0)
+	pile_trunk.throw(Vector3.ZERO, Vector3.ZERO)
+	_check(pile_trunk.contact_monitor, "a thrown pile bag starts watching for its landing")
+	var pile_struck: bool = false
+	for frame: int in range(120):
+		await get_tree().physics_frame
+		if pile_impact.playing:
+			pile_struck = true
+			break
+	_check(pile_struck, "the landing strike plays when a thrown pile bag hits the floor")
+	await get_tree().physics_frame
+	_check(not pile_trunk.contact_monitor, "a pile bag stops watching after the first impact")
+	pile_trunk.queue_free()
+
 	metal.queue_free()
 	duck.queue_free()
 	floor_body.queue_free()

@@ -4,20 +4,20 @@
 [ext_resource type="Script" uid="uid://bkpujg3xav7om" path="res://scenes/world/an225_mriya.gd" id="2_script"]
 [ext_resource type="AudioStream" uid="uid://wgbcihstxk05" path="res://assets/audio/engine_idle.wav" id="3_engine"]
 [ext_resource type="AudioStream" uid="uid://cjer05j6tuxvs" path="res://assets/audio/ramp_hydraulic.wav" id="4_hydraulic"]
-[ext_resource type="PackedScene" uid="uid://cohq7qjgvmart" path="res://scenes/items/spinner_suitcase.tscn" id="5_spinner"]
-[ext_resource type="PackedScene" uid="uid://hb2o6pab8qhr" path="res://scenes/items/duck_bag.tscn" id="6_duck"]
-[ext_resource type="PackedScene" uid="uid://cunxbv38lkgpt" path="res://scenes/items/leather_trunk.tscn" id="7_trunk"]
-[ext_resource type="PackedScene" uid="uid://b8w6lh02unu3i" path="res://scenes/items/metal_case.tscn" id="8_metal"]
-[ext_resource type="PackedScene" uid="uid://gub81l416t0p" path="res://scenes/items/travel_duffel.tscn" id="9_duffel"]
+[ext_resource type="PackedScene" uid="uid://crmy23n816ado" path="res://scenes/items/spinner_suitcase_pile.tscn" id="5_spinner"]
+[ext_resource type="PackedScene" uid="uid://d2o70b2h4yq1k" path="res://scenes/items/duck_bag_pile.tscn" id="6_duck"]
+[ext_resource type="PackedScene" uid="uid://dvo72njui38lg" path="res://scenes/items/leather_trunk_pile.tscn" id="7_trunk"]
+[ext_resource type="PackedScene" uid="uid://ejspw4nu80f1" path="res://scenes/items/metal_case_pile.tscn" id="8_metal"]
+[ext_resource type="PackedScene" uid="uid://7nj36qg0q5k" path="res://scenes/items/travel_duffel_pile.tscn" id="9_duffel"]
 
 [sub_resource type="BoxShape3D" id="Box_hold_floor"]
-size = Vector3(5.4, 0.24, 23.4)
+size = Vector3(5.4, 0.24, 23)
 
 [sub_resource type="BoxShape3D" id="Box_hold_ceiling"]
 size = Vector3(5.4, 0.24, 23.4)
 
 [sub_resource type="BoxShape3D" id="Box_hold_wall"]
-size = Vector3(0.24, 4.4, 23.4)
+size = Vector3(1.0301538, 4.4, 23.4)
 
 [sub_resource type="BoxShape3D" id="Box_hold_bulkhead"]
 size = Vector3(5.4, 4.4, 0.24)
@@ -105,7 +105,7 @@ script = ExtResource("2_script")
 collision_mask = 0
 
 [node name="Floor" type="CollisionShape3D" parent="HoldCollision" unique_id=911665470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.78, -13.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.88, -13.5)
 shape = SubResource("Box_hold_floor")
 
 [node name="Ceiling" type="CollisionShape3D" parent="HoldCollision" unique_id=399474742]
@@ -113,11 +113,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.44, -13.5)
 shape = SubResource("Box_hold_ceiling")
 
 [node name="PortWall" type="CollisionShape3D" parent="HoldCollision" unique_id=1751297101]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.78, 7.16, -13.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5192602, 7.16, -13.5)
 shape = SubResource("Box_hold_wall")
 
 [node name="StarboardWall" type="CollisionShape3D" parent="HoldCollision" unique_id=776916065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.78, 7.16, -13.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6456628, 7.16, -13.5)
 shape = SubResource("Box_hold_wall")
 
 [node name="Bulkhead" type="CollisionShape3D" parent="HoldCollision" unique_id=1457149927]
@@ -171,7 +171,7 @@ transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87
 transform = Transform3D(0.9393727, 0, -0.3428978, 0, 1, 0, 0.3428978, 0, 0.9393727, -1.6, 5.02, -21.2)
 
 [node name="HoldMetalA" parent="CargoHoldBags" unique_id=1623846614 instance=ExtResource("8_metal")]
-transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0.4, 5.02, -21.4)
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 1.05, 5.02, -21.4)
 
 [node name="HoldSpinnerB" parent="CargoHoldBags" unique_id=62846800 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 1.75, 5.02, -20.9)
@@ -180,7 +180,7 @@ transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.2674
 transform = Transform3D(0.9887711, 0, 0.14943814, 0, 1, 0, -0.14943814, 0, 0.9887711, -1.45, 5.02, -18.6)
 
 [node name="HoldTrunkB" parent="CargoHoldBags" unique_id=547127448 instance=ExtResource("7_trunk")]
-transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, 0.35, 5.02, -18.8)
+transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, 0.95, 5.02, -18.8)
 
 [node name="HoldMetalB" parent="CargoHoldBags" unique_id=2027377841 instance=ExtResource("8_metal")]
 transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, 1.55, 5.02, -18.2)

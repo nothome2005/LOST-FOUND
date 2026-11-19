@@ -4,6 +4,9 @@
 [ext_resource type="ArrayMesh" path="res://resources/meshes/pile/metal_case_pile.res" id="2_mesh"]
 [ext_resource type="PackedScene" uid="uid://b8w6lh02unu3i" path="res://scenes/items/metal_case.tscn" id="3_live"]
 [ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
+[ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="7_hits"]
+[ext_resource type="QuadMesh" path="res://resources/meshes/baggage/sticker_quad.tres" id="8_sticker_quad"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="9_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.55, 0.2, 0.44)
@@ -18,6 +21,8 @@ angular_damp = 4.0
 script = ExtResource("1_script")
 display_name = "Кейс с наклейкой «Сатурн»"
 live_scene = ExtResource("3_live")
+material_category = 3
+has_sticker = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=929952633]
 unique_name_in_owner = true
@@ -25,7 +30,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, -0.025)
 shape = SubResource("Box_case")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1054895191]
+unique_name_in_owner = true
 mesh = ExtResource("2_mesh")
+
+[node name="Sticker" type="MeshInstance3D" parent="." unique_id=1054895192]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.146, 0.191, -0.013)
+mesh = ExtResource("8_sticker_quad")
+
+[node name="TagMountLid" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, -0.1431, 0.191, -0.099)
+
+[node name="TagMountHandle" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.160, -0.210)
+
+[node name="BaggageTag" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, -0.1431, 0.191, -0.099)
+mesh = ExtResource("9_tag_mesh")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1633089310]
 unique_name_in_owner = true
@@ -39,7 +63,16 @@ bus = &"SFX"
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
 stream = ExtResource("5_drops")
-volume_db = -8.0
-unit_size = 1.2
+volume_db = -3.0
+unit_size = 1.5
+max_distance = 16.0
+bus = &"SFX"
+
+[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+stream = ExtResource("7_hits")
+volume_db = -2.0
+unit_size = 1.5
 max_distance = 16.0
 bus = &"SFX"

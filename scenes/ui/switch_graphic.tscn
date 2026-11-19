@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b8y48k2w1l5x1"]
+
+[ext_resource type="Script" path="res://scenes/ui/switch_graphic.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="PillStyle"]
+bg_color = Color(0.847059, 0.8, 0.658824, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.619608, 0.560784, 0.447059, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="KnobStyle"]
+bg_color = Color(0.419608, 0.45098, 0.443137, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+anti_aliasing = true
+
+[node name="SwitchGraphic" type="Control"]
+custom_minimum_size = Vector2(44, 24)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 44.0
+offset_bottom = 24.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Pill" type="Panel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 24)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PillStyle")
+
+[node name="Knob" type="Panel" parent="Pill"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 19.0
+offset_bottom = 19.0
+pivot_offset = Vector2(7, 7)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("KnobStyle")

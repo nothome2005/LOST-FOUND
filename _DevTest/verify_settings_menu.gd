@@ -7,6 +7,7 @@ const SHOT_DIR: String = "res://_DevTest/screenshots/"
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	var world: Node3D = MAIN_SCENE.instantiate()
 	add_child(world)
 	await _wait_frames(45)

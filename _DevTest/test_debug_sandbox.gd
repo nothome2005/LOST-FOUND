@@ -1,6 +1,8 @@
 extends SceneTree
 
-## Verifies the debug sandbox presets: a short pile and a parked aircraft.
+## Verifies the debug sandbox presets: hangar baggage, aircraft baggage, and parked aircraft.
+
+const SANDBOX_SCENE: String = "res://_DevTest/_debug_sandbox.tscn"
 
 var _failures: int = 0
 
@@ -11,13 +13,14 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await _test_short_pile()
+	await _test_max_baggage_separate()
 	await _test_parked_aircraft()
 	print("DEBUG SANDBOX ", "PASS" if _failures == 0 else "FAIL", " (", _failures, " failures)")
 	quit(1 if _failures > 0 else 0)
 
 
 func _test_short_pile() -> void:
-	var sandbox: Node3D = load("res://_DevTest/debug_sandbox.tscn").instantiate()
+	var sandbox: Node3D = load(SANDBOX_SCENE).instantiate()
 	sandbox.apply_sequence = true
 	sandbox.get_node("Modules/Sequence").lock_duration = 0.3
 	root.add_child(sandbox)
@@ -32,7 +35,7 @@ func _test_short_pile() -> void:
 	for child: Node in main.get_node("Baggage").get_children():
 		if child.is_in_group("luggage"):
 			bags.append(child)
-	_check(bags.size() == 3, "baggage module kept %d bags" % bags.size())
+	_check(bags.size() == 3, "baggage module kept %d bags in hangar" % bags.size())
 	_check(main.get_node("Baggage").get_node_or_null("PileDecor") == null,
 			"decorative pile still covers the floor")
 	_check(sequence._total_bags == 3, "sequence counted %d bags" % sequence._total_bags)
@@ -51,8 +54,37 @@ func _test_short_pile() -> void:
 	await _drop(sandbox)
 
 
+func _test_max_baggage_separate() -> void:
+	# Test: hangar = 7, aircraft = 30
+	var sandbox: Node3D = load(SANDBOX_SCENE).instantiate()
+	sandbox.max_hangar_baggage = 7
+	sandbox.max_aircraft_baggage = 30
+	root.add_child(sandbox)
+	current_scene = sandbox
+	await _frames(2)
+
+	var main: Node3D = sandbox.get_node("Main")
+	var sequence: LandingSequence = main.get_node("LandingSequence")
+	var aircraft: An225Mriya = main.get_node("Aircraft")
+	var hangar_bags: Array[Node] = []
+	for child: Node in main.get_node("Baggage").get_children():
+		if child.is_in_group("luggage"):
+			hangar_bags.append(child)
+	var aircraft_bags: Array[Node] = aircraft.get_node("CargoHoldBags").get_children()
+
+	_check(hangar_bags.size() == 7, "hangar has %d bags (expected 7)" % hangar_bags.size())
+	_check(sequence._total_bags == 7, "sequence counted %d hangar bags" % sequence._total_bags)
+	_check(aircraft_bags.size() == 30, "aircraft hold has %d bags (expected 30)" % aircraft_bags.size())
+
+	var status_text: String = (sandbox.get_node("DebugUI/Margin/DebugStatus") as Label).text
+	_check(status_text.contains("Ангар: 7 шт."), "status missing hangar count: " + status_text)
+	_check(status_text.contains("груз 30 шт."), "status missing aircraft count: " + status_text)
+	_report("separate hangar and aircraft baggage counts")
+	await _drop(sandbox)
+
+
 func _test_parked_aircraft() -> void:
-	var sandbox: Node3D = load("res://_DevTest/debug_sandbox.tscn").instantiate()
+	var sandbox: Node3D = load(SANDBOX_SCENE).instantiate()
 	sandbox.apply_aircraft = true
 	sandbox.apply_sequence = true
 	sandbox.apply_player = true

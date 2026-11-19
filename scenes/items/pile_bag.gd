@@ -6,6 +6,26 @@ extends RigidBody3D
 
 signal picked_up
 
+const STICKER_NAMES: Array[String] = [
+	"Сатурн",
+	"Ракета",
+	"НЛО",
+	"Спутник",
+	"Уточка",
+	"Хрупкое",
+	"Багажная бирка",
+	"Опасный груз",
+]
+
+const TAG_NAMES: Array[String] = [
+	"Авиационная бирка «KBP»",
+	"Бирка «VIP»",
+	"Бирка «> 23 кг»",
+	"Бирка «Хрупкое»",
+	"Именная карточка",
+	"Оторванная бирка",
+]
+
 ## Physics layer 6 "PileDecor" marks the frozen decorative layer of a pile.
 const PILE_DECOR_LAYER: int = 6
 
@@ -17,14 +37,159 @@ const PILE_DECOR_LAYER: int = 6
 ## Bags within this radius wake up, and frozen pile decor unfreezes, when this bag is lifted.
 @export_range(0.0, 4.0, 0.1, "suffix:m") var disturb_radius: float = 1.0
 
+@export_group("Visuals")
+## Material category used to pick harmonious colors from the palette.
+@export var material_category: BaggagePalette.Category = BaggagePalette.Category.FABRIC
+## Specific bag color. If left white (default), a distinct color is auto-assigned in _ready().
+@export var bag_color: Color = Color.WHITE
+## Minimum perceptual step distance from nearby pile bags.
+@export_range(0.05, 0.40, 0.01) var min_color_step: float = BaggagePalette.DEFAULT_MIN_STEP
+
+@export_group("Sticker")
+## Whether this bag has a customizable sticker decal.
+@export var has_sticker: bool = false
+## Index of the sticker in the atlas (0..7). Set to -1 to randomize on ready.
+@export_range(-1, 7, 1) var sticker_index: int = -1
+
+@export_group("Tag")
+## Whether this bag has a baggage tag. If unconfigured, resolved by tag_chance in _ready().
+@export var has_tag: bool = true
+## Chance of having a tag if not explicitly set (0.60 = 60% with tag, 40% without tag).
+@export_range(0.0, 1.0, 0.05) var tag_chance: float = 0.60
+## Tag variant index (0..5). Set to -1 to randomize on ready.
+@export_range(-1, 5, 1) var tag_index: int = -1
+## Tag mount location: 0 = Lid, 1 = Handle, -1 = Random choice.
+@export_range(-1, 1, 1) var tag_mount: int = -1
+
 @onready var collision: CollisionShape3D = %CollisionShape3D
 @onready var cloth_audio: AudioStreamPlayer3D = %ClothAudio
 @onready var drop_audio: AudioStreamPlayer3D = %DropAudio
+@onready var impact_audio: AudioStreamPlayer3D = %ImpactAudio
+@onready var mesh_instance: MeshInstance3D = (%Mesh if has_node("%Mesh") else get_node_or_null("Mesh")) as MeshInstance3D
+@onready var sticker_mesh: MeshInstance3D = (%Sticker if has_node("%Sticker") else get_node_or_null("Sticker")) as MeshInstance3D
+@onready var tag_mesh: MeshInstance3D = (%BaggageTag if has_node("%BaggageTag") else get_node_or_null("BaggageTag")) as MeshInstance3D
+@onready var tag_mount_lid: Marker3D = (%TagMountLid if has_node("%TagMountLid") else get_node_or_null("TagMountLid")) as Marker3D
+@onready var tag_mount_handle: Marker3D = (%TagMountHandle if has_node("%TagMountHandle") else get_node_or_null("TagMountHandle")) as Marker3D
 
 var _home: Node
 var _pickup_tween: Tween
+## True between a throw and the first impact the flight can report.
+var _awaiting_impact: bool = false
 ## Always null on a pile bag; the workbench sets it on the spawned live scene.
 var inspection_view: Marker3D
+
+
+func _ready() -> void:
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
+	if bag_color == Color.WHITE:
+		bag_color = _pick_pile_color()
+	_apply_bag_color()
+	if has_sticker:
+		if sticker_index < 0:
+			sticker_index = randi() % STICKER_NAMES.size()
+		_apply_sticker()
+		_update_display_name_with_sticker()
+	if tag_index < 0:
+		has_tag = (randf() < tag_chance)
+		if has_tag:
+			var r: float = randf()
+			if r < 0.30:
+				tag_index = 0
+			elif r < 0.48:
+				tag_index = 1
+			elif r < 0.66:
+				tag_index = 2
+			elif r < 0.82:
+				tag_index = 3
+			elif r < 0.92:
+				tag_index = 4
+			else:
+				tag_index = 5
+	if tag_mount < 0:
+		tag_mount = randi() % 2
+	_apply_tag()
+
+
+## Sets the baggage tag variant and optional mount (0=Lid, 1=Handle, -1=hide).
+func set_tag(index: int, mount: int = -1) -> void:
+	has_tag = (index >= 0)
+	tag_index = index
+	if mount >= 0:
+		tag_mount = mount
+	_apply_tag()
+
+
+func _apply_tag() -> void:
+	if not is_instance_valid(tag_mesh):
+		return
+	if not has_tag or tag_index < 0:
+		tag_mesh.set_instance_shader_parameter("tag_visible", 0.0)
+		tag_mesh.visible = false
+		return
+	tag_mesh.visible = true
+	tag_mesh.set_instance_shader_parameter("tag_visible", 1.0)
+	tag_mesh.set_instance_shader_parameter("tag_index", tag_index)
+	if tag_mount == 1 and is_instance_valid(tag_mount_handle):
+		tag_mesh.transform = tag_mount_handle.transform
+	elif is_instance_valid(tag_mount_lid):
+		tag_mesh.transform = tag_mount_lid.transform
+
+
+## Sets the sticker decal variant index (0..7, or -1 to hide).
+func set_sticker(index: int) -> void:
+	has_sticker = (index >= 0)
+	sticker_index = index
+	_apply_sticker()
+	_update_display_name_with_sticker()
+
+
+func _apply_sticker() -> void:
+	if not is_instance_valid(sticker_mesh):
+		return
+	if not has_sticker or sticker_index < 0:
+		sticker_mesh.set_instance_shader_parameter("sticker_visible", 0.0)
+		return
+	sticker_mesh.set_instance_shader_parameter("sticker_visible", 1.0)
+	sticker_mesh.set_instance_shader_parameter("sticker_index", sticker_index)
+
+
+func _update_display_name_with_sticker() -> void:
+	if sticker_index < 0 or sticker_index >= STICKER_NAMES.size():
+		return
+	var s_name: String = STICKER_NAMES[sticker_index]
+	var open_quote: int = display_name.find("«")
+	var close_quote: int = display_name.find("»")
+	if open_quote != -1 and close_quote != -1 and close_quote > open_quote:
+		display_name = display_name.substr(0, open_quote + 1) + s_name + display_name.substr(close_quote)
+	elif not display_name.contains("наклейк"):
+		display_name += " с наклейкой «%s»" % s_name
+
+
+## Applies the current color to the shell mesh via instance uniform.
+func set_bag_color(color: Color) -> void:
+	bag_color = color
+	_apply_bag_color()
+
+
+func _apply_bag_color() -> void:
+	if is_instance_valid(mesh_instance):
+		mesh_instance.set_instance_shader_parameter("bag_color", bag_color)
+
+
+## Selects a color from the category palette that does not clash with nearby bags.
+func _pick_pile_color() -> Color:
+	var existing: Array[Color] = []
+	var tree: SceneTree = get_tree()
+	if tree != null:
+		for node: Node in tree.get_nodes_in_group("luggage"):
+			if node == self:
+				continue
+			if node is PileBag:
+				var other: PileBag = node as PileBag
+				if other.bag_color != Color.WHITE and global_position.distance_squared_to(other.global_position) < 16.0:
+					existing.append(other.bag_color)
+	return BaggagePalette.get_distinct_color(material_category, existing, min_color_step)
 
 
 func pick_up(anchor: Node3D) -> void:
@@ -47,6 +212,12 @@ func pick_up(anchor: Node3D) -> void:
 	picked_up.emit()
 
 
+## Stops the pickup tween if the player immediately interacts or rotates the bag.
+func cancel_pickup_tween() -> void:
+	if _pickup_tween != null and _pickup_tween.is_running():
+		_pickup_tween.kill()
+
+
 ## A closed pile bag has no mechanism to hold back the carry.
 func can_pick_up() -> bool:
 	return true
@@ -54,6 +225,8 @@ func can_pick_up() -> bool:
 
 ## Half-depth of the closed bag along the carry axis, used to keep it off the camera.
 func get_carry_half_depth() -> float:
+	if collision == null:
+		return 0.4
 	var box: BoxShape3D = collision.shape as BoxShape3D
 	if box == null:
 		return 0.4
@@ -82,6 +255,9 @@ func place(at: Transform3D) -> void:
 ## Sends the bag flying from the carry anchor instead of placing it.
 func throw(velocity: Vector3, spin: Vector3) -> void:
 	_release_into_world()
+	_awaiting_impact = true
+	contact_monitor = true
+	max_contacts_reported = 4
 	linear_velocity = velocity
 	angular_velocity = spin
 
@@ -94,6 +270,15 @@ func prepare_live() -> RigidBody3D:
 	var live: RigidBody3D = live_scene.instantiate() as RigidBody3D
 	if live == null:
 		return null
+	if live.has_method("set_bag_color"):
+		live.call("set_bag_color", bag_color)
+	if has_sticker:
+		if live.has_method("set_sticker"):
+			live.call("set_sticker", sticker_index)
+		if "display_name" in live:
+			live.display_name = display_name
+	if live.has_method("set_tag"):
+		live.call("set_tag", tag_index if has_tag else -1, tag_mount)
 	var parent: Node = _home if _home != null else get_parent()
 	var pose: Transform3D = global_transform
 	visible = false
@@ -124,8 +309,20 @@ func _play_cloth() -> void:
 		cloth_audio.play()
 
 
+## Plays the landing strike once, on the first body the thrown bag meets.
+func _on_body_entered(body: Node) -> void:
+	if not _awaiting_impact or body.is_in_group(&"player"):
+		return
+	_awaiting_impact = false
+	set_deferred("contact_monitor", false)
+	if impact_audio != null:
+		impact_audio.play()
+
+
 ## Returns the bag to the pile as a moving rigid body.
 func _release_into_world() -> void:
+	_awaiting_impact = false
+	contact_monitor = false
 	if _pickup_tween != null and _pickup_tween.is_running():
 		_pickup_tween.kill()
 	if _home != null and get_parent() != _home:

@@ -12,12 +12,12 @@ const BAG_NAMES: Array[String] = [
 	"spinner_suitcase",
 	"travel_duffel",
 ]
-## Subtrees that are only visible once the lid is open.
-const SKIPPED_SUBTREES: Array[String] = ["Interior", "PackingDivider", "SoftLip"]
+## Subtrees that are only visible once the lid is open, or dynamic modular props.
+const SKIPPED_SUBTREES: Array[String] = ["Interior", "PackingDivider", "SoftLip", "BaggageTag"]
 const METAL_THRESHOLD: float = 0.3
 
-const FABRIC_MATERIAL: StandardMaterial3D = preload("res://resources/materials/baggage/pile_fabric.tres")
-const METAL_MATERIAL: StandardMaterial3D = preload("res://resources/materials/baggage/pile_metal.tres")
+const FABRIC_MATERIAL: Material = preload("res://resources/materials/baggage/pile_fabric.tres")
+const METAL_MATERIAL: Material = preload("res://resources/materials/baggage/pile_metal.tres")
 
 var _failures: int = 0
 var _color_cache: Dictionary = {}
@@ -105,9 +105,17 @@ func _bake(bag: String) -> void:
 			continue
 		var surface_transform: Transform3D = to_root * geometry.global_transform
 		var is_teeth: bool = String(geometry.name).match("Zipper*Row")
+		var is_paint: bool = String(geometry.name).match("*Paint*")
 		for surface: int in range(geometry.mesh.get_surface_count()):
 			var material: BaseMaterial3D = geometry.get_active_material(surface) as BaseMaterial3D
-			var color: Color = _base_color(material)
+			var color: Color
+			if is_paint:
+				# Paintable shell: white with alpha = 1.0 (mask for instance uniform bag_color tinting)
+				color = Color(1.0, 1.0, 1.0, 1.0)
+			else:
+				# Unpainted trim / hardware / lining: base vertex color with alpha = 0.0 (un-tinted)
+				var base: Color = _base_color(material)
+				color = Color(base.r, base.g, base.b, 0.0)
 			var is_metal: bool = material != null and material.metallic > METAL_THRESHOLD
 			var group: SurfaceGroup = teeth if is_teeth else (metal if is_metal else fabric)
 			group.append_surface(geometry.mesh, surface, surface_transform, color)

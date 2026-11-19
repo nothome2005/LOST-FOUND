@@ -65,7 +65,7 @@ transform = Transform3D(0.99680173, 0, 0.07991469, 0, 1, 0, -0.07991469, 0, 0.99
 [node name="PileTrunkA" parent="Baggage" unique_id=2030570259 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.99280864, 0, 0.119712204, 0, 1, 0, -0.119712204, 0, 0.99280864, -2.9, 0.03, -2.8)
 
-[node name="PileTrunkB" parent="Baggage" unique_id=72093834 instance=ExtResource("7_trunk")]
+[node name="PileDuffelB" parent="Baggage" unique_id=72093834 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -2.05, 0.03, -2.9)
 
 [node name="PileSpinnerA" parent="Baggage" unique_id=95123248 instance=ExtResource("5_spinner")]
@@ -83,7 +83,7 @@ transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.995
 [node name="PileMetalB" parent="Baggage" unique_id=2109415886 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -2.3, 0.03, 4.1)
 
-[node name="PileTrunkC" parent="Baggage" unique_id=1405831054 instance=ExtResource("7_trunk")]
+[node name="PileDuckB" parent="Baggage" unique_id=1405831054 instance=ExtResource("6_duck")]
 transform = Transform3D(0.99875027, 0, 0.04997917, 0, 1, 0, -0.04997917, 0, 0.99875027, -1.75, 0.03, 3.4)
 
 [node name="PileSpinnerB" parent="Baggage" unique_id=1995248333 instance=ExtResource("5_spinner")]
@@ -95,7 +95,7 @@ transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.980
 [node name="LooseMetal" parent="Baggage" unique_id=206782859 instance=ExtResource("8_metal")]
 transform = Transform3D(0.90044713, 0, 0.43496552, 0, 1, 0, -0.43496552, 0, 0.90044713, -1.5, 0.03, -3.3)
 
-[node name="MoundTrunkA" parent="Baggage" unique_id=1533790866 instance=ExtResource("7_trunk")]
+[node name="MoundMetalE" parent="Baggage" unique_id=1533790866 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -2.35, 0.03, 2.75)
 
 [node name="MoundTrunkB" parent="Baggage" unique_id=121198483 instance=ExtResource("7_trunk")]
@@ -107,7 +107,7 @@ transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.995
 [node name="MoundSpinnerA" parent="Baggage" unique_id=1557626758 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.3623577, 0, 0.9320391, 0, 1, 0, -0.9320391, 0, 0.3623577, -1.05, 0.18, 2.8)
 
-[node name="MoundTrunkC" parent="Baggage" unique_id=102729779 instance=ExtResource("7_trunk")]
+[node name="MoundDuffelC" parent="Baggage" unique_id=102729779 instance=ExtResource("9_duffel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0.3, 3.45)
 
 [node name="MoundDuckA" parent="Baggage" unique_id=2067584645 instance=ExtResource("6_duck")]
@@ -131,7 +131,7 @@ transform = Transform3D(0.31532237, 0, 0.9489846, 0, 1, 0, -0.9489846, 0, 0.3153
 [node name="MoundDuckB" parent="Baggage" unique_id=1440083396 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.9800666, -1.05, 0.46, 2.82)
 
-[node name="MoundTrunkE" parent="Baggage" unique_id=1771670829 instance=ExtResource("7_trunk")]
+[node name="MoundDuckD" parent="Baggage" unique_id=1771670829 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -1.75, 0.46, 3.42)
 
 [node name="MoundMetalC" parent="Baggage" unique_id=1642200791 instance=ExtResource("8_metal")]
@@ -154,7 +154,7 @@ transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.980
 
 [node name="PileDecor" type="Node3D" parent="Baggage" unique_id=217809388]
 
-[node name="DecorTrunkSide" parent="Baggage/PileDecor" unique_id=2112384620 instance=ExtResource("7_trunk")]
+[node name="DecorDuffelSide" parent="Baggage/PileDecor" unique_id=2112384620 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.20922506, -0.93214417, 0.29552022, 0.9757234, 0.21900666, 0, -0.06472089, 0.288346, 0.9553365, -2.6, 0.55, 3.1)
 collision_layer = 32
 collision_mask = 0
@@ -208,7 +208,7 @@ collision_layer = 32
 collision_mask = 0
 freeze = true
 
-[node name="DecorTrunkUpright" parent="Baggage/PileDecor" unique_id=96509969 instance=ExtResource("7_trunk")]
+[node name="DecorSpinnerUpright2" parent="Baggage/PileDecor" unique_id=96509969 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.118100695, -0.9729248, 0.19866933, 0.992713, 0.120502725, 0, -0.023940196, 0.19722162, 0.9800666, -2.5, 0.33, 4.6)
 collision_layer = 32
 collision_mask = 0
@@ -238,7 +238,7 @@ collision_layer = 32
 collision_mask = 0
 freeze = true
 
-[node name="DecorTrunkTop" parent="Baggage/PileDecor" unique_id=575568529 instance=ExtResource("7_trunk")]
+[node name="DecorDuckTop3" parent="Baggage/PileDecor" unique_id=575568529 instance=ExtResource("6_duck")]
 transform = Transform3D(0.88379645, -0.0011848807, 0.46787018, 0.11682683, 0.9688794, -0.21822962, -0.4530512, 0.24753034, 0.85643053, -1.75, 1, 3.42)
 collision_layer = 32
 collision_mask = 0
@@ -280,7 +280,7 @@ collision_layer = 32
 collision_mask = 0
 freeze = true
 
-[node name="DecorTrunkUpright2" parent="Baggage/PileDecor" unique_id=1184267275 instance=ExtResource("7_trunk")]
+[node name="DecorMetalUpright" parent="Baggage/PileDecor" unique_id=1184267275 instance=ExtResource("8_metal")]
 transform = Transform3D(0.0699429, -0.9862942, 0.14943814, 0.997495, 0.0707372, 0, -0.010570835, 0.1490638, 0.9887711, -1.35, 0.33, 4.75)
 collision_layer = 32
 collision_mask = 0

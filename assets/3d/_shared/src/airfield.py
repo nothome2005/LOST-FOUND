@@ -231,16 +231,117 @@ def _jersey_barrier(root, m):
         box("LiftSlot", (0, y, .80), (.16, .18, .05), m["concrete_dark"], root, .004)
 
 
+def _fence_sign_material():
+    import bpy
+    from pathlib import Path
+
+    name = "FenceSignMat"
+    existing = bpy.data.materials.get(name)
+    if existing is not None:
+        return existing
+
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    bsdf = nodes.get("Principled BSDF")
+
+    textures_dir = Path(__file__).resolve().parents[3] / "textures" / "world"
+    albedo_p = textures_dir / "fence_sign_albedo.png"
+    norm_p = textures_dir / "fence_sign_normal.png"
+    orm_p = textures_dir / "fence_sign_orm.png"
+
+    if albedo_p.exists():
+        tex_a = nodes.new("ShaderNodeTexImage")
+        tex_a.image = bpy.data.images.load(str(albedo_p))
+        links.new(tex_a.outputs["Color"], bsdf.inputs["Base Color"])
+
+    if norm_p.exists():
+        tex_n = nodes.new("ShaderNodeTexImage")
+        tex_n.image = bpy.data.images.load(str(norm_p))
+        tex_n.image.colorspace_settings.name = "Non-Color"
+        node_n = nodes.new("ShaderNodeNormalMap")
+        links.new(tex_n.outputs["Color"], node_n.inputs["Color"])
+        links.new(node_n.outputs["Normal"], bsdf.inputs["Normal"])
+
+    if orm_p.exists():
+        tex_orm = nodes.new("ShaderNodeTexImage")
+        tex_orm.image = bpy.data.images.load(str(orm_p))
+        tex_orm.image.colorspace_settings.name = "Non-Color"
+        sep = nodes.new("ShaderNodeSeparateColor")
+        links.new(tex_orm.outputs["Color"], sep.inputs["Color"])
+        links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
+        links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
+
+    return mat
+
+
 def _fence_sign(root, m):
-    box("SignPlate", (0, 0, 0), (.62, .03, .44), m["white"], root, .006)
-    for z in (-.20, .20):
-        box("SignEdge", (0, 0, z), (.62, .034, .03), m["lamp_red"], root, .002)
-    for x in (-.295, .295):
-        box("SignEdge", (x, 0, 0), (.03, .034, .44), m["lamp_red"], root, .002)
-    cylinder("NoEntryDisc", (0, -.02, .06), .13, .012, m["lamp_red"], root, axis="Y", sides=20)
-    box("NoEntryBar", (0, -.032, .06), (.20, .012, .045), m["white"], root, .002)
-    for x in (-.22, .22):
-        box("MountBracket", (x, .04, -.10), (.05, .06, .08), m["galvanized"], root, .003)
+    import bpy
+
+    mat_sign = _fence_sign_material()
+    mat_galv = m["galvanized"]
+    mat_steel = m["steel_dark"]
+
+    R = 0.30
+    angles = [math.pi / 8 + i * math.pi / 4 for i in range(8)]
+    verts = []
+    # Front face at y = -0.008
+    for a in angles:
+        verts.append((R * math.cos(a), -0.008, R * math.sin(a)))
+    # Back face at y = 0.002
+    for a in angles:
+        verts.append((R * math.cos(a), 0.002, R * math.sin(a)))
+
+    faces = []
+    # Front face at y = -0.008 (normals point -Y, forwards)
+    faces.append(tuple(range(8)))
+    # Back face at y = 0.002 (normals point +Y, backwards)
+    faces.append(tuple(reversed(range(8, 16))))
+    # 8 side quads (normals point outward)
+    for i in range(8):
+        nxt = (i + 1) % 8
+        faces.append((i, nxt, 8 + nxt, 8 + i))
+
+    mesh_data = bpy.data.meshes.new("SignPlate")
+    mesh_data.from_pydata(verts, [], faces)
+    mesh_data.update()
+
+    mesh_data.materials.append(mat_sign)  # Slot 0
+    mesh_data.materials.append(mat_galv)  # Slot 1
+
+    for i, poly in enumerate(mesh_data.polygons):
+        poly.material_index = 0 if i == 0 else 1
+
+    # UV unwrap for the front face
+    scale_uv = 0.95 / R
+    uv_layer = mesh_data.uv_layers.new(name="UVMap")
+    poly0 = mesh_data.polygons[0]
+    for loop_idx in poly0.loop_indices:
+        vert_idx = mesh_data.loops[loop_idx].vertex_index
+        vx, vy, vz = verts[vert_idx]
+        u = 0.5 + 0.5 * (vx * scale_uv)
+        v = 0.5 + 0.5 * (vz * scale_uv)
+        uv_layer.data[loop_idx].uv = (u, v)
+
+    for poly in mesh_data.polygons[1:]:
+        for loop_idx in poly.loop_indices:
+            uv_layer.data[loop_idx].uv = (0.05, 0.05)
+
+    obj_plate = bpy.data.objects.new("SignPlate", mesh_data)
+    bpy.context.collection.objects.link(obj_plate)
+    obj_plate.parent = root
+    obj_plate["preserve_uvs"] = True
+
+    # Carriage bolts on front face matching texture bolt locations
+    for z in (0.17, -0.17):
+        cylinder("CarriageBolt", (0, -0.009, z), 0.016, 0.004, mat_galv, root, axis="Y", sides=12)
+
+    # Horizontal mounting channels on back (+Y)
+    for z in (0.17, -0.17):
+        box("MountChannel", (0, 0.012, z), (0.44, 0.018, 0.038), mat_galv, root, bevel=0.002)
+        box("ClampBracket", (0, 0.028, z), (0.07, 0.022, 0.05), mat_steel, root, bevel=0.002)
+        cylinder("ClampNut", (0, 0.042, z), 0.012, 0.016, mat_galv, root, axis="Y", sides=8)
 
 
 def _grass_tuft(root, m):
