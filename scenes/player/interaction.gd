@@ -15,9 +15,16 @@ signal inspection_cursor_changed(cursor: StringName)
 
 @export_group("Carry")
 ## Closest the held bag may come to the camera when a wall pushes it back.
-@export_range(0.3, 1.5, 0.05, "suffix:m") var carry_min_reach: float = 0.6
+@export_range(0.3, 1.5, 0.05, "suffix:m") var carry_min_reach: float = 0.44
 ## Gap kept between the bag's front face and the camera near plane.
 @export_range(0.0, 0.3, 0.01, "suffix:m") var carry_face_margin: float = 0.08
+## Rotation sensitivity when dragging the carried bag with LMB held.
+@export_range(0.001, 0.02, 0.0005) var carry_rotation_sensitivity: float = 0.0055
+
+const CARRY_INSPECT_TARGET: Vector3 = Vector3(0.0, -0.18, -0.50)
+
+var carry_zoom_target: float = 0.0
+var _carry_zoom_current: float = 0.0
 
 @export_group("Throw")
 ## Forward speed of a thrown bag.
@@ -56,7 +63,12 @@ var _drag_view: Camera3D
 ## The docked case that can be manipulated with the free cursor.
 var _inspection_item: RigidBody3D
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if held_item != null:
+		_carry_zoom_current = move_toward(_carry_zoom_current, carry_zoom_target, delta * 6.0)
+	else:
+		_carry_zoom_current = 0.0
+		carry_zoom_target = 0.0
 	_update_context()
 
 ## Finds the docked case the player is looking at, even when part of its lid protrudes.
@@ -118,11 +130,15 @@ func interact() -> void:
 				item.place(_placement)
 			held_item = null
 			carry_clearance.remove_exception(item)
+			carry_zoom_target = 0.0
+			_carry_zoom_current = 0.0
 	elif _target != null and _target.can_pick_up():
 		held_item = _target
 		carry_clearance.add_exception(held_item)
 		item_picked_up.emit(held_item)
 		held_item.pick_up(carry_anchor)
+		carry_zoom_target = 0.0
+		_carry_zoom_current = 0.0
 	elif _door != null:
 		_door.call("toggle_door")
 	_update_context()
@@ -135,6 +151,8 @@ func throw_item() -> void:
 	var item: RigidBody3D = held_item
 	held_item = null
 	carry_clearance.remove_exception(item)
+	carry_zoom_target = 0.0
+	_carry_zoom_current = 0.0
 	var forward: Vector3 = -global_transform.basis.z
 	var velocity: Vector3 = forward * throw_speed + Vector3.UP * throw_lift
 	var carrier: CharacterBody3D = get_tree().get_first_node_in_group("player") as CharacterBody3D
@@ -261,10 +279,11 @@ func _update_context() -> void:
 				_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
 				_can_place = held_item.can_place(_placement)
 		var throw_hint: String = "\nПКМ  ·  Бросить"
+		var inspect_hint: String = "\nЗажать ЛКМ  ·  Вращать   Колёсико  ·  Приблизить"
 		if _workbench != null:
-			action = ("E  ·  Поставить на верстак" if _can_place else "Верстак занят") + throw_hint
+			action = ("E  ·  Поставить на верстак" if _can_place else "Верстак занят") + throw_hint + inspect_hint
 		else:
-			action = ("E  ·  Поставить" if _can_place else "Наведите на свободное место на полу или столе") + throw_hint
+			action = ("E  ·  Поставить" if _can_place else "Наведите на свободное место на полу или столе") + throw_hint + inspect_hint
 	elif is_instance_valid(_grabbed_lock):
 		item_name = _grabbed_lock.display_name
 		action = _grabbed_lock.get_drag_prompt(_drag_view)
@@ -331,7 +350,8 @@ func _update_context() -> void:
 func constrain_carry_velocity(vel: Vector3) -> Vector3:
 	if held_item == null or not carry_clearance.is_colliding():
 		return vel
-	var min_fraction: float = _min_carry_reach() / absf(_carry_target.z)
+	var target_dist: float = maxf(0.01, absf(carry_clearance.target_position.z))
+	var min_fraction: float = _min_carry_reach() / target_dist
 	if carry_clearance.get_closest_collision_safe_fraction() > min_fraction:
 		return vel
 	for index: int in range(carry_clearance.get_collision_count()):
@@ -342,7 +362,7 @@ func constrain_carry_velocity(vel: Vector3) -> Vector3:
 
 func _update_carry_position() -> void:
 	carry_clearance.position = _carry_origin
-	var target: Vector3 = carry_clearance.target_position
+	var desired_target: Vector3 = _carry_target.lerp(CARRY_INSPECT_TARGET, _carry_zoom_current)
 	carry_clearance.target_position = Vector3.ZERO
 	var sphere: SphereShape3D = carry_clearance.shape as SphereShape3D
 
@@ -356,7 +376,7 @@ func _update_carry_position() -> void:
 			var distance: float = (carry_clearance.global_position - point).dot(normal)
 			carry_clearance.global_position += normal * maxf(0.0, sphere.radius + 0.03 - distance)
 
-	carry_clearance.target_position = target
+	carry_clearance.target_position = desired_target
 	carry_clearance.force_shapecast_update()
 	var fraction: float = carry_clearance.get_closest_collision_safe_fraction()
 	var anchor: Vector3 = carry_clearance.position - _carry_origin + carry_clearance.target_position * fraction
@@ -371,3 +391,28 @@ func _min_carry_reach() -> float:
 	if held_item != null and held_item.has_method("get_carry_half_depth"):
 		half_depth = held_item.get_carry_half_depth()
 	return maxf(carry_min_reach, half_depth + carry_face_margin)
+
+
+## Rotates the held baggage in 3D around the camera view axes while holding LMB.
+func rotate_held_item(relative: Vector2) -> void:
+	if held_item == null:
+		return
+	if held_item.has_method("cancel_pickup_tween"):
+		held_item.call("cancel_pickup_tween")
+	var rot_y: Basis = Basis(Vector3.UP, -relative.x * carry_rotation_sensitivity)
+	var rot_x: Basis = Basis(Vector3.RIGHT, -relative.y * carry_rotation_sensitivity)
+	held_item.transform.basis = (rot_y * rot_x * held_item.transform.basis).orthonormalized()
+	held_item.position = Vector3.ZERO
+
+
+## Adjusts the carry distance: direction > 0 zooms in (closer), direction < 0 zooms out (further).
+func zoom_carry(direction: float) -> void:
+	carry_zoom_target = clampf(carry_zoom_target + direction * 0.18, 0.0, 1.0)
+
+
+## Smoothly resets the held baggage orientation and zoom to the resting hip pose.
+func reset_carry_inspection() -> void:
+	carry_zoom_target = 0.0
+	if held_item != null:
+		var tween: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.tween_property(held_item, "rotation", Vector3.ZERO, 0.2)

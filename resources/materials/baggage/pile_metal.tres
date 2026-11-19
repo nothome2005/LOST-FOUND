@@ -1,7 +1,11 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://d316sx1a0ck8h"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://d316sx1a0ck8h"]
+
+[ext_resource type="Shader" path="res://resources/materials/baggage/pile_metal.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "Pile Metal"
-vertex_color_use_as_albedo = true
-metallic = 0.55
-roughness = 0.38
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/roughness = 0.38
+shader_parameter/metallic = 0.55
+shader_parameter/specular = 0.50

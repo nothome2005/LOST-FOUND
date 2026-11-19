@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/toggle_latch.tscn" id="2_lock"]
 [ext_resource type="Script" uid="uid://de5hi0w8sj72i" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
 [ext_resource type="AudioStream" path="res://resources/audio/bag_opens.tres" id="4_opens"]
+[ext_resource type="QuadMesh" path="res://resources/meshes/baggage/sticker_quad.tres" id="5_sticker_quad"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.3, 0.082, 0.092)
@@ -26,6 +28,14 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/MetalCase/Lid/LidGrip" unique_id=880444990]
 shape = SubResource("BoxShape3D_lid_grip")
+
+[node name="Sticker" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1890920055) index="5" unique_id=1674947557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.146, 0.055, -0.193)
+mesh = ExtResource("5_sticker_quad")
+
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1890920055) index="6" unique_id=1674947558]
+transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, -0.1431, 0.055, -0.279)
+mesh = ExtResource("6_tag_mesh")
 
 [node name="ToggleLatch" parent="Model/MetalCase/LockMountLeft" parent_id_path=PackedInt32Array(404085952, 1204972251) index="0" unique_id=1189183508 instance=ExtResource("2_lock")]
 

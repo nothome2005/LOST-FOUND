@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c7stk8mat001"]
+
+[ext_resource type="Shader" path="res://resources/materials/baggage/baggage_sticker.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://b8xgnfvwdetqu" path="res://assets/textures/baggage/sticker_atlas.png" id="2_atlas"]
+
+[resource]
+resource_name = "Baggage Sticker"
+render_priority = 1
+shader = ExtResource("1_shader")
+shader_parameter/atlas = ExtResource("2_atlas")
+shader_parameter/roughness = 0.45
+shader_parameter/metallic = 0.0
+shader_parameter/specular = 0.35

@@ -5,7 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://hb2o6pab8qhr" path="res://scenes/items/duck_bag.tscn" id="3_live"]
 [ext_resource type="AudioStream" path="res://resources/audio/cloth_rustles.tres" id="4_cloth"]
 [ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
+[ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="7_hits"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/pile/duck_bag_pile_teeth.res" id="6_teeth"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.51, 0.22, 0.42)
@@ -27,11 +29,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, -0.025)
 shape = SubResource("Box_case")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=960406611]
+unique_name_in_owner = true
 mesh = ExtResource("2_mesh")
 
 [node name="Teeth" type="MeshInstance3D" parent="."]
 mesh = ExtResource("6_teeth")
 cast_shadow = 0
+
+[node name="TagMountLid" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, -0.1323, 0.210, -0.094)
+
+[node name="TagMountHandle" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.175, -0.185)
+
+[node name="BaggageTag" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, -0.1323, 0.210, -0.094)
+mesh = ExtResource("8_tag_mesh")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=128253552]
 unique_name_in_owner = true
@@ -46,7 +62,16 @@ bus = &"SFX"
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0)
 stream = ExtResource("5_drops")
-volume_db = -8.0
-unit_size = 1.2
+volume_db = -3.0
+unit_size = 1.5
+max_distance = 16.0
+bus = &"SFX"
+
+[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0)
+stream = ExtResource("7_hits")
+volume_db = -2.0
+unit_size = 1.5
 max_distance = 16.0
 bus = &"SFX"

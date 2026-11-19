@@ -291,7 +291,7 @@ grow_vertical = 2
 
 [node name="FolderWrapper" type="VBoxContainer" parent="PauseOverlay/Center" unique_id=1030976650]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(740, 0)
+custom_minimum_size = Vector2(792, 573)
 layout_mode = 2
 theme_override_constants/separation = 0
 
@@ -317,7 +317,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.5, 0.14, 1)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 13
-text = "ДЕЛО № 04 // УЧЁТ БАГАЖА"
+text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -348,7 +348,7 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.55, 0.42, 0.9)
 theme_override_font_sizes/font_size = 11
-text = "ИНВ. № 04-812  //  ХРАНИТЬ ПОСТОЯННО"
+text = ""
 horizontal_alignment = 2
 vertical_alignment = 1
 
@@ -473,6 +473,7 @@ texture = ExtResource("20_coffee")
 expand_mode = 1
 
 [node name="SealWrap" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=277466862]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
@@ -482,6 +483,7 @@ theme_override_constants/margin_right = 20
 
 [node name="StampSeal" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/SealWrap" unique_id=702713190]
 unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0.55)
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
@@ -491,45 +493,30 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Content" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=14080703]
+custom_minimum_size = Vector2(668, 449)
 layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="PausePage" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=239017510]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(668, 449)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 28
+alignment = 1
 
-[node name="Header" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage" unique_id=320062068]
-layout_mode = 2
-theme_override_constants/separation = 3
-
-[node name="DossierSub" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Header" unique_id=1004558778]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.5, 0.14, 1)
-theme_override_font_sizes/font_size = 12
-text = "СЛУЖБА ПОТЕРЯННОГО БАГАЖА · ТЕРМИНАЛ 04"
-horizontal_alignment = 1
-
-[node name="Title" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Header" unique_id=1095207587]
+[node name="Title" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage" unique_id=1095207587]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.73, 0.55, 1)
 theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 30
-text = "Небольшой перерыв"
-horizontal_alignment = 1
-
-[node name="Description" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Header" unique_id=1994323472]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.6, 0.45, 1)
-theme_override_font_sizes/font_size = 14
-text = "Багаж никуда не торопится."
+theme_override_font_sizes/font_size = 28
+text = "ПАУЗА"
 horizontal_alignment = 1
 
 [node name="Actions" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage" unique_id=1730717242]
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 
 [node name="ResumeButton" type="Button" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions" unique_id=77962025]
 unique_name_in_owner = true
@@ -549,31 +536,10 @@ custom_minimum_size = Vector2(360, 50)
 layout_mode = 2
 text = "ВЫЙТИ ИЗ ИГРЫ"
 
-[node name="FooterRow" type="HBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage" unique_id=1835507695]
-layout_mode = 2
-theme_override_constants/separation = 18
-
-[node name="FormNote" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/FooterRow" unique_id=207456502]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.68, 0.6, 0.45, 1)
-theme_override_font_sizes/font_size = 11
-text = "ФОРМА 04-П  ·  MVP  ·  БЕЗ СОХРАНЕНИЯ ПРОГРЕССА"
-
-[node name="PauseStamp" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/FooterRow" unique_id=1279392310]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.5)
-custom_minimum_size = Vector2(200, 68)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("19_pause_stamp")
-expand_mode = 1
-stretch_mode = 5
-
 [node name="SettingsMenu" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=2035281209 instance=ExtResource("12_settings")]
 unique_name_in_owner = true
 visible = false
+custom_minimum_size = Vector2(668, 449)
 layout_mode = 2
 
 [node name="PaperclipContainer" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody" unique_id=195397891]

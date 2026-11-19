@@ -41,16 +41,16 @@ bus = &"SFX"
 [node name="DropAudio" type="AudioStreamPlayer3D" parent="." unique_id=527089496]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, 0)
 stream = ExtResource("4_drops")
-volume_db = -8.0
-unit_size = 1.2
+volume_db = -3.0
+unit_size = 1.5
 max_distance = 16.0
 bus = &"SFX"
 
 [node name="ImpactAudio" type="AudioStreamPlayer3D" parent="." unique_id=845188993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, 0)
 stream = ExtResource("5_hits")
-volume_db = -8.0
-unit_size = 1.2
+volume_db = -2.0
+unit_size = 1.5
 max_distance = 16.0
 bus = &"SFX"
 

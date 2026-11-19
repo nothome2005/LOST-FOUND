@@ -17,12 +17,15 @@ signal closed
 @onready var frame_rate_option: OptionButton = %FrameRateOption
 @onready var vsync_check: CheckButton = %VSyncCheck
 @onready var fullscreen_check: CheckButton = %FullscreenCheck
+@onready var vsync_graphic: SwitchGraphic = %VSyncGraphic
+@onready var fullscreen_graphic: SwitchGraphic = %FullscreenGraphic
 @onready var fps_value: Label = %FpsValue
 @onready var save_timer: Timer = %SaveTimer
 @onready var close_button: Button = %CloseButton
 
 ## Prevents programmatic control updates from writing preferences back.
 var _syncing: bool = false
+var _current_tab_idx: int = 0
 
 
 func _ready() -> void:
@@ -30,6 +33,13 @@ func _ready() -> void:
 	tabs.set_tab_title(1, "ГРАФИКА")
 	tabs.tab_changed.connect(_on_tab_changed)
 	_attach_button_feedback(close_button)
+	_attach_button_feedback(frame_rate_option)
+	_attach_switch_feedback(vsync_check)
+	_attach_switch_feedback(fullscreen_check)
+	_attach_slider_feedback(master_slider, master_value)
+	_attach_slider_feedback(music_slider, music_value)
+	_attach_slider_feedback(effects_slider, effects_value)
+	_attach_slider_feedback(ambience_slider, ambience_value)
 	_populate_frame_rates()
 	_sync_controls()
 
@@ -37,9 +47,13 @@ func _ready() -> void:
 func _on_tab_changed(tab_idx: int) -> void:
 	var page: Control = tabs.get_child(tab_idx) as Control
 	if page != null:
+		var dir: float = 1.0 if tab_idx >= _current_tab_idx else -1.0
+		_current_tab_idx = tab_idx
+		page.position.x = 24.0 * dir
 		page.modulate.a = 0.0
-		var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-		tween.tween_property(page, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+		tween.tween_property(page, "position:x", 0.0, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.tween_property(page, "modulate:a", 1.0, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 func _attach_button_feedback(button: Button) -> void:
@@ -56,6 +70,58 @@ func _tween_button_scale(button: Button, target_scale: Vector2) -> void:
 	button.pivot_offset = button.size * 0.5
 	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(button, "scale", target_scale, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _attach_switch_feedback(switch: CheckButton) -> void:
+	if switch == null:
+		return
+	switch.pivot_offset = switch.custom_minimum_size * 0.5
+	switch.mouse_entered.connect(func() -> void: _tween_switch_scale(switch, Vector2(1.06, 1.06)))
+	switch.mouse_exited.connect(func() -> void: _tween_switch_scale(switch, Vector2.ONE))
+	switch.focus_entered.connect(func() -> void: _tween_switch_scale(switch, Vector2(1.06, 1.06)))
+	switch.focus_exited.connect(func() -> void: _tween_switch_scale(switch, Vector2.ONE))
+
+
+func _tween_switch_scale(control: Control, target_scale: Vector2) -> void:
+	control.pivot_offset = control.size * 0.5
+	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(control, "scale", target_scale, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _tween_switch_punch(control: Control) -> void:
+	control.pivot_offset = control.size * 0.5
+	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(control, "scale", Vector2(0.90, 0.90), 0.05).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(control, "scale", Vector2(1.14, 1.14), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var end_scale: Vector2 = Vector2(1.06, 1.06) if control.has_focus() or control.is_hovered() else Vector2.ONE
+	tween.tween_property(control, "scale", end_scale, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	var flash: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	flash.tween_property(control, "modulate", Color(1.25, 1.15, 0.95, 1.0), 0.06)
+	flash.tween_property(control, "modulate", Color.WHITE, 0.14)
+
+
+func _attach_slider_feedback(slider: HSlider, _value_label: Label) -> void:
+	if slider == null:
+		return
+	slider.pivot_offset = slider.custom_minimum_size * 0.5
+	slider.mouse_entered.connect(func() -> void: _tween_control_scale(slider, Vector2(1.02, 1.02)))
+	slider.mouse_exited.connect(func() -> void: _tween_control_scale(slider, Vector2.ONE))
+	slider.focus_entered.connect(func() -> void: _tween_control_scale(slider, Vector2(1.02, 1.02)))
+	slider.focus_exited.connect(func() -> void: _tween_control_scale(slider, Vector2.ONE))
+
+
+func _tween_control_scale(control: Control, target_scale: Vector2) -> void:
+	control.pivot_offset = control.size * 0.5
+	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(control, "scale", target_scale, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _tween_label_pop(label: Label) -> void:
+	label.pivot_offset = label.size * 0.5
+	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(label, "scale", Vector2(1.18, 1.18), 0.05).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## Prepares the page from the current preferences and gives the first slider focus.
@@ -89,6 +155,10 @@ func _sync_controls() -> void:
 	_select_frame_rate(Settings.frame_rate)
 	vsync_check.button_pressed = Settings.vsync_enabled
 	fullscreen_check.button_pressed = Settings.fullscreen_enabled
+	if vsync_graphic != null:
+		vsync_graphic.set_state(Settings.vsync_enabled, false)
+	if fullscreen_graphic != null:
+		fullscreen_graphic.set_state(Settings.fullscreen_enabled, false)
 	_syncing = false
 	_update_volume_labels()
 	_update_fps_label()
@@ -130,6 +200,7 @@ func _on_master_slider_value_changed(value: float) -> void:
 		return
 	Settings.set_bus_volume(&"Master", value)
 	master_value.text = _format_percent(value)
+	_tween_label_pop(master_value)
 	_queue_save()
 
 
@@ -138,6 +209,7 @@ func _on_music_slider_value_changed(value: float) -> void:
 		return
 	Settings.set_bus_volume(&"Music", value)
 	music_value.text = _format_percent(value)
+	_tween_label_pop(music_value)
 	_queue_save()
 
 
@@ -146,6 +218,7 @@ func _on_effects_slider_value_changed(value: float) -> void:
 		return
 	Settings.set_bus_volume(&"SFX", value)
 	effects_value.text = _format_percent(value)
+	_tween_label_pop(effects_value)
 	_queue_save()
 
 
@@ -154,6 +227,7 @@ func _on_ambience_slider_value_changed(value: float) -> void:
 		return
 	Settings.set_bus_volume(&"Ambience", value)
 	ambience_value.text = _format_percent(value)
+	_tween_label_pop(ambience_value)
 	_queue_save()
 
 
@@ -161,22 +235,27 @@ func _on_frame_rate_selected(index: int) -> void:
 	if _syncing:
 		return
 	Settings.set_frame_rate(int(frame_rate_option.get_item_metadata(index)))
+	_tween_button_scale(frame_rate_option, Vector2(1.04, 1.04))
 	_update_fps_label()
 	_queue_save()
 
 
 func _on_vsync_toggled(enabled: bool) -> void:
-	if _syncing:
-		return
-	Settings.set_vsync(enabled)
-	_queue_save()
+	if vsync_graphic != null:
+		vsync_graphic.set_state(enabled, not _syncing)
+	if not _syncing:
+		_tween_switch_punch(vsync_check)
+		Settings.set_vsync(enabled)
+		_queue_save()
 
 
 func _on_fullscreen_toggled(enabled: bool) -> void:
-	if _syncing:
-		return
-	Settings.set_fullscreen(enabled)
-	_queue_save()
+	if fullscreen_graphic != null:
+		fullscreen_graphic.set_state(enabled, not _syncing)
+	if not _syncing:
+		_tween_switch_punch(fullscreen_check)
+		Settings.set_fullscreen(enabled)
+		_queue_save()
 
 
 func _on_save_timer_timeout() -> void:

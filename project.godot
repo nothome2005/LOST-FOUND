@@ -262,9 +262,13 @@ joypads/ignore_joypad_on_unfocused_application=true
 [physics]
 
 3d/physics_engine="Jolt Physics"
+jolt_physics_3d/limits/max_bodies=65536
+jolt_physics_3d/limits/max_body_pairs=65536
+jolt_physics_3d/limits/max_contact_constraints=65536
 
 [rendering]
 
+limits/global_shader_variables/buffer_size=1048576
 lights_and_shadows/contact_shadow/enabled=true
 lights_and_shadows/directional_shadow/size=8192
 lights_and_shadows/multi_bounce_occlusion/enabled=true

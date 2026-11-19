@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://cbhqvebb1ovor" path="res://scenes/ui/settings_menu.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="2_theme"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_mono_bold"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/empty_switch.svg" id="4_empty_switch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/switch_graphic.tscn" id="5_switch_graphic"]
 
 [node name="SettingsMenu" type="VBoxContainer" unique_id=894096019]
+custom_minimum_size = Vector2(668, 449)
 theme = ExtResource("2_theme")
 theme_override_constants/separation = 16
 script = ExtResource("1_script")
@@ -14,7 +17,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.73, 0.55, 1)
 theme_override_fonts/font = ExtResource("3_mono_bold")
 theme_override_font_sizes/font_size = 28
-text = "Настройки"
+text = "НАСТРОЙКИ"
 horizontal_alignment = 1
 
 [node name="Tabs" type="TabContainer" parent="." unique_id=1727925548]
@@ -217,10 +220,27 @@ vertical_alignment = 1
 
 [node name="VSyncCheck" type="CheckButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1938231730]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(44, 48)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+theme_override_icons/checked = ExtResource("4_empty_switch")
+theme_override_icons/unchecked = ExtResource("4_empty_switch")
+
+[node name="VSyncGraphic" parent="Tabs/VideoTab/VideoContent/VideoGrid/VSyncCheck" instance=ExtResource("5_switch_graphic")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -12.0
+offset_right = 22.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="FullscreenLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=523743316]
 custom_minimum_size = Vector2(260, 48)
@@ -230,10 +250,27 @@ vertical_alignment = 1
 
 [node name="FullscreenCheck" type="CheckButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1767803038]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(44, 48)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+theme_override_icons/checked = ExtResource("4_empty_switch")
+theme_override_icons/unchecked = ExtResource("4_empty_switch")
+
+[node name="FullscreenGraphic" parent="Tabs/VideoTab/VideoContent/VideoGrid/FullscreenCheck" instance=ExtResource("5_switch_graphic")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -12.0
+offset_right = 22.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="FpsLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1753394253]
 custom_minimum_size = Vector2(260, 48)

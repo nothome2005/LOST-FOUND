@@ -33,7 +33,6 @@
 [ext_resource type="PackedScene" uid="uid://vc8r4nhn2m48" path="res://assets/3d/props/gas_cylinder/gas_cylinder.glb" id="34_gas"]
 [ext_resource type="PackedScene" uid="uid://ddegkqwqgtvuh" path="res://assets/3d/props/gas_cylinder/gas_cylinder_red.glb" id="35_gasred"]
 [ext_resource type="PackedScene" uid="uid://bh62glnvtvtsg" path="res://assets/3d/environment/runway_guard/runway_guard.glb" id="36_guard"]
-[ext_resource type="MultiMesh" path="res://resources/meshes/yard_edge_lights.res" id="55_edgemm"]
 [ext_resource type="PackedScene" uid="uid://c5ntwyw5drkl2" path="res://assets/3d/environment/terminal_block/terminal_block.glb" id="38_terminal"]
 [ext_resource type="PackedScene" uid="uid://c3mtv2ssw5v7x" path="res://scenes/world/flagpole.tscn" id="44_flagpole"]
 [ext_resource type="ArrayMesh" uid="uid://c6bqmhgt0rxnh" path="res://assets/3d/environment/grass_tuft/grass_tuft_mesh.res" id="45_grassmesh"]
@@ -46,6 +45,7 @@
 [ext_resource type="Material" uid="uid://cdacbeiqkd1m3" path="res://resources/materials/world/yard_dirt.tres" id="52_dirt"]
 [ext_resource type="Material" uid="uid://bktqxevjvfcbn" path="res://resources/materials/world/yard_gravel.tres" id="53_gravel"]
 [ext_resource type="Material" uid="uid://bb8rcxsr0nm2d" path="res://resources/materials/world/yard_crack.tres" id="54_crack"]
+[ext_resource type="MultiMesh" path="res://resources/meshes/yard_edge_lights.res" id="55_edgemm"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_grass"]
 material = ExtResource("3_grass")
@@ -631,6 +631,9 @@ multimesh = SubResource("MultiMesh_fence_ne")
 [node name="GatePivot" type="Node3D" parent="Fence" unique_id=2105369836]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18, -0.03, 9.07)
 
+[node name="FenceSignA" parent="Fence/GatePivot" unique_id=348322428 instance=ExtResource("50_sign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3109741, 1.53, 0.13999939)
+
 [node name="Gate" parent="Fence/GatePivot" unique_id=1822965226 instance=ExtResource("11_gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.43, 0, 0)
 
@@ -676,7 +679,7 @@ transform = Transform3D(0.8253, 0, 0.5646, 0, 1, 0, -0.5646, 0, 0.8253, 7.125, 0
 transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 5.525, 0, 7.30444)
 
 [node name="CageA" parent="Props" unique_id=805172577 instance=ExtResource("14_cage")]
-transform = Transform3D(0.9888, 0, -0.1494, 0, 1, 0, 0.1494, 0, 0.9888, 9, 0, 11.7778)
+transform = Transform3D(0.9888, 0, -0.1494, 0, 1, 0, 0.1494, 0, 0.9888, 8.146453, 0, 11.7778)
 
 [node name="CageB" parent="Props" unique_id=862798974 instance=ExtResource("14_cage")]
 transform = Transform3D(0.995, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.995, 11.1, 0, 11.9556)
@@ -697,10 +700,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0, -2.05)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0, -1.45)
 
 [node name="DrumD" parent="Props" unique_id=1680541019 instance=ExtResource("17_drum")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.125, 0, 11.4667)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.125, 0, 5.2153)
 
 [node name="DrumE" parent="Props" unique_id=1380014231 instance=ExtResource("17_drum")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.425, 0, 11.8222)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.425, 0, 5.5708003)
 
 [node name="PalletA" parent="Props" unique_id=308227259 instance=ExtResource("19_pallet")]
 transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 1.65, 0, 6.88889)
@@ -718,13 +721,13 @@ transform = Transform3D(0.9888, 0, 0.1494, 0, 1, 0, -0.1494, 0, 0.9888, 9.9, 0, 
 transform = Transform3D(0.9888, 0, 0.1494, 0, 1, 0, -0.1494, 0, 0.9888, 9.8625, 0.14, 7.15556)
 
 [node name="ConeA" parent="Props" unique_id=640027313 instance=ExtResource("18_cone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, 6.71111)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, 2.0996923)
 
 [node name="ConeB" parent="Props" unique_id=2034386867 instance=ExtResource("18_cone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 7.33333)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 2.7219124)
 
 [node name="ConeC" parent="Props" unique_id=454425601 instance=ExtResource("18_cone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.675, 0, 9.02222)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.675, 0, 4.410802)
 
 [node name="ConeD" parent="Props" unique_id=1260550924 instance=ExtResource("18_cone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.625, 0, 6.4)
@@ -745,16 +748,16 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 0, 15.7778)
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 16, 0, -8)
 
 [node name="BoxEastA" parent="Props" unique_id=1980535874 instance=ExtResource("15_box")]
-transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 17.4, 0, 11.5556)
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 17.4, 0, -0.96116614)
 
 [node name="BoxEastB" parent="Props" unique_id=1328067077 instance=ExtResource("15_box")]
-transform = Transform3D(0.9962, 0, -0.0872, 0, 1, 0, 0.0872, 0, 0.9962, 17.325, 0.345, 11.5556)
+transform = Transform3D(0.9962, 0, -0.0872, 0, 1, 0, 0.0872, 0, 0.9962, 17.325, 0.345, -0.96116614)
 
 [node name="BoxOpenEast" parent="Props" unique_id=1540283779 instance=ExtResource("16_boxopen")]
-transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 17.25, 0, 13.0667)
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 17.25, 0, 0.5499337)
 
 [node name="BoxEastC" parent="Props" unique_id=428059476 instance=ExtResource("15_box")]
-transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, 17.175, 0, 13.5111)
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, 17.175, 0, 0.9943335)
 
 [node name="PalletWest" parent="Props" unique_id=806957908 instance=ExtResource("19_pallet")]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, -11.25, 0, 1.9)
@@ -802,7 +805,7 @@ transform = Transform3D(0.9994, 0, -0.0349, 0, 1, 0, 0.0349, 0, 0.9994, 5.2, 0.2
 transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 5.2, 0.42, 5.9)
 
 [node name="BaggageScale" parent="Props" unique_id=324799595 instance=ExtResource("33_scale")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.4625, 0, 9.26667)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.4625, 0, 3.9728336)
 
 [node name="GasA" parent="Props" unique_id=1602926121 instance=ExtResource("34_gas")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 0, 2)
@@ -841,10 +844,10 @@ transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -2.5875, 0.42, 1
 transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 6.2625, 0, 17.2)
 
 [node name="ConeH" parent="Props" unique_id=2100000014 instance=ExtResource("18_cone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 0, 9.91111)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 0, 5.299692)
 
 [node name="ConeI" parent="Props" unique_id=2100000015 instance=ExtResource("18_cone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.925, 0, 10.5333)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.925, 0, 5.9218826)
 
 [node name="Flagpole" parent="Props" unique_id=1846032267 instance=ExtResource("44_flagpole")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 16.5)
@@ -875,9 +878,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, 17.6)
 
 [node name="BarrierC" parent="Props" unique_id=72698794 instance=ExtResource("49_barrier")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.8, 0, 14.2)
-
-[node name="FenceSignA" parent="Props" unique_id=348322428 instance=ExtResource("50_sign")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.86, 1.5, 6)
 
 [node name="FenceSignB" parent="Props" unique_id=49546994 instance=ExtResource("50_sign")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.86, 1.5, 16.5)
@@ -914,7 +914,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.625, 0.2, 16.8444)
 shape = SubResource("BoxShape_pallet")
 
 [node name="CageA" type="CollisionShape3D" parent="PropCollision" unique_id=9892178]
-transform = Transform3D(0.9888, 0, -0.1494, 0, 1, 0, 0.1494, 0, 0.9888, 9, 1.12, 11.7778)
+transform = Transform3D(0.9888, 0, -0.1494, 0, 1, 0, 0.1494, 0, 0.9888, 8.175932, 1.12, 11.7778)
 shape = SubResource("BoxShape_cage")
 
 [node name="CageB" type="CollisionShape3D" parent="PropCollision" unique_id=909693033]
@@ -942,11 +942,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0.475, -1.45)
 shape = SubResource("BoxShape_drum")
 
 [node name="DrumD" type="CollisionShape3D" parent="PropCollision" unique_id=1036301879]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.125, 0.475, 11.4667)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.125, 0.475, 5.2153)
 shape = SubResource("BoxShape_drum")
 
 [node name="DrumE" type="CollisionShape3D" parent="PropCollision" unique_id=979756699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.425, 0.475, 11.8222)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.425, 0.475, 5.5708003)
 shape = SubResource("BoxShape_drum")
 
 [node name="PalletA" type="CollisionShape3D" parent="PropCollision" unique_id=1733658225]
@@ -974,7 +974,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.4, -8)
 shape = SubResource("BoxShape_mast_pole")
 
 [node name="BaggageScale" type="CollisionShape3D" parent="PropCollision" unique_id=353300868]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.4625, 0.65, 9.26667)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.4625, 0.65, 3.9728336)
 shape = SubResource("BoxShape_scale")
 
 [node name="GasA" type="CollisionShape3D" parent="PropCollision" unique_id=743334182]
@@ -1113,7 +1113,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 122, 0, 80)
 [node name="AirlinerC" parent="Background" unique_id=1936328514 instance=ExtResource("24_airliner")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 100.37392, 0, -62)
 
-[node name="EdgeLights" type="MultiMeshInstance3D" parent="Background"]
+[node name="EdgeLights" type="MultiMeshInstance3D" parent="Background" unique_id=1088934118]
 multimesh = ExtResource("55_edgemm")
 
 [node name="GrassTufts" type="MultiMeshInstance3D" parent="." unique_id=890433859]

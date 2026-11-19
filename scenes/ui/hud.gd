@@ -24,8 +24,6 @@ signal quit_requested
 @onready var focus_tag: PanelContainer = %FocusTag
 @onready var focus_name_label: Label = %FocusName
 @onready var focus_action_label: Label = %FocusAction
-@onready var stamp_seal: TextureRect = %StampSeal
-@onready var pause_stamp: TextureRect = %PauseStamp
 
 ## Tracks whether this HUD has installed a native cursor.
 var _inspection_cursor_active: bool = false
@@ -116,11 +114,11 @@ func _animate_folder_entrance() -> void:
 		mat.set_shader_parameter("vignette_opacity", 0.0)
 		_folder_tween.tween_property(mat, "shader_parameter/blur_amount", 2.4, 0.24)
 		_folder_tween.tween_property(mat, "shader_parameter/vignette_opacity", 0.7, 0.24)
-	_stamp_slam(stamp_seal, 0.55, 0.10)
-	_stamp_slam(pause_stamp, 0.5, 0.22)
 
 ## Slams an ink stamp onto the sheet: fast drop, slight rebound, ink fade-in.
 func _stamp_slam(stamp: TextureRect, alpha: float, delay: float) -> void:
+	if stamp == null or not stamp.visible:
+		return
 	stamp.pivot_offset = stamp.custom_minimum_size * 0.5
 	stamp.scale = Vector2(1.6, 1.6)
 	stamp.modulate.a = 0.0

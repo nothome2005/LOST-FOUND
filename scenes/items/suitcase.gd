@@ -2,6 +2,26 @@ extends RigidBody3D
 
 signal picked_up
 
+const STICKER_NAMES: Array[String] = [
+	"Сатурн",
+	"Ракета",
+	"НЛО",
+	"Спутник",
+	"Уточка",
+	"Хрупкое",
+	"Багажная бирка",
+	"Опасный груз",
+]
+
+const TAG_NAMES: Array[String] = [
+	"Авиационная бирка «KBP»",
+	"Бирка «VIP»",
+	"Бирка «> 23 кг»",
+	"Бирка «Хрупкое»",
+	"Именная карточка",
+	"Оторванная бирка",
+]
+
 ## Physics layer 6 "PileDecor" marks the frozen decorative layer of a pile.
 const PILE_DECOR_LAYER: int = 6
 
@@ -20,6 +40,24 @@ const PILE_DECOR_LAYER: int = 6
 ## Bags within this radius wake up, and frozen pile decor unfreezes, when this bag is lifted.
 @export_range(0.0, 4.0, 0.1, "suffix:m") var disturb_radius: float = 1.0
 
+@export_group("Visuals")
+## Applied baggage color passed from the pile proxy or configured in inspector.
+@export var bag_color: Color = Color.WHITE
+
+@export_group("Sticker")
+## Whether this baggage supports a sticker decal variation.
+@export var has_sticker: bool = false
+## Index of the sticker in the atlas (0..7). Set to -1 to randomize on ready.
+@export_range(-1, 7, 1) var sticker_index: int = -1
+
+@export_group("Tag")
+## Whether this bag has a baggage tag.
+@export var has_tag: bool = true
+## Tag variant index (0..5). Set to -1 to hide.
+@export_range(-1, 5, 1) var tag_index: int = -1
+## Tag mount location: 0 = Lid, 1 = Handle.
+@export_range(-1, 1, 1) var tag_mount: int = 0
+
 @onready var collision: CollisionShape3D = %CollisionShape3D
 
 var _home: Node
@@ -31,6 +69,101 @@ var inspection_view: Marker3D
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	if bag_color != Color.WHITE:
+		_apply_bag_color()
+	if has_sticker:
+		if sticker_index < 0:
+			sticker_index = randi() % STICKER_NAMES.size()
+		_apply_sticker()
+		_update_display_name_with_sticker()
+	_apply_tag()
+
+
+## Sets the baggage tag variant and optional mount on the workbench suitcase.
+func set_tag(index: int, mount: int = -1) -> void:
+	has_tag = (index >= 0)
+	tag_index = index
+	if mount >= 0:
+		tag_mount = mount
+	_apply_tag()
+
+
+func _apply_tag() -> void:
+	# Hide any legacy GLB BaggageTag nodes if present
+	for old_tag: Node in find_children("BaggageTag*", "Node3D", true, false):
+		if old_tag.name.begins_with("DynamicTag"):
+			continue
+		old_tag.visible = false
+
+	var dynamic_tag: MeshInstance3D = find_child("DynamicTag", true, false) as MeshInstance3D
+	if not is_instance_valid(dynamic_tag):
+		return
+	if not has_tag or tag_index < 0:
+		dynamic_tag.set_instance_shader_parameter("tag_visible", 0.0)
+		dynamic_tag.visible = false
+		return
+	dynamic_tag.visible = true
+	dynamic_tag.set_instance_shader_parameter("tag_visible", 1.0)
+	dynamic_tag.set_instance_shader_parameter("tag_index", tag_index)
+	var mount_handle: Marker3D = find_child("TagMountHandle", true, false) as Marker3D
+	var mount_lid: Marker3D = find_child("TagMountLid", true, false) as Marker3D
+	if tag_mount == 1 and is_instance_valid(mount_handle):
+		dynamic_tag.transform = mount_handle.transform
+	elif is_instance_valid(mount_lid):
+		dynamic_tag.transform = mount_lid.transform
+
+
+## Sets the sticker decal variant index (0..7, or -1 to hide).
+func set_sticker(index: int) -> void:
+	has_sticker = (index >= 0)
+	sticker_index = index
+	_apply_sticker()
+	_update_display_name_with_sticker()
+
+
+func _apply_sticker() -> void:
+	for node: Node in find_children("*Sticker*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi == null:
+			continue
+		if not has_sticker or sticker_index < 0:
+			mi.set_instance_shader_parameter("sticker_visible", 0.0)
+		else:
+			mi.set_instance_shader_parameter("sticker_visible", 1.0)
+			mi.set_instance_shader_parameter("sticker_index", sticker_index)
+
+
+func _update_display_name_with_sticker() -> void:
+	if sticker_index < 0 or sticker_index >= STICKER_NAMES.size():
+		return
+	var s_name: String = STICKER_NAMES[sticker_index]
+	var open_quote: int = display_name.find("«")
+	var close_quote: int = display_name.find("»")
+	if open_quote != -1 and close_quote != -1 and close_quote > open_quote:
+		display_name = display_name.substr(0, open_quote + 1) + s_name + display_name.substr(close_quote)
+	elif not display_name.contains("наклейк"):
+		display_name += " с наклейкой «%s»" % s_name
+
+
+## Applies the given color to the suitcase shell parts.
+func set_bag_color(color: Color) -> void:
+	bag_color = color
+	_apply_bag_color()
+
+
+func _apply_bag_color() -> void:
+	for node: Node in find_children("*Paint*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi == null:
+			continue
+		mi.set_instance_shader_parameter("bag_color", bag_color)
+		var surface_count: int = mi.mesh.get_surface_count() if mi.mesh != null else 0
+		for s: int in range(surface_count):
+			var mat: Material = mi.get_active_material(s)
+			if mat is BaseMaterial3D:
+				var dup: BaseMaterial3D = mat.duplicate() as BaseMaterial3D
+				dup.albedo_color = bag_color
+				mi.set_surface_override_material(s, dup)
 
 func pick_up(anchor: Node3D) -> void:
 	if not can_pick_up():
@@ -52,12 +185,19 @@ func pick_up(anchor: Node3D) -> void:
 	_play_cloth()
 	picked_up.emit()
 
+## Stops the pickup tween if the player immediately interacts or rotates the bag.
+func cancel_pickup_tween() -> void:
+	if _pickup_tween != null and _pickup_tween.is_running():
+		_pickup_tween.kill()
+
 ## Keeps the larger, open geometry from being carried with the closed collision shape.
 func can_pick_up() -> bool:
 	return opening.can_carry()
 
 ## Half-depth of the closed bag along the carry axis, used to keep it off the camera.
 func get_carry_half_depth() -> float:
+	if collision == null:
+		return 0.4
 	var box: BoxShape3D = collision.shape as BoxShape3D
 	if box == null:
 		return 0.4
