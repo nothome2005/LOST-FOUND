@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://assets/3d/locks/zipper_pull/zipper_pull.glb" id="1_model"]
 [ext_resource type="Script" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
+[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/zipper_slides.tres" id="3_slide"]
+[ext_resource type="Script" path="res://scripts/baggage/zipper_slide_audio.gd" id="4_slide_audio"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.041, 0.052, 0.044)
@@ -21,13 +23,14 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_zipper"]
 _data = {&"Release": SubResource("Animation_release")}
 
-[node name="ZipperPull" type="Node3D" node_paths=PackedStringArray("targets", "release_animation", "slider")]
+[node name="ZipperPull" type="Node3D" node_paths=PackedStringArray("targets", "release_animation", "slider", "slide_audio")]
 script = ExtResource("2_lock")
 display_name = "Бегунок молнии"
 targets = Array[NodePath]([NodePath("Slider/PickArea")])
 interaction_layer = 8
 release_animation = NodePath("ReleaseAnimation")
 slider = NodePath("Slider")
+slide_audio = NodePath("SlideAudio")
 
 [node name="Slider" type="Node3D" parent="."]
 
@@ -45,3 +48,20 @@ shape = SubResource("BoxShape3D_pick")
 
 [node name="ReleaseAnimation" type="AnimationPlayer" parent="."]
 libraries = {&"": SubResource("AnimationLibrary_zipper")}
+
+[node name="SlideAudio" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("stop_timer")]
+unique_name_in_owner = true
+stream = ExtResource("3_slide")
+volume_db = -8.0
+unit_size = 0.35
+max_distance = 6.0
+attenuation = 1.8
+script = ExtResource("4_slide_audio")
+stop_timer = NodePath("../SlideStopTimer")
+
+[node name="SlideStopTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.12
+one_shot = true
+
+[connection signal="timeout" from="SlideStopTimer" to="SlideAudio" method="_on_stop_timer_timeout"]

@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dxv4qod1ywodq"]
 
-[ext_resource type="Shader" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/hangar_apron_albedo.png" id="2_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/hangar_apron_orm.png" id="3_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/hangar_apron_normal.png" id="4_normal"]
+[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://dj25bopdwgswf" path="res://assets/textures/world/hangar_apron_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://cvwauxhdeaudy" path="res://assets/textures/world/hangar_apron_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" uid="uid://b24lr08vny50m" path="res://assets/textures/world/hangar_apron_normal.png" id="4_normal"]
 
 [resource]
 resource_name = "Hangar apron concrete"
@@ -22,3 +22,4 @@ shader_parameter/roughness_scale = 1.0
 shader_parameter/metallic_scale = 1.0
 shader_parameter/ao_strength = 0.9
 shader_parameter/triplanar_sharpness = 6.0
+shader_parameter/object_space = false

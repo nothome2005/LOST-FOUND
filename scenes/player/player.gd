@@ -16,6 +16,7 @@ signal inspection_changed(active: bool)
 
 @onready var camera: Camera3D = %Camera3D
 @onready var interaction: RayCast3D = %Interaction
+@onready var inspection_audio: AudioStreamPlayer = %InspectionAudio
 
 var _inspection_item: RigidBody3D
 var _walk_view: Transform3D
@@ -39,6 +40,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		interaction.interact()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("throw_item"):
+		interaction.throw_item()
+		get_viewport().set_input_as_handled()
 
 ## Rotates the first-person view while exploring the hangar.
 func _handle_mouse_motion(event: InputEventMouseMotion) -> void:
@@ -61,6 +65,7 @@ func _begin_inspection() -> void:
 	_walk_fov = camera.fov
 	interaction.set_inspection_item(item)
 	inspection_changed.emit(true)
+	inspection_audio.play()
 	_slide_camera(global_transform.affine_inverse() * viewpoint.global_transform, inspection_fov)
 	_view_tween.finished.connect(_show_inspection_pointer)
 
@@ -78,6 +83,7 @@ func _end_inspection(animate: bool) -> void:
 	inspection_changed.emit(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_CAPTURED
 	if animate:
+		inspection_audio.play()
 		_slide_camera(_walk_view, _walk_fov)
 	else:
 		camera.transform = _walk_view

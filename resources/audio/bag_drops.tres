@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=4 format=3]
+
+[ext_resource type="AudioStream" uid="uid://s0gnnsnjuwkb" path="res://assets/audio/bag_drop_1.wav" id="1_first"]
+[ext_resource type="AudioStream" uid="uid://d1dobkj21ucri" path="res://assets/audio/bag_drop_2.wav" id="2_second"]
+[ext_resource type="AudioStream" uid="uid://xprbpy5k17pm" path="res://assets/audio/bag_drop_3.wav" id="3_third"]
+
+[resource]
+playback_mode = 0
+random_pitch = 1.03
+random_volume_offset_db = 1.2
+streams_count = 3
+stream_0/stream = ExtResource("1_first")
+stream_1/stream = ExtResource("2_second")
+stream_2/stream = ExtResource("3_third")

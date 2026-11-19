@@ -20,12 +20,17 @@ const GRIP_END_TOLERANCE: float = 0.003
 ## Physics layer used by the baggage mechanism ray.
 @export_flags_3d_physics var interaction_layer: int = 8
 
+@export_group("Audio")
+## Handle-release click played when the lid first starts to move.
+@export var open_audio: AudioStreamPlayer3D
+
 var _at_workbench: bool = false
 var _unlocked: bool = false
 var _grabbed: bool = false
 var _popping_lid: bool = false
 var _resetting_locks: bool = false
 var _lifted_during_grip: bool = false
+var _open_audio_played: bool = false
 var _lid_progress: float = 0.0
 var _clip_length: float = 0.0
 var _grip_arc: PackedVector3Array
@@ -174,6 +179,12 @@ func _on_lock_released() -> void:
 func _set_lid_progress(progress: float) -> void:
 	_lid_progress = progress
 	lid_animation.seek(progress * _clip_length, true, true)
+	if progress <= 0.0:
+		_open_audio_played = false
+	elif not _open_audio_played:
+		_open_audio_played = true
+		if open_audio != null:
+			open_audio.play()
 
 
 func _update_targets() -> void:

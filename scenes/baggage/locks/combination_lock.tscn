@@ -2,17 +2,21 @@
 
 [ext_resource type="PackedScene" path="res://assets/3d/locks/combination_lock/combination_lock.glb" id="1_model"]
 [ext_resource type="Script" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
+[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/lock_dials.tres" id="3_dials"]
+[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/lock_unlocks.tres" id="4_unlocks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.032, 0.033, 0.034)
 
-[node name="CombinationLock" type="Node3D" node_paths=PackedStringArray("targets", "dials")]
+[node name="CombinationLock" type="Node3D" node_paths=PackedStringArray("targets", "dials", "dial_audio", "unlock_audio")]
 script = ExtResource("2_lock")
 display_name = "Кодовый замок"
 targets = Array[NodePath]([NodePath("Dial01Area"), NodePath("Dial02Area"), NodePath("Dial03Area")])
 interaction_layer = 8
 dials = Array[NodePath]([NodePath("Model/CombinationLock/Dial01"), NodePath("Model/CombinationLock/Dial02"), NodePath("Model/CombinationLock/Dial03")])
 combination = Vector3i(1, 2, 3)
+dial_audio = NodePath("DialAudio")
+unlock_audio = NodePath("UnlockAudio")
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
@@ -45,3 +49,17 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dial03Area"]
 shape = SubResource("BoxShape3D_pick")
+
+[node name="DialAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_dials")
+volume_db = -10.0
+unit_size = 0.3
+max_distance = 5.0
+attenuation = 1.6
+
+[node name="UnlockAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_unlocks")
+volume_db = -7.0
+unit_size = 0.5
+max_distance = 6.0
+attenuation = 1.4

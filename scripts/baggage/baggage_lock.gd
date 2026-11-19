@@ -36,6 +36,14 @@ signal released
 ## Time for the slider to return after the lid shuts.
 @export_range(0.1, 1.0, 0.01, "suffix:s") var zipper_return_duration: float = 0.38
 
+@export_group("Audio")
+## Slider sound component; only the zipper scene provides one.
+@export var slide_audio: ZipperSlideAudio
+## Detent click of a combination dial settling into place.
+@export var dial_audio: AudioStreamPlayer3D
+## Heavier clunk played when the correct combination releases the lock.
+@export var unlock_audio: AudioStreamPlayer3D
+
 var _available: bool = false
 var _released: bool = false
 ## Unwrapped steps keep rapid turns and the 9-to-0 transition moving forward.
@@ -95,6 +103,7 @@ func operate(target: Area3D) -> void:
 	_dial_tweens[index] = turn
 	var angle: float = _dial_steps[index] * TAU / 10.0
 	turn.tween_property(dials[index], "rotation:x", angle, dial_turn_duration)
+	turn.finished.connect(_play_dial_click)
 	if _current_combination() == combination:
 		_releasing = true
 		_update_targets()
@@ -120,6 +129,7 @@ func drag(motion: Vector2, camera: Camera3D) -> void:
 		return
 	var steps: int = clampi(ceili(motion.length() / 5.0), 1, 64)
 	var step: Vector2 = motion / float(steps)
+	var start_progress: float = _progress
 	for sample: int in range(steps):
 		var travel: Vector2 = _screen_travel(camera)
 		if travel.length_squared() < 0.001:
@@ -133,6 +143,8 @@ func drag(motion: Vector2, camera: Camera3D) -> void:
 	if _progress > 0.999:
 		_progress = 1.0
 	_apply_zipper_pose()
+	if not is_equal_approx(_progress, start_progress) and slide_audio != null:
+		slide_audio.start_slide()
 	if _progress == 1.0:
 		_finish_release()
 
@@ -140,6 +152,8 @@ func drag(motion: Vector2, camera: Camera3D) -> void:
 ## Leaves the zipper at its current position.
 func end_drag() -> void:
 	_dragging = false
+	if slide_audio != null:
+		slide_audio.stop_slide()
 
 
 ## Shows the direction to continue pulling in the current camera view.
@@ -169,10 +183,16 @@ func is_releasing() -> bool:
 func reset_lock() -> void:
 	_dragging = false
 	_releasing = false
+	if slide_audio != null:
+		slide_audio.stop_slide()
 	if drag_path != null and _progress > 0.0:
+		if slide_audio != null:
+			slide_audio.play_return()
 		var return_tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 		return_tween.tween_method(_set_zipper_progress, _progress, 0.0, zipper_return_duration)
 		await return_tween.finished
+		if slide_audio != null:
+			slide_audio.stop_slide()
 	_released = false
 	_dial_steps = Vector3i.ZERO
 	for turn: Tween in _dial_tweens:
@@ -197,8 +217,18 @@ func _finish_release() -> void:
 	_dragging = false
 	_releasing = false
 	_released = true
+	if slide_audio != null:
+		slide_audio.stop_slide()
+	if unlock_audio != null:
+		unlock_audio.play()
 	_update_targets()
 	released.emit()
+
+
+## Clicks once every time a dial settles into the next detent.
+func _play_dial_click() -> void:
+	if dial_audio != null:
+		dial_audio.play()
 
 
 func _update_targets() -> void:

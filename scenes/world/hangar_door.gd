@@ -3,6 +3,12 @@ extends Node3D
 
 ## Swings the exit door leaf outward and exposes its prompts to the interaction ray.
 
+@export_group("Audio")
+## Hinge creak heard while the leaf starts to swing.
+@export var hinge_audio: AudioStreamPlayer3D
+## Slam and latch rattle played once the leaf reaches the frame.
+@export var close_audio: AudioStreamPlayer3D
+
 @onready var _animation: AnimationPlayer = %AnimationPlayer
 
 ## True while the leaf is out on the stoop and waiting to be pulled shut.
@@ -30,6 +36,8 @@ func toggle_door() -> void:
 	if is_locked or _animation.is_playing():
 		return
 	is_open = not is_open
+	if hinge_audio != null:
+		hinge_audio.play()
 	_animation.play("open" if is_open else "close")
 
 
@@ -38,8 +46,16 @@ func force_close_and_lock() -> void:
 	is_locked = true
 	if is_open:
 		is_open = false
+		if hinge_audio != null:
+			hinge_audio.play()
 		_animation.play("close")
 
 
 func unlock() -> void:
 	is_locked = false
+
+
+## Adds the slam once the leaf has reached the frame.
+func _on_animation_finished(animation_name: StringName) -> void:
+	if animation_name == &"close" and close_audio != null:
+		close_audio.play()
