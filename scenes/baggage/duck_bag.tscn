@@ -1,60 +1,59 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://clbhbnvj8ixuo"]
 
-[ext_resource type="PackedScene" path="res://assets/3d/baggage/duck_bag/duck_bag.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://cnq5c78627dmf" path="res://assets/3d/baggage/duck_bag/duck_bag.glb" id="1_model"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/zipper_pull.tscn" id="2_lock"]
-
-[ext_resource type="Script" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
+[ext_resource type="Script" uid="uid://de5hi0w8sj72i" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
 [ext_resource type="Curve3D" path="res://resources/baggage/duck_bag_zipper.tres" id="4_zipper_path"]
 [ext_resource type="Material" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/bag_opens.tres" id="6_opens"]
+[ext_resource type="AudioStream" path="res://resources/audio/bag_opens.tres" id="6_opens"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.26, 0.09, 0.095)
 
-[node name="DuckBag" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
+[node name="DuckBag" type="Node3D" unique_id=1478080074 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/DuckBag/Lid/LidGrip")
-locks = Array[NodePath]([NodePath("Model/DuckBag/LockMount/ZipperPull")])
+locks = [NodePath("Model/DuckBag/LockMount/ZipperPull")]
 open_audio = NodePath("OpenAudio")
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
+[node name="Model" parent="." unique_id=177934105 instance=ExtResource("1_model")]
 
-[node name="ZipperUpperRow" parent="Model/DuckBag/Lid" index="4"]
+[node name="ZipperUpperRow" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1783133863) index="4" unique_id=1613231465]
 material_override = ExtResource("5_zipper_teeth")
-gi_mode = 2
 extra_cull_margin = 0.02
+gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, 0.0095, 0)
 
-[node name="ZipperLowerRow" parent="Model/DuckBag" index="10"]
-material_override = ExtResource("5_zipper_teeth")
-gi_mode = 2
-extra_cull_margin = 0.02
-instance_shader_parameters/unzip_offset = Vector3(0, -0.0105, 0)
-
-[node name="ZipperPull" parent="Model/DuckBag/LockMount" node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
-drag_path = ExtResource("4_zipper_path")
-zipper_face = 1
-zipper_rows = Array[NodePath]([NodePath("../../Lid/ZipperUpperRow"), NodePath("../../ZipperLowerRow")])
-zipper_slider_row = NodePath("../../ZipperLowerRow")
-
-[node name="LidGrip" type="Area3D" parent="Model/DuckBag/Lid"]
-position = Vector3(0, 0.028, -0.301)
+[node name="LidGrip" type="Area3D" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1783133863) index="5" unique_id=602382358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, -0.301)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/DuckBag/Lid/LidGrip"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/DuckBag/Lid/LidGrip" unique_id=983471874]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="OpenAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="ZipperPull" parent="Model/DuckBag/LockMount" parent_id_path=PackedInt32Array(177934105, 1070329908) index="0" unique_id=35384378 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
+drag_path = ExtResource("4_zipper_path")
+zipper_face = 1
+zipper_rows = [NodePath("../../Lid/ZipperUpperRow"), NodePath("../../ZipperLowerRow")]
+zipper_slider_row = NodePath("../../ZipperLowerRow")
+
+[node name="ZipperLowerRow" parent="Model/DuckBag" parent_id_path=PackedInt32Array(177934105, 326967030) index="10" unique_id=1656710749]
+material_override = ExtResource("5_zipper_teeth")
+extra_cull_margin = 0.02
+gi_mode = 2
+instance_shader_parameters/unzip_offset = Vector3(0, -0.0105, 0)
+
+[node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=200024304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 stream = ExtResource("6_opens")
 volume_db = -6.0
 unit_size = 1.0
 max_distance = 12.0
-attenuation = 1.5
+bus = &"SFX"
 
 [connection signal="released" from="Model/DuckBag/LockMount/ZipperPull" to="." method="_on_lock_released"]
 

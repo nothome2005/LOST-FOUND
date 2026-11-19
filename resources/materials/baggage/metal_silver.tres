@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://diak7v5vtrukq"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/brushed_metal_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/brushed_metal_normal.png" id="2_normal"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/brushed_metal_roughness.png" id="3_surface"]
+[ext_resource type="Texture2D" uid="uid://ci0jjro4qjs41" path="res://assets/textures/baggage/brushed_metal_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://cqwr4eog8ekn0" path="res://assets/textures/baggage/brushed_metal_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://cihnvbww8ljot" path="res://assets/textures/baggage/brushed_metal_roughness.png" id="3_surface"]
 
 [resource]
 resource_name = "Satin aluminum"

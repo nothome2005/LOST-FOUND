@@ -1,0 +1,5 @@
+[gd_resource type="SystemFont" format=3 uid="uid://sp6o2bgcytvp"]
+
+[resource]
+font_names = PackedStringArray("Courier New", "Consolas", "monospace")
+subpixel_positioning = 0

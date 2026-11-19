@@ -50,32 +50,32 @@ _subresources={
 "Door glass": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_door_glass.tres",
-"use_external/path": "res://resources/materials/world/hangar_door_glass.tres"
+"use_external/path": "uid://bjamwwcgqusau"
 },
 "Door lamp": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_door_lamp_glass.tres",
-"use_external/path": "res://resources/materials/world/hangar_door_lamp_glass.tres"
+"use_external/path": "uid://cyrpn2s6akjha"
 },
 "Door paint": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_door_paint.tres",
-"use_external/path": "res://resources/materials/world/hangar_door_paint.tres"
+"use_external/path": "uid://gr1jyl7nhv0p"
 },
 "Door steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_door_steel.tres",
-"use_external/path": "res://resources/materials/world/hangar_door_steel.tres"
+"use_external/path": "uid://dqj8oruckiiuu"
 },
 "Exit letters": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_door_exit_letters.tres",
-"use_external/path": "res://resources/materials/world/hangar_door_exit_letters.tres"
+"use_external/path": "uid://dn652n233nwhy"
 },
 "Exit sign": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_door_exit_sign.tres",
-"use_external/path": "res://resources/materials/world/hangar_door_exit_sign.tres"
+"use_external/path": "uid://dqptbp1yi85l5"
 },
 "Metal cladding": {
 "use_external/enabled": true,
@@ -85,7 +85,7 @@ _subresources={
 "Powder-coated steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel.tres"
+"use_external/path": "uid://brjkuq4hlgbag"
 }
 }
 }

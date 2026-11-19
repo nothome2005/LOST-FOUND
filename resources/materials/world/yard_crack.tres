@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bb8rcxsr0nm2d"]
+
+[ext_resource type="Texture2D" uid="uid://c2tamty7uwb8r" path="res://assets/textures/world/yard_crack_albedo.png" id="1_albedo"]
+
+[resource]
+resource_name = "Yard asphalt crack"
+render_priority = 1
+transparency = 1
+albedo_texture = ExtResource("1_albedo")
+roughness = 0.95

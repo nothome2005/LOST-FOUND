@@ -1,14 +1,13 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d2hwsxwguj50x"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/canvas_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/canvas_normal.png" id="2_normal"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/canvas_roughness.png" id="3_surface"]
+[ext_resource type="Texture2D" uid="uid://pdi3omsaq6if" path="res://assets/textures/baggage/canvas_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://p3wyrsqn83qe" path="res://assets/textures/baggage/canvas_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://bivkfwqifbf5l" path="res://assets/textures/baggage/canvas_roughness.png" id="3_surface"]
 
 [resource]
 resource_name = "Fabric · Ochre"
 albedo_color = Color(0.737255, 0.568627, 0.298039, 1)
 albedo_texture = ExtResource("1_albedo")
-metallic = 0
 roughness_texture = ExtResource("3_surface")
 normal_enabled = true
 normal_scale = 0.62

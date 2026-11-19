@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d316sx1a0ck8h"]
+
+[resource]
+resource_name = "Pile Metal"
+vertex_color_use_as_albedo = true
+metallic = 0.55
+roughness = 0.38

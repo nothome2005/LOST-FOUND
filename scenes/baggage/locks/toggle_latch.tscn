@@ -1,28 +1,28 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dt10i66dry10s"]
 
-[ext_resource type="PackedScene" path="res://assets/3d/locks/toggle_latch/toggle_latch.glb" id="1_model"]
-[ext_resource type="Script" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
+[ext_resource type="PackedScene" uid="uid://cvsv5ivwyq46v" path="res://assets/3d/locks/toggle_latch/toggle_latch.glb" id="1_model"]
+[ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.063, 0.08, 0.072)
 
-[node name="ToggleLatch" type="Node3D" node_paths=PackedStringArray("targets", "release_animation")]
+[node name="ToggleLatch" type="Node3D" unique_id=1246400587 node_paths=PackedStringArray("targets", "release_animation")]
 script = ExtResource("2_lock")
 display_name = "Защёлка"
-targets = Array[NodePath]([NodePath("PickArea")])
+targets = [NodePath("PickArea")]
 interaction_layer = 8
 release_animation = NodePath("Model/AnimationPlayer")
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
+[node name="Model" parent="." unique_id=751431668 instance=ExtResource("1_model")]
 
-[node name="PickArea" type="Area3D" parent="."]
-position = Vector3(0, -0.008, -0.035)
+[node name="PickArea" type="Area3D" parent="." unique_id=1364754419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.008, -0.035)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PickArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickArea" unique_id=1439914209]
 shape = SubResource("BoxShape3D_pick")
 
 [connection signal="animation_finished" from="Model/AnimationPlayer" to="." method="_on_release_animation_finished"]

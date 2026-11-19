@@ -1,43 +1,42 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bfmxhhpgpvl4p"]
 
-[ext_resource type="PackedScene" path="res://assets/3d/baggage/leather_trunk/leather_trunk.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://dupvbad0svh64" path="res://assets/3d/baggage/leather_trunk/leather_trunk.glb" id="1_model"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/combination_lock.tscn" id="2_lock"]
-
-[ext_resource type="Script" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/bag_opens.tres" id="4_opens"]
+[ext_resource type="Script" uid="uid://de5hi0w8sj72i" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
+[ext_resource type="AudioStream" path="res://resources/audio/bag_opens.tres" id="4_opens"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.36, 0.108, 0.11)
 
-[node name="LeatherTrunk" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
+[node name="LeatherTrunk" type="Node3D" unique_id=1882954804 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/LeatherTrunk/Lid/LidGrip")
-locks = Array[NodePath]([NodePath("Model/LeatherTrunk/LockMount/CombinationLock")])
-lid_pop_progress = 0.10
+locks = [NodePath("Model/LeatherTrunk/LockMount/CombinationLock")]
+lid_pop_progress = 0.1
 open_audio = NodePath("OpenAudio")
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
+[node name="Model" parent="." unique_id=16716928 instance=ExtResource("1_model")]
 
-[node name="CombinationLock" parent="Model/LeatherTrunk/LockMount" instance=ExtResource("2_lock")]
-
-[node name="LidGrip" type="Area3D" parent="Model/LeatherTrunk/Lid"]
-position = Vector3(0, 0.039, -0.382)
+[node name="LidGrip" type="Area3D" parent="Model/LeatherTrunk/Lid" parent_id_path=PackedInt32Array(16716928, 1254932615) index="3" unique_id=129474823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.039, -0.382)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/LeatherTrunk/Lid/LidGrip"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/LeatherTrunk/Lid/LidGrip" unique_id=778027980]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="OpenAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="CombinationLock" parent="Model/LeatherTrunk/LockMount" parent_id_path=PackedInt32Array(16716928, 1528966581) index="0" unique_id=705361377 instance=ExtResource("2_lock")]
+
+[node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1700490671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 stream = ExtResource("4_opens")
 volume_db = -6.0
 unit_size = 1.0
 max_distance = 12.0
-attenuation = 1.5
+bus = &"SFX"
 
 [connection signal="released" from="Model/LeatherTrunk/LockMount/CombinationLock" to="." method="_on_lock_released"]
 

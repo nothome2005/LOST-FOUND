@@ -1,10 +1,11 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cli1qirk2ntx1"]
 
-[ext_resource type="Shader" path="res://resources/materials/world/weathered_surface.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://resources/materials/world/weathering_noise.tres" id="2_noise"]
+[ext_resource type="Shader" uid="uid://b5unpvwh75gxf" path="res://resources/materials/world/weathered_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://c2q56uc1rm2bt" path="res://resources/materials/world/weathering_noise.tres" id="2_noise"]
 
 [resource]
 resource_name = "Scratched oiled wood"
+render_priority = 0
 shader = ExtResource("1_shader")
 shader_parameter/wear_noise = ExtResource("2_noise")
 shader_parameter/surface_color = Color(0.57, 0.393, 0.24, 1)
@@ -13,4 +14,6 @@ shader_parameter/patch_scale = Vector2(0.08, 0.65)
 shader_parameter/grain_scale = Vector2(0.14, 4.9)
 shader_parameter/roughness = 0.53
 shader_parameter/worn_roughness = 0.83
+shader_parameter/metallic = 0.0
 shader_parameter/grain_relief = 0.00072
+shader_parameter/world_projection = false

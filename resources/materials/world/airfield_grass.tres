@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://nxspcg7l8r0u"]
 
-[ext_resource type="Shader" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/airfield_grass_albedo.png" id="2_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/airfield_grass_orm.png" id="3_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/airfield_grass_normal.png" id="4_normal"]
+[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://dxbk2omv3karu" path="res://assets/textures/world/airfield_grass_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://bq5tk2k1sna60" path="res://assets/textures/world/airfield_grass_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" uid="uid://hba5pjxx52fx" path="res://assets/textures/world/airfield_grass_normal.png" id="4_normal"]
 
 [resource]
 resource_name = "Airfield grass"
@@ -22,3 +22,4 @@ shader_parameter/roughness_scale = 1.0
 shader_parameter/metallic_scale = 1.0
 shader_parameter/ao_strength = 0.8
 shader_parameter/triplanar_sharpness = 6.0
+shader_parameter/object_space = false

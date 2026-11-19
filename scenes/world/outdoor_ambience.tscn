@@ -1,8 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cctfi36bvbewt"]
 
-[ext_resource type="Script" path="res://scripts/world/outdoor_ambience.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bk6o68kyq82jr" path="res://scripts/world/outdoor_ambience.gd" id="1_script"]
 [ext_resource type="AudioStream" uid="uid://bwke2utw7xo4o" path="res://assets/audio/outdoor_ambience.ogg" id="2_loop"]
 
-[node name="OutdoorAmbience" type="AudioStreamPlayer"]
-script = ExtResource("1_script")
+[node name="OutdoorAmbience" type="AudioStreamPlayer" unique_id=927562516]
 stream = ExtResource("2_loop")
+bus = &"Ambience"
+script = ExtResource("1_script")

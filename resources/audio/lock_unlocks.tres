@@ -1,4 +1,4 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://hrttjrgyfp07"]
 
 [ext_resource type="AudioStream" uid="uid://8rx6yc3ihryi" path="res://assets/audio/lock_unlock_1.wav" id="1_first"]
 [ext_resource type="AudioStream" uid="uid://d36ffeesd02yd" path="res://assets/audio/lock_unlock_2.wav" id="2_second"]

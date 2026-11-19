@@ -7,7 +7,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
-		set_paused(not get_tree().paused)
+		if hud.is_settings_open():
+			hud.close_settings()
+		else:
+			set_paused(not get_tree().paused)
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:

@@ -1,20 +1,14 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene format=3 uid="uid://cmltkxobmykqj"]
 
-[ext_resource type="PackedScene" path="res://assets/3d/aircraft/an225_mriya/an225_mriya.glb" id="1_model"]
-[ext_resource type="Script" path="res://scenes/world/an225_mriya.gd" id="2_script"]
-[ext_resource type="AudioStream" path="res://assets/audio/engine_idle.wav" id="3_engine"]
-[ext_resource type="AudioStream" path="res://assets/audio/ramp_hydraulic.wav" id="4_hydraulic"]
-[ext_resource type="PackedScene" path="res://scenes/items/spinner_suitcase.tscn" id="5_spinner"]
-[ext_resource type="PackedScene" path="res://scenes/items/duck_bag.tscn" id="6_duck"]
-[ext_resource type="PackedScene" path="res://scenes/items/leather_trunk.tscn" id="7_trunk"]
-[ext_resource type="PackedScene" path="res://scenes/items/metal_case.tscn" id="8_metal"]
-[ext_resource type="PackedScene" path="res://scenes/items/travel_duffel.tscn" id="9_duffel"]
-
-[sub_resource type="BoxShape3D" id="Box_ramp_deck"]
-size = Vector3(4.5, 0.22, 11.57)
-
-[sub_resource type="BoxShape3D" id="Box_ramp_rail"]
-size = Vector3(0.14, 0.95, 11.57)
+[ext_resource type="PackedScene" uid="uid://csagedsxb32u7" path="res://assets/3d/aircraft/an225_mriya/an225_mriya.glb" id="1_model"]
+[ext_resource type="Script" uid="uid://bkpujg3xav7om" path="res://scenes/world/an225_mriya.gd" id="2_script"]
+[ext_resource type="AudioStream" uid="uid://wgbcihstxk05" path="res://assets/audio/engine_idle.wav" id="3_engine"]
+[ext_resource type="AudioStream" uid="uid://cjer05j6tuxvs" path="res://assets/audio/ramp_hydraulic.wav" id="4_hydraulic"]
+[ext_resource type="PackedScene" uid="uid://cohq7qjgvmart" path="res://scenes/items/spinner_suitcase.tscn" id="5_spinner"]
+[ext_resource type="PackedScene" uid="uid://hb2o6pab8qhr" path="res://scenes/items/duck_bag.tscn" id="6_duck"]
+[ext_resource type="PackedScene" uid="uid://cunxbv38lkgpt" path="res://scenes/items/leather_trunk.tscn" id="7_trunk"]
+[ext_resource type="PackedScene" uid="uid://b8w6lh02unu3i" path="res://scenes/items/metal_case.tscn" id="8_metal"]
+[ext_resource type="PackedScene" uid="uid://gub81l416t0p" path="res://scenes/items/travel_duffel.tscn" id="9_duffel"]
 
 [sub_resource type="BoxShape3D" id="Box_hold_floor"]
 size = Vector3(5.4, 0.24, 23.4)
@@ -34,31 +28,21 @@ size = Vector3(1.6, 4.2, 11.2)
 [sub_resource type="BoxShape3D" id="Box_gear_nose"]
 size = Vector3(2.9, 4.2, 1.9)
 
-[sub_resource type="Animation" id="Animation_open_ramp"]
-resource_name = "open_ramp"
-length = 7.2
-tracks/0/type = "value"
-tracks/0/path = NodePath("Model/AN225_Mriya/RearCargoRampHinge:rotation")
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4, 1.6, 3.2, 4.8, 6, 6.8, 7.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0.2617994, 0, 0), Vector3(0.2583088, 0, 0), Vector3(0.1832596, 0, 0), Vector3(0.0174533, 0, 0), Vector3(-0.1658063, 0, 0), Vector3(-0.3403392, 0, 0), Vector3(-0.429351, 0, 0), Vector3(-0.445063, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("RampCollision:rotation")
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.4, 1.6, 3.2, 4.8, 6, 6.8, 7.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0.2617994, 0, 0), Vector3(0.2583088, 0, 0), Vector3(0.1832596, 0, 0), Vector3(0.0174533, 0, 0), Vector3(-0.1658063, 0, 0), Vector3(-0.3403392, 0, 0), Vector3(-0.429351, 0, 0), Vector3(-0.445063, 0, 0)]
-}
+[sub_resource type="BoxShape3D" id="Box_ramp_deck"]
+size = Vector3(4.5, 0.22, 11.57)
+
+[sub_resource type="BoxShape3D" id="Box_ramp_rail"]
+size = Vector3(0.14, 0.95, 11.57)
 
 [sub_resource type="Animation" id="Animation_close_ramp"]
 resource_name = "close_ramp"
 length = 5.4
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Model/AN225_Mriya/RearCargoRampHinge:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.3, 1.4, 2.8, 4.2, 5, 5.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
@@ -66,12 +50,44 @@ tracks/0/keys = {
 "values": [Vector3(-0.445063, 0, 0), Vector3(-0.432841, 0, 0), Vector3(-0.331613, 0, 0), Vector3(-0.10472, 0, 0), Vector3(0.122173, 0, 0), Vector3(0.235619, 0, 0), Vector3(0.2617994, 0, 0)]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("RampCollision:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.3, 1.4, 2.8, 4.2, 5, 5.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(-0.445063, 0, 0), Vector3(-0.432841, 0, 0), Vector3(-0.331613, 0, 0), Vector3(-0.10472, 0, 0), Vector3(0.122173, 0, 0), Vector3(0.235619, 0, 0), Vector3(0.2617994, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_open_ramp"]
+resource_name = "open_ramp"
+length = 7.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/AN225_Mriya/RearCargoRampHinge:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.6, 3.2, 4.8, 6, 6.8, 7.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2617994, 0, 0), Vector3(0.2583088, 0, 0), Vector3(0.1832596, 0, 0), Vector3(0.0174533, 0, 0), Vector3(-0.1658063, 0, 0), Vector3(-0.3403392, 0, 0), Vector3(-0.429351, 0, 0), Vector3(-0.445063, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RampCollision:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.6, 3.2, 4.8, 6, 6.8, 7.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2617994, 0, 0), Vector3(0.2583088, 0, 0), Vector3(0.1832596, 0, 0), Vector3(0.0174533, 0, 0), Vector3(-0.1658063, 0, 0), Vector3(-0.3403392, 0, 0), Vector3(-0.429351, 0, 0), Vector3(-0.445063, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ramp"]
@@ -80,179 +96,164 @@ _data = {
 &"open_ramp": SubResource("Animation_open_ramp")
 }
 
-[node name="An225Mriya" type="Node3D" groups=["aircraft"]]
+[node name="An225Mriya" type="Node3D" unique_id=1135730769 groups=["aircraft"]]
 script = ExtResource("2_script")
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
+[node name="Model" parent="." unique_id=1124888642 instance=ExtResource("1_model")]
 
-[node name="HoldCollision" type="StaticBody3D" parent="."]
+[node name="HoldCollision" type="StaticBody3D" parent="." unique_id=1532243544]
 collision_mask = 0
 
-[node name="Floor" type="CollisionShape3D" parent="HoldCollision"]
+[node name="Floor" type="CollisionShape3D" parent="HoldCollision" unique_id=911665470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.78, -13.5)
 shape = SubResource("Box_hold_floor")
 
-[node name="Ceiling" type="CollisionShape3D" parent="HoldCollision"]
+[node name="Ceiling" type="CollisionShape3D" parent="HoldCollision" unique_id=399474742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.44, -13.5)
 shape = SubResource("Box_hold_ceiling")
 
-[node name="PortWall" type="CollisionShape3D" parent="HoldCollision"]
+[node name="PortWall" type="CollisionShape3D" parent="HoldCollision" unique_id=1751297101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.78, 7.16, -13.5)
 shape = SubResource("Box_hold_wall")
 
-[node name="StarboardWall" type="CollisionShape3D" parent="HoldCollision"]
+[node name="StarboardWall" type="CollisionShape3D" parent="HoldCollision" unique_id=776916065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.78, 7.16, -13.5)
 shape = SubResource("Box_hold_wall")
 
-[node name="Bulkhead" type="CollisionShape3D" parent="HoldCollision"]
+[node name="Bulkhead" type="CollisionShape3D" parent="HoldCollision" unique_id=1457149927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.16, -1.95)
 shape = SubResource("Box_hold_bulkhead")
 
-[node name="GearCollision" type="StaticBody3D" parent="."]
+[node name="GearCollision" type="StaticBody3D" parent="." unique_id=2005390133]
 collision_mask = 0
 
-[node name="MainPort" type="CollisionShape3D" parent="GearCollision"]
+[node name="MainPort" type="CollisionShape3D" parent="GearCollision" unique_id=692287405]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.05, -4.3)
 shape = SubResource("Box_gear_main")
 
-[node name="MainStarboard" type="CollisionShape3D" parent="GearCollision"]
+[node name="MainStarboard" type="CollisionShape3D" parent="GearCollision" unique_id=1796244239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.05, -4.3)
 shape = SubResource("Box_gear_main")
 
-[node name="Nose" type="CollisionShape3D" parent="GearCollision"]
+[node name="Nose" type="CollisionShape3D" parent="GearCollision" unique_id=1355946516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 29)
 shape = SubResource("Box_gear_nose")
 
-[node name="RampCollision" type="AnimatableBody3D" parent="."]
+[node name="RampCollision" type="AnimatableBody3D" parent="." unique_id=676168931]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.258819, 0, 0.258819, 0.9659258, 0, 5, -25)
 collision_mask = 0
 sync_to_physics = false
 
-[node name="Deck" type="CollisionShape3D" parent="RampCollision"]
+[node name="Deck" type="CollisionShape3D" parent="RampCollision" unique_id=462735048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, -5.785)
 shape = SubResource("Box_ramp_deck")
 
-[node name="PortRail" type="CollisionShape3D" parent="RampCollision"]
+[node name="PortRail" type="CollisionShape3D" parent="RampCollision" unique_id=1862262573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.22, 0.55, -5.785)
 shape = SubResource("Box_ramp_rail")
 
-[node name="StarboardRail" type="CollisionShape3D" parent="RampCollision"]
+[node name="StarboardRail" type="CollisionShape3D" parent="RampCollision" unique_id=1392127461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0.55, -5.785)
 shape = SubResource("Box_ramp_rail")
 
-[node name="CargoHoldBags" type="Node3D" parent="."]
+[node name="CargoHoldBags" type="Node3D" parent="." unique_id=828044293]
 
-[node name="HoldSpinnerA" parent="CargoHoldBags" instance=ExtResource("5_spinner")]
-position = Vector3(-1.55, 5.02, -23.6)
-rotation = Vector3(0, 0.4, 0)
+[node name="HoldSpinnerA" parent="CargoHoldBags" unique_id=213613435 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -1.55, 5.02, -23.6)
 
-[node name="HoldDuffelA" parent="CargoHoldBags" instance=ExtResource("9_duffel")]
-position = Vector3(0.25, 5.02, -23.9)
-rotation = Vector3(0, -0.2, 0)
+[node name="HoldDuffelA" parent="CargoHoldBags" unique_id=811526155 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.9800666, 0.25, 5.02, -23.9)
 
-[node name="HoldDuckA" parent="CargoHoldBags" instance=ExtResource("6_duck")]
-position = Vector3(1.65, 5.02, -23.3)
-rotation = Vector3(0, 0.5, 0)
+[node name="HoldDuckA" parent="CargoHoldBags" unique_id=1616691351 instance=ExtResource("6_duck")]
+transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, 1.65, 5.02, -23.3)
 
-[node name="HoldTrunkA" parent="CargoHoldBags" instance=ExtResource("7_trunk")]
-position = Vector3(-1.6, 5.02, -21.2)
-rotation = Vector3(0, -0.35, 0)
+[node name="HoldTrunkA" parent="CargoHoldBags" unique_id=1170475812 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.9393727, 0, -0.3428978, 0, 1, 0, 0.3428978, 0, 0.9393727, -1.6, 5.02, -21.2)
 
-[node name="HoldMetalA" parent="CargoHoldBags" instance=ExtResource("8_metal")]
-position = Vector3(0.4, 5.02, -21.4)
-rotation = Vector3(0, 0.2, 0)
+[node name="HoldMetalA" parent="CargoHoldBags" unique_id=1623846614 instance=ExtResource("8_metal")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0.4, 5.02, -21.4)
 
-[node name="HoldSpinnerB" parent="CargoHoldBags" instance=ExtResource("5_spinner")]
-position = Vector3(1.75, 5.02, -20.9)
-rotation = Vector3(0, 1.3, 0)
+[node name="HoldSpinnerB" parent="CargoHoldBags" unique_id=62846800 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 1.75, 5.02, -20.9)
 
-[node name="HoldDuckB" parent="CargoHoldBags" instance=ExtResource("6_duck")]
-position = Vector3(-1.45, 5.02, -18.6)
-rotation = Vector3(0, 0.15, 0)
+[node name="HoldDuckB" parent="CargoHoldBags" unique_id=1352313104 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9887711, 0, 0.14943814, 0, 1, 0, -0.14943814, 0, 0.9887711, -1.45, 5.02, -18.6)
 
-[node name="HoldTrunkB" parent="CargoHoldBags" instance=ExtResource("7_trunk")]
-position = Vector3(0.35, 5.02, -18.8)
-rotation = Vector3(0, 1.4, 0)
+[node name="HoldTrunkB" parent="CargoHoldBags" unique_id=547127448 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, 0.35, 5.02, -18.8)
 
-[node name="HoldMetalB" parent="CargoHoldBags" instance=ExtResource("8_metal")]
-position = Vector3(1.55, 5.02, -18.2)
-rotation = Vector3(0, -0.5, 0)
+[node name="HoldMetalB" parent="CargoHoldBags" unique_id=2027377841 instance=ExtResource("8_metal")]
+transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, 1.55, 5.02, -18.2)
 
-[node name="HoldDuffelB" parent="CargoHoldBags" instance=ExtResource("9_duffel")]
-position = Vector3(-1.65, 5.02, -15.6)
-rotation = Vector3(0, 0.8, 0)
+[node name="HoldDuffelB" parent="CargoHoldBags" unique_id=1299693756 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.6967067, 0, 0.7173561, 0, 1, 0, -0.7173561, 0, 0.6967067, -1.65, 5.02, -15.6)
 
-[node name="HoldTrunkC" parent="CargoHoldBags" instance=ExtResource("7_trunk")]
-position = Vector3(1.35, 5.02, -15.3)
-rotation = Vector3(0, 0.1, 0)
+[node name="HoldTrunkC" parent="CargoHoldBags" unique_id=1576522425 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, 1.35, 5.02, -15.3)
 
-[node name="HoldMetalC" parent="CargoHoldBags" instance=ExtResource("8_metal")]
-position = Vector3(-1.35, 5.02, -11.5)
-rotation = Vector3(0, -0.9, 0)
+[node name="HoldMetalC" parent="CargoHoldBags" unique_id=1734025817 instance=ExtResource("8_metal")]
+transform = Transform3D(0.62161, 0, -0.7833269, 0, 1, 0, 0.7833269, 0, 0.62161, -1.35, 5.02, -11.5)
 
-[node name="HoldSpinnerC" parent="CargoHoldBags" instance=ExtResource("5_spinner")]
-position = Vector3(1.2, 5.02, -11)
-rotation = Vector3(0, 0.6, 0)
+[node name="HoldSpinnerC" parent="CargoHoldBags" unique_id=266441821 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 1.2, 5.02, -11)
 
-[node name="HoldDuckC" parent="CargoHoldBags" instance=ExtResource("6_duck")]
-position = Vector3(-1.5, 5.02, -7.2)
-rotation = Vector3(0, 0.25, 0)
+[node name="HoldDuckC" parent="CargoHoldBags" unique_id=1123387052 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9689124, 0, 0.24740396, 0, 1, 0, -0.24740396, 0, 0.9689124, -1.5, 5.02, -7.2)
 
-[node name="HoldDuffelC" parent="CargoHoldBags" instance=ExtResource("9_duffel")]
-position = Vector3(0.9, 5.02, -6.7)
-rotation = Vector3(0, -0.4, 0)
+[node name="HoldDuffelC" parent="CargoHoldBags" unique_id=1867057506 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.921061, 0, -0.38941833, 0, 1, 0, 0.38941833, 0, 0.921061, 0.9, 5.02, -6.7)
 
-[node name="Lighting" type="Node3D" parent="."]
+[node name="Lighting" type="Node3D" parent="." unique_id=1694909047]
 
-[node name="HoldLightA" type="OmniLight3D" parent="Lighting"]
+[node name="HoldLightA" type="OmniLight3D" parent="Lighting" unique_id=851757210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, -7)
 light_color = Color(1, 0.93, 0.82, 1)
 light_energy = 1.6
 omni_range = 8.0
 omni_attenuation = 1.2
 
-[node name="HoldLightB" type="OmniLight3D" parent="Lighting"]
+[node name="HoldLightB" type="OmniLight3D" parent="Lighting" unique_id=2147397993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, -15)
 light_color = Color(1, 0.93, 0.82, 1)
 light_energy = 1.6
 omni_range = 8.0
 omni_attenuation = 1.2
 
-[node name="HoldLightC" type="OmniLight3D" parent="Lighting"]
+[node name="HoldLightC" type="OmniLight3D" parent="Lighting" unique_id=1409890789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, -22)
 light_color = Color(1, 0.93, 0.82, 1)
 light_energy = 1.4
 omni_range = 7.0
 omni_attenuation = 1.2
 
-[node name="MouthLight" type="OmniLight3D" parent="Lighting"]
+[node name="MouthLight" type="OmniLight3D" parent="Lighting" unique_id=1390717650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, -27.5)
 light_color = Color(0.85, 0.92, 1, 1)
 light_energy = 1.1
 omni_range = 7.0
 omni_attenuation = 1.3
 
-[node name="EngineAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="EngineAudio" type="AudioStreamPlayer3D" parent="." unique_id=1184489684]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 stream = ExtResource("3_engine")
 volume_db = -38.0
 unit_size = 24.0
 max_distance = 600.0
-attenuation = 1.4
 panning_strength = 0.7
+bus = &"Ambience"
 
-[node name="HydraulicAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="HydraulicAudio" type="AudioStreamPlayer3D" parent="." unique_id=599407671]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -25)
 stream = ExtResource("4_hydraulic")
 volume_db = -2.0
 unit_size = 5.0
 max_distance = 120.0
-attenuation = 1.2
+bus = &"Ambience"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1638782431]
 unique_name_in_owner = true
-libraries = {&"": SubResource("AnimationLibrary_ramp")}
+libraries/ = SubResource("AnimationLibrary_ramp")
 
 [editable path="Model"]

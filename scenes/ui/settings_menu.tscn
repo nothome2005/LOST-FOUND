@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://hq0xwris2f1m"]
+
+[ext_resource type="Script" uid="uid://cbhqvebb1ovor" path="res://scenes/ui/settings_menu.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="2_theme"]
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_mono_bold"]
+
+[node name="SettingsMenu" type="VBoxContainer" unique_id=894096019]
+theme = ExtResource("2_theme")
+theme_override_constants/separation = 16
+script = ExtResource("1_script")
+
+[node name="Title" type="Label" parent="." unique_id=2147254362]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.73, 0.55, 1)
+theme_override_fonts/font = ExtResource("3_mono_bold")
+theme_override_font_sizes/font_size = 28
+text = "Настройки"
+horizontal_alignment = 1
+
+[node name="Tabs" type="TabContainer" parent="." unique_id=1727925548]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 310)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+current_tab = 0
+
+[node name="AudioTab" type="MarginContainer" parent="Tabs" unique_id=38239449]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+metadata/_tab_index = 0
+
+[node name="AudioContent" type="VBoxContainer" parent="Tabs/AudioTab" unique_id=479400699]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="AudioGrid" type="GridContainer" parent="Tabs/AudioTab/AudioContent" unique_id=1314209667]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="MasterLabel" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=825180783]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Общая громкость"
+vertical_alignment = 1
+
+[node name="MasterRow" type="HBoxContainer" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=1444284552]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="MasterSlider" type="HSlider" parent="Tabs/AudioTab/AudioContent/AudioGrid/MasterRow" unique_id=680014565]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MasterValue" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid/MasterRow" unique_id=774376155]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.55, 0.16, 1)
+theme_override_font_sizes/font_size = 15
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=1320340325]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Музыка"
+vertical_alignment = 1
+
+[node name="MusicRow" type="HBoxContainer" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=290013917]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="MusicSlider" type="HSlider" parent="Tabs/AudioTab/AudioContent/AudioGrid/MusicRow" unique_id=1497172806]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="MusicValue" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid/MusicRow" unique_id=1115831306]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.55, 0.16, 1)
+theme_override_font_sizes/font_size = 15
+text = "80%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EffectsLabel" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=845381058]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Эффекты"
+vertical_alignment = 1
+
+[node name="EffectsRow" type="HBoxContainer" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=489410837]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="EffectsSlider" type="HSlider" parent="Tabs/AudioTab/AudioContent/AudioGrid/EffectsRow" unique_id=1626931271]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="EffectsValue" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid/EffectsRow" unique_id=1724344122]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.55, 0.16, 1)
+theme_override_font_sizes/font_size = 15
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AmbienceLabel" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=260347669]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Атмосфера"
+vertical_alignment = 1
+
+[node name="AmbienceRow" type="HBoxContainer" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=809827780]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="AmbienceSlider" type="HSlider" parent="Tabs/AudioTab/AudioContent/AudioGrid/AmbienceRow" unique_id=109685645]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.9
+
+[node name="AmbienceValue" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid/AmbienceRow" unique_id=611083688]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.55, 0.16, 1)
+theme_override_font_sizes/font_size = 15
+text = "90%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VideoTab" type="MarginContainer" parent="Tabs" unique_id=2139208929]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+metadata/_tab_index = 1
+
+[node name="VideoContent" type="VBoxContainer" parent="Tabs/VideoTab" unique_id=1533206952]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VideoGrid" type="GridContainer" parent="Tabs/VideoTab/VideoContent" unique_id=2035570270]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="FrameRateLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=2073602068]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Частота кадров"
+vertical_alignment = 1
+
+[node name="FrameRateOption" type="OptionButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1759960242]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VSyncLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=919271049]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Вертикальная синхронизация"
+vertical_alignment = 1
+
+[node name="VSyncCheck" type="CheckButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1938231730]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="FullscreenLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=523743316]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "Полноэкранный режим"
+vertical_alignment = 1
+
+[node name="FullscreenCheck" type="CheckButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1767803038]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="FpsLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1753394253]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.6, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "Текущая частота"
+vertical_alignment = 1
+
+[node name="FpsValue" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1259037156]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.85, 0.55, 0.16, 1)
+theme_override_font_sizes/font_size = 15
+text = "0 FPS"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="." unique_id=1526139450]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "НАЗАД  ·  ESC"
+
+[node name="SaveTimer" type="Timer" parent="." unique_id=1226070290]
+unique_name_in_owner = true
+wait_time = 0.6
+one_shot = true
+
+[node name="FpsTimer" type="Timer" parent="." unique_id=400322454]
+wait_time = 0.4
+autostart = true
+
+[connection signal="value_changed" from="Tabs/AudioTab/AudioContent/AudioGrid/MasterRow/MasterSlider" to="." method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="Tabs/AudioTab/AudioContent/AudioGrid/MusicRow/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="Tabs/AudioTab/AudioContent/AudioGrid/EffectsRow/EffectsSlider" to="." method="_on_effects_slider_value_changed"]
+[connection signal="value_changed" from="Tabs/AudioTab/AudioContent/AudioGrid/AmbienceRow/AmbienceSlider" to="." method="_on_ambience_slider_value_changed"]
+[connection signal="item_selected" from="Tabs/VideoTab/VideoContent/VideoGrid/FrameRateOption" to="." method="_on_frame_rate_selected"]
+[connection signal="toggled" from="Tabs/VideoTab/VideoContent/VideoGrid/VSyncCheck" to="." method="_on_vsync_toggled"]
+[connection signal="toggled" from="Tabs/VideoTab/VideoContent/VideoGrid/FullscreenCheck" to="." method="_on_fullscreen_toggled"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_pressed"]
+[connection signal="timeout" from="SaveTimer" to="." method="_on_save_timer_timeout"]
+[connection signal="timeout" from="FpsTimer" to="." method="_on_fps_timer_timeout"]

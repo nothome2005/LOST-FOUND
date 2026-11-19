@@ -1,18 +1,101 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene format=3 uid="uid://b6le02iycdnf2"]
 
-[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_script"]
-[ext_resource type="Theme" path="res://resources/ui/hud_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/pointer.svg" id="3_pointer"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/zipper.svg" id="4_zipper"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/latch.svg" id="5_latch"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/dial.svg" id="6_dial"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/lid.svg" id="7_lid"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/zipper_held.svg" id="8_zipper_held"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/lid_held.svg" id="9_lid_held"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/dial_held.svg" id="10_dial_held"]
-[ext_resource type="Texture2D" path="res://assets/textures/cursors/latch_held.svg" id="11_latch_held"]
+[ext_resource type="Script" uid="uid://r5bi0ut5v6vp" path="res://scenes/ui/hud.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://bx47gaxngsx66" path="res://resources/ui/hud_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://bylf7jfleef80" path="res://assets/textures/cursors/pointer.svg" id="3_pointer"]
+[ext_resource type="Texture2D" uid="uid://1o7qkcyn51kl" path="res://assets/textures/cursors/zipper.svg" id="4_zipper"]
+[ext_resource type="Texture2D" uid="uid://c2lvlocafc0em" path="res://assets/textures/cursors/latch.svg" id="5_latch"]
+[ext_resource type="Texture2D" uid="uid://bkbwtj82m4a8d" path="res://assets/textures/cursors/dial.svg" id="6_dial"]
+[ext_resource type="Texture2D" uid="uid://g78c1cn52v5c" path="res://assets/textures/cursors/lid.svg" id="7_lid"]
+[ext_resource type="Texture2D" uid="uid://doeywfckijcda" path="res://assets/textures/cursors/zipper_held.svg" id="8_zipper_held"]
+[ext_resource type="Texture2D" uid="uid://bvq1ihi8t5o1w" path="res://assets/textures/cursors/lid_held.svg" id="9_lid_held"]
+[ext_resource type="Texture2D" uid="uid://3x4msxaq5yas" path="res://assets/textures/cursors/dial_held.svg" id="10_dial_held"]
+[ext_resource type="Texture2D" uid="uid://caeuey4i8kyr2" path="res://assets/textures/cursors/latch_held.svg" id="11_latch_held"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="12_settings"]
+[ext_resource type="Material" path="res://resources/ui/pause_blur.tres" id="13_blur"]
+[ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="14_folder_theme"]
+[ext_resource type="Texture2D" uid="uid://ifnxwe8s4mm0" path="res://assets/textures/ui/paperclip.svg" id="15_paperclip"]
+[ext_resource type="Texture2D" uid="uid://blexwa7i33yqk" path="res://assets/textures/ui/stamp_seal.png" id="16_stamp"]
+[ext_resource type="Texture2D" uid="uid://fmi13vaygo18" path="res://assets/textures/ui/dark_cardboard_albedo.png" id="17_cardboard"]
+[ext_resource type="Texture2D" uid="uid://bou4vq2mx4f3l" path="res://assets/textures/ui/dark_paper_albedo.png" id="18_paper"]
+[ext_resource type="Texture2D" uid="uid://cmotfno5s5i0j" path="res://assets/textures/ui/stamp_pause.png" id="19_pause_stamp"]
+[ext_resource type="Texture2D" uid="uid://woc2i3cx840m" path="res://assets/textures/ui/coffee_ring.png" id="20_coffee"]
+[ext_resource type="Texture2D" uid="uid://1cdsb6dtg4vr" path="res://assets/textures/ui/paper_rules.png" id="21_rules"]
+[ext_resource type="Texture2D" uid="uid://ba4flbv15ft7o" path="res://assets/textures/ui/punch_hole.svg" id="22_hole"]
+[ext_resource type="Texture2D" uid="uid://cugk568wxyrg1" path="res://assets/textures/ui/barcode.svg" id="23_barcode"]
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="24_mono_bold"]
 
-[node name="HUD" type="CanvasLayer"]
+[sub_resource type="StyleBoxFlat" id="FolderTabStyle"]
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 6.0
+bg_color = Color(0.16, 0.12, 0.075, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.3, 0.22, 0.13, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="FolderSpineStyle"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 2
+border_color = Color(0.3, 0.22, 0.13, 1)
+
+[sub_resource type="StyleBoxFlat" id="FolderBodyStyle"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.13, 0.095, 0.06, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.22, 0.13, 1)
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.008, 0.006, 0.004, 0.8)
+shadow_size = 36
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StackSheetStyle"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.26, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="PaperSheetStyle"]
+content_margin_left = 56.0
+content_margin_top = 26.0
+content_margin_right = 32.0
+content_margin_bottom = 26.0
+bg_color = Color(0.24, 0.2, 0.14, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.26, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[node name="HUD" type="CanvasLayer" unique_id=2129769253]
 process_mode = 3
 script = ExtResource("1_script")
 inspection_cursors = Dictionary[StringName, Texture2D]({
@@ -27,7 +110,7 @@ inspection_cursors = Dictionary[StringName, Texture2D]({
 &"zipper_held": ExtResource("8_zipper_held")
 })
 
-[node name="Layout" type="MarginContainer" parent="."]
+[node name="Layout" type="MarginContainer" parent="." unique_id=383049314]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -40,43 +123,43 @@ theme_override_constants/margin_top = 28
 theme_override_constants/margin_right = 36
 theme_override_constants/margin_bottom = 28
 
-[node name="Rows" type="VBoxContainer" parent="Layout"]
+[node name="Rows" type="VBoxContainer" parent="Layout" unique_id=1954948948]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Header" type="HBoxContainer" parent="Layout/Rows"]
+[node name="Header" type="HBoxContainer" parent="Layout/Rows" unique_id=676118757]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Brand" type="VBoxContainer" parent="Layout/Rows/Header"]
+[node name="Brand" type="VBoxContainer" parent="Layout/Rows/Header" unique_id=1249469527]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="Title" type="Label" parent="Layout/Rows/Header/Brand"]
+[node name="Title" type="Label" parent="Layout/Rows/Header/Brand" unique_id=2102680835]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "LOST & FOUND"
 
-[node name="Subtitle" type="Label" parent="Layout/Rows/Header/Brand"]
+[node name="Subtitle" type="Label" parent="Layout/Rows/Header/Brand" unique_id=1254883614]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.75, 0.48, 1)
 theme_override_font_sizes/font_size = 13
 text = "СЛУЖБА ПОТЕРЯННОГО БАГАЖА"
 
-[node name="Terminal" type="VBoxContainer" parent="Layout/Rows/Header"]
+[node name="Terminal" type="VBoxContainer" parent="Layout/Rows/Header" unique_id=1462724131]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 5
 
-[node name="TerminalName" type="Label" parent="Layout/Rows/Header/Terminal"]
+[node name="TerminalName" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=134683241]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "ТЕРМИНАЛ 04  /  УТРЕННЯЯ СМЕНА"
 horizontal_alignment = 2
 
-[node name="CarryStatus" type="Label" parent="Layout/Rows/Header/Terminal"]
+[node name="CarryStatus" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=1280041058]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.83, 0.79, 1)
@@ -84,30 +167,30 @@ theme_override_font_sizes/font_size = 12
 text = "РУКИ СВОБОДНЫ"
 horizontal_alignment = 2
 
-[node name="Space" type="Control" parent="Layout/Rows"]
+[node name="Space" type="Control" parent="Layout/Rows" unique_id=563886048]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="ContextPanel" type="PanelContainer" parent="Layout/Rows"]
+[node name="ContextPanel" type="PanelContainer" parent="Layout/Rows" unique_id=1511144487]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 
-[node name="Context" type="VBoxContainer" parent="Layout/Rows/ContextPanel"]
+[node name="Context" type="VBoxContainer" parent="Layout/Rows/ContextPanel" unique_id=1673873686]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 5
 
-[node name="ItemName" type="Label" parent="Layout/Rows/ContextPanel/Context"]
+[node name="ItemName" type="Label" parent="Layout/Rows/ContextPanel/Context" unique_id=1966917191]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Чемодан"
 horizontal_alignment = 1
 
-[node name="Action" type="Label" parent="Layout/Rows/ContextPanel/Context"]
+[node name="Action" type="Label" parent="Layout/Rows/ContextPanel/Context" unique_id=1311356455]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
@@ -115,28 +198,28 @@ theme_override_font_sizes/font_size = 15
 text = "E  ·  Взять"
 horizontal_alignment = 1
 
-[node name="Footer" type="HBoxContainer" parent="Layout/Rows"]
+[node name="Footer" type="HBoxContainer" parent="Layout/Rows" unique_id=127903476]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Goal" type="VBoxContainer" parent="Layout/Rows/Footer"]
+[node name="Goal" type="VBoxContainer" parent="Layout/Rows/Footer" unique_id=622802029]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="GoalTitle" type="Label" parent="Layout/Rows/Footer/Goal"]
+[node name="GoalTitle" type="Label" parent="Layout/Rows/Footer/Goal" unique_id=1715290443]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "У каждой вещи — своя история."
 
-[node name="GoalHint" type="Label" parent="Layout/Rows/Footer/Goal"]
+[node name="GoalHint" type="Label" parent="Layout/Rows/Footer/Goal" unique_id=1781691117]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.81, 0.78, 1)
 theme_override_font_sizes/font_size = 13
 text = "Отнесите багаж на верстак и откройте замок."
 
-[node name="Controls" type="Label" parent="Layout/Rows/Footer"]
+[node name="Controls" type="Label" parent="Layout/Rows/Footer" unique_id=809507405]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_colors/font_color = Color(0.81, 0.85, 0.81, 1)
@@ -144,18 +227,18 @@ theme_override_font_sizes/font_size = 13
 text = "WASD  ходьба    SHIFT  быстрее    E  взять / поставить    ЛКМ  замок    ESC  пауза"
 horizontal_alignment = 2
 
-[node name="FocusTag" type="PanelContainer" parent="."]
+[node name="FocusTag" type="PanelContainer" parent="." unique_id=2137038807]
 unique_name_in_owner = true
 visible = false
 mouse_filter = 2
 theme = ExtResource("2_theme")
 
-[node name="Content" type="VBoxContainer" parent="FocusTag"]
+[node name="Content" type="VBoxContainer" parent="FocusTag" unique_id=713716777]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="FocusName" type="Label" parent="FocusTag/Content"]
+[node name="FocusName" type="Label" parent="FocusTag/Content" unique_id=489434346]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.84, 0.8, 1)
@@ -163,7 +246,7 @@ theme_override_font_sizes/font_size = 12
 text = "Чемодан"
 horizontal_alignment = 1
 
-[node name="FocusAction" type="Label" parent="FocusTag/Content"]
+[node name="FocusAction" type="Label" parent="FocusTag/Content" unique_id=22309827]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
@@ -171,7 +254,7 @@ theme_override_font_sizes/font_size = 15
 text = "E · Взять"
 horizontal_alignment = 1
 
-[node name="CrosshairCenter" type="CenterContainer" parent="."]
+[node name="CrosshairCenter" type="CenterContainer" parent="." unique_id=850162336]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -180,24 +263,25 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_theme")
 
-[node name="Crosshair" type="Label" parent="CrosshairCenter"]
+[node name="Crosshair" type="Label" parent="CrosshairCenter" unique_id=2112135173]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "·"
 
-[node name="PauseOverlay" type="ColorRect" parent="."]
+[node name="PauseOverlay" type="ColorRect" parent="." unique_id=1785509152]
 unique_name_in_owner = true
 visible = false
+material = ExtResource("13_blur")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.035, 0.04, 0.78)
-theme = ExtResource("2_theme")
+theme = ExtResource("14_folder_theme")
+color = Color(0.04, 0.05, 0.06, 0.85)
 
-[node name="Center" type="CenterContainer" parent="PauseOverlay"]
+[node name="Center" type="CenterContainer" parent="PauseOverlay" unique_id=1993498549]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -205,41 +289,310 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="PauseOverlay/Center"]
-custom_minimum_size = Vector2(400, 0)
+[node name="FolderWrapper" type="VBoxContainer" parent="PauseOverlay/Center" unique_id=1030976650]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(740, 0)
 layout_mode = 2
+theme_override_constants/separation = 0
 
-[node name="Content" type="VBoxContainer" parent="PauseOverlay/Center/Panel"]
+[node name="TabRow" type="HBoxContainer" parent="PauseOverlay/Center/FolderWrapper" unique_id=545101561]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 0
 
-[node name="Title" type="Label" parent="PauseOverlay/Center/Panel/Content"]
+[node name="FolderTab" type="PanelContainer" parent="PauseOverlay/Center/FolderWrapper/TabRow" unique_id=2042761352]
+custom_minimum_size = Vector2(280, 36)
 layout_mode = 2
+theme_override_styles/panel = SubResource("FolderTabStyle")
+
+[node name="TabCardboard" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/TabRow/FolderTab" unique_id=1138098320]
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("17_cardboard")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TabTitle" type="Label" parent="PauseOverlay/Center/FolderWrapper/TabRow/FolderTab" unique_id=1132514380]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.5, 0.14, 1)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 13
+text = "ДЕЛО № 04 // УЧЁТ БАГАЖА"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TabSpine" type="PanelContainer" parent="PauseOverlay/Center/FolderWrapper/TabRow" unique_id=599801554]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("FolderSpineStyle")
+
+[node name="SpineRow" type="HBoxContainer" parent="PauseOverlay/Center/FolderWrapper/TabRow/TabSpine" unique_id=766208991]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SpineBarcode" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/TabRow/TabSpine/SpineRow" unique_id=1174724719]
+modulate = Color(1, 1, 1, 0.45)
+custom_minimum_size = Vector2(90, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("23_barcode")
+expand_mode = 1
+
+[node name="SpineSpacer" type="Control" parent="PauseOverlay/Center/FolderWrapper/TabRow/TabSpine/SpineRow" unique_id=1980705500]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SpineSerial" type="Label" parent="PauseOverlay/Center/FolderWrapper/TabRow/TabSpine/SpineRow" unique_id=411476312]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.55, 0.42, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "ИНВ. № 04-812  //  ХРАНИТЬ ПОСТОЯННО"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FolderBody" type="PanelContainer" parent="PauseOverlay/Center/FolderWrapper" unique_id=892658020]
+layout_mode = 2
+theme_override_styles/panel = SubResource("FolderBodyStyle")
+
+[node name="CardboardTexture" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody" unique_id=2136867694]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("17_cardboard")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StackSheet" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody" unique_id=482062514]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="StackPanel" type="PanelContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/StackSheet" unique_id=1028638106]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StackSheetStyle")
+
+[node name="PaperMargin" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody" unique_id=317054950]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="PaperSheet" type="PanelContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin" unique_id=1816306207]
+layout_mode = 2
+theme_override_styles/panel = SubResource("PaperSheetStyle")
+
+[node name="PaperTexture" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=1679358715]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("18_paper")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="RulesTexture" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=503161056]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("21_rules")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="MarginLineWrap" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=1333027262]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 46
+
+[node name="MarginLine" type="ColorRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/MarginLineWrap" unique_id=519299582]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0.44, 0.06, 0.03, 0.3)
+
+[node name="HolesWrap" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=7296166]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+
+[node name="Holes" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/HolesWrap" unique_id=867280223]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HoleTopWrap" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/HolesWrap/Holes" unique_id=544685114]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 84
+
+[node name="HoleTop" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/HolesWrap/Holes/HoleTopWrap" unique_id=1532677347]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("22_hole")
+expand_mode = 1
+
+[node name="HoleSpacer" type="Control" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/HolesWrap/Holes" unique_id=1897161921]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="HoleBottomWrap" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/HolesWrap/Holes" unique_id=498198165]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/margin_bottom = 84
+
+[node name="HoleBottom" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/HolesWrap/Holes/HoleBottomWrap" unique_id=705594651]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("22_hole")
+expand_mode = 1
+
+[node name="CoffeeWrap" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=685289927]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_bottom = 16
+
+[node name="CoffeeRing" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/CoffeeWrap" unique_id=1464255358]
+modulate = Color(1, 1, 1, 0.5)
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("20_coffee")
+expand_mode = 1
+
+[node name="SealWrap" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=277466862]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 20
+
+[node name="StampSeal" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/SealWrap" unique_id=702713190]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.55)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("16_stamp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Content" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=14080703]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PausePage" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=239017510]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage" unique_id=320062068]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="DossierSub" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Header" unique_id=1004558778]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.5, 0.14, 1)
+theme_override_font_sizes/font_size = 12
+text = "СЛУЖБА ПОТЕРЯННОГО БАГАЖА · ТЕРМИНАЛ 04"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Header" unique_id=1095207587]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.73, 0.55, 1)
+theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 30
 text = "Небольшой перерыв"
 horizontal_alignment = 1
 
-[node name="Description" type="Label" parent="PauseOverlay/Center/Panel/Content"]
+[node name="Description" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Header" unique_id=1994323472]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.82, 0.79, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.68, 0.6, 0.45, 1)
+theme_override_font_sizes/font_size = 14
 text = "Багаж никуда не торопится."
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/Panel/Content"]
+[node name="Actions" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage" unique_id=1730717242]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions" unique_id=77962025]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 50)
 layout_mode = 2
-text = "Продолжить"
+text = "ПРОДОЛЖИТЬ"
 
-[node name="QuitButton" type="Button" parent="PauseOverlay/Center/Panel/Content"]
+[node name="SettingsButton" type="Button" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions" unique_id=710282134]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 50)
 layout_mode = 2
-text = "Выйти из игры"
+text = "НАСТРОЙКИ"
 
-[node name="PrototypeNote" type="Label" parent="PauseOverlay/Center/Panel/Content"]
+[node name="QuitButton" type="Button" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions" unique_id=1962903241]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "MVP  ·  Свободная игра без сохранения прогресса"
-horizontal_alignment = 1
+text = "ВЫЙТИ ИЗ ИГРЫ"
 
-[connection signal="pressed" from="PauseOverlay/Center/Panel/Content/ResumeButton" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="PauseOverlay/Center/Panel/Content/QuitButton" to="." method="_on_quit_pressed"]
+[node name="FooterRow" type="HBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage" unique_id=1835507695]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="FormNote" type="Label" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/FooterRow" unique_id=207456502]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.68, 0.6, 0.45, 1)
+theme_override_font_sizes/font_size = 11
+text = "ФОРМА 04-П  ·  MVP  ·  БЕЗ СОХРАНЕНИЯ ПРОГРЕССА"
+
+[node name="PauseStamp" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/FooterRow" unique_id=1279392310]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+custom_minimum_size = Vector2(200, 68)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("19_pause_stamp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SettingsMenu" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=2035281209 instance=ExtResource("12_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PaperclipContainer" type="MarginContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody" unique_id=195397891]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_right = 0
+
+[node name="Paperclip" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperclipContainer" unique_id=226785069]
+custom_minimum_size = Vector2(30, 62)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("15_paperclip")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="closed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/SettingsMenu" to="." method="_on_settings_closed"]

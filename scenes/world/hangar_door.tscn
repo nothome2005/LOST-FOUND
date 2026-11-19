@@ -1,9 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://dq0w4m8x2v7te"]
+[gd_scene format=3 uid="uid://dq0w4m8x2v7te"]
 
 [ext_resource type="PackedScene" uid="uid://l7k3jb6tu51e" path="res://assets/3d/environment/hangar_door/hangar_door.glb" id="1_model"]
-[ext_resource type="Script" path="res://scenes/world/hangar_door.gd" id="2_script"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/door_hinges.tres" id="3_hinges"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/door_closes.tres" id="4_closes"]
+[ext_resource type="Script" uid="uid://foj3d6oro2yr" path="res://scenes/world/hangar_door.gd" id="2_script"]
+[ext_resource type="AudioStream" path="res://resources/audio/door_hinges.tres" id="3_hinges"]
+[ext_resource type="AudioStream" path="res://resources/audio/door_closes.tres" id="4_closes"]
 
 [sub_resource type="BoxShape3D" id="Box_jamb"]
 size = Vector3(0.09, 2.2, 0.23)
@@ -23,31 +23,15 @@ size = Vector3(2.1, 0.3, 1.92)
 [sub_resource type="BoxShape3D" id="Box_rail_side"]
 size = Vector3(0.06, 1.05, 1.92)
 
-[sub_resource type="Animation" id="Animation_open"]
-resource_name = "open"
-length = 1.25
-tracks/0/type = "value"
-tracks/0/path = NodePath("LeafCollision:rotation")
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.45, 0.78, 1.05, 1.25),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.0698132, 0), Vector3(0, -0.4363323, 0), Vector3(0, -1.134464, 0), Vector3(0, -1.6057029, 0), Vector3(0, -1.7453293, 0)]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Model/HangarDoor/DoorLeaf:rotation")
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.45, 0.78, 1.05, 1.25),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.0698132, 0), Vector3(0, -0.4363323, 0), Vector3(0, -1.134464, 0), Vector3(0, -1.6057029, 0), Vector3(0, -1.7453293, 0)]
-}
-
 [sub_resource type="Animation" id="Animation_close"]
 resource_name = "close"
 length = 0.88
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("LeafCollision:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.12, 0.4, 0.7, 0.88),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
@@ -55,7 +39,11 @@ tracks/0/keys = {
 "values": [Vector3(0, -1.7453293, 0), Vector3(0, -1.5707963, 0), Vector3(0, -0.9599311, 0), Vector3(0, -0.2094395, 0), Vector3(0, 0, 0)]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Model/HangarDoor/DoorLeaf:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.12, 0.4, 0.7, 0.88),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
@@ -63,62 +51,93 @@ tracks/1/keys = {
 "values": [Vector3(0, -1.7453293, 0), Vector3(0, -1.5707963, 0), Vector3(0, -0.9599311, 0), Vector3(0, -0.2094395, 0), Vector3(0, 0, 0)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_door"]
-_data = {&"close": SubResource("Animation_close"), &"open": SubResource("Animation_open")}
+[sub_resource type="Animation" id="Animation_open"]
+resource_name = "open"
+length = 1.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeafCollision:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.45, 0.78, 1.05, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.0698132, 0), Vector3(0, -0.4363323, 0), Vector3(0, -1.134464, 0), Vector3(0, -1.6057029, 0), Vector3(0, -1.7453293, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/HangarDoor/DoorLeaf:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.45, 0.78, 1.05, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.0698132, 0), Vector3(0, -0.4363323, 0), Vector3(0, -1.134464, 0), Vector3(0, -1.6057029, 0), Vector3(0, -1.7453293, 0)]
+}
 
-[node name="HangarDoor" type="Node3D" node_paths=PackedStringArray("hinge_audio", "close_audio") groups=["door"]]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_door"]
+_data = {
+&"close": SubResource("Animation_close"),
+&"open": SubResource("Animation_open")
+}
+
+[node name="HangarDoor" type="Node3D" unique_id=1599175228 node_paths=PackedStringArray("hinge_audio", "close_audio") groups=["door"]]
 script = ExtResource("2_script")
 hinge_audio = NodePath("HingeAudio")
 close_audio = NodePath("CloseAudio")
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
+[node name="Model" parent="." unique_id=1695368191 instance=ExtResource("1_model")]
 
-[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" index="0"]
+[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1754828779) index="0" unique_id=105419980]
 gi_mode = 0
 
-[node name="FrameCollision" type="StaticBody3D" parent="."]
+[node name="FrameCollision" type="StaticBody3D" parent="." unique_id=1027552009]
 collision_mask = 0
 
-[node name="LeftJamb" type="CollisionShape3D" parent="FrameCollision"]
+[node name="LeftJamb" type="CollisionShape3D" parent="FrameCollision" unique_id=974895637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.575, 1.1, -0.015)
 shape = SubResource("Box_jamb")
 
-[node name="RightJamb" type="CollisionShape3D" parent="FrameCollision"]
+[node name="RightJamb" type="CollisionShape3D" parent="FrameCollision" unique_id=1339990672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575, 1.1, -0.015)
 shape = SubResource("Box_jamb")
 
-[node name="Header" type="CollisionShape3D" parent="FrameCollision"]
+[node name="Header" type="CollisionShape3D" parent="FrameCollision" unique_id=1533473749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.205, -0.015)
 shape = SubResource("Box_header")
 
-[node name="Threshold" type="CollisionShape3D" parent="FrameCollision"]
+[node name="Threshold" type="CollisionShape3D" parent="FrameCollision" unique_id=1676508508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.015)
 shape = SubResource("Box_threshold")
 
-[node name="LeafCollision" type="AnimatableBody3D" parent="." groups=["door_leaf"]]
+[node name="LeafCollision" type="AnimatableBody3D" parent="." unique_id=2077506248 groups=["door_leaf"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0, 0)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LeafCollision"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeafCollision" unique_id=398909841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 1.1, -0.015)
 shape = SubResource("Box_leaf")
 
-[node name="SiteCollision" type="StaticBody3D" parent="."]
+[node name="SiteCollision" type="StaticBody3D" parent="." unique_id=1664321346]
 collision_mask = 0
 
-[node name="Stoop" type="CollisionShape3D" parent="SiteCollision"]
+[node name="Stoop" type="CollisionShape3D" parent="SiteCollision" unique_id=792725065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.94)
 shape = SubResource("Box_stoop")
 
-[node name="RailLeft" type="CollisionShape3D" parent="SiteCollision"]
+[node name="RailLeft" type="CollisionShape3D" parent="SiteCollision" unique_id=190844818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99, 0.525, 0.96)
 shape = SubResource("Box_rail_side")
 
-[node name="RailRight" type="CollisionShape3D" parent="SiteCollision"]
+[node name="RailRight" type="CollisionShape3D" parent="SiteCollision" unique_id=1026958434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 0.525, 0.96)
 shape = SubResource("Box_rail_side")
 
-[node name="ExteriorLight" type="OmniLight3D" parent="."]
+[node name="ExteriorLight" type="OmniLight3D" parent="." unique_id=1823811631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46, 0.36)
 light_color = Color(1, 0.86, 0.66, 1)
 light_energy = 1.35
@@ -129,25 +148,25 @@ light_specular = 0.4
 omni_range = 4.5
 omni_attenuation = 1.1
 
-[node name="HingeAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="HingeAudio" type="AudioStreamPlayer3D" parent="." unique_id=499775732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 stream = ExtResource("3_hinges")
 volume_db = -9.0
 unit_size = 1.2
 max_distance = 14.0
-attenuation = 1.4
+bus = &"SFX"
 
-[node name="CloseAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="CloseAudio" type="AudioStreamPlayer3D" parent="." unique_id=346789877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 stream = ExtResource("4_closes")
 volume_db = -5.0
 unit_size = 1.5
 max_distance = 18.0
-attenuation = 1.3
+bus = &"SFX"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=143578920]
 unique_name_in_owner = true
-libraries = {&"": SubResource("AnimationLibrary_door")}
+libraries/ = SubResource("AnimationLibrary_door")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
 

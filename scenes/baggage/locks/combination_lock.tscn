@@ -1,65 +1,65 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dgcd66eplg184"]
 
-[ext_resource type="PackedScene" path="res://assets/3d/locks/combination_lock/combination_lock.glb" id="1_model"]
-[ext_resource type="Script" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/lock_dials.tres" id="3_dials"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/lock_unlocks.tres" id="4_unlocks"]
+[ext_resource type="PackedScene" uid="uid://b54tbg3gkbpgx" path="res://assets/3d/locks/combination_lock/combination_lock.glb" id="1_model"]
+[ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
+[ext_resource type="AudioStream" path="res://resources/audio/lock_dials.tres" id="3_dials"]
+[ext_resource type="AudioStream" path="res://resources/audio/lock_unlocks.tres" id="4_unlocks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.032, 0.033, 0.034)
 
-[node name="CombinationLock" type="Node3D" node_paths=PackedStringArray("targets", "dials", "dial_audio", "unlock_audio")]
+[node name="CombinationLock" type="Node3D" unique_id=1660470059 node_paths=PackedStringArray("targets", "dials", "dial_audio", "unlock_audio")]
 script = ExtResource("2_lock")
 display_name = "Кодовый замок"
-targets = Array[NodePath]([NodePath("Dial01Area"), NodePath("Dial02Area"), NodePath("Dial03Area")])
+targets = [NodePath("Dial01Area"), NodePath("Dial02Area"), NodePath("Dial03Area")]
 interaction_layer = 8
-dials = Array[NodePath]([NodePath("Model/CombinationLock/Dial01"), NodePath("Model/CombinationLock/Dial02"), NodePath("Model/CombinationLock/Dial03")])
+dials = [NodePath("Model/CombinationLock/Dial01"), NodePath("Model/CombinationLock/Dial02"), NodePath("Model/CombinationLock/Dial03")]
 combination = Vector3i(1, 2, 3)
 dial_audio = NodePath("DialAudio")
 unlock_audio = NodePath("UnlockAudio")
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
+[node name="Model" parent="." unique_id=1789575955 instance=ExtResource("1_model")]
 
-[node name="Dial01Area" type="Area3D" parent="."]
-position = Vector3(0.033, 0.024, -0.047)
+[node name="Dial01Area" type="Area3D" parent="." unique_id=863635743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.033, 0.024, -0.047)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial01Area"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial01Area" unique_id=844854321]
 shape = SubResource("BoxShape3D_pick")
 
-[node name="Dial02Area" type="Area3D" parent="."]
-position = Vector3(0, 0.024, -0.047)
+[node name="Dial02Area" type="Area3D" parent="." unique_id=241235861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, -0.047)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial02Area"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial02Area" unique_id=1788055166]
 shape = SubResource("BoxShape3D_pick")
 
-[node name="Dial03Area" type="Area3D" parent="."]
-position = Vector3(-0.033, 0.024, -0.047)
+[node name="Dial03Area" type="Area3D" parent="." unique_id=493882624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.033, 0.024, -0.047)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial03Area"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dial03Area" unique_id=1661093795]
 shape = SubResource("BoxShape3D_pick")
 
-[node name="DialAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="DialAudio" type="AudioStreamPlayer3D" parent="." unique_id=1465996087]
 stream = ExtResource("3_dials")
-volume_db = -10.0
-unit_size = 0.3
-max_distance = 5.0
-attenuation = 1.6
+volume_db = -2.0
+unit_size = 1.0
+max_distance = 8.0
+bus = &"SFX"
 
-[node name="UnlockAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="UnlockAudio" type="AudioStreamPlayer3D" parent="." unique_id=1069810926]
 stream = ExtResource("4_unlocks")
-volume_db = -7.0
-unit_size = 0.5
-max_distance = 6.0
-attenuation = 1.4
+volume_db = -3.0
+unit_size = 1.0
+max_distance = 8.0
+bus = &"SFX"

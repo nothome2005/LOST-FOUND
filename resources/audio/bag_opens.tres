@@ -1,4 +1,4 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=5 format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cyujvunkbhwe6"]
 
 [ext_resource type="AudioStream" uid="uid://cjpea54fp1oqj" path="res://assets/audio/bag_open_1.wav" id="1_first"]
 [ext_resource type="AudioStream" uid="uid://8xe34d8n75p1" path="res://assets/audio/bag_open_2.wav" id="2_second"]
@@ -6,7 +6,6 @@
 [ext_resource type="AudioStream" uid="uid://dyxcy44yrwc5t" path="res://assets/audio/bag_open_4.wav" id="4_fourth"]
 
 [resource]
-playback_mode = 0
 random_pitch = 1.05
 random_volume_offset_db = 1.0
 streams_count = 4
