@@ -1,8 +1,9 @@
+openxr = "no"  # OpenXR Virtual and Augmented Reality runtime support.
 # custom.py for Godot 4.x SCons build
 # Optimized size, speed, and disabled unused modules/features
 
 # Target configurations
-optimize = "size"  # Optimize for size (use "speed" for absolute performance, but "size" reduces binary size dramatically)
+optimize = "speed"  # Optimize for size (use "speed" for absolute performance, but "size" reduces binary size dramatically)
 debug_symbols = "no"
 lto = "full"  # Link-time optimization (highly recommended)
 production = "yes"  # Enable production optimizations
@@ -39,7 +40,7 @@ module_squish_enabled = "no"
 module_svg_enabled = "no"
 module_tga_enabled = "no"
 module_theora_enabled = "no"
-module_tinyexr_enabled = "no"
+module_tinyexr_enabled = "yes"
 module_upnp_enabled = "no"
 module_vhacd_enabled = "no"
 module_webrtc_enabled = "no"

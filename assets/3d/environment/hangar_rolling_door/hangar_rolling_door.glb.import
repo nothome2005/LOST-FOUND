@@ -45,12 +45,12 @@ _subresources={
 "door_paint": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_rolling_door.tres",
-"use_external/path": "res://resources/materials/world/hangar_rolling_door.tres"
+"use_external/path": "uid://6lwo1ug2vmnh"
 },
 "steel_dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel_graphite.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel_graphite.tres"
+"use_external/path": "uid://c62ktnecnsftx"
 }
 }
 }

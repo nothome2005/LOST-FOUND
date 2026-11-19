@@ -45,7 +45,7 @@ _subresources={
 "Machine cream": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/scanner_enamel.tres",
-"use_external/path": "res://resources/materials/world/scanner_enamel.tres"
+"use_external/path": "uid://cd0vtke6xvaks"
 }
 }
 }
