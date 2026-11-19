@@ -1,4 +1,4 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://by4txamwrvc52"]
 
 [ext_resource type="AudioStream" uid="uid://bgygtfi1lrnh1" path="res://assets/audio/door_close_1.wav" id="1_first"]
 [ext_resource type="AudioStream" uid="uid://bejndljtdj6lv" path="res://assets/audio/door_close_2.wav" id="2_second"]

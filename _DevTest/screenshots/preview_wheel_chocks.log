@@ -1,0 +1,8 @@
+00:00.938  blend            | Read blend: "G:\OWNProjects\Godot\4.8\lost&found\assets\3d\props\wheel_chocks\src\wheel_chocks.blend"
+G:\OWNProjects\Godot\4.8\lost&found\_DevTest\render_asset_preview.py:38: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:04.907  render           | Saved: 'C:\_DevTest\screenshots\preview_wheel_chocks.png'
+PREVIEW: _DevTest\screenshots\preview_wheel_chocks.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -30,6 +30,7 @@ func _run() -> void:
 	var camera: Camera3D = player.get_node("%Camera3D")
 	var interaction: RayCast3D = player.get_node("%Interaction")
 	var bag: RigidBody3D = world.get_node("Baggage/StarterCase")
+	var bench: StaticBody3D = world.get_node("Hangar").get_node("%Workbench")
 	_check(player.is_on_floor(), "Player spawns on a solid floor")
 	var start: Vector3 = player.position
 	Input.action_press("move_forward")
@@ -75,6 +76,8 @@ func _run() -> void:
 	interaction.call("interact")
 	await _frames(40)
 	_check(interaction.get("held_item") == null, "Luggage can be placed on the real workbench")
+	bag = bench.get("item") as RigidBody3D
+	_check(is_instance_valid(bag), "The workbench swaps the pile bag for the full interactive bag")
 	_check(bag.global_position.y > 0.85 and bag.global_position.y < 1.05, "Workbench supports the placed suitcase")
 	camera.look_at(bag.global_position + Vector3(0, 0.14, 0))
 	await _frames(5)

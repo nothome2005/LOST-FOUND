@@ -31,8 +31,6 @@
 [ext_resource type="PackedScene" uid="uid://c8h0gu1qvtlxc" path="res://assets/3d/equipment/toolbox/toolbox.glb" id="27_toolbox"]
 [ext_resource type="PackedScene" uid="uid://b54tbg3gkbpgx" path="res://assets/3d/locks/combination_lock/combination_lock.glb" id="28_lock"]
 [ext_resource type="PackedScene" uid="uid://biu0wfkx4y3yt" path="res://assets/3d/equipment/baggage_cart/baggage_cart.glb" id="29_cart"]
-[ext_resource type="PackedScene" uid="uid://cnq5c78627dmf" path="res://assets/3d/baggage/duck_bag/duck_bag.glb" id="30_duckglb"]
-[ext_resource type="PackedScene" uid="uid://c7uqb4abtscc0" path="res://assets/3d/baggage/metal_case/metal_case.glb" id="31_metalglb"]
 [ext_resource type="PackedScene" uid="uid://4cfgxsav5mtc" path="res://assets/3d/equipment/sorting_robot/sorting_robot.glb" id="32_robot"]
 [ext_resource type="PackedScene" uid="uid://cmn03moh0t1g6" path="res://assets/3d/archive/archive_cage/archive_cage.glb" id="33_cage"]
 [ext_resource type="PackedScene" uid="uid://tnt8ei27jo2d" path="res://assets/3d/environment/hangar_gable/hangar_gable.glb" id="34_gable"]
@@ -40,7 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://dyj2iikc0fl1" path="res://assets/3d/environment/wall_conduit/wall_conduit.glb" id="36_conduit"]
 [ext_resource type="PackedScene" uid="uid://dtbxq1fhslgi5" path="res://assets/3d/environment/electrical_panel/electrical_panel.glb" id="37_panel"]
 [ext_resource type="PackedScene" uid="uid://df6snvgvuil33" path="res://assets/3d/environment/fire_extinguisher/fire_extinguisher.glb" id="38_extinguisher"]
-[ext_resource type="PackedScene" path="res://scenes/world/wall_clock.tscn" id="39_clock"]
+[ext_resource type="PackedScene" uid="uid://dr5cqv2fkfq7n" path="res://scenes/world/wall_clock.tscn" id="39_clock"]
 [ext_resource type="PackedScene" uid="uid://7lrf7y4duf4n" path="res://assets/3d/environment/pendant_lamp/pendant_lamp.glb" id="40_pendant"]
 [ext_resource type="PackedScene" uid="uid://c2ty3ixkcm0ik" path="res://assets/3d/equipment/shelving_rack/shelving_rack.glb" id="41_rack"]
 [ext_resource type="PackedScene" uid="uid://bybv4nhkqw8nd" path="res://assets/3d/props/cardboard_box/cardboard_box.glb" id="42_box"]
@@ -621,12 +619,6 @@ transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.88, 1.
 transform = Transform3D(0.877583, 0, 0.479426, 0, 1, 0, -0.479426, 0, 0.877583, -3.35, 0, 4.9)
 
 [node name="Model" parent="Equipment/BaggageCart" unique_id=1207297633 instance=ExtResource("29_cart")]
-
-[node name="CartDuck" parent="Equipment/BaggageCart" unique_id=584267753 instance=ExtResource("30_duckglb")]
-transform = Transform3D(0.980067, 0, 0.198669, 0, 1, 0, -0.198669, 0, 0.980067, 0, 0.22, 0.215)
-
-[node name="CartMetal" parent="Equipment/BaggageCart" unique_id=1223484530 instance=ExtResource("31_metalglb")]
-transform = Transform3D(0.955336, 0, -0.29552, 0, 1, 0, 0.29552, 0, 0.955336, 0, 0.22, -0.215)
 
 [node name="SortingRobot" type="Node3D" parent="Equipment" unique_id=12552709]
 transform = Transform3D(0, 0, -1.75, 0, 1.75, 0, 1.75, 0, 0, -1.15, 0, -0.9)

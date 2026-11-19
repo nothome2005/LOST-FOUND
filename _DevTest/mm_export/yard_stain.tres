@@ -1,0 +1,9 @@
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://cl07jtuwch0vi"]
+
+[ext_resource type="Texture2D" uid="uid://d01dcfv20wcu6" path="res://_DevTest/mm_export/yard_stain_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://csjkde1awhtpq" path="res://_DevTest/mm_export/yard_stain_orm.png" id="2"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1")
+orm_texture = ExtResource("2")

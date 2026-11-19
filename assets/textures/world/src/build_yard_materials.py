@@ -48,7 +48,7 @@ class Graph:
             {"from": src, "from_port": sport, "to": dst, "to_port": dport}
         )
 
-    def material(self):
+    def material(self, transparent=False):
         self.node(
             "Material",
             "material",
@@ -57,7 +57,7 @@ class Graph:
                 "ao": 1,
                 "depth_scale": 0,
                 "emission_energy": 1,
-                "flags_transparent": False,
+                "flags_transparent": transparent,
                 "metallic": 1,
                 "normal": 1,
                 "roughness": 1,
@@ -207,6 +207,33 @@ def crack_field(g, name, seed, scale_x, scale_y, width, coverage):
     breakup = remap(g, name + "_break", fbm(g, name + "_noise", seed + 1, 9, 8, iterations=3),
                     0.28, 0.46)
     return math(g, name, OP_MUL, line, breakup, default_b=coverage)
+
+
+def radial_gradient(g, name, stops, repeat=1.0):
+    points = []
+    for pos, hex_value in stops:
+        c = color(hex_value)
+        points.append({"pos": pos, "a": 1, "r": c["r"], "g": c["g"], "b": c["b"]})
+    return g.node(
+        name, "radial_gradient",
+        {"gradient": {"interpolation": 1, "points": points, "type": "Gradient"},
+         "mirror": False, "repeat": repeat},
+    )
+
+
+def warp(g, name, src, height, amount):
+    node = g.node(name, "warp", {"amount": amount, "eps": 0.1, "mode": 0})
+    g.link(src, 0, node, 0)
+    g.link(height, 0, node, 1)
+    return node
+
+
+def blob_mask(g, name, seed, inner=0.45, outer=0.92, rough=0.28, lo=0.34, hi=0.6):
+    rad = radial_gradient(g, name + "_rad",
+                          [(0.0, "#ffffff"), (inner, "#ffffff"), (outer, "#000000")])
+    noise = fbm(g, name + "_warp", seed, 5, 5, iterations=4, persistence=0.6)
+    warped = warp(g, name + "_warped", rad, noise, rough)
+    return remap(g, name, warped, lo, hi)
 
 
 def build_apron():
@@ -396,9 +423,11 @@ def build_grass():
     tone = fbm(g, "tone", 302, 16, 16, iterations=4, persistence=0.55)
     blades = fbm(g, "blades", 303, 260, 70, iterations=3, persistence=0.5)
     dry = remap(g, "dry", fbm(g, "dry_src", 304, 2.4, 2.4, iterations=4, persistence=0.6),
-                0.40, 0.58, 0.0, 0.68)
+                0.46, 0.62, 0.0, 0.5)
     dirt = remap(g, "dirt", fbm(g, "dirt_src", 305, 3.4, 3.4, iterations=4, persistence=0.6),
                  0.62, 0.72, 0.0, 0.35)
+    lush = remap(g, "lush", fbm(g, "lush_src", 306, 3.0, 3.0, iterations=5, persistence=0.6),
+                 0.52, 0.66, 0.0, 0.55)
 
     tone_w = math(g, "tone_w", OP_MUL, tone, default_b=0.35)
     patch_w = math(g, "patch_w", OP_MUL, patch, default_b=0.4)
@@ -406,13 +435,17 @@ def build_grass():
     tone_norm = remap(g, "tone_norm", tone_sum, 0.3, 0.55)
 
     albedo = colorize(g, "albedo_base", [
-        (0.0, "#5e6a3b"),
-        (0.5, "#7e8445"),
-        (1.0, "#9c9a55"),
+        (0.0, "#4d6130"),
+        (0.5, "#6b7a3a"),
+        (1.0, "#8c944e"),
     ])
     g.link(tone_norm, 0, albedo, 0)
 
-    dry_col = colorize(g, "dry_col", [(0.0, "#a99a58"), (1.0, "#c2b06c")])
+    lush_col = colorize(g, "lush_col", [(0.0, "#4f6a35"), (1.0, "#5d7a3c")])
+    g.link(lush, 0, lush_col, 0)
+    albedo = blend(g, "albedo_lush", BLEND_NORMAL, albedo, lush_col, lush)
+
+    dry_col = colorize(g, "dry_col", [(0.0, "#9f9555"), (1.0, "#b3a765")])
     g.link(dry, 0, dry_col, 0)
     albedo = blend(g, "albedo_dry", BLEND_NORMAL, albedo, dry_col, dry)
 
@@ -420,9 +453,9 @@ def build_grass():
     g.link(dirt, 0, dirt_col, 0)
     albedo = blend(g, "albedo_dirt", BLEND_NORMAL, albedo, dirt_col, dirt)
 
-    blade_col = uniform(g, "blade_col", "#a8ac63")
+    blade_col = uniform(g, "blade_col", "#93a055")
     albedo = blend(g, "albedo_blades", BLEND_SCREEN, albedo, blade_col,
-                   math(g, "blade_mask", OP_MUL, blades, default_b=0.18))
+                   math(g, "blade_mask", OP_MUL, blades, default_b=0.22))
 
     roughness = remap(g, "rough_base", tone_norm, 0.0, 1.0, 0.9, 0.98)
     roughness = math(g, "rough_dirt", OP_SUB, roughness, math(g, "rough_dirt_w", OP_MUL, dirt, default_b=0.05))
@@ -445,7 +478,120 @@ def build_grass():
     g.save()
 
 
+def build_gravel():
+    g = Graph("yard_gravel")
+
+    stones = voronoi(g, "stones", 401, 34, 34)
+    stone_tone = remap(g, "stone_tone", stones, 0.0, 0.7, 0.0, 1.0)
+    grain = fbm(g, "grain", 402, 160, 160, iterations=3)
+    dirt = fbm(g, "dirt", 403, 5, 5, iterations=5, persistence=0.6)
+    fines = remap(g, "fines", fbm(g, "fines_src", 404, 70, 70, iterations=3),
+                  0.55, 0.72, 0.0, 0.5)
+
+    tone = math(g, "tone", OP_ADD, math(g, "stone_w", OP_MUL, stone_tone, default_b=0.6),
+                math(g, "dirt_w", OP_MUL, dirt, default_b=0.4))
+    tone_norm = remap(g, "tone_norm", tone, 0.25, 0.7)
+
+    albedo = colorize(g, "albedo_base", [
+        (0.0, "#6a6152"),
+        (0.5, "#837a67"),
+        (1.0, "#9d9480"),
+    ])
+    g.link(tone_norm, 0, albedo, 0)
+
+    dirt_col = colorize(g, "dirt_col", [(0.0, "#6f6047"), (1.0, "#5c5039")])
+    g.link(dirt, 0, dirt_col, 0)
+    albedo = blend(g, "albedo_dirt", BLEND_NORMAL, albedo, dirt_col,
+                   math(g, "dirt_mask", OP_MUL, dirt, default_b=0.4))
+
+    fine_col = uniform(g, "fine_col", "#746a58")
+    albedo = blend(g, "albedo_fines", BLEND_NORMAL, albedo, fine_col, fines)
+
+    speck_col = uniform(g, "speck_col", "#b0a892")
+    albedo = blend(g, "albedo_specks", BLEND_SCREEN, albedo, speck_col,
+                   remap(g, "specks", grain, 0.72, 0.82, 0.0, 0.3))
+
+    roughness = remap(g, "rough_base", tone_norm, 0.0, 1.0, 0.86, 0.97)
+
+    height = math(g, "h_stones", OP_MUL, stone_tone, default_b=0.3)
+    height = math(g, "h_1", OP_ADD, height, math(g, "h_grain", OP_MUL, grain, default_b=0.06))
+    height = math(g, "h_2", OP_ADD, height, default_b=0.25)
+    height = math(g, "h_3", OP_SUB, height, math(g, "h_fines", OP_MUL, fines, default_b=0.08))
+    normal = normal_map(g, "normal", height, 1.2)
+
+    occlusion = math(g, "occlusion", OP_SUB, None,
+                     math(g, "ao_fines", OP_MUL, fines, default_b=0.2), default_a=1.0)
+
+    g.material()
+    g.link(albedo, 0, "Material", 0)
+    g.link(uniform(g, "metallic", "#000000"), 0, "Material", 1)
+    g.link(roughness, 0, "Material", 2)
+    g.link(normal, 0, "Material", 4)
+    g.link(occlusion, 0, "Material", 5)
+    g.link(height, 0, "Material", 6)
+    g.save()
+
+
+def build_stain():
+    g = Graph("yard_stain")
+
+    mask = blob_mask(g, "mask", 501, inner=0.38, outer=0.9, rough=0.3, lo=0.32, hi=0.58)
+    spatter = remap(g, "spatter", fbm(g, "spatter_src", 502, 22, 22, iterations=4),
+                    0.42, 0.62, 0.55, 1.0)
+    alpha = math(g, "alpha", OP_MUL, mask, spatter)
+
+    tone = fbm(g, "tone", 503, 7, 7, iterations=4, persistence=0.6)
+    albedo = colorize(g, "albedo", [(0.0, "#14120d"), (0.5, "#211d15"), (1.0, "#322c20")])
+    g.link(tone, 0, albedo, 0)
+
+    sheen = remap(g, "sheen", tone, 0.3, 0.7, 0.22, 0.42)
+    roughness = math(g, "rough_edge", OP_ADD, sheen,
+                     math(g, "rough_edge_w", OP_MUL, math(g, "inv_mask", OP_SUB, None, mask, default_a=1.0),
+                          default_b=0.4))
+
+    g.material(transparent=True)
+    g.link(albedo, 0, "Material", 0)
+    g.link(uniform(g, "metallic", "#000000"), 0, "Material", 1)
+    g.link(roughness, 0, "Material", 2)
+    g.link(uniform(g, "ao", "#ffffff"), 0, "Material", 5)
+    g.link(alpha, 0, "Material", 7)
+    g.save()
+
+
+def build_dirt():
+    g = Graph("yard_dirt")
+
+    mask = blob_mask(g, "mask", 601, inner=0.5, outer=0.96, rough=0.36, lo=0.3, hi=0.56)
+    edge = remap(g, "edge", fbm(g, "edge_src", 602, 16, 16, iterations=4),
+                 0.4, 0.62, 0.6, 1.0)
+    alpha = math(g, "alpha", OP_MUL, mask, edge)
+
+    tone = fbm(g, "tone", 603, 6, 6, iterations=5, persistence=0.6)
+    grain = fbm(g, "grain", 604, 120, 120, iterations=3)
+    albedo = colorize(g, "albedo", [(0.0, "#5f533c"), (0.5, "#776a4e"), (1.0, "#8d8062")])
+    g.link(tone, 0, albedo, 0)
+    speck_col = uniform(g, "speck_col", "#a3967a")
+    albedo = blend(g, "albedo_specks", BLEND_SCREEN, albedo, speck_col,
+                   remap(g, "specks", grain, 0.7, 0.82, 0.0, 0.35))
+
+    roughness = remap(g, "rough", tone, 0.0, 1.0, 0.9, 0.98)
+    height = math(g, "h", OP_ADD, math(g, "h_grain", OP_MUL, grain, default_b=0.1), default_b=0.4)
+    normal = normal_map(g, "normal", height, 0.7)
+
+    g.material(transparent=True)
+    g.link(albedo, 0, "Material", 0)
+    g.link(uniform(g, "metallic", "#000000"), 0, "Material", 1)
+    g.link(roughness, 0, "Material", 2)
+    g.link(normal, 0, "Material", 4)
+    g.link(uniform(g, "ao", "#ffffff"), 0, "Material", 5)
+    g.link(alpha, 0, "Material", 7)
+    g.save()
+
+
 if __name__ == "__main__":
     build_apron()
     build_asphalt()
     build_grass()
+    build_gravel()
+    build_stain()
+    build_dirt()

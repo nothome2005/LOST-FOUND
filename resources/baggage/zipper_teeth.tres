@@ -1,6 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dh7rx2ije7u3a"]
 
-[ext_resource type="Shader" path="res://resources/baggage/zipper_teeth.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://cg0tep86f0rsi" path="res://resources/baggage/zipper_teeth.gdshader" id="1_shader"]
 
 [resource]
+render_priority = 0
 shader = ExtResource("1_shader")
+shader_parameter/tape_color = Color(0.15, 0.21, 0.25, 1)
+shader_parameter/tooth_color = Color(0.66, 0.72, 0.74, 1)

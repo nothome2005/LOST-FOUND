@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dvo72njui38lg"]
+
+[ext_resource type="Script" uid="uid://bspuvuo7j6js4" path="res://scenes/items/pile_bag.gd" id="1_script"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/pile/leather_trunk_pile.res" id="2_mesh"]
+[ext_resource type="PackedScene" uid="uid://cunxbv38lkgpt" path="res://scenes/items/leather_trunk.tscn" id="3_live"]
+[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
+
+[sub_resource type="BoxShape3D" id="Box_case"]
+size = Vector3(0.67, 0.3, 0.51)
+
+[node name="LeatherTrunkPile" type="RigidBody3D" unique_id=186644686 groups=["luggage"]]
+collision_layer = 2
+collision_mask = 7
+mass = 6.0
+continuous_cd = true
+linear_damp = 1.5
+angular_damp = 4.0
+script = ExtResource("1_script")
+display_name = "Кожаный дорожный кофр"
+live_scene = ExtResource("3_live")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1157542564]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.025)
+shape = SubResource("Box_case")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=478866614]
+mesh = ExtResource("2_mesh")
+
+[node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1845809180]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, 0)
+volume_db = -8.0
+unit_size = 1.2
+max_distance = 16.0
+bus = &"SFX"
+
+[node name="DropAudio" type="AudioStreamPlayer3D" parent="." unique_id=39399198]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, 0)
+stream = ExtResource("5_drops")
+volume_db = -8.0
+unit_size = 1.2
+max_distance = 16.0
+bus = &"SFX"

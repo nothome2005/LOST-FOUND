@@ -1,0 +1,8 @@
+00:00.734  blend            | Read blend: "G:\OWNProjects\Godot\4.8\lost&found\assets\3d\props\jersey_barrier\src\jersey_barrier.blend"
+G:\OWNProjects\Godot\4.8\lost&found\_DevTest\render_asset_preview.py:42: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:02.562  render           | Saved: 'G:\OWNProjects\Godot\4.8\lost&found\_DevTest\screenshots\preview_jersey_barrier.png'
+PREVIEW: G:\OWNProjects\Godot\4.8\lost&found\_DevTest\screenshots\preview_jersey_barrier.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

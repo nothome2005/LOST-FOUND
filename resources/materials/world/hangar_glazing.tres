@@ -1,7 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bprmphwthvhcy"]
 
-[ext_resource type="Shader" path="res://resources/materials/world/hangar_glazing.gdshader" id="1_glazing"]
+[ext_resource type="Shader" uid="uid://duamcc3b766rw" path="res://resources/materials/world/hangar_glazing.gdshader" id="1_glazing"]
 
 [resource]
 resource_name = "Dusty sunlit glazing"
+render_priority = 0
 shader = ExtResource("1_glazing")
+shader_parameter/daylight = Color(0.68, 0.78, 0.8, 1)

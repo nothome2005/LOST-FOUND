@@ -1,0 +1,15 @@
+Info: Saved as "wheel_chocks.blend"
+INFO Draco is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_meshopt_bridge.dll
+13:51:05 | INFO: Starting glTF 2.0 export
+13:51:05 | INFO: Extracting primitive: ChockMesh
+13:51:05 | INFO: Primitives created: 3
+13:51:05 | INFO: Extracting primitive: Chock.001Mesh
+13:51:05 | INFO: Primitives created: 3
+13:51:05 | INFO: Extracting primitive: ChockRope.001
+13:51:05 | INFO: Primitives created: 1
+13:51:05 | INFO: Finished glTF 2.0 export in 0.023969650268554688 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -288,6 +288,29 @@ def _normalize_rms(signal, level_db, peak_limit):
     return scaled * (peak_limit / top) if top > peak_limit else scaled
 
 
+def _soft_limit(signal, ceiling):
+    """Folds the samples above a soft knee into the ceiling without hard clipping."""
+    knee = ceiling * 0.55
+    magnitude = np.abs(signal)
+    over = magnitude > knee
+    if not np.any(over):
+        return signal
+    limited = magnitude.copy()
+    limited[over] = knee + (ceiling - knee) * np.tanh(
+        (magnitude[over] - knee) / (ceiling - knee))
+    return np.sign(signal) * limited
+
+
+def _loudness_match(signal, level_db, ceiling):
+    """Matches RMS loudness across takes while a soft limiter keeps their peaks in bounds."""
+    for _ in range(4):
+        rms = float(np.sqrt(np.mean(np.square(signal))))
+        if rms <= 0.0:
+            return signal
+        signal = _soft_limit(signal * (10.0 ** (level_db / 20.0) / rms), ceiling)
+    return signal
+
+
 def _onsets(env, threshold):
     """Returns the first sample of every short event above the envelope threshold."""
     active = env > threshold
@@ -425,7 +448,8 @@ def zipper_loops():
     if len(runs) < 3:
         raise RuntimeError("Expected at least three zipper pulls")
     for index, (start, end) in enumerate(sorted(runs), start=1):
-        _write_wav("zipper_pull_%d.wav" % index, _normalize(_loop_take(signal, start, end), ZIPPER_PEAK))
+        _write_wav("zipper_pull_%d.wav" % index,
+                   _loudness_match(_loop_take(signal, start, end), ZIPPER_LEVEL_DB, ZIPPER_PEAK))
 
 
 def zipper_variants():
@@ -450,7 +474,7 @@ def zipper_variants():
     for name, strokes in takes.items():
         joined = _join_strokes(strokes, ZIPPER_LEVEL_DB)
         loop = _loop_wrap(joined)
-        _write_wav(name, _normalize_rms(loop, ZIPPER_LEVEL_DB, 0.9))
+        _write_wav(name, _loudness_match(loop, ZIPPER_LEVEL_DB, ZIPPER_PEAK))
 
 
 def zipper_extra():
@@ -465,7 +489,8 @@ def zipper_extra():
         raise RuntimeError("Expected five extra zipper pulls")
     for index, (signal, (start, end)) in enumerate(takes[:5], start=9):
         loop = _loop_take(signal, start, end)
-        _write_wav("zipper_pull_%d.wav" % index, _normalize_rms(loop, ZIPPER_LEVEL_DB, 0.9))
+        _write_wav("zipper_pull_%d.wav" % index,
+                   _loudness_match(loop, ZIPPER_LEVEL_DB, ZIPPER_PEAK))
 
 
 def _cut(signal, time_s, length_s, preroll_s, highpass_hz, peak, fade_out_s):

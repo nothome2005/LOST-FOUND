@@ -1,14 +1,13 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dmywws85s2p80"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/ripstop_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/ripstop_normal.png" id="2_normal"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/ripstop_roughness.png" id="3_surface"]
+[ext_resource type="Texture2D" uid="uid://dp20rpmkkbsnm" path="res://assets/textures/baggage/ripstop_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://d1n3m0ww0swif" path="res://assets/textures/baggage/ripstop_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://foc83hki73u4" path="res://assets/textures/baggage/ripstop_roughness.png" id="3_surface"]
 
 [resource]
 resource_name = "Fabric · Slate"
-albedo_color = Color(0.325490, 0.411765, 0.505882, 1)
+albedo_color = Color(0.32549, 0.411765, 0.505882, 1)
 albedo_texture = ExtResource("1_albedo")
-metallic = 0
 roughness_texture = ExtResource("3_surface")
 normal_enabled = true
 normal_scale = 0.56

@@ -36,6 +36,8 @@ def _colors():
         "scale_slat": "c8a867",
         "screen": "2f4b40",
         "lamp_red": "e0462a",
+        "grass_blade": "6f7c3e",
+        "grass_blade_dry": "9c9450",
     }
 
 
@@ -83,34 +85,226 @@ def _chainlink_gate(root, m):
         box("HingeStrap", (-1.38, 0, z), (.22, .05, .07), m["steel_dark"], root, .003)
 
 
+def _tug_wheel(root, m, x, y):
+    cylinder("Tire", (x, y, .30), .30, .20, m["rubber"], root, axis="Y", sides=18)
+    cylinder("TireSidewall", (x, y * 1.04, .30), .24, .21, m["dark"], root, axis="Y", sides=18)
+    cylinder("Hub", (x, y * 1.06, .30), .145, .225, m["steel"], root, axis="Y", sides=12)
+    cylinder("HubCap", (x, y * 1.10, .30), .055, .24, m["steel_dark"], root, axis="Y", sides=10)
+    for i in range(5):
+        a = i * math.tau / 5
+        cylinder("Lug", (x + math.cos(a) * .095, y * 1.09, .30 + math.sin(a) * .095),
+                 .018, .235, m["steel_dark"], root, axis="Y", sides=6)
+
+
 def _baggage_tug(root, m):
-    box("Chassis", (0, 0, .40), (2.10, .96, .16), m["steel_dark"], root, .012)
-    box("Hood", (.72, 0, .62), (1.24, .92, .34), m["yellow"], root, .025)
-    box("HoodTop", (.72, 0, .80), (1.08, .78, .06), m["yellow_dark"], root, .012)
-    box("NoseBumper", (1.38, 0, .38), (.10, .86, .16), m["rubber"], root, .015)
-    box("FloorPan", (-.52, 0, .44), (.92, .84, .10), m["dark"], root, .012)
-    box("SeatBase", (-.42, 0, .58), (.58, .62, .22), m["blue"], root, .018)
-    box("SeatBack", (-.70, 0, .87), (.16, .62, .48), m["blue"], root, .018)
-    box("Dash", (.26, 0, .82), (.22, .70, .22), m["yellow"], root, .014)
-    cylinder("SteeringColumn", (.32, 0, .92), .025, .34, m["steel_dark"], root,
-             sides=8, axis="X")
-    wheel = empty("SteeringWheel", (.46, 0, 1.06), root)
-    wheel.rotation_euler.y = math.radians(-62)
-    tube("SteerRing", [(math.cos(a * math.tau / 14) * .15, math.sin(a * math.tau / 14) * .15, 0)
-                       for a in range(14)], .018, m["dark"], wheel, sides=6, closed=True)
-    for x in (-.80, .82):
-        for y in (-.50, .50):
-            cylinder("Tire", (x, y, .28), .28, .185, m["rubber"], root, axis="Y", sides=14)
-            cylinder("Hub", (x, y * 1.06, .28), .135, .03, m["steel"], root, axis="Y", sides=12)
-            box("Fender", (x, y, .56), (.62, .16, .05), m["yellow_dark"], root, .012)
-    for x in (-1.02, -1.02):
-        for y in (-.44, .44):
-            tube("GuardPost", [(x, y, .52), (x, y, 1.62)], .026, m["steel_dark"], root, sides=6)
-    box("GuardRoof", (-1.02, 0, 1.66), (1.20, 1.02, .06), m["yellow"], root, .012)
-    tube("TowBar", [(-1.20, 0, .34), (-1.62, 0, .30), (-1.62, 0, .18)],
-         .036, m["steel_dark"], root, sides=6)
-    cylinder("TowPin", (-1.62, 0, .30), .065, .06, m["steel"], root, axis="Y", sides=8)
-    box("RearPlate", (-1.15, 0, .42), (.05, .52, .14), m["dark"], root, .004)
+    box("Chassis", (.05, 0, .36), (2.30, .96, .14), m["steel_dark"], root, .02)
+    box("BellyPan", (.05, 0, .29), (1.70, .80, .05), m["dark"], root, .01)
+
+    hood = empty("HoodBody", (0, 0, .64), root)
+    hood.rotation_euler = (math.radians(90), 0, math.radians(90))
+    rings("HoodShell", [(.32, .94, .34, .10), (.62, .94, .36, .11),
+                        (1.02, .90, .34, .11), (1.22, .80, .26, .09),
+                        (1.30, .72, .18, .07)], m["yellow"], (0, 0, 0), hood)
+    box("HoodStripe", (.80, 0, .825), (.80, .30, .015), m["yellow_dark"], root, .004)
+    box("Grille", (1.315, 0, .56), (.03, .50, .15), m["dark"], root, .004)
+    for y in (-.26, .26):
+        cylinder("HeadlightBezel", (1.29, y, .68), .085, .05, m["steel_dark"], root,
+                 axis="X", sides=12)
+        cylinder("Headlight", (1.315, y, .68), .068, .05, m["white"], root,
+                 axis="X", sides=12)
+    box("Bumper", (1.37, 0, .40), (.12, .90, .15), m["rubber"], root, .03)
+    box("TowHookFront", (1.42, 0, .30), (.08, .12, .06), m["steel_dark"], root, .008)
+
+    tub = empty("RearTub", (0, 0, .55), root)
+    tub.rotation_euler = (math.radians(90), 0, math.radians(90))
+    rings("TubShell", [(-1.08, .90, .26, .08), (-1.00, .94, .30, .09),
+                       (.28, .94, .30, .09), (.36, .90, .26, .08)],
+          m["yellow"], (0, 0, 0), tub)
+    box("FloorPan", (-.35, 0, .70), (1.20, .84, .04), m["dark"], root, .008)
+
+    for x in (-.82, .82):
+        for y in (-.52, .52):
+            _tug_wheel(root, m, x, y)
+            box("Fender", (x, y, .66), (.72, .24, .07), m["yellow_dark"], root, .03)
+    for y in (-.52, .52):
+        box("MudFlap", (-1.16, y, .42), (.03, .20, .22), m["rubber"], root, .004)
+        box("StepPlate", (-.10, y * 1.12, .44), (.34, .14, .04), m["steel_dark"], root, .006)
+
+    box("SeatBase", (-.42, 0, .76), (.50, .56, .14), m["dark"], root, .02)
+    box("SeatCushion", (-.42, 0, .86), (.54, .60, .12), m["blue"], root, .045)
+    box("SeatBack", (-.74, 0, 1.10), (.13, .58, .48), m["blue"], root, .045,
+        rotation=(0, math.radians(-7), 0))
+    box("SeatBackShell", (-.80, 0, 1.08), (.05, .60, .46), m["yellow_dark"], root, .02,
+        rotation=(0, math.radians(-7), 0))
+
+    dash = empty("DashBody", (0, 0, .88), root)
+    dash.rotation_euler = (math.radians(90), 0, math.radians(90))
+    rings("DashShell", [(.02, .74, .18, .06), (.20, .72, .24, .06),
+                        (.30, .62, .18, .05)], m["yellow_dark"], (0, 0, 0), dash)
+    for y in (-.15, .15):
+        cylinder("Gauge", (.305, y, .93), .045, .02, m["glass"], root, axis="X", sides=10)
+    tube("SteeringColumn", [(.16, 0, .86), (.34, 0, 1.05)], .022, m["steel_dark"], root, sides=8)
+    wheel = empty("SteeringWheel", (.37, 0, 1.08), root)
+    wheel.rotation_euler.y = math.radians(-58)
+    tube("SteerRing", [(math.cos(a * math.tau / 16) * .15, math.sin(a * math.tau / 16) * .15, 0)
+                       for a in range(16)], .018, m["dark"], wheel, sides=6, closed=True)
+    for a in (0, 2.09, 4.19):
+        box("SteerSpoke", (math.cos(a) * .075, math.sin(a) * .075, 0), (.13, .025, .02),
+            m["dark"], wheel, .004, rotation=(0, 0, a))
+    cylinder("SteerHub", (0, 0, 0), .035, .04, m["steel_dark"], wheel, sides=8)
+
+    for x in (-.98, .28):
+        for y in (-.46, .46):
+            tube("CanopyPost", [(x, y, .55), (x, y, 1.74)], .028, m["steel_dark"], root, sides=8)
+    box("CanopyRim", (-.35, 0, 1.755), (1.56, 1.10, .035), m["yellow_dark"], root, .012)
+    box("CanopyRoof", (-.35, 0, 1.80), (1.52, 1.06, .06), m["yellow"], root, .028)
+    for y in (-.46, .46):
+        tube("MirrorArm", [(.28, y, 1.58), (.28, y * 1.32, 1.66)], .012, m["steel_dark"], root, sides=6)
+        box("Mirror", (.28, y * 1.36, 1.66), (.025, .10, .17), m["dark"], root, .006)
+        box("MirrorGlass", (.295, y * 1.36, 1.66), (.01, .08, .15), m["glass"], root, .003)
+
+    tube("Exhaust", [(.02, -.42, .72), (.02, -.42, 1.30)], .034, m["steel_dark"], root, sides=8)
+    cylinder("ExhaustCap", (.02, -.42, 1.32), .045, .04, m["dark"], root, sides=8)
+    box("HeatShield", (.02, -.36, .95), (.09, .02, .30), m["galvanized"], root, .004)
+    cylinder("FuelCap", (-.90, .30, .71), .05, .03, m["brass"], root, sides=10)
+
+    box("HitchPlate", (-1.12, 0, .36), (.16, .42, .12), m["steel_dark"], root, .01)
+    tube("TowBar", [(-1.18, 0, .34), (-1.55, 0, .30), (-1.55, 0, .20)],
+         .034, m["steel_dark"], root, sides=8)
+    cylinder("TowPin", (-1.55, 0, .26), .055, .10, m["steel"], root, sides=8)
+    box("RearPlate", (-1.17, 0, .54), (.02, .30, .12), m["white"], root, .003)
+    for y in (-.30, .30):
+        box("TailLight", (-1.15, y, .60), (.03, .10, .07), m["lamp_red"], root, .006)
+    box("WorkLight", (-1.06, 0, 1.70), (.09, .18, .11), m["steel_dark"], root, .008)
+    box("WorkLightGlass", (-1.11, 0, 1.70), (.02, .15, .08), m["white"], root, .003)
+
+
+def _cable_reel(root, m):
+    for x in (-.30, .30):
+        cylinder("ReelFlange", (x, 0, .56), .56, .07, m["wood"], root, axis="X", sides=20)
+        cylinder("FlangeRim", (x * 1.06, 0, .56), .50, .075, m["wood_dark"], root,
+                 axis="X", sides=20)
+    cylinder("ReelCore", (0, 0, .56), .20, .56, m["wood_dark"], root, axis="X", sides=14)
+    cylinder("CableWind", (0, 0, .56), .40, .50, m["rubber"], root, axis="X", sides=18)
+    for x in (-.345, .345):
+        cylinder("AxlePlate", (x, 0, .56), .12, .02, m["steel_dark"], root, axis="X", sides=12)
+    cylinder("Axle", (0, 0, .56), .045, .78, m["steel"], root, axis="X", sides=8)
+    for i in range(6):
+        a = i * math.tau / 6
+        cylinder("FlangeBolt", (.345, math.cos(a) * .30, .56 + math.sin(a) * .30),
+                 .02, .025, m["steel_dark"], root, axis="X", sides=6)
+    tube("CableTail", [(.20, -.38, .30), (.45, -.50, .12), (.70, -.42, .04)],
+         .035, m["rubber"], root, sides=8)
+
+
+def _tyre_stack(root, m):
+    for i, (x, y, rot) in enumerate(((0, 0, 0), (.03, -.02, .3), (-.02, .03, .8))):
+        z = .12 + i * .235
+        tire = empty("TireUnit", (x, y, z), root)
+        tire.rotation_euler.z = rot
+        cylinder("Tire", (0, 0, 0), .34, .22, m["rubber"], tire, sides=18)
+        cylinder("TireInner", (0, 0, .02), .19, .20, m["dark"], tire, sides=14)
+    cylinder("TopHub", (-.02, .03, .60), .16, .03, m["steel_dark"], root, sides=12)
+
+
+def _wheel_chocks(root, m):
+    for y in (-.22, .22):
+        points = [(-.16, 0), (.16, 0), (.16, .05), (-.10, .17), (-.16, .17)]
+        chock = empty("Chock", (0, y, 0), root)
+        chock.rotation_euler.x = math.radians(90)
+        panel("ChockBody", points, -.09, .18, m["yellow"], chock)
+        box("ChockBase", (0, -.075, 0), (.34, .03, .20), m["rubber"], chock, .004)
+        box("ChockGrip", (-.02, .10, 0), (.20, .02, .19), m["yellow_dark"], chock, .003,
+            rotation=(0, 0, math.radians(-24)))
+    tube("ChockRope", [(0, -.22, .14), (0, 0, .05), (0, .22, .14)], .012, m["rubber"], root, sides=6)
+
+
+def _jersey_barrier(root, m):
+    body = empty("BarrierBody", (0, 0, 0), root)
+    rings("BarrierShell", [(0.0, .58, 2.0, .03), (.10, .58, 2.0, .03),
+                           (.32, .30, 2.0, .03), (.82, .20, 2.0, .03)],
+          m["concrete"], (0, 0, 0), body)
+    for x in (-.128, .128):
+        box("ReflectStrip", (x, 0, .55), (.015, 1.6, .10), m["white"], root, .002,
+            rotation=(0, math.radians(6 if x > 0 else -6), 0))
+    for y in (-.7, .7):
+        box("LiftSlot", (0, y, .80), (.16, .18, .05), m["concrete_dark"], root, .004)
+
+
+def _fence_sign(root, m):
+    box("SignPlate", (0, 0, 0), (.62, .03, .44), m["white"], root, .006)
+    for z in (-.20, .20):
+        box("SignEdge", (0, 0, z), (.62, .034, .03), m["lamp_red"], root, .002)
+    for x in (-.295, .295):
+        box("SignEdge", (x, 0, 0), (.03, .034, .44), m["lamp_red"], root, .002)
+    cylinder("NoEntryDisc", (0, -.02, .06), .13, .012, m["lamp_red"], root, axis="Y", sides=20)
+    box("NoEntryBar", (0, -.032, .06), (.20, .012, .045), m["white"], root, .002)
+    for x in (-.22, .22):
+        box("MountBracket", (x, .04, -.10), (.05, .06, .08), m["galvanized"], root, .003)
+
+
+def _grass_tuft(root, m):
+    import random
+    rng = random.Random(42)
+    blade_mats = (m["grass_blade"], m["grass_blade"], m["grass_blade_dry"])
+    for i in range(17):
+        angle = rng.uniform(0, math.tau)
+        lean = rng.uniform(.04, .20)
+        height = rng.uniform(.14, .34) if i < 12 else rng.uniform(.08, .16)
+        width = rng.uniform(.022, .038)
+        base_r = rng.uniform(0, .05)
+        bx, by = math.cos(angle) * base_r, math.sin(angle) * base_r
+        dx, dy = math.cos(angle), math.sin(angle)
+        px, py = -dy, dx
+        twist = rng.uniform(-.4, .4)
+        mat = blade_mats[i % 3]
+        vertices, faces = [], []
+        for s in range(4):
+            t = s / 3
+            z = height * t
+            off = lean * t * t
+            w = width * (1 - t * .85) / 2
+            cx = bx + dx * off + px * twist * t * t
+            cy = by + dy * off + py * twist * t * t
+            vertices.append((cx - px * w, cy - py * w, z))
+            vertices.append((cx + px * w, cy + py * w, z))
+        for s in range(3):
+            a = s * 2
+            faces.append((a, a + 1, a + 3, a + 2))
+        blade = mesh("Blade", vertices, faces, mat, (0, 0, 0), root)
+        blade["merge_name"] = "Tuft"
+    for mat in (m["grass_blade"], m["grass_blade_dry"]):
+        mat.use_backface_culling = False
+
+
+def _flagpole(root, m):
+    box("Foundation", (0, 0, .11), (.86, .86, .22), m["concrete"], root, .014)
+    box("FoundationCap", (0, 0, .245), (.64, .64, .05), m["concrete_dark"], root, .008)
+    cylinder("BasePlate", (0, 0, .295), .235, .05, m["steel_dark"], root, sides=16)
+    for x, y in ((-.17, -.17), (.17, -.17), (.17, .17), (-.17, .17)):
+        cylinder("BaseBolt", (x, y, .330), .022, .030, m["steel"], root, sides=6)
+    cylinder("Collar", (0, 0, .405), .125, .13, m["steel_dark"], root, sides=12)
+    cylinder("Mast", (0, 0, 5.00), .085, 9.20, m["galvanized"], root, sides=12,
+             upper=.045)
+    cylinder("MastJoint", (0, 0, 4.55), .096, .10, m["steel_dark"], root, sides=12)
+    cylinder("Truck", (0, 0, 9.66), .060, .11, m["steel_dark"], root, sides=10)
+    cylinder("Pulley", (0, 0, 9.60), .045, .052, m["steel_dark"], root,
+             axis="X", sides=12)
+    cylinder("FinialNeck", (0, 0, 9.725), .030, .04, m["brass"], root, sides=8)
+    sphere("Finial", (0, 0, 9.80), (.11, .11, .14), m["brass"], root,
+           segments=12, belts=6)
+    box("CleatMount", (0, .105, 1.33), (.075, .045, .16), m["steel_dark"], root, .004)
+    for side in (-1, 1):
+        box("CleatHorn", (side * .055, .135, 1.33), (.075, .045, .040),
+            m["steel_dark"], root, .004, rotation=(0, 0, side * math.radians(22)))
+    for y in (-.055, .055):
+        tube("Halyard", [(0, y, 9.58), (0, y, 1.36)], .010, m["scale_white"],
+             root, sides=5)
+        for z in (7.52, 9.30):
+            tube("HalyardSnap", [(math.cos(a * math.tau / 10) * .026,
+                                  y + math.sin(a * math.tau / 10) * .026, z)
+                                 for a in range(10)], .006, m["brass"], root,
+                 sides=5, closed=True)
 
 
 def _floodlight_mast(root, m):
@@ -430,6 +624,7 @@ BUILDERS = {
     "chainlink_fence": _chainlink_fence,
     "chainlink_gate": _chainlink_gate,
     "baggage_tug": _baggage_tug,
+    "flagpole": _flagpole,
     "floodlight_mast": _floodlight_mast,
     "airliner": _airliner,
     "control_tower": _control_tower,
@@ -446,6 +641,12 @@ BUILDERS = {
     "runway_guard": _runway_guard,
     "runway_edge_light": _runway_edge_light,
     "gas_cylinder": _gas_cylinder,
+    "cable_reel": _cable_reel,
+    "tyre_stack": _tyre_stack,
+    "wheel_chocks": _wheel_chocks,
+    "jersey_barrier": _jersey_barrier,
+    "fence_sign": _fence_sign,
+    "grass_tuft": _grass_tuft,
 }
 
 ROUGHNESS = {

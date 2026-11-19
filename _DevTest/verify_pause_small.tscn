@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://nbyk3xl43ys0"]
+
+[ext_resource type="Script" uid="uid://d2puqtiee27l7" path="res://_DevTest/verify_pause_small.gd" id="1_script"]
+
+[node name="VerifyPauseSmall" type="Node" unique_id=462443760]
+script = ExtResource("1_script")

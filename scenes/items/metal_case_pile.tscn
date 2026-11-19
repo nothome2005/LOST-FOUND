@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ejspw4nu80f1"]
+
+[ext_resource type="Script" uid="uid://bspuvuo7j6js4" path="res://scenes/items/pile_bag.gd" id="1_script"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/pile/metal_case_pile.res" id="2_mesh"]
+[ext_resource type="PackedScene" uid="uid://b8w6lh02unu3i" path="res://scenes/items/metal_case.tscn" id="3_live"]
+[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
+
+[sub_resource type="BoxShape3D" id="Box_case"]
+size = Vector3(0.55, 0.2, 0.44)
+
+[node name="MetalCasePile" type="RigidBody3D" unique_id=1187894213 groups=["luggage"]]
+collision_layer = 2
+collision_mask = 7
+mass = 5.0
+continuous_cd = true
+linear_damp = 1.5
+angular_damp = 4.0
+script = ExtResource("1_script")
+display_name = "Кейс с наклейкой «Сатурн»"
+live_scene = ExtResource("3_live")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=929952633]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, -0.025)
+shape = SubResource("Box_case")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1054895191]
+mesh = ExtResource("2_mesh")
+
+[node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1633089310]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+volume_db = -8.0
+unit_size = 1.2
+max_distance = 16.0
+bus = &"SFX"
+
+[node name="DropAudio" type="AudioStreamPlayer3D" parent="." unique_id=1247106037]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+stream = ExtResource("5_drops")
+volume_db = -8.0
+unit_size = 1.2
+max_distance = 16.0
+bus = &"SFX"

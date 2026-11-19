@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b5ol5t1cjqxy0" path="res://scenes/player/player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://c7ewbbfl68xmn" path="res://scenes/player/interaction.gd" id="2_interaction"]
-[ext_resource type="Script" path="res://scenes/player/focus_highlight.gd" id="3_highlight"]
-[ext_resource type="Material" path="res://resources/materials/baggage/interaction_highlight.tres" id="4_highlight_material"]
-[ext_resource type="Script" path="res://scenes/player/aim_assist.gd" id="5_aim_assist"]
-[ext_resource type="Script" path="res://scenes/player/camera_shake.gd" id="6_camera_shake"]
-[ext_resource type="Script" path="res://scenes/player/footstep_audio.gd" id="7_footsteps"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/footsteps_soft.tres" id="8_soft_steps"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/footsteps_metal.tres" id="9_metal_steps"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/cloth_swishes.tres" id="10_cloth_swishes"]
+[ext_resource type="Script" uid="uid://c0o6kvmhywrp2" path="res://scenes/player/focus_highlight.gd" id="3_highlight"]
+[ext_resource type="Material" uid="uid://dp1u1b1eh2moh" path="res://resources/materials/baggage/interaction_highlight.tres" id="4_highlight_material"]
+[ext_resource type="Script" uid="uid://cug4ql0doklrw" path="res://scenes/player/aim_assist.gd" id="5_aim_assist"]
+[ext_resource type="Script" uid="uid://dsgydtvhi3jv8" path="res://scenes/player/camera_shake.gd" id="6_camera_shake"]
+[ext_resource type="Script" uid="uid://027rxrwa5qq8" path="res://scenes/player/footstep_audio.gd" id="7_footsteps"]
+[ext_resource type="AudioStream" path="res://resources/audio/footsteps_soft.tres" id="8_soft_steps"]
+[ext_resource type="AudioStream" path="res://resources/audio/footsteps_metal.tres" id="9_metal_steps"]
+[ext_resource type="AudioStream" path="res://resources/audio/cloth_swishes.tres" id="10_cloth_swishes"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.28
@@ -29,7 +29,7 @@ script = ExtResource("1_player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("Capsule_player")
 
-[node name="ShakePivot" type="Node3D" parent="."]
+[node name="ShakePivot" type="Node3D" parent="." unique_id=2042825061]
 script = ExtResource("6_camera_shake")
 
 [node name="Camera3D" type="Camera3D" parent="ShakePivot" unique_id=1557535393]
@@ -66,47 +66,48 @@ target_position = Vector3(0.42, -0.55, -0.95)
 margin = 0.025
 collision_mask = 3
 
-[node name="FocusHighlight" type="Node" parent="."]
+[node name="FocusHighlight" type="Node" parent="." unique_id=1331122389]
 script = ExtResource("3_highlight")
 highlight_material = ExtResource("4_highlight_material")
 
-[node name="AimAssist" type="Node3D" parent="."]
+[node name="AimAssist" type="Node3D" parent="." unique_id=1857483808]
 unique_name_in_owner = true
 script = ExtResource("5_aim_assist")
 
-[node name="Footsteps" type="Node3D" parent="." node_paths=PackedStringArray("soft_steps", "metal_steps", "floor_ray", "step_timer")]
+[node name="Footsteps" type="Node3D" parent="." unique_id=1101402310 node_paths=PackedStringArray("soft_steps", "metal_steps", "floor_ray", "step_timer")]
 script = ExtResource("7_footsteps")
 soft_steps = NodePath("SoftSteps")
 metal_steps = NodePath("MetalSteps")
 floor_ray = NodePath("FloorRay")
 step_timer = NodePath("StepTimer")
 
-[node name="SoftSteps" type="AudioStreamPlayer3D" parent="Footsteps"]
+[node name="SoftSteps" type="AudioStreamPlayer3D" parent="Footsteps" unique_id=43605529]
 stream = ExtResource("8_soft_steps")
 volume_db = -7.0
 unit_size = 1.4
 max_distance = 18.0
-attenuation = 1.2
+bus = &"SFX"
 
-[node name="MetalSteps" type="AudioStreamPlayer3D" parent="Footsteps"]
+[node name="MetalSteps" type="AudioStreamPlayer3D" parent="Footsteps" unique_id=750406995]
 stream = ExtResource("9_metal_steps")
 volume_db = -9.0
 unit_size = 1.4
 max_distance = 18.0
-attenuation = 1.2
+bus = &"SFX"
 
-[node name="FloorRay" type="RayCast3D" parent="Footsteps"]
+[node name="FloorRay" type="RayCast3D" parent="Footsteps" unique_id=1214690193]
 target_position = Vector3(0, -0.6, 0)
 collision_mask = 3
 hit_from_inside = true
 
-[node name="StepTimer" type="Timer" parent="Footsteps"]
+[node name="StepTimer" type="Timer" parent="Footsteps" unique_id=1869865763]
 one_shot = true
 
-[node name="InspectionAudio" type="AudioStreamPlayer" parent="."]
+[node name="InspectionAudio" type="AudioStreamPlayer" parent="." unique_id=1527528552]
 unique_name_in_owner = true
 stream = ExtResource("10_cloth_swishes")
-volume_db = -8.0
+volume_db = -15.0
+bus = &"SFX"
 
 [connection signal="focus_changed" from="ShakePivot/Camera3D/Interaction" to="FocusHighlight" method="set_focus"]
 [connection signal="timeout" from="Footsteps/StepTimer" to="Footsteps" method="_on_step_timer_timeout"]

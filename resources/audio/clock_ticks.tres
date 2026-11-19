@@ -1,4 +1,4 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://ca6woq1teni1r"]
 
 [ext_resource type="AudioStream" uid="uid://dd7su6naua8c4" path="res://assets/audio/clock_tick.wav" id="1_tick"]
 [ext_resource type="AudioStream" uid="uid://bek46lfuhanux" path="res://assets/audio/clock_tock.wav" id="2_tock"]

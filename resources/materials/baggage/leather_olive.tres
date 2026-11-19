@@ -1,14 +1,13 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dluokctckqmbw"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/leather_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/leather_normal.png" id="2_normal"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/leather_roughness.png" id="3_surface"]
+[ext_resource type="Texture2D" uid="uid://dbu1uydo1r4a" path="res://assets/textures/baggage/leather_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://dtitwsk6553rv" path="res://assets/textures/baggage/leather_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://btiqo1ex2v8qu" path="res://assets/textures/baggage/leather_roughness.png" id="3_surface"]
 
 [resource]
 resource_name = "Leather · Olive"
 albedo_color = Color(0.466667, 0.439216, 0.321569, 1)
 albedo_texture = ExtResource("1_albedo")
-metallic = 0
 roughness_texture = ExtResource("3_surface")
 normal_enabled = true
 normal_scale = 0.58

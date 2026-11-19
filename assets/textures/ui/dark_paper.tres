@@ -1,0 +1,18 @@
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://d3ks6iadcj7uh"]
+
+[ext_resource type="Texture2D" uid="uid://bou4vq2mx4f3l" path="res://assets/textures/ui/dark_paper_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bjh3jfe7nbll7" path="res://assets/textures/ui/dark_paper_orm.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://c0ovgos35iodd" path="res://assets/textures/ui/dark_paper_normal.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://u3jhw7n3w8de" path="res://assets/textures/ui/dark_paper_heightmap.png" id="4"]
+
+[resource]
+albedo_texture = ExtResource("1")
+orm_texture = ExtResource("2")
+normal_enabled = true
+normal_texture = ExtResource("3")
+heightmap_enabled = true
+heightmap_scale = 0.0
+heightmap_deep_parallax = true
+heightmap_min_layers = 8
+heightmap_max_layers = 32
+heightmap_texture = ExtResource("4")

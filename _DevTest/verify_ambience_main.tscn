@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cslq7w604uq7j"]
 
-[ext_resource type="Script" path="res://_DevTest/verify_ambience_main.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dv6u34gw8lq3g" path="res://_DevTest/verify_ambience_main.gd" id="1_script"]
 
-[node name="VerifyAmbienceMain" type="Node"]
+[node name="VerifyAmbienceMain" type="Node" unique_id=1184537605]
 script = ExtResource("1_script")

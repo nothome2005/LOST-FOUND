@@ -23,7 +23,15 @@ func _run() -> void:
 	_check(click.is_action_pressed("operate_baggage"), "The opening action uses the left mouse button")
 	var hangar: Node3D = world.get_node("Hangar")
 	var bench: StaticBody3D = hangar.get_node("%Workbench")
-	var starter: RigidBody3D = world.get_node("Baggage/StarterCase")
+	var pile_starter: RigidBody3D = world.get_node("Baggage/StarterCase")
+	_check(pile_starter.find_child("PickArea", true, false) == null
+		and pile_starter.get("live_scene") != null,
+		"The pile starter case carries no lock, lid or audio rig")
+	_check(bench.call("place_item", pile_starter), "The workbench accepts the pile starter case")
+	var starter: RigidBody3D = bench.get("item") as RigidBody3D
+	await _frames(30)
+	_check(is_instance_valid(starter) and starter.get("opening") is BaggageOpening,
+		"The workbench swaps the pile bag for the full interactive case")
 	var lid: Node3D = starter.find_child("Lid", true, false) as Node3D
 	var zipper: Area3D = starter.find_child("PickArea", true, false) as Area3D
 	var spinner_rows: Array[MeshInstance3D] = _zipper_rows(starter)
@@ -34,25 +42,9 @@ func _run() -> void:
 	_check(spinner_start.z < -0.30 and spinner_end.z > 0.30 and spinner_start.x < -0.14
 		and spinner_end.x < -0.14, "The spinner zipper wraps around all three unhinged sides")
 
-	player.position = Vector3(0, 0.05, 2.2)
-	_aim(camera, zipper.global_position)
-	interaction.call("operate_baggage")
-	await _frames(5)
-	_check(lid.quaternion.is_equal_approx(closed), "Clicking a lock on the floor leaves the baggage closed")
-	_check(starter.find_child("LidGrip", true, false) == null
-		or not (starter.find_child("LidGrip", true, false) as Area3D).get_collision_layer_value(4),
-		"The lid grip is inactive away from the workbench")
-
-	camera.look_at(starter.global_position + Vector3.UP * 0.14)
-	interaction.call("interact")
-	_check(interaction.get("held_item") == starter, "The player picks up the original starter case")
 	player.position = Vector3(0.85, 0.05, 0)
 	player.velocity = Vector3.ZERO
-	_aim(camera, bench.to_global(Vector3(0.16, 0.913, 0.057)))
-	interaction.call("interact")
-	await _frames(30)
-	_check(interaction.get("held_item") == null and zipper.get_collision_layer_value(4),
-		"Placing the case on the mat enables its zipper target")
+	_check(zipper.get_collision_layer_value(4), "Placing the case on the mat enables its zipper target")
 	_aim(camera, zipper.global_position)
 	interaction.call("operate_baggage")
 	world.call("set_paused", true)
@@ -105,7 +97,7 @@ func _run() -> void:
 	await _frames(3)
 
 	var metal: RigidBody3D = world.get_node("Baggage/LooseMetal")
-	_place_fixture(bench, metal)
+	metal = _place_fixture(bench, metal)
 	await _frames(12)
 	var metal_lid: Node3D = metal.find_child("Lid", true, false) as Node3D
 	var catches: MeshInstance3D = metal.find_child("LatchCatches", true, false) as MeshInstance3D
@@ -138,7 +130,7 @@ func _run() -> void:
 	await _frames(3)
 
 	var trunk: RigidBody3D = world.get_node("Baggage/PileTrunkA")
-	_place_fixture(bench, trunk)
+	trunk = _place_fixture(bench, trunk)
 	await _frames(12)
 	var trunk_lid: Node3D = trunk.find_child("Lid", true, false) as Node3D
 	var trunk_closed: Quaternion = trunk_lid.quaternion
@@ -193,7 +185,7 @@ func _run() -> void:
 
 	for bag_name: String in ["PinkBag", "LooseDuffel"]:
 		var bag: RigidBody3D = world.get_node("Baggage/" + bag_name)
-		_place_fixture(bench, bag)
+		bag = _place_fixture(bench, bag)
 		await _frames(12)
 		var bag_lid: Node3D = bag.find_child("Lid", true, false) as Node3D
 		var bag_closed: Quaternion = bag_lid.quaternion
@@ -324,8 +316,10 @@ func _rows_at_progress(rows: Array[MeshInstance3D], low: float, high: float) -> 
 	return rows[0].get_instance_shader_parameter(&"unzip_progress") == rows[1].get_instance_shader_parameter(&"unzip_progress")
 
 
-func _place_fixture(bench: StaticBody3D, bag: RigidBody3D) -> void:
+## Docks a pile bag and returns the full interactive scene the workbench swapped in.
+func _place_fixture(bench: StaticBody3D, bag: RigidBody3D) -> RigidBody3D:
 	_check(bench.call("place_item", bag), "The workbench accepts %s" % bag.name)
+	return bench.get("item") as RigidBody3D
 
 
 func _aim(camera: Camera3D, target: Vector3) -> void:
@@ -369,6 +363,10 @@ func _frames(count: int) -> void:
 func _check(condition: bool, message: String) -> void:
 	if condition:
 		print("PASS: " + message)
+	else:
+		_failures += 1
+		printerr("FAIL: " + message)
+message)
 	else:
 		_failures += 1
 		printerr("FAIL: " + message)

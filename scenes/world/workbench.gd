@@ -12,13 +12,22 @@ var item: RigidBody3D
 func can_accept(candidate: RigidBody3D) -> bool:
 	return not is_instance_valid(item) and candidate.can_place(slot.global_transform)
 
-## Occupies the slot until the case is picked up.
+## Occupies the slot until the case is picked up. A lightweight pile bag is
+## replaced by the full interactive scene, which becomes the new occupant.
 func place_item(candidate: RigidBody3D) -> bool:
 	if not can_accept(candidate):
 		return false
-	item = candidate
+	var docked: RigidBody3D = candidate
+	if candidate.has_method("prepare_live"):
+		var live: RigidBody3D = candidate.call("prepare_live") as RigidBody3D
+		if live == null:
+			return false
+		docked = live
+	item = docked
 	item.picked_up.connect(_on_item_picked_up, CONNECT_ONE_SHOT)
 	item.dock(slot, inspection_view)
+	if docked != candidate:
+		candidate.queue_free()
 	return true
 
 func _on_item_picked_up() -> void:

@@ -1,9 +1,9 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://gr1jyl7nhv0p"]
 
-[ext_resource type="Shader" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/hangar_door_paint_albedo.png" id="2_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/hangar_door_paint_orm.png" id="3_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/hangar_door_paint_normal.png" id="4_normal"]
+[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://c05txd0e660p7" path="res://assets/textures/world/hangar_door_paint_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://d2t1rydxirjse" path="res://assets/textures/world/hangar_door_paint_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" uid="uid://b006husd7ro48" path="res://assets/textures/world/hangar_door_paint_normal.png" id="4_normal"]
 
 [resource]
 resource_name = "Worn exit door paint"

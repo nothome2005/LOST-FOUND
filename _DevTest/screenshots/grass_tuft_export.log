@@ -1,0 +1,11 @@
+Info: Saved as "grass_tuft.blend"
+INFO Draco is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at G:\_Programs\Blender\stable\blender-5.3.0-stable.02f0899d78e3\blender.shared\bf_intern_meshopt_bridge.dll
+13:51:09 | INFO: Starting glTF 2.0 export
+13:51:09 | INFO: Extracting primitive: Tuft
+13:51:09 | INFO: Primitives created: 2
+13:51:09 | INFO: Finished glTF 2.0 export in 0.016947507858276367 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cdacbeiqkd1m3"]
+
+[ext_resource type="Texture2D" uid="uid://1cc7necxv023" path="res://assets/textures/world/yard_dirt_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://cyu8lmefuss7w" path="res://assets/textures/world/yard_dirt_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://8vkxfgb8c2cy" path="res://assets/textures/world/yard_dirt_normal.png" id="3_normal"]
+
+[resource]
+resource_name = "Yard dirt patch"
+render_priority = 1
+transparency = 1
+albedo_texture = ExtResource("1_albedo")
+roughness_texture = ExtResource("2_orm")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_normal")

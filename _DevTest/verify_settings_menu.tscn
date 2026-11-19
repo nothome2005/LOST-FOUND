@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c670qq460i0xa"]
+
+[ext_resource type="Script" uid="uid://cc43idixjnjrx" path="res://_DevTest/verify_settings_menu.gd" id="1_verify"]
+
+[node name="VerifySettingsMenu" type="Node" unique_id=424461535]
+process_mode = 3
+script = ExtResource("1_verify")

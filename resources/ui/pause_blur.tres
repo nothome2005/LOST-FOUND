@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dwpkapaikte2a"]
+
+[ext_resource type="Shader" uid="uid://bqmy3qjwiffaf" path="res://resources/ui/pause_blur.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/blur_amount = 2.4
+shader_parameter/tint_color = Color(0.045, 0.04, 0.03, 0.84)
+shader_parameter/vignette_intensity = 0.55
+shader_parameter/vignette_opacity = 0.7

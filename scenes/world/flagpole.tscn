@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c3mtv2ssw5v7x"]
+
+[ext_resource type="PackedScene" uid="uid://48ubiahgkwn4" path="res://assets/3d/environment/flagpole/flagpole.glb" id="1_model"]
+[ext_resource type="Material" uid="uid://c3j7r5wk0r6wi" path="res://resources/materials/world/canada_flag.tres" id="2_flag"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_flag"]
+material = ExtResource("2_flag")
+size = Vector2(3.6, 1.8)
+subdivide_width = 64
+subdivide_depth = 32
+
+[sub_resource type="BoxShape3D" id="BoxShape_base"]
+size = Vector3(0.9, 0.3, 0.9)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape_pole"]
+height = 9.6
+radius = 0.14
+
+[node name="Flagpole" type="Node3D" unique_id=902712927]
+
+[node name="Model" parent="." unique_id=71013805 instance=ExtResource("1_model")]
+
+[node name="Flag" type="MeshInstance3D" parent="." unique_id=1498076889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 8.42, -0.06)
+extra_cull_margin = 1.6
+mesh = SubResource("QuadMesh_flag")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=124536375]
+collision_mask = 0
+
+[node name="Base" type="CollisionShape3D" parent="Collision" unique_id=1238700623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape_base")
+
+[node name="Pole" type="CollisionShape3D" parent="Collision" unique_id=798307390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, 0)
+shape = SubResource("CylinderShape_pole")

@@ -1,0 +1,283 @@
+[gd_resource type="Theme" format=3 uid="uid://bnorolur23fii"]
+
+[ext_resource type="Texture2D" uid="uid://dcrajg3pweha7" path="res://assets/textures/ui/slider_grabber.svg" id="1_grabber"]
+[ext_resource type="Texture2D" uid="uid://dub62yfae1cr0" path="res://assets/textures/ui/slider_grabber_hover.svg" id="2_grabber_hover"]
+[ext_resource type="Texture2D" uid="uid://lkgqcknq1u11" path="res://assets/textures/ui/switch_off.svg" id="3_switch_off"]
+[ext_resource type="Texture2D" uid="uid://bl1m0x4eyaekw" path="res://assets/textures/ui/switch_on.svg" id="4_switch_on"]
+[ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="5_mono"]
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="6_mono_bold"]
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(0.18, 0.15, 0.1, 0.4)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.24, 0.16, 0.3)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.55, 0.16, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(0.27, 0.22, 0.15, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.55, 0.16, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.01, 0.008, 0.005, 0.6)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(0.2, 0.165, 0.115, 0.96)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.3, 0.2, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.01, 0.008, 0.005, 0.5)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(0.15, 0.12, 0.08, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.38, 0.11, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="CheckEmpty"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="SliderFill"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.85, 0.55, 0.16, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="SliderTrack"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13, 0.105, 0.07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.24, 0.16, 0.8)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="PaperPanel"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.26, 0.215, 0.15, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.26, 0.17, 0.8)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.01, 0.008, 0.005, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="PopupHover"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.27, 0.22, 0.15, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="PopupPanel"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16, 0.13, 0.09, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.26, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.01, 0.008, 0.005, 0.55)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxEmpty" id="TabPanel"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxEmpty" id="TabFocusEmpty"]
+
+[sub_resource type="StyleBoxFlat" id="TabHovered"]
+content_margin_left = 22.0
+content_margin_top = 9.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.23, 0.19, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.6, 0.38, 0.11, 0.8)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+
+[sub_resource type="StyleBoxFlat" id="TabSelected"]
+content_margin_left = 22.0
+content_margin_top = 9.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.26, 0.215, 0.15, 1)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_color = Color(0.85, 0.55, 0.16, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+
+[sub_resource type="StyleBoxFlat" id="TabUnselected"]
+content_margin_left = 22.0
+content_margin_top = 9.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+bg_color = Color(0.17, 0.14, 0.095, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.28, 0.22, 0.15, 0.6)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+
+[resource]
+default_font = ExtResource("5_mono")
+default_font_size = 16
+Button/colors/font_color = Color(0.82, 0.73, 0.55, 1)
+Button/colors/font_disabled_color = Color(0.3, 0.26, 0.19, 1)
+Button/colors/font_focus_color = Color(0.92, 0.85, 0.68, 1)
+Button/colors/font_hover_color = Color(0.92, 0.85, 0.68, 1)
+Button/colors/font_pressed_color = Color(0.85, 0.55, 0.16, 1)
+Button/fonts/font = ExtResource("6_mono_bold")
+Button/styles/disabled = SubResource("ButtonDisabled")
+Button/styles/focus = SubResource("ButtonFocus")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonPressed")
+CheckButton/colors/font_color = Color(0.82, 0.73, 0.55, 1)
+CheckButton/colors/font_focus_color = Color(0.92, 0.85, 0.68, 1)
+CheckButton/colors/font_hover_color = Color(0.92, 0.85, 0.68, 1)
+CheckButton/colors/font_hover_pressed_color = Color(0.92, 0.85, 0.68, 1)
+CheckButton/colors/font_pressed_color = Color(0.82, 0.73, 0.55, 1)
+CheckButton/icons/checked = ExtResource("4_switch_on")
+CheckButton/icons/unchecked = ExtResource("3_switch_off")
+CheckButton/styles/focus = SubResource("ButtonFocus")
+CheckButton/styles/hover = SubResource("CheckEmpty")
+CheckButton/styles/hover_pressed = SubResource("CheckEmpty")
+CheckButton/styles/normal = SubResource("CheckEmpty")
+CheckButton/styles/pressed = SubResource("CheckEmpty")
+HSlider/icons/grabber = ExtResource("1_grabber")
+HSlider/icons/grabber_disabled = ExtResource("1_grabber")
+HSlider/icons/grabber_highlight = ExtResource("2_grabber_hover")
+HSlider/styles/grabber_area = SubResource("SliderFill")
+HSlider/styles/grabber_area_highlight = SubResource("SliderFill")
+HSlider/styles/slider = SubResource("SliderTrack")
+Label/colors/font_color = Color(0.82, 0.73, 0.55, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 0
+OptionButton/colors/font_color = Color(0.82, 0.73, 0.55, 1)
+OptionButton/colors/font_focus_color = Color(0.92, 0.85, 0.68, 1)
+OptionButton/colors/font_hover_color = Color(0.92, 0.85, 0.68, 1)
+OptionButton/colors/font_pressed_color = Color(0.85, 0.55, 0.16, 1)
+OptionButton/fonts/font = ExtResource("6_mono_bold")
+OptionButton/styles/disabled = SubResource("ButtonDisabled")
+OptionButton/styles/focus = SubResource("ButtonFocus")
+OptionButton/styles/hover = SubResource("ButtonHover")
+OptionButton/styles/normal = SubResource("ButtonNormal")
+OptionButton/styles/pressed = SubResource("ButtonPressed")
+PanelContainer/styles/panel = SubResource("PaperPanel")
+PopupMenu/colors/font_accelerator_color = Color(0.85, 0.55, 0.16, 1)
+PopupMenu/colors/font_color = Color(0.82, 0.73, 0.55, 1)
+PopupMenu/colors/font_hover_color = Color(0.92, 0.85, 0.68, 1)
+PopupMenu/styles/hover = SubResource("PopupHover")
+PopupMenu/styles/panel = SubResource("PopupPanel")
+TabContainer/colors/font_hovered_color = Color(0.92, 0.85, 0.68, 1)
+TabContainer/colors/font_selected_color = Color(0.82, 0.73, 0.55, 1)
+TabContainer/colors/font_unselected_color = Color(0.62, 0.55, 0.42, 1)
+TabContainer/fonts/font = ExtResource("6_mono_bold")
+TabContainer/styles/panel = SubResource("TabPanel")
+TabContainer/styles/tab_focus = SubResource("TabFocusEmpty")
+TabContainer/styles/tab_hovered = SubResource("TabHovered")
+TabContainer/styles/tab_selected = SubResource("TabSelected")
+TabContainer/styles/tab_unselected = SubResource("TabUnselected")
+VBoxContainer/constants/separation = 12

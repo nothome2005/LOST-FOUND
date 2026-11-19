@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bikgbodl8slmx"]
 
-[ext_resource type="Script" path="res://_DevTest/debug_sandbox.gd" id="1_root"]
-[ext_resource type="PackedScene" path="res://scenes/world/main.tscn" id="2_main"]
+[ext_resource type="Script" uid="uid://de5v1dvuilxpc" path="res://_DevTest/debug_sandbox.gd" id="1_root"]
+[ext_resource type="PackedScene" uid="uid://dht3h0q8qrfc2" path="res://scenes/world/main.tscn" id="2_main"]
 [ext_resource type="Script" uid="uid://cvnvtfy5gof3e" path="res://_DevTest/debug_modules/baggage_module.gd" id="3_baggage"]
 [ext_resource type="Script" uid="uid://ggxljbrmu2cd" path="res://_DevTest/debug_modules/aircraft_module.gd" id="4_aircraft"]
 [ext_resource type="Script" uid="uid://2fiefte5gh52" path="res://_DevTest/debug_modules/sequence_module.gd" id="5_sequence"]
@@ -32,9 +32,9 @@ script = ExtResource("6_door")
 [node name="Player" type="Node" parent="Modules" unique_id=1451031775]
 script = ExtResource("7_player")
 
-[node name="DebugUI" type="CanvasLayer" parent="."]
+[node name="DebugUI" type="CanvasLayer" parent="." unique_id=1174572648]
 
-[node name="Margin" type="MarginContainer" parent="DebugUI"]
+[node name="Margin" type="MarginContainer" parent="DebugUI" unique_id=1333862700]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,8 +44,9 @@ theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
 
-[node name="DebugStatus" type="Label" parent="DebugUI/Margin"]
+[node name="DebugStatus" type="Label" parent="DebugUI/Margin" unique_id=1488261653]
 unique_name_in_owner = true
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.851, 0.353, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
 theme_override_constants/outline_size = 6

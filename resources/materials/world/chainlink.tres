@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c4caeanopphjm"]
 
-[ext_resource type="Shader" path="res://resources/materials/world/chainlink.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://6sxb5xexnc2b" path="res://resources/materials/world/chainlink.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "Yard chain-link mesh"

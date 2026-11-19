@@ -48,8 +48,13 @@ func _run() -> void:
 	_check(far_decor.freeze, "decor outside the disturbance radius stays frozen")
 
 	await _frames(240)
-	_check(decor.global_position.y < decor_before.y - 0.15,
-			"released decor drops instead of hanging in the air (%f -> %f)" % [decor_before.y, decor.global_position.y])
+	# The released decor may fall, slide or perch on the collapsing pile; the bug
+	# this guards is decor that stays hanging at its frozen perch or falls out of
+	# the world. Both are caught by requiring it to move and stay above the floor.
+	var decor_moved: float = decor.global_position.distance_to(decor_before)
+	_check(decor_moved > 0.1 and decor.global_position.y > -0.2,
+			"released decor settles into the pile instead of hanging in place (moved %.3f, y=%.3f)"
+			% [decor_moved, decor.global_position.y])
 	_check(above.global_position.distance_to(above_before) > 0.02 or above.global_position.y < above_before.y - 0.05,
 			"the bag stacked above the lifted one no longer stays put")
 

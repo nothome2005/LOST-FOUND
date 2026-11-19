@@ -85,6 +85,8 @@ func _run() -> void:
 	await _capture("interaction_highlight_none")
 
 	_check(bench.place_item(bag), "the workbench docks the starter case")
+	bag = bench.get("item") as RigidBody3D
+	_check(is_instance_valid(bag), "the docked case is the full interactive scene")
 	player.position = Vector3(0, 0.05, 0)
 	player.velocity = Vector3.ZERO
 	camera.look_at(bag.global_position + Vector3(0, 0.14, 0))

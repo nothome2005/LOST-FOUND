@@ -7,6 +7,13 @@ const ITEM_SCENES: Array[PackedScene] = [
 	preload("res://scenes/items/leather_trunk.tscn"),
 	preload("res://scenes/items/metal_case.tscn"),
 ]
+const PILE_SCENES: Array[PackedScene] = [
+	preload("res://scenes/items/spinner_suitcase_pile.tscn"),
+	preload("res://scenes/items/duck_bag_pile.tscn"),
+	preload("res://scenes/items/travel_duffel_pile.tscn"),
+	preload("res://scenes/items/leather_trunk_pile.tscn"),
+	preload("res://scenes/items/metal_case_pile.tscn"),
+]
 const ZIPPER_BAG_TRIANGLE_BUDGETS: Array[int] = [10000, 8000, 5000]
 const STRESS_COUNT: int = 200
 const SAMPLE_FRAMES: int = 180
@@ -62,23 +69,69 @@ func _profile() -> void:
 	var baggage: Node3D = current_scene.get_node("Baggage")
 	var hud: CanvasLayer = current_scene.get_node("%HUD")
 	hud.hide()
+	if "--live" in OS.get_cmdline_user_args():
+		_swap_to_live(baggage)
+		await physics_frame
 	paused = true
 	player.position = Vector3(0.35, 1.15, 5.55)
 	camera.look_at(Vector3(-0.8, 0.65, -0.9))
 	await _sample("hangar")
 
+	var stress: Array[RigidBody3D] = []
 	for index: int in range(STRESS_COUNT):
 		var item: RigidBody3D = ITEM_SCENES[index % ITEM_SCENES.size()].instantiate()
-		item.freeze = true
-		var level: int = index / 100
-		var row: int = (index % 100) / 10
-		var column: int = index % 10
-		item.position = Vector3(-2.9 + column * 0.64, 0.04 + level * 0.42, 1.8 - row * 0.7)
+		_place_stress(item, index)
+		stress.append(item)
 		baggage.add_child(item)
-	await _sample("hangar + %d bags" % STRESS_COUNT)
+	await _sample("hangar + %d live bags" % STRESS_COUNT)
+	for item: RigidBody3D in stress:
+		item.queue_free()
+	stress.clear()
+	await physics_frame
+	await physics_frame
+	for index: int in range(STRESS_COUNT):
+		var item: RigidBody3D = PILE_SCENES[index % PILE_SCENES.size()].instantiate()
+		_place_stress(item, index)
+		baggage.add_child(item)
+	await _sample("hangar + %d pile bags" % STRESS_COUNT)
 
 
-## Reports median and 95th percentile frame GPU time, plus visible and shadow triangles.
+## Restores every pile proxy to its full live scene, preserving name and pose,
+## so the hangar sample can be compared against the pre-optimization baseline.
+func _swap_to_live(baggage: Node3D) -> void:
+	var proxies: Array[RigidBody3D] = []
+	for node: Node in baggage.find_children("*", "RigidBody3D", true, false):
+		proxies.append(node as RigidBody3D)
+	for proxy: RigidBody3D in proxies:
+		var live_scene: PackedScene = proxy.get("live_scene") as PackedScene
+		if live_scene == null:
+			continue
+		var live: RigidBody3D = live_scene.instantiate() as RigidBody3D
+		var pose: Transform3D = proxy.global_transform
+		var layer: int = proxy.collision_layer
+		var mask: int = proxy.collision_mask
+		var frozen: bool = proxy.freeze
+		var proxy_name: StringName = proxy.name
+		proxy.name = StringName(str(proxy_name) + "_proxy")
+		proxy.get_parent().add_child(live)
+		live.name = proxy_name
+		live.global_transform = pose
+		live.collision_layer = layer
+		live.collision_mask = mask
+		live.freeze = frozen
+		proxy.queue_free()
+
+
+## Stacks the stress batch in two frozen layers inside the hangar.
+func _place_stress(item: RigidBody3D, index: int) -> void:
+	item.freeze = true
+	var level: int = index / 100
+	var row: int = (index % 100) / 10
+	var column: int = index % 10
+	item.position = Vector3(-2.9 + column * 0.64, 0.04 + level * 0.42, 1.8 - row * 0.7)
+
+
+## Reports median and 95th percentile frame GPU time, draw calls and triangles.
 func _sample(label: String) -> void:
 	for frame: int in range(90):
 		await RenderingServer.frame_post_draw
@@ -89,6 +142,8 @@ func _sample(label: String) -> void:
 	gpu_ms.sort()
 	var visible: int = root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
 	var shadow: int = root.get_render_info(Viewport.RENDER_INFO_TYPE_SHADOW, Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
-	print("%s: GPU %.2f ms median, %.2f ms p95, %d visible + %d shadow primitives" % [
-		label, gpu_ms[SAMPLE_FRAMES / 2], gpu_ms[SAMPLE_FRAMES * 95 / 100], visible, shadow,
+	var draws: int = root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
+	var shadow_draws: int = root.get_render_info(Viewport.RENDER_INFO_TYPE_SHADOW, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
+	print("%s: GPU %.2f ms median, %.2f ms p95, %d+%d draw calls, %d visible + %d shadow primitives" % [
+		label, gpu_ms[SAMPLE_FRAMES / 2], gpu_ms[SAMPLE_FRAMES * 95 / 100], draws, shadow_draws, visible, shadow,
 	])

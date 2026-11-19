@@ -15,10 +15,17 @@ signal quit_requested
 @onready var carry_status: Label = %CarryStatus
 @onready var crosshair: Label = %Crosshair
 @onready var pause_overlay: ColorRect = %PauseOverlay
+@onready var folder_wrapper: VBoxContainer = %FolderWrapper
+@onready var pause_page: VBoxContainer = %PausePage
 @onready var resume_button: Button = %ResumeButton
+@onready var settings_button: Button = %SettingsButton
+@onready var quit_button: Button = %QuitButton
+@onready var settings_menu: SettingsMenu = %SettingsMenu
 @onready var focus_tag: PanelContainer = %FocusTag
 @onready var focus_name_label: Label = %FocusName
 @onready var focus_action_label: Label = %FocusAction
+@onready var stamp_seal: TextureRect = %StampSeal
+@onready var pause_stamp: TextureRect = %PauseStamp
 
 ## Tracks whether this HUD has installed a native cursor.
 var _inspection_cursor_active: bool = false
@@ -28,6 +35,15 @@ var _focus_target: Node3D
 var _focus_height: float = 0.4
 ## Whether the interaction context has text to display.
 var _context_active: bool = false
+## Active tween running the pause folder entrance or exit.
+var _folder_tween: Tween
+## Active tween running the page switch inside the folder.
+var _page_tween: Tween
+
+func _ready() -> void:
+	_attach_button_feedback(resume_button)
+	_attach_button_feedback(settings_button)
+	_attach_button_feedback(quit_button)
 
 func show_context(item_name: String, action: String, carrying: bool) -> void:
 	_context_active = not item_name.is_empty()
@@ -79,9 +95,92 @@ func _visual_height(target: Node3D) -> float:
 	return clampf(bounds.end.y - target.global_position.y, 0.12, 1.4)
 
 func show_pause(value: bool) -> void:
+	if _folder_tween and _folder_tween.is_valid():
+		_folder_tween.kill()
 	pause_overlay.visible = value
 	if value:
+		_show_pause_page()
 		resume_button.grab_focus()
+		_animate_folder_entrance()
+
+func _animate_folder_entrance() -> void:
+	folder_wrapper.pivot_offset = folder_wrapper.size * 0.5
+	folder_wrapper.scale = Vector2(0.92, 0.92)
+	folder_wrapper.modulate.a = 0.0
+	_folder_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	_folder_tween.tween_property(folder_wrapper, "scale", Vector2.ONE, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_folder_tween.tween_property(folder_wrapper, "modulate:a", 1.0, 0.20)
+	var mat: ShaderMaterial = pause_overlay.material as ShaderMaterial
+	if mat != null:
+		mat.set_shader_parameter("blur_amount", 0.0)
+		mat.set_shader_parameter("vignette_opacity", 0.0)
+		_folder_tween.tween_property(mat, "shader_parameter/blur_amount", 2.4, 0.24)
+		_folder_tween.tween_property(mat, "shader_parameter/vignette_opacity", 0.7, 0.24)
+	_stamp_slam(stamp_seal, 0.55, 0.10)
+	_stamp_slam(pause_stamp, 0.5, 0.22)
+
+## Slams an ink stamp onto the sheet: fast drop, slight rebound, ink fade-in.
+func _stamp_slam(stamp: TextureRect, alpha: float, delay: float) -> void:
+	stamp.pivot_offset = stamp.custom_minimum_size * 0.5
+	stamp.scale = Vector2(1.6, 1.6)
+	stamp.modulate.a = 0.0
+	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_interval(delay)
+	tween.tween_property(stamp, "modulate:a", alpha, 0.05)
+	tween.parallel().tween_property(stamp, "scale", Vector2(0.96, 0.96), 0.12).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tween.tween_property(stamp, "scale", Vector2.ONE, 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+## Reports whether the pause overlay is currently showing the settings page.
+func is_settings_open() -> bool:
+	return settings_menu.visible
+
+## Returns from the settings page to the primary pause page.
+func close_settings() -> void:
+	settings_menu.close_menu()
+
+func _show_pause_page() -> void:
+	pause_page.visible = true
+	pause_page.position = Vector2.ZERO
+	pause_page.modulate.a = 1.0
+	settings_menu.visible = false
+
+func _on_settings_pressed() -> void:
+	if _page_tween and _page_tween.is_valid():
+		_page_tween.kill()
+	pause_page.visible = false
+	settings_menu.show_menu()
+	settings_menu.position.x = 20.0
+	settings_menu.modulate.a = 0.0
+	_page_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	_page_tween.tween_property(settings_menu, "position:x", 0.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_page_tween.tween_property(settings_menu, "modulate:a", 1.0, 0.18)
+
+func _on_settings_closed() -> void:
+	if _page_tween and _page_tween.is_valid():
+		_page_tween.kill()
+	settings_menu.visible = false
+	pause_page.visible = true
+	pause_page.position.x = -20.0
+	pause_page.modulate.a = 0.0
+	_page_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	_page_tween.tween_property(pause_page, "position:x", 0.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_page_tween.tween_property(pause_page, "modulate:a", 1.0, 0.18)
+	settings_button.grab_focus()
+
+## Adds a smooth tactile scale micro-tween on button hover and focus.
+func _attach_button_feedback(button: Button) -> void:
+	if button == null:
+		return
+	button.pivot_offset = button.custom_minimum_size * 0.5
+	button.mouse_entered.connect(func() -> void: _tween_button_scale(button, Vector2(1.025, 1.025)))
+	button.mouse_exited.connect(func() -> void: _tween_button_scale(button, Vector2.ONE))
+	button.focus_entered.connect(func() -> void: _tween_button_scale(button, Vector2(1.025, 1.025)))
+	button.focus_exited.connect(func() -> void: _tween_button_scale(button, Vector2.ONE))
+
+func _tween_button_scale(button: Button, target_scale: Vector2) -> void:
+	button.pivot_offset = button.size * 0.5
+	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(button, "scale", target_scale, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 ## Hides the walking reticle while the player uses the pointer at the workbench.
 func show_inspection(active: bool) -> void:

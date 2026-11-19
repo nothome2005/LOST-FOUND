@@ -410,11 +410,13 @@ def _hangar_door(root, m):
     box("LeafTop", (.53, .015, 1.97), (1.06, .06, .38), m["door_paint"], leaf, .005)
     box("LeafLeft", (.11, .015, 1.53), (.22, .06, .50), m["door_paint"], leaf, .005)
     box("LeafRight", (.89, .015, 1.53), (.34, .06, .50), m["door_paint"], leaf, .005)
-    for z in (1.26, 1.80):
-        box("VisionFrame", (.47, .015, z), (.58, .09, .04), m["door_steel"], leaf, .003)
-    for x in (.20, .74):
-        box("VisionFrame", (x, .015, 1.53), (.04, .09, .58), m["door_steel"], leaf, .003)
-    box("VisionGlass", (.47, .015, 1.53), (.50, .02, .50), m["door_glass"], leaf, 0)
+    # Frame lips run 6 mm into the opening and the glass tucks under them, so
+    # no frame, leaf or glass face shares a plane (z-fighting in the reveal).
+    for z in (1.263, 1.797):
+        box("VisionFrame", (.47, .015, z), (.58, .09, .046), m["door_steel"], leaf, .003)
+    for x in (.203, .737):
+        box("VisionFrame", (x, .015, 1.53), (.046, .09, .58), m["door_steel"], leaf, .003)
+    box("VisionGlass", (.47, .015, 1.53), (.56, .02, .54), m["door_glass"], leaf, 0)
     for z in (1.40, 1.53, 1.66):
         box("GlassWire", (.47, .027, z), (.49, .004, .008), m["door_steel"], leaf, 0)
     for x in (.385, .47, .555):

@@ -44,6 +44,9 @@ func _run() -> void:
 	interaction.call("interact")
 	await _frames(30)
 	_check(interaction.get("held_item") == null, "Workbench accepts carried luggage")
+	bag = bench.get("item") as RigidBody3D
+	_check(is_instance_valid(bag) and bag.get("opening") != null,
+		"The workbench swaps the pile bag for the full interactive case")
 	var mat_center: Vector3 = mat.global_position
 	var mat_shape: BoxShape3D = mat.shape as BoxShape3D
 	var resting_point: Vector3 = mat_center + Vector3.UP * (mat_shape.size.y * 0.5)
@@ -94,7 +97,8 @@ func _run() -> void:
 	await _frames(3)
 	for path: String in ["Baggage/LooseMetal", "Baggage/PileTrunkA"]:
 		var fixture: RigidBody3D = world.get_node(path)
-		_check(bench.call("place_item", fixture), "%s fits the inspection mat" % fixture.name)
+		_check(bench.call("place_item", fixture), "%s fits the inspection mat" % path)
+		fixture = bench.get("item") as RigidBody3D
 		await _frames(3)
 		camera.look_at(fixture.global_position + Vector3.UP * 0.12)
 		player.call("_unhandled_input", inspect)

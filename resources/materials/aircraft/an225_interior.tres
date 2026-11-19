@@ -1,24 +1,25 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dus8bj127x26y"]
 
-[ext_resource type="Shader" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/aircraft/aircraft_interior_albedo.png" id="2_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/aircraft/aircraft_interior_orm.png" id="3_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/aircraft/aircraft_interior_normal.png" id="4_normal"]
+[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://bh2833fltk1fo" path="res://assets/textures/aircraft/aircraft_interior_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://cdwimoiauuijv" path="res://assets/textures/aircraft/aircraft_interior_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" uid="uid://dgj6hg5p4wvyp" path="res://assets/textures/aircraft/aircraft_interior_normal.png" id="4_normal"]
 
 [resource]
 resource_name = "an225_interior"
+render_priority = 0
 shader = ExtResource("1_shader")
 shader_parameter/albedo_texture = ExtResource("2_albedo")
 shader_parameter/orm_texture = ExtResource("3_orm")
 shader_parameter/normal_texture = ExtResource("4_normal")
-shader_parameter/tint = Color(0.9500, 0.9800, 0.9000, 1)
-shader_parameter/tile_scale = Vector2(0.700, 0.700)
+shader_parameter/tint = Color(0.95, 0.98, 0.9, 1)
+shader_parameter/tile_scale = Vector2(0.7, 0.7)
 shader_parameter/macro_scale = Vector2(0.03, 0.03)
-shader_parameter/macro_strength = 0.140
-shader_parameter/macro_roughness = 0.060
-shader_parameter/normal_strength = 0.550
-shader_parameter/roughness_scale = 1.000
-shader_parameter/metallic_scale = 0.400
-shader_parameter/ao_strength = 0.850
+shader_parameter/macro_strength = 0.14
+shader_parameter/macro_roughness = 0.06
+shader_parameter/normal_strength = 0.55
+shader_parameter/roughness_scale = 1.0
+shader_parameter/metallic_scale = 0.4
+shader_parameter/ao_strength = 0.85
 shader_parameter/triplanar_sharpness = 8.0
 shader_parameter/object_space = false

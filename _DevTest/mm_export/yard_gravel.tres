@@ -1,0 +1,18 @@
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://c5e203nen7qfk"]
+
+[ext_resource type="Texture2D" uid="uid://lqifp0ot0jnq" path="res://_DevTest/mm_export/yard_gravel_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://di1mwybt0qcww" path="res://_DevTest/mm_export/yard_gravel_orm.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://co15fxvqi8yc1" path="res://_DevTest/mm_export/yard_gravel_normal.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://jfroid8qhna2" path="res://_DevTest/mm_export/yard_gravel_heightmap.png" id="4"]
+
+[resource]
+albedo_texture = ExtResource("1")
+orm_texture = ExtResource("2")
+normal_enabled = true
+normal_texture = ExtResource("3")
+heightmap_enabled = true
+heightmap_scale = 0.0
+heightmap_deep_parallax = true
+heightmap_min_layers = 8
+heightmap_max_layers = 32
+heightmap_texture = ExtResource("4")

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="SettingsProfile" format=3 uid="uid://bjfn3jisbu8k"]
+
+[ext_resource type="Script" uid="uid://bnvcw1lfbm4nu" path="res://scripts/settings/settings_profile.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")

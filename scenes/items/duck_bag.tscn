@@ -1,21 +1,21 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://hb2o6pab8qhr"]
 
-[ext_resource type="Script" path="res://scenes/items/suitcase.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://scenes/baggage/duck_bag.tscn" id="2_model"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/cloth_rustles.tres" id="3_cloth"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/bag_drops.tres" id="4_drops"]
-[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/bag_hits.tres" id="5_hits"]
+[ext_resource type="Script" uid="uid://dmdmopm724f3f" path="res://scenes/items/suitcase.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://clbhbnvj8ixuo" path="res://scenes/baggage/duck_bag.tscn" id="2_model"]
+[ext_resource type="AudioStream" path="res://resources/audio/cloth_rustles.tres" id="3_cloth"]
+[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="4_drops"]
+[ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="5_hits"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.51, 0.22, 0.42)
 
-[node name="DuckBag" type="RigidBody3D" node_paths=PackedStringArray("opening", "cloth_audio", "drop_audio", "impact_audio") groups=["luggage"]]
+[node name="DuckBag" type="RigidBody3D" unique_id=1310041185 node_paths=PackedStringArray("opening", "cloth_audio", "drop_audio", "impact_audio") groups=["luggage"]]
 collision_layer = 2
 collision_mask = 7
 mass = 2.0
+continuous_cd = true
 linear_damp = 1.5
 angular_damp = 4.0
-continuous_cd = true
 script = ExtResource("1_script")
 display_name = "Розовая сумка с уткой"
 opening = NodePath("Model")
@@ -23,35 +23,36 @@ cloth_audio = NodePath("ClothAudio")
 drop_audio = NodePath("DropAudio")
 impact_audio = NodePath("ImpactAudio")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1693927923]
 unique_name_in_owner = true
-position = Vector3(0, 0.115, -0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, -0.025)
 shape = SubResource("Box_case")
 
-[node name="Model" parent="." instance=ExtResource("2_model")]
+[node name="Model" parent="." unique_id=961950592 instance=ExtResource("2_model")]
 
-[node name="ClothAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1580562022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 stream = ExtResource("3_cloth")
 volume_db = -8.0
 unit_size = 1.2
 max_distance = 16.0
-attenuation = 1.4
+bus = &"SFX"
 
-[node name="DropAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="DropAudio" type="AudioStreamPlayer3D" parent="." unique_id=2088285714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0)
 stream = ExtResource("4_drops")
 volume_db = -8.0
 unit_size = 1.2
 max_distance = 16.0
-attenuation = 1.4
+bus = &"SFX"
 
-[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="." unique_id=1079735034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0)
 stream = ExtResource("5_hits")
 volume_db = -8.0
 unit_size = 1.2
 max_distance = 16.0
-attenuation = 1.4
+bus = &"SFX"
 
 [editable path="Model"]
+[editable path="Model/Model"]

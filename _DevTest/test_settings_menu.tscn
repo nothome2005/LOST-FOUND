@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4faw27ca6eik"]
+
+[ext_resource type="Script" uid="uid://p7lrcfg1guob" path="res://_DevTest/test_settings_menu.gd" id="1_test"]
+
+[node name="TestSettingsMenu" type="Node" unique_id=448720987]
+process_mode = 3
+script = ExtResource("1_test")

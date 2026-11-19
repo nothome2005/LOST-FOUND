@@ -1,44 +1,43 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene format=3 uid="uid://dht3h0q8qrfc2"]
 
-[ext_resource type="Script" path="res://scenes/world/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://scenes/world/hangar.tscn" id="2_hangar"]
-[ext_resource type="PackedScene" path="res://scenes/world/hangar_yard.tscn" id="2_yard"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
-[ext_resource type="PackedScene" path="res://scenes/items/spinner_suitcase.tscn" id="5_spinner"]
-[ext_resource type="PackedScene" path="res://scenes/items/duck_bag.tscn" id="6_duck"]
-[ext_resource type="PackedScene" path="res://scenes/items/leather_trunk.tscn" id="7_trunk"]
-[ext_resource type="PackedScene" path="res://scenes/items/metal_case.tscn" id="8_metal"]
-[ext_resource type="PackedScene" path="res://scenes/items/travel_duffel.tscn" id="9_duffel"]
-[ext_resource type="Material" path="res://resources/materials/world/warehouse_style.tres" id="15_style"]
-[ext_resource type="PackedScene" path="res://scenes/world/an225_mriya.tscn" id="16_aircraft"]
-[ext_resource type="Script" path="res://scenes/world/landing_sequence.gd" id="17_sequence"]
-[ext_resource type="AudioStream" path="res://assets/audio/aircraft_rumble.wav" id="18_rumble"]
-[ext_resource type="AudioStream" path="res://assets/audio/landing_thud.wav" id="19_thud"]
-[ext_resource type="PackedScene" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
+[ext_resource type="Script" uid="uid://2jdxkw68sm0d" path="res://scenes/world/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://c4ycpxexd2glp" path="res://scenes/world/hangar.tscn" id="2_hangar"]
+[ext_resource type="PackedScene" uid="uid://cyhi1gvfhqags" path="res://scenes/world/hangar_yard.tscn" id="2_yard"]
+[ext_resource type="PackedScene" uid="uid://cxtff8icypuxl" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://b6le02iycdnf2" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://crmy23n816ado" path="res://scenes/items/spinner_suitcase_pile.tscn" id="5_spinner"]
+[ext_resource type="PackedScene" uid="uid://d2o70b2h4yq1k" path="res://scenes/items/duck_bag_pile.tscn" id="6_duck"]
+[ext_resource type="PackedScene" uid="uid://dvo72njui38lg" path="res://scenes/items/leather_trunk_pile.tscn" id="7_trunk"]
+[ext_resource type="PackedScene" uid="uid://ejspw4nu80f1" path="res://scenes/items/metal_case_pile.tscn" id="8_metal"]
+[ext_resource type="PackedScene" uid="uid://7nj36qg0q5k" path="res://scenes/items/travel_duffel_pile.tscn" id="9_duffel"]
+[ext_resource type="Material" uid="uid://bvfa233r1xves" path="res://resources/materials/world/warehouse_style.tres" id="15_style"]
+[ext_resource type="PackedScene" uid="uid://cmltkxobmykqj" path="res://scenes/world/an225_mriya.tscn" id="16_aircraft"]
+[ext_resource type="Script" uid="uid://0ax45pq82vtt" path="res://scenes/world/landing_sequence.gd" id="17_sequence"]
+[ext_resource type="AudioStream" uid="uid://d4itpnee6rw6x" path="res://assets/audio/aircraft_rumble.wav" id="18_rumble"]
+[ext_resource type="AudioStream" uid="uid://d4bfwjcc6amsk" path="res://assets/audio/landing_thud.wav" id="19_thud"]
+[ext_resource type="PackedScene" uid="uid://cctfi36bvbewt" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=91219370]
 process_mode = 3
 script = ExtResource("1_main")
 
-[node name="Hangar" parent="." instance=ExtResource("2_hangar")]
+[node name="Hangar" parent="." unique_id=1241147942 instance=ExtResource("2_hangar")]
 process_mode = 1
 
-[node name="Yard" parent="." instance=ExtResource("2_yard")]
+[node name="Yard" parent="." unique_id=1452443455 instance=ExtResource("2_yard")]
 process_mode = 1
 
-[node name="OutdoorAmbience" parent="." instance=ExtResource("20_ambience")]
+[node name="OutdoorAmbience" parent="." unique_id=562564064 instance=ExtResource("20_ambience")]
 
-[node name="Aircraft" parent="." instance=ExtResource("16_aircraft")]
+[node name="Aircraft" parent="." unique_id=1243098977 instance=ExtResource("16_aircraft")]
 process_mode = 1
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 400, 0, 8)
 visible = false
-position = Vector3(400, 0, 8)
-rotation = Vector3(0, 1.5707964, 0)
 
-[node name="WarehouseStyle" type="MeshInstance3D" parent="."]
+[node name="WarehouseStyle" type="MeshInstance3D" parent="." unique_id=2002705593]
 unique_name_in_owner = true
 material_override = ExtResource("15_style")
 cast_shadow = 0
@@ -47,305 +46,250 @@ ignore_occlusion_culling = true
 gi_mode = 0
 mesh = SubResource("QuadMesh_warehouse_style")
 
-[node name="Player" parent="." instance=ExtResource("3_player")]
+[node name="Player" parent="." unique_id=90095316 instance=ExtResource("3_player")]
 unique_name_in_owner = true
-position = Vector3(0, 0.05, 4.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4.5)
 
-[node name="Baggage" type="Node3D" parent="."]
+[node name="Baggage" type="Node3D" parent="." unique_id=1700668217]
 process_mode = 1
 
-[node name="StarterCase" parent="Baggage" instance=ExtResource("5_spinner")]
-position = Vector3(1.9, 0.03, 4.7)
-rotation = Vector3(0, -0.28, 0)
+[node name="StarterCase" parent="Baggage" unique_id=643698149 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.96105546, 0, -0.27635565, 0, 1, 0, 0.27635565, 0, 0.96105546, 1.9, 0.03, 4.7)
 
-[node name="PinkBag" parent="Baggage" instance=ExtResource("6_duck")]
-position = Vector3(-1.75, 1.0, 3.42)
-rotation = Vector3(0, -0.3, 0)
+[node name="PinkBag" parent="Baggage" unique_id=1452436674 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9553365, 0, -0.29552022, 0, 1, 0, 0.29552022, 0, 0.9553365, -1.75, 1, 3.42)
 
-[node name="ArrivingDuffel" parent="Baggage" instance=ExtResource("9_duffel")]
-position = Vector3(-0.55, 0.99, 1.4)
-rotation = Vector3(0, 0.08, 0)
+[node name="ArrivingDuffel" parent="Baggage" unique_id=838279500 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.99680173, 0, 0.07991469, 0, 1, 0, -0.07991469, 0, 0.99680173, -0.55, 0.99, 1.4)
 
-[node name="PileTrunkA" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-2.9, 0.03, -2.8)
-rotation = Vector3(0, 0.12, 0)
+[node name="PileTrunkA" parent="Baggage" unique_id=2030570259 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.99280864, 0, 0.119712204, 0, 1, 0, -0.119712204, 0, 0.99280864, -2.9, 0.03, -2.8)
 
-[node name="PileTrunkB" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-2.05, 0.03, -2.9)
-rotation = Vector3(0, -0.1, 0)
+[node name="PileTrunkB" parent="Baggage" unique_id=72093834 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -2.05, 0.03, -2.9)
 
-[node name="PileSpinnerA" parent="Baggage" instance=ExtResource("5_spinner")]
-position = Vector3(-2.4, 0.03, 3.45)
-rotation = Vector3(0, 1.35, 0)
+[node name="PileSpinnerA" parent="Baggage" unique_id=95123248 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.21900666, 0, 0.9757234, 0, 1, 0, -0.9757234, 0, 0.21900666, -2.4, 0.03, 3.45)
 
-[node name="PileMetalA" parent="Baggage" instance=ExtResource("8_metal")]
-position = Vector3(-1.05, 0.03, 2.8)
-rotation = Vector3(0, 0.3, 0)
+[node name="PileMetalA" parent="Baggage" unique_id=1758759498 instance=ExtResource("8_metal")]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -1.05, 0.03, 2.8)
 
-[node name="PileDuck" parent="Baggage" instance=ExtResource("6_duck")]
-position = Vector3(-2.35, 0.28, 2.75)
-rotation = Vector3(0, 0.1, 0)
+[node name="PileDuck" parent="Baggage" unique_id=1057993195 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -2.35, 0.28, 2.75)
 
-[node name="PileDuffel" parent="Baggage" instance=ExtResource("9_duffel")]
-position = Vector3(-1.05, 0.31, 3.5)
-rotation = Vector3(0, -0.1, 0)
+[node name="PileDuffel" parent="Baggage" unique_id=1857079426 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -1.05, 0.31, 3.5)
 
-[node name="PileMetalB" parent="Baggage" instance=ExtResource("8_metal")]
-position = Vector3(-2.3, 0.03, 4.1)
-rotation = Vector3(0, 0.2, 0)
+[node name="PileMetalB" parent="Baggage" unique_id=2109415886 instance=ExtResource("8_metal")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -2.3, 0.03, 4.1)
 
-[node name="PileTrunkC" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-1.75, 0.03, 3.4)
-rotation = Vector3(0, 0.05, 0)
+[node name="PileTrunkC" parent="Baggage" unique_id=1405831054 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.99875027, 0, 0.04997917, 0, 1, 0, -0.04997917, 0, 0.99875027, -1.75, 0.03, 3.4)
 
-[node name="PileSpinnerB" parent="Baggage" instance=ExtResource("5_spinner")]
-position = Vector3(-1.6, 0.03, 4.15)
-rotation = Vector3(0, 1.5, 0)
+[node name="PileSpinnerB" parent="Baggage" unique_id=1995248333 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.0707372, 0, 0.997495, 0, 1, 0, -0.997495, 0, 0.0707372, -1.6, 0.03, 4.15)
 
-[node name="LooseDuffel" parent="Baggage" instance=ExtResource("9_duffel")]
-position = Vector3(-1.05, 0.03, 3.5)
-rotation = Vector3(0, -0.2, 0)
+[node name="LooseDuffel" parent="Baggage" unique_id=701929922 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.9800666, -1.05, 0.03, 3.5)
 
-[node name="LooseMetal" parent="Baggage" instance=ExtResource("8_metal")]
-position = Vector3(-1.5, 0.03, -3.3)
-rotation = Vector3(0, 0.45, 0)
+[node name="LooseMetal" parent="Baggage" unique_id=206782859 instance=ExtResource("8_metal")]
+transform = Transform3D(0.90044713, 0, 0.43496552, 0, 1, 0, -0.43496552, 0, 0.90044713, -1.5, 0.03, -3.3)
 
-[node name="MoundTrunkA" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-2.35, 0.03, 2.75)
-rotation = Vector3(0, 0.1, 0)
+[node name="MoundTrunkA" parent="Baggage" unique_id=1533790866 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -2.35, 0.03, 2.75)
 
-[node name="MoundTrunkB" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-1.7, 0.03, 2.7)
-rotation = Vector3(0, -0.15, 0)
+[node name="MoundTrunkB" parent="Baggage" unique_id=121198483 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.9887711, 0, -0.14943814, 0, 1, 0, 0.14943814, 0, 0.9887711, -1.7, 0.03, 2.7)
 
-[node name="MoundMetalA" parent="Baggage" instance=ExtResource("8_metal")]
-position = Vector3(-1.72, 0.28, 2.72)
-rotation = Vector3(0, -0.1, 0)
+[node name="MoundMetalA" parent="Baggage" unique_id=983496110 instance=ExtResource("8_metal")]
+transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -1.72, 0.28, 2.72)
 
-[node name="MoundSpinnerA" parent="Baggage" instance=ExtResource("5_spinner")]
-position = Vector3(-1.05, 0.18, 2.8)
-rotation = Vector3(0, 1.2, 0)
+[node name="MoundSpinnerA" parent="Baggage" unique_id=1557626758 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.3623577, 0, 0.9320391, 0, 1, 0, -0.9320391, 0, 0.3623577, -1.05, 0.18, 2.8)
 
-[node name="MoundTrunkC" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-2.38, 0.3, 3.45)
-rotation = Vector3(0, 0, 0)
+[node name="MoundTrunkC" parent="Baggage" unique_id=102729779 instance=ExtResource("7_trunk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0.3, 3.45)
 
-[node name="MoundDuckA" parent="Baggage" instance=ExtResource("6_duck")]
-position = Vector3(-1.75, 0.28, 3.4)
-rotation = Vector3(0, 0.2, 0)
+[node name="MoundDuckA" parent="Baggage" unique_id=2067584645 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -1.75, 0.28, 3.4)
 
-[node name="MoundDuffelA" parent="Baggage" instance=ExtResource("9_duffel")]
-position = Vector3(-2.3, 0.18, 4.1)
-rotation = Vector3(0, 0.15, 0)
+[node name="MoundDuffelA" parent="Baggage" unique_id=1083701776 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.9887711, 0, 0.14943814, 0, 1, 0, -0.14943814, 0, 0.9887711, -2.3, 0.18, 4.1)
 
-[node name="MoundSpinnerB" parent="Baggage" instance=ExtResource("5_spinner")]
-position = Vector3(-1.6, 0.3, 4.15)
-rotation = Vector3(0, 1.4, 0)
+[node name="MoundSpinnerB" parent="Baggage" unique_id=2118546272 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, -1.6, 0.3, 4.15)
 
-[node name="MoundTrunkD" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-0.95, 0.19, 4.15)
-rotation = Vector3(0, -0.1, 0)
+[node name="MoundTrunkD" parent="Baggage" unique_id=1886070820 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -0.95, 0.19, 4.15)
 
-[node name="MoundMetalB" parent="Baggage" instance=ExtResource("8_metal")]
-position = Vector3(-2.35, 0.46, 2.78)
-rotation = Vector3(0, 0.05, 0)
+[node name="MoundMetalB" parent="Baggage" unique_id=23152734 instance=ExtResource("8_metal")]
+transform = Transform3D(0.99875027, 0, 0.04997917, 0, 1, 0, -0.04997917, 0, 0.99875027, -2.35, 0.46, 2.78)
 
-[node name="MoundSpinnerC" parent="Baggage" instance=ExtResource("5_spinner")]
-position = Vector3(-1.7, 0.45, 2.75)
-rotation = Vector3(0, 1.25, 0)
+[node name="MoundSpinnerC" parent="Baggage" unique_id=1174287387 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.31532237, 0, 0.9489846, 0, 1, 0, -0.9489846, 0, 0.31532237, -1.7, 0.45, 2.75)
 
-[node name="MoundDuckB" parent="Baggage" instance=ExtResource("6_duck")]
-position = Vector3(-1.05, 0.46, 2.82)
-rotation = Vector3(0, -0.2, 0)
+[node name="MoundDuckB" parent="Baggage" unique_id=1440083396 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.9800666, -1.05, 0.46, 2.82)
 
-[node name="MoundTrunkE" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-1.75, 0.46, 3.42)
-rotation = Vector3(0, 0.1, 0)
+[node name="MoundTrunkE" parent="Baggage" unique_id=1771670829 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -1.75, 0.46, 3.42)
 
-[node name="MoundMetalC" parent="Baggage" instance=ExtResource("8_metal")]
-position = Vector3(-2.38, 0.57, 3.45)
-rotation = Vector3(0, -0.15, 0)
+[node name="MoundMetalC" parent="Baggage" unique_id=1642200791 instance=ExtResource("8_metal")]
+transform = Transform3D(0.9887711, 0, -0.14943814, 0, 1, 0, 0.14943814, 0, 0.9887711, -2.38, 0.57, 3.45)
 
-[node name="MoundDuffelB" parent="Baggage" instance=ExtResource("9_duffel")]
-position = Vector3(-1.05, 0.48, 3.52)
-rotation = Vector3(0, 0.1, 0)
+[node name="MoundDuffelB" parent="Baggage" unique_id=1510651006 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -1.05, 0.48, 3.52)
 
-[node name="MoundSpinnerD" parent="Baggage" instance=ExtResource("5_spinner")]
-position = Vector3(-1.6, 0.58, 4.15)
-rotation = Vector3(0, 1.45, 0)
+[node name="MoundSpinnerD" parent="Baggage" unique_id=412488389 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.120502725, 0, 0.992713, 0, 1, 0, -0.992713, 0, 0.120502725, -1.6, 0.58, 4.15)
 
-[node name="MoundDuckC" parent="Baggage" instance=ExtResource("6_duck")]
-position = Vector3(-1.72, 0.73, 2.76)
-rotation = Vector3(0, 0.3, 0)
+[node name="MoundDuckC" parent="Baggage" unique_id=1491069779 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -1.72, 0.73, 2.76)
 
-[node name="MoundTrunkF" parent="Baggage" instance=ExtResource("7_trunk")]
-position = Vector3(-1.75, 0.73, 3.42)
-rotation = Vector3(0, -0.05, 0)
+[node name="MoundTrunkF" parent="Baggage" unique_id=1874387191 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.99875027, 0, -0.04997917, 0, 1, 0, 0.04997917, 0, 0.99875027, -1.75, 0.73, 3.42)
 
-[node name="MoundMetalD" parent="Baggage" instance=ExtResource("8_metal")]
-position = Vector3(-1.6, 0.87, 4.15)
-rotation = Vector3(0, 0.2, 0)
+[node name="MoundMetalD" parent="Baggage" unique_id=2036373739 instance=ExtResource("8_metal")]
+transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -1.6, 0.87, 4.15)
 
-[node name="HUD" parent="." instance=ExtResource("4_hud")]
+[node name="PileDecor" type="Node3D" parent="Baggage" unique_id=217809388]
+
+[node name="DecorTrunkSide" parent="Baggage/PileDecor" unique_id=2112384620 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.20922506, -0.93214417, 0.29552022, 0.9757234, 0.21900666, 0, -0.06472089, 0.288346, 0.9553365, -2.6, 0.55, 3.1)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorSpinnerTop" parent="Baggage/PileDecor" unique_id=1943243362 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.884639, -0.040417783, 0.46452138, 0.17346399, 0.9532584, -0.24740396, -0.43280935, 0.29944092, 0.8503006, -1.55, 1.02, 3.3)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorDuckTop" parent="Baggage/PileDecor" unique_id=18226796 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9285193, -0.14644086, -0.34118474, 0.119114146, 0.98784876, -0.09983342, 0.3516586, 0.05205733, 0.9346798, -1.85, 1.22, 3.55)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorMetalLean" parent="Baggage/PileDecor" unique_id=2009315759 instance=ExtResource("8_metal")]
+transform = Transform3D(0.86008936, 0.46986896, 0.19866933, -0.47942555, 0.87758255, 0, -0.17434874, -0.09524715, 0.9800666, -0.85, 0.35, 3.3)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorDuffelTop" parent="Baggage/PileDecor" unique_id=969329384 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.66758597, -0.24503091, 0.70305675, 0.14645933, 0.9690615, 0.19866933, -0.7299853, -0.029659651, 0.68281895, -2.1, 0.95, 3.9)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorTrunkFront" parent="Baggage/PileDecor" unique_id=1947687152 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.96836936, -0.16562635, -0.18662454, 0.09378079, 0.9346798, -0.3428978, 0.2312271, 0.31454992, 0.9206478, -1.35, 0.62, 4.35)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorSpinnerSide" parent="Baggage/PileDecor" unique_id=169313204 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.98718315, -0.11833182, 0.10708403, 0.14110874, 0.33375356, -0.9320391, 0.07455021, 0.9352038, 0.34617355, -2.45, 0.35, 4.3)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorDuckFront" parent="Baggage/PileDecor" unique_id=1222622860 instance=ExtResource("6_duck")]
+transform = Transform3D(0.816068, -0.12333662, 0.5646425, 0.14943814, 0.9887711, 0, -0.55830216, 0.08437912, 0.8253356, -1.15, 0.18, 4.6)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorSpinnerUpright" parent="Baggage/PileDecor" unique_id=438942004 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.9689124, 0.24139783, 0.054183114, 0, 0.21900666, -0.9757234, -0.24740396, 0.9453905, 0.21219827, -1.05, 0.32, 4.55)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorTrunkUpright" parent="Baggage/PileDecor" unique_id=96509969 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.118100695, -0.9729248, 0.19866933, 0.992713, 0.120502725, 0, -0.023940196, 0.19722162, 0.9800666, -2.5, 0.33, 4.6)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorMetalFront" parent="Baggage/PileDecor" unique_id=1026247702 instance=ExtResource("8_metal")]
+transform = Transform3D(0.695453, -0.041777324, 0.7173561, 0.059964005, 0.99820054, 0, -0.7160652, 0.043015543, 0.6967067, -1.5, 0.09, 4.85)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorDuckFront2" parent="Baggage/PileDecor" unique_id=1760512 instance=ExtResource("6_duck")]
+transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, -2.1, 0.09, 4.9)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorDuffelFront" parent="Baggage/PileDecor" unique_id=1490097194 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.93261737, -0.11245438, 0.3428978, 0.119712204, 0.99280864, 0, -0.3404319, 0.041049052, 0.9393727, -1.8, 0.15, 5.1)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorSpinnerTop2" parent="Baggage/PileDecor" unique_id=1226469973 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.4534335, 0.2396583, 0.85846484, 0.27219215, 0.87992316, -0.38941833, -0.8487105, 0.41024274, 0.33375356, -2.2, 1.05, 3.2)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorTrunkTop" parent="Baggage/PileDecor" unique_id=575568529 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.88379645, -0.0011848807, 0.46787018, 0.11682683, 0.9688794, -0.21822962, -0.4530512, 0.24753034, 0.85643053, -1.75, 1, 3.42)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorDuffelTop2" parent="Baggage/PileDecor" unique_id=411885693 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.60681814, -0.17853156, 0.774531, 0.0987124, 0.98383135, 0.14943814, -0.78868735, -0.01422596, 0.61463, -2.38, 0.75, 3.45)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorTrunkTop2" parent="Baggage/PileDecor" unique_id=87887527 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.78816575, -0.004764065, 0.61544466, 0.23635404, 0.9256374, -0.29552022, -0.5682707, 0.37838173, 0.7306817, -1.9, 1.18, 3.42)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorSpinnerTop3" parent="Baggage/PileDecor" unique_id=1685122861 instance=ExtResource("5_spinner")]
+transform = Transform3D(0.9625429, -0.13549617, 0.23484461, 0.2071513, 0.92635643, -0.31456655, -0.17492725, 0.35143214, 0.919726, -1.42, 1.16, 3.55)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorMetalTop" parent="Baggage/PileDecor" unique_id=472506083 instance=ExtResource("8_metal")]
+transform = Transform3D(0.637886, 0.060983315, 0.76771253, 0.14645933, 0.9690615, -0.19866933, -0.75607616, 0.23916703, 0.6092192, -1.7, 1.24, 3.42)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorDuckTop2" parent="Baggage/PileDecor" unique_id=1489975828 instance=ExtResource("6_duck")]
+transform = Transform3D(0.9222692, -0.03404944, 0.3850456, 0.0987124, 0.98383135, -0.14943814, -0.37373164, 0.17583098, 0.91071844, -1.75, 1.4, 3.42)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorDuffelTop4" parent="Baggage/PileDecor" unique_id=120589547 instance=ExtResource("9_duffel")]
+transform = Transform3D(0.7993044, -0.23425414, 0.5533872, 0.14645933, 0.9690615, 0.19866933, -0.5828054, -0.07774857, 0.80888385, -2.05, 1.38, 3.6)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="DecorTrunkUpright2" parent="Baggage/PileDecor" unique_id=1184267275 instance=ExtResource("7_trunk")]
+transform = Transform3D(0.0699429, -0.9862942, 0.14943814, 0.997495, 0.0707372, 0, -0.010570835, 0.1490638, 0.9887711, -1.35, 0.33, 4.75)
+collision_layer = 32
+collision_mask = 0
+freeze = true
+
+[node name="HUD" parent="." unique_id=46066731 instance=ExtResource("4_hud")]
 unique_name_in_owner = true
 
-[node name="PileDecor" type="Node3D" parent="Baggage"]
-
-[node name="DecorTrunkSide" parent="Baggage/PileDecor" instance=ExtResource("7_trunk")]
-position = Vector3(-2.6, 0.55, 3.1)
-rotation = Vector3(0, 0.3, 1.35)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorSpinnerTop" parent="Baggage/PileDecor" instance=ExtResource("5_spinner")]
-position = Vector3(-1.55, 1.02, 3.3)
-rotation = Vector3(0.25, 0.5, 0.18)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorDuckTop" parent="Baggage/PileDecor" instance=ExtResource("6_duck")]
-position = Vector3(-1.85, 1.22, 3.55)
-rotation = Vector3(0.1, -0.35, 0.12)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorMetalLean" parent="Baggage/PileDecor" instance=ExtResource("8_metal")]
-position = Vector3(-0.85, 0.35, 3.3)
-rotation = Vector3(0, 0.2, -0.5)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorDuffelTop" parent="Baggage/PileDecor" instance=ExtResource("9_duffel")]
-position = Vector3(-2.1, 0.95, 3.9)
-rotation = Vector3(-0.2, 0.8, 0.15)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorTrunkFront" parent="Baggage/PileDecor" instance=ExtResource("7_trunk")]
-position = Vector3(-1.35, 0.62, 4.35)
-rotation = Vector3(0.35, -0.2, 0.1)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorSpinnerSide" parent="Baggage/PileDecor" instance=ExtResource("5_spinner")]
-position = Vector3(-2.45, 0.35, 4.3)
-rotation = Vector3(1.2, 0.3, 0.4)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorDuckFront" parent="Baggage/PileDecor" instance=ExtResource("6_duck")]
-position = Vector3(-1.15, 0.18, 4.6)
-rotation = Vector3(0, 0.6, 0.15)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorSpinnerUpright" parent="Baggage/PileDecor" instance=ExtResource("5_spinner")]
-position = Vector3(-1.05, 0.32, 4.55)
-rotation = Vector3(1.35, 0.25, 0)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorTrunkUpright" parent="Baggage/PileDecor" instance=ExtResource("7_trunk")]
-position = Vector3(-2.5, 0.33, 4.6)
-rotation = Vector3(0, 0.2, 1.45)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorMetalFront" parent="Baggage/PileDecor" instance=ExtResource("8_metal")]
-position = Vector3(-1.5, 0.09, 4.85)
-rotation = Vector3(0, 0.8, 0.06)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorDuckFront2" parent="Baggage/PileDecor" instance=ExtResource("6_duck")]
-position = Vector3(-2.1, 0.09, 4.9)
-rotation = Vector3(0, -0.5, 0)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorDuffelFront" parent="Baggage/PileDecor" instance=ExtResource("9_duffel")]
-position = Vector3(-1.8, 0.15, 5.1)
-rotation = Vector3(0, 0.35, 0.12)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorSpinnerTop2" parent="Baggage/PileDecor" instance=ExtResource("5_spinner")]
-position = Vector3(-2.2, 1.05, 3.2)
-rotation = Vector3(0.4, 1.2, 0.3)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorTrunkTop" parent="Baggage/PileDecor" instance=ExtResource("7_trunk")]
-position = Vector3(-1.75, 1.0, 3.42)
-rotation = Vector3(0.22, 0.5, 0.12)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorDuffelTop2" parent="Baggage/PileDecor" instance=ExtResource("9_duffel")]
-position = Vector3(-2.38, 0.75, 3.45)
-rotation = Vector3(-0.15, 0.9, 0.1)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorTrunkTop2" parent="Baggage/PileDecor" instance=ExtResource("7_trunk")]
-position = Vector3(-1.9, 1.18, 3.42)
-rotation = Vector3(0.3, 0.7, 0.25)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorSpinnerTop3" parent="Baggage/PileDecor" instance=ExtResource("5_spinner")]
-position = Vector3(-1.42, 1.16, 3.55)
-rotation = Vector3(0.32, 0.25, 0.22)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorMetalTop" parent="Baggage/PileDecor" instance=ExtResource("8_metal")]
-position = Vector3(-1.7, 1.24, 3.42)
-rotation = Vector3(0.2, 0.9, 0.15)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorDuckTop2" parent="Baggage/PileDecor" instance=ExtResource("6_duck")]
-position = Vector3(-1.75, 1.4, 3.42)
-rotation = Vector3(0.15, 0.4, 0.1)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorDuffelTop4" parent="Baggage/PileDecor" instance=ExtResource("9_duffel")]
-position = Vector3(-2.05, 1.38, 3.6)
-rotation = Vector3(-0.2, 0.6, 0.15)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="DecorTrunkUpright2" parent="Baggage/PileDecor" instance=ExtResource("7_trunk")]
-position = Vector3(-1.35, 0.33, 4.75)
-rotation = Vector3(0, 0.15, 1.5)
-freeze = true
-collision_layer = 32
-collision_mask = 0
-
-[node name="LandingSequence" type="Node" parent="." node_paths=PackedStringArray("bag_root", "door", "aircraft", "shake", "rumble", "thud")]
+[node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "aircraft", "shake", "rumble", "thud")]
 process_mode = 1
 script = ExtResource("17_sequence")
 bag_root = NodePath("../Baggage")
@@ -354,32 +298,33 @@ aircraft = NodePath("../Aircraft")
 shake = NodePath("../Player/ShakePivot")
 rumble = NodePath("../AircraftRumble")
 thud = NodePath("../LandingThud")
-lock_duration = 7.5
 
-[node name="UnlockTimer" type="Timer" parent="LandingSequence"]
+[node name="UnlockTimer" type="Timer" parent="LandingSequence" unique_id=1244256556]
 unique_name_in_owner = true
 one_shot = true
 
-[node name="AircraftRumble" type="AudioStreamPlayer" parent="."]
+[node name="AircraftRumble" type="AudioStreamPlayer" parent="." unique_id=254985244]
 process_mode = 1
 stream = ExtResource("18_rumble")
 volume_db = -60.0
+bus = &"Ambience"
 
-[node name="LandingThud" type="AudioStreamPlayer3D" parent="."]
+[node name="LandingThud" type="AudioStreamPlayer3D" parent="." unique_id=1559595339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 8)
 stream = ExtResource("19_thud")
 volume_db = 3.0
 unit_size = 36.0
 max_distance = 500.0
+bus = &"SFX"
 
+[connection signal="inspection_changed" from="Player" to="HUD" method="show_inspection"]
 [connection signal="context_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_context"]
 [connection signal="focus_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_focus_target"]
 [connection signal="inspection_cursor_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_inspection_cursor"]
 [connection signal="item_picked_up" from="Player/ShakePivot/Camera3D/Interaction" to="LandingSequence" method="_on_item_picked_up"]
-[connection signal="inspection_changed" from="Player" to="HUD" method="show_inspection"]
-[connection signal="interior_changed" from="Hangar/WorldEnvironment" to="OutdoorAmbience" method="_on_interior_changed"]
-[connection signal="resume_requested" from="HUD" to="." method="_on_resume_requested"]
 [connection signal="quit_requested" from="HUD" to="." method="_on_quit_requested"]
+[connection signal="resume_requested" from="HUD" to="." method="_on_resume_requested"]
+[connection signal="sequence_finished" from="LandingSequence" to="Yard/Fence/GateAnim" method="play" binds= ["gate_open"]]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 
 [editable path="Player"]

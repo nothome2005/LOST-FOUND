@@ -22,4 +22,4 @@ shader_parameter/roughness_scale = 1.0
 shader_parameter/metallic_scale = 1.0
 shader_parameter/ao_strength = 0.8
 shader_parameter/triplanar_sharpness = 6.0
-shader_parameter/debug_mode = 0
+shader_parameter/object_space = false
