@@ -31,7 +31,6 @@ ssao_radius = 0.54
 ssao_intensity = 2.15
 ssao_detail = 0.82
 ssao_light_affect = 0.3
-ssil_enabled = true
 ssil_radius = 2.2
 ssil_intensity = 0.5
 glow_enabled = true

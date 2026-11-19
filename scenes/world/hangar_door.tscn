@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://l7k3jb6tu51e" path="res://assets/3d/environment/hangar_door/hangar_door.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://foj3d6oro2yr" path="res://scenes/world/hangar_door.gd" id="2_script"]
-[ext_resource type="AudioStream" path="res://resources/audio/door_hinges.tres" id="3_hinges"]
-[ext_resource type="AudioStream" path="res://resources/audio/door_closes.tres" id="4_closes"]
+[ext_resource type="AudioStream" uid="uid://6hrjmqugb2qx" path="res://resources/audio/door_hinges.tres" id="3_hinges"]
+[ext_resource type="AudioStream" uid="uid://by4txamwrvc52" path="res://resources/audio/door_closes.tres" id="4_closes"]
 
 [sub_resource type="BoxShape3D" id="Box_jamb"]
 size = Vector3(0.09, 2.2, 0.23)
@@ -92,7 +92,7 @@ close_audio = NodePath("CloseAudio")
 
 [node name="Model" parent="." unique_id=1695368191 instance=ExtResource("1_model")]
 
-[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1754828779) index="0" unique_id=105419980]
+[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 2140054657) index="0" unique_id=857732892]
 gi_mode = 0
 
 [node name="FrameCollision" type="StaticBody3D" parent="." unique_id=1027552009]

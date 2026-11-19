@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dmdmopm724f3f" path="res://scenes/items/suitcase.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://t2ao1vm10v3a" path="res://scenes/baggage/spinner_suitcase.tscn" id="2_model"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="4_drops"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="5_hits"]
+[ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="4_drops"]
+[ext_resource type="AudioStream" uid="uid://btgxnra4lv6ly" path="res://resources/audio/bag_hits.tres" id="5_hits"]
 
 [sub_resource type="PhysicsMaterial" id="Physics_luggage"]
 friction = 0.85

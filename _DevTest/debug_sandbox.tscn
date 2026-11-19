@@ -22,6 +22,8 @@ script = ExtResource("3_baggage")
 
 [node name="Aircraft" type="Node" parent="Modules" unique_id=275317623]
 script = ExtResource("4_aircraft")
+reveal = true
+ramp_open = true
 
 [node name="Sequence" type="Node" parent="Modules" unique_id=679633790]
 script = ExtResource("5_sequence")

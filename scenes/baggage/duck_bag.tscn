@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://clbhbnvj8ixuo"]
 
 [ext_resource type="PackedScene" uid="uid://cnq5c78627dmf" path="res://assets/3d/baggage/duck_bag/duck_bag.glb" id="1_model"]
-[ext_resource type="PackedScene" path="res://scenes/baggage/locks/zipper_pull.tscn" id="2_lock"]
+[ext_resource type="PackedScene" uid="uid://iihced2d6lsv" path="res://scenes/baggage/locks/zipper_pull.tscn" id="2_lock"]
 [ext_resource type="Script" uid="uid://de5hi0w8sj72i" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
-[ext_resource type="Curve3D" path="res://resources/baggage/duck_bag_zipper.tres" id="4_zipper_path"]
-[ext_resource type="Material" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_opens.tres" id="6_opens"]
+[ext_resource type="Curve3D" uid="uid://cv24wlcr3jjlw" path="res://resources/baggage/duck_bag_zipper.tres" id="4_zipper_path"]
+[ext_resource type="Material" uid="uid://dh7rx2ije7u3a" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
+[ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="6_opens"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.26, 0.09, 0.095)
@@ -19,13 +19,13 @@ open_audio = NodePath("OpenAudio")
 
 [node name="Model" parent="." unique_id=177934105 instance=ExtResource("1_model")]
 
-[node name="ZipperUpperRow" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1783133863) index="4" unique_id=1613231465]
+[node name="ZipperUpperRow" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 972933288) index="4" unique_id=1140209918]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, 0.0095, 0)
 
-[node name="LidGrip" type="Area3D" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1783133863) index="5" unique_id=602382358]
+[node name="LidGrip" type="Area3D" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 972933288) index="5" unique_id=602382358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, -0.301)
 collision_layer = 0
 collision_mask = 0
@@ -35,13 +35,13 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/DuckBag/Lid/LidGrip" unique_id=983471874]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="ZipperPull" parent="Model/DuckBag/LockMount" parent_id_path=PackedInt32Array(177934105, 1070329908) index="0" unique_id=35384378 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
+[node name="ZipperPull" parent="Model/DuckBag/LockMount" parent_id_path=PackedInt32Array(177934105, 164231178) index="0" unique_id=35384378 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
 drag_path = ExtResource("4_zipper_path")
 zipper_face = 1
 zipper_rows = [NodePath("../../Lid/ZipperUpperRow"), NodePath("../../ZipperLowerRow")]
 zipper_slider_row = NodePath("../../ZipperLowerRow")
 
-[node name="ZipperLowerRow" parent="Model/DuckBag" parent_id_path=PackedInt32Array(177934105, 326967030) index="10" unique_id=1656710749]
+[node name="ZipperLowerRow" parent="Model/DuckBag" parent_id_path=PackedInt32Array(177934105, 1929935461) index="10" unique_id=111917513]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2

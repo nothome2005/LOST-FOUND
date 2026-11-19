@@ -50,12 +50,12 @@ _subresources={
 "Powder-coated steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel.tres"
+"use_external/path": "uid://brjkuq4hlgbag"
 },
 "Rusted roof steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_roof_rust.tres",
-"use_external/path": "res://resources/materials/world/hangar_roof_rust.tres"
+"use_external/path": "uid://lowopw3gt3ws"
 }
 }
 }

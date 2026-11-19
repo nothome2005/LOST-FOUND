@@ -24,5 +24,3 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PickArea" unique_id=1439914209]
 shape = SubResource("BoxShape3D_pick")
-
-[connection signal="animation_finished" from="Model/AnimationPlayer" to="." method="_on_release_animation_finished"]

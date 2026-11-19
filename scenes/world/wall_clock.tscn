@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://eoerf75nsyuw" path="res://assets/3d/environment/wall_clock/wall_clock.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://duicd3cpiy2gu" path="res://scenes/world/wall_clock.gd" id="2_script"]
-[ext_resource type="AudioStream" path="res://resources/audio/clock_ticks.tres" id="3_ticks"]
+[ext_resource type="AudioStream" uid="uid://ca6woq1teni1r" path="res://resources/audio/clock_ticks.tres" id="3_ticks"]
 
 [node name="WallClock" type="Node3D" unique_id=440468841 node_paths=PackedStringArray("hour_hand", "minute_hand", "second_hand", "update_timer")]
 script = ExtResource("2_script")

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://crmy23n816ado"]
 
 [ext_resource type="Script" uid="uid://bspuvuo7j6js4" path="res://scenes/items/pile_bag.gd" id="1_script"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/pile/spinner_suitcase_pile.res" id="2_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://dqabq1qmtmkg0" path="res://resources/meshes/pile/spinner_suitcase_pile.res" id="2_mesh"]
 [ext_resource type="PackedScene" uid="uid://cohq7qjgvmart" path="res://scenes/items/spinner_suitcase.tscn" id="3_live"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
+[ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="5_drops"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/pile/spinner_suitcase_pile_teeth.res" id="6_teeth"]
 
 [sub_resource type="PhysicsMaterial" id="Physics_luggage"]
@@ -32,9 +32,9 @@ shape = SubResource("Box_case")
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1986448990]
 mesh = ExtResource("2_mesh")
 
-[node name="Teeth" type="MeshInstance3D" parent="."]
-mesh = ExtResource("6_teeth")
+[node name="Teeth" type="MeshInstance3D" parent="." unique_id=1448304408]
 cast_shadow = 0
+mesh = ExtResource("6_teeth")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1482757543]
 unique_name_in_owner = true

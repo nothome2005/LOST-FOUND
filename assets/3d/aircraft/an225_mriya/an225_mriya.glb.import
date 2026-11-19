@@ -45,72 +45,72 @@ _subresources={
 "Mriya Dark Metal": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_dark_metal.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_dark_metal.tres"
+"use_external/path": "uid://dbbgdskflqnst"
 },
 "Mriya Glass": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_glass.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_glass.tres"
+"use_external/path": "uid://cx0ssd3mi201o"
 },
 "Mriya Interior": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_interior.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_interior.tres"
+"use_external/path": "uid://dus8bj127x26y"
 },
 "Mriya Interior Dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_interior_dark.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_interior_dark.tres"
+"use_external/path": "uid://86mpb8w3ellr"
 },
 "Mriya Interior Ramp": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_interior_ramp.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_interior_ramp.tres"
+"use_external/path": "uid://cwho5nr0w5clv"
 },
 "Mriya Light": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_light.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_light.tres"
+"use_external/path": "uid://ma6a5gih2gfy"
 },
 "Mriya Metal": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_metal.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_metal.tres"
+"use_external/path": "uid://bdjjil2ewcsg3"
 },
 "Mriya Paint": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_paint.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_paint.tres"
+"use_external/path": "uid://076khcx1eibk"
 },
 "Mriya Paint Blue": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_blue.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_paint_blue.tres"
+"use_external/path": "uid://bgaxtdt2njq5m"
 },
 "Mriya Paint Dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_dark.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_paint_dark.tres"
+"use_external/path": "uid://vx0kcfms2qmg"
 },
 "Mriya Paint Grey": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_grey.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_paint_grey.tres"
+"use_external/path": "uid://c1fx67wgp2mjo"
 },
 "Mriya Paint Ramp": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_ramp.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_paint_ramp.tres"
+"use_external/path": "uid://cunwikcdi515a"
 },
 "Mriya Paint Yellow": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_paint_yellow.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_paint_yellow.tres"
+"use_external/path": "uid://cle8nnolmwxl8"
 },
 "Mriya Rubber": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/aircraft/an225_rubber.tres",
-"use_external/path": "res://resources/materials/aircraft/an225_rubber.tres"
+"use_external/path": "uid://eh0mv5x4v365"
 }
 }
 }

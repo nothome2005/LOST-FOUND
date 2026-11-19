@@ -33,7 +33,6 @@
 [ext_resource type="PackedScene" uid="uid://vc8r4nhn2m48" path="res://assets/3d/props/gas_cylinder/gas_cylinder.glb" id="34_gas"]
 [ext_resource type="PackedScene" uid="uid://ddegkqwqgtvuh" path="res://assets/3d/props/gas_cylinder/gas_cylinder_red.glb" id="35_gasred"]
 [ext_resource type="PackedScene" uid="uid://bh62glnvtvtsg" path="res://assets/3d/environment/runway_guard/runway_guard.glb" id="36_guard"]
-[ext_resource type="MultiMesh" path="res://resources/meshes/yard_edge_lights.res" id="55_edgemm"]
 [ext_resource type="PackedScene" uid="uid://c5ntwyw5drkl2" path="res://assets/3d/environment/terminal_block/terminal_block.glb" id="38_terminal"]
 [ext_resource type="PackedScene" uid="uid://c3mtv2ssw5v7x" path="res://scenes/world/flagpole.tscn" id="44_flagpole"]
 [ext_resource type="ArrayMesh" uid="uid://c6bqmhgt0rxnh" path="res://assets/3d/environment/grass_tuft/grass_tuft_mesh.res" id="45_grassmesh"]
@@ -46,6 +45,7 @@
 [ext_resource type="Material" uid="uid://cdacbeiqkd1m3" path="res://resources/materials/world/yard_dirt.tres" id="52_dirt"]
 [ext_resource type="Material" uid="uid://bktqxevjvfcbn" path="res://resources/materials/world/yard_gravel.tres" id="53_gravel"]
 [ext_resource type="Material" uid="uid://bb8rcxsr0nm2d" path="res://resources/materials/world/yard_crack.tres" id="54_crack"]
+[ext_resource type="MultiMesh" path="res://resources/meshes/yard_edge_lights.res" id="55_edgemm"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_grass"]
 material = ExtResource("3_grass")
@@ -1113,7 +1113,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 122, 0, 80)
 [node name="AirlinerC" parent="Background" unique_id=1936328514 instance=ExtResource("24_airliner")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 100.37392, 0, -62)
 
-[node name="EdgeLights" type="MultiMeshInstance3D" parent="Background"]
+[node name="EdgeLights" type="MultiMeshInstance3D" parent="Background" unique_id=601279077]
 multimesh = ExtResource("55_edgemm")
 
 [node name="GrassTufts" type="MultiMeshInstance3D" parent="." unique_id=890433859]

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://7nj36qg0q5k"]
 
 [ext_resource type="Script" uid="uid://bspuvuo7j6js4" path="res://scenes/items/pile_bag.gd" id="1_script"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/pile/travel_duffel_pile.res" id="2_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://bdxgaoeq2mvij" path="res://resources/meshes/pile/travel_duffel_pile.res" id="2_mesh"]
 [ext_resource type="PackedScene" uid="uid://gub81l416t0p" path="res://scenes/items/travel_duffel.tscn" id="3_live"]
-[ext_resource type="AudioStream" path="res://resources/audio/cloth_rustles.tres" id="4_cloth"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
+[ext_resource type="AudioStream" uid="uid://b1qws14wm2sa1" path="res://resources/audio/cloth_rustles.tres" id="4_cloth"]
+[ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="5_drops"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/pile/travel_duffel_pile_teeth.res" id="6_teeth"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
@@ -29,9 +29,9 @@ shape = SubResource("Box_case")
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=2091488823]
 mesh = ExtResource("2_mesh")
 
-[node name="Teeth" type="MeshInstance3D" parent="."]
-mesh = ExtResource("6_teeth")
+[node name="Teeth" type="MeshInstance3D" parent="." unique_id=438509543]
 cast_shadow = 0
+mesh = ExtResource("6_teeth")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1679098582]
 unique_name_in_owner = true

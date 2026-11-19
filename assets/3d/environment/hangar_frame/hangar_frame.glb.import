@@ -45,12 +45,12 @@ _subresources={
 "Graphite frame": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel_graphite.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel_graphite.tres"
+"use_external/path": "uid://c62ktnecnsftx"
 },
 "Powder-coated steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel.tres"
+"use_external/path": "uid://brjkuq4hlgbag"
 }
 }
 }

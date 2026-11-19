@@ -1,0 +1,65 @@
+{
+ "connections": [
+  {
+   "from": "bricks",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  }
+ ],
+ "label": "Graph",
+ "name": "bricks_test",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "parameters": {},
+ "type": "graph",
+ "nodes": [
+  {
+   "name": "bricks",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "bevel": 0.0,
+    "columns": 4,
+    "corner": 0,
+    "mortar": 0.05,
+    "pattern": 1,
+    "repeat": 1,
+    "round": 0,
+    "row_offset": 0.5,
+    "rows": 7
+   },
+   "type": "bricks"
+  },
+  {
+   "name": "Material",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "albedo_color": {
+     "a": 1,
+     "b": 1,
+     "g": 1,
+     "r": 1,
+     "type": "Color"
+    },
+    "ao": 1,
+    "depth_scale": 0,
+    "emission_energy": 1,
+    "flags_transparent": false,
+    "metallic": 1,
+    "normal": 1,
+    "roughness": 1,
+    "size": 9,
+    "sss": 0
+   },
+   "type": "material"
+  }
+ ]
+}

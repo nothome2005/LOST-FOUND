@@ -1,0 +1,148 @@
+Godot Engine v4.8.beta3.official.c51ff06e8 - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3050 Ti Laptop GPU
+
+an225_mriya [Node3D]
+  AN225_Mriya [Node3D]
+    Fuselage [Node3D]
+      APU_Exhaust [MeshInstance3D] pos=(0.0, 10.1, -41.8) rot_deg=(90.0, 0.0, 0.0)
+      CargoFuselage_IntegratedCockpit [MeshInstance3D]
+      CargoHoldInterior [MeshInstance3D]
+      CargoMouthTrim_120 [MeshInstance3D]
+      CargoMouthTrim_240 [MeshInstance3D]
+      CockpitGlazing [Node3D]
+        Port_SideWindow_1 [MeshInstance3D]
+        Port_SideWindow_2 [MeshInstance3D]
+        Port_Windshield_1 [MeshInstance3D]
+        Port_Windshield_2 [MeshInstance3D]
+        Starboard_SideWindow_1 [MeshInstance3D]
+        Starboard_SideWindow_2 [MeshInstance3D]
+        Starboard_Windshield_1 [MeshInstance3D]
+        Starboard_Windshield_2 [MeshInstance3D]
+      LiveryMarkings [Node3D]
+        Port_Antonov225 [MeshInstance3D]
+        Port_Cargo [MeshInstance3D]
+        Port_Registration [MeshInstance3D]
+        Starboard_Antonov225 [MeshInstance3D]
+        Starboard_Cargo [MeshInstance3D]
+        Starboard_Registration [MeshInstance3D]
+      RearCargoHydraulicRam_1 [MeshInstance3D] pos=(1.65, 4.62, -23.2) rot_deg=(-3.999999, 0.0, 0.0)
+      RearCargoHydraulicRam_-1 [MeshInstance3D] pos=(-1.65, 4.62, -23.2) rot_deg=(-3.999999, 0.0, 0.0)
+      RearCargoRampHingeAxis [MeshInstance3D] pos=(0.0, 5.0, -25.0) rot_deg=(0.0, 0.0, -90.0)
+    LandingGear_Extended [Node3D]
+      MainGear_28Wheels [Node3D]
+        Port_Axle_01 [MeshInstance3D] pos=(-3.17, 0.98, 0.8) rot_deg=(0.0, 0.0, 0.0)
+        Port_Axle_02 [MeshInstance3D] pos=(-3.17, 0.98, -0.9) rot_deg=(0.0, 0.0, 0.0)
+        Port_Axle_03 [MeshInstance3D] pos=(-3.17, 0.98, -2.6) rot_deg=(0.0, 0.0, 0.0)
+        Port_Axle_04 [MeshInstance3D] pos=(-3.17, 0.98, -4.3) rot_deg=(0.0, 0.0, 0.0)
+        Port_Axle_05 [MeshInstance3D] pos=(-3.17, 0.98, -6.0) rot_deg=(0.0, 0.0, 0.0)
+        Port_Axle_06 [MeshInstance3D] pos=(-3.17, 0.98, -7.7) rot_deg=(0.0, 0.0, 0.0)
+        Port_Axle_07 [MeshInstance3D] pos=(-3.17, 0.98, -9.4) rot_deg=(0.0, 0.0, 0.0)
+        Port_GearBayDoor [MeshInstance3D] pos=(-3.19, 3.9, -4.3) rot_deg=(0.0, 0.0, 0.0)
+        Port_MainStrut_01 [MeshInstance3D] pos=(-2.8, 2.5, 0.8) rot_deg=(0.0, 0.0, 0.0)
+        Port_MainStrut_02 [MeshInstance3D] pos=(-2.8, 2.5, -0.9) rot_deg=(0.0, 0.0, 0.0)
+        Port_MainStrut_03 [MeshInstance3D] pos=(-2.8, 2.5, -2.6) rot_deg=(0.0, 0.0, 0.0)
+        Port_MainStrut_04 [MeshInstance3D] pos=(-2.8, 2.5, -4.3) rot_deg=(0.0, 0.0, 0.0)
+        Port_MainStrut_05 [MeshInstance3D] pos=(-2.8, 2.5, -6.0) rot_deg=(0.0, 0.0, 0.0)
+        Port_MainStrut_06 [MeshInstance3D] pos=(-2.8, 2.5, -7.7) rot_deg=(0.0, 0.0, 0.0)
+        Port_MainStrut_07 [MeshInstance3D] pos=(-2.8, 2.5, -9.4) rot_deg=(0.0, 0.0, 0.0)
+        Port_MainWheel_01_1 [MeshInstance3D] pos=(-2.73, 0.9, 0.8) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_01_2 [MeshInstance3D] pos=(-3.65, 0.9, 0.8) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_02_1 [MeshInstance3D] pos=(-2.73, 0.9, -0.9) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_02_2 [MeshInstance3D] pos=(-3.65, 0.9, -0.9) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_03_1 [MeshInstance3D] pos=(-2.73, 0.9, -2.6) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_03_2 [MeshInstance3D] pos=(-3.65, 0.9, -2.6) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_04_1 [MeshInstance3D] pos=(-2.73, 0.9, -4.3) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_04_2 [MeshInstance3D] pos=(-3.65, 0.9, -4.3) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_05_1 [MeshInstance3D] pos=(-2.73, 0.9, -6.0) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_05_2 [MeshInstance3D] pos=(-3.65, 0.9, -6.0) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_06_1 [MeshInstance3D] pos=(-2.73, 0.9, -7.7) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_06_2 [MeshInstance3D] pos=(-3.65, 0.9, -7.7) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_07_1 [MeshInstance3D] pos=(-2.73, 0.9, -9.4) rot_deg=(0.0, 0.0, -90.0)
+        Port_MainWheel_07_2 [MeshInstance3D] pos=(-3.65, 0.9, -9.4) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_Axle_01 [MeshInstance3D] pos=(3.17, 0.98, 0.8) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_Axle_02 [MeshInstance3D] pos=(3.17, 0.98, -0.9) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_Axle_03 [MeshInstance3D] pos=(3.17, 0.98, -2.6) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_Axle_04 [MeshInstance3D] pos=(3.17, 0.98, -4.3) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_Axle_05 [MeshInstance3D] pos=(3.17, 0.98, -6.0) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_Axle_06 [MeshInstance3D] pos=(3.17, 0.98, -7.7) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_Axle_07 [MeshInstance3D] pos=(3.17, 0.98, -9.4) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_GearBayDoor [MeshInstance3D] pos=(3.19, 3.9, -4.3) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_MainStrut_01 [MeshInstance3D] pos=(2.8, 2.5, 0.8) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_MainStrut_02 [MeshInstance3D] pos=(2.8, 2.5, -0.9) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_MainStrut_03 [MeshInstance3D] pos=(2.8, 2.5, -2.6) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_MainStrut_04 [MeshInstance3D] pos=(2.8, 2.5, -4.3) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_MainStrut_05 [MeshInstance3D] pos=(2.8, 2.5, -6.0) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_MainStrut_06 [MeshInstance3D] pos=(2.8, 2.5, -7.7) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_MainStrut_07 [MeshInstance3D] pos=(2.8, 2.5, -9.4) rot_deg=(0.0, 0.0, 0.0)
+        Starboard_MainWheel_01_1 [MeshInstance3D] pos=(2.73, 0.9, 0.8) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_01_2 [MeshInstance3D] pos=(3.65, 0.9, 0.8) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_02_1 [MeshInstance3D] pos=(2.73, 0.9, -0.9) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_02_2 [MeshInstance3D] pos=(3.65, 0.9, -0.9) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_03_1 [MeshInstance3D] pos=(2.73, 0.9, -2.6) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_03_2 [MeshInstance3D] pos=(3.65, 0.9, -2.6) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_04_1 [MeshInstance3D] pos=(2.73, 0.9, -4.3) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_04_2 [MeshInstance3D] pos=(3.65, 0.9, -4.3) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_05_1 [MeshInstance3D] pos=(2.73, 0.9, -6.0) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_05_2 [MeshInstance3D] pos=(3.65, 0.9, -6.0) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_06_1 [MeshInstance3D] pos=(2.73, 0.9, -7.7) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_06_2 [MeshInstance3D] pos=(3.65, 0.9, -7.7) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_07_1 [MeshInstance3D] pos=(2.73, 0.9, -9.4) rot_deg=(0.0, 0.0, -90.0)
+        Starboard_MainWheel_07_2 [MeshInstance3D] pos=(3.65, 0.9, -9.4) rot_deg=(0.0, 0.0, -90.0)
+      NoseGear_4Wheels [Node3D]
+        NoseDoor_1 [MeshInstance3D] pos=(-1.44, 4.15, 29.0) rot_deg=(0.0, 0.0, 0.0)
+        NoseDoor_2 [MeshInstance3D] pos=(1.44, 4.15, 29.0) rot_deg=(0.0, 0.0, 0.0)
+        NoseStrut_1 [MeshInstance3D] pos=(-0.9, 2.75, 29.0) rot_deg=(0.0, 0.0, 0.0)
+        NoseStrut_2 [MeshInstance3D] pos=(0.9, 2.75, 29.0) rot_deg=(0.0, 0.0, 0.0)
+        NoseWheel_1_1 [MeshInstance3D] pos=(-1.26, 0.74, 29.0) rot_deg=(0.0, 0.0, -90.0)
+        NoseWheel_1_2 [MeshInstance3D] pos=(-0.54, 0.74, 29.0) rot_deg=(0.0, 0.0, -90.0)
+        NoseWheel_2_1 [MeshInstance3D] pos=(0.54, 0.74, 29.0) rot_deg=(0.0, 0.0, -90.0)
+        NoseWheel_2_2 [MeshInstance3D] pos=(1.26, 0.74, 29.0) rot_deg=(0.0, 0.0, -90.0)
+    RearCargoRampHinge [Node3D] pos=(0.0, 5.0, -25.0) rot_deg=(15.0, 0.0, 0.0)
+      RearCargoRamp [MeshInstance3D]
+    SixEngines [Node3D]
+      Port_Engine_1 [Node3D]
+        Engine_1_NacelleAndFan [MeshInstance3D]
+        Engine_1_Pylon [MeshInstance3D] pos=(-10.5, 9.87, 9.8) rot_deg=(-12.0, 0.0, 0.0)
+      Port_Engine_2 [Node3D]
+        Engine_2_NacelleAndFan [MeshInstance3D]
+        Engine_2_Pylon [MeshInstance3D] pos=(-21.5, 10.1, 3.7) rot_deg=(-12.0, 0.0, 0.0)
+      Port_Engine_3 [Node3D]
+        Engine_3_NacelleAndFan [MeshInstance3D]
+        Engine_3_Pylon [MeshInstance3D] pos=(-33.0, 10.35, -3.7) rot_deg=(-12.0, 0.0, 0.0)
+      Starboard_Engine_1 [Node3D]
+        Engine_1_NacelleAndFan_001 [MeshInstance3D]
+        Engine_1_Pylon_001 [MeshInstance3D] pos=(10.5, 9.87, 9.8) rot_deg=(-12.0, 0.0, 0.0)
+      Starboard_Engine_2 [Node3D]
+        Engine_2_NacelleAndFan_001 [MeshInstance3D]
+        Engine_2_Pylon_001 [MeshInstance3D] pos=(21.5, 10.1, 3.7) rot_deg=(-12.0, 0.0, 0.0)
+      Starboard_Engine_3 [Node3D]
+        Engine_3_NacelleAndFan_001 [MeshInstance3D]
+        Engine_3_Pylon_001 [MeshInstance3D] pos=(33.0, 10.35, -3.7) rot_deg=(-12.0, 0.0, 0.0)
+    TwinTail [Node3D]
+      Port_FinStripe_BLUE_1 [MeshInstance3D]
+      Port_FinStripe_BLUE_-1 [MeshInstance3D]
+      Port_FinStripe_YELLOW_1 [MeshInstance3D]
+      Port_FinStripe_YELLOW_-1 [MeshInstance3D]
+      Port_HorizontalStabilizer [MeshInstance3D]
+      Port_VerticalFin [MeshInstance3D]
+      Starboard_FinStripe_BLUE_1 [MeshInstance3D]
+      Starboard_FinStripe_BLUE_-1 [MeshInstance3D]
+      Starboard_FinStripe_YELLOW_1 [MeshInstance3D]
+      Starboard_FinStripe_YELLOW_-1 [MeshInstance3D]
+      Starboard_HorizontalStabilizer [MeshInstance3D]
+      Starboard_VerticalFin [MeshInstance3D]
+    Wings [Node3D]
+      Port_FlapTrackFairing_1 [MeshInstance3D] pos=(-7.0, 10.155, -9.1) rot_deg=(0.0, 0.0, 0.0)
+      Port_FlapTrackFairing_2 [MeshInstance3D] pos=(-13.0, 10.27545, -9.654546) rot_deg=(0.0, 0.0, 0.0)
+      Port_FlapTrackFairing_3 [MeshInstance3D] pos=(-19.0, 10.38455, -10.74545) rot_deg=(0.0, 0.0, 0.0)
+      Port_FlapTrackFairing_4 [MeshInstance3D] pos=(-25.0, 10.53652, -11.9913) rot_deg=(0.0, 0.0, 0.0)
+      Port_FlapTrackFairing_5 [MeshInstance3D] pos=(-31.0, 10.71913, -13.34783) rot_deg=(0.0, 0.0, 0.0)
+      Port_FlapTrackFairing_6 [MeshInstance3D] pos=(-37.0, 10.96605, -14.5907) rot_deg=(0.0, 0.0, 0.0)
+      Port_SweptWing [MeshInstance3D]
+      Starboard_FlapTrackFairing_1 [MeshInstance3D] pos=(7.0, 10.155, -9.1) rot_deg=(0.0, 0.0, 0.0)
+      Starboard_FlapTrackFairing_2 [MeshInstance3D] pos=(13.0, 10.27545, -9.654546) rot_deg=(0.0, 0.0, 0.0)
+      Starboard_FlapTrackFairing_3 [MeshInstance3D] pos=(19.0, 10.38455, -10.74545) rot_deg=(0.0, 0.0, 0.0)
+      Starboard_FlapTrackFairing_4 [MeshInstance3D] pos=(25.0, 10.53652, -11.9913) rot_deg=(0.0, 0.0, 0.0)
+      Starboard_FlapTrackFairing_5 [MeshInstance3D] pos=(31.0, 10.71913, -13.34783) rot_deg=(0.0, 0.0, 0.0)
+      Starboard_FlapTrackFairing_6 [MeshInstance3D] pos=(37.0, 10.96605, -14.5907) rot_deg=(0.0, 0.0, 0.0)
+      Starboard_SweptWing [MeshInstance3D]

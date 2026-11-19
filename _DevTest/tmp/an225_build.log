@@ -1,0 +1,315 @@
+D:\Programs\Utilites\Godot\Godot4.8\assets\3d\aircraft\an225_mriya\src\create_an225_mriya.py:75: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+INFO Draco is available, use library at D:\Programs\Bledner\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\Programs\Bledner\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+22:35:41 | INFO: Starting glTF 2.0 export
+22:35:41 | INFO: Extracting primitive: Cylinder.001
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: CargoFuselage_IntegratedCockpit
+22:35:41 | INFO: Primitives created: 4
+22:35:41 | INFO: Extracting primitive: CargoHoldInterior
+22:35:41 | INFO: Primitives created: 6
+22:35:41 | INFO: Extracting primitive: CargoMouthTrim_120
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: CargoMouthTrim_240
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_SideWindow_1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_SideWindow_2
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_Windshield_1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_Windshield_2
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_SideWindow_1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_SideWindow_2
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_Windshield_1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_Windshield_2
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_Antonov225
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_Cargo
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_Registration
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_Antonov225
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_Cargo
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_Registration
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.001
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.020
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.021
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.022
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.023
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.024
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.025
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.026
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.027
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.018
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.023
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.028
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.033
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.038
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.043
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.048
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Torus
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.001
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.002
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.003
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.004
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.005
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.006
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.007
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.008
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.009
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.010
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.011
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.012
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.013
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Cube.028
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.029
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.030
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.031
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.032
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.033
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.034
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.035
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.053
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.058
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.063
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.068
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.073
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.078
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.083
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Torus.014
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.015
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.016
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.017
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.018
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.019
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.020
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.021
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.022
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.023
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.024
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.025
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.026
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.027
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Cube.036
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.037
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.088
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cylinder.093
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Torus.028
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.029
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.030
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: Torus.031
+22:35:41 | INFO: Primitives created: 3
+22:35:41 | INFO: Extracting primitive: RearCargoRamp
+22:35:41 | INFO: Primitives created: 6
+22:35:41 | WARNING: Mesh Nacelle is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Nacelle
+22:35:41 | INFO: Primitives created: 7
+22:35:41 | INFO: Extracting primitive: Cube.014
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Nacelle.001 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Nacelle.001
+22:35:41 | INFO: Primitives created: 7
+22:35:41 | INFO: Extracting primitive: Cube.015
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Nacelle.002 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Nacelle.002
+22:35:41 | INFO: Primitives created: 7
+22:35:41 | INFO: Extracting primitive: Cube.016
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Nacelle.003 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Nacelle.003
+22:35:41 | INFO: Primitives created: 7
+22:35:41 | INFO: Extracting primitive: Cube.017
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Nacelle.004 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Nacelle.004
+22:35:41 | INFO: Primitives created: 7
+22:35:41 | INFO: Extracting primitive: Cube.018
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Nacelle.005 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Nacelle.005
+22:35:41 | INFO: Primitives created: 7
+22:35:41 | INFO: Extracting primitive: Cube.019
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Port_FinStripe_BLUE_1 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Port_FinStripe_BLUE_1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Port_FinStripe_BLUE_-1 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Port_FinStripe_BLUE_-1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Port_FinStripe_YELLOW_1 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Port_FinStripe_YELLOW_1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Port_FinStripe_YELLOW_-1 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Port_FinStripe_YELLOW_-1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_HorizontalStabilizer
+22:35:41 | INFO: Primitives created: 2
+22:35:41 | INFO: Extracting primitive: Port_VerticalFin
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Starboard_FinStripe_BLUE_1 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Starboard_FinStripe_BLUE_1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Starboard_FinStripe_BLUE_-1 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Starboard_FinStripe_BLUE_-1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Starboard_FinStripe_YELLOW_1 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Starboard_FinStripe_YELLOW_1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | WARNING: Mesh Starboard_FinStripe_YELLOW_-1 is not valid, and may be exported wrongly
+22:35:41 | INFO: Extracting primitive: Starboard_FinStripe_YELLOW_-1
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_HorizontalStabilizer
+22:35:41 | INFO: Primitives created: 2
+22:35:41 | INFO: Extracting primitive: Starboard_VerticalFin
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.008
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.009
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.010
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.011
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.012
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.013
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Port_SweptWing
+22:35:41 | INFO: Primitives created: 4
+22:35:41 | INFO: Extracting primitive: Cube.002
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.003
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.004
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.005
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.006
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Cube.007
+22:35:41 | INFO: Primitives created: 1
+22:35:41 | INFO: Extracting primitive: Starboard_SweptWing
+22:35:41 | INFO: Primitives created: 4
+22:35:41 | INFO: Finished glTF 2.0 export in 0.6668610572814941 s
+D:\Programs\Utilites\Godot\Godot4.8\assets\3d\aircraft\an225_mriya\src\create_an225_mriya.py:1013: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  floor_mat.use_nodes = True
+D:\Programs\Utilites\Godot\Godot4.8\assets\3d\aircraft\an225_mriya\src\create_an225_mriya.py:1037: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+00:06.125  reports          | WARNING Path 'C:\Windows\Fonts\arialbd.ttf' cannot be made relative for Font 'Arial Bold'
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+00:31.375  render           | Saved: 'D:\Programs\Utilites\Godot\Godot4.8\_DevTest\screenshots\an225_preview_hero.png'
+00:56.532  render           | Saved: 'D:\Programs\Utilites\Godot\Godot4.8\_DevTest\screenshots\an225_preview_side.png'
+01:20.938  render           | Saved: 'D:\Programs\Utilites\Godot\Godot4.8\_DevTest\screenshots\an225_preview_top.png'
+01:44.407  render           | Saved: 'D:\Programs\Utilites\Godot\Godot4.8\_DevTest\screenshots\an225_preview_tail.png'
+02:14.750  render           | Saved: 'D:\Programs\Utilites\Godot\Godot4.8\_DevTest\screenshots\an225_preview_nose.png'
+02:45.110  render           | Saved: 'D:\Programs\Utilites\Godot\Godot4.8\_DevTest\screenshots\an225_preview_ramp_open.png'
+03:33.891  render           | Saved: 'D:\Programs\Utilites\Godot\Godot4.8\_DevTest\screenshots\an225_preview_hold.png'
+
+GLB_MATERIALS: ['Mriya Dark Metal', 'Mriya Paint', 'Mriya Paint Grey', 'Mriya Paint Yellow', 'Mriya Paint Blue', 'Mriya Interior Dark', 'Mriya Interior', 'Mriya Light', 'Mriya Glass', 'Mriya Paint Dark', 'Mriya Metal', 'Mriya Rubber', 'Mriya Interior Ramp', 'Mriya Paint Ramp']
+GLB_NODES:
+  [1] CargoFuselage_IntegratedCockpit children=[]
+  [2] CargoHoldInterior children=[]
+  [3] CargoMouthTrim_120 children=[]
+  [4] CargoMouthTrim_240 children=[]
+  [15] Port_Cargo children=[]
+  [18] Starboard_Cargo children=[]
+  [21] RearCargoHydraulicRam_1 children=[]
+  [22] RearCargoHydraulicRam_-1 children=[]
+  [23] RearCargoRampHingeAxis children=[]
+  [24] Fuselage children=[0, 1, 2, 3, 4, 13, 20, 21, 22, 23]
+  [93] LandingGear_Extended children=[83, 92]
+  [94] RearCargoRamp children=[]
+  [95] RearCargoRampHinge children=[94]
+  [114] SixEngines children=[98, 101, 104, 107, 110, 113]
+  [127] TwinTail children=[115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126]
+  [142] Wings children=[128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141]
+  [143] AN225_Mriya children=[24, 93, 95, 114, 127, 142]
+Info: Saved as "an225_mriya.blend"
+Info: Saved as "an225_mriya.blend"
+AN225_COMPLETE: 42658 triangles, 1430144 GLB bytes
+SOURCE: D:\Programs\Utilites\Godot\Godot4.8\assets\3d\aircraft\an225_mriya\src\an225_mriya.blend
+EXPORT: D:\Programs\Utilites\Godot\Godot4.8\assets\3d\aircraft\an225_mriya\an225_mriya.glb
+PREVIEWS: D:\Programs\Utilites\Godot\Godot4.8\_DevTest\screenshots
+
+Blender quit

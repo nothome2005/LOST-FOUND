@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://biv4im5pg1dtl"]
 
 [ext_resource type="PackedScene" uid="uid://d0bq32gp2fd7w" path="res://assets/3d/baggage/travel_duffel/travel_duffel.glb" id="1_model"]
-[ext_resource type="PackedScene" path="res://scenes/baggage/locks/zipper_pull.tscn" id="2_lock"]
+[ext_resource type="PackedScene" uid="uid://iihced2d6lsv" path="res://scenes/baggage/locks/zipper_pull.tscn" id="2_lock"]
 [ext_resource type="Script" uid="uid://de5hi0w8sj72i" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
 [ext_resource type="Curve3D" uid="uid://o7v43mo51lbr" path="res://resources/baggage/travel_duffel_zipper.tres" id="4_zipper_path"]
-[ext_resource type="Material" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_opens.tres" id="6_opens"]
+[ext_resource type="Material" uid="uid://dh7rx2ije7u3a" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
+[ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="6_opens"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.3, 0.08, 0.063)
@@ -19,24 +19,24 @@ open_audio = NodePath("OpenAudio")
 
 [node name="Model" parent="." unique_id=581325598 instance=ExtResource("1_model")]
 
-[node name="ZipperLowerRow" parent="Model/TravelDuffel/FrontFlap" parent_id_path=PackedInt32Array(581325598, 1866003950) index="2" unique_id=369526760]
+[node name="ZipperLowerRow" parent="Model/TravelDuffel/FrontFlap" parent_id_path=PackedInt32Array(581325598, 94859501) index="2" unique_id=1696668390]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, 0, -0.011)
 
-[node name="ZipperPull" parent="Model/TravelDuffel/Lid/LockMount" parent_id_path=PackedInt32Array(581325598, 389027498) index="0" unique_id=10498756 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
+[node name="ZipperPull" parent="Model/TravelDuffel/Lid/LockMount" parent_id_path=PackedInt32Array(581325598, 64070219) index="0" unique_id=10498756 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
 drag_path = ExtResource("4_zipper_path")
 zipper_rows = [NodePath("../../ZipperUpperRow"), NodePath("../../../FrontFlap/ZipperLowerRow")]
 zipper_slider_row = NodePath("../../ZipperUpperRow")
 
-[node name="ZipperUpperRow" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 1223447647) index="4" unique_id=1087227832]
+[node name="ZipperUpperRow" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 1271134428) index="4" unique_id=1096174180]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, 0, 0.011)
 
-[node name="LidGrip" type="Area3D" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 1223447647) index="5" unique_id=1785712276]
+[node name="LidGrip" type="Area3D" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 1271134428) index="5" unique_id=1785712276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, -0.139)
 collision_layer = 0
 collision_mask = 0

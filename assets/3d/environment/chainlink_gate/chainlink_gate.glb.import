@@ -45,17 +45,17 @@ _subresources={
 "chain": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/chainlink.tres",
-"use_external/path": "res://resources/materials/world/chainlink.tres"
+"use_external/path": "uid://c4caeanopphjm"
 },
 "galvanized": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_galvanized.tres",
-"use_external/path": "res://resources/materials/world/hangar_galvanized.tres"
+"use_external/path": "uid://drv20mkn4f7e2"
 },
 "steel_dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel_graphite.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel_graphite.tres"
+"use_external/path": "uid://c62ktnecnsftx"
 }
 }
 }
