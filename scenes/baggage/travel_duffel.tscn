@@ -6,15 +6,17 @@
 [ext_resource type="Script" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
 [ext_resource type="Curve3D" path="res://resources/baggage/travel_duffel_zipper.tres" id="4_zipper_path"]
 [ext_resource type="Material" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
+[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/bag_opens.tres" id="6_opens"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.30, 0.08, 0.063)
 
-[node name="TravelDuffel" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks")]
+[node name="TravelDuffel" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/TravelDuffel/Lid/LidGrip")
 locks = Array[NodePath]([NodePath("Model/TravelDuffel/Lid/LockMount/ZipperPull")])
+open_audio = NodePath("OpenAudio")
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
@@ -44,6 +46,14 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/TravelDuffel/Lid/LidGrip"]
 shape = SubResource("BoxShape3D_lid_grip")
+
+[node name="OpenAudio" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+stream = ExtResource("6_opens")
+volume_db = -6.0
+unit_size = 1.0
+max_distance = 12.0
+attenuation = 1.5
 
 [connection signal="released" from="Model/TravelDuffel/Lid/LockMount/ZipperPull" to="." method="_on_lock_released"]
 

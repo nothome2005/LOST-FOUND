@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scenes/world/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/hangar.tscn" id="2_hangar"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scenes/world/landing_sequence.gd" id="17_sequence"]
 [ext_resource type="AudioStream" path="res://assets/audio/aircraft_rumble.wav" id="18_rumble"]
 [ext_resource type="AudioStream" path="res://assets/audio/landing_thud.wav" id="19_thud"]
+[ext_resource type="PackedScene" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -28,6 +29,8 @@ process_mode = 1
 
 [node name="Yard" parent="." instance=ExtResource("2_yard")]
 process_mode = 1
+
+[node name="OutdoorAmbience" parent="." instance=ExtResource("20_ambience")]
 
 [node name="Aircraft" parent="." instance=ExtResource("16_aircraft")]
 process_mode = 1
@@ -374,6 +377,7 @@ max_distance = 500.0
 [connection signal="inspection_cursor_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_inspection_cursor"]
 [connection signal="item_picked_up" from="Player/ShakePivot/Camera3D/Interaction" to="LandingSequence" method="_on_item_picked_up"]
 [connection signal="inspection_changed" from="Player" to="HUD" method="show_inspection"]
+[connection signal="interior_changed" from="Hangar/WorldEnvironment" to="OutdoorAmbience" method="_on_interior_changed"]
 [connection signal="resume_requested" from="HUD" to="." method="_on_resume_requested"]
 [connection signal="quit_requested" from="HUD" to="." method="_on_quit_requested"]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]

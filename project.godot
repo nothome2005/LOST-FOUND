@@ -220,6 +220,28 @@ operate_baggage={
 "script": null
 )]
 }
+throw_item={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 32,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"button_mask": 0,
+"position": Vector2(0, 0),
+"global_position": Vector2(0, 0),
+"factor": 1.0,
+"button_index": 2,
+"canceled": false,
+"pressed": false,
+"double_click": false,
+"script": null
+)]
+}
 
 [input_devices]
 
@@ -242,6 +264,8 @@ joypads/ignore_joypad_on_unfocused_application=true
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/contact_shadow/enabled=true
 lights_and_shadows/multi_bounce_occlusion/enabled=true
-environment/volumetric_fog/volume_size=96
+environment/volumetric_fog/volume_size=256
+environment/volumetric_fog/volume_depth=128
 lights_and_shadows/tighter_shadow_caster_culling=false
+lights_and_shadows/directional_shadow/size=8192
 anti_aliasing/quality/screen_space_aa=2

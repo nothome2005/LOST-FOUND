@@ -4,6 +4,9 @@ extends WorldEnvironment
 ## Crossfades the world environment between the exterior airfield setup
 ## and the warm hangar interior while the player moves through the zone.
 
+## Reports whether the player has crossed into the hangar interior.
+signal interior_changed(inside: bool)
+
 @export_group("Interior")
 ## Environment that reproduces the warehouse interior look.
 @export var interior_environment: Environment
@@ -41,10 +44,12 @@ func _ready() -> void:
 
 
 func _on_interior_zone_body_entered(_body: Node3D) -> void:
+	interior_changed.emit(true)
 	_fade_to(1.0)
 
 
 func _on_interior_zone_body_exited(_body: Node3D) -> void:
+	interior_changed.emit(false)
 	_fade_to(0.0)
 
 
@@ -58,6 +63,7 @@ func _snap_to_player() -> void:
 	var player: Node3D = get_tree().get_first_node_in_group(&"player") as Node3D
 	var inside: bool = player == null or interior_zone.overlaps_body(player)
 	_apply(1.0 if inside else 0.0)
+	interior_changed.emit(inside)
 
 
 func _cache_interior_values() -> void:

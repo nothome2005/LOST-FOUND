@@ -9,3 +9,6 @@
 
 # Temporary files
 *.tmp
+
+# Python caches from the asset processing scripts
+__pycache__/

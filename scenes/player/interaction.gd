@@ -13,6 +13,20 @@ signal inspection_cursor_changed(cursor: StringName)
 ## Separate aim ray for baggage mechanisms so placement still uses the body ray.
 @export var lock_ray: RayCast3D
 
+@export_group("Carry")
+## Closest the held bag may come to the camera when a wall pushes it back.
+@export_range(0.3, 1.5, 0.05, "suffix:m") var carry_min_reach: float = 0.6
+## Gap kept between the bag's front face and the camera near plane.
+@export_range(0.0, 0.3, 0.01, "suffix:m") var carry_face_margin: float = 0.08
+
+@export_group("Throw")
+## Forward speed of a thrown bag.
+@export_range(1.0, 15.0, 0.1, "suffix:m/s") var throw_speed: float = 5.5
+## Upward speed added to a throw so the bag arcs instead of skidding.
+@export_range(0.0, 3.0, 0.1, "suffix:m/s") var throw_lift: float = 1.0
+## Tumble speed applied to a thrown bag.
+@export_range(0.0, 12.0, 0.5, "suffix:rad/s") var throw_spin: float = 3.0
+
 @onready var _carry_origin: Vector3 = carry_clearance.position
 @onready var _carry_target: Vector3 = carry_clearance.target_position
 @onready var _extended_anchor: Vector3 = _carry_origin + _carry_target
@@ -111,6 +125,24 @@ func interact() -> void:
 		held_item.pick_up(carry_anchor)
 	elif _door != null:
 		_door.call("toggle_door")
+	_update_context()
+
+
+## Throws the held bag along the view direction and hands it back to physics.
+func throw_item() -> void:
+	if held_item == null or is_dragging():
+		return
+	var item: RigidBody3D = held_item
+	held_item = null
+	carry_clearance.remove_exception(item)
+	var forward: Vector3 = -global_transform.basis.z
+	var velocity: Vector3 = forward * throw_speed + Vector3.UP * throw_lift
+	var carrier: CharacterBody3D = get_tree().get_first_node_in_group("player") as CharacterBody3D
+	if carrier != null:
+		velocity += Vector3(carrier.velocity.x, 0.0, carrier.velocity.z)
+	var spin_axis: Vector3 = Vector3.UP.cross(forward)
+	var spin: Vector3 = spin_axis.normalized() * throw_spin if spin_axis.length_squared() > 0.001 else Vector3.ZERO
+	item.throw(velocity, spin)
 	_update_context()
 
 
@@ -228,10 +260,11 @@ func _update_context() -> void:
 				var yaw: float = carry_anchor.global_rotation.y
 				_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
 				_can_place = held_item.can_place(_placement)
+		var throw_hint: String = "\nПКМ  ·  Бросить"
 		if _workbench != null:
-			action = "E  ·  Поставить на верстак" if _can_place else "Верстак занят"
+			action = ("E  ·  Поставить на верстак" if _can_place else "Верстак занят") + throw_hint
 		else:
-			action = "E  ·  Поставить" if _can_place else "Наведите на свободное место на полу или столе"
+			action = ("E  ·  Поставить" if _can_place else "Наведите на свободное место на полу или столе") + throw_hint
 	elif is_instance_valid(_grabbed_lock):
 		item_name = _grabbed_lock.display_name
 		action = _grabbed_lock.get_drag_prompt(_drag_view)
@@ -298,8 +331,8 @@ func _update_context() -> void:
 func constrain_carry_velocity(vel: Vector3) -> Vector3:
 	if held_item == null or not carry_clearance.is_colliding():
 		return vel
-	var fraction: float = carry_clearance.get_closest_collision_safe_fraction()
-	if fraction > 0.25:
+	var min_fraction: float = _min_carry_reach() / absf(_carry_target.z)
+	if carry_clearance.get_closest_collision_safe_fraction() > min_fraction:
 		return vel
 	for index: int in range(carry_clearance.get_collision_count()):
 		var normal: Vector3 = carry_clearance.get_collision_normal(index)
@@ -327,6 +360,14 @@ func _update_carry_position() -> void:
 	carry_clearance.force_shapecast_update()
 	var fraction: float = carry_clearance.get_closest_collision_safe_fraction()
 	var anchor: Vector3 = carry_clearance.position - _carry_origin + carry_clearance.target_position * fraction
-	# Carried luggage must never pass behind the camera or into the player's body.
-	anchor.z = minf(anchor.z, -0.01)
+	# Walls may push the bag back, but never closer than its own face allows.
+	anchor.z = minf(anchor.z, -_min_carry_reach())
 	carry_anchor.position = anchor
+
+
+## Keeps the held bag's front face clear of the camera near plane.
+func _min_carry_reach() -> float:
+	var half_depth: float = 0.0
+	if held_item != null and held_item.has_method("get_carry_half_depth"):
+		half_depth = held_item.get_carry_half_depth()
+	return maxf(carry_min_reach, half_depth + carry_face_margin)

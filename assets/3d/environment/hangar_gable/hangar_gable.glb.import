@@ -45,7 +45,7 @@ _subresources={
 "Metal cladding": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_wall_panels.tres",
-"use_external/path": "res://resources/materials/world/hangar_wall_panels.tres"
+"use_external/path": "uid://d0g6yr1msfyyr"
 },
 "Powder-coated steel": {
 "use_external/enabled": true,

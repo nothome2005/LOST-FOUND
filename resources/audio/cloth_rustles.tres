@@ -1,0 +1,16 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=5 format=3]
+
+[ext_resource type="AudioStream" uid="uid://bttdxe5avcinf" path="res://assets/audio/cloth_rustle_1.wav" id="1_first"]
+[ext_resource type="AudioStream" uid="uid://bm2n8acc4r1em" path="res://assets/audio/cloth_rustle_2.wav" id="2_second"]
+[ext_resource type="AudioStream" uid="uid://ds7lajjth8j65" path="res://assets/audio/cloth_rustle_3.wav" id="3_third"]
+[ext_resource type="AudioStream" uid="uid://0xj4cqdsdn0q" path="res://assets/audio/cloth_rustle_4.wav" id="4_fourth"]
+
+[resource]
+playback_mode = 0
+random_pitch = 1.04
+random_volume_offset_db = 1.5
+streams_count = 4
+stream_0/stream = ExtResource("1_first")
+stream_1/stream = ExtResource("2_second")
+stream_2/stream = ExtResource("3_third")
+stream_3/stream = ExtResource("4_fourth")

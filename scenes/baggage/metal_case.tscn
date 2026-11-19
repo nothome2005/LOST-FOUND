@@ -4,15 +4,17 @@
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/toggle_latch.tscn" id="2_lock"]
 
 [ext_resource type="Script" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
+[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/bag_opens.tres" id="4_opens"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.30, 0.082, 0.092)
 
-[node name="MetalCase" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks")]
+[node name="MetalCase" type="Node3D" node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/MetalCase/Lid/LidGrip")
 locks = Array[NodePath]([NodePath("Model/MetalCase/LockMountLeft/ToggleLatch"), NodePath("Model/MetalCase/LockMountRight/ToggleLatch")])
+open_audio = NodePath("OpenAudio")
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
@@ -29,6 +31,14 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/MetalCase/Lid/LidGrip"]
 shape = SubResource("BoxShape3D_lid_grip")
+
+[node name="OpenAudio" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+stream = ExtResource("4_opens")
+volume_db = -6.0
+unit_size = 1.0
+max_distance = 12.0
+attenuation = 1.5
 
 [connection signal="released" from="Model/MetalCase/LockMountLeft/ToggleLatch" to="." method="_on_lock_released"]
 [connection signal="released" from="Model/MetalCase/LockMountRight/ToggleLatch" to="." method="_on_lock_released"]

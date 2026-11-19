@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dmdmopm724f3f" path="res://scenes/items/suitcase.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/leather_trunk.tscn" id="2_model"]
+[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/bag_drops.tres" id="4_drops"]
+[ext_resource type="AudioStreamRandomizer" path="res://resources/audio/bag_hits.tres" id="5_hits"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.67, 0.3, 0.51)
 
-[node name="LeatherTrunk" type="RigidBody3D" unique_id=1349393604 node_paths=PackedStringArray("opening") groups=["luggage"]]
+[node name="LeatherTrunk" type="RigidBody3D" unique_id=1349393604 node_paths=PackedStringArray("opening", "drop_audio", "impact_audio") groups=["luggage"]]
 collision_layer = 2
 collision_mask = 7
 mass = 6.0
@@ -16,6 +18,8 @@ angular_damp = 4.0
 script = ExtResource("1_script")
 display_name = "Кожаный дорожный кофр"
 opening = NodePath("Model")
+drop_audio = NodePath("DropAudio")
+impact_audio = NodePath("ImpactAudio")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=312603657]
 unique_name_in_owner = true
@@ -23,6 +27,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.025)
 shape = SubResource("Box_case")
 
 [node name="Model" parent="." unique_id=1453333235 instance=ExtResource("2_model")]
+
+[node name="DropAudio" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, 0)
+stream = ExtResource("4_drops")
+volume_db = -8.0
+unit_size = 1.2
+max_distance = 16.0
+attenuation = 1.4
+
+[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, 0)
+stream = ExtResource("5_hits")
+volume_db = -8.0
+unit_size = 1.2
+max_distance = 16.0
+attenuation = 1.4
 
 [editable path="Model"]
 [editable path="Model/Model"]

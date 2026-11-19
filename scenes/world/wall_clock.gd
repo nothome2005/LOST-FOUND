@@ -15,6 +15,8 @@ extends Node3D
 ## One-shot timer that steps the hands on whole seconds.
 @export var update_timer: Timer
 
+@onready var _tick_audio: AudioStreamPlayer3D = %TickAudio
+
 
 func _ready() -> void:
 	assert(hour_hand != null and minute_hand != null and second_hand != null and update_timer != null,
@@ -25,6 +27,7 @@ func _ready() -> void:
 
 func _on_update_timer_timeout() -> void:
 	_sync_hands()
+	_tick_audio.play()
 	update_timer.start(_seconds_until_next_tick())
 
 
