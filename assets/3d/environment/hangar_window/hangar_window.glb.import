@@ -50,7 +50,7 @@ _subresources={
 "Galvanized steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_galvanized.tres",
-"use_external/path": "res://resources/materials/world/hangar_galvanized.tres"
+"use_external/path": "uid://drv20mkn4f7e2"
 },
 "Metal cladding": {
 "use_external/enabled": true,
@@ -60,12 +60,12 @@ _subresources={
 "Powder-coated steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel.tres"
+"use_external/path": "uid://brjkuq4hlgbag"
 },
 "Sunlit glazing": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_glazing.tres",
-"use_external/path": "res://resources/materials/world/hangar_glazing.tres"
+"use_external/path": "uid://bprmphwthvhcy"
 }
 }
 }

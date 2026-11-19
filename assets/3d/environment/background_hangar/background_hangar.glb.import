@@ -50,17 +50,17 @@ _subresources={
 "roof_grey": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel_graphite.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel_graphite.tres"
+"use_external/path": "uid://c62ktnecnsftx"
 },
 "steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel.tres"
+"use_external/path": "uid://brjkuq4hlgbag"
 },
 "steel_dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel_graphite.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel_graphite.tres"
+"use_external/path": "uid://c62ktnecnsftx"
 },
 "wall_light": {
 "use_external/enabled": true,

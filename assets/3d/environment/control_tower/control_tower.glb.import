@@ -50,27 +50,27 @@ _subresources={
 "concrete_dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel_graphite.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel_graphite.tres"
+"use_external/path": "uid://c62ktnecnsftx"
 },
 "glass": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_glazing.tres",
-"use_external/path": "res://resources/materials/world/hangar_glazing.tres"
+"use_external/path": "uid://bprmphwthvhcy"
 },
 "steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel.tres"
+"use_external/path": "uid://brjkuq4hlgbag"
 },
 "steel_dark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel_graphite.tres",
-"use_external/path": "res://resources/materials/world/hangar_steel_graphite.tres"
+"use_external/path": "uid://c62ktnecnsftx"
 },
 "white": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_door_paint.tres",
-"use_external/path": "res://resources/materials/world/hangar_door_paint.tres"
+"use_external/path": "uid://gr1jyl7nhv0p"
 }
 }
 }
