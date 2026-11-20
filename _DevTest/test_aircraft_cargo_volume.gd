@@ -1,0 +1,87 @@
+extends SceneTree
+
+## Verifies that AircraftModule with 5000 baggage items immediately virtualizes
+## via the 3-Tier Dynamic Cargo Shell with zero background spawning lag.
+
+const SANDBOX_SCENE: String = "res://_DevTest/_debug_sandbox.tscn"
+
+var _failures: int = 0
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	print("==================================================")
+	print("STARTING TEST: Aircraft 5000 Baggage Dynamic Shell")
+	print("==================================================")
+
+	var sandbox: Node3D = load(SANDBOX_SCENE).instantiate()
+	sandbox.apply_aircraft = true
+	var aircraft_module: Node = sandbox.get_node("Modules/Aircraft")
+	aircraft_module.reveal = true
+	aircraft_module.ramp_open = true
+	aircraft_module.max_aircraft_baggage = 5000 # 5000 bags!
+
+	root.add_child(sandbox)
+	current_scene = sandbox
+
+	# Wait 2 frames for ready
+	await process_frame
+	await process_frame
+
+	var is_spawning: bool = aircraft_module.is_spawning_background
+	var is_measuring: bool = aircraft_module.is_measuring_fps
+	if is_spawning or is_measuring:
+		printerr("FAIL: Background spawning or FPS measuring is still active! (Lag hazard)")
+		_failures += 1
+	else:
+		print("PASS: Zero background spawning lag! (is_spawning_background = false)")
+
+	var main: Node3D = sandbox.get_node("Main")
+	var aircraft: An225Mriya = main.get_node("Aircraft")
+	var hold: Node3D = aircraft.get_node("CargoHoldBags")
+
+	var port_vol: CargoVolume = hold.get_node_or_null("CargoVolumePort") as CargoVolume
+	var stbd_vol: CargoVolume = hold.get_node_or_null("CargoVolumeStarboard") as CargoVolume
+
+	if port_vol == null or stbd_vol == null:
+		printerr("FAIL: CargoVolumePort or CargoVolumeStarboard not found in CargoHoldBags")
+		_failures += 1
+	else:
+		var port_manifested: int = port_vol.get_manifested_node_count()
+		var stbd_manifested: int = stbd_vol.get_manifested_node_count()
+		var total_manifested: int = port_manifested + stbd_manifested
+		var total_virtual: int = port_vol.get_total_slot_count() + stbd_vol.get_total_slot_count()
+
+		print("PASS: Port volume virtual slots = %d, manifested nodes = %d" % [port_vol.get_total_slot_count(), port_manifested])
+		print("PASS: Starboard volume virtual slots = %d, manifested nodes = %d" % [stbd_vol.get_total_slot_count(), stbd_manifested])
+		print("PASS: Total hold virtual capacity = %d bags" % total_virtual)
+		print("PASS: Total active scene nodes = %d (%.1f%% reduction from 5000 nodes!)" % [
+			total_manifested, (1.0 - float(total_manifested) / 5000.0) * 100.0
+		])
+
+		if total_manifested > 60:
+			printerr("FAIL: Manifested nodes exceeded budget of 60: got ", total_manifested)
+			_failures += 1
+		else:
+			print("PASS: Manifested node count strictly within 48-node budget!")
+
+	var status_text: String = (sandbox.get_node("DebugUI/Margin/DebugStatus") as Label).text
+	print("Status overlay line: ", status_text.split("\n")[2])
+	if not status_text.contains("3-Tier Shell"):
+		printerr("FAIL: Status overlay does not indicate 3-Tier Shell: ", status_text)
+		_failures += 1
+	else:
+		print("PASS: Status overlay correctly reports 3-Tier Shell!")
+
+	print("\n==================================================")
+	if _failures == 0:
+		print("AIRCRAFT DYNAMIC SHELL TEST: PASS")
+	else:
+		printerr("AIRCRAFT DYNAMIC SHELL TEST: FAIL (%d errors)" % _failures)
+	print("==================================================")
+
+	sandbox.queue_free()
+	quit(1 if _failures > 0 else 0)

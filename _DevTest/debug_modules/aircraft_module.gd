@@ -1,6 +1,10 @@
 extends Node
 
 ## Sets the AN-225 state and cargo capacity for test runs with adaptive background spawning.
+## For large baggage counts (> 60), utilizes the 3-Tier Dynamic Cargo Shell (CargoVolume)
+## to eliminate frame-by-frame background spawning overhead and maintain high FPS.
+
+const CargoVolume = preload("res://scripts/baggage/cargo_volume.gd")
 
 @export_group("State")
 ## Moves the aircraft onto the apron and makes it visible on launch.
@@ -13,6 +17,8 @@ extends Node
 @export_group("Cargo")
 ## Maximum luggage pieces inside the AN-225 cargo hold (0..5000).
 @export_range(0, 5000, 1) var max_aircraft_baggage: int = 15
+## Forces using the 3-Tier Dynamic Cargo Shell even for smaller batch sizes.
+@export var use_cargo_shell: bool = false
 
 ## True while measuring baseline FPS before background cargo generation.
 var is_measuring_fps: bool = false
@@ -24,6 +30,7 @@ var current_hold_count: int = 15
 var force_adaptive_spawn: bool = false
 
 var _spawning_started: bool = false
+var _cargo_volumes: Array[CargoVolume] = []
 
 ## Backwards-compatibility alias for hold_bag_count.
 var hold_bag_count: int:
@@ -59,7 +66,13 @@ func _apply_cargo(main: Node) -> void:
 	var hold: Node3D = aircraft.get_node("CargoHoldBags")
 	var bags: Array[Node] = hold.get_children()
 
-	# Ensure all existing hold bags have active luggage collision and frozen stability
+	# Large hold scale (> 60 bags) or explicit shell mode:
+	# Use the 3-Tier Dynamic Cargo Shell (CargoVolume) to eliminate background spawning lag.
+	if (max_aircraft_baggage > 60 or use_cargo_shell) and not force_adaptive_spawn:
+		_apply_dynamic_cargo_shell(hold, bags)
+		return
+
+	# Standard direct batch (<= 60 bags):
 	for bag: Node in bags:
 		if bag is RigidBody3D:
 			var rb: RigidBody3D = bag as RigidBody3D
@@ -80,88 +93,65 @@ func _apply_cargo(main: Node) -> void:
 		current_hold_count = max_aircraft_baggage
 	elif bags.size() < max_aircraft_baggage and bags.size() > 0:
 		var needed: int = max_aircraft_baggage - bags.size()
-		if DisplayServer.get_name().to_lower().contains("headless") and not force_adaptive_spawn:
-			# Headless mode (automated tests): spawn immediately without frame waiting
-			_spawn_all_immediate(hold, bags, needed)
-			current_hold_count = max_aircraft_baggage
-		else:
-			# Interactive gameplay mode: measure baseline FPS and adaptively spawn in background
-			_spawning_started = true
-			is_measuring_fps = true
-			_spawn_adaptive_coroutine(main, hold, bags, needed)
+		# Fast immediate placement (taking < 5 ms for <= 60 bags, avoiding any frame drops)
+		_spawn_all_immediate(hold, bags, needed)
+		current_hold_count = max_aircraft_baggage
+
+
+## Builds dual-stack (Port and Starboard) 3-Tier Dynamic Cargo Shells with an open central aisle.
+func _apply_dynamic_cargo_shell(hold: Node3D, placeholder_bags: Array[Node]) -> void:
+	# Clean up placeholder templates
+	for bag: Node in placeholder_bags:
+		hold.remove_child(bag)
+		bag.queue_free()
+
+	_cargo_volumes.clear()
+
+	# Split capacity evenly between Port and Starboard walls
+	var bags_per_side: int = ceili(float(max_aircraft_baggage) * 0.5)
+	var width_per_side: int = 2
+	var height_per_side: int = 6
+	var per_layer: int = width_per_side * height_per_side # 12 bags per depth step
+	var depth: int = maxi(2, ceili(float(bags_per_side) / float(per_layer)))
+
+	# 1. Port side stack (Left wall, X around -1.15)
+	var port_volume: CargoVolume = CargoVolume.new()
+	port_volume.name = "CargoVolumePort"
+	port_volume.dimensions = Vector3i(width_per_side, height_per_side, depth)
+	port_volume.slot_spacing = Vector3(0.55, 0.35, 0.65)
+	port_volume.position = Vector3(-1.15, 5.02, -23.5)
+	port_volume.active_front_depth = 1
+	port_volume.frozen_support_depth = 1
+	port_volume.generation_seed = 101
+
+	# 2. Starboard side stack (Right wall, X around +1.15)
+	var stbd_volume: CargoVolume = CargoVolume.new()
+	stbd_volume.name = "CargoVolumeStarboard"
+	stbd_volume.dimensions = Vector3i(width_per_side, height_per_side, depth)
+	stbd_volume.slot_spacing = Vector3(0.55, 0.35, 0.65)
+	stbd_volume.position = Vector3(1.15, 5.02, -23.5)
+	stbd_volume.active_front_depth = 1
+	stbd_volume.frozen_support_depth = 1
+	stbd_volume.generation_seed = 202
+
+	hold.add_child(port_volume)
+	hold.add_child(stbd_volume)
+
+	port_volume.generate_volume()
+	stbd_volume.generate_volume()
+
+	_cargo_volumes.append(port_volume)
+	_cargo_volumes.append(stbd_volume)
+
+	is_measuring_fps = false
+	is_spawning_background = false
+	current_hold_count = max_aircraft_baggage
 
 
 func _spawn_all_immediate(hold: Node3D, template_bags: Array[Node], needed: int) -> void:
 	var template_count: int = template_bags.size()
 	for i: int in range(needed):
 		_spawn_one_bag(hold, template_bags, template_count, i)
-
-
-func _spawn_adaptive_coroutine(main: Node, hold: Node3D, template_bags: Array[Node], needed: int) -> void:
-	var template_count: int = template_bags.size()
-	if template_count == 0:
-		is_measuring_fps = false
-		is_spawning_background = false
-		return
-
-	# --- PHASE 1: Measure baseline FPS during the first ~1.5 seconds (90 frames) ---
-	is_measuring_fps = true
-	var measure_frames: int = 20 if force_adaptive_spawn else 90
-	var fps_samples: Array[float] = []
-	for _i: int in range(measure_frames):
-		if not is_instance_valid(main) or not main.is_inside_tree() or not is_instance_valid(hold):
-			is_measuring_fps = false
-			is_spawning_background = false
-			return
-		await main.get_tree().process_frame
-		var fps: float = Engine.get_frames_per_second()
-		if fps > 5.0:
-			fps_samples.append(fps)
-
-	var baseline_fps: float = 60.0
-	if not fps_samples.is_empty():
-		var total: float = 0.0
-		for f: float in fps_samples:
-			total += f
-		baseline_fps = total / float(fps_samples.size())
-	baseline_fps = clampf(baseline_fps, 30.0, 300.0)
-	var min_acceptable_fps: float = baseline_fps * 0.85
-
-	is_measuring_fps = false
-	is_spawning_background = true
-
-	# --- PHASE 2: Dynamic time-budgeted background spawning ---
-	var current_extra: int = 0
-	var base_budget_usec: int = 2500 # 2.5 ms base budget per frame
-
-	while current_extra < needed:
-		if not is_instance_valid(main) or not main.is_inside_tree() or not is_instance_valid(hold):
-			break
-
-		var current_fps: float = Engine.get_frames_per_second()
-		var budget_usec: int = base_budget_usec
-
-		if current_fps < min_acceptable_fps and current_fps > 5.0:
-			# FPS dropped: throttle down budget
-			budget_usec = 800
-			if current_fps < min_acceptable_fps * 0.8:
-				# Heavy drop: yield an entire frame without spawning
-				await main.get_tree().process_frame
-				continue
-		elif current_fps > baseline_fps * 0.98:
-			# Healthy FPS: slightly expand budget
-			budget_usec = 3500
-
-		var start_time_usec: int = Time.get_ticks_usec()
-		while (Time.get_ticks_usec() - start_time_usec) < budget_usec and current_extra < needed:
-			_spawn_one_bag(hold, template_bags, template_count, current_extra)
-			current_extra += 1
-			current_hold_count = template_bags.size() + current_extra
-
-		await main.get_tree().process_frame
-
-	is_spawning_background = false
-	current_hold_count = max_aircraft_baggage
 
 
 func _spawn_one_bag(hold: Node3D, template_bags: Array[Node], template_count: int, index: int) -> void:
@@ -229,7 +219,14 @@ func _get_cargo_slot_transform(index: int) -> Transform3D:
 func describe() -> String:
 	var status_str: String = "на перроне" if (reveal or ramp_open or engine_idle) else "за кадром"
 	var count_str: String = ""
-	if is_measuring_fps:
+	if not _cargo_volumes.is_empty():
+		var total_manifested: int = 0
+		for v: CargoVolume in _cargo_volumes:
+			total_manifested += v.get_manifested_node_count()
+		count_str = "груз %d шт. (активных нод: %d, 3-Tier Shell, %.0f FPS)" % [
+			max_aircraft_baggage, total_manifested, Engine.get_frames_per_second()
+		]
+	elif is_measuring_fps:
 		count_str = "груз %d шт. (заспавнено %d из %d, замер FPS: %.0f...)" % [
 			max_aircraft_baggage, current_hold_count, max_aircraft_baggage, Engine.get_frames_per_second()
 		]
