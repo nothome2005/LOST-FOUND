@@ -281,7 +281,7 @@ func throw(velocity: Vector3, spin: Vector3) -> void:
 
 
 ## Builds the full interactive bag and hides this proxy. The caller owns the
-## returned body and frees this pile bag after docking it.
+## returned body and frees this pile bag after docking or picking it up.
 func prepare_live() -> RigidBody3D:
 	if live_scene == null:
 		return null
@@ -290,21 +290,27 @@ func prepare_live() -> RigidBody3D:
 		return null
 	if live.has_method("set_bag_color"):
 		live.call("set_bag_color", bag_color)
-	if has_sticker:
-		if live.has_method("set_sticker"):
-			live.call("set_sticker", sticker_index)
-		if "display_name" in live:
-			live.display_name = display_name
+	if has_sticker and live.has_method("set_sticker"):
+		live.call("set_sticker", sticker_index)
+	if "display_name" in live:
+		live.display_name = display_name
 	if live.has_method("set_tag"):
 		live.call("set_tag", tag_index if has_tag else -1, tag_mount)
+	if "disturb_radius" in live:
+		live.disturb_radius = disturb_radius
 	var parent: Node = _home if _home != null else get_parent()
 	var pose: Transform3D = global_transform
 	visible = false
 	freeze = true
 	collision_layer = 0
 	collision_mask = 0
-	parent.add_child(live)
-	live.global_transform = pose
+	if parent != null:
+		parent.add_child(live)
+		live.global_transform = pose
+		if "_home" in live:
+			live.set("_home", parent)
+	else:
+		live.transform = transform
 	return live
 
 

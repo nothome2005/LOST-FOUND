@@ -220,7 +220,17 @@ func interact() -> void:
 			if carry_anchor != null:
 				carry_anchor.rotation = Vector3.ZERO
 	elif _target != null and _target.can_pick_up():
-		held_item = _target
+		var pickup_item: RigidBody3D = _target
+		if pickup_item.has_method("prepare_live"):
+			var live: RigidBody3D = pickup_item.call("prepare_live") as RigidBody3D
+			if live != null:
+				if _last_focus == pickup_item:
+					_last_focus = null
+					focus_changed.emit(null)
+				pickup_item.queue_free()
+				pickup_item = live
+				_target = live
+		held_item = pickup_item
 		carry_clearance.add_exception(held_item)
 		item_picked_up.emit(held_item)
 		held_item.pick_up(carry_anchor)

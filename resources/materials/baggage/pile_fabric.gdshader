@@ -7,11 +7,18 @@ uniform float roughness : hint_range(0.0, 1.0) = 0.68;
 uniform float specular : hint_range(0.0, 1.0) = 0.35;
 uniform float metallic : hint_range(0.0, 1.0) = 0.0;
 
+varying vec4 custom_color;
+
+void vertex() {
+	custom_color = INSTANCE_CUSTOM;
+}
+
 void fragment() {
 	// COLOR is vertex color from the baked pile mesh.
-	// COLOR.a == 1.0 marks the paintable shell (tints with bag_color).
+	// COLOR.a == 1.0 marks the paintable shell (tints with bag_color / custom_color).
 	// COLOR.a == 0.0 marks unpainted trim/hardware/lining (keeps original vertex color).
-	vec3 shell_col = COLOR.rgb * bag_color.rgb;
+	vec4 tint = (custom_color.a > 0.0) ? custom_color : bag_color;
+	vec3 shell_col = COLOR.rgb * tint.rgb;
 	ALBEDO = mix(COLOR.rgb, shell_col, COLOR.a);
 	ROUGHNESS = roughness;
 	SPECULAR = specular;
