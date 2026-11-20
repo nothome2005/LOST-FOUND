@@ -13,6 +13,10 @@ signal inspection_changed(active: bool)
 @export_range(0.1, 0.8, 0.01, "suffix:s") var inspection_transition: float = 0.28
 ## Field of view used to frame the case and its opened lid.
 @export_range(25.0, 75.0, 1.0, "degrees") var inspection_fov: float = 45.0
+## Minimum field of view allowed when zooming in during workbench inspection.
+@export_range(15.0, 40.0, 1.0, "degrees") var inspection_fov_min: float = 25.0
+## Maximum field of view allowed when zooming out during workbench inspection.
+@export_range(50.0, 90.0, 1.0, "degrees") var inspection_fov_max: float = 72.0
 
 @onready var camera: Camera3D = %Camera3D
 @onready var interaction: RayCast3D = %Interaction
@@ -142,10 +146,10 @@ func _handle_inspection_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			camera.fov = maxf(25.0, camera.fov - 3.0)
+			camera.fov = maxf(inspection_fov_min, camera.fov - 3.0)
 			get_viewport().set_input_as_handled()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			camera.fov = minf(55.0, camera.fov + 3.0)
+			camera.fov = minf(inspection_fov_max, camera.fov + 3.0)
 			get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:

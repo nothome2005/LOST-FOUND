@@ -2,23 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cbhqvebb1ovor" path="res://scenes/ui/settings_menu.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="2_theme"]
-[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_mono_bold"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/empty_switch.svg" id="4_empty_switch"]
 [ext_resource type="PackedScene" path="res://scenes/ui/switch_graphic.tscn" id="5_switch_graphic"]
 
 [node name="SettingsMenu" type="VBoxContainer" unique_id=894096019]
-custom_minimum_size = Vector2(668, 449)
+custom_minimum_size = Vector2(668, 380)
 theme = ExtResource("2_theme")
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 script = ExtResource("1_script")
-
-[node name="Title" type="Label" parent="." unique_id=2147254362]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.73, 0.55, 1)
-theme_override_fonts/font = ExtResource("3_mono_bold")
-theme_override_font_sizes/font_size = 28
-text = "НАСТРОЙКИ"
-horizontal_alignment = 1
 
 [node name="Tabs" type="TabContainer" parent="." unique_id=1727925548]
 unique_name_in_owner = true
