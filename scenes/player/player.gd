@@ -27,6 +27,7 @@ var _walk_view: Transform3D
 var _walk_fov: float
 var _view_tween: Tween
 var _is_rotating_held_item: bool = false
+var _last_lmb_click_time: int = 0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_inspecting():
@@ -38,10 +39,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		_begin_inspection()
 		get_viewport().set_input_as_handled()
 		return
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if not _is_mouse_captured():
 		return
 	if event is InputEventMouseButton and interaction.held_item != null:
 		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				var now: int = Time.get_ticks_msec()
+				if event.double_click or (now - _last_lmb_click_time <= 320):
+					_last_lmb_click_time = 0
+					_is_rotating_held_item = false
+					interaction.reset_carry_inspection()
+					get_viewport().set_input_as_handled()
+					return
+				_last_lmb_click_time = now
+			else:
+				interaction.end_drag_held_item()
 			_is_rotating_held_item = event.pressed
 			get_viewport().set_input_as_handled()
 			return
@@ -59,6 +71,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if event is InputEventMouseMotion:
 		if _is_rotating_held_item and interaction.held_item != null:
+			if event.relative.length_squared() > 16.0:
+				_last_lmb_click_time = 0
 			interaction.rotate_held_item(event.relative)
 			get_viewport().set_input_as_handled()
 		else:
@@ -73,10 +87,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		interaction.throw_item()
 		get_viewport().set_input_as_handled()
 
+## Reports whether the first-person view owns the captured mouse.
+func _is_mouse_captured() -> bool:
+	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or DisplayServer.get_name() == "headless" or DisplayServer.get_name() == "mock"
+
+
 ## Rotates the first-person view while exploring the hangar.
 func _handle_mouse_motion(event: InputEventMouseMotion) -> void:
 	rotate_y(-event.relative.x * mouse_sensitivity)
 	camera.rotation.x = clampf(camera.rotation.x - event.relative.y * mouse_sensitivity, -1.35, 1.35)
+	if interaction.held_item != null:
+		interaction.apply_camera_sway(event.relative)
 
 
 ## Returns whether the player is working on a docked case.
@@ -155,6 +176,9 @@ func _handle_inspection_input(event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED and is_node_ready():
 		_is_rotating_held_item = false
+		_last_lmb_click_time = 0
+		if interaction != null:
+			interaction.end_drag_held_item()
 		if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 			_end_inspection(false)
 		else:

@@ -366,7 +366,3 @@ func _check(condition: bool, message: String) -> void:
 	else:
 		_failures += 1
 		printerr("FAIL: " + message)
-message)
-	else:
-		_failures += 1
-		printerr("FAIL: " + message)

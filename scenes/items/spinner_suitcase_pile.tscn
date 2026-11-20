@@ -32,6 +32,10 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.005)
 shape = SubResource("Box_case")
 
+[node name="CarryPivot" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.005)
+
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1986448990]
 unique_name_in_owner = true
 mesh = ExtResource("2_mesh")

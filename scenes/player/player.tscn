@@ -57,12 +57,12 @@ collide_with_bodies = false
 
 [node name="CarryAnchor" type="Marker3D" parent="ShakePivot/Camera3D" unique_id=371718836]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, -0.55, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, -0.85)
 
 [node name="CarryClearance" type="ShapeCast3D" parent="ShakePivot/Camera3D" unique_id=611737812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
 shape = SubResource("Sphere_carry")
-target_position = Vector3(0.42, -0.55, -0.95)
+target_position = Vector3(0, -0.22, -0.85)
 margin = 0.025
 collision_mask = 3
 
