@@ -28,6 +28,13 @@ class SlotData extends RefCounted:
 	var state: SlotState = SlotState.VIRTUAL
 	var active_node: RigidBody3D = null
 	var dist_from_air: int = 999
+	var multimesh_idx: int = -1
+
+class DynamicBodyEntry extends RefCounted:
+	var body: RigidBody3D
+	var slot: SlotData
+	var awake_time: float = 0.0
+	var settled_time: float = 0.0
 
 @export_group("Scenes & Meshes")
 ## The lightweight pile bag scenes used to populate active/frozen slots.
@@ -71,9 +78,19 @@ class SlotData extends RefCounted:
 ## Number of depth layers behind active front that act as frozen support (holding the wall).
 @export_range(1, 3, 1) var frozen_support_depth: int = 1
 
+@export_group("Physics Budget & Dynamic Collapsing")
+## Whether excavation causes neighbor bags (especially above) to wake up and tumble under gravity.
+@export var enable_dynamic_collapse: bool = true
+## Maximum number of luggage bodies in the volume that can be physically dynamic (freeze = false) at once.
+@export_range(1, 32, 1) var max_dynamic_bodies: int = 8
+## Maximum time (in seconds) an awakened body can stay dynamic before being forced to re-freeze.
+@export_range(0.2, 5.0, 0.1, "suffix:s") var auto_freeze_timeout: float = 1.2
+## Linear/angular velocity squared threshold below which a body is considered settled.
+@export var settle_velocity_threshold_sq: float = 0.04
+
 @export_group("Excavation & Dislodgement")
 ## Distance a bag can move from its slot origin before it is considered excavated/dislodged.
-@export_range(0.2, 2.0, 0.05, "suffix:m") var dislodge_distance: float = 0.55
+@export_range(0.2, 2.0, 0.05, "suffix:m") var dislodge_distance: float = 0.85
 ## Interval between checks for physically displaced bags.
 @export_range(0.1, 2.0, 0.1, "suffix:s") var displacement_check_interval: float = 0.35
 
@@ -85,6 +102,9 @@ var _pool_container: Node3D
 var _active_container: Node3D
 var _multimesh_container: Node3D
 var _multimesh_instances: Array[MultiMeshInstance3D] = []
+var _virtual_slots_by_mesh: Array[Array] = []
+var _active_slots: Array[SlotData] = []
+var _dynamic_entries: Array[DynamicBodyEntry] = []
 var _check_timer: float = 0.0
 var _is_initialized: bool = false
 var _is_cleaning_up: bool = false
@@ -99,6 +119,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not _is_initialized:
 		return
+
+	if not _dynamic_entries.is_empty():
+		_update_dynamic_bodies(delta)
+
 	_check_timer += delta
 	if _check_timer >= displacement_check_interval:
 		_check_timer = 0.0
@@ -299,6 +323,11 @@ func excavate_slot(coord: Vector3i) -> void:
 	var bag: RigidBody3D = slot.active_node
 	slot.state = SlotState.EXCAVATED
 	slot.active_node = null
+	_active_slots.erase(slot)
+
+	for i: int in range(_dynamic_entries.size() - 1, -1, -1):
+		if _dynamic_entries[i].slot == slot or _dynamic_entries[i].body == bag:
+			_dynamic_entries.remove_at(i)
 
 	if bag != null:
 		_disconnect_bag(bag)
@@ -314,7 +343,174 @@ func excavate_slot(coord: Vector3i) -> void:
 				bag = null
 
 	slot_excavated.emit(coord, bag)
-	rebuild_shell()
+	_local_promote_behind(coord)
+	_trigger_proximity_collapse(coord)
+
+
+## Fast localized promotion of slots exposed to air by the excavation of `coord`.
+## Avoids running a full-volume BFS or rewriting all 5000 MultiMesh instances.
+func _local_promote_behind(coord: Vector3i) -> void:
+	# Direct lateral and vertical neighbors exposed to air
+	var lateral_neighbors: Array[Vector3i] = [
+		Vector3i(coord.x + 1, coord.y, coord.z),
+		Vector3i(coord.x - 1, coord.y, coord.z),
+		Vector3i(coord.x, coord.y + 1, coord.z),
+		Vector3i(coord.x, coord.y - 1, coord.z),
+	]
+	for ncoord: Vector3i in lateral_neighbors:
+		if not is_valid_coord(ncoord):
+			continue
+		var nslot: SlotData = _slots[ncoord.x][ncoord.y][ncoord.z]
+		if nslot.state == SlotState.VIRTUAL:
+			_remove_slot_from_multimesh(nslot)
+			_apply_slot_state(nslot, SlotState.ACTIVE_FRONT)
+		elif nslot.state == SlotState.FROZEN_SUPPORT:
+			_apply_slot_state(nslot, SlotState.ACTIVE_FRONT)
+
+	# Along +Z depth behind the excavated slot
+	var total_manifest_depth: int = active_front_depth + frozen_support_depth
+	var active_assigned: int = 0
+	for dz: int in range(1, total_manifest_depth + 1):
+		var z_coord: Vector3i = Vector3i(coord.x, coord.y, coord.z + dz)
+		if not is_valid_coord(z_coord):
+			break
+		var zslot: SlotData = _slots[z_coord.x][z_coord.y][z_coord.z]
+		if zslot.state == SlotState.EXCAVATED:
+			continue
+		if active_assigned < active_front_depth:
+			if zslot.state == SlotState.VIRTUAL:
+				_remove_slot_from_multimesh(zslot)
+			_apply_slot_state(zslot, SlotState.ACTIVE_FRONT)
+			active_assigned += 1
+		else:
+			if zslot.state == SlotState.VIRTUAL:
+				_remove_slot_from_multimesh(zslot)
+				_apply_slot_state(zslot, SlotState.FROZEN_SUPPORT)
+			break
+
+
+## Removes a single virtual slot from GPU MultiMesh in O(1) time via swap-and-pop.
+func _remove_slot_from_multimesh(slot: SlotData) -> void:
+	var scene_idx: int = slot.scene_index
+	if scene_idx < 0 or scene_idx >= _virtual_slots_by_mesh.size():
+		return
+	var slots: Array = _virtual_slots_by_mesh[scene_idx]
+	var idx: int = slot.multimesh_idx
+	if idx < 0 or idx >= slots.size():
+		return
+
+	var mmi: MultiMeshInstance3D = _multimesh_instances[scene_idx]
+	var mm: MultiMesh = mmi.multimesh
+	var last_idx: int = slots.size() - 1
+
+	if idx < last_idx:
+		var last_slot: SlotData = slots[last_idx]
+		slots[idx] = last_slot
+		last_slot.multimesh_idx = idx
+		mm.set_instance_transform(idx, last_slot.local_transform)
+		mm.set_instance_custom_data(idx, last_slot.color)
+
+	slots.pop_back()
+	mm.instance_count = slots.size()
+	slot.multimesh_idx = -1
+
+
+## Wakes stacked neighbour bags above the excavated cavity within the physics budget.
+func _trigger_proximity_collapse(coord: Vector3i) -> void:
+	if not enable_dynamic_collapse:
+		return
+
+	# Priority order of collapse candidates:
+	# 1. Direct stack above cavity
+	# 2. Upper diagonal stacks
+	var candidates: Array[Vector3i] = [
+		Vector3i(coord.x, coord.y + 1, coord.z),
+		Vector3i(coord.x, coord.y + 2, coord.z),
+		Vector3i(coord.x - 1, coord.y + 1, coord.z),
+		Vector3i(coord.x + 1, coord.y + 1, coord.z),
+	]
+
+	for c: Vector3i in candidates:
+		if not is_valid_coord(c):
+			continue
+		var s: SlotData = _slots[c.x][c.y][c.z]
+		if s.state == SlotState.ACTIVE_FRONT and s.active_node != null:
+			_wake_slot_body(s)
+
+
+## Wakes a single slot's body into Jolt physics, enforcing max_dynamic_bodies quota.
+func _wake_slot_body(slot: SlotData) -> void:
+	if slot.active_node == null or not is_instance_valid(slot.active_node):
+		return
+	var body: RigidBody3D = slot.active_node
+
+	# Check if already tracked
+	for entry: DynamicBodyEntry in _dynamic_entries:
+		if entry.slot == slot or entry.body == body:
+			return
+
+	# Enforce physics quota (max_dynamic_bodies)
+	while _dynamic_entries.size() >= max_dynamic_bodies:
+		_freeze_oldest_dynamic_entry()
+
+	body.freeze = false
+	body.sleeping = false
+
+	var entry: DynamicBodyEntry = DynamicBodyEntry.new()
+	entry.body = body
+	entry.slot = slot
+	entry.awake_time = 0.0
+	entry.settled_time = 0.0
+	_dynamic_entries.append(entry)
+
+
+## Automatically freezes the oldest or most settled dynamic body to respect quota.
+func _freeze_oldest_dynamic_entry() -> void:
+	if _dynamic_entries.is_empty():
+		return
+	var best_idx: int = 0
+	var best_score: float = -1.0
+	for i: int in range(_dynamic_entries.size()):
+		var e: DynamicBodyEntry = _dynamic_entries[i]
+		var score: float = e.settled_time * 2.0 + e.awake_time
+		if score > best_score:
+			best_score = score
+			best_idx = i
+
+	var entry: DynamicBodyEntry = _dynamic_entries[best_idx]
+	_dynamic_entries.remove_at(best_idx)
+	if is_instance_valid(entry.body) and not entry.body.is_queued_for_deletion():
+		entry.body.freeze = true
+		entry.body.sleeping = true
+		entry.body.linear_velocity = Vector3.ZERO
+		entry.body.angular_velocity = Vector3.ZERO
+
+
+## Updates awake dynamic bodies and re-freezes them once settled under gravity.
+func _update_dynamic_bodies(delta: float) -> void:
+	for i: int in range(_dynamic_entries.size() - 1, -1, -1):
+		if i >= _dynamic_entries.size():
+			continue
+		var entry: DynamicBodyEntry = _dynamic_entries[i]
+		if not is_instance_valid(entry.body) or entry.body.is_queued_for_deletion():
+			_dynamic_entries.remove_at(i)
+			continue
+
+		entry.awake_time += delta
+		var vel_sq: float = entry.body.linear_velocity.length_squared()
+		var ang_sq: float = entry.body.angular_velocity.length_squared()
+
+		if vel_sq < settle_velocity_threshold_sq and ang_sq < settle_velocity_threshold_sq:
+			entry.settled_time += delta
+		else:
+			entry.settled_time = 0.0
+
+		if entry.settled_time >= 0.35 or entry.awake_time >= auto_freeze_timeout:
+			entry.body.freeze = true
+			entry.body.sleeping = true
+			entry.body.linear_velocity = Vector3.ZERO
+			entry.body.angular_velocity = Vector3.ZERO
+			_dynamic_entries.remove_at(i)
 
 
 ## Applies the target state (manifesting from pool, configuring physics, or recycling).
@@ -329,12 +525,16 @@ func _apply_slot_state(slot: SlotData, target_state: SlotState) -> void:
 		SlotState.ACTIVE_FRONT:
 			_ensure_slot_node(slot)
 			if slot.active_node != null:
-				slot.active_node.freeze = false
+				slot.active_node.freeze = true
 				slot.active_node.collision_layer = 2
 				slot.active_node.collision_mask = 7
-				slot.active_node.sleeping = false
+				slot.active_node.sleeping = true
+			if not _active_slots.has(slot):
+				_active_slots.append(slot)
 
 		SlotState.FROZEN_SUPPORT:
+			if previous_state == SlotState.ACTIVE_FRONT:
+				_active_slots.erase(slot)
 			_ensure_slot_node(slot)
 			if slot.active_node != null:
 				slot.active_node.freeze = true
@@ -344,6 +544,8 @@ func _apply_slot_state(slot: SlotData, target_state: SlotState) -> void:
 				slot.active_node.angular_velocity = Vector3.ZERO
 
 		SlotState.VIRTUAL:
+			if previous_state == SlotState.ACTIVE_FRONT:
+				_active_slots.erase(slot)
 			if slot.active_node != null:
 				_recycle_node(slot.scene_index, slot.active_node)
 				slot.active_node = null
@@ -446,16 +648,16 @@ func _on_bag_tree_exiting(bag: RigidBody3D) -> void:
 ## Detects active bags that have physically rolled/fallen away from their slots.
 func _check_displaced_active_bags() -> void:
 	var threshold_sq: float = dislodge_distance * dislodge_distance
-	for x: int in range(dimensions.x):
-		for y: int in range(dimensions.y):
-			for z: int in range(dimensions.z):
-				var slot: SlotData = _slots[x][y][z]
-				if slot.state != SlotState.ACTIVE_FRONT or slot.active_node == null:
-					continue
-				var origin: Vector3 = slot.local_transform.origin
-				var current_pos: Vector3 = slot.active_node.transform.origin
-				if origin.distance_squared_to(current_pos) > threshold_sq:
-					excavate_slot(slot.coord)
+	for i: int in range(_active_slots.size() - 1, -1, -1):
+		if i >= _active_slots.size():
+			continue
+		var slot: SlotData = _active_slots[i]
+		if slot.state != SlotState.ACTIVE_FRONT or slot.active_node == null:
+			continue
+		var origin: Vector3 = slot.local_transform.origin
+		var current_pos: Vector3 = slot.active_node.transform.origin
+		if origin.distance_squared_to(current_pos) > threshold_sq:
+			excavate_slot(slot.coord)
 
 
 func _pick_slot_color(scene_index: int, rng: RandomNumberGenerator) -> Color:
@@ -499,6 +701,11 @@ func get_manifested_node_count() -> int:
 	return _active_container.get_child_count()
 
 
+## Returns the number of bodies currently active in Jolt physics simulation (freeze = false).
+func get_dynamic_body_count() -> int:
+	return _dynamic_entries.size()
+
+
 ## Returns total slots in grid.
 func get_total_slot_count() -> int:
 	return dimensions.x * dimensions.y * dimensions.z
@@ -524,22 +731,22 @@ func _update_virtual_multimeshes() -> void:
 		return
 
 	# Group virtual slots by mesh/scene index
-	var slots_by_mesh: Array[Array] = []
+	_virtual_slots_by_mesh.clear()
 	for i: int in range(pile_meshes.size()):
 		var arr: Array[SlotData] = []
-		slots_by_mesh.append(arr)
+		_virtual_slots_by_mesh.append(arr)
 
 	for x: int in range(dimensions.x):
 		for y: int in range(dimensions.y):
 			for z: int in range(dimensions.z):
 				var slot: SlotData = _slots[x][y][z]
 				if slot.state == SlotState.VIRTUAL:
-					if slot.scene_index >= 0 and slot.scene_index < slots_by_mesh.size():
-						slots_by_mesh[slot.scene_index].append(slot)
+					if slot.scene_index >= 0 and slot.scene_index < _virtual_slots_by_mesh.size():
+						_virtual_slots_by_mesh[slot.scene_index].append(slot)
 
 	# Update each MultiMesh instance
 	for scene_idx: int in range(mini(pile_meshes.size(), _multimesh_instances.size())):
-		var slots: Array = slots_by_mesh[scene_idx]
+		var slots: Array = _virtual_slots_by_mesh[scene_idx]
 		var mmi: MultiMeshInstance3D = _multimesh_instances[scene_idx]
 		var mm: MultiMesh = mmi.multimesh
 		if mm == null:
@@ -548,6 +755,7 @@ func _update_virtual_multimeshes() -> void:
 		mm.instance_count = slots.size()
 		for i: int in range(slots.size()):
 			var slot: SlotData = slots[i]
+			slot.multimesh_idx = i
 			mm.set_instance_transform(i, slot.local_transform)
 			mm.set_instance_custom_data(i, slot.color)
 
@@ -570,5 +778,7 @@ func _cleanup_existing() -> void:
 	for p: Array in _pools:
 		p.clear()
 	_slots.clear()
+	_active_slots.clear()
+	_dynamic_entries.clear()
 	_is_initialized = false
 	_is_cleaning_up = false
