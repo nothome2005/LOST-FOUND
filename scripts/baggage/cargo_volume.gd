@@ -411,7 +411,7 @@ func _remove_slot_from_multimesh(slot: SlotData) -> void:
 		mm.set_instance_custom_data(idx, last_slot.color)
 
 	slots.pop_back()
-	mm.instance_count = slots.size()
+	mm.visible_instance_count = slots.size()
 	slot.multimesh_idx = -1
 
 
@@ -716,7 +716,8 @@ func get_virtual_slot_count() -> int:
 	var total: int = 0
 	for mmi: MultiMeshInstance3D in _multimesh_instances:
 		if is_instance_valid(mmi) and mmi.multimesh != null:
-			total += mmi.multimesh.instance_count
+			var vic: int = mmi.multimesh.visible_instance_count
+			total += vic if vic >= 0 else mmi.multimesh.instance_count
 	return total
 
 
@@ -729,6 +730,15 @@ func get_multimesh_instances() -> Array[MultiMeshInstance3D]:
 func _update_virtual_multimeshes() -> void:
 	if _multimesh_instances.is_empty():
 		return
+
+	# Pre-compute overall bounding box for frustum culling
+	var half_w: float = dimensions.x * slot_spacing.x * 0.5 + 1.0
+	var h: float = dimensions.y * slot_spacing.y + 1.0
+	var d: float = dimensions.z * slot_spacing.z + 1.0
+	var vol_aabb: AABB = AABB(
+		origin_offset + Vector3(-half_w, -0.5, -0.5),
+		Vector3(half_w * 2.0, h + 1.0, d + 1.0)
+	)
 
 	# Group virtual slots by mesh/scene index
 	_virtual_slots_by_mesh.clear()
@@ -748,11 +758,14 @@ func _update_virtual_multimeshes() -> void:
 	for scene_idx: int in range(mini(pile_meshes.size(), _multimesh_instances.size())):
 		var slots: Array = _virtual_slots_by_mesh[scene_idx]
 		var mmi: MultiMeshInstance3D = _multimesh_instances[scene_idx]
+		mmi.custom_aabb = vol_aabb
+		mmi.extra_cull_margin = 4.0
 		var mm: MultiMesh = mmi.multimesh
 		if mm == null:
 			continue
 
 		mm.instance_count = slots.size()
+		mm.visible_instance_count = slots.size()
 		for i: int in range(slots.size()):
 			var slot: SlotData = slots[i]
 			slot.multimesh_idx = i
