@@ -12,7 +12,6 @@ size = Vector3(0.55, 0.2, 0.44)
 collision_layer = 2
 collision_mask = 7
 mass = 5.0
-continuous_cd = true
 linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")

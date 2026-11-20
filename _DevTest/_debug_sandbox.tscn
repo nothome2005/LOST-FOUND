@@ -21,7 +21,7 @@ script = ExtResource("3_i3gml")
 
 [node name="Aircraft" type="Node" parent="Modules" unique_id=275317623]
 script = ExtResource("4_icous")
-max_aircraft_baggage = 2500
+max_aircraft_baggage = 5000
 
 [node name="Sequence" type="Node" parent="Modules" unique_id=679633790]
 script = ExtResource("5_ha253")

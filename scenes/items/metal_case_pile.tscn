@@ -15,7 +15,6 @@ size = Vector3(0.55, 0.2, 0.44)
 collision_layer = 2
 collision_mask = 7
 mass = 5.0
-continuous_cd = true
 linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")
@@ -44,15 +43,15 @@ mesh = ExtResource("8_sticker_quad")
 
 [node name="TagMountLid" type="Marker3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, -0.1431, 0.191, -0.099)
+transform = Transform3D(0.95106, 0, -0.30902, 0.02693, 0.99619, 0.08289, 0.30784, -0.08716, 0.94744, -0.14, 0.2, -0.09)
 
 [node name="TagMountHandle" type="Marker3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.160, -0.210)
+transform = Transform3D(-0.98481, 0.04786, -0.16692, 0.17365, 0.27145, -0.94666, 0, -0.96126, -0.27564, -0.06, 0.13, -0.235)
 
 [node name="BaggageTag" type="MeshInstance3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, -0.1431, 0.191, -0.099)
+transform = Transform3D(0.95106, 0, -0.30902, 0.02693, 0.99619, 0.08289, 0.30784, -0.08716, 0.94744, -0.14, 0.2, -0.09)
 mesh = ExtResource("9_tag_mesh")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1633089310]
