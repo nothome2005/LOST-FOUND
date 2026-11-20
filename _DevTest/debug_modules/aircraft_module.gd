@@ -98,7 +98,7 @@ func _apply_cargo(main: Node) -> void:
 		current_hold_count = max_aircraft_baggage
 
 
-## Builds dual-stack (Port and Starboard) 3-Tier Dynamic Cargo Shells with an open central aisle.
+## Builds the monolithic full-hold 3-Tier Dynamic Cargo Shell matching the reference.
 func _apply_dynamic_cargo_shell(hold: Node3D, placeholder_bags: Array[Node]) -> void:
 	# Clean up placeholder templates
 	for bag: Node in placeholder_bags:
@@ -107,41 +107,31 @@ func _apply_dynamic_cargo_shell(hold: Node3D, placeholder_bags: Array[Node]) -> 
 
 	_cargo_volumes.clear()
 
-	# Split capacity evenly between Port and Starboard walls
-	var bags_per_side: int = ceili(float(max_aircraft_baggage) * 0.5)
-	var width_per_side: int = 2
-	var height_per_side: int = 6
-	var per_layer: int = width_per_side * height_per_side # 12 bags per depth step
-	var depth: int = maxi(2, ceili(float(bags_per_side) / float(per_layer)))
+	# Dimensions calibrated to fill the AN-225 cargo bay clearance:
+	# Width: 7 columns across X in [-1.6, +1.6] (width = 3.22 m)
+	# Height: 12 layers up to Y in [5.02, 8.26] (height = 3.24 m)
+	# Depth: scaled up to 60 rows in [-23.5, -3.7] (length = 19.8 m)
+	var width: int = 7
+	var height: int = 12
+	var per_layer: int = width * height # 84 bags per depth step
+	var depth: int = clampi(ceili(float(max_aircraft_baggage) / float(per_layer)), 2, 60)
 
-	# 1. Port side stack (Left wall, X around -1.15)
-	var port_volume: CargoVolume = CargoVolume.new()
-	port_volume.name = "CargoVolumePort"
-	port_volume.dimensions = Vector3i(width_per_side, height_per_side, depth)
-	port_volume.slot_spacing = Vector3(0.55, 0.35, 0.65)
-	port_volume.position = Vector3(-1.15, 5.02, -23.5)
-	port_volume.active_front_depth = 1
-	port_volume.frozen_support_depth = 1
-	port_volume.generation_seed = 101
+	var cargo_volume: CargoVolume = CargoVolume.new()
+	cargo_volume.name = "CargoVolume"
+	cargo_volume.dimensions = Vector3i(width, height, depth)
+	cargo_volume.slot_spacing = Vector3(0.46, 0.27, 0.33)
+	cargo_volume.origin_offset = Vector3.ZERO
+	cargo_volume.position = Vector3(0.0, 5.02, -23.5)
+	cargo_volume.active_front_depth = 1
+	cargo_volume.frozen_support_depth = 0
+	cargo_volume.generation_seed = 1337
+	cargo_volume.yaw_jitter_deg = 8.0
+	cargo_volume.tilt_jitter_deg = 3.0
+	cargo_volume.position_jitter = Vector3(0.03, 0.015, 0.02)
 
-	# 2. Starboard side stack (Right wall, X around +1.15)
-	var stbd_volume: CargoVolume = CargoVolume.new()
-	stbd_volume.name = "CargoVolumeStarboard"
-	stbd_volume.dimensions = Vector3i(width_per_side, height_per_side, depth)
-	stbd_volume.slot_spacing = Vector3(0.55, 0.35, 0.65)
-	stbd_volume.position = Vector3(1.15, 5.02, -23.5)
-	stbd_volume.active_front_depth = 1
-	stbd_volume.frozen_support_depth = 1
-	stbd_volume.generation_seed = 202
-
-	hold.add_child(port_volume)
-	hold.add_child(stbd_volume)
-
-	port_volume.generate_volume()
-	stbd_volume.generate_volume()
-
-	_cargo_volumes.append(port_volume)
-	_cargo_volumes.append(stbd_volume)
+	hold.add_child(cargo_volume)
+	cargo_volume.generate_volume()
+	_cargo_volumes.append(cargo_volume)
 
 	is_measuring_fps = false
 	is_spawning_background = false

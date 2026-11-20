@@ -43,30 +43,40 @@ func _run() -> void:
 	var aircraft: An225Mriya = main.get_node("Aircraft")
 	var hold: Node3D = aircraft.get_node("CargoHoldBags")
 
-	var port_vol: CargoVolume = hold.get_node_or_null("CargoVolumePort") as CargoVolume
-	var stbd_vol: CargoVolume = hold.get_node_or_null("CargoVolumeStarboard") as CargoVolume
+	var cargo_vol: CargoVolume = hold.get_node_or_null("CargoVolume") as CargoVolume
 
-	if port_vol == null or stbd_vol == null:
-		printerr("FAIL: CargoVolumePort or CargoVolumeStarboard not found in CargoHoldBags")
+	if cargo_vol == null:
+		printerr("FAIL: CargoVolume not found in CargoHoldBags")
 		_failures += 1
 	else:
-		var port_manifested: int = port_vol.get_manifested_node_count()
-		var stbd_manifested: int = stbd_vol.get_manifested_node_count()
-		var total_manifested: int = port_manifested + stbd_manifested
-		var total_virtual: int = port_vol.get_total_slot_count() + stbd_vol.get_total_slot_count()
+		var manifested: int = cargo_vol.get_manifested_node_count()
+		var virtual_mm: int = cargo_vol.get_virtual_slot_count()
+		var total_capacity: int = cargo_vol.get_total_slot_count()
 
-		print("PASS: Port volume virtual slots = %d, manifested nodes = %d" % [port_vol.get_total_slot_count(), port_manifested])
-		print("PASS: Starboard volume virtual slots = %d, manifested nodes = %d" % [stbd_vol.get_total_slot_count(), stbd_manifested])
-		print("PASS: Total hold virtual capacity = %d bags" % total_virtual)
+		print("PASS: CargoVolume total slots = %d, manifested nodes = %d, virtual MultiMesh = %d" % [
+			total_capacity, manifested, virtual_mm
+		])
 		print("PASS: Total active scene nodes = %d (%.1f%% reduction from 5000 nodes!)" % [
-			total_manifested, (1.0 - float(total_manifested) / 5000.0) * 100.0
+			manifested, (1.0 - float(manifested) / 5000.0) * 100.0
 		])
 
-		if total_manifested > 60:
-			printerr("FAIL: Manifested nodes exceeded budget of 60: got ", total_manifested)
+		if total_capacity < 5000:
+			printerr("FAIL: Total capacity is less than 5000: got ", total_capacity)
 			_failures += 1
 		else:
-			print("PASS: Manifested node count strictly within 48-node budget!")
+			print("PASS: Full 5000-bag capacity met (%d slots)!" % total_capacity)
+
+		if manifested > 90:
+			printerr("FAIL: Manifested nodes exceeded budget of 90: got ", manifested)
+			_failures += 1
+		else:
+			print("PASS: Manifested node count strictly within budget (%d <= 90)!" % manifested)
+
+		if manifested + virtual_mm != total_capacity:
+			printerr("FAIL: manifested (%d) + virtual (%d) != total (%d)" % [manifested, virtual_mm, total_capacity])
+			_failures += 1
+		else:
+			print("PASS: 100% of the 5000 luggage volume is visually rendered in 3D!")
 
 	var status_text: String = (sandbox.get_node("DebugUI/Margin/DebugStatus") as Label).text
 	print("Status overlay line: ", status_text.split("\n")[2])

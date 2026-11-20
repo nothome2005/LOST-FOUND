@@ -48,18 +48,12 @@ func _run() -> void:
 
 	print("Aircraft global_transform: ", aircraft.global_transform)
 	print("Hold global_transform: ", hold.global_transform)
-	var port_vol: CargoVolume = hold.get_node("CargoVolumePort") as CargoVolume
-	var stbd_vol: CargoVolume = hold.get_node("CargoVolumeStarboard") as CargoVolume
-
-	print("Port volume: %d manifested nodes, %d virtual multimesh instances" % [
-		port_vol.get_manifested_node_count(), port_vol.get_virtual_slot_count()
-	])
-	print("Starboard volume: %d manifested nodes, %d virtual multimesh instances" % [
-		stbd_vol.get_manifested_node_count(), stbd_vol.get_virtual_slot_count()
+	var cargo_vol: CargoVolume = hold.get_node("CargoVolume") as CargoVolume
+	print("Cargo volume: %d manifested nodes, %d virtual multimesh instances" % [
+		cargo_vol.get_manifested_node_count(), cargo_vol.get_virtual_slot_count()
 	])
 	print("Total visually rendered bags in hold: %d" % [
-		port_vol.get_manifested_node_count() + port_vol.get_virtual_slot_count() + \
-		stbd_vol.get_manifested_node_count() + stbd_vol.get_virtual_slot_count()
+		cargo_vol.get_manifested_node_count() + cargo_vol.get_virtual_slot_count()
 	])
 
 	sandbox.queue_free()
