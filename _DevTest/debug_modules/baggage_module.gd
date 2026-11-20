@@ -7,6 +7,9 @@ extends Node
 ## Removes the decorative pile so the hangar matches the trimmed luggage count.
 @export var remove_decor: bool = true
 
+## Number of luggage items currently instantiated in the hangar pile.
+var current_hangar_count: int = 3
+
 ## Backwards compatibility aliases
 var max_baggage: int:
 	get:
@@ -38,6 +41,7 @@ func prepare(main: Node) -> void:
 			if decor != null:
 				pile.remove_child(decor)
 				decor.queue_free()
+		current_hangar_count = max_hangar_baggage
 	elif luggage.size() < max_hangar_baggage:
 		var needed: int = max_hangar_baggage - luggage.size()
 		var template_count: int = luggage.size()
@@ -50,7 +54,12 @@ func prepare(main: Node) -> void:
 				var offset: Vector3 = Vector3(cos(angle) * radius, 0.25 + 0.15 * float(i % 5), sin(angle) * radius)
 				clone.position = template.position + offset
 				pile.add_child(clone)
+		current_hangar_count = max_hangar_baggage
+	else:
+		current_hangar_count = luggage.size()
 
 
 func describe() -> String:
-	return "Ангар: %d шт. (макс.), прилёт на %d-м" % [max_hangar_baggage, maxi(max_hangar_baggage - 1, 0)]
+	return "Ангар: %d шт. (заспавнено %d из %d, прилёт на %d-м)" % [
+		max_hangar_baggage, current_hangar_count, max_hangar_baggage, maxi(max_hangar_baggage - 1, 0)
+	]

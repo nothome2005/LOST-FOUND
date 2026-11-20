@@ -16,6 +16,7 @@ signal quit_requested
 @onready var crosshair: Label = %Crosshair
 @onready var pause_overlay: ColorRect = %PauseOverlay
 @onready var folder_wrapper: VBoxContainer = %FolderWrapper
+@onready var folder_tab_title: Label = %TabTitle
 @onready var pause_page: VBoxContainer = %PausePage
 @onready var resume_button: Button = %ResumeButton
 @onready var settings_button: Button = %SettingsButton
@@ -137,6 +138,7 @@ func close_settings() -> void:
 	settings_menu.close_menu()
 
 func _show_pause_page() -> void:
+	folder_tab_title.text = "ПАУЗА"
 	pause_page.visible = true
 	pause_page.position = Vector2.ZERO
 	pause_page.modulate.a = 1.0
@@ -145,6 +147,7 @@ func _show_pause_page() -> void:
 func _on_settings_pressed() -> void:
 	if _page_tween and _page_tween.is_valid():
 		_page_tween.kill()
+	folder_tab_title.text = "НАСТРОЙКИ"
 	pause_page.visible = false
 	settings_menu.show_menu()
 	settings_menu.position.x = 20.0
@@ -156,6 +159,7 @@ func _on_settings_pressed() -> void:
 func _on_settings_closed() -> void:
 	if _page_tween and _page_tween.is_valid():
 		_page_tween.kill()
+	folder_tab_title.text = "ПАУЗА"
 	settings_menu.visible = false
 	pause_page.visible = true
 	pause_page.position.x = -20.0

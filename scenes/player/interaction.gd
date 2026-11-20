@@ -22,6 +22,7 @@ signal inspection_cursor_changed(cursor: StringName)
 @export_range(0.001, 0.02, 0.0005) var carry_rotation_sensitivity: float = 0.0055
 
 const CARRY_INSPECT_TARGET: Vector3 = Vector3(0.0, -0.18, -0.50)
+const CARRY_FAR_TARGET: Vector3 = Vector3(0.42, -0.55, -1.25)
 
 var carry_zoom_target: float = 0.0
 var _carry_zoom_current: float = 0.0
@@ -362,7 +363,11 @@ func constrain_carry_velocity(vel: Vector3) -> Vector3:
 
 func _update_carry_position() -> void:
 	carry_clearance.position = _carry_origin
-	var desired_target: Vector3 = _carry_target.lerp(CARRY_INSPECT_TARGET, _carry_zoom_current)
+	var desired_target: Vector3
+	if _carry_zoom_current >= 0.0:
+		desired_target = _carry_target.lerp(CARRY_INSPECT_TARGET, _carry_zoom_current)
+	else:
+		desired_target = _carry_target.lerp(CARRY_FAR_TARGET, -_carry_zoom_current)
 	carry_clearance.target_position = Vector3.ZERO
 	var sphere: SphereShape3D = carry_clearance.shape as SphereShape3D
 
@@ -407,7 +412,7 @@ func rotate_held_item(relative: Vector2) -> void:
 
 ## Adjusts the carry distance: direction > 0 zooms in (closer), direction < 0 zooms out (further).
 func zoom_carry(direction: float) -> void:
-	carry_zoom_target = clampf(carry_zoom_target + direction * 0.18, 0.0, 1.0)
+	carry_zoom_target = clampf(carry_zoom_target + direction * 0.18, -1.0, 1.0)
 
 
 ## Smoothly resets the held baggage orientation and zoom to the resting hip pose.

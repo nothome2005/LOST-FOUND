@@ -78,8 +78,7 @@ func _init() -> void:
 	assert(carry_anchor.position.x < rest_anchor_pos.x, "Zoomed-in carry must move toward center (smaller X)")
 	print("PASS 4: Mouse wheel smoothly brings bag closer and centers it in view")
 
-	# Zoom out
-	interaction.zoom_carry(-1.0)
+	# Zoom out back to rest position
 	interaction.zoom_carry(-1.0)
 	interaction.zoom_carry(-1.0)
 	interaction.zoom_carry(-1.0)
@@ -89,12 +88,24 @@ func _init() -> void:
 	assert(is_equal_approx(carry_anchor.position.z, rest_anchor_pos.z), "Zoomed-out position should return to rest anchor")
 	print("PASS 5: Mouse wheel zooms back out to standard hip carry position")
 
+	# Extra zoom out (pushing baggage further away)
+	interaction.zoom_carry(-1.0)
+	interaction.zoom_carry(-1.0)
+	interaction.zoom_carry(-1.0)
+	for step: int in range(20):
+		interaction._physics_process(0.016)
+	print("  Further zoomed-out carry position: ", carry_anchor.position)
+	assert(carry_anchor.position.z < rest_anchor_pos.z, "Extra zoom out must push baggage further away (more negative Z)")
+	print("PASS 6: Extra zoom out pushes baggage further away than resting pose")
+
 	# 4. Test Middle Click Reset
-	interaction.zoom_carry(1.0)
 	interaction.rotate_held_item(Vector2(50.0, 50.0))
 	interaction.reset_carry_inspection()
 	assert(interaction.carry_zoom_target == 0.0, "Middle click reset should zero zoom target")
-	print("PASS 6: Middle-click inspection reset zeroes target zoom")
+	for step: int in range(20):
+		interaction._physics_process(0.016)
+	assert(is_equal_approx(carry_anchor.position.z, rest_anchor_pos.z), "Reset should return to standard hip carry position")
+	print("PASS 7: Middle-click inspection reset zeroes target zoom and restores resting pose")
 
 	# 5. Test Workbench FOV Zoom
 	player.set("_inspection_item", suitcase)
@@ -107,13 +118,20 @@ func _init() -> void:
 	player._handle_inspection_input(wheel_up_event)
 	assert(camera.fov < original_fov, "Camera FOV must zoom in on workbench wheel up")
 
-	# Wheel down in inspection
+	# Wheel down in inspection (back to original)
 	var wheel_down_event: InputEventMouseButton = InputEventMouseButton.new()
 	wheel_down_event.button_index = MOUSE_BUTTON_WHEEL_DOWN
 	wheel_down_event.pressed = true
 	player._handle_inspection_input(wheel_down_event)
 	assert(is_equal_approx(camera.fov, original_fov), "Camera FOV must zoom back out on workbench wheel down")
-	print("PASS 7: Workbench inspection mouse wheel FOV zoom operates as expected")
+
+	# Wheel down further past 55.0 up to inspection_fov_max
+	for click: int in range(12):
+		player._handle_inspection_input(wheel_down_event)
+	print("  Workbench max zoom-out FOV: ", camera.fov)
+	assert(camera.fov > 55.0, "Workbench FOV must allow zooming out beyond 55 degrees")
+	assert(is_equal_approx(camera.fov, player.inspection_fov_max), "Workbench FOV must zoom out up to inspection_fov_max")
+	print("PASS 8: Workbench inspection mouse wheel FOV zoom allows zooming out further up to inspection_fov_max")
 
 	# Cleanup
 	player.queue_free()
