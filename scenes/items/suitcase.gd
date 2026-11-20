@@ -254,6 +254,7 @@ func throw(velocity: Vector3, spin: Vector3) -> void:
 	_awaiting_impact = true
 	contact_monitor = true
 	max_contacts_reported = 4
+	continuous_cd = true
 	linear_velocity = velocity
 	angular_velocity = spin
 
@@ -285,6 +286,7 @@ func _on_body_entered(body: Node) -> void:
 		return
 	_awaiting_impact = false
 	set_deferred("contact_monitor", false)
+	set_deferred("continuous_cd", false)
 	if impact_audio != null:
 		impact_audio.play()
 
@@ -292,6 +294,7 @@ func _on_body_entered(body: Node) -> void:
 func _release_into_world() -> void:
 	_awaiting_impact = false
 	contact_monitor = false
+	continuous_cd = false
 	if _pickup_tween != null and _pickup_tween.is_running():
 		_pickup_tween.kill()
 	if _home != null and get_parent() != _home:

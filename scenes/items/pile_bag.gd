@@ -54,8 +54,8 @@ const PILE_DECOR_LAYER: int = 6
 @export_group("Tag")
 ## Whether this bag has a baggage tag. If unconfigured, resolved by tag_chance in _ready().
 @export var has_tag: bool = true
-## Chance of having a tag if not explicitly set (0.60 = 60% with tag, 40% without tag).
-@export_range(0.0, 1.0, 0.05) var tag_chance: float = 0.60
+## Chance of having a tag if not explicitly set (0.70 = 70% with tag, 30% mystery without tag).
+@export_range(0.0, 1.0, 0.05) var tag_chance: float = 0.70
 ## Tag variant index (0..5). Set to -1 to randomize on ready.
 @export_range(-1, 5, 1) var tag_index: int = -1
 ## Tag mount location: 0 = Lid, 1 = Handle, -1 = Random choice.
@@ -275,6 +275,7 @@ func throw(velocity: Vector3, spin: Vector3) -> void:
 	_awaiting_impact = true
 	contact_monitor = true
 	max_contacts_reported = 4
+	continuous_cd = true
 	linear_velocity = velocity
 	angular_velocity = spin
 
@@ -336,6 +337,7 @@ func _on_body_entered(body: Node) -> void:
 		return
 	_awaiting_impact = false
 	set_deferred("contact_monitor", false)
+	set_deferred("continuous_cd", false)
 	if impact_audio != null:
 		impact_audio.play()
 
@@ -344,6 +346,7 @@ func _on_body_entered(body: Node) -> void:
 func _release_into_world() -> void:
 	_awaiting_impact = false
 	contact_monitor = false
+	continuous_cd = false
 	if _pickup_tween != null and _pickup_tween.is_running():
 		_pickup_tween.kill()
 	if _home != null and get_parent() != _home:
