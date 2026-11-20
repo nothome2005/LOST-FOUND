@@ -20,12 +20,27 @@ signal inspection_cursor_changed(cursor: StringName)
 @export_range(0.0, 0.3, 0.01, "suffix:m") var carry_face_margin: float = 0.08
 ## Rotation sensitivity when dragging the carried bag with LMB held.
 @export_range(0.001, 0.02, 0.0005) var carry_rotation_sensitivity: float = 0.0055
+## Angular damping applied to spin inertia when releasing LMB drag.
+@export_range(2.0, 20.0, 0.5) var carry_rotation_damping: float = 9.0
+## Sway intensity responsive to camera turning while carrying luggage.
+@export_range(0.0, 2.0, 0.05) var carry_sway_amount: float = 0.65
+## Walking bob intensity while carrying luggage.
+@export_range(0.0, 2.0, 0.05) var carry_bob_amount: float = 0.55
 
 const CARRY_INSPECT_TARGET: Vector3 = Vector3(0.0, -0.18, -0.50)
-const CARRY_FAR_TARGET: Vector3 = Vector3(0.42, -0.55, -1.25)
+const CARRY_REST_TARGET: Vector3 = Vector3(0.0, -0.22, -0.85)
+const CARRY_FAR_TARGET: Vector3 = Vector3(0.0, -0.24, -1.25)
 
 var carry_zoom_target: float = 0.0
 var _carry_zoom_current: float = 0.0
+var _carry_rot_velocity: Vector2 = Vector2.ZERO
+var _is_dragging_held_item: bool = false
+var _reset_tween: Tween
+var _sway_offset: Vector2 = Vector2.ZERO
+var _bob_offset: Vector3 = Vector3.ZERO
+var _bob_phase: float = 0.0
+var _last_handling_sound_time: int = 0
+var _carrier: CharacterBody3D
 
 @export_group("Throw")
 ## Forward speed of a thrown bag.
@@ -66,11 +81,76 @@ var _inspection_item: RigidBody3D
 
 func _physics_process(delta: float) -> void:
 	if held_item != null:
-		_carry_zoom_current = move_toward(_carry_zoom_current, carry_zoom_target, delta * 6.0)
+		_carry_zoom_current = lerpf(_carry_zoom_current, carry_zoom_target, 1.0 - exp(-18.0 * delta))
+		if absf(_carry_zoom_current - carry_zoom_target) < 0.003:
+			_carry_zoom_current = carry_zoom_target
+		
+		# Decelerate or apply spin inertia
+		if _is_dragging_held_item:
+			_carry_rot_velocity = _carry_rot_velocity.move_toward(Vector2.ZERO, delta * 400.0)
+		elif _carry_rot_velocity.length_squared() > 1.0 and (_reset_tween == null or not _reset_tween.is_running()):
+			_apply_carry_rotation(_carry_rot_velocity * delta)
+			_carry_rot_velocity = _carry_rot_velocity.lerp(Vector2.ZERO, 1.0 - exp(-carry_rotation_damping * delta))
+			if _carry_rot_velocity.length_squared() < 1.0:
+				_carry_rot_velocity = Vector2.ZERO
+		
+		# Camera sway decay
+		_sway_offset = _sway_offset.lerp(Vector2.ZERO, 1.0 - exp(-15.0 * delta))
+		if _sway_offset.length_squared() < 0.000005:
+			_sway_offset = Vector2.ZERO
+		
+		# Walking bobbing
+		var carrier: CharacterBody3D = _get_carrier()
+		if carrier != null and carrier.is_on_floor():
+			var horiz_vel: Vector2 = Vector2(carrier.velocity.x, carrier.velocity.z)
+			var speed: float = horiz_vel.length()
+			if speed > 0.15:
+				var walk_rate: float = 7.0 if speed < 4.0 else 9.5
+				_bob_phase += delta * walk_rate
+				var inspect_factor: float = clampf(1.0 - _carry_zoom_current * 0.75, 0.15, 1.0)
+				var bob_intensity: float = (speed / 3.4) * carry_bob_amount * inspect_factor * 0.012
+				var target_bob: Vector3 = Vector3(
+					sin(_bob_phase * 0.5) * bob_intensity * 0.8,
+					(cos(_bob_phase) - 1.0) * bob_intensity,
+					0.0
+				)
+				_bob_offset = _bob_offset.lerp(target_bob, 1.0 - exp(-16.0 * delta))
+			else:
+				_bob_offset = _bob_offset.lerp(Vector3.ZERO, 1.0 - exp(-12.0 * delta))
+				if _bob_offset.length_squared() < 0.000005:
+					_bob_offset = Vector3.ZERO
+		else:
+			_bob_offset = _bob_offset.lerp(Vector3.ZERO, 1.0 - exp(-12.0 * delta))
+			if _bob_offset.length_squared() < 0.000005:
+				_bob_offset = Vector3.ZERO
 	else:
 		_carry_zoom_current = 0.0
 		carry_zoom_target = 0.0
+		_carry_rot_velocity = Vector2.ZERO
+		_sway_offset = Vector2.ZERO
+		_bob_offset = Vector3.ZERO
+		if carry_anchor != null:
+			carry_anchor.rotation = Vector3.ZERO
 	_update_context()
+
+func _get_carrier() -> CharacterBody3D:
+	if _carrier == null or not is_instance_valid(_carrier):
+		_carrier = get_tree().get_first_node_in_group("player") as CharacterBody3D
+	return _carrier
+
+func _play_handling_sound(volume_db: float = -16.0) -> void:
+	var now: int = Time.get_ticks_msec()
+	if now - _last_handling_sound_time < 180:
+		return
+	_last_handling_sound_time = now
+	if held_item != null and held_item.has_method("play_cloth"):
+		held_item.call("play_cloth")
+	var carrier: CharacterBody3D = _get_carrier()
+	if carrier != null:
+		var audio: AudioStreamPlayer = carrier.get_node_or_null("%InspectionAudio") as AudioStreamPlayer
+		if audio != null:
+			audio.volume_db = volume_db
+			audio.play()
 
 ## Finds the docked case the player is looking at, even when part of its lid protrudes.
 func get_inspection_item() -> RigidBody3D:
@@ -133,6 +213,12 @@ func interact() -> void:
 			carry_clearance.remove_exception(item)
 			carry_zoom_target = 0.0
 			_carry_zoom_current = 0.0
+			_carry_rot_velocity = Vector2.ZERO
+			_is_dragging_held_item = false
+			_sway_offset = Vector2.ZERO
+			_bob_offset = Vector3.ZERO
+			if carry_anchor != null:
+				carry_anchor.rotation = Vector3.ZERO
 	elif _target != null and _target.can_pick_up():
 		held_item = _target
 		carry_clearance.add_exception(held_item)
@@ -140,6 +226,11 @@ func interact() -> void:
 		held_item.pick_up(carry_anchor)
 		carry_zoom_target = 0.0
 		_carry_zoom_current = 0.0
+		_carry_rot_velocity = Vector2.ZERO
+		_is_dragging_held_item = false
+		_sway_offset = Vector2.ZERO
+		_bob_offset = Vector3.ZERO
+		_play_handling_sound(-14.0)
 	elif _door != null:
 		_door.call("toggle_door")
 	_update_context()
@@ -154,6 +245,12 @@ func throw_item() -> void:
 	carry_clearance.remove_exception(item)
 	carry_zoom_target = 0.0
 	_carry_zoom_current = 0.0
+	_carry_rot_velocity = Vector2.ZERO
+	_is_dragging_held_item = false
+	_sway_offset = Vector2.ZERO
+	_bob_offset = Vector3.ZERO
+	if carry_anchor != null:
+		carry_anchor.rotation = Vector3.ZERO
 	var forward: Vector3 = -global_transform.basis.z
 	var velocity: Vector3 = forward * throw_speed + Vector3.UP * throw_lift
 	var carrier: CharacterBody3D = get_tree().get_first_node_in_group("player") as CharacterBody3D
@@ -280,7 +377,7 @@ func _update_context() -> void:
 				_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
 				_can_place = held_item.can_place(_placement)
 		var throw_hint: String = "\nПКМ  ·  Бросить"
-		var inspect_hint: String = "\nЗажать ЛКМ  ·  Вращать   Колёсико  ·  Приблизить"
+		var inspect_hint: String = "\nЗажать ЛКМ  ·  Вращать   Колёсико  ·  Приблизить   2×ЛКМ  ·  Сброс"
 		if _workbench != null:
 			action = ("E  ·  Поставить на верстак" if _can_place else "Верстак занят") + throw_hint + inspect_hint
 		else:
@@ -365,9 +462,9 @@ func _update_carry_position() -> void:
 	carry_clearance.position = _carry_origin
 	var desired_target: Vector3
 	if _carry_zoom_current >= 0.0:
-		desired_target = _carry_target.lerp(CARRY_INSPECT_TARGET, _carry_zoom_current)
+		desired_target = CARRY_REST_TARGET.lerp(CARRY_INSPECT_TARGET, _carry_zoom_current)
 	else:
-		desired_target = _carry_target.lerp(CARRY_FAR_TARGET, -_carry_zoom_current)
+		desired_target = CARRY_REST_TARGET.lerp(CARRY_FAR_TARGET, -_carry_zoom_current)
 	carry_clearance.target_position = Vector3.ZERO
 	var sphere: SphereShape3D = carry_clearance.shape as SphereShape3D
 
@@ -387,7 +484,15 @@ func _update_carry_position() -> void:
 	var anchor: Vector3 = carry_clearance.position - _carry_origin + carry_clearance.target_position * fraction
 	# Walls may push the bag back, but never closer than its own face allows.
 	anchor.z = minf(anchor.z, -_min_carry_reach())
-	carry_anchor.position = anchor
+	
+	var dynamic_offset: Vector3 = Vector3(_sway_offset.x, _sway_offset.y, 0.0) + _bob_offset
+	carry_anchor.position = anchor + dynamic_offset
+
+	# Presentation tilt when inspecting + subtle sway banking
+	var inspect_pitch: float = deg_to_rad(8.5) * clampf(_carry_zoom_current, 0.0, 1.0)
+	var sway_pitch: float = -_sway_offset.y * 0.5
+	var sway_roll: float = -_sway_offset.x * 0.7
+	carry_anchor.rotation = Vector3(inspect_pitch + sway_pitch, 0.0, sway_roll)
 
 
 ## Keeps the held bag's front face clear of the camera near plane.
@@ -398,26 +503,68 @@ func _min_carry_reach() -> float:
 	return maxf(carry_min_reach, half_depth + carry_face_margin)
 
 
+func _apply_carry_rotation(relative: Vector2) -> void:
+	if held_item == null:
+		return
+	var rot_y: Basis = Basis(Vector3.UP, -relative.x * carry_rotation_sensitivity)
+	var rot_x: Basis = Basis(Vector3.RIGHT, -relative.y * carry_rotation_sensitivity)
+	var new_basis: Basis = (rot_y * rot_x * held_item.transform.basis).orthonormalized()
+	var pivot_offset: Vector3 = held_item.get_carry_pivot_offset() if held_item.has_method("get_carry_pivot_offset") else Vector3.ZERO
+	held_item.transform.basis = new_basis
+	held_item.position = -(new_basis * pivot_offset)
+
+
 ## Rotates the held baggage in 3D around the camera view axes while holding LMB.
 func rotate_held_item(relative: Vector2) -> void:
 	if held_item == null:
 		return
+	if _reset_tween != null and _reset_tween.is_running():
+		_reset_tween.kill()
 	if held_item.has_method("cancel_pickup_tween"):
 		held_item.call("cancel_pickup_tween")
-	var rot_y: Basis = Basis(Vector3.UP, -relative.x * carry_rotation_sensitivity)
-	var rot_x: Basis = Basis(Vector3.RIGHT, -relative.y * carry_rotation_sensitivity)
-	held_item.transform.basis = (rot_y * rot_x * held_item.transform.basis).orthonormalized()
-	held_item.position = Vector3.ZERO
+	_is_dragging_held_item = true
+	_apply_carry_rotation(relative)
+	var target_vel: Vector2 = relative * 45.0
+	_carry_rot_velocity = _carry_rot_velocity.lerp(target_vel, 0.45)
+	var max_vel: float = 1200.0
+	if _carry_rot_velocity.length() > max_vel:
+		_carry_rot_velocity = _carry_rot_velocity.normalized() * max_vel
+
+
+## Signals that the player released LMB while dragging the held item.
+func end_drag_held_item() -> void:
+	if _is_dragging_held_item and _carry_rot_velocity.length() > 300.0:
+		_play_handling_sound(-20.0)
+	_is_dragging_held_item = false
+
+
+## Injects camera turn lag into the held item for weight and inertia.
+func apply_camera_sway(relative: Vector2) -> void:
+	if held_item == null:
+		return
+	var inspect_factor: float = clampf(1.0 - _carry_zoom_current * 0.7, 0.2, 1.0)
+	var sway_target_x: float = clampf(-relative.x * 0.00035 * carry_sway_amount * inspect_factor, -0.035, 0.035)
+	var sway_target_y: float = clampf(relative.y * 0.0003 * carry_sway_amount * inspect_factor, -0.025, 0.025)
+	_sway_offset += Vector2(sway_target_x, sway_target_y)
+	_sway_offset = _sway_offset.clamp(Vector2(-0.04, -0.03), Vector2(0.04, 0.03))
 
 
 ## Adjusts the carry distance: direction > 0 zooms in (closer), direction < 0 zooms out (further).
 func zoom_carry(direction: float) -> void:
-	carry_zoom_target = clampf(carry_zoom_target + direction * 0.18, -1.0, 1.0)
+	carry_zoom_target = clampf(carry_zoom_target + direction * 0.20, -1.0, 1.0)
+	_play_handling_sound(-18.0)
 
 
 ## Smoothly resets the held baggage orientation and zoom to the resting hip pose.
 func reset_carry_inspection() -> void:
 	carry_zoom_target = 0.0
+	_carry_rot_velocity = Vector2.ZERO
+	_is_dragging_held_item = false
 	if held_item != null:
-		var tween: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.tween_property(held_item, "rotation", Vector3.ZERO, 0.2)
+		_play_handling_sound(-14.0)
+		var pivot_offset: Vector3 = held_item.get_carry_pivot_offset() if held_item.has_method("get_carry_pivot_offset") else Vector3.ZERO
+		if _reset_tween != null and _reset_tween.is_running():
+			_reset_tween.kill()
+		_reset_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_reset_tween.tween_property(held_item, "rotation", Vector3.ZERO, 0.22)
+		_reset_tween.tween_property(held_item, "position", -pivot_offset, 0.22)

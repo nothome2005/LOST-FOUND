@@ -29,6 +29,10 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, -0.025)
 shape = SubResource("Box_case")
 
+[node name="CarryPivot" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, -0.025)
+
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1054895191]
 unique_name_in_owner = true
 mesh = ExtResource("2_mesh")
@@ -63,7 +67,7 @@ bus = &"SFX"
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
 stream = ExtResource("5_drops")
-volume_db = -3.0
+volume_db = -1.5
 unit_size = 1.5
 max_distance = 16.0
 bus = &"SFX"
@@ -72,7 +76,7 @@ bus = &"SFX"
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
 stream = ExtResource("7_hits")
-volume_db = -2.0
+volume_db = -0.5
 unit_size = 1.5
 max_distance = 16.0
 bus = &"SFX"

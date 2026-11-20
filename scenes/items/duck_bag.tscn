@@ -28,6 +28,10 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, -0.025)
 shape = SubResource("Box_case")
 
+[node name="CarryPivot" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, -0.025)
+
 [node name="Model" parent="." unique_id=961950592 instance=ExtResource("2_model")]
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1580562022]

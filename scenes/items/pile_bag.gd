@@ -70,6 +70,7 @@ const PILE_DECOR_LAYER: int = 6
 @onready var tag_mesh: MeshInstance3D = (%BaggageTag if has_node("%BaggageTag") else get_node_or_null("BaggageTag")) as MeshInstance3D
 @onready var tag_mount_lid: Marker3D = (%TagMountLid if has_node("%TagMountLid") else get_node_or_null("TagMountLid")) as Marker3D
 @onready var tag_mount_handle: Marker3D = (%TagMountHandle if has_node("%TagMountHandle") else get_node_or_null("TagMountHandle")) as Marker3D
+@onready var carry_pivot: Marker3D = (%CarryPivot if has_node("%CarryPivot") else get_node_or_null("CarryPivot")) as Marker3D
 
 var _home: Node
 var _pickup_tween: Tween
@@ -204,9 +205,10 @@ func pick_up(anchor: Node3D) -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	reparent(anchor)
+	var pivot_offset: Vector3 = get_carry_pivot_offset()
 	_pickup_tween = create_tween().set_parallel(true)
 	_pickup_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_pickup_tween.tween_property(self, "position", Vector3.ZERO, 0.18)
+	_pickup_tween.tween_property(self, "position", -pivot_offset, 0.18)
 	_pickup_tween.tween_property(self, "rotation", Vector3.ZERO, 0.18)
 	_play_cloth()
 	picked_up.emit()
@@ -221,6 +223,21 @@ func cancel_pickup_tween() -> void:
 ## A closed pile bag has no mechanism to hold back the carry.
 func can_pick_up() -> bool:
 	return true
+
+
+## Center point around which the luggage rotates and centers when carried.
+func get_carry_pivot_offset() -> Vector3:
+	var pivot: Marker3D = carry_pivot
+	if pivot == null and has_node("CarryPivot"):
+		pivot = get_node("CarryPivot") as Marker3D
+	if pivot != null:
+		return pivot.position
+	var col: CollisionShape3D = collision
+	if col == null and has_node("CollisionShape3D"):
+		col = get_node("CollisionShape3D") as CollisionShape3D
+	if col != null:
+		return col.position
+	return Vector3.ZERO
 
 
 ## Half-depth of the closed bag along the carry axis, used to keep it off the camera.
@@ -307,6 +324,10 @@ func _set_down(at: Transform3D, docked: bool) -> void:
 func _play_cloth() -> void:
 	if cloth_audio != null:
 		cloth_audio.play()
+
+## Tactile fabric rustle when manipulated in hands or reset.
+func play_cloth() -> void:
+	_play_cloth()
 
 
 ## Plays the landing strike once, on the first body the thrown bag meets.

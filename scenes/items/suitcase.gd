@@ -59,6 +59,7 @@ const PILE_DECOR_LAYER: int = 6
 @export_range(-1, 1, 1) var tag_mount: int = 0
 
 @onready var collision: CollisionShape3D = %CollisionShape3D
+@onready var carry_pivot: Marker3D = (%CarryPivot if has_node("%CarryPivot") else get_node_or_null("CarryPivot")) as Marker3D
 
 var _home: Node
 var _pickup_tween: Tween
@@ -96,6 +97,17 @@ func _apply_tag() -> void:
 		old_tag.visible = false
 
 	var dynamic_tag: MeshInstance3D = find_child("DynamicTag", true, false) as MeshInstance3D
+	if not is_instance_valid(dynamic_tag) and has_tag and tag_index >= 0:
+		var tag_mesh_res: ArrayMesh = load("res://resources/meshes/baggage/baggage_tag.res") as ArrayMesh
+		if tag_mesh_res != null:
+			dynamic_tag = MeshInstance3D.new()
+			dynamic_tag.name = "DynamicTag"
+			dynamic_tag.mesh = tag_mesh_res
+			var lid: Node3D = find_child("Lid", true, false) as Node3D
+			if is_instance_valid(lid):
+				lid.add_child(dynamic_tag)
+			else:
+				add_child(dynamic_tag)
 	if not is_instance_valid(dynamic_tag):
 		return
 	if not has_tag or tag_index < 0:
@@ -111,6 +123,8 @@ func _apply_tag() -> void:
 		dynamic_tag.transform = mount_handle.transform
 	elif is_instance_valid(mount_lid):
 		dynamic_tag.transform = mount_lid.transform
+	elif is_instance_valid(dynamic_tag.get_parent()) and dynamic_tag.get_parent().name == "Lid":
+		dynamic_tag.transform = Transform3D(Basis(Vector3.UP, 0.3), Vector3(-0.12, 0.05, -0.20))
 
 
 ## Sets the sticker decal variant index (0..7, or -1 to hide).
@@ -178,9 +192,10 @@ func pick_up(anchor: Node3D) -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	reparent(anchor)
+	var pivot_offset: Vector3 = get_carry_pivot_offset()
 	_pickup_tween = create_tween().set_parallel(true)
 	_pickup_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_pickup_tween.tween_property(self, "position", Vector3.ZERO, 0.18)
+	_pickup_tween.tween_property(self, "position", -pivot_offset, 0.18)
 	_pickup_tween.tween_property(self, "rotation", Vector3.ZERO, 0.18)
 	_play_cloth()
 	picked_up.emit()
@@ -193,6 +208,20 @@ func cancel_pickup_tween() -> void:
 ## Keeps the larger, open geometry from being carried with the closed collision shape.
 func can_pick_up() -> bool:
 	return opening.can_carry()
+
+## Center point around which the luggage rotates and centers when carried.
+func get_carry_pivot_offset() -> Vector3:
+	var pivot: Marker3D = carry_pivot
+	if pivot == null and has_node("CarryPivot"):
+		pivot = get_node("CarryPivot") as Marker3D
+	if pivot != null:
+		return pivot.position
+	var col: CollisionShape3D = collision
+	if col == null and has_node("CollisionShape3D"):
+		col = get_node("CollisionShape3D") as CollisionShape3D
+	if col != null:
+		return col.position
+	return Vector3.ZERO
 
 ## Half-depth of the closed bag along the carry axis, used to keep it off the camera.
 func get_carry_half_depth() -> float:
@@ -245,6 +274,10 @@ func _set_down(at: Transform3D, docked: bool) -> void:
 func _play_cloth() -> void:
 	if cloth_audio != null:
 		cloth_audio.play()
+
+## Tactile fabric rustle when manipulated in hands or reset.
+func play_cloth() -> void:
+	_play_cloth()
 
 ## Plays the landing strike once, on the first body the thrown bag meets.
 func _on_body_entered(body: Node) -> void:
