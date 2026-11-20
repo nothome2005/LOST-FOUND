@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://8qemxpxwwdum"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://8qemxpxwwdum"]
 
-[ext_resource type="Shader" path="res://resources/materials/baggage/pile_fabric.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://cfi64soumvb53" path="res://resources/materials/baggage/pile_fabric.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "Pile Fabric"
