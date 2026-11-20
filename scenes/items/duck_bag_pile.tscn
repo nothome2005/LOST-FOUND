@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="7_hits"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/pile/duck_bag_pile_teeth.res" id="6_teeth"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
+[ext_resource type="PackedScene" uid="uid://cnq5c78627dmf" path="res://assets/3d/baggage/duck_bag/duck_bag.glb" id="9_high"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.51, 0.22, 0.42)
@@ -21,6 +22,7 @@ angular_damp = 4.0
 script = ExtResource("1_script")
 display_name = "Розовая сумка с уткой"
 live_scene = ExtResource("3_live")
+high_poly_scene = ExtResource("9_high")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1744639935]
 unique_name_in_owner = true

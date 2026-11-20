@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
 [ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="7_hits"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
+[ext_resource type="PackedScene" uid="uid://dupvbad0svh64" path="res://assets/3d/baggage/leather_trunk/leather_trunk.glb" id="9_high"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.67, 0.3, 0.51)
@@ -19,6 +20,7 @@ angular_damp = 4.0
 script = ExtResource("1_script")
 display_name = "Кожаный дорожный кофр"
 live_scene = ExtResource("3_live")
+high_poly_scene = ExtResource("9_high")
 material_category = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1157542564]

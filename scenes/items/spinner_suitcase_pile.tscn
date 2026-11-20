@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="7_hits"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/pile/spinner_suitcase_pile_teeth.res" id="6_teeth"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
+[ext_resource type="PackedScene" uid="uid://b6vii6k1pu7a0" path="res://assets/3d/baggage/spinner_suitcase/spinner_suitcase.glb" id="9_high"]
 
 [sub_resource type="PhysicsMaterial" id="Physics_luggage"]
 friction = 0.85
@@ -24,6 +25,7 @@ angular_damp = 4.0
 script = ExtResource("1_script")
 display_name = "Синий чемодан"
 live_scene = ExtResource("3_live")
+high_poly_scene = ExtResource("9_high")
 material_category = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1476911756]

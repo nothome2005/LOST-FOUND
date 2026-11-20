@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="7_hits"]
 [ext_resource type="QuadMesh" path="res://resources/meshes/baggage/sticker_quad.tres" id="8_sticker_quad"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="9_tag_mesh"]
+[ext_resource type="PackedScene" uid="uid://c7uqb4abtscc0" path="res://assets/3d/baggage/metal_case/metal_case.glb" id="10_high"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.55, 0.2, 0.44)
@@ -20,6 +21,7 @@ angular_damp = 4.0
 script = ExtResource("1_script")
 display_name = "Кейс с наклейкой «Сатурн»"
 live_scene = ExtResource("3_live")
+high_poly_scene = ExtResource("10_high")
 material_category = 3
 has_sticker = true
 

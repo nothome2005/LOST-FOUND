@@ -33,6 +33,14 @@ const PILE_DECOR_LAYER: int = 6
 ## Full scene with the lid, locks and audio, spawned only at the workbench.
 @export var live_scene: PackedScene
 
+@export_group("LOD")
+## Distance (in meters) where the high-poly GLB cross-fades into the low-poly pile mesh.
+@export_range(0.5, 10.0, 0.1, "suffix:m") var lod_distance: float = 2.5
+## Cross-fade transition margin for smooth dithering without popping.
+@export_range(0.1, 2.0, 0.05, "suffix:m") var lod_fade_margin: float = 0.4
+## Optional high-poly GLB model scene instantiated for close-up viewing (< lod_distance).
+@export var high_poly_scene: PackedScene
+
 @export_group("Pile")
 ## Bags within this radius wake up, and frozen pile decor unfreezes, when this bag is lifted.
 @export_range(0.0, 4.0, 0.1, "suffix:m") var disturb_radius: float = 1.0
@@ -83,6 +91,7 @@ var inspection_view: Marker3D
 func _ready() -> void:
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
+	_setup_lod()
 	if bag_color == Color.WHITE:
 		bag_color = _pick_pile_color()
 	_apply_bag_color()
@@ -167,7 +176,7 @@ func _update_display_name_with_sticker() -> void:
 		display_name += " с наклейкой «%s»" % s_name
 
 
-## Applies the current color to the shell mesh via instance uniform.
+## Applies the current color to the shell mesh via instance uniform and high-poly materials.
 func set_bag_color(color: Color) -> void:
 	bag_color = color
 	_apply_bag_color()
@@ -176,6 +185,74 @@ func set_bag_color(color: Color) -> void:
 func _apply_bag_color() -> void:
 	if is_instance_valid(mesh_instance):
 		mesh_instance.set_instance_shader_parameter("bag_color", bag_color)
+	var high_model: Node = get_node_or_null("HighPolyModel")
+	if high_model != null:
+		for node: Node in high_model.find_children("*Paint*", "MeshInstance3D", true, false):
+			var mi: MeshInstance3D = node as MeshInstance3D
+			if mi == null:
+				continue
+			mi.set_instance_shader_parameter("bag_color", bag_color)
+			var surface_count: int = mi.mesh.get_surface_count() if mi.mesh != null else 0
+			for s: int in range(surface_count):
+				var mat: Material = mi.get_active_material(s)
+				if mat is BaseMaterial3D:
+					var dup: BaseMaterial3D = mat.duplicate() as BaseMaterial3D
+					dup.albedo_color = bag_color
+					mi.set_surface_override_material(s, dup)
+
+
+## Configures native Godot 4 Visibility Range LOD between high-poly GLB and low-poly pile mesh.
+func _setup_lod() -> void:
+	if high_poly_scene == null and not has_node("HighPolyModel"):
+		return
+
+	# Configure low-poly meshes: visible from lod_distance to 25.0m
+	if is_instance_valid(mesh_instance):
+		mesh_instance.visibility_range_begin = lod_distance
+		mesh_instance.visibility_range_begin_margin = lod_fade_margin
+		mesh_instance.visibility_range_end = 25.0
+		mesh_instance.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+
+	var teeth: Node = get_node_or_null("Teeth")
+	if teeth is GeometryInstance3D:
+		var gi: GeometryInstance3D = teeth as GeometryInstance3D
+		gi.visibility_range_begin = lod_distance
+		gi.visibility_range_begin_margin = lod_fade_margin
+		gi.visibility_range_end = 25.0
+		gi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+
+	# Check or instantiate HighPolyModel
+	var high_model: Node3D = get_node_or_null("HighPolyModel") as Node3D
+	if high_model == null and high_poly_scene != null:
+		high_model = high_poly_scene.instantiate() as Node3D
+		if high_model != null:
+			high_model.name = "HighPolyModel"
+			add_child(high_model)
+
+	if high_model != null:
+		# Hide internal subtrees that are only visible when open or have dynamic replacements
+		for interior: Node in high_model.find_children("Interior*", "Node3D", true, false):
+			(interior as Node3D).visible = false
+		for div: Node in high_model.find_children("PackingDivider*", "Node3D", true, false):
+			(div as Node3D).visible = false
+		for lip: Node in high_model.find_children("SoftLip*", "Node3D", true, false):
+			(lip as Node3D).visible = false
+		for old_tag: Node in high_model.find_children("BaggageTag*", "Node3D", true, false):
+			(old_tag as Node3D).visible = false
+
+		# Disable any idle AnimationPlayers inside the GLB
+		for anim: Node in high_model.find_children("*", "AnimationPlayer", true, false):
+			var ap: AnimationPlayer = anim as AnimationPlayer
+			ap.stop()
+			ap.set_process_mode(Node.PROCESS_MODE_DISABLED)
+
+		# Set high-poly geometry to be visible from 0.0 to lod_distance
+		for child: Node in high_model.find_children("*", "GeometryInstance3D", true, false):
+			var gi: GeometryInstance3D = child as GeometryInstance3D
+			gi.visibility_range_begin = 0.0
+			gi.visibility_range_end = lod_distance
+			gi.visibility_range_end_margin = lod_fade_margin
+			gi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 
 
 ## Selects a color from the category palette that does not clash with nearby bags.
