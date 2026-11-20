@@ -18,6 +18,7 @@ apply_sequence = false
 
 [node name="Baggage" type="Node" parent="Modules" unique_id=787126885]
 script = ExtResource("3_i3gml")
+max_hangar_baggage = 30
 
 [node name="Aircraft" type="Node" parent="Modules" unique_id=275317623]
 script = ExtResource("4_icous")
