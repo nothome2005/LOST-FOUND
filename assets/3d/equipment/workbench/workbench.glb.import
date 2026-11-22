@@ -42,10 +42,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Worn wood top": {
+"Workbench coated steel": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://resources/materials/world/workbench_wood.tres",
-"use_external/path": "uid://cli1qirk2ntx1"
+"use_external/fallback_path": "res://resources/materials/world/workbench_coated_steel.tres",
+"use_external/path": "res://resources/materials/world/workbench_coated_steel.tres"
+},
+"Workbench laminate": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/workbench_laminate.tres",
+"use_external/path": "res://resources/materials/world/workbench_laminate.tres"
+},
+"Workbench rubber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/workbench_rubber.tres",
+"use_external/path": "res://resources/materials/world/workbench_rubber.tres"
 }
 }
 }

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5t8j3u1d8k9m"]
 
 [ext_resource type="Script" uid="uid://dk6l12eb2cvr2" path="res://scenes/world/archive_hatch.gd" id="1_script"]
-[ext_resource type="AudioStream" path="res://resources/audio/hatch_slides.tres" id="2_slide"]
+[ext_resource type="AudioStream" uid="uid://b7b0hnifkkm2p" path="res://assets/audio/hatch_slide.wav" id="2_slide"]
 [ext_resource type="AudioStream" uid="uid://by4txamwrvc52" path="res://resources/audio/door_closes.tres" id="3_latch"]
 [ext_resource type="PackedScene" uid="uid://bjh30h2nl1043" path="res://assets/3d/archive/archive_hatch/archive_hatch.glb" id="4_model"]
 
@@ -18,10 +18,10 @@ size = Vector3(2.92, 0.08, 0.2728)
 size = Vector3(0.22, 0.08, 2.5296)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pit_wall_fb"]
-size = Vector3(2.68, 5, 0.124)
+size = Vector3(2.68, 8.8, 0.124)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pit_wall_lr"]
-size = Vector3(0.1, 5, 2.7776)
+size = Vector3(0.1, 8.8, 2.7776)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pit_floor"]
 size = Vector3(2.68, 0.2, 2.7776)
@@ -37,7 +37,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.16, 2.25),
-"transitions": PackedFloat32Array(1, -1.6, 1),
+"transitions": PackedFloat32Array(1, -2.15, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(-1.3, -0.035, 0)]
 }
@@ -49,7 +49,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.16, 2.25),
-"transitions": PackedFloat32Array(1, -1.6, 1),
+"transitions": PackedFloat32Array(1, -2.15, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(-1.3, -0.035, 0)]
 }
@@ -61,7 +61,7 @@ tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.16, 2.25),
-"transitions": PackedFloat32Array(1, -1.6, 1),
+"transitions": PackedFloat32Array(1, -2.15, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(1.3, -0.035, 0)]
 }
@@ -73,7 +73,7 @@ tracks/3/interp = 1
 tracks/3/loop_wrap = false
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.16, 2.25),
-"transitions": PackedFloat32Array(1, -1.6, 1),
+"transitions": PackedFloat32Array(1, -2.15, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(1.3, -0.035, 0)]
 }
@@ -89,7 +89,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 2.09, 2.25),
-"transitions": PackedFloat32Array(-1.6, 1, 1),
+"transitions": PackedFloat32Array(-2.15, 1, 1),
 "update": 0,
 "values": [Vector3(-1.3, -0.035, 0), Vector3(0, -0.035, 0), Vector3(0, 0, 0)]
 }
@@ -101,7 +101,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 2.09, 2.25),
-"transitions": PackedFloat32Array(-1.6, 1, 1),
+"transitions": PackedFloat32Array(-2.15, 1, 1),
 "update": 0,
 "values": [Vector3(-1.3, -0.035, 0), Vector3(0, -0.035, 0), Vector3(0, 0, 0)]
 }
@@ -113,7 +113,7 @@ tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 2.09, 2.25),
-"transitions": PackedFloat32Array(-1.6, 1, 1),
+"transitions": PackedFloat32Array(-2.15, 1, 1),
 "update": 0,
 "values": [Vector3(1.3, -0.035, 0), Vector3(0, -0.035, 0), Vector3(0, 0, 0)]
 }
@@ -125,7 +125,7 @@ tracks/3/interp = 1
 tracks/3/loop_wrap = false
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 2.09, 2.25),
-"transitions": PackedFloat32Array(-1.6, 1, 1),
+"transitions": PackedFloat32Array(-2.15, 1, 1),
 "update": 0,
 "values": [Vector3(1.3, -0.035, 0), Vector3(0, -0.035, 0), Vector3(0, 0, 0)]
 }
@@ -169,23 +169,23 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="WallNorth" type="CollisionShape3D" parent="ShaftPitCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -1.5718)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.4, -1.5718)
 shape = SubResource("BoxShape3D_pit_wall_fb")
 
 [node name="WallSouth" type="CollisionShape3D" parent="ShaftPitCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 1.0818)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.4, 1.0818)
 shape = SubResource("BoxShape3D_pit_wall_fb")
 
 [node name="WallWest" type="CollisionShape3D" parent="ShaftPitCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, -2.5, -0.245)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, -4.4, -0.245)
 shape = SubResource("BoxShape3D_pit_wall_lr")
 
 [node name="WallEast" type="CollisionShape3D" parent="ShaftPitCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.34, -2.5, -0.245)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.34, -4.4, -0.245)
 shape = SubResource("BoxShape3D_pit_wall_lr")
 
 [node name="PitFloor" type="CollisionShape3D" parent="ShaftPitCollision"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.05, -0.245)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.85, -0.245)
 shape = SubResource("BoxShape3D_pit_floor")
 
 [node name="DoorLeftCollision" type="AnimatableBody3D" parent="."]

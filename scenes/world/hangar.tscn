@@ -13,23 +13,12 @@
 [ext_resource type="PackedScene" uid="uid://cmlc3ntpgee2o" path="res://assets/3d/equipment/baggage_scanner/baggage_scanner.glb" id="8_scanner"]
 [ext_resource type="PackedScene" uid="uid://c7c0mt7heq0uh" path="res://assets/3d/equipment/intake_tray/intake_tray.glb" id="9_intake"]
 [ext_resource type="PackedScene" uid="uid://be1kuqukp6oe" path="res://assets/3d/equipment/claims_board/claims_board.glb" id="10_claims"]
-[ext_resource type="PackedScene" uid="uid://delkpej6pom66" path="res://assets/3d/archive/display_shelf/display_shelf.glb" id="11_shelf"]
+[ext_resource type="PackedScene" path="res://scenes/world/display_shelf.tscn" id="11_shelf"]
 [ext_resource type="PackedScene" uid="uid://bb7qcy8tqgp7f" path="res://assets/3d/archive/flight_board/flight_board.glb" id="13_flights"]
-[ext_resource type="PackedScene" uid="uid://pxcdlqiee51u" path="res://assets/3d/finds/pocket_notebook/pocket_notebook.glb" id="14_notebook"]
-[ext_resource type="PackedScene" uid="uid://ubcf0j1l0jiq" path="res://assets/3d/finds/travel_mug/travel_mug.glb" id="15_mug"]
-[ext_resource type="PackedScene" uid="uid://cakmfgrbc8gp0" path="res://assets/3d/finds/travel_camera/travel_camera.glb" id="16_camera"]
-[ext_resource type="PackedScene" uid="uid://dwlif64e7r1ix" path="res://assets/3d/finds/alarm_clock/alarm_clock.glb" id="17_clock"]
-[ext_resource type="PackedScene" uid="uid://oap2iowavajc" path="res://assets/3d/finds/ceramic_cat/ceramic_cat.glb" id="18_cat"]
-[ext_resource type="PackedScene" uid="uid://b1dco8chfxbsg" path="res://assets/3d/finds/toy_train/toy_train.glb" id="19_train"]
-[ext_resource type="PackedScene" uid="uid://bhu841qkli67a" path="res://assets/3d/finds/folded_scarf/folded_scarf.glb" id="20_scarf"]
-[ext_resource type="PackedScene" uid="uid://7ja1ea7w764x" path="res://assets/3d/finds/terminal_souvenir/terminal_souvenir.glb" id="21_souvenir"]
-[ext_resource type="PackedScene" uid="uid://dijya8ganm21c" path="res://assets/3d/finds/moon_lamp/moon_lamp.glb" id="22_moon"]
 [ext_resource type="Script" uid="uid://cy11c17ape7xn" path="res://scenes/world/workbench.gd" id="23_workbench"]
 [ext_resource type="PackedScene" uid="uid://bsjc3dpwepgk5" path="res://assets/3d/environment/hangar_window/hangar_window.glb" id="24_window"]
 [ext_resource type="PackedScene" uid="uid://dpdrq4a0kpcpm" path="res://assets/3d/equipment/pegboard/pegboard.glb" id="25_pegboard"]
 [ext_resource type="PackedScene" uid="uid://b0h10w62wpsm3" path="res://assets/3d/equipment/notice_board/notice_board.glb" id="26_notice"]
-[ext_resource type="PackedScene" uid="uid://c8h0gu1qvtlxc" path="res://assets/3d/equipment/toolbox/toolbox.glb" id="27_toolbox"]
-[ext_resource type="PackedScene" uid="uid://b54tbg3gkbpgx" path="res://assets/3d/locks/combination_lock/combination_lock.glb" id="28_lock"]
 [ext_resource type="PackedScene" uid="uid://biu0wfkx4y3yt" path="res://assets/3d/equipment/baggage_cart/baggage_cart.glb" id="29_cart"]
 [ext_resource type="PackedScene" uid="uid://4cfgxsav5mtc" path="res://assets/3d/equipment/sorting_robot/sorting_robot.glb" id="32_robot"]
 [ext_resource type="PackedScene" uid="uid://cmn03moh0t1g6" path="res://assets/3d/archive/archive_cage/archive_cage.glb" id="33_cage"]
@@ -55,6 +44,7 @@
 [ext_resource type="Material" uid="uid://vb5k0dbeftnp" path="res://resources/materials/world/hangar_concrete.tres" id="53_concrete"]
 [ext_resource type="PackedScene" uid="uid://cx6g0f3q2y8kp" path="res://scenes/world/archive_lift_system.tscn" id="54_lift"]
 [ext_resource type="PackedScene" uid="uid://cih8g2t8k7w3a" path="res://scenes/world/red_button.tscn" id="55_button"]
+[ext_resource type="PackedScene" path="res://scenes/items/workbench_intake_bin.tscn" id="workbench_bin"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_interior_zone"]
 size = Vector3(7.8, 4.4, 11.9)
@@ -103,14 +93,47 @@ size = Vector3(0.388, 0.122, 0.363)
 [sub_resource type="BoxShape3D" id="Box_roof"]
 size = Vector3(4.17, 0.139, 12)
 
-[sub_resource type="BoxShape3D" id="Box_workbench"]
-size = Vector3(1.8, 0.908, 0.82)
+[sub_resource type="BoxShape3D" id="BenchDeck"]
+size = Vector3(1.39, 0.064, 0.82)
 
-[sub_resource type="BoxShape3D" id="Box_workbench_mat"]
+[sub_resource type="BoxShape3D" id="BenchWing"]
+size = Vector3(0.07, 0.064, 0.82)
+
+[sub_resource type="BoxShape3D" id="BenchRearBridge"]
+size = Vector3(0.5, 0.064, 0.435)
+
+[sub_resource type="BoxShape3D" id="BenchFrontBridge"]
+size = Vector3(0.5, 0.064, 0.035)
+
+[sub_resource type="BoxShape3D" id="BenchMat"]
 size = Vector3(1.14, 0.015, 0.64)
 
-[sub_resource type="BoxShape3D" id="Box_workbench_stop"]
-size = Vector3(1.75, 0.095, 0.038)
+[sub_resource type="BoxShape3D" id="BenchStop"]
+size = Vector3(1.89, 0.066, 0.026)
+
+[sub_resource type="BoxShape3D" id="BenchCradle"]
+size = Vector3(0.5, 0.038, 0.35)
+
+[sub_resource type="BoxShape3D" id="BenchTray"]
+size = Vector3(0.47, 0.008, 0.242)
+
+[sub_resource type="BoxShape3D" id="BenchOrganizer"]
+size = Vector3(0.226, 0.008, 0.102)
+
+[sub_resource type="BoxShape3D" id="BenchTrayEnd"]
+size = Vector3(0.48, 0.038, 0.016)
+
+[sub_resource type="BoxShape3D" id="BenchTraySide"]
+size = Vector3(0.017, 0.05, 0.389)
+
+[sub_resource type="BoxShape3D" id="BenchTrayRail"]
+size = Vector3(0.473, 0.052, 0.015)
+
+[sub_resource type="BoxShape3D" id="BenchDivider"]
+size = Vector3(0.015, 0.052, 0.108)
+
+[sub_resource type="BoxShape3D" id="BenchLeg"]
+size = Vector3(0.064, 0.86, 0.064)
 
 [sub_resource type="BoxShape3D" id="Box_belt"]
 size = Vector3(0.826, 0.9, 2)
@@ -141,9 +164,6 @@ size = Vector3(0.059, 1.604, 0.057)
 
 [sub_resource type="BoxShape3D" id="Box_claims_board"]
 size = Vector3(1.35, 0.807, 0.21)
-
-[sub_resource type="BoxShape3D" id="Box_shelf"]
-size = Vector3(1.42, 1.972, 0.51)
 
 [sub_resource type="BoxShape3D" id="Box_flight_board"]
 size = Vector3(2.2, 1.106, 0.32)
@@ -445,46 +465,111 @@ shape = SubResource("Box_roof")
 
 [node name="Equipment" type="Node3D" parent="." unique_id=1418147151]
 
-[node name="Workbench" type="StaticBody3D" parent="Equipment" unique_id=1342347345 node_paths=PackedStringArray("slot", "inspection_view")]
+[node name="Workbench" type="StaticBody3D" parent="Equipment" unique_id=1342347345 node_paths=PackedStringArray("slot", "inspection_view", "bin_dock", "intake_bin", "staging_surfaces", "bin_cradle") groups=["workbench"]]
 unique_name_in_owner = true
 transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 2.65, 0, 0)
 collision_mask = 0
 script = ExtResource("23_workbench")
 slot = NodePath("BaggageSlot")
-inspection_view = NodePath("BaggageSlot/InspectionView")
+inspection_view = NodePath("InspectionView")
+bin_dock = NodePath("BinDock")
+intake_bin = NodePath("BinDock/IntakeBin")
+staging_surfaces = [NodePath("StagingTray"), NodePath("OrganizerLeft"), NodePath("OrganizerRight"), NodePath("MatCollision"), NodePath("DeckCollision")]
+bin_cradle = NodePath("BinCradle")
 
 [node name="BaggageSlot" type="Marker3D" parent="Equipment/Workbench" unique_id=401070616]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.16, 0.916, 0.057)
 
-[node name="InspectionView" type="Marker3D" parent="Equipment/Workbench/BaggageSlot" unique_id=1898909344]
-transform = Transform3D(-0.95999986, -0.19799016, 0.19799022, 0, 0.7071069, 0.70710665, -0.28000042, 0.6788223, -0.6788225, 0.28, 1.25, -0.96)
+[node name="InspectionView" type="Marker3D" parent="Equipment/Workbench" unique_id=1898909344]
+transform = Transform3D(1, 0, 0, 0, 0.57352, 0.8191916, 0, -0.8191916, 0.57352, -0.12, 2.43, 1.13)
 
 [node name="Model" parent="Equipment/Workbench" unique_id=341534137 instance=ExtResource("6_workbench")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="BodyCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1889417672]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.454, 0)
-shape = SubResource("Box_workbench")
+[node name="BinDock" type="Marker3D" parent="Equipment/Workbench" unique_id=605649505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.742, 0.2)
 
-[node name="MatCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1236052230]
+[node name="IntakeBin" parent="Equipment/Workbench/BinDock" unique_id=490822556 instance=ExtResource("workbench_bin")]
+
+[node name="DeckCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=386816580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.205, 0.876, 0)
+shape = SubResource("BenchDeck")
+
+[node name="LeftEdgeCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1044003352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.025, 0.876, 0)
+shape = SubResource("BenchWing")
+
+[node name="RearWingCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1479733595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.876, -0.1925)
+shape = SubResource("BenchRearBridge")
+
+[node name="FrontWingCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=2102696902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.876, 0.3925)
+shape = SubResource("BenchFrontBridge")
+
+[node name="MatCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1770718286]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.904, 0.057)
-shape = SubResource("Box_workbench_mat")
+shape = SubResource("BenchMat")
 
-[node name="RearStopCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=900551611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.943, -0.381)
-shape = SubResource("Box_workbench_stop")
+[node name="RearStopCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=695434197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.939, -0.393)
+shape = SubResource("BenchStop")
 
-[node name="Notebook" parent="Equipment/Workbench" unique_id=1452385431 instance=ExtResource("14_notebook")]
-transform = Transform3D(0.99280864, 0, 0.119712204, 0, 1, 0, -0.119712204, 0, 0.99280864, -0.67, 0.909, -0.06)
+[node name="BinCradle" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1239875615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.723, 0.2)
+shape = SubResource("BenchCradle")
 
-[node name="TravelMug" parent="Equipment/Workbench" unique_id=1704836017 instance=ExtResource("15_mug")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67, 0.909, -0.26)
+[node name="StagingTray" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1113550268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.912, -0.123)
+shape = SubResource("BenchTray")
 
-[node name="Toolbox" parent="Equipment/Workbench" unique_id=1598420147 instance=ExtResource("27_toolbox")]
-transform = Transform3D(0.939373, 0, 0.342898, 0, 1, 0, -0.342898, 0, 0.939373, -0.62, 0.908, -0.1)
+[node name="OrganizerLeft" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1944326207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.861, 0.912, -0.31)
+shape = SubResource("BenchOrganizer")
 
-[node name="Padlock" parent="Equipment/Workbench" unique_id=82227633 instance=ExtResource("28_lock")]
-transform = Transform3D(0.825336, 0, 0.564642, 0, 1, 0, -0.564642, 0, 0.825336, -0.5, 0.912, 0.28)
+[node name="OrganizerRight" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1441157729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.619, 0.912, -0.31)
+shape = SubResource("BenchOrganizer")
+
+[node name="TrayFrontRim" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=249572333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.927, 0.008)
+shape = SubResource("BenchTrayEnd")
+
+[node name="TrayRearRim" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1837329841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.927, -0.371)
+shape = SubResource("BenchTrayEnd")
+
+[node name="TrayLeftRim" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1180416558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.984, 0.933, -0.182)
+shape = SubResource("BenchTraySide")
+
+[node name="TrayRightRim" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=2059330587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.496, 0.933, -0.182)
+shape = SubResource("BenchTraySide")
+
+[node name="OrganizerRail" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=55398083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.934, -0.252)
+shape = SubResource("BenchTrayRail")
+
+[node name="OrganizerDivider" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1308821484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.934, -0.311)
+shape = SubResource("BenchDivider")
+
+[node name="FrontLeftLeg" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=461853755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 0.43, 0.335)
+shape = SubResource("BenchLeg")
+
+[node name="FrontRightLeg" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=735838589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0.43, 0.335)
+shape = SubResource("BenchLeg")
+
+[node name="RearLeftLeg" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=1731830009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 0.43, -0.335)
+shape = SubResource("BenchLeg")
+
+[node name="RearRightLeg" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=603918028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0.43, -0.335)
+shape = SubResource("BenchLeg")
 
 [node name="Conveyor" type="StaticBody3D" parent="Equipment" unique_id=751498719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 1)
@@ -570,36 +655,8 @@ shape = SubResource("Box_claims_leg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.595, -0.045)
 shape = SubResource("Box_claims_board")
 
-[node name="DisplayShelf" type="StaticBody3D" parent="Equipment" unique_id=370526225]
+[node name="DisplayShelf" parent="Equipment" unique_id=370526225 instance=ExtResource("11_shelf")]
 transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.36, 0, -3.85)
-collision_mask = 0
-
-[node name="Model" parent="Equipment/DisplayShelf" unique_id=1979866767 instance=ExtResource("11_shelf")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Equipment/DisplayShelf" unique_id=1990026811]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.986, 0)
-shape = SubResource("Box_shelf")
-
-[node name="Camera" parent="Equipment/DisplayShelf" unique_id=2040091468 instance=ExtResource("16_camera")]
-transform = Transform3D(0.99280864, 0, -0.119712204, 0, 1, 0, 0.119712204, 0, 0.99280864, -0.414, 1.066, 0.023)
-
-[node name="AlarmClock" parent="Equipment/DisplayShelf" unique_id=1669317754 instance=ExtResource("17_clock")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.066, 0.023)
-
-[node name="CeramicCat" parent="Equipment/DisplayShelf" unique_id=1102193381 instance=ExtResource("18_cat")]
-transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 0.414, 1.066, 0.023)
-
-[node name="ToyTrain" parent="Equipment/DisplayShelf" unique_id=751136931 instance=ExtResource("19_train")]
-transform = Transform3D(0.3623577, 0, 0.9320391, 0, 1, 0, -0.9320391, 0, 0.3623577, -0.414, 0.561, 0.023)
-
-[node name="FoldedScarf" parent="Equipment/DisplayShelf" unique_id=2131932748 instance=ExtResource("20_scarf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.561, 0.023)
-
-[node name="TerminalSouvenir" parent="Equipment/DisplayShelf" unique_id=449910996 instance=ExtResource("21_souvenir")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.414, 1.571, 0.023)
-
-[node name="MoonLamp" parent="Equipment/DisplayShelf" unique_id=32025771 instance=ExtResource("22_moon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.571, 0.023)
 
 [node name="ArchiveLiftSystem" parent="Equipment" unique_id=824977874 node_paths=PackedStringArray("trigger_button") instance=ExtResource("54_lift")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, 0, -4.75)

@@ -23,11 +23,25 @@ var display_name: String = "Предмет"
 var source_baggage: Node
 var _home: Node
 var _pickup_tween: Tween
+var _last_impact_time: int = 0
 
 func _ready() -> void:
 	add_to_group("find_item")
+	contact_monitor = true
+	max_contacts_reported = 2
+	body_entered.connect(_on_body_entered)
 	if item_data != null and item_id == &"":
 		setup_item(item_data)
+
+func _on_body_entered(_body: Node) -> void:
+	if freeze:
+		return
+	var now: int = Time.get_ticks_msec()
+	if now - _last_impact_time < 180:
+		return
+	if linear_velocity.length() > 0.25 or angular_velocity.length() > 0.5:
+		_last_impact_time = now
+		play_drop()
 
 ## Initializes the item visuals, collision shapes and metadata from resource data.
 func setup_item(data: FindItemData) -> void:
@@ -35,11 +49,23 @@ func setup_item(data: FindItemData) -> void:
 	item_id = data.id
 	display_name = data.display_name
 	
+	if model_container == null:
+		model_container = get_node_or_null("%ModelContainer") as Node3D
+	if collision_shape == null:
+		collision_shape = get_node_or_null("%CollisionShape3D") as CollisionShape3D
+	if grip_shape == null:
+		grip_shape = get_node_or_null("%GripCollisionShape") as CollisionShape3D
+	if pickup_audio == null:
+		pickup_audio = get_node_or_null("%PickupAudio") as AudioStreamPlayer3D
+	if drop_audio == null:
+		drop_audio = get_node_or_null("%DropAudio") as AudioStreamPlayer3D
+
 	# Clear previous model instances if any
-	for child: Node in model_container.get_children():
-		child.queue_free()
+	if model_container != null:
+		for child: Node in model_container.get_children():
+			child.queue_free()
 	
-	if not data.model_path.is_empty():
+	if not data.model_path.is_empty() and model_container != null:
 		var scene: PackedScene = load(data.model_path) as PackedScene
 		if scene != null:
 			var model: Node3D = scene.instantiate() as Node3D
@@ -50,13 +76,110 @@ func setup_item(data: FindItemData) -> void:
 	var box: BoxShape3D = BoxShape3D.new()
 	box.size = data.collision_size
 	
-	collision_shape.shape = box
-	collision_shape.position = data.collision_center
+	if collision_shape != null:
+		collision_shape.shape = box
+		collision_shape.position = data.collision_center
 	
 	var grip_box: BoxShape3D = BoxShape3D.new()
 	grip_box.size = data.collision_size + Vector3(0.015, 0.015, 0.015)
-	grip_shape.shape = grip_box
-	grip_shape.position = data.collision_center
+	if grip_shape != null:
+		grip_shape.shape = grip_box
+		grip_shape.position = data.collision_center
+
+	# Apply tactile material audio
+	_configure_material_audio(data.material_type)
+
+func _configure_material_audio(mat: String) -> void:
+	match mat:
+		"metal":
+			if ResourceLoader.exists("res://resources/audio/latch_clicks.tres"):
+				pickup_audio.stream = load("res://resources/audio/latch_clicks.tres") as AudioStream
+			if ResourceLoader.exists("res://resources/audio/bag_drops.tres"):
+				drop_audio.stream = load("res://resources/audio/bag_drops.tres") as AudioStream
+				drop_audio.pitch_scale = 1.35
+		"ceramic":
+			if ResourceLoader.exists("res://resources/audio/latch_clicks.tres"):
+				pickup_audio.stream = load("res://resources/audio/latch_clicks.tres") as AudioStream
+				pickup_audio.pitch_scale = 1.2
+			if ResourceLoader.exists("res://resources/audio/bag_drops.tres"):
+				drop_audio.stream = load("res://resources/audio/bag_drops.tres") as AudioStream
+				drop_audio.pitch_scale = 1.15
+		"cloth":
+			if ResourceLoader.exists("res://resources/audio/cloth_rustles.tres"):
+				pickup_audio.stream = load("res://resources/audio/cloth_rustles.tres") as AudioStream
+			if ResourceLoader.exists("res://resources/audio/cloth_swishes.tres"):
+				drop_audio.stream = load("res://resources/audio/cloth_swishes.tres") as AudioStream
+		"paper":
+			if ResourceLoader.exists("res://resources/audio/cloth_rustles.tres"):
+				pickup_audio.stream = load("res://resources/audio/cloth_rustles.tres") as AudioStream
+				pickup_audio.pitch_scale = 1.4
+			if ResourceLoader.exists("res://resources/audio/cloth_swishes.tres"):
+				drop_audio.stream = load("res://resources/audio/cloth_swishes.tres") as AudioStream
+				drop_audio.pitch_scale = 1.3
+		"plastic":
+			if ResourceLoader.exists("res://resources/audio/cloth_swishes.tres"):
+				pickup_audio.stream = load("res://resources/audio/cloth_swishes.tres") as AudioStream
+			if ResourceLoader.exists("res://resources/audio/bag_drops.tres"):
+				drop_audio.stream = load("res://resources/audio/bag_drops.tres") as AudioStream
+				drop_audio.pitch_scale = 0.95
+
+## Item category (e.g. "Электроника", "Одежда и аксессуары", "Сувениры").
+func get_category() -> String:
+	return item_data.category if item_data != null else "Личные вещи"
+
+## Flavor lore description.
+func get_description() -> String:
+	return item_data.description if item_data != null else ""
+
+## Rarity tier (1..3).
+func get_rarity() -> int:
+	return item_data.rarity if item_data != null else 1
+
+## Value in credits.
+func get_base_value() -> int:
+	return item_data.base_value if item_data != null else 15
+
+## Formats an inspection header badge with category, rarity stars, and estimated value.
+func get_header_badge() -> String:
+	var rarity_stars: String = ""
+	var rarity_label: String = ""
+	match get_rarity():
+		1:
+			rarity_stars = "✦"
+			rarity_label = "ОБЫЧНЫЙ"
+		2:
+			rarity_stars = "✦✦"
+			rarity_label = "РЕДКИЙ"
+		3:
+			rarity_stars = "✦✦✦"
+			rarity_label = "ЦЕННЫЙ"
+		_:
+			rarity_stars = "✦"
+			rarity_label = "НАХОДКА"
+	return "[ %s  ·  %s %s  ·  %d КР. ]" % [get_category().to_upper(), rarity_stars, rarity_label, get_base_value()]
+
+## Rotates the item around the vertical Y axis on its resting surface with tactile audio feedback.
+func rotate_on_surface(angle_rad: float) -> void:
+	var c: Vector3 = item_data.collision_center if item_data != null else Vector3.ZERO
+	var center_world: Vector3 = global_transform * c
+	var rot: Basis = Basis(Vector3.UP, angle_rad)
+	global_basis = (rot * global_basis).orthonormalized()
+	var new_center: Vector3 = global_transform * c
+	global_position += (center_world - new_center)
+	play_pickup()
+
+## Computes the bottom offset of this item in a given orientation basis,
+## so that its lowest point sits precisely flush on the floor lining.
+func get_bottom_offset_in_basis(b: Basis) -> float:
+	return get_half_extents_in_basis(b).y
+
+## Computes bounding box half-extents in the given orientation basis along X, Y, Z.
+func get_half_extents_in_basis(b: Basis) -> Vector3:
+	var hs: Vector3 = (item_data.collision_size if item_data != null else Vector3(0.1, 0.1, 0.1)) * 0.5
+	var hx: float = absf(b.x.x) * hs.x + absf(b.y.x) * hs.y + absf(b.z.x) * hs.z
+	var hy: float = absf(b.x.y) * hs.x + absf(b.y.y) * hs.y + absf(b.z.y) * hs.z
+	var hz: float = absf(b.x.z) * hs.x + absf(b.y.z) * hs.z + absf(b.z.z) * hs.z
+	return Vector3(hx, hy, hz)
 
 ## Audio feedback when grabbed.
 func play_pickup() -> void:
@@ -78,7 +201,7 @@ func pick_up(anchor: Node3D) -> void:
 		return
 	if get_parent() != anchor:
 		var p: Node = get_parent()
-		if not (p is BaggageCompartment):
+		if not (p is BaggageCompartment) and not p.is_in_group("intake_bin_contents"):
 			_home = p
 	freeze = true
 	collision_layer = 0
@@ -141,6 +264,15 @@ func _notify_removed_from_source_baggage() -> void:
 
 func can_place(_at: Transform3D) -> bool:
 	return true
+
+## Checks the find's full resting body against loose objects without counting itself.
+func is_surface_pose_clear(pose: Transform3D) -> bool:
+	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
+	query.shape = collision_shape.shape
+	query.transform = pose * collision_shape.transform
+	query.collision_mask = 2
+	query.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 func place(at: Transform3D) -> void:
 	cancel_pickup_tween()

@@ -15,6 +15,8 @@ signal activated
 @export var prompt_idle: String = "E  ·  Запустить"
 ## Подсказка во время работы лифта
 @export var prompt_busy: String = "Архив в движении"
+## Подсказка, когда игрок находится внутри клети
+@export var prompt_locked: String = "Нельзя запустить из клети"
 
 @export_group("Audio")
 ## Звук нажатия на кнопку
@@ -26,6 +28,7 @@ signal activated
 
 # 4. Переменные состояния
 var is_busy: bool = false
+var is_locked_by_cage: bool = false
 
 
 func _ready() -> void:
@@ -42,6 +45,8 @@ func get_door_name() -> String:
 func get_door_prompt() -> String:
 	if is_busy:
 		return prompt_busy
+	if is_locked_by_cage:
+		return prompt_locked
 	return prompt_idle
 
 
@@ -52,7 +57,7 @@ func toggle_door() -> void:
 
 ## Запускает нажатие кнопки и оповещает слушателей.
 func interact() -> void:
-	if is_busy:
+	if is_busy or is_locked_by_cage:
 		return
 	if click_audio != null:
 		click_audio.play()
@@ -67,7 +72,19 @@ func set_busy(busy: bool) -> void:
 	_update_indicator()
 
 
+## Блокирует кнопку, пока игрок находится внутри архивной клети.
+func set_locked_by_cage(locked: bool) -> void:
+	if is_locked_by_cage == locked:
+		return
+	is_locked_by_cage = locked
+	_update_indicator()
+
+
 func _update_indicator() -> void:
 	if indicator_light != null:
-		# Зеленый в ожидании, красно-оранжевый во время движения
-		indicator_light.light_color = Color(0.95, 0.2, 0.1) if is_busy else Color(0.2, 0.95, 0.3)
+		if is_busy:
+			indicator_light.light_color = Color(0.95, 0.2, 0.1) # Красно-оранжевый во время движения
+		elif is_locked_by_cage:
+			indicator_light.light_color = Color(0.95, 0.5, 0.1) # Янтарный (блокировка безопасности)
+		else:
+			indicator_light.light_color = Color(0.2, 0.95, 0.3) # Зеленый в ожидании

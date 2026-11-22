@@ -3,10 +3,9 @@
 [ext_resource type="Script" uid="uid://cj3ehdwocx2wn" path="res://scenes/world/archive_lift_system.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://b5t8j3u1d8k9m" path="res://scenes/world/archive_hatch.tscn" id="2_hatch"]
 [ext_resource type="PackedScene" uid="uid://cmn03moh0t1g6" path="res://assets/3d/archive/archive_cage/archive_cage.glb" id="3_cage"]
-[ext_resource type="AudioStream" path="res://resources/audio/hatch_slides.tres" id="4_motor"]
+[ext_resource type="AudioStream" uid="uid://bdgoh8ruyf3da" path="res://assets/audio/crane_motor_loop.wav" id="4_motor"]
 [ext_resource type="AudioStream" uid="uid://by4txamwrvc52" path="res://resources/audio/door_closes.tres" id="5_archive"]
 [ext_resource type="PackedScene" uid="uid://bk8e22wpndy4l" path="res://assets/3d/archive/archive_crane/archive_crane.glb" id="6_crane"]
-[ext_resource type="Material" path="res://resources/materials/world/archive_crane_cable.tres" id="7_cable"]
 
 [sub_resource type="BoxShape3D" id="Box_cage_floor"]
 size = Vector3(2.4, 0.12, 1.86)
@@ -26,13 +25,20 @@ size = Vector3(0.565, 2.08, 0.065)
 [sub_resource type="BoxShape3D" id="BoxShape3D_luggage_detector"]
 size = Vector3(2.2, 2, 1.7)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_cable"]
-material = ExtResource("7_cable")
-top_radius = 0.018
-bottom_radius = 0.018
-height = 1.36
-radial_segments = 16
-rings = 0
+[sub_resource type="BoxShape3D" id="BoxShape3D_entrance_barrier"]
+size = Vector3(2.68, 2.2, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enclosure_side"]
+size = Vector3(0.12, 2.2, 2.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enclosure_rear"]
+size = Vector3(2.88, 2.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enclosure_right_rear"]
+size = Vector3(0.12, 2.2, 2.11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enclosure_right_front"]
+size = Vector3(0.12, 2.2, 0.85)
 
 [sub_resource type="Animation" id="Animation_idle"]
 resource_name = "idle"
@@ -49,10 +55,22 @@ tracks/0/keys = {
 "update": 1,
 "values": [Vector3(0, -90, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EntranceBarrier/CollisionShape3D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_lift_cycle"]
 resource_name = "lift_cycle"
-length = 12.95
+length = 17.80
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -60,7 +78,7 @@ tracks/0/path = NodePath("ArchiveHatch")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.65, 9.95),
+"times": PackedFloat32Array(0.65, 14.80),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -77,22 +95,22 @@ tracks/1/path = NodePath("ArchiveCage:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 3.25, 5.85, 7.35, 9.85, 12.95),
-"transitions": PackedFloat32Array(1, -1.35, 1, -1.35, 1, 1),
+"times": PackedFloat32Array(0, 3.25, 7.95, 9.70, 14.65, 17.80),
+"transitions": PackedFloat32Array(1, -2.2, 1, -2.35, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -4.5, 0), Vector3(0, -4.5, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -8.15, 0), Vector3(0, -8.15, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Cables:scale")
+tracks/2/path = NodePath("CraneModel/ArchiveCrane/PayoutCables:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 3.25, 5.85, 7.35, 9.85, 12.95),
-"transitions": PackedFloat32Array(1, -1.35, 1, -1.35, 1, 1),
+"times": PackedFloat32Array(0, 3.25, 7.95, 9.70, 14.65, 17.80),
+"transitions": PackedFloat32Array(1, -2.2, 1, -2.35, 1, 1),
 "update": 0,
-"values": [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 4.3088235, 1), Vector3(1, 4.3088235, 1), Vector3(1, 1, 1), Vector3(1, 1, 1)]
+"values": [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 8.912621, 1), Vector3(1, 8.912621, 1), Vector3(1, 1, 1), Vector3(1, 1, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -101,10 +119,10 @@ tracks/3/path = NodePath("CraneModel/ArchiveCrane/Spreader:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = false
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 3.25, 5.85, 7.35, 9.85, 12.95),
-"transitions": PackedFloat32Array(1, -1.35, 1, -1.35, 1, 1),
+"times": PackedFloat32Array(0, 3.25, 7.95, 9.70, 14.65, 17.80),
+"transitions": PackedFloat32Array(1, -2.2, 1, -2.35, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -4.5, 0), Vector3(0, -4.5, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -8.15, 0), Vector3(0, -8.15, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
 tracks/4/type = "method"
 tracks/4/imported = false
@@ -113,17 +131,23 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(3.25, 6.35, 7.35),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(3.25, 7.95, 8.55, 9.70, 14.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "values": [{
 "args": [],
 "method": &"_on_descent_started"
+}, {
+"args": [],
+"method": &"_on_descent_finished"
 }, {
 "args": [],
 "method": &"_archive_contents"
 }, {
 "args": [],
 "method": &"_on_ascent_started"
+}, {
+"args": [],
+"method": &"_on_ascent_finished"
 }]
 }
 tracks/5/type = "value"
@@ -133,7 +157,7 @@ tracks/5/path = NodePath("ArchiveCage/Model/ArchiveCage/DoorPivot:rotation_degre
 tracks/5/interp = 1
 tracks/5/loop_wrap = false
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.55, 12.3, 12.85),
+"times": PackedFloat32Array(0, 0.55, 17.15, 17.70),
 "transitions": PackedFloat32Array(-1.6, 1, -1.6, 1),
 "update": 0,
 "values": [Vector3(0, -90, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -90, 0)]
@@ -145,10 +169,34 @@ tracks/6/path = NodePath("ArchiveCage/ClosedGateCollision:disabled")
 tracks/6/interp = 1
 tracks/6/loop_wrap = false
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.55, 12.3),
+"times": PackedFloat32Array(0, 0.55, 17.15),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CraneModel/ArchiveCrane/Drums:rotation_degrees")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3.25, 7.95, 9.70, 14.65, 17.80),
+"transitions": PackedFloat32Array(1, -2.2, 1, -2.35, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-2683.7, 0, 0), Vector3(-2683.7, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("EntranceBarrier/CollisionShape3D:disabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 17.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lift"]
@@ -209,18 +257,6 @@ shape = SubResource("BoxShape3D_luggage_detector")
 
 [node name="CraneModel" parent="." instance=ExtResource("6_crane")]
 
-[node name="Cables" type="Node3D" parent="."]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
-
-[node name="CableLeft" type="MeshInstance3D" parent="Cables"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.105, -0.68, 0)
-mesh = SubResource("CylinderMesh_cable")
-
-[node name="CableRight" type="MeshInstance3D" parent="Cables"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105, -0.68, 0)
-mesh = SubResource("CylinderMesh_cable")
-
 [node name="MotorAudio" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 stream = ExtResource("4_motor")
@@ -230,7 +266,7 @@ max_distance = 20.0
 bus = &"SFX"
 
 [node name="ArchiveAudio" type="AudioStreamPlayer3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.15, 0)
 stream = ExtResource("5_archive")
 volume_db = -2.0
 unit_size = 2.5
@@ -244,3 +280,39 @@ autoplay = "idle"
 libraries = {
 &"": SubResource("AnimationLibrary_lift")
 }
+
+[node name="ShaftEnclosure" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="LeftCollision" type="CollisionShape3D" parent="ShaftEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 1.1, -0.25)
+shape = SubResource("BoxShape3D_enclosure_side")
+
+[node name="RearCollision" type="CollisionShape3D" parent="ShaftEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 1.18)
+shape = SubResource("BoxShape3D_enclosure_rear")
+
+[node name="RightCollisionRear" type="CollisionShape3D" parent="ShaftEnclosure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.38, 1.1, 0.125)
+shape = SubResource("BoxShape3D_enclosure_right_rear")
+
+[node name="RightShaftCurb" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightShaftCurb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.38, 1.1, -1.355)
+shape = SubResource("BoxShape3D_enclosure_right_front")
+
+[node name="EntranceBarrier" type="AnimatableBody3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7)
+collision_layer = 3
+collision_mask = 0
+sync_to_physics = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceBarrier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_entrance_barrier")
+disabled = true
