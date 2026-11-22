@@ -1,0 +1,138 @@
+{
+  "connections": [
+    {
+      "from": "comp",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    },
+    {
+      "from": "comp",
+      "from_port": 1,
+      "to": "Material",
+      "to_port": 1
+    },
+    {
+      "from": "comp",
+      "from_port": 2,
+      "to": "Material",
+      "to_port": 2
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "norm",
+      "to_port": 0
+    },
+    {
+      "from": "norm",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    },
+    {
+      "from": "comp",
+      "from_port": 4,
+      "to": "Material",
+      "to_port": 5
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "Material",
+      "to_port": 6
+    }
+  ],
+  "label": "Graph",
+  "name": "archive_crane_paint",
+  "node_position": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "parameters": {},
+  "type": "graph",
+  "nodes": [
+    {
+      "name": "comp",
+      "node_position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "parameters": {},
+      "seed_int": 42,
+      "shader_model": {
+        "code": "\n        // 1. Safety yellow paint with tonal variation\n        float tone = arch_fbm(uv * 3.0);\n        float micro_bump = arch_noise(uv * 128.0);\n\n        vec3 yellow_main = vec3(0.88, 0.62, 0.07);\n        vec3 yellow_shadow = vec3(0.72, 0.48, 0.04);\n        vec3 paint_col = mix(yellow_shadow, yellow_main, tone);\n\n        // 2. Chipped paint revealing steel\n        float edge_noise = arch_fbm(uv * 14.0);\n        float chip_fine = arch_fbm(uv * 48.0);\n        float chips = smoothstep(0.64, 0.72, edge_noise * 0.7 + chip_fine * 0.3);\n        float primer_ring = smoothstep(0.59, 0.64, edge_noise * 0.7 + chip_fine * 0.3) * (1.0 - chips);\n\n        // 3. Machinery grease streaks & oil drips\n        float streak = smoothstep(0.65, 0.88, arch_noise(vec2(uv.x * 32.0, uv.y * 3.0)));\n        float drip = smoothstep(0.7, 0.9, arch_fbm(uv * 10.0)) * streak;\n\n        // 4. Color composition\n        vec3 steel_metal = vec3(0.32, 0.34, 0.36);\n        vec3 primer_col = vec3(0.22, 0.12, 0.08);\n        vec3 grease_col = vec3(0.06, 0.05, 0.04);\n\n        vec3 albedo = mix(paint_col, primer_col, primer_ring);\n        albedo = mix(albedo, steel_metal, chips);\n        albedo = mix(albedo, grease_col, drip * 0.75);\n\n        // 5. PBR\n        float metallic = mix(0.04, 0.90, chips);\n        metallic = mix(metallic, 0.10, drip * 0.8);\n\n        float roughness = mix(0.44, 0.28, chips);\n        roughness = mix(roughness, 0.65, primer_ring);\n        roughness = mix(roughness, 0.20, drip * 0.8);\n\n        float h = (1.0 - chips) * 0.07 + micro_bump * 0.015 - drip * 0.02;\n        float ao = clamp(1.0 - chips * 0.18 - drip * 0.25, 0.45, 1.0);\n    ",
+        "global": "\nfloat arch_hash(vec2 p) {\n    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);\n}\nfloat arch_noise(vec2 p) {\n    vec2 i = floor(p);\n    vec2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    float a = arch_hash(i);\n    float b = arch_hash(i + vec2(1.0, 0.0));\n    float c = arch_hash(i + vec2(0.0, 1.0));\n    float d = arch_hash(i + vec2(1.0, 1.0));\n    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat arch_fbm(vec2 p) {\n    float v = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 4; i++) {\n        v += a * arch_noise(p);\n        p *= 2.0;\n        a *= 0.5;\n    }\n    return v;\n}\n",
+        "inputs": [],
+        "instance": "",
+        "name": "archive_crane_paint",
+        "outputs": [
+          {
+            "rgb": "albedo",
+            "type": "rgb"
+          },
+          {
+            "f": "metallic",
+            "type": "f"
+          },
+          {
+            "f": "roughness",
+            "type": "f"
+          },
+          {
+            "f": "h",
+            "type": "f"
+          },
+          {
+            "f": "ao",
+            "type": "f"
+          }
+        ],
+        "parameters": []
+      },
+      "type": "shader"
+    },
+    {
+      "name": "norm",
+      "node_position": {
+        "x": 300.0,
+        "y": 150.0
+      },
+      "parameters": {
+        "buffer": 1,
+        "param2": 0,
+        "size": 10,
+        "strength": 1.0
+      },
+      "seed_int": 0,
+      "type": "normal_map2"
+    },
+    {
+      "name": "Material",
+      "node_position": {
+        "x": 650.0,
+        "y": 0.0
+      },
+      "parameters": {
+        "albedo_color": {
+          "a": 1.0,
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "type": "Color"
+        },
+        "ao": 1.0,
+        "depth_scale": 0.5,
+        "emission_energy": 1.0,
+        "flags_transparent": false,
+        "metallic": 1.0,
+        "normal": 1.0,
+        "roughness": 1.0,
+        "size": 10.0,
+        "sss": 1.0
+      },
+      "seed_int": 0,
+      "type": "material"
+    }
+  ]
+}

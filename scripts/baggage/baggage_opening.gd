@@ -1,6 +1,10 @@
 class_name BaggageOpening
 extends Node3D
 
+signal opened
+signal closed
+signal lid_progress_changed(progress: float)
+
 ## Coordinates the locks and constrains the point held by the player to the lid's arc.
 const GRIP_ARC_SEGMENTS: int = 32
 ## Grip tolerance at each end of the clip, in metres.
@@ -24,6 +28,12 @@ const GRIP_END_TOLERANCE: float = 0.003
 ## Handle-release click played when the lid first starts to move.
 @export var open_audio: AudioStreamPlayer3D
 
+@export_group("Tag")
+## Tag mesh attached to the moving lid.
+@export var lid_tag: MeshInstance3D
+## Tag mesh attached to the carry handle.
+@export var handle_tag: MeshInstance3D
+
 var _at_workbench: bool = false
 var _unlocked: bool = false
 var _grabbed: bool = false
@@ -39,6 +49,17 @@ var _grip_arc: PackedVector3Array
 func _ready() -> void:
 	lid_animation.assigned_animation = &"Open"
 	_clip_length = lid_animation.get_animation(&"Open").length
+
+
+## Shows the selected tag on its authored mount. A negative index hides both tags.
+func set_tag(index: int, mount: int) -> void:
+	var active_tag: MeshInstance3D = handle_tag if mount == 1 else lid_tag
+	for tag: MeshInstance3D in [lid_tag, handle_tag]:
+		if tag == null:
+			continue
+		tag.visible = index >= 0 and tag == active_tag
+		if tag.visible:
+			tag.set_instance_shader_parameter("tag_index", index)
 
 
 ## Restricts lock and lid interaction to the workbench.
@@ -177,14 +198,27 @@ func _on_lock_released() -> void:
 
 ## Keeps the stored progress and the animated lid pose in sync.
 func _set_lid_progress(progress: float) -> void:
+	var old_progress: float = _lid_progress
 	_lid_progress = progress
 	lid_animation.seek(progress * _clip_length, true, true)
 	if progress <= 0.0:
 		_open_audio_played = false
+		if old_progress > 0.0:
+			closed.emit()
 	elif not _open_audio_played:
 		_open_audio_played = true
 		if open_audio != null:
 			open_audio.play()
+		opened.emit()
+	lid_progress_changed.emit(progress)
+
+
+func is_lid_open() -> bool:
+	return _lid_progress > 0.05
+
+
+func get_lid_progress() -> float:
+	return _lid_progress
 
 
 func _update_targets() -> void:

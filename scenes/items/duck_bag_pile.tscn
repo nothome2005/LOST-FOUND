@@ -41,15 +41,15 @@ cast_shadow = 0
 
 [node name="TagMountLid" type="Marker3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(0.95106, 0, -0.30902, 0.02693, 0.99619, 0.08289, 0.30784, -0.08716, 0.94744, -0.12, 0.216, -0.09)
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, -0.17, 0.194, -0.11)
 
 [node name="TagMountHandle" type="Marker3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(-0.98481, 0.04786, -0.16692, 0.17365, 0.27145, -0.94666, 0, -0.96126, -0.27564, -0.06, 0.17, -0.22)
+transform = Transform3D(-0.42, 0, 0, 0, 0.063, -0.415248, 0, -0.415248, -0.063, -0.045, 0.103887, -0.231)
 
 [node name="BaggageTag" type="MeshInstance3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(0.95106, 0, -0.30902, 0.02693, 0.99619, 0.08289, 0.30784, -0.08716, 0.94744, -0.12, 0.216, -0.09)
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, -0.17, 0.194, -0.11)
 mesh = ExtResource("8_tag_mesh")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=128253552]

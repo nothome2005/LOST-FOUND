@@ -191,6 +191,11 @@ func show_inspection(active: bool) -> void:
 ## Applies the cursor selected by the workbench ray, or restores the system arrow.
 func show_inspection_cursor(cursor: StringName) -> void:
 	var texture: Texture2D = inspection_cursors.get(cursor)
+	if texture == null:
+		if cursor == &"grab":
+			texture = inspection_cursors.get(&"lid")
+		elif cursor == &"grab_held":
+			texture = inspection_cursors.get(&"lid_held")
 	Input.set_custom_mouse_cursor(texture, Input.CURSOR_ARROW, inspection_cursor_hotspot)
 	_inspection_cursor_active = texture != null
 

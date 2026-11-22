@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cih8g2t8k7w3a"]
+
+[ext_resource type="Script" uid="uid://df46x7f66r0ay" path="res://scenes/world/red_button.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://resources/audio/latch_clicks.tres" id="2_click"]
+[ext_resource type="PackedScene" uid="uid://coae77edrexkt" path="res://assets/3d/equipment/red_button/red_button.glb" id="3_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_button"]
+size = Vector3(0.2, 0.28, 0.16)
+
+[sub_resource type="Animation" id="Animation_press"]
+resource_name = "press"
+length = 0.25
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/RedButton/Button:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.25),
+"transitions": PackedFloat32Array(0.5, 2, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.02), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_button"]
+_data = {
+&"press": SubResource("Animation_press")
+}
+
+[node name="RedButton" type="Node3D" node_paths=PackedStringArray("click_audio") groups=["door"]]
+script = ExtResource("1_script")
+click_audio = NodePath("ClickAudio")
+
+[node name="Model" parent="." instance=ExtResource("3_model")]
+
+[node name="ArchiveSign" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.26, -0.026)
+pixel_size = 0.0021
+modulate = Color(1, 0.92, 0.68, 1)
+outline_modulate = Color(0.08, 0.07, 0.05, 1)
+text = "СПУСК КЛЕТИ"
+font_size = 42
+outline_size = 13
+
+[node name="ButtonCollider" type="StaticBody3D" parent="." groups=["door_leaf"]]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ButtonCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07)
+shape = SubResource("BoxShape3D_button")
+
+[node name="IndicatorLight" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.069, -0.145)
+light_color = Color(0.2, 0.95, 0.3, 1)
+light_energy = 0.35
+omni_range = 0.64
+
+[node name="ClickAudio" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07)
+stream = ExtResource("2_click")
+volume_db = -2.0
+unit_size = 1.5
+max_distance = 12.0
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_button")
+}

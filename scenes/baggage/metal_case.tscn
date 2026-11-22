@@ -10,12 +10,14 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.3, 0.082, 0.092)
 
-[node name="MetalCase" type="Node3D" unique_id=1977674780 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
+[node name="MetalCase" type="Node3D" unique_id=1977674780 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio", "lid_tag", "handle_tag")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/MetalCase/Lid/LidGrip")
 locks = [NodePath("Model/MetalCase/LockMountLeft/ToggleLatch"), NodePath("Model/MetalCase/LockMountRight/ToggleLatch")]
 open_audio = NodePath("OpenAudio")
+lid_tag = NodePath("Model/MetalCase/Lid/DynamicTag")
+handle_tag = NodePath("Model/MetalCase/Handle/DynamicTagHandle")
 
 [node name="Model" parent="." unique_id=404085952 instance=ExtResource("1_model")]
 
@@ -33,13 +35,22 @@ shape = SubResource("BoxShape3D_lid_grip")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.146, 0.055, -0.193)
 mesh = ExtResource("5_sticker_quad")
 
-[node name="DynamicTag" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1890920055) index="6" unique_id=1674947558]
-transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, -0.1431, 0.055, -0.279)
-mesh = ExtResource("6_tag_mesh")
-
 [node name="ToggleLatch" parent="Model/MetalCase/LockMountLeft" parent_id_path=PackedInt32Array(404085952, 1204972251) index="0" unique_id=1189183508 instance=ExtResource("2_lock")]
 
 [node name="ToggleLatch" parent="Model/MetalCase/LockMountRight" parent_id_path=PackedInt32Array(404085952, 394120220) index="0" unique_id=217947980 instance=ExtResource("2_lock")]
+
+[node name="BaggageTag" parent="Model/MetalCase/Lid" index="0"]
+visible = false
+
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1890920055) index="6"]
+transform = Transform3D(0, 0, 0.53, 0, 0.53, 0, -0.53, 0, 0, -0.18, 0.046, -0.245)
+visible = false
+mesh = ExtResource("6_tag_mesh")
+
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/MetalCase/Handle" index="1"]
+transform = Transform3D(-0.38, 0, 0, 0, 0.057, -0.375701, 0, -0.375701, -0.057, -0.045, 0.007403, -0.061)
+visible = false
+mesh = ExtResource("6_tag_mesh")
 
 [node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1996054280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

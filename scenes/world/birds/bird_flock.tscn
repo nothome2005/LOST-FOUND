@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c8k7v4l9m2p1q"]
+
+[ext_resource type="Script" path="res://scripts/world/bird_flock.gd" id="1_flock"]
+[ext_resource type="PackedScene" path="res://scenes/world/birds/bird.tscn" id="2_bird"]
+
+[node name="BirdFlock" type="Node3D" unique_id=1316367780]
+script = ExtResource("1_flock")
+
+[node name="Bird_1" parent="." unique_id=1022234823 instance=ExtResource("2_bird")]
+
+[node name="Bird_2" parent="." unique_id=1756402584 instance=ExtResource("2_bird")]
+
+[node name="Bird_3" parent="." unique_id=234283849 instance=ExtResource("2_bird")]
+
+[node name="Bird_4" parent="." unique_id=1938606237 instance=ExtResource("2_bird")]
+
+[node name="Bird_5" parent="." unique_id=1498327150 instance=ExtResource("2_bird")]
+
+[node name="Bird_6" parent="." unique_id=1847192842 instance=ExtResource("2_bird")]
+
+[node name="Bird_7" parent="." unique_id=1192837465 instance=ExtResource("2_bird")]
+
+[node name="Bird_8" parent="." unique_id=1628374910 instance=ExtResource("2_bird")]

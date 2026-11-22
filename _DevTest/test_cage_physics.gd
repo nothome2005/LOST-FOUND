@@ -14,15 +14,16 @@ func _run() -> void:
 	var hangar: Node3D = hangar_scene.instantiate() as Node3D
 	root.add_child(hangar)
 
-	var cage: StaticBody3D = hangar.get_node_or_null("Equipment/ArchiveCage") as StaticBody3D
+	var lift: ArchiveLiftSystem = hangar.get_node_or_null("Equipment/ArchiveLiftSystem") as ArchiveLiftSystem
+	var cage: AnimatableBody3D = lift.archive_cage if lift != null else null
 	if cage == null:
-		printerr("FAIL: Could not find Equipment/ArchiveCage in hangar scene")
+		printerr("FAIL: Could not find the lift platform in the hangar scene")
 		quit(1)
 		return
 
 	var floor_col: CollisionShape3D = cage.get_node_or_null("FloorCollision") as CollisionShape3D
 	if floor_col == null:
-		printerr("FAIL: FloorCollision is missing from Equipment/ArchiveCage")
+		printerr("FAIL: FloorCollision is missing from the lift platform")
 		quit(1)
 		return
 
@@ -54,8 +55,8 @@ func _run() -> void:
 
 	# Position above cage floor in global coordinates
 	var cage_global_pos: Vector3 = cage.global_position
-	drop_body.global_position = cage_global_pos + Vector3(0.0, 1.0, 0.0)
 	root.add_child(drop_body)
+	drop_body.global_position = cage_global_pos + Vector3(0.0, 1.0, 0.0)
 
 	# Step physics for 30 frames (0.5s)
 	for i in range(30):

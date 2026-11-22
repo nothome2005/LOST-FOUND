@@ -1,0 +1,138 @@
+{
+  "connections": [
+    {
+      "from": "comp",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    },
+    {
+      "from": "comp",
+      "from_port": 1,
+      "to": "Material",
+      "to_port": 1
+    },
+    {
+      "from": "comp",
+      "from_port": 2,
+      "to": "Material",
+      "to_port": 2
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "norm",
+      "to_port": 0
+    },
+    {
+      "from": "norm",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    },
+    {
+      "from": "comp",
+      "from_port": 4,
+      "to": "Material",
+      "to_port": 5
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "Material",
+      "to_port": 6
+    }
+  ],
+  "label": "Graph",
+  "name": "archive_hazard_stripes",
+  "node_position": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "parameters": {},
+  "type": "graph",
+  "nodes": [
+    {
+      "name": "comp",
+      "node_position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "parameters": {},
+      "seed_int": 42,
+      "shader_model": {
+        "code": "\n        // 1. 45-degree diagonal alternating stripes\n        float stripe_coord = (uv.x + uv.y) * 12.0;\n        float stripe_raw = sin(stripe_coord * 3.14159265);\n        float stripe = smoothstep(-0.04, 0.04, stripe_raw);\n\n        // 2. Chipped paint and scratches down to bare steel\n        float chip_noise = arch_fbm(uv * 16.0);\n        float chip_detail = arch_fbm(uv * 64.0);\n        float chip_mask = smoothstep(0.68, 0.75, chip_noise * 0.7 + chip_detail * 0.3);\n\n        float gouge = smoothstep(0.93, 0.99, arch_hash(floor(uv * 48.0) + vec2(uv.y * 2.0, 0.0)));\n        chip_mask = clamp(chip_mask + gouge * 0.8, 0.0, 1.0);\n\n        // 3. Dirt and wear\n        float grime = arch_fbm(uv * 8.0);\n        float dirt = smoothstep(0.4, 0.8, grime) * 0.4;\n\n        // 4. Color composition\n        vec3 yellow_enamel = vec3(0.92, 0.68, 0.08);\n        vec3 black_enamel = vec3(0.08, 0.08, 0.09);\n        vec3 steel_exposed = vec3(0.38, 0.40, 0.42);\n        vec3 primer = vec3(0.25, 0.14, 0.10);\n\n        vec3 stripe_color = mix(black_enamel, yellow_enamel, stripe);\n        stripe_color *= (1.0 - dirt * 0.5);\n\n        float primer_mask = smoothstep(0.64, 0.69, chip_noise * 0.7 + chip_detail * 0.3) * (1.0 - chip_mask);\n        vec3 albedo = mix(stripe_color, primer, primer_mask * 0.9);\n        albedo = mix(albedo, steel_exposed, chip_mask);\n\n        // 5. PBR\n        float metallic = mix(0.03, 0.92, chip_mask);\n        float roughness = mix(0.42, 0.30, chip_mask);\n        roughness = mix(roughness, 0.78, dirt + primer_mask * 0.5);\n\n        float h = (1.0 - chip_mask) * 0.08 + (stripe * 0.015) - gouge * 0.06;\n        float ao = clamp(1.0 - chip_mask * 0.2 - dirt * 0.15, 0.4, 1.0);\n    ",
+        "global": "\nfloat arch_hash(vec2 p) {\n    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);\n}\nfloat arch_noise(vec2 p) {\n    vec2 i = floor(p);\n    vec2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    float a = arch_hash(i);\n    float b = arch_hash(i + vec2(1.0, 0.0));\n    float c = arch_hash(i + vec2(0.0, 1.0));\n    float d = arch_hash(i + vec2(1.0, 1.0));\n    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat arch_fbm(vec2 p) {\n    float v = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 4; i++) {\n        v += a * arch_noise(p);\n        p *= 2.0;\n        a *= 0.5;\n    }\n    return v;\n}\n",
+        "inputs": [],
+        "instance": "",
+        "name": "archive_hazard_stripes",
+        "outputs": [
+          {
+            "rgb": "albedo",
+            "type": "rgb"
+          },
+          {
+            "f": "metallic",
+            "type": "f"
+          },
+          {
+            "f": "roughness",
+            "type": "f"
+          },
+          {
+            "f": "h",
+            "type": "f"
+          },
+          {
+            "f": "ao",
+            "type": "f"
+          }
+        ],
+        "parameters": []
+      },
+      "type": "shader"
+    },
+    {
+      "name": "norm",
+      "node_position": {
+        "x": 300.0,
+        "y": 150.0
+      },
+      "parameters": {
+        "buffer": 1,
+        "param2": 0,
+        "size": 10,
+        "strength": 1.0
+      },
+      "seed_int": 0,
+      "type": "normal_map2"
+    },
+    {
+      "name": "Material",
+      "node_position": {
+        "x": 650.0,
+        "y": 0.0
+      },
+      "parameters": {
+        "albedo_color": {
+          "a": 1.0,
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "type": "Color"
+        },
+        "ao": 1.0,
+        "depth_scale": 0.5,
+        "emission_energy": 1.0,
+        "flags_transparent": false,
+        "metallic": 1.0,
+        "normal": 1.0,
+        "roughness": 1.0,
+        "size": 10.0,
+        "sss": 1.0
+      },
+      "seed_int": 0,
+      "type": "material"
+    }
+  ]
+}

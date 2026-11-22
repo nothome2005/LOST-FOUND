@@ -61,9 +61,8 @@ func _run() -> void:
 			var mi: MeshInstance3D = bag.find_child("BaggageTag", true, false) as MeshInstance3D
 			if mi != null:
 				var read_idx = mi.get_instance_shader_parameter("tag_index")
-				var read_vis = mi.get_instance_shader_parameter("tag_visible")
-				if read_idx != bag.tag_index or read_vis != 1.0:
-					printerr("FAIL: Shader params mismatch on %s (idx=%s, vis=%s)" % [scn_path, read_idx, read_vis])
+				if read_idx != bag.tag_index or not mi.visible:
+					printerr("FAIL: Wrong visible tag variant on %s (idx=%s)" % [scn_path, read_idx])
 					failures += 1
 			else:
 				printerr("FAIL: BaggageTag mesh not found on %s" % scn_path)
@@ -91,62 +90,51 @@ func _run() -> void:
 		print("PASS: Mystery bag rate (without tag) within realistic target 30-50% (got " + str(no_tag_count) + "%)!")
 
 	# --- PART 3: Workbench Live Transfer Verification ---
-	var metal_pile_scn: PackedScene = load("res://scenes/items/metal_case_pile.tscn") as PackedScene
-	var metal_pile: PileBag = metal_pile_scn.instantiate() as PileBag
-	root.add_child(metal_pile)
-
-	# Test 3A: Tagged bag transfer (VIP tag index = 1, mount = 0)
-	metal_pile.set_tag(1, 0)
-	var live_vip: RigidBody3D = metal_pile.prepare_live()
-	if live_vip == null:
-		printerr("FAIL: prepare_live() failed for VIP case")
-		failures += 1
-	else:
-		if not ("has_tag" in live_vip and live_vip.has_tag):
-			printerr("FAIL: live_vip has_tag is not true")
-			failures += 1
-		if not ("tag_index" in live_vip and live_vip.tag_index == 1):
-			printerr("FAIL: live_vip tag_index != 1 (got %s)" % str(live_vip.get("tag_index")))
-			failures += 1
-		else:
-			print("PASS: Live suitcase received VIP tag (index 1)")
-
-		var dyn_tag: MeshInstance3D = live_vip.find_child("DynamicTag", true, false) as MeshInstance3D
-		if dyn_tag != null:
-			var read_idx = dyn_tag.get_instance_shader_parameter("tag_index")
-			var read_vis = dyn_tag.get_instance_shader_parameter("tag_visible")
-			if read_idx != 1 or read_vis != 1.0:
-				printerr("FAIL: live dynamic tag params mismatch (idx=%s, vis=%s)" % [read_idx, read_vis])
+	for scn_path: String in bag_scenes:
+		var scene: PackedScene = load(scn_path) as PackedScene
+		for mount: int in range(2):
+			var bag: PileBag = scene.instantiate() as PileBag
+			bag.freeze = true
+			root.add_child(bag)
+			bag.set_tag(1, mount)
+			var expected: Transform3D = bag.global_transform.affine_inverse() * bag.tag_mesh.global_transform
+			var live: RigidBody3D = bag.prepare_live()
+			var context: String = "%s mount %d" % [scn_path, mount]
+			var visible_tags: Array[MeshInstance3D] = _get_visible_tags(live)
+			if visible_tags.size() != 1:
+				printerr("FAIL: %s should show exactly one tag on the workbench" % context)
 				failures += 1
 			else:
-				print("PASS: Live dynamic tag rendered VIP params (idx=1, vis=1.0)")
-		live_vip.queue_free()
+				var live_tag: MeshInstance3D = visible_tags[0]
+				var actual: Transform3D = live.global_transform.affine_inverse() * live_tag.global_transform
+				if not actual.is_equal_approx(expected):
+					printerr("FAIL: %s changes pose on transfer" % context)
+					failures += 1
+				if live_tag.get_instance_shader_parameter("tag_index") != 1:
+					printerr("FAIL: %s changes variant on transfer" % context)
+					failures += 1
 
-	# Test 3B: Untagged (Mystery) bag transfer
-	var metal_pile_mystery: PileBag = metal_pile_scn.instantiate() as PileBag
-	root.add_child(metal_pile_mystery)
-	metal_pile_mystery.set_tag(-1) # Hide tag
-	var live_mystery: RigidBody3D = metal_pile_mystery.prepare_live()
-	if live_mystery == null:
-		printerr("FAIL: prepare_live() failed for mystery case")
-		failures += 1
-	else:
-		if "has_tag" in live_mystery and live_mystery.has_tag:
-			printerr("FAIL: live_mystery has_tag is true (expected false)")
+				var opening: BaggageOpening = live.get("opening") as BaggageOpening
+				var closed_pose: Transform3D = live_tag.global_transform
+				var clip: Animation = opening.lid_animation.get_animation(&"Open")
+				opening.lid_animation.seek(clip.length * 0.5, true)
+				var moved: bool = not live_tag.global_transform.is_equal_approx(closed_pose)
+				if moved != (mount == 0):
+					printerr("FAIL: %s follows the wrong part when the lid opens" % context)
+					failures += 1
+			live.queue_free()
+			bag.queue_free()
+
+		var mystery: PileBag = scene.instantiate() as PileBag
+		mystery.freeze = true
+		root.add_child(mystery)
+		mystery.set_tag(-1)
+		var untagged_live: RigidBody3D = mystery.prepare_live()
+		if not _get_visible_tags(untagged_live).is_empty():
+			printerr("FAIL: %s shows a tag after transferring an untagged bag" % scn_path)
 			failures += 1
-		else:
-			print("PASS: Live suitcase correctly received has_tag = false (Mystery bag)")
-
-		var dyn_tag: MeshInstance3D = live_mystery.find_child("DynamicTag", true, false) as MeshInstance3D
-		if dyn_tag != null and dyn_tag.visible:
-			printerr("FAIL: DynamicTag is visible on mystery live suitcase")
-			failures += 1
-		else:
-			print("PASS: DynamicTag hidden on mystery live suitcase")
-		live_mystery.queue_free()
-
-	metal_pile.queue_free()
-	metal_pile_mystery.queue_free()
+		untagged_live.queue_free()
+		mystery.queue_free()
 
 	print("\n==================================================")
 	if failures == 0:
@@ -155,3 +143,12 @@ func _run() -> void:
 		printerr("FAILED WITH %d ERRORS!" % failures)
 	print("==================================================")
 	quit(0 if failures == 0 else 1)
+
+
+func _get_visible_tags(bag: RigidBody3D) -> Array[MeshInstance3D]:
+	var tags: Array[MeshInstance3D] = []
+	for node: Node in bag.find_children("*Tag*", "MeshInstance3D", true, false):
+		var tag: MeshInstance3D = node as MeshInstance3D
+		if tag.is_visible_in_tree():
+			tags.append(tag)
+	return tags

@@ -212,6 +212,14 @@ def _merge_export_meshes(scene):
             combined.data.materials.append(mat)
         for polygon, index in zip(combined.data.polygons, face_materials):
             polygon.material_index = index
+        if not combined.data.uv_layers:
+            bpy.context.view_layer.objects.active = combined
+            combined.select_set(True)
+            bpy.ops.object.mode_set(mode='EDIT')
+            bpy.ops.mesh.select_all(action='SELECT')
+            bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=0.02)
+            bpy.ops.object.mode_set(mode='OBJECT')
+            combined.select_set(False)
 
 
 def build_asset(source, builder, *, animation_mode="ACTIONS"):

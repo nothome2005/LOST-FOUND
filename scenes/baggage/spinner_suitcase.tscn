@@ -6,16 +6,19 @@
 [ext_resource type="Curve3D" uid="uid://cswr3uf7c38r3" path="res://resources/baggage/spinner_suitcase_zipper.tres" id="4_zipper_path"]
 [ext_resource type="Material" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
 [ext_resource type="AudioStream" path="res://resources/audio/bag_opens.tres" id="6_opens"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.104, 0.115, 0.4)
 
-[node name="SpinnerSuitcase" type="Node3D" unique_id=462368805 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
+[node name="SpinnerSuitcase" type="Node3D" unique_id=462368805 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio", "lid_tag", "handle_tag")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/SpinnerSuitcase/Lid/LidGrip")
 locks = [NodePath("Model/SpinnerSuitcase/LockMount/ZipperPull")]
 open_audio = NodePath("OpenAudio")
+lid_tag = NodePath("Model/SpinnerSuitcase/Lid/DynamicTag")
+handle_tag = NodePath("Model/SpinnerSuitcase/Handle/DynamicTagHandle")
 
 [node name="Model" parent="." unique_id=275494095 instance=ExtResource("1_model")]
 
@@ -46,6 +49,19 @@ material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, -0.0105, 0)
+
+[node name="BaggageTag" parent="Model/SpinnerSuitcase/Lid/LidFrame" index="0"]
+visible = false
+
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/SpinnerSuitcase/Lid" parent_id_path=PackedInt32Array(275494095, 1421932724) index="2"]
+transform = Transform3D(0.49, 0, 0, 0, 0.49, 0, 0, 0, 0.49, 0.118, 0.09, -0.19)
+visible = false
+mesh = ExtResource("6_tag_mesh")
+
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/SpinnerSuitcase/Handle" index="1"]
+transform = Transform3D(-0.5, 0, 0, 0, 0.075, -0.494343, 0, -0.494343, -0.075, -0.045, 0.005857, -0.061)
+visible = false
+mesh = ExtResource("6_tag_mesh")
 
 [node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1966599843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

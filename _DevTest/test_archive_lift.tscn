@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_DevTest/test_archive_lift.gd" id="1_test"]
+[ext_resource type="PackedScene" uid="uid://cx6g0f3q2y8kp" path="res://scenes/world/archive_lift_system.tscn" id="2_lift"]
+[ext_resource type="PackedScene" uid="uid://cih8g2t8k7w3a" path="res://scenes/world/red_button.tscn" id="3_button"]
+
+[sub_resource type="Environment" id="Environment_test"]
+background_mode = 1
+background_color = Color(0.12, 0.14, 0.17, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.65, 0.67, 0.72, 1)
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor_side"]
+size = Vector3(2.5, 0.1, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.35, 0.36, 0.38, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor_side"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(2.5, 0.1, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor_end"]
+size = Vector3(3.5, 0.1, 2.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor_end"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(3.5, 0.1, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(0.2, 3, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.28, 0.3, 0.33, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(0.2, 3, 1.6)
+
+[node name="TestArchiveLift" type="Node3D" node_paths=PackedStringArray("lift_system", "red_button", "test_camera")]
+script = ExtResource("1_test")
+lift_system = NodePath("ArchiveLiftSystem")
+red_button = NodePath("RedButton")
+test_camera = NodePath("Camera3D")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_test")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 4, 6, 4)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.6
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.766044, -0.321394, 0.55667, 0, 0.866025, 0.5, -0.642788, -0.383022, 0.663414, -3.2, 3.4, 3.6)
+fov = 62.0
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="FloorWest" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.71, -0.05, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorWest"]
+shape = SubResource("BoxShape3D_floor_side")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorWest"]
+mesh = SubResource("BoxMesh_floor_side")
+
+[node name="FloorEast" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.71, -0.05, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorEast"]
+shape = SubResource("BoxShape3D_floor_side")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorEast"]
+mesh = SubResource("BoxMesh_floor_side")
+
+[node name="FloorNorth" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -3.02)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorNorth"]
+shape = SubResource("BoxShape3D_floor_end")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorNorth"]
+mesh = SubResource("BoxMesh_floor_end")
+
+[node name="FloorSouth" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 2.49)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorSouth"]
+shape = SubResource("BoxShape3D_floor_end")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorSouth"]
+mesh = SubResource("BoxMesh_floor_end")
+
+[node name="ButtonMountWall" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.4, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/ButtonMountWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/ButtonMountWall"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="ArchiveLiftSystem" parent="." node_paths=PackedStringArray("trigger_button") instance=ExtResource("2_lift")]
+trigger_button = NodePath("../RedButton")
+
+[node name="RedButton" parent="." instance=ExtResource("3_button")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.08, 1.35, 0)

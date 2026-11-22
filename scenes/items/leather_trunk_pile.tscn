@@ -36,15 +36,15 @@ mesh = ExtResource("2_mesh")
 
 [node name="TagMountLid" type="Marker3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(0.95106, 0, -0.30902, 0.02693, 0.99619, 0.08289, 0.30784, -0.08716, 0.94744, -0.16, 0.308, -0.1)
+transform = Transform3D(0.678776, 0, 0.040776, 0, 0.68, 0, -0.040776, 0, 0.678776, -0.105, 0.283, -0.14)
 
 [node name="TagMountHandle" type="Marker3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(-0.98481, 0.04786, -0.16692, 0.17365, 0.27145, -0.94666, 0, -0.96126, -0.27564, -0.08, 0.18, -0.265)
+transform = Transform3D(-0.6, 0, 0, 0, 0.09, -0.593212, 0, -0.593212, -0.09, -0.045, 0.164568, -0.276)
 
 [node name="BaggageTag" type="MeshInstance3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(0.95106, 0, -0.30902, 0.02693, 0.99619, 0.08289, 0.30784, -0.08716, 0.94744, -0.16, 0.308, -0.1)
+transform = Transform3D(0.678776, 0, 0.040776, 0, 0.68, 0, -0.040776, 0, 0.678776, -0.105, 0.283, -0.14)
 mesh = ExtResource("8_tag_mesh")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1845809180]

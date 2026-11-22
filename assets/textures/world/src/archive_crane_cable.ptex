@@ -1,0 +1,138 @@
+{
+  "connections": [
+    {
+      "from": "comp",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    },
+    {
+      "from": "comp",
+      "from_port": 1,
+      "to": "Material",
+      "to_port": 1
+    },
+    {
+      "from": "comp",
+      "from_port": 2,
+      "to": "Material",
+      "to_port": 2
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "norm",
+      "to_port": 0
+    },
+    {
+      "from": "norm",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    },
+    {
+      "from": "comp",
+      "from_port": 4,
+      "to": "Material",
+      "to_port": 5
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "Material",
+      "to_port": 6
+    }
+  ],
+  "label": "Graph",
+  "name": "archive_crane_cable",
+  "node_position": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "parameters": {},
+  "type": "graph",
+  "nodes": [
+    {
+      "name": "comp",
+      "node_position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "parameters": {},
+      "seed_int": 42,
+      "shader_model": {
+        "code": "\n        // 1. Twisted wire rope strands\n        float strand_freq = 16.0;\n        float helix = uv.y + uv.x * 0.375;\n        float strand_coord = fract(helix * strand_freq) - 0.5;\n        float strand_profile = sqrt(max(0.0, 0.25 - strand_coord * strand_coord)) * 2.0;\n\n        float wire_fiber = sin((uv.x * 128.0 + helix * 64.0) * 3.14159) * 0.5 + 0.5;\n        float crevice = smoothstep(0.35, 0.5, abs(strand_coord));\n        float grease = smoothstep(0.2, 0.6, arch_fbm(uv * 8.0) * 0.6 + crevice * 0.6);\n\n        // Color\n        vec3 steel_wire = vec3(0.45, 0.47, 0.50);\n        vec3 steel_highlight = vec3(0.60, 0.63, 0.67);\n        vec3 cable_grease = vec3(0.07, 0.06, 0.05);\n\n        vec3 albedo = mix(steel_wire, steel_highlight, wire_fiber * 0.4 * (1.0 - crevice));\n        albedo = mix(albedo, cable_grease, grease * 0.85);\n\n        // PBR\n        float metallic = mix(0.96, 0.35, grease * 0.9);\n        float roughness = mix(0.30, 0.55, wire_fiber * 0.2);\n        roughness = mix(roughness, 0.18, grease * 0.7);\n\n        float h = strand_profile * 0.35 + wire_fiber * 0.03 - crevice * 0.15;\n        float ao = clamp(1.0 - crevice * 0.65 - grease * 0.2, 0.25, 1.0);\n    ",
+        "global": "\nfloat arch_hash(vec2 p) {\n    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);\n}\nfloat arch_noise(vec2 p) {\n    vec2 i = floor(p);\n    vec2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    float a = arch_hash(i);\n    float b = arch_hash(i + vec2(1.0, 0.0));\n    float c = arch_hash(i + vec2(0.0, 1.0));\n    float d = arch_hash(i + vec2(1.0, 1.0));\n    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat arch_fbm(vec2 p) {\n    float v = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 4; i++) {\n        v += a * arch_noise(p);\n        p *= 2.0;\n        a *= 0.5;\n    }\n    return v;\n}\n",
+        "inputs": [],
+        "instance": "",
+        "name": "archive_crane_cable",
+        "outputs": [
+          {
+            "rgb": "albedo",
+            "type": "rgb"
+          },
+          {
+            "f": "metallic",
+            "type": "f"
+          },
+          {
+            "f": "roughness",
+            "type": "f"
+          },
+          {
+            "f": "h",
+            "type": "f"
+          },
+          {
+            "f": "ao",
+            "type": "f"
+          }
+        ],
+        "parameters": []
+      },
+      "type": "shader"
+    },
+    {
+      "name": "norm",
+      "node_position": {
+        "x": 300.0,
+        "y": 150.0
+      },
+      "parameters": {
+        "buffer": 1,
+        "param2": 0,
+        "size": 10,
+        "strength": 1.0
+      },
+      "seed_int": 0,
+      "type": "normal_map2"
+    },
+    {
+      "name": "Material",
+      "node_position": {
+        "x": 650.0,
+        "y": 0.0
+      },
+      "parameters": {
+        "albedo_color": {
+          "a": 1.0,
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "type": "Color"
+        },
+        "ao": 1.0,
+        "depth_scale": 0.5,
+        "emission_energy": 1.0,
+        "flags_transparent": false,
+        "metallic": 1.0,
+        "normal": 1.0,
+        "roughness": 1.0,
+        "size": 10.0,
+        "sss": 1.0
+      },
+      "seed_int": 0,
+      "type": "material"
+    }
+  ]
+}

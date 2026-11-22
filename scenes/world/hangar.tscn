@@ -52,12 +52,32 @@
 [ext_resource type="PackedScene" uid="uid://dyux1ccgt15dd" path="res://assets/3d/environment/wall_speaker/wall_speaker.glb" id="50_speaker"]
 [ext_resource type="PackedScene" uid="uid://pg3foqh5fxub" path="res://assets/3d/environment/security_camera/security_camera.glb" id="51_camera"]
 [ext_resource type="PackedScene" uid="uid://dq0w4m8x2v7te" path="res://scenes/world/hangar_door.tscn" id="52_door"]
+[ext_resource type="Material" uid="uid://vb5k0dbeftnp" path="res://resources/materials/world/hangar_concrete.tres" id="53_concrete"]
+[ext_resource type="PackedScene" uid="uid://cx6g0f3q2y8kp" path="res://scenes/world/archive_lift_system.tscn" id="54_lift"]
+[ext_resource type="PackedScene" uid="uid://cih8g2t8k7w3a" path="res://scenes/world/red_button.tscn" id="55_button"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_interior_zone"]
 size = Vector3(7.8, 4.4, 11.9)
 
-[sub_resource type="BoxShape3D" id="Box_floor"]
-size = Vector3(8, 0.18, 12)
+[sub_resource type="BoxShape3D" id="Box_floor_main"]
+size = Vector3(8, 0.18, 9.23)
+
+[sub_resource type="BoxShape3D" id="Box_floor_east"]
+size = Vector3(5.15, 0.18, 2.77)
+
+[sub_resource type="BoxShape3D" id="Box_floor_west"]
+size = Vector3(0.15, 0.18, 2.77)
+
+[sub_resource type="BoxShape3D" id="Box_floor_rear"]
+size = Vector3(2.7, 0.18, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor_south"]
+material = ExtResource("53_concrete")
+size = Vector3(4, 0.174, 0.98)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor_east"]
+material = ExtResource("53_concrete")
+size = Vector3(1.04, 0.174, 3.02)
 
 [sub_resource type="BoxShape3D" id="Box_side_wall"]
 size = Vector3(0.3, 4.16, 12.2)
@@ -124,18 +144,6 @@ size = Vector3(1.35, 0.807, 0.21)
 
 [sub_resource type="BoxShape3D" id="Box_shelf"]
 size = Vector3(1.42, 1.972, 0.51)
-
-[sub_resource type="BoxShape3D" id="Box_cage_side"]
-size = Vector3(0.06, 2.234, 1.92)
-
-[sub_resource type="BoxShape3D" id="Box_cage_floor"]
-size = Vector3(2.4, 0.12, 1.86)
-
-[sub_resource type="BoxShape3D" id="Box_cage_back"]
-size = Vector3(2.46, 2.2, 0.06)
-
-[sub_resource type="BoxShape3D" id="Box_cage_front"]
-size = Vector3(2.46, 2.2, 0.085)
 
 [sub_resource type="BoxShape3D" id="Box_flight_board"]
 size = Vector3(2.2, 1.106, 0.32)
@@ -227,12 +235,29 @@ shape = SubResource("BoxShape_interior_zone")
 [node name="Floor" type="StaticBody3D" parent="Architecture" unique_id=1713135013]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Architecture/Floor" unique_id=610966596]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 0)
-shape = SubResource("Box_floor")
+[node name="FloorMain" type="CollisionShape3D" parent="Architecture/Floor" unique_id=701782226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 1.385)
+shape = SubResource("Box_floor_main")
 
-[node name="RearLeft" parent="Architecture/Floor" unique_id=992584961 instance=ExtResource("2_floor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+[node name="FloorEast" type="CollisionShape3D" parent="Architecture/Floor" unique_id=1371414453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.425, -0.09, -4.615)
+shape = SubResource("Box_floor_east")
+
+[node name="FloorWest" type="CollisionShape3D" parent="Architecture/Floor" unique_id=571362392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.925, -0.09, -4.615)
+shape = SubResource("Box_floor_west")
+
+[node name="FloorRear" type="CollisionShape3D" parent="Architecture/Floor" unique_id=1485462954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.09, -5.925)
+shape = SubResource("Box_floor_rear")
+
+[node name="RearLeftSouth" type="MeshInstance3D" parent="Architecture/Floor" unique_id=1968332496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.087, -2.49)
+mesh = SubResource("BoxMesh_floor_south")
+
+[node name="RearLeftEast" type="MeshInstance3D" parent="Architecture/Floor" unique_id=1919574177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, -0.087, -4.49)
+mesh = SubResource("BoxMesh_floor_east")
 
 [node name="RearRight" parent="Architecture/Floor" unique_id=1304396932 instance=ExtResource("2_floor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
@@ -576,31 +601,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.414, 1.571, 0.023)
 [node name="MoonLamp" parent="Equipment/DisplayShelf" unique_id=32025771 instance=ExtResource("22_moon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.571, 0.023)
 
-[node name="ArchiveCage" type="StaticBody3D" parent="Equipment" unique_id=845850305]
+[node name="ArchiveLiftSystem" parent="Equipment" unique_id=824977874 node_paths=PackedStringArray("trigger_button") instance=ExtResource("54_lift")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, 0, -4.75)
-collision_mask = 0
+trigger_button = NodePath("../RedButton")
 
-[node name="Model" parent="Equipment/ArchiveCage" unique_id=1541599888 instance=ExtResource("33_cage")]
-
-[node name="FloorCollision" type="CollisionShape3D" parent="Equipment/ArchiveCage" unique_id=1498372615]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-shape = SubResource("Box_cage_floor")
-
-[node name="LeftPanelCollision" type="CollisionShape3D" parent="Equipment/ArchiveCage" unique_id=1179099345]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.117, 0)
-shape = SubResource("Box_cage_side")
-
-[node name="RightPanelCollision" type="CollisionShape3D" parent="Equipment/ArchiveCage" unique_id=747020307]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.117, 0)
-shape = SubResource("Box_cage_side")
-
-[node name="RearPanelCollision" type="CollisionShape3D" parent="Equipment/ArchiveCage" unique_id=234646135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.93)
-shape = SubResource("Box_cage_back")
-
-[node name="ClosedGateCollision" type="CollisionShape3D" parent="Equipment/ArchiveCage" unique_id=1395446908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.96)
-shape = SubResource("Box_cage_front")
+[node name="RedButton" parent="Equipment" unique_id=26551394 instance=ExtResource("55_button")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.72, 1.42, -5.79)
 
 [node name="FlightBoard" type="StaticBody3D" parent="Equipment" unique_id=849798036]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.14, -5.69)
@@ -633,7 +639,7 @@ transform = Transform3D(0, 0, -1.75, 0, 1.75, 0, 1.75, 0, 0, -1.15, 0, -0.9)
 [node name="Model" parent="Equipment/SortingRobot" unique_id=121037261 instance=ExtResource("32_robot")]
 
 [node name="LeftCage" type="Node3D" parent="Equipment" unique_id=837587704]
-transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, -2.9, 0, -2.2)
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, -2.9, 0, 0.1)
 
 [node name="Model" parent="Equipment/LeftCage" unique_id=266403108 instance=ExtResource("33_cage")]
 
