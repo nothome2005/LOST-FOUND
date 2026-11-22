@@ -1,5 +1,8 @@
 extends RayCast3D
 
+const FindItem = preload("res://scenes/items/find_item.gd")
+const BaggageCompartment = preload("res://scripts/baggage/baggage_compartment.gd")
+
 signal context_changed(item_name: String, action: String, carrying: bool)
 ## A pile bag left its parent slot; emitted before the carry reparent.
 signal item_picked_up(item: RigidBody3D)
@@ -30,6 +33,10 @@ signal inspection_cursor_changed(cursor: StringName)
 const CARRY_INSPECT_TARGET: Vector3 = Vector3(0.0, -0.18, -0.50)
 const CARRY_REST_TARGET: Vector3 = Vector3(0.0, -0.22, -0.85)
 const CARRY_FAR_TARGET: Vector3 = Vector3(0.0, -0.24, -1.25)
+
+const FIND_REST_TARGET: Vector3 = Vector3(0.12, -0.16, -0.48)
+const FIND_INSPECT_TARGET: Vector3 = Vector3(0.0, -0.12, -0.32)
+const FIND_FAR_TARGET: Vector3 = Vector3(0.16, -0.20, -0.65)
 
 var carry_zoom_target: float = 0.0
 var _carry_zoom_current: float = 0.0
@@ -74,6 +81,8 @@ var _pressed_lock_cursor: StringName
 var _grabbed_lock: BaggageLock
 ## The lid held until the player releases the mouse button.
 var _grabbed_lid: BaggageOpening
+## The findable item being dragged across the workbench in inspection mode.
+var _grabbed_find_item: FindItem
 ## Camera used to display the current pull direction.
 var _drag_view: Camera3D
 ## The docked case that can be manipulated with the free cursor.
@@ -183,6 +192,8 @@ func aim_inspection_pointer(pointer: Vector2, camera: Camera3D) -> void:
 	lock_ray.target_position = lock_ray.to_local(lock_ray.global_position + direction * _lock_ray_target.length())
 	force_raycast_update()
 	lock_ray.force_raycast_update()
+	if is_instance_valid(_grabbed_find_item):
+		_drag_held_find_item(pointer, camera)
 	_update_context()
 
 
@@ -204,11 +215,18 @@ func interact() -> void:
 	if held_item != null:
 		if _can_place:
 			var item: RigidBody3D = held_item
-			if _workbench != null:
-				if not _workbench.place_item(item):
-					return
-			else:
-				item.place(_placement)
+			var placed_in_bag: bool = false
+			if item is FindItem:
+				var comp: BaggageCompartment = _find_compartment_at(get_collision_point())
+				if comp != null:
+					comp.put_item_inside(item as FindItem)
+					placed_in_bag = true
+			if not placed_in_bag:
+				if _workbench != null and not (item is FindItem):
+					if not _workbench.place_item(item):
+						return
+				else:
+					item.place(_placement)
 			held_item = null
 			carry_clearance.remove_exception(item)
 			carry_zoom_target = 0.0
@@ -230,19 +248,29 @@ func interact() -> void:
 				pickup_item.queue_free()
 				pickup_item = live
 				_target = live
-		held_item = pickup_item
-		carry_clearance.add_exception(held_item)
-		item_picked_up.emit(held_item)
-		held_item.pick_up(carry_anchor)
-		carry_zoom_target = 0.0
-		_carry_zoom_current = 0.0
-		_carry_rot_velocity = Vector2.ZERO
-		_is_dragging_held_item = false
-		_sway_offset = Vector2.ZERO
-		_bob_offset = Vector3.ZERO
-		_play_handling_sound(-14.0)
+		pick_up_direct(pickup_item)
+	elif _aimed_find_item() != null and _aimed_find_item().can_pick_up():
+		pick_up_direct(_aimed_find_item())
 	elif _door != null:
 		_door.call("toggle_door")
+	_update_context()
+
+
+## Directly picks up an item into the player's carry anchor.
+func pick_up_direct(pickup_item: RigidBody3D) -> void:
+	if pickup_item == null or not pickup_item.can_pick_up():
+		return
+	held_item = pickup_item
+	carry_clearance.add_exception(held_item)
+	item_picked_up.emit(held_item)
+	held_item.pick_up(carry_anchor)
+	carry_zoom_target = 0.0
+	_carry_zoom_current = 0.0
+	_carry_rot_velocity = Vector2.ZERO
+	_is_dragging_held_item = false
+	_sway_offset = Vector2.ZERO
+	_bob_offset = Vector3.ZERO
+	_play_handling_sound(-14.0)
 	_update_context()
 
 
@@ -291,24 +319,30 @@ func operate_baggage() -> void:
 	lock_ray.force_raycast_update()
 	_update_context()
 	var area: Area3D = _aimed_baggage_area()
-	if area == null:
+	if area != null:
+		var lock: BaggageLock = area.owner as BaggageLock
+		var opening: BaggageOpening = area.owner as BaggageOpening
+		if lock != null:
+			if lock.begin_drag(area):
+				_grabbed_lock = lock
+			else:
+				lock.operate(area)
+				if is_instance_valid(_inspection_item):
+					_pressed_lock_cursor = &"latch_held" if lock.dials.is_empty() else &"dial_held"
+		elif opening != null and opening.begin_lid_drag(area, lock_ray.get_collision_point()):
+			_grabbed_lid = opening
+		_update_context()
 		return
-	var lock: BaggageLock = area.owner as BaggageLock
-	var opening: BaggageOpening = area.owner as BaggageOpening
-	if lock != null:
-		if lock.begin_drag(area):
-			_grabbed_lock = lock
-		else:
-			lock.operate(area)
-			if is_instance_valid(_inspection_item):
-				_pressed_lock_cursor = &"latch_held" if lock.dials.is_empty() else &"dial_held"
-	elif opening != null and opening.begin_lid_drag(area, lock_ray.get_collision_point()):
-		_grabbed_lid = opening
-	_update_context()
+	
+	var find_item: FindItem = _aimed_find_item()
+	if find_item != null:
+		_grabbed_find_item = find_item
+		find_item.play_pickup()
+		_update_context()
 
-## Keeps the player in reach while holding a mechanism.
+## Keeps the player in reach while holding a mechanism or an item.
 func is_dragging() -> bool:
-	return is_instance_valid(_grabbed_lock) or is_instance_valid(_grabbed_lid)
+	return is_instance_valid(_grabbed_lock) or is_instance_valid(_grabbed_lid) or is_instance_valid(_grabbed_find_item)
 
 ## Holds the view steady while the player traces a zipper seam.
 func is_dragging_zipper() -> bool:
@@ -335,11 +369,78 @@ func release_baggage() -> void:
 		_grabbed_lock.end_drag()
 	if is_instance_valid(_grabbed_lid):
 		_grabbed_lid.end_lid_drag()
+	if is_instance_valid(_grabbed_find_item):
+		_release_grabbed_find_item()
 	_grabbed_lock = null
 	_grabbed_lid = null
+	_grabbed_find_item = null
 	_drag_view = null
 	_pressed_lock_cursor = &""
 	_update_context()
+
+
+func _release_grabbed_find_item() -> void:
+	var item: FindItem = _grabbed_find_item
+	if not is_instance_valid(item):
+		return
+	var suitcase: RigidBody3D = _inspection_item
+	if is_instance_valid(suitcase) and suitcase.has_method("is_point_inside_compartment") \
+			and suitcase.call("is_point_inside_compartment", item.global_position):
+		var comp: BaggageCompartment = suitcase.call("get_compartment") as BaggageCompartment
+		if comp != null:
+			comp.put_item_inside(item)
+			return
+	if is_instance_valid(suitcase):
+		var comp: BaggageCompartment = suitcase.call("get_compartment") as BaggageCompartment
+		if comp != null:
+			var world_parent: Node = suitcase.get_parent()
+			var table_y: float = suitcase.global_position.y + 0.015
+			var place_transform: Transform3D = item.global_transform
+			place_transform.origin.y = maxf(place_transform.origin.y - 0.03, table_y)
+			comp.put_item_outside(item, world_parent, place_transform)
+			return
+	item.play_drop()
+
+
+func _drag_held_find_item(pointer: Vector2, camera: Camera3D) -> void:
+	var ray_origin: Vector3 = camera.project_ray_origin(pointer)
+	var ray_dir: Vector3 = camera.project_ray_normal(pointer)
+	var plane_y: float = _inspection_item.global_position.y + 0.04 if is_instance_valid(_inspection_item) else global_position.y
+	var table_plane: Plane = Plane(Vector3.UP, plane_y)
+	var intersection: Variant = table_plane.intersects_ray(ray_origin, ray_dir)
+	if intersection != null:
+		_grabbed_find_item.global_position = (intersection as Vector3) + Vector3.UP * 0.02
+
+
+func _aimed_find_item() -> FindItem:
+	var area: Area3D = lock_ray.get_collider() as Area3D
+	if area != null:
+		var node: Node = area
+		while node != null:
+			if node is FindItem:
+				return node as FindItem
+			node = node.get_parent()
+	var body: Object = get_collider()
+	if body != null:
+		var node: Node = body as Node
+		while node != null:
+			if node is FindItem:
+				return node as FindItem
+			node = node.get_parent()
+	return null
+
+func get_aimed_find_item() -> FindItem:
+	return _aimed_find_item()
+
+func _find_compartment_at(point: Vector3) -> BaggageCompartment:
+	if _target != null and _target.has_method("is_point_inside_compartment"):
+		if _target.call("is_point_inside_compartment", point):
+			return _target.call("get_compartment") as BaggageCompartment
+	for node: Node in get_tree().get_nodes_in_group("luggage"):
+		if node.has_method("is_point_inside_compartment"):
+			if node.call("is_point_inside_compartment", point):
+				return node.call("get_compartment") as BaggageCompartment
+	return null
 
 func _aimed_baggage_area() -> Area3D:
 	var area: Area3D = lock_ray.get_collider() as Area3D
@@ -361,7 +462,11 @@ func _aimed_baggage_area() -> Area3D:
 ## Frozen pile luggage is aim-only until taken, so it cannot support a placed bag.
 func _is_frozen_luggage(body: Object) -> bool:
 	var rigid: RigidBody3D = body as RigidBody3D
-	return rigid != null and rigid.freeze
+	if rigid == null or not rigid.freeze:
+		return false
+	if is_instance_valid(rigid.get("inspection_view")):
+		return false
+	return true
 
 
 func _update_context() -> void:
@@ -371,33 +476,58 @@ func _update_context() -> void:
 	var action: String = ""
 	var inspecting: bool = is_instance_valid(_inspection_item)
 	var cursor: StringName = &"pointer"
+	var aimed_find: FindItem = _aimed_find_item() if held_item == null else null
 	_workbench = null
 	_door = null
 	if held_item != null:
 		_update_carry_position()
 		item_name = held_item.display_name
 		_can_place = false
-		if is_colliding() and get_collision_normal().dot(Vector3.UP) > 0.7 \
-				and not _is_frozen_luggage(collider):
-			if collider is StaticBody3D and collider.has_method("can_accept"):
-				_workbench = collider as StaticBody3D
-				_can_place = _workbench.can_accept(held_item)
-			else:
-				var yaw: float = carry_anchor.global_rotation.y
-				_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
-				_can_place = held_item.can_place(_placement)
+		if is_colliding() and not _is_frozen_luggage(collider):
+			if held_item is FindItem:
+				var comp: BaggageCompartment = _find_compartment_at(get_collision_point())
+				if comp != null:
+					_can_place = true
+					action = "E  ·  Положить в багаж"
+				elif get_collision_normal().dot(Vector3.UP) > 0.7:
+					var find_item: FindItem = held_item as FindItem
+					var bottom_y: float = 0.02
+					if find_item.item_data != null:
+						bottom_y = find_item.item_data.collision_size.y * 0.5 - find_item.item_data.collision_center.y
+					var yaw: float = carry_anchor.global_rotation.y
+					_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * maxf(0.005, bottom_y))
+					_can_place = true
+					action = "E  ·  Положить"
+			elif get_collision_normal().dot(Vector3.UP) > 0.7:
+				if collider is StaticBody3D and collider.has_method("can_accept"):
+					_workbench = collider as StaticBody3D
+					_can_place = _workbench.can_accept(held_item)
+				else:
+					var yaw: float = carry_anchor.global_rotation.y
+					_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
+					_can_place = held_item.can_place(_placement)
 		var throw_hint: String = "\nПКМ  ·  Бросить"
 		var inspect_hint: String = "\nЗажать ЛКМ  ·  Вращать   Колёсико  ·  Приблизить   2×ЛКМ  ·  Сброс"
-		if _workbench != null:
-			action = ("E  ·  Поставить на верстак" if _can_place else "Верстак занят") + throw_hint + inspect_hint
+		if held_item is FindItem:
+			if not _can_place:
+				action = "Наведите на стол, багаж или пол" + throw_hint + inspect_hint
+			else:
+				action += throw_hint + inspect_hint
 		else:
-			action = ("E  ·  Поставить" if _can_place else "Наведите на свободное место на полу или столе") + throw_hint + inspect_hint
+			if _workbench != null:
+				action = ("E  ·  Поставить на верстак" if _can_place else "Верстак занят") + throw_hint + inspect_hint
+			else:
+				action = ("E  ·  Поставить" if _can_place else "Наведите на свободное место на полу или столе") + throw_hint + inspect_hint
 	elif is_instance_valid(_grabbed_lock):
 		item_name = _grabbed_lock.display_name
 		action = _grabbed_lock.get_drag_prompt(_drag_view)
 		cursor = &"zipper_held"
 	elif is_instance_valid(_grabbed_lid):
 		item_name = "Держите крышку"
+		cursor = &"lid_held"
+	elif is_instance_valid(_grabbed_find_item):
+		item_name = _grabbed_find_item.display_name
+		action = "Перемещайте мышь  ·  Отпустите ЛКМ, чтобы положить"
 		cursor = &"lid_held"
 	else:
 		var area: Area3D = _aimed_baggage_area()
@@ -414,6 +544,10 @@ func _update_context() -> void:
 			item_name = "Крышка"
 			action = opening.get_grip_prompt()
 			cursor = &"lid"
+		elif inspecting and aimed_find != null:
+			item_name = aimed_find.display_name
+			action = "Зажать ЛКМ  ·  Переместить    E  ·  Взять"
+			cursor = &"lid"
 		elif inspecting:
 			item_name = _inspection_item.display_name
 			action = _inspection_item.get_opening_prompt()
@@ -426,6 +560,9 @@ func _update_context() -> void:
 			elif _target != null:
 				item_name = _target.display_name
 				action = _target.get_opening_prompt()
+			elif aimed_find != null:
+				item_name = aimed_find.display_name
+				action = "E  ·  Взять"
 			else:
 				_door = _aimed_door(collider)
 				if _door != null:
@@ -445,9 +582,12 @@ func _update_context() -> void:
 		_last_context = context
 		context_changed.emit(item_name, action, held_item != null)
 	var focus_target: RigidBody3D = null
-	if not inspecting and held_item == null and _target != null:
-		if not is_instance_valid(_target.get("inspection_view")):
-			focus_target = _target
+	if not inspecting and held_item == null:
+		if _target != null:
+			if not is_instance_valid(_target.get("inspection_view")):
+				focus_target = _target
+		elif aimed_find != null:
+			focus_target = aimed_find
 	if not is_instance_valid(_last_focus):
 		_last_focus = null
 	if focus_target != _last_focus:
@@ -470,11 +610,15 @@ func constrain_carry_velocity(vel: Vector3) -> Vector3:
 
 func _update_carry_position() -> void:
 	carry_clearance.position = _carry_origin
+	var rest_target: Vector3 = FIND_REST_TARGET if (held_item is FindItem) else CARRY_REST_TARGET
+	var inspect_target: Vector3 = FIND_INSPECT_TARGET if (held_item is FindItem) else CARRY_INSPECT_TARGET
+	var far_target: Vector3 = FIND_FAR_TARGET if (held_item is FindItem) else CARRY_FAR_TARGET
+
 	var desired_target: Vector3
 	if _carry_zoom_current >= 0.0:
-		desired_target = CARRY_REST_TARGET.lerp(CARRY_INSPECT_TARGET, _carry_zoom_current)
+		desired_target = rest_target.lerp(inspect_target, _carry_zoom_current)
 	else:
-		desired_target = CARRY_REST_TARGET.lerp(CARRY_FAR_TARGET, -_carry_zoom_current)
+		desired_target = rest_target.lerp(far_target, -_carry_zoom_current)
 	carry_clearance.target_position = Vector3.ZERO
 	var sphere: SphereShape3D = carry_clearance.shape as SphereShape3D
 
@@ -510,7 +654,8 @@ func _min_carry_reach() -> float:
 	var half_depth: float = 0.0
 	if held_item != null and held_item.has_method("get_carry_half_depth"):
 		half_depth = held_item.get_carry_half_depth()
-	return maxf(carry_min_reach, half_depth + carry_face_margin)
+	var min_reach: float = 0.20 if (held_item is FindItem) else carry_min_reach
+	return maxf(min_reach, half_depth + carry_face_margin)
 
 
 func _apply_carry_rotation(relative: Vector2) -> void:

@@ -4,17 +4,20 @@
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/combination_lock.tscn" id="2_lock"]
 [ext_resource type="Script" uid="uid://de5hi0w8sj72i" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
 [ext_resource type="AudioStream" path="res://resources/audio/bag_opens.tres" id="4_opens"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.36, 0.108, 0.11)
 
-[node name="LeatherTrunk" type="Node3D" unique_id=1882954804 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio")]
+[node name="LeatherTrunk" type="Node3D" unique_id=1882954804 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio", "lid_tag", "handle_tag")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/LeatherTrunk/Lid/LidGrip")
 locks = [NodePath("Model/LeatherTrunk/LockMount/CombinationLock")]
 lid_pop_progress = 0.1
 open_audio = NodePath("OpenAudio")
+lid_tag = NodePath("Model/LeatherTrunk/Lid/DynamicTag")
+handle_tag = NodePath("Model/LeatherTrunk/Handle/DynamicTagHandle")
 
 [node name="Model" parent="." unique_id=16716928 instance=ExtResource("1_model")]
 
@@ -29,6 +32,19 @@ monitorable = false
 shape = SubResource("BoxShape3D_lid_grip")
 
 [node name="CombinationLock" parent="Model/LeatherTrunk/LockMount" parent_id_path=PackedInt32Array(16716928, 1528966581) index="0" unique_id=705361377 instance=ExtResource("2_lock")]
+
+[node name="BaggageTag" parent="Model/LeatherTrunk/Lid" index="0"]
+visible = false
+
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/LeatherTrunk/Lid" parent_id_path=PackedInt32Array(16716928, 1254932615) index="4"]
+transform = Transform3D(0.678776, 0, 0.040776, 0, 0.68, 0, -0.040776, 0, 0.678776, -0.105, 0.077, -0.355)
+visible = false
+mesh = ExtResource("6_tag_mesh")
+
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/LeatherTrunk/Handle" index="1"]
+transform = Transform3D(-0.6, 0, 0, 0, 0.09, -0.593212, 0, -0.593212, -0.09, -0.045, 0.004568, -0.061)
+visible = false
+mesh = ExtResource("6_tag_mesh")
 
 [node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1700490671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

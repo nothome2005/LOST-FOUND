@@ -1,6 +1,8 @@
 class_name PileBag
 extends RigidBody3D
 
+const BaggageContentsData = preload("res://scripts/resources/baggage_contents_data.gd")
+
 ## Lightweight closed luggage for the pile. The full scene with the lid, locks
 ## and mechanism audio is created only when the workbench docks the bag.
 
@@ -32,6 +34,8 @@ const PILE_DECOR_LAYER: int = 6
 @export var display_name: String = "Чемодан"
 ## Full scene with the lid, locks and audio, spawned only at the workbench.
 @export var live_scene: PackedScene
+## Persistent contents data preserved when upgraded to live scene.
+@export var contents_data: BaggageContentsData
 
 @export_group("Pile")
 ## Bags within this radius wake up, and frozen pile decor unfreezes, when this bag is lifted.
@@ -125,11 +129,9 @@ func _apply_tag() -> void:
 	if not is_instance_valid(tag_mesh):
 		return
 	if not has_tag or tag_index < 0:
-		tag_mesh.set_instance_shader_parameter("tag_visible", 0.0)
 		tag_mesh.visible = false
 		return
 	tag_mesh.visible = true
-	tag_mesh.set_instance_shader_parameter("tag_visible", 1.0)
 	tag_mesh.set_instance_shader_parameter("tag_index", tag_index)
 	if tag_mount == 1 and is_instance_valid(tag_mount_handle):
 		tag_mesh.transform = tag_mount_handle.transform
@@ -298,6 +300,8 @@ func prepare_live() -> RigidBody3D:
 		live.call("set_tag", tag_index if has_tag else -1, tag_mount)
 	if "disturb_radius" in live:
 		live.disturb_radius = disturb_radius
+	if contents_data != null and "contents_data" in live:
+		live.set("contents_data", contents_data)
 	var parent: Node = _home if _home != null else get_parent()
 	var pose: Transform3D = global_transform
 	visible = false

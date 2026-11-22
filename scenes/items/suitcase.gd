@@ -2,6 +2,9 @@ extends RigidBody3D
 
 signal picked_up
 
+const BaggageCompartment = preload("res://scripts/baggage/baggage_compartment.gd")
+const BaggageContentsData = preload("res://scripts/resources/baggage_contents_data.gd")
+
 const STICKER_NAMES: Array[String] = [
 	"Сатурн",
 	"Ракета",
@@ -28,6 +31,10 @@ const PILE_DECOR_LAYER: int = 6
 @export var display_name: String = "Чемодан"
 ## The assembled body's locks and lid grip.
 @export var opening: BaggageOpening
+## Manages packing and physical items inside this baggage.
+@export var compartment: BaggageCompartment
+## Persistent contents data preserved between pile, hands and workbench.
+@export var contents_data: BaggageContentsData
 @export_group("Audio")
 ## Fabric rustle of a soft bag when it is picked up or set down; leave empty on hard cases.
 @export var cloth_audio: AudioStreamPlayer3D
@@ -70,6 +77,7 @@ var inspection_view: Marker3D
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	_init_compartment()
 	if bag_color != Color.WHITE:
 		_apply_bag_color()
 	if has_sticker:
@@ -90,41 +98,8 @@ func set_tag(index: int, mount: int = -1) -> void:
 
 
 func _apply_tag() -> void:
-	# Hide any legacy GLB BaggageTag nodes if present
-	for old_tag: Node in find_children("BaggageTag*", "Node3D", true, false):
-		if old_tag.name.begins_with("DynamicTag"):
-			continue
-		old_tag.visible = false
-
-	var dynamic_tag: MeshInstance3D = find_child("DynamicTag", true, false) as MeshInstance3D
-	if not is_instance_valid(dynamic_tag) and has_tag and tag_index >= 0:
-		var tag_mesh_res: ArrayMesh = load("res://resources/meshes/baggage/baggage_tag.res") as ArrayMesh
-		if tag_mesh_res != null:
-			dynamic_tag = MeshInstance3D.new()
-			dynamic_tag.name = "DynamicTag"
-			dynamic_tag.mesh = tag_mesh_res
-			var lid: Node3D = find_child("Lid", true, false) as Node3D
-			if is_instance_valid(lid):
-				lid.add_child(dynamic_tag)
-			else:
-				add_child(dynamic_tag)
-	if not is_instance_valid(dynamic_tag):
-		return
-	if not has_tag or tag_index < 0:
-		dynamic_tag.set_instance_shader_parameter("tag_visible", 0.0)
-		dynamic_tag.visible = false
-		return
-	dynamic_tag.visible = true
-	dynamic_tag.set_instance_shader_parameter("tag_visible", 1.0)
-	dynamic_tag.set_instance_shader_parameter("tag_index", tag_index)
-	var mount_handle: Marker3D = find_child("TagMountHandle", true, false) as Marker3D
-	var mount_lid: Marker3D = find_child("TagMountLid", true, false) as Marker3D
-	if tag_mount == 1 and is_instance_valid(mount_handle):
-		dynamic_tag.transform = mount_handle.transform
-	elif is_instance_valid(mount_lid):
-		dynamic_tag.transform = mount_lid.transform
-	elif is_instance_valid(dynamic_tag.get_parent()) and dynamic_tag.get_parent().name == "Lid":
-		dynamic_tag.transform = Transform3D(Basis(Vector3.UP, 0.3), Vector3(-0.12, 0.05, -0.20))
+	if opening != null:
+		opening.set_tag(tag_index if has_tag else -1, tag_mount)
 
 
 ## Sets the sticker decal variant index (0..7, or -1 to hide).
@@ -182,6 +157,9 @@ func _apply_bag_color() -> void:
 func pick_up(anchor: Node3D) -> void:
 	if not can_pick_up():
 		return
+	if compartment != null:
+		compartment.on_undocked()
+		contents_data = compartment.contents_data
 	_disturb_pile()
 	opening.set_at_workbench(false)
 	inspection_view = null
@@ -263,6 +241,49 @@ func dock(slot: Marker3D, view: Marker3D) -> void:
 	_set_down(slot.global_transform, true)
 	inspection_view = view
 	opening.set_at_workbench(true)
+	if compartment != null:
+		if contents_data != null:
+			compartment.contents_data = contents_data
+		compartment.on_docked()
+		if opening != null and opening.is_lid_open():
+			compartment.on_lid_first_opened()
+
+
+func _init_compartment() -> void:
+	if compartment == null:
+		compartment = find_child("BaggageCompartment", true, false) as BaggageCompartment
+	if compartment == null:
+		compartment = BaggageCompartment.new()
+		compartment.name = "BaggageCompartment"
+		add_child(compartment)
+	var kind: String = "spinner_suitcase"
+	var lower_name: String = (name + " " + display_name).to_lower()
+	if "duck" in lower_name or "уточк" in lower_name:
+		kind = "duck_bag"
+	elif "duffel" in lower_name or "дорожн" in lower_name or "тканев" in lower_name:
+		kind = "travel_duffel"
+	elif "metal" in lower_name or "металлический" in lower_name:
+		kind = "metal_case"
+	elif "leather" in lower_name or "кожан" in lower_name or "кофр" in lower_name:
+		kind = "leather_trunk"
+	compartment.set_bag_kind(kind)
+	if contents_data != null:
+		compartment.contents_data = contents_data
+	if opening != null and not opening.opened.is_connected(_on_opening_opened):
+		opening.opened.connect(_on_opening_opened)
+
+
+func _on_opening_opened() -> void:
+	if compartment != null:
+		compartment.on_lid_first_opened()
+
+
+func get_compartment() -> BaggageCompartment:
+	return compartment
+
+
+func is_point_inside_compartment(global_pos: Vector3) -> bool:
+	return compartment != null and opening != null and opening.is_lid_open() and compartment.is_point_inside(global_pos)
 
 func _set_down(at: Transform3D, docked: bool) -> void:
 	_release_into_world()

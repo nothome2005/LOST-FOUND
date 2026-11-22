@@ -165,6 +165,13 @@ func _handle_inspection_input(event: InputEvent) -> void:
 			interaction.update_lid_grip()
 			interaction.release_baggage()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("interact"):
+		var aimed_find: FindItem = interaction.get_aimed_find_item()
+		if aimed_find != null and aimed_find.can_pick_up():
+			_end_inspection(false)
+			interaction.pick_up_direct(aimed_find)
+			get_viewport().set_input_as_handled()
+			return
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			camera.fov = maxf(inspection_fov_min, camera.fov - 3.0)
