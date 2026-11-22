@@ -16,7 +16,6 @@
 [ext_resource type="AudioStream" uid="uid://d4itpnee6rw6x" path="res://assets/audio/aircraft_rumble.wav" id="18_rumble"]
 [ext_resource type="AudioStream" uid="uid://d4bfwjcc6amsk" path="res://assets/audio/landing_thud.wav" id="19_thud"]
 [ext_resource type="PackedScene" uid="uid://cctfi36bvbewt" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
-[ext_resource type="PackedScene" path="res://scenes/world/birds/bird_flock.tscn" id="21_flock"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -32,14 +31,6 @@ process_mode = 1
 process_mode = 1
 
 [node name="OutdoorAmbience" parent="." unique_id=562564064 instance=ExtResource("20_ambience")]
-
-[node name="BirdFlock" parent="." unique_id=987123456 instance=ExtResource("21_flock")]
-process_mode = 1
-yard_center = Vector3(10, 28, 4)
-mriya_center = Vector3(78, 32, 8)
-min_altitude = 24.0
-max_altitude = 42.0
-max_concurrent_birds = 4
 
 [node name="Aircraft" parent="." unique_id=1243098977 instance=ExtResource("16_aircraft")]
 process_mode = 1
