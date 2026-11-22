@@ -4,6 +4,14 @@ extends StaticBody3D
 @export var slot: Marker3D
 ## Camera pose from which the player works on the docked case.
 @export var inspection_view: Marker3D
+## Resting pose for the removable intake bin.
+@export var bin_dock: Marker3D
+## The workbench's bin can be carried, set down elsewhere and returned here.
+@export var intake_bin: FindItem
+## Tops of the insulated work areas, including the individual organizer cells.
+@export var staging_surfaces: Array[CollisionShape3D]
+## Bottom of the recess, used as the placement target for a carried bin.
+@export var bin_cradle: CollisionShape3D
 
 ## Current occupant. Its pickup signal frees the slot.
 var item: RigidBody3D
@@ -29,6 +37,53 @@ func place_item(candidate: RigidBody3D) -> bool:
 	if docked != candidate:
 		candidate.queue_free()
 	return true
+
+## An empty recess only accepts its own bin.
+func can_dock_bin(candidate: RigidBody3D, point: Vector3) -> bool:
+	return candidate == intake_bin and candidate.get_parent() != bin_dock \
+		and _surface_contains(bin_cradle, point)
+
+## Restores the bin's exact seated pose without replacing any finds.
+func dock_bin(candidate: RigidBody3D) -> bool:
+	if not can_dock_bin(candidate, bin_dock.global_position):
+		return false
+	intake_bin.place(bin_dock.global_transform)
+	intake_bin.reparent(bin_dock)
+	return true
+
+## Resolves the surface beneath the aimed point and accounts for the find's footprint.
+func get_find_drop(candidate: FindItem, point: Vector3, basis_override: Variant = null) -> Dictionary:
+	if candidate.is_in_group("intake_bin"):
+		return {}
+	if _surface_contains(bin_cradle, point):
+		if intake_bin.get_parent() == bin_dock:
+			return intake_bin.call("get_find_drop", candidate, point, basis_override)
+		return {}
+	var basis: Basis = candidate.global_basis if basis_override == null else basis_override
+	for surface: CollisionShape3D in staging_surfaces:
+		if not _surface_contains(surface, point):
+			continue
+		var box: BoxShape3D = surface.shape as BoxShape3D
+		var local_point: Vector3 = surface.to_local(point)
+		var extents: Vector3 = candidate.get_half_extents_in_basis(surface.global_basis.inverse() * basis)
+		var limit: Vector3 = box.size * 0.5 - extents
+		if limit.x < 0.0 or limit.z < 0.0:
+			return {}
+		var center: Vector3 = Vector3(
+			clampf(local_point.x, -limit.x, limit.x),
+			box.size.y * 0.5 + extents.y + 0.002,
+			clampf(local_point.z, -limit.z, limit.z)
+		)
+		var pose: Transform3D = Transform3D(basis, surface.to_global(center) - basis * candidate.get_carry_pivot_offset())
+		if candidate.is_surface_pose_clear(pose):
+			return {"parent": self, "pose": pose}
+		return {}
+	return {}
+
+func _surface_contains(surface: CollisionShape3D, point: Vector3) -> bool:
+	var local_point: Vector3 = surface.to_local(point)
+	var box: BoxShape3D = surface.shape as BoxShape3D
+	return absf(local_point.x) <= box.size.x * 0.5 and absf(local_point.z) <= box.size.z * 0.5
 
 func _on_item_picked_up() -> void:
 	item = null

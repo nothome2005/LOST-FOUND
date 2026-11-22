@@ -87,7 +87,9 @@ func _run() -> void:
 	await _frames(5)
 	interaction.call("interact")
 	await _frames(20)
-	_check(interaction.get("held_item") == second, "Occupied workbench refuses a second suitcase, including at the edge")
+	_check(is_instance_valid(interaction.get("held_item")) and interaction.get("held_item") != bag,
+		"Occupied workbench refuses a second suitcase, including at the edge")
+	var second_path: String = "Baggage/" + str(interaction.get("held_item").name)
 	camera.look_at(Vector3(0, 0, -1.35))
 	interaction.call("interact")
 	_check(interaction.get("held_item") == null, "The inspection fixture has free hands")
@@ -95,7 +97,7 @@ func _run() -> void:
 	player.position = Vector3(0.85, 0.05, 0)
 	player.velocity = Vector3.ZERO
 	await _frames(3)
-	for path: String in ["Baggage/LooseMetal", "Baggage/PileTrunkA"]:
+	for path: String in [second_path, "Baggage/PileTrunkA"]:
 		var fixture: RigidBody3D = world.get_node(path)
 		_check(bench.call("place_item", fixture), "%s fits the inspection mat" % path)
 		fixture = bench.get("item") as RigidBody3D
@@ -110,7 +112,7 @@ func _run() -> void:
 				var turns: int = 1 if lock.dials.is_empty() else lock.combination[index]
 				var pointer: Vector2 = camera.unproject_position(lock.targets[index].global_position)
 				_move_pointer(player, pointer, Vector2.ZERO)
-				var expected: StringName = &"latch" if path == "Baggage/LooseMetal" else &"dial"
+				var expected: StringName = &"latch" if lock.dials.is_empty() else &"dial"
 				_check(_inspection_cursor == expected, "Hovering %s shows its own cursor" % expected)
 				for turn: int in range(turns):
 					_click(player, pointer, true)
@@ -131,7 +133,7 @@ func _run() -> void:
 	world.queue_free()
 	await process_frame
 	print("WORKBENCH TESTS: %s" % ("PASS" if failures == 0 else "FAIL"))
-	quit(0 if failures == 0 else 1)
+	quit.call_deferred(0 if failures == 0 else 1)
 
 
 ## Sends cursor events through the same player input handler used on the workbench.

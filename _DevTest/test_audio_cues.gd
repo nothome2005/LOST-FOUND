@@ -78,6 +78,7 @@ func _check_imported_streams() -> void:
 		_check_shot_stream("res://assets/audio/door_hinge_%d.wav" % index, "hinge creak", 0.35, 0.5)
 	for index: int in range(1, 3):
 		_check_shot_stream("res://assets/audio/door_close_%d.wav" % index, "door slam", 0.45, 0.65)
+	_check_shot_stream("res://assets/audio/hatch_slide.wav", "hatch slide", 2.2, 2.3)
 	for index: int in range(1, 5):
 		_check_shot_stream("res://assets/audio/bag_open_%d.wav" % index, "handle release", 0.32, 0.46)
 	for index: int in range(1, 4):

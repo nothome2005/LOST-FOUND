@@ -20,21 +20,20 @@ def build_archive_hatch(root):
     rubber = material("Rubber", "282727", roughness=0.9)
 
     frame = empty("Frame", parent=root)
-    # Keep all sill details at floor level and leave the full aperture clear.
+    # Build the warning band from adjacent pieces so only one surface is visible at each point.
     for side in (-1, 1):
-        box("EndSill", (0, side * 1.118, -0.028), (2.92, 0.211, 0.056),
+        box("EndSill", (0, side * 1.118, -0.033), (2.92, 0.211, 0.056),
             dark, frame, 0.008)
-        box("InsetWarning", (0, side * 1.136, 0.0005), (2.83, 0.149, 0.002),
-            warning, frame, 0.002)
-        for i in range(14):
-            x = -1.32 + i * 0.19
-            panel("SillWarningChevron", [(x - 0.075, side * 1.065), (x + 0.005, side * 1.065),
-                                         (x + 0.075, side * 1.207), (x - 0.005, side * 1.207)],
-                  0.0015, 0.001, dark, frame)
-        box("SideSill", (side * 1.363, 0, -0.028), (0.192, 2.025, 0.056),
+        cuts = [-1.4 + i * .14 for i in range(21)]
+        diagonal = [cuts[0], *(x + .06 for x in cuts[1:-1]), cuts[-1]]
+        for i in range(len(cuts) - 1):
+            panel("SillWarningStripe", [(cuts[i], side * 1.057), (cuts[i + 1], side * 1.057),
+                                        (diagonal[i + 1], side * 1.207), (diagonal[i], side * 1.207)],
+                  -0.007, 0.010, warning if i % 2 == 0 else dark, frame)
+        box("SideSill", (side * 1.363, 0, -0.033), (0.192, 2.025, 0.056),
             dark, frame, 0.008)
         for y in (-0.83, -0.42, 0, 0.42, 0.83):
-            box("MortisedAnchor", (side * 1.365, y, -0.019), (0.145, 0.12, 0.038),
+            box("MortisedAnchor", (side * 1.365, y, -0.013), (0.145, 0.12, 0.025),
                 machined, frame, 0.004)
             cylinder("SillAnchorHead", (side * 1.365, y, 0.001), 0.022, 0.006,
                      dark, frame, sides=8)
@@ -51,23 +50,25 @@ def build_archive_hatch(root):
     for side, name in ((-1, "DoorLeft"), (1, "DoorRight")):
         leaf = empty(name, parent=root)
         cx = side * 0.635
-        box("LeafSkin", (cx, 0, -0.023), (1.26, 2.029, 0.046),
+        box("LeafSkin", (cx, 0, -0.023), (1.188, 2.029, 0.046),
             steel, leaf, 0.007)
         box("LeadChannel", (side * 0.023, 0, -0.026), (0.036, 2.0, 0.046),
             dark, leaf, 0.004)
-        box("TailChannel", (side * 1.242, 0, -0.026), (0.041, 2.0, 0.046),
+        box("TailChannel", (side * 1.249, 0, -0.026), (0.040, 2.0, 0.046),
             dark, leaf, 0.004)
         for i in range(8):
             for j in range(13):
                 x = cx + (i - 3.5) * 0.147
                 y = (j - 6) * 0.145
+                if y > .80 and abs(x) < .55:
+                    continue
                 angle = (1 if (i + j) % 2 == 0 else -1) * math.pi * 0.25
                 box("RaisedTread", (x, y, 0.0012), (0.069, 0.016, 0.0035),
                     steel, leaf, 0.0015, rotation=(0, 0, angle))
         # Direction marks remain visible in the aisle while the cage is parked.
         arrow = [(0.12, 0.833), (0.33, 0.833), (0.33, 0.785),
                  (0.49, 0.87), (0.33, 0.955), (0.33, 0.907), (0.12, 0.907)]
-        panel("TravelArrow", [(side * x, y) for x, y in arrow], 0.0031, 0.001,
+        panel("TravelArrow", [(side * x, y) for x, y in arrow], -0.001, 0.006,
               enamel, leaf)
         for y in (-0.977, 0.977):
             box("RollerCarrier", (cx, y, -0.064), (1.22, 0.084, 0.084),
@@ -80,28 +81,30 @@ def build_archive_hatch(root):
                 dark, leaf, 0.003)
 
     pit = empty("ShaftPit", parent=root)
+    upper_lining = material("Shaft upper lining", "1E2226", roughness=0.91)
+    middle_lining = material("Shaft middle lining", "14181B", roughness=0.94)
+    lower_lining = material("Shaft lower lining", "0B0E10", roughness=0.97)
+    guide = material("Shaft guide steel", "292E32", roughness=0.86, metallic=0.15)
+    lining = ((-0.035, -2.25, upper_lining), (-2.25, -4.85, middle_lining),
+              (-4.85, -8.75, lower_lining))
     for side in (-1, 1):
-        box("ShaftEndWall", (0, side * 1.092, -2.53), (2.62, 0.1, 4.99),
-            dark, pit, 0.005)
-        box("ShaftSideWall", (side * 1.328, 0, -2.53), (0.10, 2.19, 4.99),
-            dark, pit, 0.005)
-        for z in (-0.75, -2.06, -3.37, -4.68):
-            box("WallStiffener", (0, side * 1.056, z), (2.61, 0.053, 0.12),
-                dark, pit, 0.006)
-            box("WallStiffener", (side * 1.29, 0, z), (0.053, 2.04, 0.12),
-                dark, pit, 0.006)
+        for top, bottom, finish in lining:
+            center = (top + bottom) / 2
+            box("ShaftEndWall", (0, side * 1.092, center), (2.556, .10, top - bottom),
+                finish, pit, 0.005)
+            box("ShaftSideWall", (side * 1.328, 0, center), (.10, 2.284, top - bottom),
+                finish, pit, 0.005)
+        for z in (-0.76, -2.25, -3.55, -4.85, -6.25, -7.68):
+            box("WallStiffener", (0, side * 1.056, z), (2.55, .053, .12),
+                guide, pit, 0.006)
+            box("WallStiffener", (side * 1.29, 0, z), (.053, 2.04, .12),
+                guide, pit, 0.006)
         for y in (-0.79, 0.79):
-            box("GuideRail", (side * 1.269, y, -2.52), (0.035, 0.063, 4.81),
-                dark, pit, 0.004)
-            box("GuideRailFace", (side * 1.25, y, -2.52), (0.012, 0.038, 4.81),
-                machined, pit, 0.002)
-            cylinder("LandingBuffer", (side * 0.91, y, -4.87), 0.085, 0.2,
+            box("GuideRail", (side * 1.269, y, -4.43), (.035, .063, 8.46),
+                guide, pit, 0.004)
+            cylinder("LandingBuffer", (side * 0.91, y, -8.55), 0.085, 0.28,
                      rubber, pit, sides=16)
-    box("ShaftBottom", (0, 0, -5.04), (2.62, 2.18, 0.08), dark, pit, 0.005)
-    box("SumpCover", (0, 0, -4.988), (0.43, 0.37, 0.018), machined, pit, 0.005)
-    for i in range(6):
-        box("DrainSlot", (0, -0.135 + i * 0.054, -4.978), (0.33, 0.024, 0.006),
-            dark, pit, 0.002)
+    box("ShaftBottom", (0, 0, -8.79), (2.556, 2.084, .08), lower_lining, pit, 0.005)
 
 
 if __name__ == "__main__":

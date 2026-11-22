@@ -64,6 +64,7 @@ func _run() -> void:
 	_check(player.call("is_inspecting"), "Player entered workbench inspection view")
 	
 	# Unlock and open the suitcase
+	seed(2026)
 	var opening: BaggageOpening = bag.get("opening") as BaggageOpening
 	for lock: BaggageLock in opening.locks:
 		lock._finish_release()
@@ -87,8 +88,10 @@ func _run() -> void:
 	
 	_check(interaction.call("is_dragging"), "Mouse LMB successfully grabbed the item inside the suitcase")
 	
-	# Drag the item OUT onto the workbench table surface (away from suitcase)
-	var table_outside_pos: Vector3 = bag.global_position + Vector3(0.55, 0.02, 0.0)
+	# Drag the item out onto the real staging tray next to the suitcase.
+	var tray: CollisionShape3D = bench.get_node("StagingTray")
+	var table_outside_pos: Vector3 = tray.global_position
+	table_outside_pos.y = bag.global_position.y + 0.04
 	var outside_screen_pos: Vector2 = camera.unproject_position(table_outside_pos)
 	_move_pointer(player, outside_screen_pos, outside_screen_pos - item_screen_pos)
 	await _frames(5)
@@ -102,12 +105,27 @@ func _run() -> void:
 		"Item is now recorded as REMOVED (taken out) in contents data")
 	_check(not comp.live_items.has(test_id), "Item removed from compartment live items list")
 	_check(not bag.is_ancestor_of(test_item), "Item reparented outside suitcase")
+	_check(test_item.get_parent() == bench, "Item lands in the workbench staging tray")
 	
-	# Now grab the item from the table and drag it BACK INTO the suitcase!
-	var new_item_screen_pos: Vector2 = camera.unproject_position(test_item.global_position)
+	# Move the staged item into the removable bin using the same inspection pointer.
+	var new_item_screen_pos: Vector2 = camera.unproject_position(test_item.to_global(test_item.get_carry_pivot_offset()))
 	_click(player, new_item_screen_pos, true)
 	await _frames(3)
 	_check(interaction.call("is_dragging"), "Grabbed the removed item from workbench table")
+	var bin: RigidBody3D = bench.get("intake_bin")
+	var bin_aim: Vector3 = bin.global_position
+	bin_aim.y = bag.global_position.y + 0.04
+	var bin_screen_pos: Vector2 = camera.unproject_position(bin_aim)
+	_move_pointer(player, bin_screen_pos, bin_screen_pos - new_item_screen_pos)
+	_click(player, bin_screen_pos, false)
+	await _frames(5)
+	_check(test_item.get_parent() == bin.get_node("%Contents"), "Inspection drag places the find inside the bin")
+
+	# Repack directly from the bin and keep the original item record.
+	new_item_screen_pos = camera.unproject_position(test_item.to_global(test_item.get_carry_pivot_offset()))
+	_click(player, new_item_screen_pos, true)
+	await _frames(3)
+	_check(interaction.call("is_dragging"), "The find can be lifted from the bin in inspection")
 	
 	# Drag back into suitcase center
 	var bag_inside_pos: Vector3 = bag.global_position + comp.compartment_offset
@@ -129,7 +147,7 @@ func _run() -> void:
 	print("--- Workbench Item Drag Tests Complete: %s (Failures: %d) ---" % [
 		"PASS" if failures == 0 else "FAIL", failures
 	])
-	quit(0 if failures == 0 else 1)
+	quit.call_deferred(0 if failures == 0 else 1)
 
 func _click(player: CharacterBody3D, at: Vector2, pressed: bool) -> void:
 	var event: InputEventMouseButton = InputEventMouseButton.new()

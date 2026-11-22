@@ -7,13 +7,15 @@ const MATERIALS: Array[String] = [
 	"res://resources/materials/world/archive_hazard_stripes.tres",
 	"res://resources/materials/world/archive_crane_paint.tres",
 	"res://resources/materials/world/archive_crane_cable.tres",
+	"res://resources/materials/world/archive_crane_enamel.tres",
+	"res://resources/materials/world/archive_crane_cast_iron.tres",
 	"res://resources/materials/world/red_button_housing.tres",
 	"res://resources/materials/world/red_button_cap.tres",
 	"res://resources/materials/world/red_button_lamp.tres",
 ]
 const MODEL_MATERIALS: Dictionary = {
 	"res://assets/3d/archive/archive_crane/archive_crane.glb": [
-		"archive_crane_cable", "archive_crane_paint", "archive_hazard_stripes", "archive_machined_steel",
+		"archive_crane_cable", "archive_crane_cast_iron", "archive_crane_enamel", "archive_machined_steel",
 	],
 	"res://assets/3d/archive/archive_hatch/archive_hatch.glb": [
 		"archive_crane_paint", "archive_hatch_steel", "archive_hazard_stripes", "archive_machined_steel",
@@ -77,6 +79,9 @@ func _init() -> void:
 				var material: Material = mesh.get_active_material(surface)
 				if material != null:
 					bound[material.resource_path] = true
+				if path.get_file() == "archive_crane.glb" and (material == null or not MATERIALS.has(material.resource_path)):
+					printerr("FAIL: Crane surface has no external Material Maker material: ", mesh.name, " surface ", surface)
+					failed += 1
 		model.free()
 		for material_name: String in MODEL_MATERIALS[path]:
 			var material_path: String = "res://resources/materials/world/%s.tres" % material_name

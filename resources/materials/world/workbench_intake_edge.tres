@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Workbench Intake Edge"
+albedo_color = Color(0.94, 0.96, 0.98, 1)
+metallic = 0.15
+roughness = 0.32
+rim_enabled = true
+rim = 0.5
+rim_tint = 0.5

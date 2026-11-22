@@ -8,6 +8,10 @@ extends Resource
 @export var id: StringName = &""
 ## Localized display name shown in the UI.
 @export var display_name: String = "Предмет"
+## Category classification (e.g. "Электроника", "Одежда и аксессуары", "Сувениры", "Дорожные принадлежности").
+@export var category: String = "Личные вещи"
+## Rich flavor description / inspection lore for this belonging.
+@export_multiline var description: String = ""
 
 @export_group("Economy & Gameplay")
 ## Rarity tier: 1 = Typical (10-30 cr), 2 = Uncommon (40-90 cr), 3 = Rare (100-220 cr).
@@ -22,3 +26,7 @@ extends Resource
 @export var collision_size: Vector3 = Vector3(0.1, 0.1, 0.1)
 ## Offset of the bounding center relative to model origin.
 @export var collision_center: Vector3 = Vector3.ZERO
+## Natural resting rotation in degrees when placed into luggage (e.g. lying flat for bottles).
+@export var natural_rotation_deg: Vector3 = Vector3.ZERO
+## Material type for tactile audio response: "metal", "ceramic", "cloth", "paper", "plastic", "general".
+@export var material_type: String = "general"

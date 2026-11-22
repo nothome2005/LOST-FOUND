@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/display_shelf.gd" id="1_shelf_script"]
+[ext_resource type="PackedScene" uid="uid://delkpej6pom66" path="res://assets/3d/archive/display_shelf/display_shelf.glb" id="2_shelf_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plinth"]
+size = Vector3(1.42, 0.244, 0.51)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jamb"]
+size = Vector3(0.055, 1.92, 0.48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_backing"]
+size = Vector3(1.32, 1.67, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_canopy"]
+size = Vector3(1.42, 0.064, 0.51)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shelf_plank"]
+size = Vector3(1.33, 0.055, 0.452)
+
+[node name="DisplayShelf" type="StaticBody3D" node_paths=PackedStringArray("slots_container", "placed_items_container") groups=["display_shelf"]]
+collision_mask = 0
+script = ExtResource("1_shelf_script")
+slots_container = NodePath("Slots")
+placed_items_container = NodePath("PlacedItems")
+
+[node name="Model" parent="." instance=ExtResource("2_shelf_model")]
+
+[node name="PlinthCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.122, 0)
+shape = SubResource("BoxShape3D_plinth")
+
+[node name="LeftJambCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.681, 0.988, 0.016)
+shape = SubResource("BoxShape3D_jamb")
+
+[node name="RightJambCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.681, 0.988, 0.016)
+shape = SubResource("BoxShape3D_jamb")
+
+[node name="BackingCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.082, 0.228)
+shape = SubResource("BoxShape3D_backing")
+
+[node name="CanopyCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+shape = SubResource("BoxShape3D_canopy")
+
+[node name="ShelfBottomCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.532, 0)
+shape = SubResource("BoxShape3D_shelf_plank")
+
+[node name="ShelfMiddleCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.037, 0)
+shape = SubResource("BoxShape3D_shelf_plank")
+
+[node name="ShelfTopCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.542, 0)
+shape = SubResource("BoxShape3D_shelf_plank")
+
+[node name="Slots" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Slot11" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.414, 0.562, 0.023)
+
+[node name="Slot12" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.562, 0.023)
+
+[node name="Slot13" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.414, 0.562, 0.023)
+
+[node name="Slot21" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.414, 1.067, 0.023)
+
+[node name="Slot22" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.067, 0.023)
+
+[node name="Slot23" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.414, 1.067, 0.023)
+
+[node name="Slot31" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.414, 1.572, 0.023)
+
+[node name="Slot32" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.572, 0.023)
+
+[node name="Slot33" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.414, 1.572, 0.023)
+
+[node name="PlacedItems" type="Node3D" parent="."]
+unique_name_in_owner = true

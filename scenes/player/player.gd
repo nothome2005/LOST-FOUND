@@ -172,12 +172,22 @@ func _handle_inspection_input(event: InputEvent) -> void:
 			interaction.pick_up_direct(aimed_find)
 			get_viewport().set_input_as_handled()
 			return
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		if interaction.rotate_inspection_find_item(deg_to_rad(45.0)):
+			get_viewport().set_input_as_handled()
+			return
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			camera.fov = maxf(inspection_fov_min, camera.fov - 3.0)
+			if interaction.is_dragging_find_item():
+				interaction.rotate_inspection_find_item(deg_to_rad(15.0))
+			else:
+				camera.fov = maxf(inspection_fov_min, camera.fov - 3.0)
 			get_viewport().set_input_as_handled()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			camera.fov = minf(inspection_fov_max, camera.fov + 3.0)
+			if interaction.is_dragging_find_item():
+				interaction.rotate_inspection_find_item(deg_to_rad(-15.0))
+			else:
+				camera.fov = minf(inspection_fov_max, camera.fov + 3.0)
 			get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:

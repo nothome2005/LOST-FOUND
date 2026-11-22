@@ -46,11 +46,12 @@ def _forklift(root, m):
     cylinder("Beacon", (.352, -.583, 2.074), .044, .124, m["yellow"], root, upper=.031)
 
 
-def _mesh_panel(root, m, width, depth, height):
-    for x in (-width / 2, width / 2):
-        box("PanelPost", (x, 0, height / 2), (.058, depth, height), m["steel"], root, .004)
+def _mesh_panel(root, m, width, depth, height, posts=(True, True)):
+    for x, is_present in zip((-width / 2, width / 2), posts):
+        if is_present:
+            box("PanelPost", (x, 0, height / 2), (.060, depth, height), m["steel"], root, .004)
     for z in (.055, height / 2, height - .055):
-        box("PanelRail", (0, 0, z), (width, depth, .056), m["steel"], root, .004)
+        box("PanelRail", (0, 0, z), (width - .060, depth, .056), m["steel"], root, .004)
     cells = round(width / .145)
     for i in range(1, cells):
         x = -width / 2 + width * i / cells
@@ -58,7 +59,8 @@ def _mesh_panel(root, m, width, depth, height):
     cells = round(height / .145)
     for i in range(1, cells):
         z = height * i / cells
-        cylinder("Wire", (0, 0, z), .008, width, m["metal"], root, sides=6, axis="X")
+        if abs(z - height / 2) > .028:
+            cylinder("Wire", (0, 0, z), .008, width - .050, m["metal"], root, sides=6, axis="X")
 
 
 def _archive_cage(root, m):
@@ -82,7 +84,7 @@ def _archive_cage(root, m):
 
     # Forklift pockets (aligned with forklift forks spacing at x = +-0.27)
     for x, side in ((-.27, "L"), (.27, "R")):
-        box(f"ForkPocketBottom_{side}", (x, 0, .012), (.22, depth, .024), m["steel"], root, .004)
+        box(f"ForkPocketBottom_{side}", (x, 0, .012), (.18, depth - .032, .024), m["steel"], root, .004)
         box(f"ForkPocketWall1_{side}", (x - .10, 0, .062), (.02, depth, .076), m["steel"], root, .002)
         box(f"ForkPocketWall2_{side}", (x + .10, 0, .062), (.02, depth, .076), m["steel"], root, .002)
         # High-visibility yellow safety entry collars for forklift forks
@@ -90,35 +92,35 @@ def _archive_cage(root, m):
         box(f"PocketRimR_{side}", (x, -.928, .062), (.24, .014, .092), m["yellow"], root, .002)
 
     # Protective kick plates along floor perimeter
-    box("KickboardRear", (0, -.915, .155), (width, .03, .07), m["dark"], root, .004)
-    box("KickboardLeft", (-1.185, 0, .155), (.03, depth, .07), m["dark"], root, .004)
-    box("KickboardRight", (1.185, 0, .155), (.03, depth, .07), m["dark"], root, .004)
-    box("KickboardFrontInfill", (-.916, .915, .155), (.565, .03, .07), m["dark"], root, .004)
-    box("ThresholdFront", (.285, .92, .125), (1.81, .03, .010), m["steel"], root, .002)
+    box("KickboardRear", (0, -.898, .153), (2.316, .036, .074), m["dark"], root, .004)
+    box("KickboardLeft", (-1.174, 0, .153), (.032, depth, .074), m["dark"], root, .004)
+    box("KickboardRight", (1.174, 0, .153), (.032, depth, .074), m["dark"], root, .004)
+    box("KickboardFrontInfill", (-.888, .898, .153), (.54, .036, .074), m["dark"], root, .004)
+    box("ThresholdFront", (.285, .92, .124), (1.79, .03, .012), m["steel"], root, .002)
 
     # --- Wire Mesh Panels on Base ---
-    for name, at, span, angle in (
-        ("RearPanel", (0, -.93, base_height), width, 0.0),
-        ("LeftPanel", (-1.2, 0, base_height), depth, math.pi / 2),
-        ("RightPanel", (1.2, 0, base_height), depth, math.pi / 2),
-        ("FrontInfill", (-.916, .93, base_height), .565, 0.0),
+    for name, at, span, angle, posts in (
+        ("RearPanel", (0, -.93, base_height), width, 0.0, (True, True)),
+        ("LeftPanel", (-1.2, 0, base_height), depth, math.pi / 2, (False, True)),
+        ("RightPanel", (1.2, 0, base_height), depth, math.pi / 2, (False, True)),
+        ("FrontInfill", (-.91675, .93, base_height), .5665, 0.0, (False, True)),
     ):
         frame = empty(name, at, root)
         frame.rotation_euler.z = angle
-        _mesh_panel(frame, m, span, .060, panel_height)
+        _mesh_panel(frame, m, span, .060, panel_height, posts)
 
     # --- Gate and Door Hardware ---
     door_clearance = 0.015
     door_z = base_height + door_clearance
     door = empty("DoorPivot", (1.166, .964, door_z), root)
-    leaf = empty("Gate", (-.885, 0, 0), door)
+    leaf = empty("Gate", (-.885, .030, 0), door)
     gate_height = panel_height - door_clearance - 0.025
     _mesh_panel(leaf, m, 1.77, .062, gate_height)
     for z in (.25, 1.75):
         cylinder("Hinge", (0, 0, z), .035, .158, m["dark"], door)
     tube("GatePull", [(-1.633, .037, .95), (-1.633, .101, .985),
                       (-1.633, .101, 1.152), (-1.633, .037, 1.187)], .018, m["yellow"], door)
-    box("LatchPlate", (-1.724, .041, 1.07), (.124, .040, .173), m["dark"], door)
+    box("LatchPlate", (-1.724, .060, 1.07), (.124, .040, .173), m["dark"], door)
     empty("SealMount", (-1.741, .075, 1.025), door)
 
     # --- Roof & Signage ---

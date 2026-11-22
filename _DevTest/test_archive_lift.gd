@@ -5,8 +5,7 @@ extends Node3D
 ## Adheres strictly to AGENTS.md rule 6 (all tests in _DevTest/, res:// real asset references).
 
 const METAL_CASE_SCENE: String = "res://scenes/items/metal_case.tscn"
-const HANGAR_SCENE: String = "res://scenes/world/hangar.tscn"
-const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
+const DUFFEL_SCENE: PackedScene = preload("res://scenes/items/travel_duffel.tscn")
 
 @export var lift_system: ArchiveLiftSystem
 @export var red_button: RedButton
@@ -60,6 +59,13 @@ func _run_verification() -> void:
 	_check(lift_system.animation_player != null, "AnimationPlayer is present in lift system")
 	_check(lift_system.luggage_detector != null, "LuggageDetector Area3D is present in cage")
 	_check(lift_system.trigger_button == red_button, "RedButton is wired as trigger_button on lift system")
+	_check(_wire_ropes_connected(lift_system), "Both wire ropes run from their drum exits into the spreader sockets at rest")
+
+	var motor_stream: AudioStreamWAV = lift_system.motor_audio.stream as AudioStreamWAV
+	_check(motor_stream != null and motor_stream.loop_mode != AudioStreamWAV.LOOP_DISABLED,
+			"The winch motor is wired to the looping crane take")
+	_check(motor_stream != null and absf(motor_stream.get_length() - 4.7) < 0.3,
+			"The motor loop is cut from the provided chain-motor recording")
 
 	# Step 2: Red Button Interactivity & Protocol
 	print("\n--- [Step 2] Verifying Red Button Interactivity Interface ---")
@@ -119,6 +125,7 @@ func _run_verification() -> void:
 	_check(red_button.is_busy, "RedButton state changed to busy")
 	_check(red_button.get_door_prompt() == "Архив в движении", "get_door_prompt() changed to 'Архив в движении'")
 	_check(lift_system.is_active, "ArchiveLiftSystem activated")
+	_check(not lift_system.motor_audio.playing, "The winch motor stays silent while the hatch opens")
 
 	# Step 5: Verify Hatch Opening
 	print("\n--- [Step 5] Verifying Hatch Opens Smoothly ---")
@@ -128,7 +135,14 @@ func _run_verification() -> void:
 		hatch_wait_frames += 1
 	_check(lift_system.hatch.is_hatch_open(), "ArchiveHatch entered open state")
 	
+	var hatch_slide: AudioStreamPlayer3D = lift_system.hatch.slide_audio
+	var hatch_slide_stream: AudioStreamWAV = hatch_slide.stream as AudioStreamWAV
+	_check(hatch_slide.playing, "The hatch slide sound starts with the opening leaves")
+	_check(hatch_slide_stream != null and absf(hatch_slide_stream.get_length() - 2.25) < 0.1,
+			"The hatch slide matches the 2.25 s leaf animation")
+	
 	await lift_system.hatch.opened
+	_check(not hatch_slide.playing, "The hatch slide stops when the leaves settle")
 	
 	var door_left: Node3D = lift_system.hatch.find_child("DoorLeft", true, false) as Node3D
 	var door_right: Node3D = lift_system.hatch.find_child("DoorRight", true, false) as Node3D
@@ -147,19 +161,39 @@ func _run_verification() -> void:
 	var descent_observed: bool = false
 	var luggage_carried: bool = false
 	
-	# Monitor cage descent down to -4.5m
-	var descent_timeout: int = 350
-	while cage.position.y > -4.4 and descent_timeout > 0:
+	# Measure the descent while the actual physics platform carries the load.
+	var descent_timeout: int = 410
+	var entry_step: float = 0.0
+	var travel_step: float = 0.0
+	var landing_step: float = 0.0
+	var motor_started: bool = false
+	while cage.position.y > -8.1 and descent_timeout > 0 and not _luggage_archived_event:
 		await get_tree().physics_frame
 		descent_timeout -= 1
-		if cage.position.y < prev_cage_y - 0.2:
+		if lift_system.motor_audio.playing:
+			motor_started = true
+		var step: float = prev_cage_y - cage.position.y
+		prev_cage_y = cage.position.y
+		if step > 0.001:
 			descent_observed = true
+		if cage.position.y >= -0.2:
+			entry_step = maxf(entry_step, step)
+		if cage.position.y < -3.7 and cage.position.y > -4.3:
+			travel_step = maxf(travel_step, step)
+		if cage.position.y < -7.95:
+			landing_step = maxf(landing_step, step)
 		if is_instance_valid(_spawned_luggage) and _spawned_luggage.global_position.y < -1.0:
 			luggage_carried = true
 	
 	_check(descent_observed, "Cage descended smoothly into shaft")
+	_check(motor_started, "The winch motor runs while the cage descends")
 	_check(luggage_carried, "Luggage was carried down into shaft with cage")
-	_check(absf(cage.position.y - (-4.5)) < 0.1, "Cage reached shaft bottom (Y=%.2f approx -4.5)" % cage.position.y)
+	_check(cage.position.y <= -8.1, "Cage descends more than eight meters (Y=%.2f)" % cage.position.y)
+	_check(_wire_ropes_connected(lift_system), "Both wire ropes still reach their spreader sockets near the bottom")
+	_check(entry_step > 0.0 and travel_step > 2.0 * entry_step,
+			"The cage leaves the loading level slowly and runs faster mid-shaft")
+	_check(landing_step > 0.0 and travel_step > 2.0 * landing_step,
+			"The cage slows down before coming to rest at the bottom")
 	_check(_collider_through_hatch() == null, "Open hatch leaves clear the shaft")
 	
 	await _capture_screenshot("archive_lift_04_bottom_archived.png")
@@ -173,6 +207,7 @@ func _run_verification() -> void:
 	
 	_check(_luggage_archived_event, "luggage_archived signal emitted by lift system")
 	_check(_luggage_archived_count == 2, "The lift archives both cases from inside the cage")
+	_check(not lift_system.motor_audio.playing, "The winch motor stops when the cage reaches the shaft bottom")
 	
 	# Wait 2 frames for queue_free()
 	for i in range(5):
@@ -185,12 +220,17 @@ func _run_verification() -> void:
 
 	# Step 8: Verify Cage Ascent & Flush Return to Floor Y=0
 	print("\n--- [Step 8] Verifying Cage Ascent & Flush Floor Alignment ---")
-	var ascent_timeout: int = 440
+	var ascent_timeout: int = 650
+	var ascent_motor_started: bool = false
 	while lift_system.is_active and ascent_timeout > 0:
 		await get_tree().physics_frame
 		ascent_timeout -= 1
+		if lift_system.motor_audio.playing:
+			ascent_motor_started = true
 	
 	_check(not lift_system.is_active, "Lift cycle completed and system returned to idle")
+	_check(ascent_motor_started, "The winch motor runs again while the cage climbs")
+	_check(not lift_system.motor_audio.playing, "The winch motor is off after the cage returns")
 	_check(is_zero_approx(cage.position.y) or absf(cage.position.y) < 0.01,
 			"Cage returned to Y=0 exactly flush with floor (Y=%.4f)" % cage.position.y)
 	_check(not red_button.is_busy, "RedButton reset to idle state")
@@ -225,30 +265,29 @@ func _run_verification() -> void:
 	
 	await _capture_screenshot("archive_lift_05_flush_and_closed_collision.png")
 
-	# Step 10: Verify Real Hangar Scene Integration
-	print("\n--- [Step 10] Verifying Integration in scenes/world/hangar.tscn ---")
-	var hangar_packed: PackedScene = load(HANGAR_SCENE) as PackedScene
-	_check(hangar_packed != null, "hangar.tscn scene loaded successfully")
-	if hangar_packed != null:
-		var hangar_instance: Node3D = hangar_packed.instantiate() as Node3D
-		_check(hangar_instance != null, "hangar.tscn instantiated successfully")
-		if hangar_instance != null:
-			var hangar_lift: Node = hangar_instance.get_node_or_null("Equipment/ArchiveLiftSystem")
-			var hangar_button: Node = hangar_instance.get_node_or_null("Equipment/RedButton")
-			_check(hangar_lift != null, "Equipment/ArchiveLiftSystem exists in hangar.tscn")
-			_check(hangar_button != null, "Equipment/RedButton exists in hangar.tscn")
-			if hangar_lift != null and hangar_button != null:
-				var trigger_ref: Node = hangar_lift.get("trigger_button")
-				_check(trigger_ref == hangar_button, "trigger_button in hangar.tscn is wired to Equipment/RedButton")
-				await _verify_player_interaction(hangar_instance, hangar_lift as ArchiveLiftSystem, hangar_button as RedButton)
-			await get_tree().process_frame
-			hangar_instance.free()
-
-	# Cleanup test drop body
-	if is_instance_valid(_test_drop_body):
-		_test_drop_body.queue_free()
+	# Replace the isolated setup with the exact scene launched by F5.
+	for child: Node in get_children():
+		child.queue_free()
 	await get_tree().process_frame
+	await _verify_main_scene()
 	_finish_test()
+
+
+## Checks the exported rope mesh endpoints against the fixed and moving hardware.
+func _wire_ropes_connected(lift: ArchiveLiftSystem) -> bool:
+	for side: String in ["Left", "Right"]:
+		var rope: MeshInstance3D = lift.find_child("WireRope" + side, true, false) as MeshInstance3D
+		var exit: Node3D = lift.find_child("DrumExit" + side, true, false) as Node3D
+		var socket: Node3D = lift.find_child("SpreaderSocket" + side, true, false) as Node3D
+		if rope == null or exit == null or socket == null:
+			return false
+		var bounds: AABB = rope.get_aabb()
+		var center: Vector3 = bounds.get_center()
+		var top: Vector3 = rope.to_global(Vector3(center.x, bounds.end.y, center.z))
+		var bottom: Vector3 = rope.to_global(Vector3(center.x, bounds.position.y, center.z))
+		if top.distance_to(exit.global_position) > 0.015 or bottom.distance_to(socket.global_position) > 0.015:
+			return false
+	return true
 
 
 ## Probes the hatch itself from below the floor so the cage deck cannot mask it.
@@ -259,21 +298,35 @@ func _collider_through_hatch() -> Node:
 	return get_world_3d().direct_space_state.intersect_ray(query).get("collider") as Node
 
 
-## Exercises the actual E action and the first-person interaction ray in the hangar.
-func _verify_player_interaction(hangar: Node3D, lift: ArchiveLiftSystem, button: RedButton) -> void:
-	# Keep the isolated test floor away from the hangar's shaft.
-	hangar.position.x = 32.0
-	add_child(hangar)
-	var player: CharacterBody3D = PLAYER_SCENE.instantiate() as CharacterBody3D
-	hangar.add_child(player)
+## Exercises the lift with the real player, outdoor ground and rendering setup.
+func _verify_main_scene() -> void:
+	var main_path: String = ProjectSettings.get_setting("application/run/main_scene")
+	print("\n--- [Step 10] Verifying the F5 startup scene: %s ---" % main_path)
+	var startup: PackedScene = load(main_path) as PackedScene
+	_check(startup != null, "The configured startup scene loads")
+	if startup == null:
+		return
+	var main: Node3D = startup.instantiate() as Node3D
+	add_child(main)
+	var hangar: Node3D = main.get_node("Hangar") as Node3D
+	var player: CharacterBody3D = main.get_node("%Player") as CharacterBody3D
+	var lift: ArchiveLiftSystem = hangar.get_node("Equipment/ArchiveLiftSystem") as ArchiveLiftSystem
+	var button: RedButton = hangar.get_node("Equipment/RedButton") as RedButton
+	_check(lift.trigger_button == button, "The button is wired in the startup scene")
 	var camera: Camera3D = player.get_node("%Camera3D") as Camera3D
 	var interaction: RayCast3D = player.get_node("%Interaction") as RayCast3D
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		camera.make_current()
+		var normal_fov: float = camera.fov
+		camera.fov = 52.0
+		player.position = Vector3(-1.85, 0.01, -2.92)
+		camera.look_at(hangar.to_global(Vector3(-2.5, 3.74, -4.75)))
+		await _capture_screenshot("archive_lift_main_winch_closeup.png")
+		camera.fov = normal_fov
 		player.position = Vector3(0.55, 0.01, -2.2)
-		camera.look_at(hangar.to_global(Vector3(-2.4, 0.5, -4.7)))
-		await _capture_screenshot("archive_lift_hangar_hatch_closed.png")
+		camera.look_at(hangar.to_global(Vector3(-2.0, 1.95, -4.7)))
+		await _capture_screenshot("archive_lift_main_winch_overview.png")
 	var use: InputEventAction = InputEventAction.new()
 	use.action = &"interact"
 	use.pressed = true
@@ -284,11 +337,22 @@ func _verify_player_interaction(hangar: Node3D, lift: ArchiveLiftSystem, button:
 	await get_tree().physics_frame
 	interaction.pick_up_direct(luggage)
 	camera.look_at(lift.archive_cage.to_global(Vector3(-0.28, 0.12, -0.32)))
-	player._unhandled_input(use)
+	get_viewport().push_input(use)
 	_check(interaction.held_item == null, "A player can place luggage through the open cage entrance")
 	for frame: int in range(8):
 		await get_tree().physics_frame
 	_check(lift.luggage_detector.get_overlapping_bodies().has(luggage), "Luggage placed with E registers inside the cage")
+	var duffel: RigidBody3D = DUFFEL_SCENE.instantiate() as RigidBody3D
+	main.add_child(duffel)
+	duffel.position = Vector3(-1.45, 0.12, -2.8)
+	await get_tree().physics_frame
+	interaction.pick_up_direct(duffel)
+	camera.look_at(lift.archive_cage.to_global(Vector3(0.68, 0.12, -0.32)))
+	get_viewport().push_input(use)
+	for frame: int in range(8):
+		await get_tree().physics_frame
+	_check(interaction.held_item == null and lift.luggage_detector.get_overlapping_bodies().has(duffel),
+			"A second piece of luggage can be loaded with E")
 	player.position = Vector3(-0.62, 0.01, -3.3)
 	await get_tree().physics_frame
 	camera.look_at(button.to_global(Vector3(0, 0, -0.085)))
@@ -297,8 +361,7 @@ func _verify_player_interaction(hangar: Node3D, lift: ArchiveLiftSystem, button:
 	_check(hit != null and button.is_ancestor_of(hit), "Cage-side archive control is reachable by the real player ray")
 	_check(_can_see_hatch_leaf(camera, lift.hatch, -0.55) and _can_see_hatch_leaf(camera, lift.hatch, 0.55),
 			"Both hatch leaves are exposed in the aisle from the button position")
-	await _capture_screenshot("archive_lift_hangar_button.png")
-	player._unhandled_input(use)
+	get_viewport().push_input(use)
 	_check(lift.is_active and button.is_busy, "E starts the lift from the real player controller")
 	if lift.is_active:
 		await get_tree().create_timer(1.65, false, true).timeout
@@ -306,26 +369,40 @@ func _verify_player_interaction(hangar: Node3D, lift: ArchiveLiftSystem, button:
 		_check(left_leaf != null and left_leaf.position.x < -0.25 and left_leaf.position.x > -1.05
 				and is_zero_approx(lift.archive_cage.position.y),
 				"The leaves are visibly partway open before the cage descends")
+		await lift.hatch.opened
 		if DisplayServer.get_name() != "headless":
-			player.position = Vector3(0.55, 0.01, -2.2)
-			camera.look_at(hangar.to_global(Vector3(-2.4, 0.5, -4.7)))
-			await _capture_screenshot("archive_lift_hangar_hatch_opening.png")
+			player.position = Vector3(-1.4, 0.01, -2.78)
+			camera.look_at(hangar.to_global(Vector3(-2.45, -0.68, -4.55)))
+		await get_tree().create_timer(1.86, false, true).timeout
+		var shaft_ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+				lift.to_global(Vector3(0, 0.2, -1.25)), lift.to_global(Vector3(0, -0.65, -1.25)), 1)
+		var obstruction: Node = get_world_3d().direct_space_state.intersect_ray(shaft_ray).get("collider") as Node
+		_check(obstruction == null, "The open shaft is clear in the full scene (hit: %s)" % obstruction)
+		_check(is_instance_valid(luggage) and lift.to_local(luggage.global_position).y < -1.0
+				and is_instance_valid(duffel) and lift.to_local(duffel.global_position).y < -1.0,
+				"Both loaded bags descend below the hangar floor before being archived")
+		_check(_wire_ropes_connected(lift), "Both wire ropes remain connected while lowering luggage in the startup scene")
+		var drums: Node3D = lift.find_child("Drums", true, false) as Node3D
+		_check(drums != null and not drums.basis.is_equal_approx(Basis.IDENTITY), "The drums turn as the wire ropes pay out")
+		await _capture_screenshot("archive_lift_main_winch_descent.png")
 		var hatch_motion: StringName = await lift.hatch.animation_player.animation_started
 		await get_tree().create_timer(1.0, false, true).timeout
 		_check(hatch_motion == &"close" and left_leaf != null and left_leaf.position.x < -0.25
 				and left_leaf.position.x > -1.05 and is_zero_approx(lift.archive_cage.position.y),
 				"The hatch slides closed after the cage returns to loading height")
 		await lift.cycle_completed
-		_check(not is_instance_valid(luggage), "The hangar cycle archives luggage loaded by the player")
+		_check(not is_instance_valid(luggage) and not is_instance_valid(duffel),
+				"The cage returns after archiving both bags loaded by the player")
 		player.position = Vector3(-0.62, 0.01, -3.3)
 		await get_tree().physics_frame
 		camera.look_at(button.to_global(Vector3(0, 0, -0.085)))
-		player._unhandled_input(use)
+		get_viewport().push_input(use)
 		_check(lift.is_active, "The player can start another cycle after the lift resets")
 		if lift.is_active:
 			await lift.cycle_completed
-	if test_camera != null:
-		test_camera.make_current()
+	await get_tree().process_frame
+	main.queue_free()
+	await get_tree().process_frame
 
 
 ## Checks the exposed section in front of the cage from standing eye height.
@@ -346,7 +423,7 @@ func _capture_screenshot(filename: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		print("[SCREENSHOT] Headless mode: skipping visual pixel capture for: ", filename)
 		return
-	if "--hangar-capture" in OS.get_cmdline_user_args() and not filename.begins_with("archive_lift_hangar_"):
+	if "--hangar-capture" in OS.get_cmdline_user_args() and not filename.begins_with("archive_lift_main_"):
 		return
 	for i in range(3):
 		await get_tree().process_frame

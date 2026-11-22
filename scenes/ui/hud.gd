@@ -10,7 +10,9 @@ signal quit_requested
 @export var inspection_cursor_hotspot: Vector2 = Vector2(16, 16)
 
 @onready var context_panel: PanelContainer = %ContextPanel
+@onready var item_badge_label: Label = %ItemBadge
 @onready var item_name_label: Label = %ItemName
+@onready var item_description_label: Label = %ItemDescription
 @onready var action_label: Label = %Action
 @onready var carry_status: Label = %CarryStatus
 @onready var crosshair: Label = %Crosshair
@@ -44,14 +46,67 @@ func _ready() -> void:
 	_attach_button_feedback(settings_button)
 	_attach_button_feedback(quit_button)
 
+func _ensure_nodes() -> void:
+	if context_panel == null and has_node("%ContextPanel"):
+		context_panel = %ContextPanel
+	if item_badge_label == null and has_node("%ItemBadge"):
+		item_badge_label = %ItemBadge
+	if item_name_label == null and has_node("%ItemName"):
+		item_name_label = %ItemName
+	if item_description_label == null and has_node("%ItemDescription"):
+		item_description_label = %ItemDescription
+	if action_label == null and has_node("%Action"):
+		action_label = %Action
+	if carry_status == null and has_node("%CarryStatus"):
+		carry_status = %CarryStatus
+	if crosshair == null and has_node("%Crosshair"):
+		crosshair = %Crosshair
+	if focus_tag == null and has_node("%FocusTag"):
+		focus_tag = %FocusTag
+	if focus_name_label == null and has_node("%FocusName"):
+		focus_name_label = %FocusName
+	if focus_action_label == null and has_node("%FocusAction"):
+		focus_action_label = %FocusAction
+
 func show_context(item_name: String, action: String, carrying: bool) -> void:
+	_ensure_nodes()
 	_context_active = not item_name.is_empty()
-	context_panel.visible = _context_active
-	item_name_label.text = item_name
-	action_label.text = action
-	focus_name_label.text = item_name
-	focus_action_label.text = action
+	if context_panel != null:
+		context_panel.visible = _context_active
+	
+	# Parse badge and clean name if present
+	var clean_name: String = item_name
+	var badge_text: String = ""
+	if item_name.begins_with("[") and "\n" in item_name:
+		var split_idx: int = item_name.find("\n")
+		badge_text = item_name.substr(0, split_idx).strip_edges()
+		clean_name = item_name.substr(split_idx + 1).strip_edges()
+	
+	# Parse description and prompt if present
+	var desc_text: String = ""
+	var clean_action: String = action
+	if "\n\n" in action:
+		var parts: PackedStringArray = action.split("\n\n", false, 1)
+		desc_text = parts[0].strip_edges()
+		clean_action = parts[1].strip_edges() if parts.size() > 1 else ""
+	
+	if item_badge_label != null:
+		item_badge_label.visible = not badge_text.is_empty()
+		item_badge_label.text = badge_text
+	
+	item_name_label.text = clean_name
+	
+	if item_description_label != null:
+		item_description_label.visible = not desc_text.is_empty()
+		item_description_label.text = desc_text
+	
+	action_label.text = clean_action
+	
+	# 3D floating tag remains compact and clean
+	focus_name_label.text = clean_name
+	focus_action_label.text = clean_action if not clean_action.is_empty() else action
 	focus_tag.reset_size()
+	
 	carry_status.text = "БАГАЖ В РУКАХ" if carrying else "РУКИ СВОБОДНЫ"
 	crosshair.text = "○" if not item_name.is_empty() else "·"
 

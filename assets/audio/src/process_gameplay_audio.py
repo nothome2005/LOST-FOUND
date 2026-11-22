@@ -18,7 +18,9 @@ recording yields soft swishes for the workbench camera transition plus cloth
 rustles for handling fabric bags. The cardboard box drop becomes the thud of a
 bag set down, and the thirteen-hit recording supplies varied strikes for a
 thrown bag landing. The garden recording becomes the seamless stereo outdoor
-loop with wind, foliage, chickens and the cracking garage roof.
+loop with wind, foliage, chickens and the cracking garage roof, and the chain
+motor take is trimmed into the loop of the archive crane winch plus the short
+slide of the archive hatch leaves.
 
 Put the raw downloads into ``assets/audio/src/source`` and run this file.
 MP3, M4A and non-44.1 kHz sources are decoded with an ``ffmpeg`` executable (set
@@ -52,6 +54,7 @@ CLOTH_SOURCE = os.path.join(SRC_DIR, "cloth_movement.wav")
 CARDBOARD_DROP_SOURCE = os.path.join(SRC_DIR, "cardboard_drop.wav")
 CARDBOARD_HITS_SOURCE = os.path.join(SRC_DIR, "cardboard_hits.wav")
 AMBIENCE_SOURCE = os.path.join(SRC_DIR, "garden_ambience.wav")
+CRANE_MOTOR_SOURCE = os.path.join(SRC_DIR, "crane_motor.wav")
 
 CLOCK_PEAK = 0.8
 ZIPPER_PEAK = 0.85
@@ -131,6 +134,22 @@ BAG_HIT_TIMES = (0.024, 0.339, 2.171, 3.392, 4.648)
 AMBIENCE_LEVEL_DB = -21.0
 AMBIENCE_PEAK = 0.85
 AMBIENCE_CROSSFADE_S = 3.0
+
+CRANE_MOTOR_LEVEL_DB = -16.5
+CRANE_MOTOR_PEAK = 0.9
+CRANE_MOTOR_CUT = (37.5, 42.5)
+CRANE_MOTOR_CROSSFADE_S = 0.3
+CRANE_MOTOR_HIGHPASS_HZ = 45.0
+MECHANISM_LIMIT_CEILING = 0.6
+MECHANISM_LIMIT_PASSES = 2
+
+HATCH_SLIDE_LEVEL_DB = -18.0
+HATCH_SLIDE_PEAK = 0.8
+HATCH_SLIDE_CUT = (45.0, 47.52)
+HATCH_SLIDE_SPEED = 1.12
+HATCH_SLIDE_HIGHPASS_HZ = 90.0
+HATCH_SLIDE_FADE_IN_S = 0.1
+HATCH_SLIDE_FADE_OUT_S = 0.3
 
 
 def _read_wav(path):
@@ -302,6 +321,12 @@ def _soft_limit(signal, ceiling):
     limited[over] = knee + (ceiling - knee) * np.tanh(
         (magnitude[over] - knee) / (ceiling - knee))
     return np.sign(signal) * limited
+
+
+def _resample(signal, speed):
+    """Resamples by speed; above 1 shortens the take and raises its pitch."""
+    count = int(len(signal) / speed)
+    return np.interp(np.arange(count) * speed, np.arange(len(signal)), signal)
 
 
 def _loudness_match(signal, level_db, ceiling):
@@ -642,6 +667,31 @@ def ambience_loop():
                       _normalize_rms(loop, AMBIENCE_LEVEL_DB, AMBIENCE_PEAK))
 
 
+def crane_motor_loop():
+    """Wraps the steady chain-motor stretch into the seamless winch loop."""
+    start_s, end_s = CRANE_MOTOR_CUT
+    signal = _load_mono(CRANE_MOTOR_SOURCE)[int(start_s * RATE):int(end_s * RATE)]
+    signal = _highpass(signal, CRANE_MOTOR_HIGHPASS_HZ)
+    loop = _loop_wrap(signal, CRANE_MOTOR_CROSSFADE_S)
+    # The chain clanks tower over the hum; limiting them lets the bed sit at an audible level.
+    motor = _normalize(loop, CRANE_MOTOR_PEAK)
+    for _ in range(MECHANISM_LIMIT_PASSES):
+        motor = _normalize(_soft_limit(motor, MECHANISM_LIMIT_CEILING), CRANE_MOTOR_PEAK)
+    _write_wav("crane_motor_loop.wav",
+               _normalize_rms(motor, CRANE_MOTOR_LEVEL_DB, CRANE_MOTOR_PEAK))
+
+
+def hatch_slide():
+    """Speeds the chain motor up into the 2.25 s slide of the hatch leaves."""
+    start_s, end_s = HATCH_SLIDE_CUT
+    signal = _load_mono(CRANE_MOTOR_SOURCE)[int(start_s * RATE):int(end_s * RATE)]
+    signal = _highpass(signal, HATCH_SLIDE_HIGHPASS_HZ)
+    signal = _resample(signal, HATCH_SLIDE_SPEED)
+    signal = _fade_in(_fade_out(signal, HATCH_SLIDE_FADE_OUT_S), HATCH_SLIDE_FADE_IN_S)
+    _write_wav("hatch_slide.wav",
+               _loudness_match(signal, HATCH_SLIDE_LEVEL_DB, HATCH_SLIDE_PEAK))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT_DIR, exist_ok=True)
     clock_ticks()
@@ -655,3 +705,5 @@ if __name__ == "__main__":
     cloth_audio()
     cardboard_audio()
     ambience_loop()
+    crane_motor_loop()
+    hatch_slide()

@@ -55,6 +55,8 @@ func close_hatch() -> void:
 
 
 func _on_animation_finished(anim_name: StringName) -> void:
+	if slide_audio != null and slide_audio.playing:
+		slide_audio.stop()
 	if anim_name == &"open":
 		opened.emit()
 	elif anim_name == &"close":

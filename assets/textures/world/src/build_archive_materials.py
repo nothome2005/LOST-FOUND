@@ -9,11 +9,14 @@ Materials generated:
   6. red_button_cap: Red molded plastic with fine stipple and hand wear.
   7. red_button_lamp: Neutral prismatic indicator lens, lit by the game's status light.
   8. archive_machined_steel: Smooth bare steel for pins, rails and fasteners.
+  9. archive_crane_enamel: Satin ochre coating for the crane structure.
+  10. archive_crane_cast_iron: Fine graphite gray casting for the hoist housings.
 
 Run:
-  python build_archive_materials.py
+  python build_archive_materials.py [material names]
 """
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -269,32 +272,43 @@ SHADERS = {
         float ao = clamp(1.0 - chips * 0.18 - drip * 0.25, 0.45, 1.0);
     """,
 
+    "archive_crane_enamel": """
+        float coat = arch_fbm(uv * 4.0);
+        float grain = arch_noise(uv * 155.0);
+        float fine_mark = smoothstep(0.78, 0.95, arch_noise(uv * vec2(178.0, 16.0)));
+        fine_mark *= smoothstep(0.57, 0.78, arch_fbm(uv * 36.0));
+        vec3 albedo = mix(vec3(0.79, 0.56, 0.15), vec3(0.86, 0.63, 0.20), coat);
+        albedo *= 0.99 + grain * 0.02 - fine_mark * 0.07;
+        float metallic = 0.04;
+        float roughness = 0.49 + coat * 0.09 + fine_mark * 0.09;
+        float h = 0.5 + grain * 0.004 - fine_mark * 0.002;
+        float ao = 1.0;
+    """,
+
+    "archive_crane_cast_iron": """
+        float grain = arch_noise(uv * 173.0);
+        float pores = smoothstep(0.64, 0.86, arch_noise(uv * 127.0 + 5.7));
+        float tone = arch_fbm(uv * 15.0);
+        vec3 albedo = mix(vec3(0.22, 0.24, 0.26), vec3(0.29, 0.31, 0.33), tone);
+        albedo *= 0.97 + grain * 0.06 - pores * 0.09;
+        float metallic = 0.48;
+        float roughness = 0.61 + tone * 0.12 + pores * 0.04;
+        float h = 0.5 + grain * 0.009 - pores * 0.006;
+        float ao = 1.0 - pores * 0.06;
+    """,
+
     "archive_crane_cable": """
-        // 1. Twisted wire rope strands
-        float strand_freq = 16.0;
-        float helix = uv.y + uv.x * 0.375;
-        float strand_coord = fract(helix * strand_freq) - 0.5;
-        float strand_profile = sqrt(max(0.0, 0.25 - strand_coord * strand_coord)) * 2.0;
-
-        float wire_fiber = sin((uv.x * 128.0 + helix * 64.0) * 3.14159) * 0.5 + 0.5;
-        float crevice = smoothstep(0.35, 0.5, abs(strand_coord));
-        float grease = smoothstep(0.2, 0.6, arch_fbm(uv * 8.0) * 0.6 + crevice * 0.6);
-
-        // Color
-        vec3 steel_wire = vec3(0.45, 0.47, 0.50);
-        vec3 steel_highlight = vec3(0.60, 0.63, 0.67);
-        vec3 cable_grease = vec3(0.07, 0.06, 0.05);
-
-        vec3 albedo = mix(steel_wire, steel_highlight, wire_fiber * 0.4 * (1.0 - crevice));
-        albedo = mix(albedo, cable_grease, grease * 0.85);
-
-        // PBR
-        float metallic = mix(0.96, 0.35, grease * 0.9);
-        float roughness = mix(0.30, 0.55, wire_fiber * 0.2);
-        roughness = mix(roughness, 0.18, grease * 0.7);
-
-        float h = strand_profile * 0.35 + wire_fiber * 0.03 - crevice * 0.15;
-        float ao = clamp(1.0 - crevice * 0.65 - grease * 0.2, 0.25, 1.0);
+        // Integer repeats meet cleanly at the seam of the cylindrical unwrap.
+        float strand_phase = uv.x * 6.0 + uv.y * 22.0;
+        float strand = 0.5 + 0.5 * cos(strand_phase * 6.2831853);
+        float groove = smoothstep(0.62, 0.98, strand);
+        float fiber = 0.5 + 0.5 * cos((uv.x * 72.0 + uv.y * 176.0) * 6.2831853);
+        vec3 albedo = mix(vec3(0.43, 0.45, 0.47), vec3(0.29, 0.31, 0.33), groove * 0.68);
+        albedo *= 0.97 + fiber * 0.06;
+        float metallic = 0.76;
+        float roughness = 0.46 + groove * 0.17;
+        float h = 0.5 - groove * 0.022 + fiber * 0.003;
+        float ao = 1.0 - groove * 0.21;
     """,
 
     "red_button_housing": """
@@ -353,6 +367,8 @@ DISPLAY_NAMES = {
     "archive_machined_steel": "Archive Machined Steel",
     "archive_hazard_stripes": "Archive Hazard Warning Stripes",
     "archive_crane_paint": "Archive Crane Safety Yellow Paint",
+    "archive_crane_enamel": "Crane Satin Ochre Enamel",
+    "archive_crane_cast_iron": "Crane Graphite Cast Iron",
     "archive_crane_cable": "Archive Crane Wire Rope Cable",
     "red_button_housing": "Red Button Industrial Enclosure",
     "red_button_cap": "Red Push Button Cap",
@@ -360,12 +376,12 @@ DISPLAY_NAMES = {
 }
 
 
-def build_graphs():
+def build_graphs(names):
     ptex_files = []
-    for name, code in SHADERS.items():
+    for name in names:
         has_emission = (name == "red_button_lamp")
         graph = MaterialMakerGraph(name, size=SIZE)
-        graph.build_pbr_graph(code, global_code=GLOBAL_FUNCS, has_emission=has_emission)
+        graph.build_pbr_graph(SHADERS[name], global_code=GLOBAL_FUNCS, has_emission=has_emission)
         ptex_path = graph.save()
         ptex_files.append(ptex_path)
     return ptex_files
@@ -397,12 +413,12 @@ def export_textures(ptex_files):
                 (output / baked.name).write_bytes(baked.read_bytes())
 
 
-def create_godot_materials():
+def create_godot_materials(names):
     os.makedirs(RESOURCES_DIR, exist_ok=True)
     print("\n--- Creating Godot 4 StandardMaterial3D (.tres) resources ---")
     created = []
 
-    for name in SHADERS.keys():
+    for name in names:
         disp_name = DISPLAY_NAMES.get(name, name)
         tres_path = os.path.join(RESOURCES_DIR, f"{name}.tres")
         has_emission = (name == "red_button_lamp")
@@ -455,9 +471,15 @@ def create_godot_materials():
 
 
 def main():
-    ptex_files = build_graphs()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("materials", nargs="*", metavar="MATERIAL")
+    names = parser.parse_args().materials or list(SHADERS)
+    for name in names:
+        if name not in SHADERS:
+            parser.error(f"unknown material: {name}")
+    ptex_files = build_graphs(names)
     export_textures(ptex_files)
-    materials = create_godot_materials()
+    materials = create_godot_materials(names)
     print("\nAll done! Generated:")
     for m in materials:
         print(" -", m)
