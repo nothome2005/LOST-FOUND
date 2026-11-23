@@ -29,8 +29,8 @@ var _current_tab_idx: int = 0
 
 
 func _ready() -> void:
-	tabs.set_tab_title(0, "ЗВУК")
-	tabs.set_tab_title(1, "ГРАФИКА")
+	tabs.set_tab_title(0, "AUDIO")
+	tabs.set_tab_title(1, "GRAPHICS")
 	tabs.tab_changed.connect(_on_tab_changed)
 	_attach_button_feedback(close_button)
 	_attach_button_feedback(frame_rate_option)
@@ -188,7 +188,7 @@ func _format_percent(volume: float) -> String:
 
 
 func _frame_rate_label(max_fps: int) -> String:
-	return "Не ограничено" if max_fps == 0 else "%d FPS" % max_fps
+	return "Unlimited" if max_fps == 0 else "%d FPS" % max_fps
 
 
 func _queue_save() -> void:

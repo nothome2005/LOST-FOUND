@@ -185,7 +185,7 @@ text = "LOST & FOUND"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.75, 0.48, 1)
 theme_override_font_sizes/font_size = 13
-text = "СЛУЖБА ПОТЕРЯННОГО БАГАЖА"
+text = "LOST & FOUND SERVICE"
 
 [node name="Terminal" type="VBoxContainer" parent="Layout/Rows/Header" unique_id=1462724131]
 layout_mode = 2
@@ -195,7 +195,7 @@ theme_override_constants/separation = 5
 [node name="TerminalName" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=134683241]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "ТЕРМИНАЛ 04  /  УТРЕННЯЯ СМЕНА"
+text = "TERMINAL 04  /  MORNING SHIFT"
 horizontal_alignment = 2
 
 [node name="CarryStatus" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=1280041058]
@@ -203,7 +203,24 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.83, 0.79, 1)
 theme_override_font_sizes/font_size = 12
-text = "РУКИ СВОБОДНЫ"
+text = "HANDS EMPTY"
+horizontal_alignment = 2
+
+[node name="HudBalanceLabel" type="Label" parent="Layout/Rows/Header/Terminal"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.95, 0.5, 1)
+theme_override_font_sizes/font_size = 12
+text = "BALANCE: 50 CR"
+horizontal_alignment = 2
+
+[node name="HudToastLabel" type="Label" parent="Layout/Rows/Header/Terminal"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 12
+text = "ITEM CONFISCATED"
 horizontal_alignment = 2
 
 [node name="BodyArea" type="HBoxContainer" parent="Layout/Rows"]
@@ -237,14 +254,14 @@ visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.75, 0.48, 1)
 theme_override_font_sizes/font_size = 11
-text = "[ КАТЕГОРИЯ ]"
+text = "[ CATEGORY ]"
 
 [node name="ItemName" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context" unique_id=1966917191]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.95, 0.93, 1)
 theme_override_font_sizes/font_size = 16
-text = "Чемодан"
+text = "Luggage"
 
 [node name="ItemDescription" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context"]
 unique_name_in_owner = true
@@ -253,7 +270,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(248, 0)
 theme_override_colors/font_color = Color(0.74, 0.80, 0.78, 1)
 theme_override_font_sizes/font_size = 12
-text = "Описание"
+text = "Description"
 autowrap_mode = 3
 
 [node name="Action" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context" unique_id=1311356455]
@@ -261,7 +278,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
 theme_override_font_sizes/font_size = 13
-text = "E  ·  Взять"
+text = "E  ·  Take"
 
 [node name="Footer" type="HBoxContainer" parent="Layout/Rows" unique_id=127903476]
 layout_mode = 2
@@ -276,20 +293,20 @@ theme_override_constants/separation = 4
 [node name="GoalTitle" type="Label" parent="Layout/Rows/Footer/Goal" unique_id=1715290443]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "У каждой вещи — своя история."
+text = "Every item has a story."
 
 [node name="GoalHint" type="Label" parent="Layout/Rows/Footer/Goal" unique_id=1781691117]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.81, 0.78, 1)
 theme_override_font_sizes/font_size = 13
-text = "Отнесите багаж на верстак и откройте замок."
+text = "Take luggage to the workbench and open the lock."
 
 [node name="Controls" type="Label" parent="Layout/Rows/Footer" unique_id=809507405]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_colors/font_color = Color(0.81, 0.85, 0.81, 1)
 theme_override_font_sizes/font_size = 13
-text = "WASD  ходьба    SHIFT  быстрее    E  взять / поставить    ЛКМ  замок    ESC  пауза"
+text = "WASD  Move    SHIFT  Run    E  Take / Place    LMB  Lock    ESC  Pause"
 horizontal_alignment = 2
 
 [node name="FocusTag" type="PanelContainer" parent="." unique_id=2137038807]
@@ -308,7 +325,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.84, 0.8, 1)
 theme_override_font_sizes/font_size = 12
-text = "Чемодан"
+text = "Luggage"
 horizontal_alignment = 1
 
 [node name="FocusAction" type="Label" parent="FocusTag/Content" unique_id=22309827]
@@ -316,7 +333,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
 theme_override_font_sizes/font_size = 15
-text = "E · Взять"
+text = "E · Take"
 horizontal_alignment = 1
 
 [node name="CrosshairCenter" type="CenterContainer" parent="." unique_id=850162336]
@@ -385,7 +402,7 @@ theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.02, 0.8)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 15
-text = "ПАУЗА"
+text = "PAUSE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -609,19 +626,19 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 custom_minimum_size = Vector2(380, 54)
 layout_mode = 2
-text = "ПРОДОЛЖИТЬ"
+text = "RESUME"
 
 [node name="SettingsButton" type="Button" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions" unique_id=710282134]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(380, 54)
 layout_mode = 2
-text = "НАСТРОЙКИ"
+text = "SETTINGS"
 
 [node name="QuitButton" type="Button" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions" unique_id=1962903241]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(380, 54)
 layout_mode = 2
-text = "ВЫЙТИ ИЗ ИГРЫ"
+text = "QUIT GAME"
 
 [node name="SettingsMenu" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=2035281209 instance=ExtResource("12_settings")]
 unique_name_in_owner = true

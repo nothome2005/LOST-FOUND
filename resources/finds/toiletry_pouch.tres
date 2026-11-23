@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_cusvk"]
+
+[resource]
+script = ExtResource("1_cusvk")
+id = &"toiletry_pouch"
+display_name = "Toiletry Pouch"
+category = "Travel Gear"
+description = "Compact canvas organizer with multiple zippered compartments."
+rarity = 2
+base_value = 45
+model_path = "res://assets/3d/finds/toiletry_pouch/toiletry_pouch.glb"
+collision_size = Vector3(0.1945, 0.089, 0.097)
+collision_center = Vector3(0.0127, 0.0445, 0)
+material_type = "cloth"

@@ -31,7 +31,7 @@ _data = {
 
 [node name="ZipperPull" type="Node3D" unique_id=1430530039 node_paths=PackedStringArray("targets", "release_animation", "slider", "slide_audio")]
 script = ExtResource("2_lock")
-display_name = "Бегунок молнии"
+display_name = "Zipper Pull"
 targets = [NodePath("Slider/PickArea")]
 interaction_layer = 8
 release_animation = NodePath("ReleaseAnimation")

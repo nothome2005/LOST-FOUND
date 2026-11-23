@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_ym025"]
+
+[resource]
+script = ExtResource("1_ym025")
+id = &"sunglasses"
+display_name = "Sunglasses"
+category = "Clothing & Accessories"
+description = "Polarized teardrop aviators with golden frames. The lenses are spotless."
+base_value = 20
+model_path = "res://assets/3d/finds/sunglasses/sunglasses.glb"
+collision_size = Vector3(0.1394, 0.0205, 0.0525)
+collision_center = Vector3(0.0003, 0.0104, -0.0037)
+material_type = "plastic"

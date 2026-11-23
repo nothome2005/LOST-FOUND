@@ -1,0 +1,20 @@
+[gd_resource type="Theme" format=3 uid="uid://ibv0h3lnhu6u"]
+
+[sub_resource type="SystemFont" id="SystemFont_display"]
+font_names = PackedStringArray("Impact", "DejaVu Sans", "sans-serif-condensed")
+font_weight = 700
+font_stretch = 90
+
+[sub_resource type="FontVariation" id="FontVariation_title"]
+base_font = SubResource("SystemFont_display")
+spacing_glyph = 3
+
+[resource]
+GameTitle/base_type = &"Label"
+GameTitle/colors/font_color = Color(1, 0.9176, 0.7608, 1)
+GameTitle/colors/font_outline_color = Color(0.14, 0.064, 0.03, 1)
+GameTitle/colors/font_shadow_color = Color(0.11, 0.048, 0.023, 0.91)
+GameTitle/constants/outline_size = 8
+GameTitle/constants/shadow_offset_y = 5
+GameTitle/font_sizes/font_size = 91
+GameTitle/fonts/font = SubResource("FontVariation_title")

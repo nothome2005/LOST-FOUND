@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_oyavq"]
+
+[resource]
+script = ExtResource("1_oyavq")
+id = &"toy_train"
+display_name = "Toy Train"
+category = "Toys"
+description = "Die-cast metal express carriage. Wheels spin smoothly on their axles."
+rarity = 3
+base_value = 160
+model_path = "res://assets/3d/finds/toy_train/toy_train.glb"
+collision_size = Vector3(0.084, 0.106, 0.156)
+collision_center = Vector3(0, 0.053, -0.002)
+material_type = "metal"

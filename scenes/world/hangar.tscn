@@ -44,6 +44,8 @@
 [ext_resource type="Material" uid="uid://vb5k0dbeftnp" path="res://resources/materials/world/hangar_concrete.tres" id="53_concrete"]
 [ext_resource type="PackedScene" uid="uid://cx6g0f3q2y8kp" path="res://scenes/world/archive_lift_system.tscn" id="54_lift"]
 [ext_resource type="PackedScene" uid="uid://cih8g2t8k7w3a" path="res://scenes/world/red_button.tscn" id="55_button"]
+[ext_resource type="Script" uid="uid://bxjsj802ggnc2" path="res://scenes/world/claims_board.gd" id="56_claims"]
+[ext_resource type="PackedScene" uid="uid://b7v8dax0y102a" path="res://scenes/world/terminal_pc.tscn" id="57_pc"]
 [ext_resource type="PackedScene" path="res://scenes/items/workbench_intake_bin.tscn" id="workbench_bin"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_interior_zone"]
@@ -375,7 +377,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
 [node name="MiddleFront" parent="Architecture/Frames" unique_id=545684237 instance=ExtResource("4_frame")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.8225465)
 
 [node name="Front" parent="Architecture/Frames" unique_id=2146661891 instance=ExtResource("4_frame")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
@@ -632,6 +634,7 @@ shape = SubResource("Box_intake_back")
 [node name="ClaimsBoard" type="StaticBody3D" parent="Equipment" unique_id=1179564625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4219811, 0, 5.5092216)
 collision_mask = 0
+script = ExtResource("56_claims")
 
 [node name="Model" parent="Equipment/ClaimsBoard" unique_id=617751441 instance=ExtResource("10_claims")]
 
@@ -654,6 +657,9 @@ shape = SubResource("Box_claims_leg")
 [node name="BoardCollision" type="CollisionShape3D" parent="Equipment/ClaimsBoard" unique_id=1466305324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.595, -0.045)
 shape = SubResource("Box_claims_board")
+
+[node name="TerminalPC" parent="Equipment" unique_id=819874919 instance=ExtResource("57_pc")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.4, 0, 1.7)
 
 [node name="DisplayShelf" parent="Equipment" unique_id=370526225 instance=ExtResource("11_shelf")]
 transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.36, 0, -3.85)
@@ -682,6 +688,7 @@ transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.88, 1.
 
 [node name="NoticeBoard" type="Node3D" parent="Equipment" unique_id=1429661768]
 transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.88, 1.15, 1.7)
+script = ExtResource("56_claims")
 
 [node name="Model" parent="Equipment/NoticeBoard" unique_id=823211653 instance=ExtResource("26_notice")]
 
@@ -811,7 +818,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 shape = SubResource("Cylinder_bin")
 
 [node name="WorkbenchBox" parent="SetDressing" unique_id=669336578 instance=ExtResource("42_box")]
-transform = Transform3D(0.939373, 0, 0.342898, 0, 1, 0, -0.342898, 0, 0.939373, 3.55, 0, 1.05)
+transform = Transform3D(0.939373, 0, 0.342898, 0, 1, 0, -0.342898, 0, 0.939373, 3.55, 0, 0.7)
 
 [node name="LeftWallPallet" type="StaticBody3D" parent="SetDressing" unique_id=687443870]
 transform = Transform3D(0.169967, 0, 0.98545, 0, 1, 0, -0.98545, 0, 0.169967, -3.4, 0, 0.75)
@@ -897,7 +904,7 @@ spot_angle = 64.0
 spot_angle_attenuation = 0.65
 
 [node name="MiddleFrontLeft" type="SpotLight3D" parent="Lighting" unique_id=1259443727]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, -2, 4.1, 2)
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, -2, 4.1, 2.831829)
 light_color = Color(1, 0.95, 0.85, 1)
 light_energy = 1.85
 light_indirect_energy = 0.0
@@ -912,7 +919,7 @@ spot_angle = 64.0
 spot_angle_attenuation = 0.65
 
 [node name="MiddleFrontRight" type="SpotLight3D" parent="Lighting" unique_id=715895013]
-transform = Transform3D(-0.45217612, -0.62727505, 0.63408417, 0, 0.71091354, 0.7032794, -0.8919287, 0.31800613, -0.32145813, 2, 4.1, 2)
+transform = Transform3D(-0.45217612, -0.6272751, 0.6340842, 0, 0.7109136, 0.70327944, -0.8919287, 0.3180062, -0.32145816, 2, 4.1, 2.831829)
 light_color = Color(1, 0.89, 0.74, 1)
 light_energy = 2.0
 light_indirect_energy = 0.0

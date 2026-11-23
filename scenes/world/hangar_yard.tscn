@@ -276,17 +276,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.03, -1493)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_grass_north")
 
-[node name="GrassSouth" type="MeshInstance3D" parent="Ground"]
+[node name="GrassSouth" type="MeshInstance3D" parent="Ground" unique_id=1901303849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.03, 1513)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_grass_south")
 
-[node name="GrassWest" type="MeshInstance3D" parent="Ground"]
+[node name="GrassWest" type="MeshInstance3D" parent="Ground" unique_id=687829620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1482, -0.03, 0)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_grass_west")
 
-[node name="GrassEast" type="MeshInstance3D" parent="Ground"]
+[node name="GrassEast" type="MeshInstance3D" parent="Ground" unique_id=1065364016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1522, -0.03, 0)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_grass_east")
@@ -306,7 +306,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.001, -2.95)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_apron_west")
 
-[node name="ApronRear" type="MeshInstance3D" parent="Ground"]
+[node name="ApronRear" type="MeshInstance3D" parent="Ground" unique_id=1211984522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, -9)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_apron_rear")
@@ -353,15 +353,15 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, -143)
 shape = SubResource("BoxShape_ground_north")
 
-[node name="South" type="CollisionShape3D" parent="Ground/GroundCollision"]
+[node name="South" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=1371456473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, 163)
 shape = SubResource("BoxShape_ground_south")
 
-[node name="West" type="CollisionShape3D" parent="Ground/GroundCollision"]
+[node name="West" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=1216800152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132, -1, 0)
 shape = SubResource("BoxShape_ground_west")
 
-[node name="East" type="CollisionShape3D" parent="Ground/GroundCollision"]
+[node name="East" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=489917869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172, -1, 0)
 shape = SubResource("BoxShape_ground_east")
 
@@ -742,10 +742,10 @@ transform = Transform3D(0.9888, 0, -0.1494, 0, 1, 0, 0.1494, 0, 0.9888, 8.146453
 transform = Transform3D(0.995, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.995, 11.1, 0, 11.9556)
 
 [node name="Bench" parent="Props" unique_id=196670943 instance=ExtResource("21_bench")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.75, 0, 1.2)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.75, 0, 0.7969947)
 
 [node name="Bin" parent="Props" unique_id=1113776520 instance=ExtResource("20_bin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -0.38093436)
 
 [node name="DrumA" parent="Props" unique_id=58357059 instance=ExtResource("17_drum")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -2.6)
@@ -983,7 +983,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.75, 0.5, 1.2)
 shape = SubResource("BoxShape_bench")
 
 [node name="Bin" type="CollisionShape3D" parent="PropCollision" unique_id=1954493894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.35, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.35, -0.38010722)
 shape = SubResource("BoxShape_bin")
 
 [node name="DrumA" type="CollisionShape3D" parent="PropCollision" unique_id=1907034324]
@@ -1105,7 +1105,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.62, 6.2)
 pixel_size = 0.0045
 modulate = Color(0.93, 0.8, 0.49, 1)
 outline_modulate = Color(0.06, 0.05, 0.04, 1)
-text = "ТЕРМИНАЛ 04"
+text = "TERMINAL 04"
 font_size = 64
 
 [node name="TrimFrontLeft" parent="HangarExterior" unique_id=1343105325 instance=ExtResource("28_trim")]

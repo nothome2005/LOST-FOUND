@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="LOST&FOUND"
-run/main_scene="res://scenes/world/main.tscn"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Settings="*res://scripts/settings/game_settings.gd"
+Directives="*res://scripts/economy/directives_manager.gd"
 
 [display]
 

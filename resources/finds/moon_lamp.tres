@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_dp5ei"]
+
+[resource]
+script = ExtResource("1_dp5ei")
+id = &"moon_lamp"
+display_name = "Moon Lamp"
+category = "Souvenirs"
+description = "Wireless lamp textured with lunar craters. Softly glows in the dim light."
+rarity = 3
+base_value = 140
+model_path = "res://assets/3d/finds/moon_lamp/moon_lamp.glb"
+collision_size = Vector3(0.126, 0.151, 0.126)
+collision_center = Vector3(0, 0.0755, 0)
+material_type = "ceramic"

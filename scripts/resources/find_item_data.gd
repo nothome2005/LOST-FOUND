@@ -7,9 +7,9 @@ extends Resource
 ## Unique ID corresponding to the asset name (e.g. &"toy_duck").
 @export var id: StringName = &""
 ## Localized display name shown in the UI.
-@export var display_name: String = "Предмет"
-## Category classification (e.g. "Электроника", "Одежда и аксессуары", "Сувениры", "Дорожные принадлежности").
-@export var category: String = "Личные вещи"
+@export var display_name: String = "Item"
+## Category classification (e.g. "Electronics", "Clothing & Accessories", "Souvenirs", "Travel Gear").
+@export var category: String = "Personal Effects"
 ## Rich flavor description / inspection lore for this belonging.
 @export_multiline var description: String = ""
 

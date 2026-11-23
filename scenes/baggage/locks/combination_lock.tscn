@@ -10,7 +10,7 @@ size = Vector3(0.032, 0.033, 0.034)
 
 [node name="CombinationLock" type="Node3D" unique_id=1660470059 node_paths=PackedStringArray("targets", "dials", "dial_audio", "unlock_audio")]
 script = ExtResource("2_lock")
-display_name = "Кодовый замок"
+display_name = "Combination Lock"
 targets = [NodePath("Dial01Area"), NodePath("Dial02Area"), NodePath("Dial03Area")]
 interaction_layer = 8
 dials = [NodePath("Model/CombinationLock/Dial01"), NodePath("Model/CombinationLock/Dial02"), NodePath("Model/CombinationLock/Dial03")]

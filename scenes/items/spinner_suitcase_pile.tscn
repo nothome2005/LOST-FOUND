@@ -22,7 +22,7 @@ physics_material_override = SubResource("Physics_luggage")
 linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")
-display_name = "Синий чемодан"
+display_name = "Blue Suitcase"
 live_scene = ExtResource("3_live")
 material_category = 2
 

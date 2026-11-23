@@ -19,7 +19,7 @@ signal dropped
 @onready var pickup_audio: AudioStreamPlayer3D = %PickupAudio
 
 var item_id: StringName = &""
-var display_name: String = "Предмет"
+var display_name: String = "Item"
 var source_baggage: Node
 var _home: Node
 var _pickup_tween: Tween
@@ -123,9 +123,9 @@ func _configure_material_audio(mat: String) -> void:
 				drop_audio.stream = load("res://resources/audio/bag_drops.tres") as AudioStream
 				drop_audio.pitch_scale = 0.95
 
-## Item category (e.g. "Электроника", "Одежда и аксессуары", "Сувениры").
+## Item category (e.g. "Electronics", "Clothing & Accessories", "Souvenirs").
 func get_category() -> String:
-	return item_data.category if item_data != null else "Личные вещи"
+	return item_data.category if item_data != null else "Personal Effects"
 
 ## Flavor lore description.
 func get_description() -> String:
@@ -146,17 +146,17 @@ func get_header_badge() -> String:
 	match get_rarity():
 		1:
 			rarity_stars = "✦"
-			rarity_label = "ОБЫЧНЫЙ"
+			rarity_label = "COMMON"
 		2:
 			rarity_stars = "✦✦"
-			rarity_label = "РЕДКИЙ"
+			rarity_label = "UNCOMMON"
 		3:
 			rarity_stars = "✦✦✦"
-			rarity_label = "ЦЕННЫЙ"
+			rarity_label = "RARE"
 		_:
 			rarity_stars = "✦"
-			rarity_label = "НАХОДКА"
-	return "[ %s  ·  %s %s  ·  %d КР. ]" % [get_category().to_upper(), rarity_stars, rarity_label, get_base_value()]
+			rarity_label = "ITEM"
+	return "[ %s  ·  %s %s  ·  %d CR ]" % [get_category().to_upper(), rarity_stars, rarity_label, get_base_value()]
 
 ## Rotates the item around the vertical Y axis on its resting surface with tactile audio feedback.
 func rotate_on_surface(angle_rad: float) -> void:

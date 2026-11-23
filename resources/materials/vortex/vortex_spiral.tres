@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dcjcdofnvwu25"]
+
+[ext_resource type="Shader" uid="uid://dccnr680g2pu0" path="res://resources/materials/vortex/vortex_spiral.gdshader" id="1_vortex"]
+[ext_resource type="Texture2D" uid="uid://nwn1f1isowx4" path="res://assets/textures/ui/vortex_dust_albedo.png" id="2_dust"]
+
+[resource]
+render_priority = -127
+shader = ExtResource("1_vortex")
+shader_parameter/flow_texture = ExtResource("2_dust")
+shader_parameter/umber = Color(0.31, 0.2, 0.16, 1)
+shader_parameter/ochre = Color(0.68, 0.47, 0.29, 1)
+shader_parameter/angular_speed = 0.15
+shader_parameter/growth = 0.175
+shader_parameter/sides = 7

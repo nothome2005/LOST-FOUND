@@ -1,37 +1,37 @@
 class_name ArchiveLiftSystem
 extends Node3D
 
-## Автоматизированная система спуска архивной клети в шахту.
-## Включает раздвижной люк, опускающуюся клеть, подъемный кран и очистку архивированного багажа.
+## Automated archive lift descent system into the shaft.
+## Includes sliding floor hatch, descending cage, crane mechanism and baggage archival cleanup.
 
 const MOTOR_FADE_S: float = 0.12
 const MOTOR_FADE_DB: float = -30.0
 
-# 1. Сигналы
+# 1. Signals
 signal cycle_started
 signal luggage_archived(count: int)
 signal cycle_completed
 
-# 2. Экспортируемые параметры
+# 2. Exported parameters
 @export_group("Components")
-## Кнопка запуска на стене (если привязана)
+## Wall start button (if bound)
 @export var trigger_button: RedButton
-## Напольный люк шахты
+## Shaft floor hatch
 @export var hatch: ArchiveHatch
 
 @export_group("Audio")
-## Звук работы лебедки крана / движения тросов
+## Winch motor / cable movement sound
 @export var motor_audio: AudioStreamPlayer3D
-## Звук утилизации/архивации багажа внизу шахты
+## Baggage archival / processing sound at bottom of shaft
 @export var archive_audio: AudioStreamPlayer3D
 
-# 3. @onready-ссылки на ноды
+# 3. @onready node references
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var archive_cage: AnimatableBody3D = %ArchiveCage
 @onready var luggage_detector: Area3D = %LuggageDetector
 @onready var entrance_barrier: AnimatableBody3D = get_node_or_null("%EntranceBarrier") as AnimatableBody3D
 
-# 4. Переменные состояния
+# 4. State variables
 var is_active: bool = false
 var _descending_luggage: Array[RigidBody3D] = []
 var _motor_volume_db: float = -4.0
@@ -57,7 +57,7 @@ func _physics_process(_delta: float) -> void:
 		_update_player_in_cage()
 
 
-## Запускает полный автоматический цикл спуска, архивации и подъема.
+## Starts full automatic descent, archival, and ascent cycle.
 func start_cycle() -> void:
 	if is_active or has_player_in_cage():
 		return
@@ -75,7 +75,7 @@ func start_cycle() -> void:
 		animation_player.play(&"lift_cycle")
 
 
-## Вызывается AnimationPlayer при старте спуска клети.
+## Called by AnimationPlayer when cage descent begins.
 func _on_descent_started() -> void:
 	_descending_luggage.clear()
 	if luggage_detector != null:
@@ -87,24 +87,24 @@ func _on_descent_started() -> void:
 	_play_motor()
 
 
-## Вызывается AnimationPlayer, когда клеть встала на дно шахты.
+## Called by AnimationPlayer when cage reaches shaft bottom.
 func _on_descent_finished() -> void:
 	_stop_motor()
 
 
-## Вызывается AnimationPlayer при достижении дна шахты для очистки багажа.
+## Called by AnimationPlayer when cage reaches bottom to clear archived luggage.
 func _archive_contents() -> void:
 	var count: int = 0
 	var to_archive: Array[Node3D] = []
 	
-	# Сбор из детектора клети
+	# Collect from cage detector
 	if luggage_detector != null:
 		var bodies: Array[Node3D] = luggage_detector.get_overlapping_bodies()
 		for body: Node3D in bodies:
 			if _is_archivable(body) and not to_archive.has(body):
 				to_archive.append(body)
 	
-	# Сбор из отслеживаемых при спуске
+	# Collect from descent-tracked objects
 	for item: RigidBody3D in _descending_luggage:
 		if is_instance_valid(item) and not to_archive.has(item):
 			to_archive.append(item)
@@ -121,7 +121,7 @@ func _archive_contents() -> void:
 	luggage_archived.emit(count)
 
 
-## Проверяет, является ли объект багажом/предметом для архивации (не игрок).
+## Checks if object is luggage/item to archive (not player).
 func _is_archivable(node: Node) -> bool:
 	if node == null or not is_instance_valid(node):
 		return false
@@ -132,17 +132,17 @@ func _is_archivable(node: Node) -> bool:
 	return node is RigidBody3D and (node.is_in_group(&"luggage") or node.is_in_group(&"find_item"))
 
 
-## Вызывается AnimationPlayer при старте подъема клети.
+## Called by AnimationPlayer when cage ascent begins.
 func _on_ascent_started() -> void:
 	_play_motor()
 
 
-## Вызывается AnimationPlayer, когда клеть вернулась на уровень загрузки.
+## Called by AnimationPlayer when cage returns to loading level.
 func _on_ascent_finished() -> void:
 	_stop_motor()
 
 
-## Запускает петлю двигателя лебедки с коротким нарастанием громкости.
+## Starts winch motor loop with fade in.
 func _play_motor() -> void:
 	if motor_audio == null:
 		return
@@ -153,7 +153,7 @@ func _play_motor() -> void:
 	_motor_tween.tween_property(motor_audio, "volume_db", _motor_volume_db, MOTOR_FADE_S)
 
 
-## Плавно гасит двигатель, чтобы петля не обрывалась щелчком.
+## Smoothly fades out winch motor to prevent audio clicks.
 func _stop_motor() -> void:
 	if motor_audio == null or not motor_audio.playing:
 		return
@@ -170,7 +170,7 @@ func _kill_motor_tween() -> void:
 	_motor_tween = null
 
 
-## Вызывается анимацией для подачи команды закрытия люка.
+## Called by animation to signal hatch closing.
 func _request_close_hatch() -> void:
 	if hatch != null:
 		hatch.close_hatch()
@@ -187,7 +187,7 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		cycle_completed.emit()
 
 
-## Управляет защитным коллайдером шахты на уровне пола при движении клети.
+## Controls protective floor collider around shaft during cage movement.
 func _set_shaft_barrier(closed: bool) -> void:
 	if entrance_barrier != null:
 		var col: CollisionShape3D = entrance_barrier.get_node_or_null("CollisionShape3D") as CollisionShape3D
@@ -195,7 +195,7 @@ func _set_shaft_barrier(closed: bool) -> void:
 			col.disabled = not closed
 
 
-## Проверяет, находится ли игрок внутри клети.
+## Checks if player is inside the cage.
 func has_player_in_cage() -> bool:
 	if luggage_detector == null:
 		return false
@@ -209,7 +209,7 @@ func _on_luggage_detector_body_changed(_body: Node3D) -> void:
 	_update_player_in_cage()
 
 
-## Синхронизирует блокировку кнопки с присутствием игрока в клети.
+## Syncs button lockout with player presence inside cage.
 func _update_player_in_cage() -> void:
 	var in_cage: bool = has_player_in_cage()
 	if trigger_button != null:

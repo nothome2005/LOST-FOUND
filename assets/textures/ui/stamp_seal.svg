@@ -6,6 +6,6 @@
     <!-- Stamp text -->
     <text x="60" y="20" font-family="monospace, sans-serif" font-size="10" font-weight="bold" fill="#A83224" text-anchor="middle" letter-spacing="2">LOST &amp; FOUND</text>
     <line x1="16" y1="24" x2="104" y2="24" stroke="#A83224" stroke-width="0.8"/>
-    <text x="60" y="36" font-family="monospace, sans-serif" font-size="8" font-weight="bold" fill="#A83224" text-anchor="middle" letter-spacing="1.5">ТЕРМИНАЛ 04</text>
+    <text x="60" y="36" font-family="monospace, sans-serif" font-size="8" font-weight="bold" fill="#A83224" text-anchor="middle" letter-spacing="1.5">TERMINAL 04</text>
   </g>
 </svg>

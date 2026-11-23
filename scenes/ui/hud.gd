@@ -27,6 +27,10 @@ signal quit_requested
 @onready var focus_tag: PanelContainer = %FocusTag
 @onready var focus_name_label: Label = %FocusName
 @onready var focus_action_label: Label = %FocusAction
+@onready var hud_balance_label: Label = get_node_or_null("%HudBalanceLabel") as Label
+@onready var hud_toast_label: Label = get_node_or_null("%HudToastLabel") as Label
+
+var _toast_tween: Tween
 
 ## Tracks whether this HUD has installed a native cursor.
 var _inspection_cursor_active: bool = false
@@ -45,6 +49,28 @@ func _ready() -> void:
 	_attach_button_feedback(resume_button)
 	_attach_button_feedback(settings_button)
 	_attach_button_feedback(quit_button)
+	if get_node_or_null("/root/Directives") != null:
+		var d_mgr = get_node("/root/Directives")
+		d_mgr.balance_changed.connect(_on_directives_balance_changed)
+		d_mgr.notification_posted.connect(_on_directives_notification)
+		_on_directives_balance_changed(d_mgr.balance)
+
+func _on_directives_balance_changed(new_balance: int) -> void:
+	if hud_balance_label != null:
+		hud_balance_label.text = "BALANCE: %d CR" % new_balance
+
+func _on_directives_notification(title: String, message: String, _is_success: bool) -> void:
+	if hud_toast_label == null:
+		return
+	hud_toast_label.text = "[ %s: %s ]" % [title, message]
+	hud_toast_label.visible = true
+	hud_toast_label.modulate = Color.WHITE
+	if _toast_tween != null and _toast_tween.is_running():
+		_toast_tween.kill()
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(2.5)
+	_toast_tween.tween_property(hud_toast_label, "modulate:a", 0.0, 0.5)
+	_toast_tween.tween_callback(func(): hud_toast_label.visible = false)
 
 func _ensure_nodes() -> void:
 	if context_panel == null and has_node("%ContextPanel"):
@@ -107,7 +133,7 @@ func show_context(item_name: String, action: String, carrying: bool) -> void:
 	focus_action_label.text = clean_action if not clean_action.is_empty() else action
 	focus_tag.reset_size()
 	
-	carry_status.text = "БАГАЖ В РУКАХ" if carrying else "РУКИ СВОБОДНЫ"
+	carry_status.text = "CARRYING LUGGAGE" if carrying else "HANDS EMPTY"
 	crosshair.text = "○" if not item_name.is_empty() else "·"
 
 ## Attaches the floating prompt to the luggage selected by the interaction ray.
@@ -193,7 +219,7 @@ func close_settings() -> void:
 	settings_menu.close_menu()
 
 func _show_pause_page() -> void:
-	folder_tab_title.text = "ПАУЗА"
+	folder_tab_title.text = "PAUSE"
 	pause_page.visible = true
 	pause_page.position = Vector2.ZERO
 	pause_page.modulate.a = 1.0
@@ -202,7 +228,7 @@ func _show_pause_page() -> void:
 func _on_settings_pressed() -> void:
 	if _page_tween and _page_tween.is_valid():
 		_page_tween.kill()
-	folder_tab_title.text = "НАСТРОЙКИ"
+	folder_tab_title.text = "SETTINGS"
 	pause_page.visible = false
 	settings_menu.show_menu()
 	settings_menu.position.x = 20.0
@@ -214,7 +240,7 @@ func _on_settings_pressed() -> void:
 func _on_settings_closed() -> void:
 	if _page_tween and _page_tween.is_valid():
 		_page_tween.kill()
-	folder_tab_title.text = "ПАУЗА"
+	folder_tab_title.text = "PAUSE"
 	settings_menu.visible = false
 	pause_page.visible = true
 	pause_page.position.x = -20.0
