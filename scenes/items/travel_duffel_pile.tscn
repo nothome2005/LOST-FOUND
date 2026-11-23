@@ -19,7 +19,7 @@ mass = 3.0
 linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")
-display_name = "Зелёная дорожная сумка"
+display_name = "Green Travel Duffel"
 live_scene = ExtResource("3_live")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=564445385]

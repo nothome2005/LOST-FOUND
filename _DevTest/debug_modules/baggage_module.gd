@@ -60,6 +60,6 @@ func prepare(main: Node) -> void:
 
 
 func describe() -> String:
-	return "Ангар: %d шт. (заспавнено %d из %d, прилёт на %d-м)" % [
+	return "Hangar: %d pcs (spawned %d of %d, arrival at %d)" % [
 		max_hangar_baggage, current_hangar_count, max_hangar_baggage, maxi(max_hangar_baggage - 1, 0)
 	]

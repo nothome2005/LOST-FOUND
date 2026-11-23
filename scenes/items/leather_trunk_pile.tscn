@@ -17,7 +17,7 @@ mass = 6.0
 linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")
-display_name = "Кожаный дорожный кофр"
+display_name = "Leather Travel Trunk"
 live_scene = ExtResource("3_live")
 material_category = 1
 

@@ -6,7 +6,7 @@ extends SceneTree
 const BAG_SCENES: Array[Dictionary] = [
 	{
 		"type": "SpinnerSuitcase",
-		"display": "Синий чемодан",
+		"display": "Blue Suitcase",
 		"scene": "res://scenes/items/spinner_suitcase_pile.tscn",
 		"size": Vector3(0.44, 0.31, 0.74),
 		"mass": 4.0,
@@ -14,7 +14,7 @@ const BAG_SCENES: Array[Dictionary] = [
 	},
 	{
 		"type": "LeatherTrunk",
-		"display": "Кожаный кофр",
+		"display": "Leather Travel Trunk",
 		"scene": "res://scenes/items/leather_trunk_pile.tscn",
 		"size": Vector3(0.67, 0.30, 0.51),
 		"mass": 5.5,
@@ -22,7 +22,7 @@ const BAG_SCENES: Array[Dictionary] = [
 	},
 	{
 		"type": "MetalCase",
-		"display": "Кейс «Сатурн»",
+		"display": "Case with \"Saturn\" Sticker",
 		"scene": "res://scenes/items/metal_case_pile.tscn",
 		"size": Vector3(0.55, 0.20, 0.44),
 		"mass": 3.5,
@@ -30,7 +30,7 @@ const BAG_SCENES: Array[Dictionary] = [
 	},
 	{
 		"type": "DuckBag",
-		"display": "Сумка с уткой",
+		"display": "Pink Duck Duffel Bag",
 		"scene": "res://scenes/items/duck_bag_pile.tscn",
 		"size": Vector3(0.51, 0.22, 0.42),
 		"mass": 1.8,
@@ -38,7 +38,7 @@ const BAG_SCENES: Array[Dictionary] = [
 	},
 	{
 		"type": "TravelDuffel",
-		"display": "Дорожная сумка",
+		"display": "Green Travel Duffel",
 		"scene": "res://scenes/items/travel_duffel_pile.tscn",
 		"size": Vector3(0.65, 0.38, 0.42),
 		"mass": 2.2,
@@ -198,7 +198,7 @@ func _run() -> void:
 	for spec: Dictionary in BAG_SCENES:
 		var tname: String = spec["type"]
 		var dname: String = spec["display"]
-		print("    - %s (%s): %d шт." % [dname, tname, type_counts[tname]])
+		print("    - %s (%s): %d pcs" % [dname, tname, type_counts[tname]])
 	print("  Total cargo volume: %.2f m3 (%.1f%% of hold clearance)" % [total_volume, (total_volume / hold_vol) * 100.0])
 	print("  Total empty luggage mass: %.1f kg (%.2f tonnes)" % [total_mass, total_mass / 1000.0])
 	print("  Estimated full luggage mass (@ 20 kg/bag): %.1f tonnes" % [(total_count * 20.0) / 1000.0])
@@ -254,8 +254,8 @@ func _calculate_floor_capacity() -> void:
 		s_idx += 1
 
 	print("EXPERIMENT 1 (SINGLE FLOOR LAYER):")
-	print("  - Заполнение всего пола (1 слой): %d чемоданов" % full_count)
-	print("  - С проходом 1 метр для игрока (1 слой): %d чемоданов" % aisle_count)
+	print("  - Full floor fill (1 layer): %d suitcases" % full_count)
+	print("  - With 1m player aisle (1 layer): %d suitcases" % aisle_count)
 	print("------------------------------------------------------------------")
 
 
@@ -277,7 +277,7 @@ func _calculate_aisle_3d_capacity() -> void:
 		s_idx += 1
 
 	print("EXPERIMENT 2 (3D STACKING WITH 1.0M CENTRAL AISLE):")
-	print("  - Загрузка высокими штабелями с проходом для игрока: %d чемоданов" % total_aisle_3d)
+	print("  - High stack loading with player aisle: %d suitcases" % total_aisle_3d)
 	print("------------------------------------------------------------------")
 
 

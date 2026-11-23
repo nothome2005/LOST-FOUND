@@ -50,7 +50,7 @@ func _run() -> void:
 	_check(not lift.is_active, "Lift is initially inactive")
 	_check(not button.is_busy, "Button is not busy")
 	_check(not button.is_locked_by_cage, "Button is not locked initially")
-	_check(button.get_door_prompt() == "E  ·  Запустить", "Button prompt is 'E  ·  Запустить'")
+	_check(button.get_door_prompt() == "E  ·  Start Lift", "Button prompt is 'E  ·  Start Lift'")
 	
 	var barrier_col: CollisionShape3D = lift.entrance_barrier.get_node("CollisionShape3D") as CollisionShape3D
 	_check(barrier_col != null and barrier_col.disabled, "EntranceBarrier collision is disabled in idle (entrance open)")
@@ -69,7 +69,7 @@ func _run() -> void:
 	
 	_check(lift.has_player_in_cage(), "Lift detects player is inside the cage")
 	_check(button.is_locked_by_cage, "RedButton enters locked_by_cage state")
-	_check(button.get_door_prompt() == "Нельзя запустить из клети", "Button prompt shows 'Нельзя запустить из клети'")
+	_check(button.get_door_prompt() == "Cannot activate from inside cage", "Button prompt shows 'Cannot activate from inside cage'")
 	
 	# Step 2: Player attempts to press button from inside the cage
 	print("\n--- [Phase 3] Player Cannot Launch From Inside Cage ---")
@@ -90,7 +90,7 @@ func _run() -> void:
 	
 	_check(not lift.has_player_in_cage(), "Player has safely exited the cage")
 	_check(not button.is_locked_by_cage, "Button is no longer locked by cage")
-	_check(button.get_door_prompt() == "E  ·  Запустить", "Button prompt restored to 'E  ·  Запустить'")
+	_check(button.get_door_prompt() == "E  ·  Start Lift", "Button prompt restored to 'E  ·  Start Lift'")
 	
 	# Step 4: Player launches lift from outside
 	print("\n--- [Phase 5] Launch Lift & Verify Entrance Barrier Seals Shaft ---")
@@ -148,7 +148,7 @@ func _run() -> void:
 	_check(not lift.is_active, "Lift cycle completed")
 	_check(barrier_col.disabled, "EntranceBarrier collision disabled upon completion (reopened)")
 	_check(not button.is_busy, "Button is no longer busy")
-	_check(button.get_door_prompt() == "E  ·  Запустить", "Button prompt restored to 'E  ·  Запустить'")
+	_check(button.get_door_prompt() == "E  ·  Start Lift", "Button prompt restored to 'E  ·  Start Lift'")
 	
 	main.queue_free()
 	_finish()

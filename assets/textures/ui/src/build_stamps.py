@@ -72,8 +72,8 @@ def build_seal():
     d.ellipse([16, 16, size - 16, size - 16], outline=INK + (255,), width=7)
     d.ellipse([34, 34, size - 34, size - 34], outline=INK + (255,), width=3)
     d.ellipse([150, 150, size - 150, size - 150], outline=INK + (255,), width=3)
-    circular_text(img, "СЛУЖБА ПОТЕРЯННОГО БАГАЖА", c, 196, font("courbd.ttf", 40))
-    circular_text(img, "ТЕРМИНАЛ 04 · УЧЁТ", c, 196, font("courbd.ttf", 40), bottom=True)
+    circular_text(img, "LOST & FOUND SERVICE", c, 196, font("courbd.ttf", 38))
+    circular_text(img, "TERMINAL 04 · LOGS", c, 196, font("courbd.ttf", 38), bottom=True)
     plane = [
         (0, -78), (9, -34), (66, 8), (66, 22), (9, 10), (7, 46), (26, 62),
         (26, 74), (0, 66), (-26, 74), (-26, 62), (-7, 46), (-9, 10),
@@ -95,7 +95,7 @@ def build_pause_stamp():
     d = ImageDraw.Draw(img)
     d.rectangle([6, 6, w - 6, h - 6], outline=INK + (255,), width=6)
     d.rectangle([18, 18, w - 18, h - 18], outline=INK + (255,), width=2)
-    title = "ПЕРЕРЫВ"
+    title = "PAUSED"
     fnt = font("courbd.ttf", 86)
     spacing = 14
     widths = [d.textlength(ch, font=fnt) for ch in title]
@@ -105,7 +105,7 @@ def build_pause_stamp():
         d.text((x, 46), ch, font=fnt, fill=INK + (255,))
         x += cw + spacing
     d.line([40, 152, w - 40, 152], fill=INK + (255,), width=2)
-    d.text((w / 2, 178), "СМЕНА ПРИОСТАНОВЛЕНА", font=font("courbd.ttf", 26),
+    d.text((w / 2, 178), "SHIFT PAUSED", font=font("courbd.ttf", 26),
            fill=INK + (255,), anchor="mm")
     wear(img, 23, base=0.55).save(os.path.join(OUT, "stamp_pause.png"))
     print("wrote stamp_pause.png")

@@ -1,24 +1,24 @@
 class_name ArchiveHatch
 extends Node3D
 
-## Напольный люк шахты спуска архива.
-## Управляет раздвижными створками и звуковыми эффектами при открытии/закрытии.
+## Floor hatch for the archive descent shaft.
+## Controls sliding panels and sound effects on opening and closing.
 
-# 1. Сигналы
+# 1. Signals
 signal opened
 signal closed
 
-# 2. Экспортируемые параметры
+# 2. Exported parameters
 @export_group("Audio")
-## Звук движения створок люка
+## Sound of sliding hatch doors
 @export var slide_audio: AudioStreamPlayer3D
-## Звук смыкания/блокировки створок люка
+## Sound of hatch doors sealing/locking
 @export var latch_audio: AudioStreamPlayer3D
 
-# 3. @onready-ссылки на ноды
+# 3. @onready node references
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 
-# 4. Переменные состояния
+# 4. State variables
 var is_open: bool = false
 
 
@@ -27,12 +27,12 @@ func _ready() -> void:
 		animation_player.animation_finished.connect(_on_animation_finished)
 
 
-## Возвращает текущее состояние люка.
+## Returns current hatch state.
 func is_hatch_open() -> bool:
 	return is_open
 
 
-## Плавно открывает створки люка.
+## Smoothly opens hatch doors.
 func open_hatch() -> void:
 	if is_open or (animation_player != null and animation_player.is_playing()):
 		return
@@ -43,7 +43,7 @@ func open_hatch() -> void:
 		animation_player.play(&"open")
 
 
-## Плавно закрывает створки люка.
+## Smoothly closes hatch doors.
 func close_hatch() -> void:
 	if not is_open or (animation_player != null and animation_player.is_playing()):
 		return

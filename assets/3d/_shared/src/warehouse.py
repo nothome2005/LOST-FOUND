@@ -570,6 +570,37 @@ def _notice_board(root, m):
         box("Photo", (x, .034, z + .008), (.13, .003, .095), m["screen"], root, 0)
 
 
+def _terminal_pc(root, m):
+    _table_frame(root, m, 1.10, .65, .74, m["wood_dark"])
+    box("DeskTop", (0, 0, .748), (1.10, .65, .044), m["wood"], root, .012)
+    box("DeskUnderboard", (0, -.12, .45), (1.00, .02, .40), m["wood_dark"], root)
+
+    tower = empty("PCTower", (.36, 0, .21), root)
+    box("TowerCase", (0, 0, 0), (.20, .44, .38), m["machine"], tower, .008)
+    box("TowerBezel", (0, .221, 0), (.19, .012, .37), m["dark"], tower, .004)
+    box("CDDrive", (0, .225, .12), (.14, .008, .035), m["machine"], tower, .002)
+    cylinder("PowerButton", (.06, .226, .04), .010, .008, m["green_lit"], tower, axis="Y")
+
+    mon = empty("Monitor", (-.08, 0, .77), root)
+    cylinder("StandFoot", (0, 0, .012), .11, .024, m["machine"], mon)
+    cylinder("StandNeck", (0, 0, .044), .038, .050, m["steel_dark"], mon)
+    box("MonitorHousing", (0, 0, .205), (.42, .36, .34), m["machine"], mon, .020)
+    box("MonitorBackSlope", (0, -.12, .205), (.32, .22, .26), m["machine"], mon, .028)
+    box("MonitorBezel", (0, .175, .205), (.38, .022, .30), m["dark"], mon, .008)
+    box("ScreenGlass", (0, .186, .205), (.33, .010, .25), m["screen"], mon, .004)
+
+    kb = empty("Keyboard", (-.08, .20, .775), root)
+    kb.rotation_euler.x = -.08
+    box("KeyboardBase", (0, 0, 0), (.36, .14, .018), m["machine"], kb, .004)
+    box("KeyBlock", (0, .008, .010), (.33, .11, .006), m["dark"], kb, .002)
+
+    mouse = empty("Mouse", (.22, .18, .773), root)
+    box("MouseBody", (0, 0, 0), (.065, .10, .024), m["machine"], mouse, .006)
+    box("MouseButtons", (0, .025, .012), (.055, .035, .004), m["dark"], mouse, .002)
+
+    empty("TerminalView", (-.08, .55, 1.05), root)
+
+
 def _ceiling_duct(root, m):
     box("DuctBody", (0, 0, 0), (.62, 3.90, .52), m["steel"], root, .012)
     for y in (-1.925, 0.0, 1.925):
@@ -794,6 +825,7 @@ BUILDERS = {
     "hangar_frame": _hangar_frame, "hangar_roof": _hangar_roof, "hangar_window": _hangar_window,
     "hangar_gable": _hangar_gable, "hangar_door": _hangar_door,
     "pegboard": _pegboard, "toolbox": _toolbox, "notice_board": _notice_board,
+    "terminal_pc": _terminal_pc,
     "ceiling_duct": _ceiling_duct, "wall_conduit": _wall_conduit,
     "electrical_panel": _electrical_panel, "fire_extinguisher": _fire_extinguisher,
     "wall_clock": _wall_clock, "pendant_lamp": _pendant_lamp,

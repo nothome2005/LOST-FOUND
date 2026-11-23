@@ -41,7 +41,7 @@ columns = 2
 [node name="MasterLabel" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=825180783]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
-text = "Общая громкость"
+text = "Master Volume"
 vertical_alignment = 1
 
 [node name="MasterRow" type="HBoxContainer" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=1444284552]
@@ -74,7 +74,7 @@ vertical_alignment = 1
 [node name="MusicLabel" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=1320340325]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
-text = "Музыка"
+text = "Music"
 vertical_alignment = 1
 
 [node name="MusicRow" type="HBoxContainer" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=290013917]
@@ -107,7 +107,7 @@ vertical_alignment = 1
 [node name="EffectsLabel" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=845381058]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
-text = "Эффекты"
+text = "Effects"
 vertical_alignment = 1
 
 [node name="EffectsRow" type="HBoxContainer" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=489410837]
@@ -140,7 +140,7 @@ vertical_alignment = 1
 [node name="AmbienceLabel" type="Label" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=260347669]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
-text = "Атмосфера"
+text = "Ambience"
 vertical_alignment = 1
 
 [node name="AmbienceRow" type="HBoxContainer" parent="Tabs/AudioTab/AudioContent/AudioGrid" unique_id=809827780]
@@ -193,7 +193,7 @@ columns = 2
 [node name="FrameRateLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=2073602068]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
-text = "Частота кадров"
+text = "Frame Rate Limit"
 vertical_alignment = 1
 
 [node name="FrameRateOption" type="OptionButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1759960242]
@@ -206,7 +206,7 @@ size_flags_vertical = 4
 [node name="VSyncLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=919271049]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
-text = "Вертикальная синхронизация"
+text = "V-Sync"
 vertical_alignment = 1
 
 [node name="VSyncCheck" type="CheckButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1938231730]
@@ -236,7 +236,7 @@ grow_vertical = 2
 [node name="FullscreenLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=523743316]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
-text = "Полноэкранный режим"
+text = "Fullscreen"
 vertical_alignment = 1
 
 [node name="FullscreenCheck" type="CheckButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1767803038]
@@ -268,7 +268,7 @@ custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.6, 0.45, 1)
 theme_override_font_sizes/font_size = 15
-text = "Текущая частота"
+text = "Current FPS"
 vertical_alignment = 1
 
 [node name="FpsValue" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1259037156]
@@ -286,7 +286,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 48)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "НАЗАД  ·  ESC"
+text = "BACK  ·  ESC"
 
 [node name="SaveTimer" type="Timer" parent="." unique_id=1226070290]
 unique_name_in_owner = true

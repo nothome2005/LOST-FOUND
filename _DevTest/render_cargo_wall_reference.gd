@@ -70,7 +70,7 @@ func _run() -> void:
 	# Update debug status label
 	var status_lbl: Label = sandbox.get_node_or_null("DebugUI/Margin/DebugStatus") as Label
 	if status_lbl != null:
-		status_lbl.text = "DEBUG SANDBOX (F6) — FPS: %.0f\nАнгар: 3 шт.\nСамолёт: на перроне, груз %d шт. (активных нод: %d, 3-Tier Shell)\nИгрок: (53.5, 5.1, 8.0), -90°" % [
+		status_lbl.text = "DEBUG SANDBOX (F6) — FPS: %.0f\nHangar: 3 pcs\nAircraft: on apron, cargo %d pcs (active nodes: %d, 3-Tier Shell)\nPlayer: (53.5, 5.1, 8.0), -90°" % [
 			Engine.get_frames_per_second(), total, manifested
 		]
 

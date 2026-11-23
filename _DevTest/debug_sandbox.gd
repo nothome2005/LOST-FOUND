@@ -90,11 +90,11 @@ func _update_status_overlay() -> void:
 		return
 	var fps: int = roundi(Engine.get_frames_per_second())
 	var lines: PackedStringArray = ["DEBUG SANDBOX (F6) — FPS: %d" % fps]
-	lines.append(_describe(apply_baggage, $Modules/Baggage, "Ангар: без изменений"))
-	lines.append(_describe(apply_aircraft, $Modules/Aircraft, "Самолёт: без изменений"))
-	lines.append(_describe(apply_sequence, $Modules/Sequence, "Тревога: без изменений"))
-	lines.append(_describe(apply_door, $Modules/Door, "Дверь: без изменений"))
-	lines.append(_describe(apply_player, $Modules/Player, "Игрок: без изменений"))
+	lines.append(_describe(apply_baggage, $Modules/Baggage, "Hangar: unchanged"))
+	lines.append(_describe(apply_aircraft, $Modules/Aircraft, "Aircraft: unchanged"))
+	lines.append(_describe(apply_sequence, $Modules/Sequence, "Alert: unchanged"))
+	lines.append(_describe(apply_door, $Modules/Door, "Door: unchanged"))
+	lines.append(_describe(apply_player, $Modules/Player, "Player: unchanged"))
 	_status.text = "\n".join(lines)
 
 

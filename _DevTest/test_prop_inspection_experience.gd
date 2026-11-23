@@ -33,16 +33,16 @@ func _run() -> void:
 	item.setup_item(alarm_data)
 	root.add_child(item)
 	
-	_check(item.display_name == "Будильник", "Item display name matches")
-	_check(item.get_category() == "Электроника", "Item category matches")
+	_check(item.display_name == "Alarm Clock", "Item display name matches")
+	_check(item.get_category() == "Electronics", "Item category matches")
 	_check(item.get_rarity() == 2, "Item rarity matches")
 	_check(item.get_base_value() == 45, "Item base value matches")
 	_check(not item.get_description().is_empty(), "Item has flavor lore description")
 	
 	var badge: String = item.get_header_badge()
-	_check(badge.contains("ЭЛЕКТРОНИКА"), "Badge contains category: %s" % badge)
+	_check(badge.contains("ELECTRONICS"), "Badge contains category: %s" % badge)
 	_check(badge.contains("✦✦"), "Badge contains rarity stars: %s" % badge)
-	_check(badge.contains("45 КР."), "Badge contains value: %s" % badge)
+	_check(badge.contains("45 CR"), "Badge contains value: %s" % badge)
 	
 	# Test 2: Surface rotation on workbench / inside bag
 	item.global_position = Vector3(1.0, 0.9, 1.0)
@@ -68,8 +68,8 @@ func _run() -> void:
 	root.add_child(hud)
 	await _frames(2)
 	
-	var test_name: String = "[ ЭЛЕКТРОНИКА  ·  ✦✦ РЕДКИЙ  ·  45 КР. ]\nБудильник"
-	var test_action: String = "Винтажный механический будильник с двумя колокольчиками.\n\nЗажать ЛКМ  ·  Переместить   ПКМ  ·  Повернуть   E  ·  Взять"
+	var test_name: String = "[ ELECTRONICS  ·  ✦✦ UNCOMMON  ·  45 CR ]\nAlarm Clock"
+	var test_action: String = "Vintage mechanical alarm clock with twin bells.\n\nHold LMB  ·  Move   RMB  ·  Rotate   E  ·  Take"
 	hud.show_context(test_name, test_action, false)
 	
 	var badge_label: Label = hud.get_node("%ItemBadge") as Label
@@ -81,18 +81,18 @@ func _run() -> void:
 	
 	_check(panel.size_flags_horizontal == Control.SIZE_SHRINK_END, "ContextPanel is aligned to the right side of the screen")
 	_check(badge_label.visible and badge_label.text.contains("✦✦"), "HUD ItemBadge displays rarity badge")
-	_check(name_label.text == "Будильник", "HUD ItemName displays clean title")
-	_check(desc_label.visible and desc_label.text.contains("Винтажный механический будильник"),
+	_check(name_label.text == "Alarm Clock", "HUD ItemName displays clean title")
+	_check(desc_label.visible and desc_label.text.contains("Vintage mechanical alarm clock"),
 		"HUD ItemDescription displays lore text")
-	_check(act_label.text.contains("ПКМ  ·  Повернуть"), "HUD Action displays workbench controls hint")
-	_check(focus_name.text == "Будильник", "3D floating focus tag remains clean and compact")
+	_check(act_label.text.contains("RMB  ·  Rotate"), "HUD Action displays workbench controls hint")
+	_check(focus_name.text == "Alarm Clock", "3D floating focus tag remains clean and compact")
 	
 	# Test with normal non-item context (e.g. luggage or door)
-	hud.show_context("Чемодан", "F  ·  Осмотреть    E  ·  Взять", false)
+	hud.show_context("Luggage", "F  ·  Inspect    E  ·  Take", false)
 	_check(not badge_label.visible, "ItemBadge is hidden for normal luggage")
 	_check(not desc_label.visible, "ItemDescription is hidden for normal luggage")
-	_check(name_label.text == "Чемодан", "ItemName is Чемодан")
-	_check(act_label.text == "F  ·  Осмотреть    E  ·  Взять", "Action displays standard prompt")
+	_check(name_label.text == "Luggage", "ItemName is Luggage")
+	_check(act_label.text == "F  ·  Inspect    E  ·  Take", "Action displays standard prompt")
 	
 	hud.queue_free()
 	await _frames(2)

@@ -81,14 +81,14 @@ func can_carry() -> bool:
 ## Returns the hint for aiming at the case body.
 func get_prompt() -> String:
 	if _resetting_locks:
-		return "Замки закрываются"
+		return "Locks closing"
 	if _at_workbench:
 		if _unlocked:
 			if lid_pop_progress > 0.0 and _lid_progress <= lid_pop_progress:
-				return "Замок открыт  ·  Наведитесь на край крышки"
-			return "Наведитесь на край крышки"
-		return "Наведитесь на замок"
-	return "E  ·  Взять"
+				return "Lock opened  ·  Aim at the edge of the lid"
+			return "Aim at the edge of the lid"
+		return "Aim at the lock"
+	return "E  ·  Take"
 
 
 ## Returns whether the aimed lid grip is currently available.
@@ -99,8 +99,8 @@ func can_grab_lid(target: Area3D) -> bool:
 ## Describes the action available at the lid edge.
 func get_grip_prompt() -> String:
 	if lid_pop_progress > 0.0 and _lid_progress <= lid_pop_progress:
-		return "Замок открыт  ·  Удерживайте ЛКМ и потяните крышку"
-	return "Удерживайте ЛКМ, чтобы взяться за край"
+		return "Lock opened  ·  Hold LMB and pull lid"
+	return "Hold LMB to grip the edge"
 
 
 ## Records how the exact point under the reticle travels around the hinge.

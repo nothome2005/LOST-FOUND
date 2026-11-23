@@ -59,7 +59,7 @@ func _run() -> void:
 	print("PASS: All 8 sticker variations tested on pile_bag")
 
 	# Test 3: prepare_live() workbench handoff
-	pile_bag.set_sticker(3) # "Спутник"
+	pile_bag.set_sticker(3) # "Satellite"
 	var live_bag: RigidBody3D = pile_bag.prepare_live()
 	if live_bag == null:
 		printerr("FAIL: prepare_live() returned null")
@@ -74,8 +74,8 @@ func _run() -> void:
 			failures += 1
 		else:
 			print("PASS: live_bag received sticker_index = 3")
-		if not live_bag.display_name.contains("Спутник"):
-			printerr("FAIL: live_bag display_name '%s' does not contain 'Спутник'" % live_bag.display_name)
+		if not live_bag.display_name.contains("Satellite"):
+			printerr("FAIL: live_bag display_name '%s' does not contain 'Satellite'" % live_bag.display_name)
 			failures += 1
 		else:
 			print("PASS: live_bag display_name matching: '%s'" % live_bag.display_name)

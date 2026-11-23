@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_x2vk8"]
+
+[resource]
+script = ExtResource("1_x2vk8")
+id = &"alarm_clock"
+display_name = "Alarm Clock"
+category = "Electronics"
+description = "Vintage mechanical alarm clock with twin brass bells. The hands point to 06:15."
+rarity = 2
+base_value = 45
+model_path = "res://assets/3d/finds/alarm_clock/alarm_clock.glb"
+collision_size = Vector3(0.1102, 0.1263, 0.049)
+collision_center = Vector3(0, 0.0632, -0.0015)
+natural_rotation_deg = Vector3(-90, 0, 0)
+material_type = "metal"

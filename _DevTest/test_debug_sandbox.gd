@@ -77,8 +77,8 @@ func _test_max_baggage_separate() -> void:
 	_check(aircraft_bags.size() == 30, "aircraft hold has %d bags (expected 30)" % aircraft_bags.size())
 
 	var status_text: String = (sandbox.get_node("DebugUI/Margin/DebugStatus") as Label).text
-	_check(status_text.contains("Ангар: 7 шт."), "status missing hangar count: " + status_text)
-	_check(status_text.contains("груз 30 шт."), "status missing aircraft count: " + status_text)
+	_check(status_text.contains("Hangar: 7 pcs"), "status missing hangar count: " + status_text)
+	_check(status_text.contains("cargo 30 pcs"), "status missing aircraft count: " + status_text)
 	_report("separate hangar and aircraft baggage counts")
 	await _drop(sandbox)
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_0q5al"]
+
+[resource]
+script = ExtResource("1_0q5al")
+id = &"terminal_souvenir"
+display_name = "Terminal Souvenir"
+category = "Souvenirs"
+description = "Heavy glass cube with a 3D laser-engraved airliner taking off."
+rarity = 2
+base_value = 55
+model_path = "res://assets/3d/finds/terminal_souvenir/terminal_souvenir.glb"
+collision_size = Vector3(0.09, 0.1205, 0.09)
+collision_center = Vector3(0, 0.0602, 0)
+material_type = "ceramic"

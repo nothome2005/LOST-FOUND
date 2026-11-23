@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_tmcpm"]
+
+[resource]
+script = ExtResource("1_tmcpm")
+id = &"folded_scarf"
+display_name = "Folded Scarf"
+category = "Clothing & Accessories"
+description = "Soft woolen scarf in warm colors. Neatly folded in a stack."
+base_value = 20
+model_path = "res://assets/3d/finds/folded_scarf/folded_scarf.glb"
+collision_size = Vector3(0.1527, 0.0505, 0.1571)
+collision_center = Vector3(0, 0.0252, -0.0046)
+material_type = "cloth"

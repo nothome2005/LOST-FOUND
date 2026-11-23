@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_ikh3k"]
+
+[resource]
+script = ExtResource("1_ikh3k")
+id = &"wristwatch"
+display_name = "Wristwatch"
+category = "Clothing & Accessories"
+description = "Swiss chronograph on a leather strap. The second hand ticks methodically."
+rarity = 3
+base_value = 120
+model_path = "res://assets/3d/finds/wristwatch/wristwatch.glb"
+collision_size = Vector3(0.064, 0.021, 0.2008)
+collision_center = Vector3(0.003, 0.0105, -0.0029)
+material_type = "metal"

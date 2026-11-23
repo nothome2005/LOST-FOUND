@@ -76,11 +76,11 @@ func can_operate(target: Area3D) -> bool:
 ## Returns the input hint for the targeted part of the mechanism.
 func get_prompt(_target: Area3D) -> String:
 	if drag_path != null:
-		return "Удерживайте ЛКМ и потяните"
+		return "Hold LMB and pull"
 	if dials.is_empty():
-		return "ЛКМ  ·  Отщёлкнуть"
+		return "LMB  ·  Release latch"
 	var digits: Vector3i = _current_combination()
-	return "ЛКМ  ·  Повернуть кольцо  ·  Набрано %d%d%d\nКод для проверки  %d%d%d" % [
+	return "LMB  ·  Rotate dial  ·  Entered %d%d%d\nInspection code  %d%d%d" % [
 		digits.x, digits.y, digits.z, combination.x, combination.y, combination.z,
 	]
 
@@ -159,14 +159,14 @@ func end_drag() -> void:
 ## Shows the direction to continue pulling in the current camera view.
 func get_drag_prompt(camera: Camera3D) -> String:
 	if _released:
-		return "Замок освобождён"
+		return "Lock released"
 	if camera == null:
-		return "Тяните бегунок вдоль молнии"
+		return "Drag zipper along the track"
 	var direction: Vector2 = _screen_travel(camera)
 	var arrow: String = "→" if direction.x >= 0.0 else "←"
 	if absf(direction.y) > absf(direction.x):
 		arrow = "↓" if direction.y >= 0.0 else "↑"
-	return "Тяните %s  ·  %d%%" % [arrow, floori(_progress * 100.0)]
+	return "Pull %s  ·  %d%%" % [arrow, floori(_progress * 100.0)]
 
 
 ## Reports completion to the baggage assembly.

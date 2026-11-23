@@ -18,5 +18,5 @@ func apply(main: Node) -> void:
 
 func describe() -> String:
 	if locked:
-		return "Дверь: заблокирована"
-	return "Дверь: открыта" if open else "Дверь: закрыта"
+		return "Door: locked"
+	return "Door: open" if open else "Door: closed"

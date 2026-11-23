@@ -1,0 +1,183 @@
+{
+ "connections": [
+  {
+   "from": "Patina",
+   "from_port": 0,
+   "to": "Plate",
+   "to_port": 0
+  },
+  {
+   "from": "Machining",
+   "from_port": 0,
+   "to": "Plate",
+   "to_port": 1
+  },
+  {
+   "from": "Plate",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  },
+  {
+   "from": "Plate",
+   "from_port": 1,
+   "to": "Material",
+   "to_port": 7
+  }
+ ],
+ "label": "Graph",
+ "name": "menu_plate",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "parameters": {},
+ "type": "graph",
+ "nodes": [
+  {
+   "name": "Patina",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 4,
+    "lacunarity": 2,
+    "noise": 2,
+    "persistence": 0.64,
+    "scale_x": 10,
+    "scale_y": 9
+   },
+   "type": "fbm4",
+   "seed_int": 143
+  },
+  {
+   "name": "Machining",
+   "node_position": {
+    "x": 0,
+    "y": 250
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 4,
+    "lacunarity": 2,
+    "noise": 2,
+    "persistence": 0.64,
+    "scale_x": 23,
+    "scale_y": 95
+   },
+   "type": "fbm4",
+   "seed_int": 332
+  },
+  {
+   "name": "Plate",
+   "node_position": {
+    "x": 250,
+    "y": 120
+   },
+   "parameters": {},
+   "type": "shader",
+   "shader_model": {
+    "code": [],
+    "global": [
+     "float menu_plate_box(vec2 point, vec2 bounds, float corner) {",
+     "    vec2 q = abs(point) - bounds + corner;",
+     "    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner;",
+     "}",
+     "vec4 menu_plate(vec2 uv, float patina, float machining) {",
+     "    vec2 point = uv - vec2(0.501, 0.472);",
+     "    float face_distance = menu_plate_box(point, vec2(0.467, 0.432), 0.073);",
+     "    float face = 1.0 - smoothstep(-0.003, 0.003, face_distance);",
+     "    float shadow_distance = menu_plate_box(point - vec2(-0.008, 0.053), vec2(0.471, 0.444), 0.078);",
+     "    float shadow = 1.0 - smoothstep(-0.010, 0.022, shadow_distance);",
+     "    float direction = clamp(0.56 - point.y * 1.1 - point.x * 0.24, 0.0, 1.0);",
+     "    float fine_scratches = smoothstep(0.69, 0.85, machining) * (1.0 - smoothstep(0.35, 0.64, patina));",
+     "    float surface = 0.77 + direction * 0.17 + (patina - 0.5) * 0.11;",
+     "    surface += (machining - 0.5) * 0.065 - fine_scratches * 0.16;",
+     "    float bevel = smoothstep(-0.040, -0.007, face_distance);",
+     "    surface = mix(surface, 0.32 + direction * 0.61, bevel);",
+     "    surface += (1.0 - smoothstep(0.002, 0.010, abs(face_distance + 0.029))) * (0.16 + direction * 0.12);",
+     "    surface *= 0.80 + 0.20 * (1.0 - smoothstep(-0.011, -0.002, face_distance));",
+     "",
+     "    vec2 screw = vec2(abs(point.x), abs(point.y)) - vec2(0.359, 0.326);",
+     "    float screw_radius = length(screw);",
+     "    float recess = 1.0 - smoothstep(0.030, 0.033, length(screw - vec2(0.002, 0.004)));",
+     "    float screw_cap = 1.0 - smoothstep(0.024, 0.027, screw_radius);",
+     "    float screw_light = clamp(0.67 - 10.0 * (screw.y + screw.x * 0.6), 0.36, 0.97);",
+     "    float screw_slot = (1.0 - smoothstep(0.002, 0.006, abs(screw.y + screw.x * 0.65)))",
+     "        * (1.0 - smoothstep(0.014, 0.019, abs(screw.x)));",
+     "    surface *= 1.0 - recess * 0.69;",
+     "    surface = mix(surface, screw_light - screw_slot * 0.51, screw_cap);",
+     "    float material = clamp(mix(0.13 + shadow * 0.04, surface, face), 0.0, 1.0);",
+     "    return vec4(vec3(material), max(face, shadow * 0.85));",
+     "}"
+    ],
+    "includes": [],
+    "inputs": [
+     {
+      "default": "0.5",
+      "label": "Patina",
+      "longdesc": "Patina",
+      "name": "patina",
+      "shortdesc": "Patina",
+      "type": "f"
+     },
+     {
+      "default": "0.5",
+      "label": "Machining",
+      "longdesc": "Machining",
+      "name": "machining",
+      "shortdesc": "Machining",
+      "type": "f"
+     }
+    ],
+    "instance": "",
+    "longdesc": "Shaded metal face, bevel and slotted screw heads for a nine-slice menu plate.",
+    "name": "Menu plate",
+    "outputs": [
+     {
+      "longdesc": "Painted metal plate RGBA",
+      "rgba": "menu_plate($uv, $patina($uv), $machining($uv))",
+      "shortdesc": "Plate",
+      "type": "rgba"
+     },
+     {
+      "longdesc": "Soft silhouette and drop shadow mask",
+      "f": "menu_plate($uv, $patina($uv), $machining($uv)).a",
+      "shortdesc": "Opacity",
+      "type": "f"
+     }
+    ],
+    "parameters": [],
+    "shortdesc": "Beveled menu plate"
+   }
+  },
+  {
+   "name": "Material",
+   "node_position": {
+    "x": 500,
+    "y": 120
+   },
+   "parameters": {
+    "albedo_color": {
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 1,
+     "type": "Color"
+    },
+    "ao": 1,
+    "depth_scale": 0,
+    "emission_energy": 1,
+    "flags_transparent": true,
+    "metallic": 1,
+    "normal": 1,
+    "roughness": 1,
+    "size": 8,
+    "sss": 0
+   },
+   "type": "material"
+  }
+ ]
+}

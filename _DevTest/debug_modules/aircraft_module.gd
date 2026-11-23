@@ -207,31 +207,31 @@ func _get_cargo_slot_transform(index: int) -> Transform3D:
 
 
 func describe() -> String:
-	var status_str: String = "на перроне" if (reveal or ramp_open or engine_idle) else "за кадром"
+	var status_str: String = "on apron" if (reveal or ramp_open or engine_idle) else "offscreen"
 	var count_str: String = ""
 	if not _cargo_volumes.is_empty():
 		var total_manifested: int = 0
 		for v: CargoVolume in _cargo_volumes:
 			total_manifested += v.get_manifested_node_count()
-		count_str = "груз %d шт. (активных нод: %d, 3-Tier Shell, %.0f FPS)" % [
+		count_str = "cargo %d pcs (active nodes: %d, 3-Tier Shell, %.0f FPS)" % [
 			max_aircraft_baggage, total_manifested, Engine.get_frames_per_second()
 		]
 	elif is_measuring_fps:
-		count_str = "груз %d шт. (заспавнено %d из %d, замер FPS: %.0f...)" % [
+		count_str = "cargo %d pcs (spawned %d of %d, measuring FPS: %.0f...)" % [
 			max_aircraft_baggage, current_hold_count, max_aircraft_baggage, Engine.get_frames_per_second()
 		]
 	elif is_spawning_background:
-		count_str = "груз %d шт. (заспавнено %d из %d, фоновый спавн, %.0f FPS)" % [
+		count_str = "cargo %d pcs (spawned %d of %d, background spawn, %.0f FPS)" % [
 			max_aircraft_baggage, current_hold_count, max_aircraft_baggage, Engine.get_frames_per_second()
 		]
 	else:
-		count_str = "груз %d шт. (заспавнено %d из %d)" % [
+		count_str = "cargo %d pcs (spawned %d of %d)" % [
 			max_aircraft_baggage, current_hold_count, max_aircraft_baggage
 		]
 
-	var parts: PackedStringArray = ["Самолёт: %s, %s" % [status_str, count_str]]
+	var parts: PackedStringArray = ["Aircraft: %s, %s" % [status_str, count_str]]
 	if ramp_open:
-		parts.append("трап открыт")
+		parts.append("ramp open")
 	if engine_idle:
-		parts.append("двигатели")
+		parts.append("engines")
 	return ", ".join(parts)

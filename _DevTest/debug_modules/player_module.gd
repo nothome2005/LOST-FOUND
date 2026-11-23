@@ -15,4 +15,4 @@ func apply(main: Node) -> void:
 
 
 func describe() -> String:
-	return "Игрок: (%.1f, %.1f, %.1f), %.0f°" % [spawn_position.x, spawn_position.y, spawn_position.z, yaw]
+	return "Player: (%.1f, %.1f, %.1f), %.0f°" % [spawn_position.x, spawn_position.y, spawn_position.z, yaw]

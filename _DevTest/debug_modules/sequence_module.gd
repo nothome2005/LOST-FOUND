@@ -20,5 +20,5 @@ func apply(main: Node) -> void:
 
 
 func describe() -> String:
-	var trigger: String = "триггер выкл" if detach_pickup_trigger else "триггер вкл"
-	return "Тревога: %.1f с, %s" % [lock_duration, trigger]
+	var trigger: String = "trigger off" if detach_pickup_trigger else "trigger on"
+	return "Alert: %.1f s, %s" % [lock_duration, trigger]

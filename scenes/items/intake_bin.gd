@@ -9,11 +9,13 @@ extends FindItem
 @onready var interior_zone: Area3D = get_node_or_null("%InteriorZone") as Area3D
 
 func _ready() -> void:
-	display_name = "Контейнер для сдачи"
+	display_name = "Intake Bin"
+	if interior_zone != null and not interior_zone.body_entered.is_connected(_on_interior_body_entered):
+		interior_zone.body_entered.connect(_on_interior_body_entered)
 
 ## The bin has no catalogue price or rarity.
 func get_header_badge() -> String:
-	return "СОРТИРОВКА"
+	return "SORTING"
 
 ## The container rests level and is moved by its grips.
 func get_carry_pivot_offset() -> Vector3:
@@ -33,6 +35,7 @@ func pick_up(anchor: Node3D) -> void:
 func place(at: Transform3D) -> void:
 	super.place(at)
 	_set_contents_pickable(true)
+	capture_contained_items()
 
 ## Drops the bin upright with the same physical contents when released away from the bench.
 func throw(velocity: Vector3, spin: Vector3) -> void:
@@ -52,12 +55,42 @@ func capture_contained_items() -> void:
 				var item: FindItem = body as FindItem
 				item.freeze = true
 				item.reparent(contents, true)
+				_process_deposited_item(item)
 	for item_node: Node in get_tree().get_nodes_in_group("find_item"):
 		if item_node is FindItem and item_node != self and item_node.get_parent() != contents:
 			var candidate: FindItem = item_node as FindItem
 			if is_over_bin(candidate.global_position):
 				candidate.freeze = true
 				candidate.reparent(contents, true)
+				_process_deposited_item(candidate)
+
+func _on_interior_body_entered(body: Node) -> void:
+	if body is FindItem and body != self:
+		var item: FindItem = body as FindItem
+		item.freeze = true
+		if item.get_parent() != contents:
+			item.reparent(contents, true)
+		_process_deposited_item(item)
+
+## Processes item deposit: checks against prohibited directives and awards reward
+func _process_deposited_item(item: FindItem) -> void:
+	if item == null or item == self or item.has_meta(&"processed_in_bin"):
+		return
+	item.set_meta(&"processed_in_bin", true)
+
+	var d_mgr = get_node_or_null("/root/Directives")
+	if d_mgr == null:
+		return
+
+	if d_mgr.is_item_prohibited(item.item_id):
+		d_mgr.confiscate_item(item.item_id, item.display_name)
+		if drop_audio != null:
+			drop_audio.play()
+	else:
+		var base_val: int = item.item_data.base_value if item.item_data != null else 10
+		d_mgr.process_scrap_item(item.item_id, item.display_name, base_val)
+		if drop_audio != null:
+			drop_audio.play()
 
 func _set_contents_pickable(enabled: bool) -> void:
 	for child: Node in contents.get_children():
@@ -95,4 +128,5 @@ func get_find_drop(candidate: FindItem, point: Vector3, basis_override: Variant 
 	var pose: Transform3D = Transform3D(basis, to_global(center) - basis * candidate.get_carry_pivot_offset())
 	if not candidate.is_surface_pose_clear(pose):
 		return {}
+	_process_deposited_item.call_deferred(candidate)
 	return {"parent": contents, "pose": pose}

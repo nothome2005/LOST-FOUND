@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_r5ps5"]
+
+[resource]
+script = ExtResource("1_r5ps5")
+id = &"compass"
+display_name = "Compass"
+category = "Travel Gear"
+description = "Brass pocket compass on a chain. The needle promptly points north."
+rarity = 2
+base_value = 40
+model_path = "res://assets/3d/finds/compass/compass.glb"
+collision_size = Vector3(0.072, 0.0235, 0.0871)
+collision_center = Vector3(0, 0.0117, 0.0076)
+material_type = "metal"

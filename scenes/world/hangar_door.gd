@@ -19,16 +19,16 @@ var is_locked: bool = false
 
 ## Name shown in the HUD context panel while aiming at the leaf.
 func get_door_name() -> String:
-	return "Дверь выхода"
+	return "Exit Door"
 
 
 ## Action hint for the interact key.
 func get_door_prompt() -> String:
 	if is_locked:
-		return "Заблокировано"
+		return "Locked"
 	if _animation.is_playing():
-		return "Дверь движется"
-	return "E  ·  Закрыть" if is_open else "E  ·  Открыть"
+		return "Door moving"
+	return "E  ·  Close" if is_open else "E  ·  Open"
 
 
 ## Runs the matching swing animation unless the door is locked or already moving.

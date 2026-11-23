@@ -9,7 +9,7 @@ size = Vector3(0.063, 0.08, 0.072)
 
 [node name="ToggleLatch" type="Node3D" unique_id=1246400587 node_paths=PackedStringArray("targets", "release_animation", "unlock_audio")]
 script = ExtResource("2_lock")
-display_name = "Защёлка"
+display_name = "Latch"
 targets = [NodePath("PickArea")]
 interaction_layer = 8
 release_animation = NodePath("Model/AnimationPlayer")

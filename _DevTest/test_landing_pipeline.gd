@@ -89,7 +89,7 @@ func _run() -> void:
 	sequence._on_item_picked_up(bags[31])
 	_check(aircraft.visible, "aircraft was not revealed")
 	_check(door.is_locked and not door.is_open, "door did not slam shut and lock")
-	_check(door.get_door_prompt() == "Заблокировано", "locked prompt is wrong: " + door.get_door_prompt())
+	_check(door.get_door_prompt() == "Locked", "locked prompt is wrong: " + door.get_door_prompt())
 	_check(sequence._started, "sequence did not start")
 	sequence._on_item_picked_up(bags[32])
 	_check(sequence._picked_ids.size() == 32, "last bag must not retrigger the beat")

@@ -75,7 +75,7 @@ func _check_settings_page() -> void:
 	settings_button.pressed.emit()
 	_check(menu.visible and not pause_page.visible, "settings button swaps the pause page")
 	var tabs: TabContainer = menu.get_node("%Tabs")
-	_check(tabs.get_tab_title(0) == "ЗВУК" and tabs.get_tab_title(1) == "ГРАФИКА",
+	_check(tabs.get_tab_title(0) == "AUDIO" and tabs.get_tab_title(1) == "GRAPHICS",
 			"settings page exposes audio and graphics tabs")
 
 	var master_slider: HSlider = menu.get_node("%MasterSlider")
@@ -104,7 +104,7 @@ func _check_settings_page() -> void:
 	frame_option.item_selected.emit(sixty_index)
 	_check(Settings.frame_rate == 60 and Engine.max_fps == 60, "frame-rate choice reaches Engine.max_fps")
 	var unlimited_index: int = _find_frame_rate_index(frame_option, 0)
-	_check(unlimited_index >= 0 and frame_option.get_item_text(unlimited_index) == "Не ограничено",
+	_check(unlimited_index >= 0 and frame_option.get_item_text(unlimited_index) == "Unlimited",
 			"frame-rate list offers an unlimited mode")
 
 	var vsync_check: CheckButton = menu.get_node("%VSyncCheck")

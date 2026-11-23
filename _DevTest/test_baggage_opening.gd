@@ -172,7 +172,7 @@ func _run() -> void:
 	_check(lid_angle > 0.02 and lid_angle < 0.07,
 		"The unlocked trunk lid softly pops ajar (%.1f degrees)" % rad_to_deg(lid_angle))
 	var action: Label = world.get_node("%HUD").get_node("%Action")
-	_check(action.text.contains("Замок открыт"), "Inspection confirms that the trunk lock opened")
+	_check(action.text.contains("Lock opened"), "Inspection confirms that the trunk lock opened")
 	player.call("_end_inspection", false)
 	await _exercise_lid_grip(interaction, camera, trunk, trunk_lid, trunk_closed)
 	_move_lid(interaction, camera, trunk, 0.0)

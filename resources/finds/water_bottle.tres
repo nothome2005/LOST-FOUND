@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_fm4p1"]
+
+[resource]
+script = ExtResource("1_fm4p1")
+id = &"water_bottle"
+display_name = "Water Bottle"
+category = "Travel Gear"
+description = "Anodized aluminum sports canteen with volume markings and a carabiner."
+model_path = "res://assets/3d/finds/water_bottle/water_bottle.glb"
+collision_size = Vector3(0.072, 0.2195, 0.072)
+collision_center = Vector3(0, 0.1097, 0)
+natural_rotation_deg = Vector3(90, 0, 0)
+material_type = "metal"

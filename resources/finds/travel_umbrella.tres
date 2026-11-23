@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_8vacf"]
+
+[resource]
+script = ExtResource("1_8vacf")
+id = &"travel_umbrella"
+display_name = "Travel Umbrella"
+category = "Travel Gear"
+description = "Compact stormproof umbrella with a rubberized handle and auto-open button."
+base_value = 25
+model_path = "res://assets/3d/finds/travel_umbrella/travel_umbrella.glb"
+collision_size = Vector3(0.073, 0.066, 0.2579)
+collision_center = Vector3(0.0035, 0.028, -0.0069)
+material_type = "plastic"

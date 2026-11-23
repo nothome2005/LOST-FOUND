@@ -70,7 +70,7 @@ func _run() -> void:
 	var meshes: Array = focus_highlight.get("_meshes") as Array
 	_check(meshes.size() > 0, "Focus highlight applied outline overlay to bin meshes")
 
-	# 3. Test Gravity Release / Drop ("Отпустить")
+	# 3. Test Gravity Release / Drop
 	# When player presses RMB (throw_item), it gently releases the item under gravity
 	var initial_item_pos: Vector3 = item.global_position
 	interaction.call("throw_item")

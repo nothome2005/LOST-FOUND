@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_ifuvi"]
+
+[resource]
+script = ExtResource("1_ifuvi")
+id = &"flashlight"
+display_name = "Flashlight"
+category = "Electronics"
+description = "Reliable aviation flashlight in a sturdy aluminum body with a textured grip."
+rarity = 2
+base_value = 45
+model_path = "res://assets/3d/finds/flashlight/flashlight.glb"
+collision_size = Vector3(0.054, 0.054, 0.139)
+collision_center = Vector3(0, 0.027, 0.0035)
+material_type = "metal"

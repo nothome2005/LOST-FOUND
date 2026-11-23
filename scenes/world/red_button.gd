@@ -1,32 +1,32 @@
 class_name RedButton
 extends Node3D
 
-## Настенная промышленная кнопка для запуска спуска архивной клети.
-## Интегрируется с системой взаимодействия игрока через группу "door" и коллизию "door_leaf".
+## Wall-mounted industrial button to trigger archive lift descent.
+## Integrates with player interaction system via "door" group and "door_leaf" collider.
 
-# 1. Сигналы
+# 1. Signals
 signal activated
 
-# 2. Экспортируемые параметры
+# 2. Exported parameters
 @export_group("Prompts")
-## Название объекта в HUD
-@export var button_name: String = "Кнопка спуска архива"
-## Подсказка в режиме ожидания
-@export var prompt_idle: String = "E  ·  Запустить"
-## Подсказка во время работы лифта
-@export var prompt_busy: String = "Архив в движении"
-## Подсказка, когда игрок находится внутри клети
-@export var prompt_locked: String = "Нельзя запустить из клети"
+## Name shown in HUD
+@export var button_name: String = "Archive Lift Button"
+## Prompt in idle state
+@export var prompt_idle: String = "E  ·  Start Lift"
+## Prompt while lift is operating
+@export var prompt_busy: String = "Archive in motion"
+## Prompt when player is inside the cage
+@export var prompt_locked: String = "Cannot activate from inside cage"
 
 @export_group("Audio")
-## Звук нажатия на кнопку
+## Click sound on button press
 @export var click_audio: AudioStreamPlayer3D
 
-# 3. @onready-ссылки на ноды
+# 3. @onready node references
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var indicator_light: OmniLight3D = %IndicatorLight
 
-# 4. Переменные состояния
+# 4. State variables
 var is_busy: bool = false
 var is_locked_by_cage: bool = false
 
@@ -36,12 +36,12 @@ func _ready() -> void:
 	_update_indicator()
 
 
-## Возвращает отображаемое имя для HUD взаимодействия.
+## Returns display name for interaction HUD.
 func get_door_name() -> String:
 	return button_name
 
 
-## Возвращает подсказку к действию для HUD взаимодействия.
+## Returns action prompt for interaction HUD.
 func get_door_prompt() -> String:
 	if is_busy:
 		return prompt_busy
@@ -50,12 +50,12 @@ func get_door_prompt() -> String:
 	return prompt_idle
 
 
-## Вызывается системой взаимодействия игрока при нажатии клавиши действия.
+## Called by player interaction system on interact key press.
 func toggle_door() -> void:
 	interact()
 
 
-## Запускает нажатие кнопки и оповещает слушателей.
+## Triggers button press and notifies listeners.
 func interact() -> void:
 	if is_busy or is_locked_by_cage:
 		return
@@ -66,13 +66,13 @@ func interact() -> void:
 	activated.emit()
 
 
-## Устанавливает статус занятости кнопки (пока лифт выполняет цикл).
+## Sets button busy status (while lift completes its cycle).
 func set_busy(busy: bool) -> void:
 	is_busy = busy
 	_update_indicator()
 
 
-## Блокирует кнопку, пока игрок находится внутри архивной клети.
+## Locks the button while the player is inside the archive cage.
 func set_locked_by_cage(locked: bool) -> void:
 	if is_locked_by_cage == locked:
 		return
@@ -83,8 +83,8 @@ func set_locked_by_cage(locked: bool) -> void:
 func _update_indicator() -> void:
 	if indicator_light != null:
 		if is_busy:
-			indicator_light.light_color = Color(0.95, 0.2, 0.1) # Красно-оранжевый во время движения
+			indicator_light.light_color = Color(0.95, 0.2, 0.1) # Red-orange while moving
 		elif is_locked_by_cage:
-			indicator_light.light_color = Color(0.95, 0.5, 0.1) # Янтарный (блокировка безопасности)
+			indicator_light.light_color = Color(0.95, 0.5, 0.1) # Amber (safety lockout)
 		else:
-			indicator_light.light_color = Color(0.2, 0.95, 0.3) # Зеленый в ожидании
+			indicator_light.light_color = Color(0.2, 0.95, 0.3) # Green when idle

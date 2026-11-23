@@ -81,7 +81,7 @@ func _run() -> void:
 	_check(comp.is_point_inside(first_item.global_position), "Item sits inside compartment bounding cavity")
 	
 	# =========================================================================
-	# Test 3: "Вещи физически внутри ТОЛЬКО КОГДА багаж на столе"
+	# Test 3: Items physically inside only when luggage is on workbench
 	# =========================================================================
 	# Pick up bag from table (simulates player carrying bag away)
 	opening._set_lid_progress(0.0) # Close lid to allow carry
@@ -129,7 +129,7 @@ func _run() -> void:
 	_check(not comp.live_items.has(first_item_id), "Removed item was not respawned inside")
 	
 	# =========================================================================
-	# Test 5: Repacking / Rearranging Items Inside ("как игрок по новому укомпановал")
+	# Test 5: Repacking / Rearranging Items Inside (repacking by player)
 	# =========================================================================
 	if comp.contents_data.get_active_records().size() > 0:
 		var second_item_id: StringName = comp.contents_data.get_active_records()[0].item_id

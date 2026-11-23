@@ -1,0 +1,156 @@
+{
+ "connections": [
+  {
+   "from": "Turbulence",
+   "from_port": 0,
+   "to": "Blend",
+   "to_port": 0
+  },
+  {
+   "from": "Filaments",
+   "from_port": 0,
+   "to": "Blend",
+   "to_port": 1
+  },
+  {
+   "from": "Blend",
+   "from_port": 0,
+   "to": "Density",
+   "to_port": 0
+  },
+  {
+   "from": "Density",
+   "from_port": 0,
+   "to": "Material",
+   "to_port": 0
+  }
+ ],
+ "label": "Graph",
+ "name": "vortex_dust",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "parameters": {},
+ "type": "graph",
+ "nodes": [
+  {
+   "name": "Turbulence",
+   "node_position": {
+    "x": 0,
+    "y": 0
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 4,
+    "lacunarity": 2,
+    "noise": 2,
+    "persistence": 0.59,
+    "scale_x": 8,
+    "scale_y": 7
+   },
+   "type": "fbm4",
+   "seed_int": 522
+  },
+  {
+   "name": "Filaments",
+   "node_position": {
+    "x": 0,
+    "y": 210
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 3,
+    "lacunarity": 2,
+    "noise": 2,
+    "persistence": 0.59,
+    "scale_x": 6,
+    "scale_y": 21
+   },
+   "type": "fbm4",
+   "seed_int": 761
+  },
+  {
+   "name": "Blend",
+   "node_position": {
+    "x": 220,
+    "y": 0
+   },
+   "parameters": {
+    "amount": 0.43,
+    "blend_type": 0
+   },
+   "type": "blend"
+  },
+  {
+   "name": "Density",
+   "node_position": {
+    "x": 220,
+    "y": 210
+   },
+   "parameters": {
+    "gradient": {
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.0,
+       "r": 0.0,
+       "g": 0.0,
+       "b": 0.0,
+       "a": 1.0
+      },
+      {
+       "pos": 0.32,
+       "r": 0.13,
+       "g": 0.13,
+       "b": 0.13,
+       "a": 1.0
+      },
+      {
+       "pos": 0.7,
+       "r": 0.88,
+       "g": 0.88,
+       "b": 0.88,
+       "a": 1.0
+      },
+      {
+       "pos": 1.0,
+       "r": 1.0,
+       "g": 1.0,
+       "b": 1.0,
+       "a": 1.0
+      }
+     ],
+     "type": "Gradient"
+    }
+   },
+   "type": "colorize"
+  },
+  {
+   "name": "Material",
+   "node_position": {
+    "x": 440,
+    "y": 0
+   },
+   "parameters": {
+    "albedo_color": {
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 1,
+     "type": "Color"
+    },
+    "ao": 1,
+    "depth_scale": 0,
+    "emission_energy": 1,
+    "flags_transparent": false,
+    "metallic": 1,
+    "normal": 1,
+    "roughness": 1,
+    "size": 9,
+    "sss": 0
+   },
+   "type": "material"
+  }
+ ]
+}

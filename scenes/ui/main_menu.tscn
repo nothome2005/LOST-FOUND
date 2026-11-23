@@ -1,0 +1,414 @@
+[gd_scene format=3 uid="uid://bnct2j1ora8n4"]
+
+[ext_resource type="Script" uid="uid://b33jyyblntlwh" path="res://scripts/ui/main_menu.gd" id="1_main"]
+[ext_resource type="Material" uid="uid://dcjcdofnvwu25" path="res://resources/materials/vortex/vortex_spiral.tres" id="2_vortex_mat"]
+[ext_resource type="Material" uid="uid://bvfa233r1xves" path="res://resources/materials/world/warehouse_style.tres" id="3_warehouse_style"]
+[ext_resource type="Script" uid="uid://dwkd37h8dp07y" path="res://scripts/ui/vortex_items.gd" id="4_items_ctl"]
+[ext_resource type="Theme" uid="uid://ibv0h3lnhu6u" path="res://resources/ui/main_menu_theme.tres" id="5_menu_theme"]
+[ext_resource type="PackedScene" uid="uid://hq0xwris2f1m" path="res://scenes/ui/settings_menu.tscn" id="8_settings"]
+[ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="9_folder_theme"]
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="10_font_bold"]
+[ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="11_font"]
+[ext_resource type="AudioStream" uid="uid://bwke2utw7xo4o" path="res://assets/audio/outdoor_ambience.ogg" id="12_ambience"]
+[ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="13_transition_sfx"]
+[ext_resource type="Script" uid="uid://b2hxrny1m7gm8" path="res://scripts/ui/scene_transition_canvas.gd" id="14_fade"]
+[ext_resource type="PackedScene" uid="uid://csrwrt0ccj4j1" path="res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb" id="prop_box"]
+[ext_resource type="PackedScene" uid="uid://cakmfgrbc8gp0" path="res://assets/3d/finds/travel_camera/travel_camera.glb" id="prop_camera"]
+[ext_resource type="PackedScene" uid="uid://c7uqb4abtscc0" path="res://assets/3d/baggage/metal_case/metal_case.glb" id="prop_case"]
+[ext_resource type="PackedScene" uid="uid://be4k4ykco2bh3" path="res://assets/3d/props/traffic_cone/traffic_cone.glb" id="prop_cone"]
+[ext_resource type="PackedScene" uid="uid://ci8qdxjra0wt6" path="res://assets/3d/finds/toy_duck/toy_duck.glb" id="prop_duck"]
+[ext_resource type="PackedScene" uid="uid://dpdrq4a0kpcpm" path="res://assets/3d/equipment/pegboard/pegboard.glb" id="prop_pegboard"]
+[ext_resource type="PackedScene" uid="uid://cjnw737hy4ync" path="res://assets/3d/finds/postcard_set/postcard_set.glb" id="prop_postcards"]
+[ext_resource type="PackedScene" uid="uid://cmlc3ntpgee2o" path="res://assets/3d/equipment/baggage_scanner/baggage_scanner.glb" id="prop_scanner"]
+[ext_resource type="PackedScene" uid="uid://b6vii6k1pu7a0" path="res://assets/3d/baggage/spinner_suitcase/spinner_suitcase.glb" id="prop_suitcase"]
+[ext_resource type="PackedScene" uid="uid://bc76dyx8kw3jn" path="res://assets/3d/archive/archive_tag/archive_tag.glb" id="prop_tag"]
+[ext_resource type="PackedScene" uid="uid://cc2bohvhcheot" path="res://assets/3d/equipment/terminal_pc/terminal_pc.glb" id="prop_terminal"]
+[ext_resource type="PackedScene" uid="uid://dupvbad0svh64" path="res://assets/3d/baggage/leather_trunk/leather_trunk.glb" id="prop_trunk"]
+[ext_resource type="PackedScene" uid="uid://eoerf75nsyuw" path="res://assets/3d/environment/wall_clock/wall_clock.glb" id="prop_wall_clock"]
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 1
+background_color = Color(0.085, 0.033, 0.015, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.73, 0.67, 1)
+ambient_light_energy = 0.82
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.12
+
+[sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
+size = Vector2(2, 2)
+
+[sub_resource type="QuadMesh" id="QuadMesh_vortex"]
+size = Vector2(36, 36)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_about_panel"]
+bg_color = Color(0.91, 0.86, 0.76, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.32, 0.25, 0.19, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_btn"]
+bg_color = Color(0.24, 0.19, 0.15, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MainMenu" type="Node3D" unique_id=1837111032]
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=838674999]
+unique_name_in_owner = true
+current = true
+fov = 50.0
+near = 0.045
+far = 48.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=430306711]
+environment = SubResource("Environment_menu")
+
+[node name="WarehouseStyle" type="MeshInstance3D" parent="." unique_id=2135789997]
+unique_name_in_owner = true
+material_override = ExtResource("3_warehouse_style")
+cast_shadow = 0
+extra_cull_margin = 64.0
+ignore_occlusion_culling = true
+gi_mode = 0
+mesh = SubResource("QuadMesh_warehouse_style")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=1619734144]
+transform = Transform3D(0.819152, 0, 0.573576, 0.269278, 0.882948, -0.384569, -0.506438, 0.469472, 0.723268, 0, 0, 0)
+light_color = Color(1, 0.89, 0.76, 1)
+light_energy = 0.75
+light_specular = 0.2
+sky_mode = 1
+
+[node name="RimLight" type="DirectionalLight3D" parent="." unique_id=48961424]
+transform = Transform3D(-0.857167, 0, -0.515038, -0.124599, 0.970296, 0.207368, 0.499739, 0.241922, -0.831706, 0, 0, 0)
+light_color = Color(1, 0.77, 0.55, 1)
+light_energy = 0.39
+light_specular = 0.12
+sky_mode = 1
+
+[node name="VortexRoot" type="Node3D" parent="." unique_id=1143394938]
+transform = Transform3D(0.989272, -0.0136207, 0.145447, 0, 0.995644, 0.0932395, -0.146083, -0.0922392, 0.984963, 0, 0, 0)
+
+[node name="DiveTarget" type="Marker3D" parent="VortexRoot" unique_id=175602673]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.5)
+
+[node name="VortexMesh" type="MeshInstance3D" parent="VortexRoot" unique_id=1873051592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+material_override = ExtResource("2_vortex_mat")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_vortex")
+
+[node name="CoreLight" type="OmniLight3D" parent="VortexRoot" unique_id=2132470309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.5)
+light_color = Color(1, 0.74, 0.54, 1)
+light_energy = 0.55
+light_specular = 0.15
+omni_range = 10.0
+omni_attenuation = 1.8
+
+[node name="VortexItems" type="Node3D" parent="VortexRoot" unique_id=1529466291]
+unique_name_in_owner = true
+script = ExtResource("4_items_ctl")
+orbit_speed = 0.145
+radial_drift = 0.055
+depth_drift = 0.045
+tumble_speed = 0.48
+
+[node name="SpinnerSuitcase" parent="VortexRoot/VortexItems" unique_id=719567219 instance=ExtResource("prop_suitcase")]
+transform = Transform3D(0.909373, 0.440154, 0.473128, -0.560362, 0.94391, 0.198909, -0.32184, -0.399792, 0.990522, -1.27, -0.88, -3.2)
+
+[node name="TrafficCone" parent="VortexRoot/VortexItems" unique_id=235852061 instance=ExtResource("prop_cone")]
+transform = Transform3D(1.18424, -0.567918, -0.0594679, 0.45691, 1.02455, -0.685578, 0.342491, 0.59687, 1.12023, 2.46, -1.47, -3.38)
+
+[node name="Pegboard" parent="VortexRoot/VortexItems" unique_id=184714835 instance=ExtResource("prop_pegboard")]
+transform = Transform3D(-0.597347, -0.0984928, 0.180683, -0.139019, 0.602155, -0.131359, -0.151728, -0.163952, -0.590991, 2.7, 0.96, -4.5)
+
+[node name="Scanner" parent="VortexRoot/VortexItems" unique_id=1335238091 instance=ExtResource("prop_scanner")]
+transform = Transform3D(-0.421742, -0.110701, -0.229631, -0.0933302, 0.48014, -0.0600572, 0.237223, -0.00790836, -0.431873, -1.61, 0.88, -4.55)
+
+[node name="LeatherTrunk" parent="VortexRoot/VortexItems" unique_id=437391256 instance=ExtResource("prop_trunk")]
+transform = Transform3D(0.969891, -0.366249, -0.546972, 0.534836, 1.00626, 0.274586, 0.383754, -0.476769, 0.999716, 0.44, -1.63, -4.25)
+
+[node name="Terminal" parent="VortexRoot/VortexItems" unique_id=1468324712 instance=ExtResource("prop_terminal")]
+transform = Transform3D(-0.653823, -0.0488731, 0.370928, -0.128822, 0.730585, -0.130809, -0.351257, -0.176968, -0.642466, 3.72, -0.7, -5.2)
+
+[node name="OpenBox" parent="VortexRoot/VortexItems" unique_id=2071186187 instance=ExtResource("prop_box")]
+transform = Transform3D(0.96971, 0.240414, -0.45187, 0.00420113, 0.964249, 0.522036, 0.511828, -0.463401, 0.851827, -2.28, -0.1, -6)
+
+[node name="MetalCase" parent="VortexRoot/VortexItems" unique_id=117045636 instance=ExtResource("prop_case")]
+transform = Transform3D(0.794882, -0.424379, 0.187611, 0.313549, 0.7656, 0.403335, -0.342028, -0.284419, 0.805763, -1.16, 1.02, -5.65)
+
+[node name="WallClock" parent="VortexRoot/VortexItems" unique_id=86250733 instance=ExtResource("prop_wall_clock")]
+transform = Transform3D(-1.30091, 0.220287, 0.114568, 0.205637, 1.29834, -0.161404, -0.139161, -0.140753, -1.30952, 1.65, 2.2, -6.9)
+
+[node name="Camera" parent="VortexRoot/VortexItems" unique_id=409591640 instance=ExtResource("prop_camera")]
+transform = Transform3D(2.24662, -0.587426, 0.932801, 0.286628, 2.35604, 0.79337, -1.06444, -0.605409, 2.18242, -0.88, 0.72, -8.4)
+
+[node name="Paper" parent="VortexRoot/VortexItems" unique_id=26662223 instance=ExtResource("prop_postcards")]
+transform = Transform3D(2.68511, 1.52092, -2.1899, -1.91659, 3.26161, -0.0847527, 1.85352, 1.16932, 3.08477, 1.15, -2.05, -7.4)
+
+[node name="ToyDuck" parent="VortexRoot/VortexItems" unique_id=2012345073 instance=ExtResource("prop_duck")]
+transform = Transform3D(2.14116, 0.398976, -1.07757, 0.0241233, 2.2627, 0.885711, 1.14881, -0.79113, 1.98979, -1.16, -0.18, -8.1)
+
+[node name="ArchiveTag" parent="VortexRoot/VortexItems" unique_id=2059212531 instance=ExtResource("prop_tag")]
+transform = Transform3D(2.34993, 0.70949, 0.749248, -0.900111, 2.32064, 0.625587, -0.504534, -0.835571, 2.37365, 0.14, -1.55, -7.4)
+
+[node name="MenuLayer" type="CanvasLayer" parent="." unique_id=1131526231]
+
+[node name="FrontMenu" type="Control" parent="MenuLayer" unique_id=302851847]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("5_menu_theme")
+
+[node name="TitleAnchor" type="CenterContainer" parent="MenuLayer/FrontMenu" unique_id=1180243533]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.07
+anchor_right = 1.0
+anchor_bottom = 0.24
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="MenuLayer/FrontMenu/TitleAnchor" unique_id=2093822340]
+layout_mode = 2
+theme_type_variation = &"GameTitle"
+text = "LOST & FOUND"
+horizontal_alignment = 1
+
+[node name="ButtonAnchor" type="Control" parent="MenuLayer/FrontMenu" unique_id=915309609]
+layout_mode = 1
+anchor_left = 0.615
+anchor_top = 0.565
+anchor_right = 0.615
+anchor_bottom = 0.565
+rotation = -0.0785398
+mouse_filter = 2
+theme = ExtResource("9_folder_theme")
+
+[node name="Actions" type="VBoxContainer" parent="MenuLayer/FrontMenu/ButtonAnchor" unique_id=1561352923]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="StartButton" type="Button" parent="MenuLayer/FrontMenu/ButtonAnchor/Actions" unique_id=8007160]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(306, 78)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 34
+text = "PLAY"
+
+[node name="SettingsButton" type="Button" parent="MenuLayer/FrontMenu/ButtonAnchor/Actions" unique_id=1600411594]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(306, 62)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 26
+text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="MenuLayer/FrontMenu/ButtonAnchor/Actions" unique_id=1084866999]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(306, 62)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 26
+text = "EXIT"
+
+[node name="Footer" type="MarginContainer" parent="MenuLayer/FrontMenu" unique_id=2108923323]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("9_folder_theme")
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 22
+
+[node name="AboutButton" type="Button" parent="MenuLayer/FrontMenu/Footer" unique_id=1564398391]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "ABOUT"
+
+[node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=879842213]
+unique_name_in_owner = true
+layer = 10
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="SettingsLayer" unique_id=1732790943]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.07, 0.78)
+
+[node name="Center" type="CenterContainer" parent="SettingsLayer" unique_id=1967316157]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FolderWrapper" type="VBoxContainer" parent="SettingsLayer/Center" unique_id=1827866470]
+custom_minimum_size = Vector2(720, 520)
+layout_mode = 2
+theme = ExtResource("9_folder_theme")
+
+[node name="SettingsMenu" parent="SettingsLayer/Center/FolderWrapper" unique_id=354406611 instance=ExtResource("8_settings")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AboutLayer" type="CanvasLayer" parent="." unique_id=1391319853]
+unique_name_in_owner = true
+layer = 10
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="AboutLayer" unique_id=593353784]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.07, 0.78)
+
+[node name="Center" type="CenterContainer" parent="AboutLayer" unique_id=539662068]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AboutPanel" type="PanelContainer" parent="AboutLayer/Center" unique_id=1922824830]
+custom_minimum_size = Vector2(620, 420)
+layout_mode = 2
+theme = ExtResource("9_folder_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_about_panel")
+
+[node name="Margin" type="MarginContainer" parent="AboutLayer/Center/AboutPanel" unique_id=439206852]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="AboutLayer/Center/AboutPanel/Margin" unique_id=1206890846]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=1953102085]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.11, 0.08, 1)
+theme_override_fonts/font = ExtResource("10_font_bold")
+theme_override_font_sizes/font_size = 28
+text = "LOST & FOUND: LOST BAGGAGE SERVICE"
+
+[node name="Subtitle" type="Label" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=1534562946]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.32, 0.25, 1)
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 18
+text = "VERSION 4.8  ·  AVIATION SECURITY DEPARTMENT"
+
+[node name="Divider" type="ColorRect" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=265564966]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.3, 0.22, 0.16, 0.3)
+
+[node name="Body" type="RichTextLabel" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=451362685]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.2, 0.16, 0.12, 1)
+theme_override_fonts/normal_font = ExtResource("11_font")
+theme_override_font_sizes/normal_font_size = 17
+bbcode_enabled = true
+text = "Welcome to the airport sorting terminal.
+Your task is to inspect unclaimed luggage, identify contraband according to Security Service circulars, and process valuables.
+
+[b]CONTROLS:[/b]
+  · [b]W, A, S, D[/b] — Move around the hangar
+  · [b]Shift[/b] — Sprint
+  · [b]E / LMB[/b] — Interact / Pick up item / Open lock
+  · [b]Esc[/b] — Pause and Service Dossier"
+
+[node name="AboutCloseButton" type="Button" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=155837109]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.92, 0.88, 0.8, 1)
+theme_override_fonts/font = ExtResource("10_font_bold")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_close_btn")
+text = "BACK"
+
+[node name="TransitionSFX" type="AudioStreamPlayer" parent="." unique_id=742313112]
+unique_name_in_owner = true
+stream = ExtResource("13_transition_sfx")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="." unique_id=1520716944]
+stream = ExtResource("12_ambience")
+volume_db = -12.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="FadeCanvas" type="CanvasLayer" parent="." unique_id=1018104231 node_paths=PackedStringArray("fade_rect")]
+unique_name_in_owner = true
+process_mode = 3
+layer = 50
+script = ExtResource("14_fade")
+fade_rect = NodePath("FadeRect")
+
+[node name="FadeRect" type="ColorRect" parent="FadeCanvas" unique_id=66581683]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="MenuLayer/FrontMenu/ButtonAnchor/Actions/StartButton" to="." method="_on_start_shift"]
+[connection signal="pressed" from="MenuLayer/FrontMenu/ButtonAnchor/Actions/SettingsButton" to="." method="_on_settings_opened"]
+[connection signal="pressed" from="MenuLayer/FrontMenu/ButtonAnchor/Actions/QuitButton" to="." method="_on_quit"]
+[connection signal="pressed" from="MenuLayer/FrontMenu/Footer/AboutButton" to="." method="_on_about_opened"]
+[connection signal="closed" from="SettingsLayer/Center/FolderWrapper/SettingsMenu" to="." method="_on_settings_closed"]
+[connection signal="pressed" from="AboutLayer/Center/AboutPanel/Margin/VBox/AboutCloseButton" to="." method="_on_about_closed"]

@@ -73,8 +73,8 @@ func _run_verification() -> void:
 	
 	var door_leaf: Node = red_button.find_child("ButtonCollider", true, false)
 	_check(door_leaf != null and door_leaf.is_in_group("door_leaf"), "RedButton contains child collider in group 'door_leaf'")
-	_check(red_button.get_door_name() == "Кнопка спуска архива", "get_door_name() returns 'Кнопка спуска архива'")
-	_check(red_button.get_door_prompt() == "E  ·  Запустить", "get_door_prompt() in idle state returns 'E  ·  Запустить'")
+	_check(red_button.get_door_name() == "Archive Lift Button", "get_door_name() returns 'Archive Lift Button'")
+	_check(red_button.get_door_prompt() == "E  ·  Start Lift", "get_door_prompt() in idle state returns 'E  ·  Start Lift'")
 	_check(not red_button.is_busy, "RedButton is not busy at startup")
 	_check(not lift_system.is_active, "ArchiveLiftSystem is not active at startup")
 	_check(not lift_system.hatch.is_hatch_open(), "ArchiveHatch is initially closed")
@@ -123,7 +123,7 @@ func _run_verification() -> void:
 	
 	# Verify button responds immediately
 	_check(red_button.is_busy, "RedButton state changed to busy")
-	_check(red_button.get_door_prompt() == "Архив в движении", "get_door_prompt() changed to 'Архив в движении'")
+	_check(red_button.get_door_prompt() == "Archive in motion", "get_door_prompt() changed to 'Archive in motion'")
 	_check(lift_system.is_active, "ArchiveLiftSystem activated")
 	_check(not lift_system.motor_audio.playing, "The winch motor stays silent while the hatch opens")
 
@@ -234,7 +234,7 @@ func _run_verification() -> void:
 	_check(is_zero_approx(cage.position.y) or absf(cage.position.y) < 0.01,
 			"Cage returned to Y=0 exactly flush with floor (Y=%.4f)" % cage.position.y)
 	_check(not red_button.is_busy, "RedButton reset to idle state")
-	_check(red_button.get_door_prompt() == "E  ·  Запустить", "RedButton prompt restored to 'E  ·  Запустить'")
+	_check(red_button.get_door_prompt() == "E  ·  Start Lift", "RedButton prompt restored to 'E  ·  Start Lift'")
 
 	# Step 9: Verify Hatch Closes and Door Collision Holds
 	print("\n--- [Step 9] Verifying Hatch Closes & Door Collision Holds ---")

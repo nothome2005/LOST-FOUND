@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_5mi1x"]
+
+[resource]
+script = ExtResource("1_5mi1x")
+id = &"travel_mug"
+display_name = "Travel Mug"
+category = "Travel Gear"
+description = "Stainless steel thermal tumbler with a leakproof lid and transit zone sticker."
+base_value = 22
+model_path = "res://assets/3d/finds/travel_mug/travel_mug.glb"
+collision_size = Vector3(0.086, 0.137, 0.086)
+collision_center = Vector3(0, 0.0685, 0)
+natural_rotation_deg = Vector3(90, 0, 0)
+material_type = "metal"

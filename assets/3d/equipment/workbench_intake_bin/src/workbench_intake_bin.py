@@ -31,7 +31,7 @@ def build(root):
         box("LongLip", (x, 0, .174), (.042, .350, .022), polymer, root, .005)
         box("EndLip", (0, y, .174), (.432, .046, .022), polymer, root, .005)
 
-        # High-visibility outlined rim edge strips ("обводка граней" контейнера)
+        # High-visibility outlined rim edge strips (container edge highlighting)
         box("LongLipRim", (x, 0, .185), (.044, .354, .007), rim_accent, root, .003)
         box("EndLipRim", (0, y, .185), (.432, .048, .007), rim_accent, root, .003)
         box("LongLipInnerEdge", (side * .214, 0, .178), (.006, .322, .014), rim_edge, root, .002)

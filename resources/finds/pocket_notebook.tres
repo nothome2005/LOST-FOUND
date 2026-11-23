@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_5omjy"]
+
+[resource]
+script = ExtResource("1_5omjy")
+id = &"pocket_notebook"
+display_name = "Pocket Notebook"
+category = "Travel Gear"
+description = "Hardcover pocket notebook containing a list of baggage tags and departure times."
+model_path = "res://assets/3d/finds/pocket_notebook/pocket_notebook.glb"
+collision_size = Vector3(0.1095, 0.0255, 0.163)
+collision_center = Vector3(-0.0012, 0.0123, -0.0055)
+material_type = "paper"

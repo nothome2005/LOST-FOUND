@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_wksot"]
+
+[resource]
+script = ExtResource("1_wksot")
+id = &"ceramic_cat"
+display_name = "Ceramic Cat"
+category = "Souvenirs"
+description = "Hand-painted figurine of a sleeping cat. On the bottom is a faded souvenir shop price tag."
+rarity = 2
+base_value = 50
+model_path = "res://assets/3d/finds/ceramic_cat/ceramic_cat.glb"
+collision_size = Vector3(0.0858, 0.1106, 0.096)
+collision_center = Vector3(0.0119, 0.0553, 0.004)
+material_type = "ceramic"

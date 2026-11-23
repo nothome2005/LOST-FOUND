@@ -1,7 +1,7 @@
 """
-Скрипт восстановления исходных настроек импорта текстур (ОТКАТ).
-Восстанавливает файлы .import из резервной копии _DevTest/backup_imports/
-и сбрасывает все process/size_limit обратно в 0 (полное исходное качество).
+Texture import restore script (ROLLBACK).
+Restores .import files from _DevTest/backup_imports/
+and resets process/size_limit back to 0 (full original quality).
 """
 
 import os
@@ -32,7 +32,7 @@ def find_godot():
 
 def restore_from_backup():
     if not os.path.exists(BACKUP_DIR):
-        print(f"Папка бэкапа не найдена: {BACKUP_DIR}")
+        print(f"Backup folder not found: {BACKUP_DIR}")
         return 0
 
     restored_count = 0
@@ -47,11 +47,11 @@ def restore_from_backup():
                 shutil.copy2(src_path, dest_path)
                 restored_count += 1
 
-    print(f"Восстановлено из бэкапа: {restored_count} файлов .import")
+    print(f"Restored from backup: {restored_count} .import files")
     return restored_count
 
 def reset_all_size_limits():
-    """Сбрасывает process/size_limit=0 во всех .import файлах текстур на случай отсутствия бэкапа."""
+    """Resets process/size_limit=0 across all texture .import files in case backup is missing."""
     reset_count = 0
     for root, dirs, files in os.walk(TEXTURES_DIR):
         if "\\src" in root or "/src" in root:
@@ -67,35 +67,35 @@ def reset_all_size_limits():
                     with open(full_path, "w", encoding="utf-8") as file:
                         file.write(new_content)
                     reset_count += 1
-    print(f"Сброшен process/size_limit=0 в: {reset_count} файлах")
+    print(f"Reset process/size_limit=0 in: {reset_count} files")
     return reset_count
 
 def trigger_godot_reimport():
     godot = find_godot()
     if godot:
-        print(f"\nЗапуск Godot для автоматического реимпорта ({godot})...")
+        print(f"\nStarting Godot for automatic reimport ({godot})...")
         try:
             cmd = [godot, "--headless", "--editor", "--quit"]
             subprocess.run(cmd, cwd=PROJECT_ROOT, timeout=120)
-            print("Реимпорт в Godot успешно завершён!")
+            print("Godot reimport completed successfully!")
         except Exception as e:
-            print(f"Примечание: не удалось запустить реимпорт автоматически ({e}).")
-            print("Просто откройте или переключитесь в окно редактора Godot — он реимпортирует ассеты сам.")
+            print(f"Note: could not launch reimport automatically ({e}).")
+            print("Switch to Godot editor window to complete reimport.")
     else:
-        print("\nГотово! Переключитесь в открытый редактор Godot для автоматического реимпорта.")
+        print("\nDone! Switch to Godot editor window for automatic reimport.")
 
 def main():
     print("=" * 60)
-    print("   ОТКАТ НАСТРОЕК ИМПОРТА ТЕКСТУР К ИСХОДНЫМ (100% КАЧЕСТВО)")
+    print("   ROLLBACK TEXTURE IMPORT SETTINGS TO ORIGINAL (100% QUALITY)")
     print("=" * 60)
 
     restored = restore_from_backup()
     if restored == 0:
-        print("Восстановление через прямой сброс параметров size_limit...")
+        print("Restoring via direct reset of size_limit parameters...")
         reset_all_size_limits()
 
     trigger_godot_reimport()
-    print("\n[OK] Все текстуры возвращены к исходным параметрам!")
+    print("\n[OK] All textures reverted to original settings!")
 
 if __name__ == "__main__":
     main()

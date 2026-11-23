@@ -35,14 +35,14 @@ func _run() -> void:
 	var leaf: Node3D = door.get_node("Model/HangarDoor/DoorLeaf")
 	var body: AnimatableBody3D = door.get_node("LeafCollision")
 	var animation: AnimationPlayer = door.get_node("%AnimationPlayer")
-	_check(door.call("get_door_name") == "Дверь выхода", "Door reports its display name")
+	_check(door.call("get_door_name") == "Exit Door", "Door reports its display name")
 	_check(not door.get("is_open"), "Door starts closed")
 
 	player.position = Vector3(3.3, 0.05, 4.0)
 	player.velocity = Vector3.ZERO
 	camera.look_at(Vector3(3.985, 1.1, 4.02))
 	await _frames(5)
-	_check(_context_name == "Дверь выхода" and _context_action == "E  ·  Открыть",
+	_check(_context_name == "Exit Door" and _context_action == "E  ·  Open",
 		"Aiming the closed leaf shows the open prompt")
 	_check(_doorway_ray(world) == body, "Closed leaf blocks the doorway")
 
@@ -58,7 +58,7 @@ func _run() -> void:
 
 	interaction.call("interact")
 	await _frames(4)
-	_check(_context_action == "Дверь движется", "Door reports motion while opening")
+	_check(_context_action == "Door moving", "Door reports motion while opening")
 	interaction.call("interact")
 	await _frames(2)
 	_check(animation.current_animation == &"open", "Clicks during motion do not reverse the swing")
@@ -88,7 +88,7 @@ func _run() -> void:
 	player.rotation = Vector3.ZERO
 	camera.look_at(leaf.to_global(Vector3(0.53, 1.1, -0.015)))
 	await _frames(5)
-	_check(_context_name == "Дверь выхода" and _context_action == "E  ·  Закрыть",
+	_check(_context_name == "Exit Door" and _context_action == "E  ·  Close",
 		"Aiming the open leaf shows the close prompt")
 	interaction.call("interact")
 	await _frames(70)

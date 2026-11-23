@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_wsh7i"]
+
+[resource]
+script = ExtResource("1_wsh7i")
+id = &"ski_gloves"
+display_name = "Ski Gloves"
+category = "Clothing & Accessories"
+description = "Heavy membrane winter gloves with windproof cuffs and a clip."
+base_value = 25
+model_path = "res://assets/3d/finds/ski_gloves/ski_gloves.glb"
+collision_size = Vector3(0.1235, 0.0495, 0.1325)
+collision_center = Vector3(0, 0.0247, 0.0078)
+material_type = "cloth"

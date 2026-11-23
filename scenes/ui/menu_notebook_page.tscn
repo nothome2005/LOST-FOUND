@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/menu_notebook_page.gd" id="1_page"]
+[ext_resource type="SystemFont" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="2_font_bold"]
+[ext_resource type="SystemFont" path="res://resources/ui/fonts/dossier_typewriter.tres" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/coffee_ring.png" id="4_coffee"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/stamp_seal.png" id="5_stamp"]
+[ext_resource type="AudioStream" path="res://resources/audio/latch_clicks.tres" id="6_hover_sfx"]
+[ext_resource type="AudioStream" path="res://resources/audio/lock_unlocks.tres" id="7_click_sfx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn_focus"]
+
+[node name="MenuNotebookPage" type="Control"]
+custom_minimum_size = Vector2(768, 1024)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_page")
+
+[node name="PaperBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.925, 0.875, 0.77, 1)
+
+[node name="RedMarginLine" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_right = 103.0
+offset_bottom = 1024.0
+color = Color(0.75, 0.35, 0.35, 0.38)
+
+[node name="PunchHoleTop" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 180.0
+offset_right = 64.0
+offset_bottom = 200.0
+color = Color(0.18, 0.14, 0.12, 0.6)
+
+[node name="PunchHoleMid" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 500.0
+offset_right = 64.0
+offset_bottom = 520.0
+color = Color(0.18, 0.14, 0.12, 0.6)
+
+[node name="PunchHoleBot" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 820.0
+offset_right = 64.0
+offset_bottom = 840.0
+color = Color(0.18, 0.14, 0.12, 0.6)
+
+[node name="CoffeeRing" type="TextureRect" parent="."]
+modulate = Color(0.4, 0.28, 0.18, 0.22)
+layout_mode = 0
+offset_left = 500.0
+offset_top = 40.0
+offset_right = 720.0
+offset_bottom = 260.0
+texture = ExtResource("4_coffee")
+expand_mode = 1
+
+[node name="StampSeal" type="TextureRect" parent="."]
+modulate = Color(0.55, 0.18, 0.15, 0.35)
+layout_mode = 0
+offset_left = 520.0
+offset_top = 740.0
+offset_right = 730.0
+offset_bottom = 950.0
+texture = ExtResource("5_stamp")
+expand_mode = 1
+
+[node name="ContentContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 130
+theme_override_constants/margin_top = 75
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBox" type="VBoxContainer" parent="ContentContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderGroup" type="VBoxContainer" parent="ContentContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="ContentContainer/VBox/HeaderGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.09, 0.07, 1)
+theme_override_fonts/font = ExtResource("2_font_bold")
+theme_override_font_sizes/font_size = 54
+text = "LOST & FOUND"
+
+[node name="SubtitleLabel" type="Label" parent="ContentContainer/VBox/HeaderGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.3, 0.24, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 21
+text = "LOST & FOUND SERVICE"
+
+[node name="HeaderDivider" type="ColorRect" parent="ContentContainer/VBox"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0.2, 0.16, 0.12, 0.3)
+
+[node name="Spacer" type="Control" parent="ContentContainer/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="MenuGroup" type="VBoxContainer" parent="ContentContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="StartButton" type="Button" parent="ContentContainer/VBox/MenuGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.12, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_fonts/font = ExtResource("2_font_bold")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn_focus")
+text = "START SHIFT"
+alignment = 0
+
+[node name="LoadButton" type="Button" parent="ContentContainer/VBox/MenuGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.2, 0.17, 1)
+theme_override_colors/font_hover_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn_focus")
+text = "LOAD"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="ContentContainer/VBox/MenuGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.2, 0.17, 1)
+theme_override_colors/font_hover_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn_focus")
+text = "SETTINGS"
+alignment = 0
+
+[node name="AboutButton" type="Button" parent="ContentContainer/VBox/MenuGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.2, 0.17, 1)
+theme_override_colors/font_hover_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn_focus")
+text = "ABOUT"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="ContentContainer/VBox/MenuGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.2, 0.17, 1)
+theme_override_colors/font_hover_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.72, 0.16, 0.12, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn_focus")
+text = "EXIT"
+alignment = 0
+
+[node name="Spacer2" type="Control" parent="ContentContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DoodleNotes" type="Label" parent="ContentContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.35, 0.28, 0.8)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 17
+text = "[ ⚷ ]  KEYS: 12 PCS   ·   [ 🔒 ]  SAFE LOCK
+FLIGHT: AN-225   ·   INSPECTION SECTOR #2
+ATTENTION: VERIFY TAGS WITH SECURITY DIRECTIVES"
+
+[node name="HoverSFX" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_hover_sfx")
+volume_db = -8.0
+
+[node name="ClickSFX" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("7_click_sfx")
+volume_db = -4.0

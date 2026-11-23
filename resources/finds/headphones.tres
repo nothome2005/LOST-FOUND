@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_mpmhm"]
+
+[resource]
+script = ExtResource("1_mpmhm")
+id = &"headphones"
+display_name = "Headphones"
+category = "Electronics"
+description = "Foldable monitor headphones with a thick cable. The ear cushions show wear from long journeys."
+rarity = 2
+base_value = 65
+model_path = "res://assets/3d/finds/headphones/headphones.glb"
+collision_size = Vector3(0.1829, 0.046, 0.154)
+collision_center = Vector3(0, 0.023, 0.0105)
+material_type = "metal"
