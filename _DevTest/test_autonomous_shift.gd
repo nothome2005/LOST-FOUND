@@ -52,12 +52,13 @@ func _run() -> void:
 		_fail("\n".join(failures))
 		return
 	var first_count: int = economy.archived_luggage
-	var apron: Node = game.get_node("SortingOperation/ApronArrivals")
 	var added: Array[int] = [0]
-	apron.child_entered_tree.connect(func(_bag: Node) -> void: added[0] += 1)
+	plane.cargo_hold.child_entered_tree.connect(func(bag: Node) -> void:
+		if bag is PileBag:
+			added[0] += 1)
 	await create_timer(48.0).timeout
 	if economy.archived_luggage < first_count + 10 or added[0] < 10:
-		_fail("The line could not sustain output from fresh apron shipments.")
+		_fail("The line could not sustain output from fresh shipments in the aircraft hold.")
 		return
 	var queue: ManualReviewQueue = game.get_node("SortingOperation/ManualReviewQueue") as ManualReviewQueue
 	if bench.get("item") != luggage or queue.pending_count() == 0:

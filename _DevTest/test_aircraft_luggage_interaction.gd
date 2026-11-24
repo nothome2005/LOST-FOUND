@@ -15,10 +15,12 @@ func _run() -> void:
 	var sandbox: Node3D = load(SANDBOX_SCENE).instantiate()
 	sandbox.apply_aircraft = true
 	sandbox.apply_player = true
+	sandbox.apply_upgrades = false
 	var aircraft_module: Node = sandbox.get_node("Modules/Aircraft")
 	aircraft_module.reveal = true
 	aircraft_module.ramp_open = true
 	aircraft_module.max_aircraft_baggage = 60
+	aircraft_module.use_cargo_shell = false
 
 	root.add_child(sandbox)
 	current_scene = sandbox

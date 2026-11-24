@@ -15,6 +15,8 @@ extends Node3D
 @export var apply_player: bool = false
 ## Overrides the player's starting money (credits) balance.
 @export var apply_economy: bool = true
+## Applies chosen equipment and upgrades to machinery, tools, and the economy.
+@export var apply_upgrades: bool = true
 
 @export_group("Economy")
 ## Starting money (credits) balance when apply_economy is enabled.
@@ -29,6 +31,44 @@ extends Node3D
 			mod.starting_money = value
 
 var _starting_money: int = 1000
+
+@export_group("Upgrades")
+## Which preset of upgrades to activate on startup.
+@export_enum("Custom:0", "All Upgrades:1", "Logistics:2", "Automation Factory:3", "Inspection Tools:4", "Workbench:5", "Amenities:6", "None:7") var upgrade_preset: int = 1:
+	get:
+		var mod: Node = get_node_or_null("Modules/Upgrades")
+		return mod.preset if (mod != null and "preset" in mod) else _upgrade_preset
+	set(value):
+		_upgrade_preset = value
+		var mod: Node = get_node_or_null("Modules/Upgrades")
+		if mod != null and "preset" in mod:
+			mod.preset = value
+
+## If true, equipment is immediately active without waiting for the aircraft unload sequence.
+@export var force_equipment_active: bool = true:
+	get:
+		var mod: Node = get_node_or_null("Modules/Upgrades")
+		return mod.force_equipment_active if (mod != null and "force_equipment_active" in mod) else _force_equipment_active
+	set(value):
+		_force_equipment_active = value
+		var mod: Node = get_node_or_null("Modules/Upgrades")
+		if mod != null and "force_equipment_active" in mod:
+			mod.force_equipment_active = value
+
+## Signals aircraft unloaded to sorting operation to start continuous apron conveyor feed.
+@export var unlock_apron_feed: bool = false:
+	get:
+		var mod: Node = get_node_or_null("Modules/Upgrades")
+		return mod.unlock_apron_feed if (mod != null and "unlock_apron_feed" in mod) else _unlock_apron_feed
+	set(value):
+		_unlock_apron_feed = value
+		var mod: Node = get_node_or_null("Modules/Upgrades")
+		if mod != null and "unlock_apron_feed" in mod:
+			mod.unlock_apron_feed = value
+
+var _upgrade_preset: int = 1
+var _force_equipment_active: bool = true
+var _unlock_apron_feed: bool = false
 
 ## Backwards compatibility aliases for economy
 var starting_balance: int:
@@ -93,6 +133,7 @@ func _enter_tree() -> void:
 	if economy_mod != null and "starting_money" in economy_mod:
 		economy_mod.starting_money = starting_money
 	_prepare(apply_economy, $Modules/Economy)
+	_prepare(apply_upgrades, get_node_or_null("Modules/Upgrades"))
 
 
 func _ready() -> void:
@@ -101,6 +142,7 @@ func _ready() -> void:
 	_apply(apply_door, $Modules/Door)
 	_apply(apply_player, $Modules/Player)
 	_apply(apply_economy, $Modules/Economy)
+	_apply(apply_upgrades, get_node_or_null("Modules/Upgrades"))
 	_update_status_overlay()
 
 
@@ -130,6 +172,7 @@ func _update_status_overlay() -> void:
 	lines.append(_describe(apply_door, $Modules/Door, "Door: unchanged"))
 	lines.append(_describe(apply_player, $Modules/Player, "Player: unchanged"))
 	lines.append(_describe(apply_economy, $Modules/Economy, "Economy: unchanged"))
+	lines.append(_describe(apply_upgrades, get_node_or_null("Modules/Upgrades"), "Upgrades: unchanged"))
 	_status.text = "\n".join(lines)
 
 

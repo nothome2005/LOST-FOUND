@@ -35,7 +35,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, -0.025)
 
 [node name="InspectionPuzzle" parent="." unique_id=1859463649 instance=ExtResource("inspection_puzzle")]
-clue_position = Vector3(0, 0.2, 0.1)
+clue_position = Vector3(0, 0.184, 0.1)
 hardware_position = Vector3(0.15, 0.16, 0.2)
 
 [node name="BaggageCompartment" type="Node3D" parent="." unique_id=723842583]

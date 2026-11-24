@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cj7uwlgdisiuq"]
+
+[ext_resource type="Script" path="res://_DevTest/verify_clue_appearance.gd" id="1_test"]
+
+[node name="VerifyClueAppearance" type="Node"]
+script = ExtResource("1_test")

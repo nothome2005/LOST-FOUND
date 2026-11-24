@@ -53,7 +53,9 @@ func apply(main: Node) -> void:
 	if ramp_open:
 		aircraft.open_ramp()
 		var animation: AnimationPlayer = aircraft.get_node("%AnimationPlayer")
-		animation.seek(animation.current_animation_length, true)
+		# Advance through the end so the ramp emits its normal completion signal.
+		animation.seek(animation.current_animation_length - 0.001, true)
+		animation.advance(0.002)
 	if engine_idle:
 		aircraft.start_engine_idle()
 

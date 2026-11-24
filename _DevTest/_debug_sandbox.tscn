@@ -8,10 +8,11 @@
 [ext_resource type="Script" uid="uid://ujspa4thp6sn" path="res://_DevTest/debug_modules/door_module.gd" id="6_3mn7y"]
 [ext_resource type="Script" uid="uid://bkkha5xd1yp5q" path="res://_DevTest/debug_modules/player_module.gd" id="7_os7vj"]
 [ext_resource type="Script" uid="uid://bguurfbvj2iph" path="res://_DevTest/debug_modules/economy_module.gd" id="8_econ"]
+[ext_resource type="Script" uid="uid://w23parp4gnnj" path="res://_DevTest/debug_modules/upgrades_module.gd" id="9_upgr"]
+[ext_resource type="PackedScene" uid="uid://c8qv7x1a5k6p4" path="res://_DevTest/debug_menu.tscn" id="10_menu"]
 
 [node name="DebugSandbox" type="Node3D" unique_id=1937627623]
 script = ExtResource("1_lpiiy")
-apply_sequence = false
 
 [node name="Main" parent="." unique_id=1231748632 instance=ExtResource("2_22gmi")]
 
@@ -22,7 +23,11 @@ script = ExtResource("3_i3gml")
 
 [node name="Aircraft" type="Node" parent="Modules" unique_id=275317623]
 script = ExtResource("4_icous")
+reveal = true
+ramp_open = true
+engine_idle = true
 max_aircraft_baggage = 5000
+use_cargo_shell = true
 
 [node name="Sequence" type="Node" parent="Modules" unique_id=679633790]
 script = ExtResource("5_ha253")
@@ -36,6 +41,9 @@ script = ExtResource("7_os7vj")
 [node name="Economy" type="Node" parent="Modules" unique_id=1582947192]
 script = ExtResource("8_econ")
 starting_money = 35710
+
+[node name="Upgrades" type="Node" parent="Modules" unique_id=1717238775]
+script = ExtResource("9_upgr")
 
 [node name="DebugUI" type="CanvasLayer" parent="." unique_id=1174572648]
 
@@ -57,3 +65,5 @@ theme_override_colors/font_color = Color(1, 0.851, 0.353, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 16
+
+[node name="DebugMenu" parent="DebugUI" unique_id=83744077 instance=ExtResource("10_menu")]
