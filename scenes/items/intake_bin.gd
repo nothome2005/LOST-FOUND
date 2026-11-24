@@ -12,6 +12,10 @@ func _ready() -> void:
 	display_name = "Intake Bin"
 	if interior_zone != null and not interior_zone.body_entered.is_connected(_on_interior_body_entered):
 		interior_zone.body_entered.connect(_on_interior_body_entered)
+	for child: Node in contents.get_children():
+		if child is CollisionObject3D:
+			add_collision_exception_with(child)
+			child.add_collision_exception_with(self)
 
 ## The bin has no catalogue price or rarity.
 func get_header_badge() -> String:
@@ -39,8 +43,21 @@ func place(at: Transform3D) -> void:
 
 ## Drops the bin upright with the same physical contents when released away from the bench.
 func throw(velocity: Vector3, spin: Vector3) -> void:
-	super.throw(Vector3(velocity.x, minf(0.0, velocity.y), velocity.z) * 0.35, Vector3(0, spin.y, 0))
-	global_basis = Basis(Vector3.UP, global_rotation.y)
+	var forward_flat: Vector3 = -global_transform.basis.z
+	forward_flat.y = 0.0
+	if forward_flat.length_squared() > 0.001:
+		forward_flat = forward_flat.normalized()
+		var right_flat: Vector3 = Vector3.UP.cross(forward_flat).normalized()
+		global_basis = Basis(right_flat, Vector3.UP, forward_flat)
+	else:
+		global_basis = Basis.IDENTITY
+
+	for child: Node in contents.get_children():
+		if child is CollisionObject3D:
+			add_collision_exception_with(child)
+			child.add_collision_exception_with(self)
+
+	super.throw(Vector3(velocity.x, minf(0.0, velocity.y), velocity.z), Vector3.ZERO)
 	_set_contents_pickable(true)
 
 ## A bin set down away from its socket belongs to the world until it is docked again.
@@ -55,6 +72,8 @@ func capture_contained_items() -> void:
 				var item: FindItem = body as FindItem
 				item.freeze = true
 				item.reparent(contents, true)
+				add_collision_exception_with(item)
+				item.add_collision_exception_with(self)
 				_process_deposited_item(item)
 	for item_node: Node in get_tree().get_nodes_in_group("find_item"):
 		if item_node is FindItem and item_node != self and item_node.get_parent() != contents:
@@ -62,6 +81,8 @@ func capture_contained_items() -> void:
 			if is_over_bin(candidate.global_position):
 				candidate.freeze = true
 				candidate.reparent(contents, true)
+				add_collision_exception_with(candidate)
+				candidate.add_collision_exception_with(self)
 				_process_deposited_item(candidate)
 
 func _on_interior_body_entered(body: Node) -> void:
@@ -70,6 +91,8 @@ func _on_interior_body_entered(body: Node) -> void:
 		item.freeze = true
 		if item.get_parent() != contents:
 			item.reparent(contents, true)
+		add_collision_exception_with(item)
+		item.add_collision_exception_with(self)
 		_process_deposited_item(item)
 
 ## Processes item deposit: checks against prohibited directives and awards reward
@@ -92,6 +115,25 @@ func _process_deposited_item(item: FindItem) -> void:
 		if drop_audio != null:
 			drop_audio.play()
 
+## Accepts an arm delivery through the same physical intake and reward path.
+func accept_automatic_deposit(item: FindItem, secure_immediately: bool = false) -> bool:
+	if item == null or item == self or item.has_meta(&"processed_in_bin"):
+		return false
+	if secure_immediately:
+		_process_deposited_item(item)
+		item.queue_free()
+		return true
+	var landing: Dictionary = get_find_drop(item, global_position + Vector3.UP * floor_height)
+	var pose: Transform3D = landing.get("pose", Transform3D(global_basis, global_position + Vector3.UP * 0.19))
+	item.place(pose)
+	if item.get_parent() != contents:
+		item.reparent(contents)
+	item.freeze = true
+	item.add_collision_exception_with(self)
+	add_collision_exception_with(item)
+	_process_deposited_item(item)
+	return true
+
 func _set_contents_pickable(enabled: bool) -> void:
 	for child: Node in contents.get_children():
 		if child is FindItem:
@@ -99,6 +141,8 @@ func _set_contents_pickable(enabled: bool) -> void:
 			item.collision_layer = 2 if enabled else 0
 			if item.grip_area != null:
 				item.grip_area.collision_layer = 8 if enabled else 0
+			add_collision_exception_with(item)
+			item.add_collision_exception_with(self)
 
 ## Checks whether a world-space point is directly above or within the bin cavity opening.
 func is_over_bin(point: Vector3) -> bool:

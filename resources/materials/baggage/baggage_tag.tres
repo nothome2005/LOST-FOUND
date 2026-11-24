@@ -1,7 +1,7 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://db28gxlbn2ilv"]
 
-[ext_resource type="Shader" path="res://resources/materials/baggage/baggage_tag.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/baggage/tag_atlas.png" id="2_atlas"]
+[ext_resource type="Shader" uid="uid://ig8t7ednp15w" path="res://resources/materials/baggage/baggage_tag.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://bqos7hioyllfq" path="res://assets/textures/baggage/tag_atlas.png" id="2_atlas"]
 
 [resource]
 resource_name = "Baggage Tag"

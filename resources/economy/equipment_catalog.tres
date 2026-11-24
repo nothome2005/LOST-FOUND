@@ -1,0 +1,184 @@
+[gd_resource type="Resource" script_class="EquipmentCatalog" format=3 uid="uid://dy8fv5h0aebaj"]
+
+[ext_resource type="Script" uid="uid://btnqjnjbcbfpm" path="res://scripts/resources/equipment_product.gd" id="1"]
+[ext_resource type="Script" uid="uid://4ua4lhwsgvry" path="res://scripts/resources/equipment_catalog.gd" id="2"]
+
+[sub_resource type="Resource" id="Product_0"]
+script = ExtResource("1")
+id = &"turtle"
+display_name = "Baggage Turtle"
+price = 350
+category = "Logistics"
+description = "Collects one bag per trip at 1.5 m/s. Delivers to the line or the workbench."
+
+[sub_resource type="Resource" id="Product_1"]
+script = ExtResource("1")
+id = &"turtle_capacity_2"
+display_name = "Turtle · Capacity II"
+price = 220
+category = "Logistics"
+description = "Carries up to two bags per trip."
+
+[sub_resource type="Resource" id="Product_2"]
+script = ExtResource("1")
+id = &"turtle_capacity_3"
+display_name = "Turtle · Capacity III"
+price = 500
+category = "Logistics"
+description = "Carries up to four bags per trip."
+
+[sub_resource type="Resource" id="Product_3"]
+script = ExtResource("1")
+id = &"turtle_speed_2"
+display_name = "Turtle · Drive II"
+price = 180
+category = "Logistics"
+description = "Raises travel speed to 3.0 m/s."
+
+[sub_resource type="Resource" id="Product_4"]
+script = ExtResource("1")
+id = &"turtle_speed_3"
+display_name = "Turtle · Drive III"
+price = 420
+category = "Logistics"
+description = "Raises travel speed to 4.8 m/s."
+
+[sub_resource type="Resource" id="Product_5"]
+script = ExtResource("1")
+id = &"vacuum"
+display_name = "Ground Vacuum Hopper"
+price = 1200
+category = "Logistics"
+description = "Draws bags from the aircraft apron and feeds the hangar line."
+
+[sub_resource type="Resource" id="Product_6"]
+script = ExtResource("1")
+id = &"scanner"
+display_name = "Conveyor Analyzer"
+price = 450
+category = "Sorting Line"
+description = "Checks active security directives. Green means clear, red means a security hit."
+
+[sub_resource type="Resource" id="Product_7"]
+script = ExtResource("1")
+id = &"flipper"
+display_name = "Pneumatic Flipper"
+price = 550
+category = "Sorting Line"
+description = "Sends cleared bags to the archive and security hits to the workbench."
+
+[sub_resource type="Resource" id="Product_8"]
+script = ExtResource("1")
+id = &"fast_motor"
+display_name = "High-Speed Conveyor Motor"
+price = 300
+category = "Sorting Line"
+description = "Doubles the sorting line speed."
+
+[sub_resource type="Resource" id="Product_9"]
+script = ExtResource("1")
+id = &"uv_light"
+display_name = "UV Inspection Lamp"
+price = 75
+category = "Inspection Tools"
+description = "Press V or click the equipped lamp to reveal invisible writing."
+
+[sub_resource type="Resource" id="Product_10"]
+script = ExtResource("1")
+id = &"seal_cutters"
+display_name = "Seal Cutters"
+price = 50
+category = "Inspection Tools"
+description = "Equip with Q and click a security seal to cut it."
+
+[sub_resource type="Resource" id="Product_11"]
+script = ExtResource("1")
+id = &"master_key"
+display_name = "Customs Master Key"
+price = 140
+category = "Inspection Tools"
+description = "Equip with Q and click a padlock to open it."
+
+[sub_resource type="Resource" id="Product_12"]
+script = ExtResource("1")
+id = &"decoder"
+display_name = "Electronic Dial Decoder"
+price = 220
+category = "Inspection Tools"
+description = "Equip with Q and click a dial lock to decode it in 1.5 seconds."
+
+[sub_resource type="Resource" id="Product_13"]
+script = ExtResource("1")
+id = &"opener"
+display_name = "Pneumatic Bench Opener"
+price = 400
+category = "Workbench"
+description = "Operate the pedal for a 0.3-second opening cycle. Accepts cutting attachments."
+
+[sub_resource type="Resource" id="Product_14"]
+script = ExtResource("1")
+id = &"laser_cutter"
+display_name = "Laser Cutter Attachment"
+price = 180
+category = "Workbench"
+description = "Allows the bench opener to release combination locks."
+
+[sub_resource type="Resource" id="Product_15"]
+script = ExtResource("1")
+id = &"hydraulic_cutters"
+display_name = "Hydraulic Cutter Attachment"
+price = 250
+category = "Workbench"
+description = "Allows the bench opener to force rigid metal cases."
+
+[sub_resource type="Resource" id="Product_16"]
+script = ExtResource("1")
+id = &"confiscator"
+display_name = "Magnetic Confiscator Arm"
+price = 500
+category = "Workbench"
+description = "Deposits prohibited finds from open bags in the intake bin."
+
+[sub_resource type="Resource" id="Product_17"]
+script = ExtResource("1")
+id = &"chute"
+display_name = "Workbench Archive Chute"
+price = 250
+category = "Workbench"
+description = "Slide or drop empty bags into the rollers for archive credit."
+
+[sub_resource type="Resource" id="Product_18"]
+script = ExtResource("1")
+id = &"tape_player"
+display_name = "Tape Deck & Cassette 01"
+price = 60
+category = "Amenities"
+description = "Plays the supplied cassette. Use the deck to play or stop."
+
+[sub_resource type="Resource" id="Product_19"]
+script = ExtResource("1")
+id = &"cassette_set"
+display_name = "Jazz & Synthwave Cassettes"
+price = 40
+category = "Amenities"
+description = "Adds two tracks to the deck. Use the cassette case to change tracks."
+
+[sub_resource type="Resource" id="Product_20"]
+script = ExtResource("1")
+id = &"coffee_maker"
+display_name = "Electric Coffee Maker"
+price = 110
+category = "Amenities"
+description = "Use at the counter for 30% faster walking for three minutes."
+
+[sub_resource type="Resource" id="Product_21"]
+script = ExtResource("1")
+id = &"desk_fan"
+display_name = "Desk Fan & Souvenirs"
+price = 35
+category = "Amenities"
+description = "Adds a working fan and souvenirs to the hangar desk."
+
+[resource]
+script = ExtResource("2")
+products = Array[ExtResource("1")]([SubResource("Product_0"), SubResource("Product_1"), SubResource("Product_2"), SubResource("Product_3"), SubResource("Product_4"), SubResource("Product_5"), SubResource("Product_6"), SubResource("Product_7"), SubResource("Product_8"), SubResource("Product_9"), SubResource("Product_10"), SubResource("Product_11"), SubResource("Product_12"), SubResource("Product_13"), SubResource("Product_14"), SubResource("Product_15"), SubResource("Product_16"), SubResource("Product_17"), SubResource("Product_18"), SubResource("Product_19"), SubResource("Product_20"), SubResource("Product_21")])

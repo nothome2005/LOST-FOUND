@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b3phovss0kcmd"]
+
+[ext_resource type="Texture2D" uid="uid://dkq7xl2av6qoy" path="res://assets/textures/automation/equipment_steel_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://0nke7dt78q8v" path="res://assets/textures/automation/equipment_steel_orm.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cfplac0frtugo" path="res://assets/textures/automation/equipment_steel_normal.png" id="3"]
+
+[resource]
+resource_name = "equipment_steel"
+albedo_texture = ExtResource("1")
+metallic = 1.0
+metallic_texture = ExtResource("2")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.42
+normal_texture = ExtResource("3")
+ao_enabled = true
+ao_texture = ExtResource("2")

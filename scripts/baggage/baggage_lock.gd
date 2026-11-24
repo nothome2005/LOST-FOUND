@@ -3,6 +3,7 @@ extends Node3D
 
 ## Operates one mechanism and signals when it has released.
 enum ZipperFace { TOP, ROUTE_RIGHT, ROUTE_LEFT }
+enum Attachment { STANDARD, PADLOCK, SEAL, KEY }
 
 signal released
 
@@ -21,6 +22,12 @@ signal released
 @export var dials: Array[Node3D]
 ## Three digits in the order of the aim regions.
 @export var combination: Vector3i
+## Optional attachment mounted over the original baggage hardware.
+@export var attachment: Attachment = Attachment.STANDARD
+## Visible attachment removed once it has been used.
+@export var attachment_model: Node3D
+## Finish used on the frequently selected digits of an old lock.
+@export var dial_wear_material: Material
 ## Time for a combination dial to settle into the next detent.
 @export_range(0.05, 0.5, 0.01, "suffix:s") var dial_turn_duration: float = 0.18
 ## Optional slider route in the lock mount's local coordinates.
@@ -52,11 +59,16 @@ var _dial_tweens: Array[Tween]
 var _dragging: bool = false
 var _releasing: bool = false
 var _progress: float = 0.0
+var _has_found_key: bool = false
+var _clue_hint: String = ""
 
 
 ## Prepares the dial animations and initializes zippers in the fully joined pose.
 func _ready() -> void:
 	_dial_tweens.resize(dials.size())
+	# Imported animation players can lose saved signal connections on reimport.
+	if release_animation != null and drag_path == null and not release_animation.animation_finished.is_connected(_on_release_animation_finished):
+		release_animation.animation_finished.connect(_on_release_animation_finished)
 	if drag_path != null:
 		release_animation.assigned_animation = &"Release"
 		_apply_zipper_pose()
@@ -75,11 +87,20 @@ func can_operate(target: Area3D) -> bool:
 
 ## Returns the input hint for the targeted part of the mechanism.
 func get_prompt(_target: Area3D) -> String:
+	match attachment:
+		Attachment.PADLOCK:
+			return "LMB  ·  Unlock" if _has_found_key else "Find the key on the bag, or use a master key"
+		Attachment.SEAL:
+			return "Equip seal cutters or use the bench opener"
+		Attachment.KEY:
+			return "LMB  ·  Take the key"
 	if drag_path != null:
 		return "Hold LMB and pull"
 	if dials.is_empty():
 		return "LMB  ·  Release latch"
 	var digits: Vector3i = _current_combination()
+	if not _clue_hint.is_empty():
+		return "LMB  ·  Rotate dial  ·  Entered %d%d%d\n%s" % [digits.x, digits.y, digits.z, _clue_hint]
 	return "LMB  ·  Rotate dial  ·  Entered %d%d%d\nInspection code  %d%d%d" % [
 		digits.x, digits.y, digits.z, combination.x, combination.y, combination.z,
 	]
@@ -88,6 +109,10 @@ func get_prompt(_target: Area3D) -> String:
 ## Releases a latch on click or advances the targeted combination dial.
 func operate(target: Area3D) -> void:
 	if drag_path != null or not can_operate(target):
+		return
+	if attachment != Attachment.STANDARD:
+		if attachment == Attachment.KEY or (attachment == Attachment.PADLOCK and _has_found_key):
+			force_release()
 		return
 	if dials.is_empty():
 		_releasing = true
@@ -113,6 +138,72 @@ func operate(target: Area3D) -> void:
 ## Reads the three digits at the selected detents.
 func _current_combination() -> Vector3i:
 	return Vector3i(_dial_steps.x % 10, _dial_steps.y % 10, _dial_steps.z % 10)
+
+
+## Sets the shipment code and a hint pointing to its physical clue.
+func set_inspection_code(value: Vector3i, hint: String) -> void:
+	combination = value
+	_clue_hint = hint
+
+
+## Applies wear to the actual rotating marking on each dial.
+func wear_combination_digits() -> void:
+	if dial_wear_material == null:
+		return
+	for i: int in range(dials.size()):
+		for child: Node in dials[i].get_children():
+			var marking: MeshInstance3D = child as MeshInstance3D
+			if marking == null or marking.mesh == null:
+				continue
+			for surface: int in range(marking.mesh.get_surface_count()):
+				var finish: Material = marking.mesh.surface_get_material(surface)
+				if finish != null and finish.resource_name == "Ivory dial markings":
+					marking.set_surface_override_material(surface, dial_wear_material)
+					marking.set_instance_shader_parameter(&"worn_digit", float(combination[i]))
+
+
+## Records a key collected from this exact piece of luggage.
+func accept_found_key() -> void:
+	_has_found_key = true
+
+
+## Runs a supported hand tool against this mechanism.
+func apply_inspection_tool(tool: StringName, target: Area3D) -> bool:
+	if not can_operate(target):
+		return false
+	if (attachment == Attachment.PADLOCK and tool == &"master_key") or (attachment == Attachment.SEAL and tool == &"seal_cutters"):
+		force_release()
+		return true
+	if tool != &"decoder" or dials.is_empty():
+		return false
+	_releasing = true
+	_update_targets()
+	var decode: Tween = create_tween()
+	for tick: int in range(5):
+		decode.tween_callback(_play_dial_click)
+		decode.tween_interval(0.3)
+	decode.tween_callback(force_release)
+	return true
+
+
+## Releases the material mechanism and synchronizes the visible hardware.
+func force_release() -> void:
+	if _released:
+		return
+	if drag_path != null:
+		_set_zipper_progress(1.0)
+	if not dials.is_empty():
+		for i: int in range(dials.size()):
+			if _dial_tweens[i] != null:
+				_dial_tweens[i].kill()
+			dials[i].rotation.x = combination[i] * TAU / 10.0
+		_dial_steps = combination
+	if release_animation != null and release_animation.has_animation(&"Release"):
+		release_animation.assigned_animation = &"Release"
+		release_animation.seek(release_animation.get_animation(&"Release").length, true)
+	if attachment_model != null:
+		attachment_model.hide()
+	_finish_release()
 
 
 ## Grabs the mechanism at its current position without releasing it.
@@ -181,6 +272,8 @@ func is_releasing() -> bool:
 
 ## Returns the mechanism to its closed position, rejoining the teeth behind the slider.
 func reset_lock() -> void:
+	if attachment != Attachment.STANDARD:
+		return
 	_dragging = false
 	_releasing = false
 	if slide_audio != null:

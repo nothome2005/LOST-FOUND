@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bj4e8wfd2j2xe"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_rubber_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_rubber_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_rubber_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://c3urrd8pej3ng" path="res://assets/textures/world/workbench_rubber_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://bop473hnkyudr" path="res://assets/textures/world/workbench_rubber_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://bp88drvnluxqx" path="res://assets/textures/world/workbench_rubber_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Workbench Rubber"

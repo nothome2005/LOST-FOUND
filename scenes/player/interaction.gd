@@ -24,6 +24,7 @@ signal inspection_cursor_changed(cursor: StringName)
 @onready var _body_ray_target: Vector3 = target_position
 @onready var _lock_ray_target: Vector3 = lock_ray.target_position if lock_ray != null else Vector3(0, 0, -3.2)
 @onready var _aim_assist: AimAssist = %AimAssist
+@onready var _inspection_tools: InspectionTools = %InspectionTools
 
 var carry_component: CarryComponent
 var inspector_component: WorkbenchInspectorComponent
@@ -118,10 +119,12 @@ func throw_item() -> void:
 	if held_item == null or is_dragging() or carry_component == null:
 		return
 	var forward: Vector3 = -global_transform.basis.z
-	var is_bin_targeted: bool = (_find_drop_parent != null and _find_drop_parent.is_in_group("intake_bin_contents")) \
-		or (_last_focus != null and _last_focus.is_in_group("intake_bin"))
-	var target_bin: Node = _last_focus if (_last_focus != null and _last_focus.is_in_group("intake_bin")) \
-		else (_find_drop_parent.get_parent() if _find_drop_parent != null else null)
+	var is_bin_targeted: bool = not held_item.is_in_group("intake_bin") and (
+		(_find_drop_parent != null and _find_drop_parent.is_in_group("intake_bin_contents")) \
+		or (_last_focus != null and _last_focus != held_item and _last_focus.is_in_group("intake_bin"))
+	)
+	var target_bin: Node = _last_focus if (_last_focus != null and _last_focus != held_item and _last_focus.is_in_group("intake_bin")) \
+		else (_find_drop_parent.get_parent() if (_find_drop_parent != null and not held_item.is_in_group("intake_bin")) else null)
 	carry_component.throw_item(_get_carrier(), is_bin_targeted, target_bin, forward, is_colliding(), get_collision_point())
 	_update_context()
 
@@ -166,6 +169,10 @@ func operate_baggage() -> void:
 		lock_ray.force_raycast_update()
 	_update_context()
 	var area: Area3D = _aimed_baggage_area()
+	var lock: BaggageLock = area.owner as BaggageLock if area != null else null
+	if lock != null and _inspection_tools != null and lock.apply_inspection_tool(_inspection_tools.equipped, area):
+		_update_context()
+		return
 	var col_pt: Vector3 = lock_ray.get_collision_point() if lock_ray != null else Vector3.ZERO
 	if inspector_component != null:
 		inspector_component.operate(area, col_pt, _aimed_find_item())
@@ -462,9 +469,11 @@ func _update_context() -> void:
 			item_name = find_held.get_header_badge() + "\n" + find_held.display_name
 			var desc: String = find_held.get_description()
 			var prompt: String = ""
-			var is_bin_targeted: bool = (_find_drop_parent != null and _find_drop_parent.is_in_group("intake_bin_contents")) \
-				or (collider != null and collider.is_in_group("intake_bin"))
-			var drop_label: String = "RMB  ·  Drop into Container" if is_bin_targeted else "RMB  ·  Drop"
+			var is_bin_targeted: bool = not held_item.is_in_group("intake_bin") and (
+				(_find_drop_parent != null and _find_drop_parent.is_in_group("intake_bin_contents")) \
+				or (collider != null and collider != held_item and collider.is_in_group("intake_bin"))
+			)
+			var drop_label: String = "RMB  ·  Drop into Container" if is_bin_targeted else ("RMB  ·  Drop Container" if held_item.is_in_group("intake_bin") else "RMB  ·  Drop")
 			if _can_place:
 				prompt = action + "   " + drop_label + "   LMB  ·  Inspect"
 			else:
@@ -475,7 +484,10 @@ func _update_context() -> void:
 			action = (desc + "\n\n" if not desc.is_empty() else "") + prompt
 		else:
 			if _workbench != null:
-				action = ("E  ·  To Workbench" if _can_place else "Workbench occupied") + "   RMB  ·  Drop"
+				if _workbench.has_method("get_placement_prompt"):
+					action = _workbench.call("get_placement_prompt", held_item) + "   RMB  ·  Drop"
+				else:
+					action = ("E  ·  To Workbench" if _can_place else "Workbench occupied") + "   RMB  ·  Drop"
 			else:
 				action = ("E  ·  Place Down" if _can_place else "RMB  ·  Drop   LMB  ·  Inspect")
 	elif inspector_component != null and inspector_component.is_dragging_zipper():

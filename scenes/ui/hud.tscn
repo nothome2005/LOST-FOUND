@@ -11,8 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://bvq1ihi8t5o1w" path="res://assets/textures/cursors/lid_held.svg" id="9_lid_held"]
 [ext_resource type="Texture2D" uid="uid://3x4msxaq5yas" path="res://assets/textures/cursors/dial_held.svg" id="10_dial_held"]
 [ext_resource type="Texture2D" uid="uid://caeuey4i8kyr2" path="res://assets/textures/cursors/latch_held.svg" id="11_latch_held"]
-[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="12_settings"]
-[ext_resource type="Material" path="res://resources/ui/pause_blur.tres" id="13_blur"]
+[ext_resource type="PackedScene" uid="uid://hq0xwris2f1m" path="res://scenes/ui/settings_menu.tscn" id="12_settings"]
+[ext_resource type="Material" uid="uid://dwpkapaikte2a" path="res://resources/ui/pause_blur.tres" id="13_blur"]
 [ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="14_folder_theme"]
 [ext_resource type="Texture2D" uid="uid://ifnxwe8s4mm0" path="res://assets/textures/ui/paperclip.svg" id="15_paperclip"]
 [ext_resource type="Texture2D" uid="uid://blexwa7i33yqk" path="res://assets/textures/ui/stamp_seal.png" id="16_stamp"]
@@ -23,6 +23,22 @@
 [ext_resource type="Texture2D" uid="uid://ba4flbv15ft7o" path="res://assets/textures/ui/punch_hole.svg" id="22_hole"]
 [ext_resource type="Texture2D" uid="uid://cugk568wxyrg1" path="res://assets/textures/ui/barcode.svg" id="23_barcode"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="24_mono_bold"]
+
+[sub_resource type="StyleBoxFlat" id="DossierPanelStyle"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07, 0.085, 0.095, 0.94)
+border_width_left = 2
+border_color = Color(0.84, 0.67, 0.36, 0.75)
+corner_radius_top_left = 2
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 2
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="FolderTabStyle"]
 content_margin_left = 22.0
@@ -118,22 +134,6 @@ corner_radius_top_right = 1
 corner_radius_bottom_right = 1
 corner_radius_bottom_left = 1
 
-[sub_resource type="StyleBoxFlat" id="DossierPanelStyle"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.07, 0.085, 0.095, 0.94)
-border_width_left = 2
-border_color = Color(0.84, 0.67, 0.36, 0.75)
-corner_radius_top_left = 2
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 2
-shadow_color = Color(0, 0, 0, 0.45)
-shadow_size = 14
-shadow_offset = Vector2(0, 4)
-
 [node name="HUD" type="CanvasLayer" unique_id=2129769253]
 process_mode = 3
 script = ExtResource("1_script")
@@ -206,7 +206,7 @@ theme_override_font_sizes/font_size = 12
 text = "HANDS EMPTY"
 horizontal_alignment = 2
 
-[node name="HudBalanceLabel" type="Label" parent="Layout/Rows/Header/Terminal"]
+[node name="HudBalanceLabel" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=515427624]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.95, 0.5, 1)
@@ -214,21 +214,21 @@ theme_override_font_sizes/font_size = 12
 text = "BALANCE: 50 CR"
 horizontal_alignment = 2
 
-[node name="HudToastLabel" type="Label" parent="Layout/Rows/Header/Terminal"]
+[node name="HudToastLabel" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=557039691]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(1.0, 0.85, 0.3, 1)
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
 theme_override_font_sizes/font_size = 12
 text = "ITEM CONFISCATED"
 horizontal_alignment = 2
 
-[node name="BodyArea" type="HBoxContainer" parent="Layout/Rows"]
+[node name="BodyArea" type="HBoxContainer" parent="Layout/Rows" unique_id=1080839819]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="BodySpace" type="Control" parent="Layout/Rows/BodyArea"]
+[node name="BodySpace" type="Control" parent="Layout/Rows/BodyArea" unique_id=1398015821]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -236,10 +236,10 @@ mouse_filter = 2
 [node name="ContextPanel" type="PanelContainer" parent="Layout/Rows/BodyArea" unique_id=1511144487]
 unique_name_in_owner = true
 visible = false
+custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-custom_minimum_size = Vector2(280, 0)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("DossierPanelStyle")
 
@@ -248,7 +248,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="ItemBadge" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context"]
+[node name="ItemBadge" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context" unique_id=1336546145]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -263,12 +263,12 @@ theme_override_colors/font_color = Color(0.96, 0.95, 0.93, 1)
 theme_override_font_sizes/font_size = 16
 text = "Luggage"
 
-[node name="ItemDescription" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context"]
+[node name="ItemDescription" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context" unique_id=937523700]
 unique_name_in_owner = true
 visible = false
-layout_mode = 2
 custom_minimum_size = Vector2(248, 0)
-theme_override_colors/font_color = Color(0.74, 0.80, 0.78, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.8, 0.78, 1)
 theme_override_font_sizes/font_size = 12
 text = "Description"
 autowrap_mode = 3
@@ -433,7 +433,6 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.55, 0.42, 0.9)
 theme_override_font_sizes/font_size = 11
-text = ""
 horizontal_alignment = 2
 vertical_alignment = 1
 
@@ -605,8 +604,6 @@ custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-pivot_offset = Vector2(5, 5)
-rotation = 0.785398
 color = Color(0.78, 0.54, 0.22, 1)
 
 [node name="LineRight" type="ColorRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Rule" unique_id=1819303491]

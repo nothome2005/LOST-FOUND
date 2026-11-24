@@ -1,6 +1,12 @@
 extends Node3D
 
 @onready var hud: CanvasLayer = %HUD
+@onready var _sorting_operation: Node = %SortingOperation
+
+func _enter_tree() -> void:
+	var economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
+	economy.set_equipment_available(false)
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -41,10 +47,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready():
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not _sorting_operation.call("is_unattended"):
 		set_paused(true)
 
 func set_paused(value: bool) -> void:
+	if value:
+		var terminal: TerminalPCUI = get_tree().get_first_node_in_group(&"shift_terminal_ui") as TerminalPCUI
+		if terminal != null and terminal.visible:
+			terminal.close()
 	get_tree().paused = value
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
 	hud.show_pause(value)

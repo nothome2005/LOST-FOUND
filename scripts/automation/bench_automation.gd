@@ -1,0 +1,156 @@
+class_name BenchAutomation
+extends Node
+
+## Runs independently purchased opening and confiscation stations at the existing bench.
+signal review_requested(luggage: Suitcase, reason: String)
+signal automation_rejected(luggage: Suitcase, reason: String)
+signal cleared(luggage: Suitcase)
+
+@export var opener: AutomationStation
+@export var confiscator: AutomationStation
+@export_range(0.1, 1.0, 0.05, "suffix:s") var opening_time: float = 0.3
+
+@onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
+@onready var _gripper: Marker3D = %Gripper
+@onready var _press_slot: Marker3D = %AutomaticPressSlot
+@onready var _inline_mount: Marker3D = %InlineOpenerMount
+@onready var _manual_opener_pose: Transform3D = opener.global_transform
+
+var workbench: StaticBody3D
+var _line_bag: Suitcase
+var _automatic_bag: Suitcase
+var _working: bool
+
+
+## Exposes when the press and arm can take custody independently of the workbench.
+func has_automatic_processing() -> bool:
+	return opener.installed and confiscator.installed
+
+
+## Mounts the purchased press above the active fixture.
+func set_inline_layout(enabled: bool) -> void:
+	opener.global_transform = _inline_mount.global_transform if enabled else _manual_opener_pose
+
+
+func can_accept_automatic() -> bool:
+	return has_automatic_processing() and not is_instance_valid(_automatic_bag)
+
+
+## Checks installed heads before the flipper brings a shipment to the press.
+func automatic_opening_problem(luggage: Suitcase) -> String:
+	if luggage.requires_manual_review():
+		return "Protected shipment"
+	if luggage.get_compartment().bag_kind == "metal_case" and not _economy.owns_equipment(&"hydraulic_cutters"):
+		return "Metal case requires hydraulic cutters"
+	if luggage.opening.needs_laser() and not _economy.owns_equipment(&"laser_cutter"):
+		return "Combination lock requires a laser cutter"
+	return ""
+
+
+func accept_automatic(luggage: Suitcase) -> bool:
+	if not can_accept_automatic():
+		return false
+	_automatic_bag = luggage
+	luggage.dock_automatically(_press_slot)
+	_open_automatically(luggage)
+	return true
+
+
+func _open_automatically(luggage: Suitcase) -> void:
+	opener.run_cycle()
+	if not await luggage.opening.auto_open(opening_time, _economy.owns_equipment(&"laser_cutter")):
+		_reject_automatic(luggage, "Opening cycle could not release the lock")
+
+
+func _reject_automatic(luggage: Suitcase, reason: String) -> void:
+	_automatic_bag = null
+	automation_rejected.emit(luggage, reason)
+
+
+## Checks whether a bag can travel to the bench before the flipper fires.
+func can_deliver(luggage: Suitcase) -> bool:
+	return is_instance_valid(workbench) and workbench.call("can_accept", luggage)
+
+
+## Accepts a bag only when the physical slot is free.
+func deliver(luggage: Suitcase, review: bool, archives_on_clearance: bool = false) -> bool:
+	if not is_instance_valid(workbench) or not workbench.call("place_item", luggage):
+		return false
+	if not review:
+		if archives_on_clearance:
+			_line_bag = luggage
+		if opener.installed:
+			_run_opener()
+	return true
+
+
+## Operates the authored pedal on the currently docked suitcase.
+func _run_opener(_product_id: StringName = &"") -> void:
+	if not opener.installed or not is_instance_valid(workbench) or is_instance_valid(_automatic_bag):
+		return
+	var luggage: Suitcase = workbench.get("item") as Suitcase
+	if luggage == null or luggage.opening.is_lid_open():
+		return
+	var problem: String = automatic_opening_problem(luggage)
+	if not problem.is_empty():
+		review_requested.emit(luggage, problem)
+		return
+	var has_laser: bool = _economy.owns_equipment(&"laser_cutter")
+	if not luggage.opening.can_auto_open(has_laser):
+		review_requested.emit(luggage, "Opening cycle could not release the lock")
+		return
+	opener.run_cycle()
+	await luggage.opening.auto_open(opening_time, has_laser)
+
+
+## Finds prohibited records only after the lid has opened.
+func _on_work_timeout() -> void:
+	if _working or not confiscator.installed or not is_instance_valid(workbench):
+		return
+	var automatic: bool = is_instance_valid(_automatic_bag)
+	var luggage: Suitcase = _automatic_bag if automatic else workbench.get("item") as Suitcase
+	if luggage == null or not luggage.opening.is_lid_open() or luggage.requires_manual_review():
+		return
+	var bin: FindItem = workbench.get("intake_bin") as FindItem
+	if not is_instance_valid(bin):
+		if automatic:
+			_reject_automatic(luggage, "Secured intake is unavailable")
+		return
+	if not automatic and bin.get_parent() != workbench.get("bin_dock"):
+		return
+	var compartment: BaggageCompartment = luggage.get_compartment()
+	for record: BaggageSlotRecord in luggage.get_manifest().get_active_records():
+		if not _economy.is_item_prohibited(record.item_id):
+			continue
+		var find: FindItem = compartment.live_items.get(record.item_id) as FindItem
+		if is_instance_valid(find) and find.get_parent() == compartment and (automatic or find.collision_layer != 0):
+			_take_find(find, bin, compartment, automatic)
+		elif automatic:
+			_reject_automatic(luggage, "The arm could not locate a flagged find")
+		return
+	if automatic:
+		_automatic_bag = null
+		cleared.emit(luggage)
+	elif luggage == _line_bag and not luggage.has_meta(&"manual_review"):
+		_line_bag = null
+		cleared.emit(luggage)
+
+
+func _take_find(find: FindItem, bin: FindItem, compartment: BaggageCompartment, automatic: bool) -> void:
+	_working = true
+	find.pick_up(_gripper)
+	find.cancel_pickup_tween()
+	confiscator.run_cycle()
+	var transit: Tween = create_tween()
+	transit.tween_property(find, "global_position", _gripper.global_position, 0.15)
+	var dock: Marker3D = workbench.get("bin_dock") as Marker3D
+	var destination: Vector3 = dock.global_position if automatic else bin.global_position
+	transit.tween_property(find, "global_position", destination + Vector3.UP * 0.26, 0.18)
+	await transit.finished
+	if is_instance_valid(bin) and (automatic or bin.get_parent() == dock):
+		bin.call("accept_automatic_deposit", find, automatic)
+	elif is_instance_valid(compartment):
+		compartment.put_item_inside(find)
+	else:
+		find.place(find.global_transform)
+	_working = false

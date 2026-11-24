@@ -35,6 +35,8 @@ const PILE_DECOR_LAYER: int = 6
 @export var display_name: String = "Luggage"
 ## Persistent contents data preserved between pile, hands and workbench.
 @export var contents_data: BaggageContentsData
+## Zero preserves an authored training lock. Minus one rolls a shipment seed.
+@export var shipment_seed: int = 0
 
 @export_group("Audio")
 ## Fabric rustle of a soft bag when it is picked up or set down; leave empty on hard cases.
@@ -78,6 +80,8 @@ var inspection_view: Marker3D
 
 
 func _ready() -> void:
+	if shipment_seed < 0:
+		shipment_seed = maxi(randi(), 1)
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 	_setup_audio_nodes()
@@ -171,6 +175,22 @@ func cancel_pickup_tween() -> void:
 
 func can_pick_up() -> bool:
 	return true
+
+
+## Takes a bag out of physics while its machine is transporting it.
+func begin_automatic_transfer(anchor: Node3D) -> void:
+	cancel_pickup_tween()
+	inspection_view = null
+	freeze = true
+	collision_layer = 0
+	collision_mask = 0
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	picked_up.emit()
+	if get_tree().current_scene != null:
+		_home = get_tree().current_scene
+	if get_parent() != anchor:
+		reparent(anchor, true)
 
 
 ## Center point around which the luggage rotates and centers when carried.

@@ -1,21 +1,18 @@
-[gd_resource type="ORMMaterial3D" load_steps=6 format=3]
-[ext_resource path="red_button_housing_albedo.png" type="Texture" id=1]
-[ext_resource path="red_button_housing_orm.png" type="Texture" id=2]
-[ext_resource path="red_button_housing_normal.png" type="Texture" id=3]
-[ext_resource path="red_button_housing_heightmap.png" type="Texture" id=4]
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://dk3a7jrdyeb4h"]
+
+[ext_resource type="Texture2D" uid="uid://d0o8ig8qffp3b" path="res://assets/textures/world/red_button_housing_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bfe2ty16t0p4i" path="res://assets/textures/world/red_button_housing_orm.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dutqi02ey7vvm" path="res://assets/textures/world/red_button_housing_normal.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://585vpyualpa6" path="res://assets/textures/world/red_button_housing_heightmap.png" id="4"]
+
 [resource]
-albedo_color = Color(1.0, 1.0, 1.0, 1.0)
-albedo_texture = ExtResource( 1 )
-orm_texture = ExtResource( 2 )
+albedo_texture = ExtResource("1")
+orm_texture = ExtResource("2")
 normal_enabled = true
-normal_scale = 1.0
-normal_texture = ExtResource( 3 )
+normal_texture = ExtResource("3")
 heightmap_enabled = true
 heightmap_scale = 12.5
 heightmap_deep_parallax = true
 heightmap_min_layers = 8
 heightmap_max_layers = 32
-heightmap_texture = ExtResource( 4 )
-
-
-
+heightmap_texture = ExtResource("4")

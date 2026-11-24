@@ -1,6 +1,6 @@
-[gd_resource type="QuadMesh" format=3]
+[gd_resource type="QuadMesh" format=3 uid="uid://1uvn314b3xee"]
 
-[ext_resource type="Material" path="res://resources/materials/baggage/baggage_sticker.tres" id="1_wt1fy"]
+[ext_resource type="Material" uid="uid://c7stk8mat001" path="res://resources/materials/baggage/baggage_sticker.tres" id="1_wt1fy"]
 
 [resource]
 material = ExtResource("1_wt1fy")

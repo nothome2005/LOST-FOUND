@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bwl872or1tuu3"]
+
+[ext_resource type="Texture2D" uid="uid://b1jig5u2g3f2x" path="res://assets/textures/automation/equipment_ochre_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://860y22i4wcoi" path="res://assets/textures/automation/equipment_ochre_orm.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cr1u2cvr6hixc" path="res://assets/textures/automation/equipment_ochre_normal.png" id="3"]
+
+[resource]
+resource_name = "equipment_ochre"
+albedo_texture = ExtResource("1")
+metallic = 1.0
+metallic_texture = ExtResource("2")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.42
+normal_texture = ExtResource("3")
+ao_enabled = true
+ao_texture = ExtResource("2")

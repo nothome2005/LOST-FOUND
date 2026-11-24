@@ -15,8 +15,10 @@ const ContrabandEntry = preload("res://scripts/resources/contraband_entry.gd")
 @onready var mail_targets_vbox: VBoxContainer = %MailTargetsVBox
 @onready var tab_container: TabContainer = %TabContainer
 @onready var close_button: Button = %CloseButton
-@onready var shop_balance_label: Label = %ShopBalanceLabel
 @onready var log_container: VBoxContainer = %LogContainer
+@onready var shop_catalog: TabContainer = %Catalog
+@onready var shop_locked_notice: Label = %ShopLockedNotice
+@onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 
 var _loaded_directives: Array[ContrabandDirectiveData] = []
 
@@ -24,15 +26,23 @@ func _ready() -> void:
 	visible = false
 	close_button.pressed.connect(close)
 	mail_list.item_selected.connect(_on_mail_selected)
+	_economy.equipment_availability_changed.connect(_refresh_shop)
+	_refresh_shop()
 
 	var d_mgr = get_node_or_null("/root/Directives")
 	if d_mgr != null:
 		d_mgr.balance_changed.connect(_update_balance)
 		d_mgr.item_confiscated.connect(_on_item_confiscated)
 		d_mgr.directive_completed.connect(_on_directive_completed)
+		d_mgr.directive_received.connect(_on_directive_received)
 		_update_balance(d_mgr.balance)
 
 	date_label.text = "SORTING SYSTEM v4.8  ·  " + Time.get_date_string_from_system()
+
+
+func _refresh_shop() -> void:
+	shop_catalog.visible = _economy.equipment_available
+	shop_locked_notice.visible = not _economy.equipment_available
 
 func open() -> void:
 	visible = true
@@ -57,8 +67,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _update_balance(new_balance: int) -> void:
 	balance_label.text = "BALANCE: %d CR" % new_balance
-	if shop_balance_label != null:
-		shop_balance_label.text = "Current Balance: %d CR" % new_balance
 
 func _populate_mails() -> void:
 	mail_list.clear()
@@ -160,3 +168,8 @@ func _on_directive_completed(_dir: ContrabandDirectiveData, _bonus: int) -> void
 	if visible:
 		_populate_mails()
 		_update_log()
+
+
+func _on_directive_received(_directive: ContrabandDirectiveData) -> void:
+	if visible:
+		_populate_mails()

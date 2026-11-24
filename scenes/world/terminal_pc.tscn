@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b7v8dax0y102a"]
 
-[ext_resource type="Script" path="res://scenes/world/terminal_pc.gd" id="1_pc"]
-[ext_resource type="PackedScene" uid="uid://c6p7o8i9u0y1t" path="res://scenes/ui/terminal_pc_ui.tscn" id="2_ui"]
+[ext_resource type="Script" uid="uid://4fqcb2omn2uc" path="res://scenes/world/terminal_pc.gd" id="1_pc"]
+[ext_resource type="PackedScene" uid="uid://c6p7o8jau0y1t" path="res://scenes/ui/terminal_pc_ui.tscn" id="2_ui"]
 [ext_resource type="PackedScene" uid="uid://cc2bohvhcheot" path="res://assets/3d/equipment/terminal_pc/terminal_pc.glb" id="3_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_desk"]
@@ -10,20 +10,19 @@ size = Vector3(1.15, 0.76, 0.7)
 [sub_resource type="BoxShape3D" id="BoxShape_monitor"]
 size = Vector3(0.5, 0.5, 0.45)
 
-[node name="TerminalPC" type="StaticBody3D" groups=["door"]]
-collision_layer = 1
+[node name="TerminalPC" type="StaticBody3D" unique_id=281934749 groups=["door"]]
 collision_mask = 0
 script = ExtResource("1_pc")
 
-[node name="Model" parent="." instance=ExtResource("3_model")]
+[node name="Model" parent="." unique_id=1639221375 instance=ExtResource("3_model")]
 
-[node name="DeskCollision" type="CollisionShape3D" parent="." groups=["door_leaf"]]
+[node name="DeskCollision" type="CollisionShape3D" parent="." unique_id=1916551810 groups=["door_leaf"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
 shape = SubResource("BoxShape_desk")
 
-[node name="MonitorCollision" type="CollisionShape3D" parent="." groups=["door_leaf"]]
+[node name="MonitorCollision" type="CollisionShape3D" parent="." unique_id=1952296832 groups=["door_leaf"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.98, 0)
 shape = SubResource("BoxShape_monitor")
 
-[node name="TerminalPCUI" parent="." instance=ExtResource("2_ui")]
+[node name="TerminalPCUI" parent="." unique_id=914422319 instance=ExtResource("2_ui")]
 unique_name_in_owner = true

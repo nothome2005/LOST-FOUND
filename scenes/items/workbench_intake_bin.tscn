@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://mwhwdwpkkgd6"]
 
-[ext_resource type="Script" path="res://scenes/items/intake_bin.gd" id="1"]
-[ext_resource type="PackedScene" path="res://assets/3d/equipment/workbench_intake_bin/workbench_intake_bin.glb" id="2"]
-[ext_resource type="AudioStream" path="res://resources/audio/cloth_rustles.tres" id="3"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="4"]
+[ext_resource type="Script" uid="uid://bmtcuoxrbgrss" path="res://scenes/items/intake_bin.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c2xs6lj6kgjrg" path="res://assets/3d/equipment/workbench_intake_bin/workbench_intake_bin.glb" id="2"]
+[ext_resource type="AudioStream" uid="uid://b1qws14wm2sa1" path="res://resources/audio/cloth_rustles.tres" id="3"]
+[ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="4"]
 
 [sub_resource type="BoxShape3D" id="Floor"]
 size = Vector3(0.472, 0.028, 0.322)
@@ -18,81 +18,81 @@ size = Vector3(0.432, 0.162, 0.022)
 size = Vector3(0.22, 0.04, 0.042)
 
 [sub_resource type="BoxShape3D" id="InteriorZoneShape"]
-size = Vector3(0.428, 0.160, 0.278)
+size = Vector3(0.428, 0.16, 0.278)
 
-[node name="IntakeBin" type="RigidBody3D" groups=["intake_bin"]]
+[node name="IntakeBin" type="RigidBody3D" unique_id=326645365 groups=["intake_bin"]]
 collision_layer = 2
 collision_mask = 7
 lock_rotation = true
 freeze = true
 script = ExtResource("1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1140133730]
 unique_name_in_owner = true
-position = Vector3(0, 0.014, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.014, 0)
 shape = SubResource("Floor")
 
-[node name="LeftWall" type="CollisionShape3D" parent="."]
-position = Vector3(-0.226, 0.095, 0)
+[node name="LeftWall" type="CollisionShape3D" parent="." unique_id=761725292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.226, 0.095, 0)
 shape = SubResource("Side")
 
-[node name="RightWall" type="CollisionShape3D" parent="."]
-position = Vector3(0.226, 0.095, 0)
+[node name="RightWall" type="CollisionShape3D" parent="." unique_id=1306040051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.226, 0.095, 0)
 shape = SubResource("Side")
 
-[node name="RearWall" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.095, -0.151)
+[node name="RearWall" type="CollisionShape3D" parent="." unique_id=1372019236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, -0.151)
 shape = SubResource("End")
 
-[node name="FrontWall" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.095, 0.151)
+[node name="FrontWall" type="CollisionShape3D" parent="." unique_id=1098448878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, 0.151)
 shape = SubResource("End")
 
-[node name="FrontHandle" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.215, 0.151)
+[node name="FrontHandle" type="CollisionShape3D" parent="." unique_id=1948287601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.215, 0.151)
 shape = SubResource("Grip")
 
-[node name="RearHandle" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.215, -0.151)
+[node name="RearHandle" type="CollisionShape3D" parent="." unique_id=2081780145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.215, -0.151)
 shape = SubResource("Grip")
 
-[node name="ItemGrip" type="Area3D" parent="."]
+[node name="ItemGrip" type="Area3D" parent="." unique_id=1876463104]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
 monitoring = false
 
-[node name="GripCollisionShape" type="CollisionShape3D" parent="ItemGrip"]
+[node name="GripCollisionShape" type="CollisionShape3D" parent="ItemGrip" unique_id=1646140551]
 unique_name_in_owner = true
-position = Vector3(0, 0.215, 0.151)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.215, 0.151)
 shape = SubResource("Grip")
 
-[node name="InteriorZone" type="Area3D" parent="."]
+[node name="InteriorZone" type="Area3D" parent="." unique_id=1980679025]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="InteriorShape" type="CollisionShape3D" parent="InteriorZone"]
-position = Vector3(0, 0.095, 0)
+[node name="InteriorShape" type="CollisionShape3D" parent="InteriorZone" unique_id=2000190251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, 0)
 shape = SubResource("InteriorZoneShape")
 
-[node name="ModelContainer" type="Node3D" parent="."]
+[node name="ModelContainer" type="Node3D" parent="." unique_id=1609148929]
 unique_name_in_owner = true
 
-[node name="Model" parent="ModelContainer" instance=ExtResource("2")]
+[node name="Model" parent="ModelContainer" unique_id=1764581495 instance=ExtResource("2")]
 
-[node name="Contents" type="Node3D" parent="." groups=["intake_bin_contents"]]
+[node name="Contents" type="Node3D" parent="." unique_id=1711563200 groups=["intake_bin_contents"]]
 unique_name_in_owner = true
 
-[node name="PickupAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="PickupAudio" type="AudioStreamPlayer3D" parent="." unique_id=518275060]
 unique_name_in_owner = true
 stream = ExtResource("3")
 volume_db = -12.0
 unit_size = 2.0
 bus = &"SFX"
 
-[node name="DropAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="DropAudio" type="AudioStreamPlayer3D" parent="." unique_id=2042107061]
 unique_name_in_owner = true
 stream = ExtResource("4")
 volume_db = -10.0

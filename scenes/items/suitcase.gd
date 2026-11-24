@@ -10,11 +10,15 @@ const BaggageCompartment = preload("res://scripts/baggage/baggage_compartment.gd
 @export var opening: BaggageOpening
 ## Manages packing and physical items inside this baggage.
 @export var compartment: BaggageCompartment
+## Provides one physical clue and optional hardware for this shipment.
+@export var puzzle: BaggagePuzzle
 
 
 func _ready() -> void:
 	super._ready()
 	_init_compartment()
+	if puzzle != null and opening != null and get_tree().get_first_node_in_group(&"sorting_operation") != null:
+		puzzle.configure(opening, shipment_seed)
 	if bag_color != Color.WHITE:
 		_apply_bag_color()
 	if has_sticker:
@@ -79,12 +83,23 @@ func pick_up(anchor: Node3D) -> void:
 func dock(slot: Marker3D, view: Marker3D) -> void:
 	_set_down(slot.global_transform, true)
 	inspection_view = view
+	_prepare_docked_baggage(true)
+
+
+## Seats a shipment in the machine fixture and disables manual lock interaction.
+func dock_automatically(slot: Marker3D) -> void:
+	begin_automatic_transfer(slot)
+	global_transform = slot.global_transform
+	_prepare_docked_baggage(false)
+
+
+func _prepare_docked_baggage(allow_player: bool) -> void:
 	if opening != null:
-		opening.set_at_workbench(true)
+		opening.set_at_workbench(true, allow_player)
 	if compartment != null:
 		if contents_data != null:
 			compartment.contents_data = contents_data
-		compartment.on_docked()
+		compartment.on_docked(allow_player)
 		if opening != null and opening.is_lid_open():
 			compartment.on_lid_first_opened()
 
@@ -102,7 +117,7 @@ func _init_compartment() -> void:
 		kind = "duck_bag"
 	elif "duffel" in lower_name:
 		kind = "travel_duffel"
-	elif "metal" in lower_name or "case" in lower_name:
+	elif "metal" in lower_name:
 		kind = "metal_case"
 	elif "leather" in lower_name or "trunk" in lower_name:
 		kind = "leather_trunk"
@@ -122,6 +137,33 @@ func get_compartment() -> BaggageCompartment:
 	if compartment == null:
 		_init_compartment()
 	return compartment
+
+
+## Returns a rare shipment payload that overrides one normal baggage find.
+func get_special_find() -> StringName:
+	return puzzle.special_find if puzzle != null else &""
+
+
+## Returns the contents without physically opening the baggage.
+func get_manifest() -> BaggageContentsData:
+	contents_data = get_compartment().ensure_manifest()
+	return contents_data
+
+
+## Protected shipments are diverted to manual inspection.
+func requires_manual_review() -> bool:
+	if puzzle != null and puzzle.requires_review:
+		return true
+	for record: BaggageSlotRecord in get_manifest().get_active_records():
+		if FindItemRegistry.get_item_data(record.item_id).protected_shipment:
+			return true
+	return false
+
+
+## Loose uninspected bags are never accepted by the bench chute.
+func is_empty_for_archive() -> bool:
+	var data: BaggageContentsData = get_compartment().contents_data
+	return data != null and data.is_generated and data.get_active_records().is_empty()
 
 
 func is_point_inside_compartment(global_pos: Vector3) -> bool:

@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="FindItemData" format=3]
+[gd_resource type="Resource" script_class="FindItemData" format=3 uid="uid://c3y8s88xnd7t2"]
 
-[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_dp5ei"]
+[ext_resource type="Script" uid="uid://cvcm6a60mb4uk" path="res://scripts/resources/find_item_data.gd" id="1_dp5ei"]
 
 [resource]
 script = ExtResource("1_dp5ei")

@@ -1,8 +1,8 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dntk3ejcp6xom"]
 
 [ext_resource type="Texture2D" uid="uid://nj7d4l2l6wa2" path="res://assets/textures/world/archive_crane_cable_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" uid="uid://cll50aoer7kce" path="res://assets/textures/world/archive_crane_cable_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" uid="uid://be6igwntpndbf" path="res://assets/textures/world/archive_crane_cable_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://bm8vcclt73w4v" path="res://assets/textures/world/archive_crane_cable_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://btjufuc3pg50h" path="res://assets/textures/world/archive_crane_cable_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Archive Crane Wire Rope Cable"

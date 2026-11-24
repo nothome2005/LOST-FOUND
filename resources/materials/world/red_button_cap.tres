@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cuysxp47640hq"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/red_button_cap_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/red_button_cap_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/red_button_cap_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://5106rwq21xwf" path="res://assets/textures/world/red_button_cap_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://onle20tiu03" path="res://assets/textures/world/red_button_cap_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://daexr6jeus1m4" path="res://assets/textures/world/red_button_cap_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Red Push Button Cap"

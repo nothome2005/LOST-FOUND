@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cy3kns3xfpn1k"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_paint_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_paint_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_paint_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://8rh6ed474uru" path="res://assets/textures/world/archive_crane_paint_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://yvptwmt7m6g8" path="res://assets/textures/world/archive_crane_paint_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://h3qar37uimq5" path="res://assets/textures/world/archive_crane_paint_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Archive Crane Safety Yellow Paint"

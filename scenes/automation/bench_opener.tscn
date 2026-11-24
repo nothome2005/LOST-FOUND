@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c0o7fxsxmntg1"]
+
+[ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://tv7nl3pdgr7v" path="res://assets/3d/automation/bench_opener/bench_opener.glb" id="2"]
+[ext_resource type="AudioStream" uid="uid://blhcilmwooths" path="res://assets/audio/automation/pneumatic_cycle.wav" id="3"]
+
+[sub_resource type="Animation" id="Cycle"]
+resource_name = "Cycle"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Mechanism:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.13, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {
+&"Cycle": SubResource("Cycle")
+}
+
+[sub_resource type="BoxShape3D" id="BodyShape"]
+size = Vector3(0.25, 0.18, 0.3)
+
+[node name="Opener" type="StaticBody3D" unique_id=1888857632 groups=["door", "door_leaf"]]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+product_id = &"opener"
+prompt_action = "E  ·  Press pedal"
+
+[node name="Model" parent="." unique_id=1997378571 instance=ExtResource("2")]
+
+[node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=515488526]
+unique_name_in_owner = true
+libraries/ = SubResource("Library")
+
+[node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=477518610]
+unique_name_in_owner = true
+stream = ExtResource("3")
+volume_db = -6.0
+max_distance = 14.0
+bus = &"SFX"
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1128245227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, -0.79, 0.45)
+shape = SubResource("BodyShape")

@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://br28u6hhww32a"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_intake_polymer_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_intake_polymer_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_intake_polymer_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://8l54crvhi3yt" path="res://assets/textures/world/workbench_intake_polymer_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://dl1tkc7ovgwe1" path="res://assets/textures/world/workbench_intake_polymer_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://cuc1edsq1t53s" path="res://assets/textures/world/workbench_intake_polymer_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Workbench Intake Polymer"

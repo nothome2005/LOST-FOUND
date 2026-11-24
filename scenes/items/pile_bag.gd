@@ -119,6 +119,8 @@ func prepare_live() -> RigidBody3D:
 		live.disturb_radius = disturb_radius
 	if contents_data != null and "contents_data" in live:
 		live.set("contents_data", contents_data)
+	if live is BaggageBase:
+		(live as BaggageBase).shipment_seed = shipment_seed
 	var parent: Node = _home if _home != null else get_parent()
 	var pose: Transform3D = global_transform if is_inside_tree() else transform
 	visible = false

@@ -157,51 +157,67 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0.55, -5.785)
 shape = SubResource("Box_ramp_rail")
 
 [node name="CargoHoldBags" type="Node3D" parent="." unique_id=828044293]
+unique_name_in_owner = true
 
 [node name="HoldSpinnerA" parent="CargoHoldBags" unique_id=213613435 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -1.55, 5.02, -23.6)
+shipment_seed = -1
 
 [node name="HoldDuffelA" parent="CargoHoldBags" unique_id=811526155 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.9800666, 0.25, 5.02, -23.9)
+shipment_seed = -1
 
 [node name="HoldDuckA" parent="CargoHoldBags" unique_id=1616691351 instance=ExtResource("6_duck")]
 transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, 1.65, 5.02, -23.3)
+shipment_seed = -1
 
 [node name="HoldTrunkA" parent="CargoHoldBags" unique_id=1170475812 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.9393727, 0, -0.3428978, 0, 1, 0, 0.3428978, 0, 0.9393727, -1.6, 5.02, -21.2)
+shipment_seed = -1
 
 [node name="HoldMetalA" parent="CargoHoldBags" unique_id=1623846614 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 1.05, 5.02, -21.4)
+shipment_seed = -1
 
 [node name="HoldSpinnerB" parent="CargoHoldBags" unique_id=62846800 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 1.75, 5.02, -20.9)
+shipment_seed = -1
 
 [node name="HoldDuckB" parent="CargoHoldBags" unique_id=1352313104 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9887711, 0, 0.14943814, 0, 1, 0, -0.14943814, 0, 0.9887711, -1.45, 5.02, -18.6)
+shipment_seed = -1
 
 [node name="HoldTrunkB" parent="CargoHoldBags" unique_id=547127448 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, 0.95, 5.02, -18.8)
+shipment_seed = -1
 
 [node name="HoldMetalB" parent="CargoHoldBags" unique_id=2027377841 instance=ExtResource("8_metal")]
 transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, 1.55, 5.02, -18.2)
+shipment_seed = -1
 
 [node name="HoldDuffelB" parent="CargoHoldBags" unique_id=1299693756 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.6967067, 0, 0.7173561, 0, 1, 0, -0.7173561, 0, 0.6967067, -1.65, 5.02, -15.6)
+shipment_seed = -1
 
 [node name="HoldTrunkC" parent="CargoHoldBags" unique_id=1576522425 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, 1.35, 5.02, -15.3)
+shipment_seed = -1
 
 [node name="HoldMetalC" parent="CargoHoldBags" unique_id=1734025817 instance=ExtResource("8_metal")]
 transform = Transform3D(0.62161, 0, -0.7833269, 0, 1, 0, 0.7833269, 0, 0.62161, -1.35, 5.02, -11.5)
+shipment_seed = -1
 
 [node name="HoldSpinnerC" parent="CargoHoldBags" unique_id=266441821 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 1.2, 5.02, -11)
+shipment_seed = -1
 
 [node name="HoldDuckC" parent="CargoHoldBags" unique_id=1123387052 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9689124, 0, 0.24740396, 0, 1, 0, -0.24740396, 0, 0.9689124, -1.5, 5.02, -7.2)
+shipment_seed = -1
 
 [node name="HoldDuffelC" parent="CargoHoldBags" unique_id=1867057506 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.921061, 0, -0.38941833, 0, 1, 0, 0.38941833, 0, 0.921061, 0.9, 5.02, -6.7)
+shipment_seed = -1
 
 [node name="Lighting" type="Node3D" parent="." unique_id=1694909047]
 
@@ -255,5 +271,7 @@ bus = &"Ambience"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1638782431]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_ramp")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_ramp_animation_finished"]
 
 [editable path="Model"]

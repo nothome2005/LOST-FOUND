@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d1a4sxa5j6dbk"]
+
+[ext_resource type="Script" uid="uid://rbvx72313kp4" path="res://scripts/automation/inspection_tools.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dvhephgfu8apn" path="res://assets/3d/automation/uv_light/uv_light.glb" id="2"]
+[ext_resource type="PackedScene" uid="uid://dc0ddb7gh1dwb" path="res://assets/3d/automation/seal_cutters/seal_cutters.glb" id="3"]
+[ext_resource type="PackedScene" uid="uid://bivsnt5m3qqe0" path="res://assets/3d/automation/master_key/master_key.glb" id="4"]
+[ext_resource type="PackedScene" uid="uid://dtyogmf66sm6g" path="res://assets/3d/automation/dial_decoder/dial_decoder.glb" id="5"]
+
+[node name="InspectionTools" type="Node3D" unique_id=917230538 groups=["inspection_uv_lamp"]]
+script = ExtResource("1")
+
+[node name="ToolGrip" type="Node3D" parent="." unique_id=932351981]
+unique_name_in_owner = true
+transform = Transform3D(0.97897476, -0.17816018, -0.09933467, 0.16833714, 0.980661, -0.09983342, 0.115199976, 0.081012696, 0.9900333, 0.21, -0.15, -0.42)
+
+[node name="UvLight" parent="ToolGrip" unique_id=52948428 instance=ExtResource("2")]
+visible = false
+metadata/product_id = &"uv_light"
+
+[node name="SealCutters" parent="ToolGrip" unique_id=776783694 instance=ExtResource("3")]
+visible = false
+metadata/product_id = &"seal_cutters"
+
+[node name="MasterKey" parent="ToolGrip" unique_id=873130951 instance=ExtResource("4")]
+visible = false
+metadata/product_id = &"master_key"
+
+[node name="Decoder" parent="ToolGrip" unique_id=1248239570 instance=ExtResource("5")]
+visible = false
+metadata/product_id = &"decoder"
+
+[node name="UvBeam" type="SpotLight3D" parent="." unique_id=1259454150]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.1, -0.07)
+visible = false
+light_color = Color(0.48, 0.2, 1, 1)
+light_energy = 2.2
+shadow_enabled = true
+spot_range = 2.8
+spot_angle = 26.0
+spot_angle_attenuation = 1.5

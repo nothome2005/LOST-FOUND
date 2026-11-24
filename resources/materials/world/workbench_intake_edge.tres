@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hjlxp4w3k8qm"]
 
 [resource]
 resource_name = "Workbench Intake Edge"
@@ -7,4 +7,3 @@ metallic = 0.15
 roughness = 0.32
 rim_enabled = true
 rim = 0.5
-rim_tint = 0.5

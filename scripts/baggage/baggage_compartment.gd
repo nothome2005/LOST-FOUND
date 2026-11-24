@@ -26,6 +26,7 @@ var find_item_scene: PackedScene = preload("res://scenes/items/find_item.tscn")
 ## Maps item_id -> currently spawned FindItem node.
 var live_items: Dictionary = {}
 var _is_docked: bool = false
+var _allow_player: bool = true
 var _suitcase: RigidBody3D
 
 
@@ -62,11 +63,12 @@ func is_long_z() -> bool:
 
 
 ## Called when the suitcase is placed on the workbench.
-func on_docked() -> void:
+func on_docked(allow_player: bool = true) -> void:
 	_is_docked = true
+	_allow_player = allow_player
 	if contents_data == null:
 		contents_data = BaggageContentsData.new()
-	if contents_data.is_generated:
+	if contents_data.is_generated and not contents_data.awaiting_first_open:
 		_spawn_saved_items()
 
 
@@ -74,10 +76,19 @@ func on_docked() -> void:
 func on_lid_first_opened() -> void:
 	if not _is_docked:
 		return
+	ensure_manifest().awaiting_first_open = false
+	_spawn_saved_items()
+	contents_changed.emit()
+
+
+## Generates the same manifest used by both manual inspection and the analyzer.
+func ensure_manifest() -> BaggageContentsData:
 	if contents_data == null:
 		contents_data = BaggageContentsData.new()
 	if not contents_data.is_generated:
+		contents_data.awaiting_first_open = true
 		_generate_initial_contents()
+	return contents_data
 
 
 ## Called when the suitcase is picked up from the workbench.
@@ -86,6 +97,8 @@ func on_undocked() -> void:
 	_is_docked = false
 	if contents_data == null:
 		return
+	if _suitcase is BaggageBase:
+		(_suitcase as BaggageBase).contents_data = contents_data
 
 	# Check every live item: if still inside, update stored pose and despawn.
 	# If placed outside on the table, mark as removed and keep alive in the world!
@@ -128,6 +141,10 @@ func is_point_inside(global_pt: Vector3) -> bool:
 func _generate_initial_contents() -> void:
 	contents_data.is_generated = true
 	var items: Array[FindItemData] = FindItemRegistry.pick_items_for_bag(bag_kind)
+	if _suitcase.has_method("get_special_find"):
+		var special_find: StringName = _suitcase.call("get_special_find")
+		if not special_find.is_empty():
+			items[0] = FindItemRegistry.get_item_data(special_find)
 	var count: int = items.size()
 	
 	# Layout slot positions on the bottom lining with tailored collision fit & zero clipping
@@ -139,10 +156,6 @@ func _generate_initial_contents() -> void:
 		var pose: Transform3D = poses[i]
 		contents_data.add_or_update_record(item_data.id, pose, false)
 	
-	_spawn_saved_items()
-	contents_changed.emit()
-
-
 ## Spawns physical FindItem instances for all non-removed records.
 func _spawn_saved_items() -> void:
 	for slot: BaggageSlotRecord in contents_data.get_active_records():
@@ -157,6 +170,10 @@ func _spawn_saved_items() -> void:
 		add_child(instance)
 		instance.setup_item(data)
 		instance.transform = slot.local_transform
+		if not _allow_player:
+			instance.collision_layer = 0
+			instance.collision_mask = 0
+			instance.grip_area.set_deferred("collision_layer", 0)
 		instance.source_baggage = _suitcase
 		instance.freeze = true
 		live_items[slot.item_id] = instance

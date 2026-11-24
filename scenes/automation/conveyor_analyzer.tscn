@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bttia6evqcx6l"]
+
+[ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c0jxtkiwyjvlw" path="res://assets/3d/automation/conveyor_analyzer/conveyor_analyzer.glb" id="2"]
+[ext_resource type="AudioStream" uid="uid://5cvtlavbpcpb" path="res://assets/audio/automation/scanner_clear.wav" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="HoldLens"]
+albedo_color = Color(0.79, 0.04, 0.017, 1)
+roughness = 0.31
+emission_enabled = true
+emission = Color(1, 0.12, 0.04, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="Animation" id="Hold"]
+resource_name = "Hold"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/PassIndicator:material_override")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/HoldIndicator:material_override")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("HoldLens")]
+}
+
+[sub_resource type="StandardMaterial3D" id="PassLens"]
+albedo_color = Color(0.08, 0.72, 0.18, 1)
+roughness = 0.31
+emission_enabled = true
+emission = Color(0.08, 0.93, 0.32, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="Animation" id="Pass"]
+resource_name = "Pass"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/PassIndicator:material_override")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("PassLens")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/HoldIndicator:material_override")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="AnimationLibrary" id="SignalLibrary"]
+_data = {
+&"Hold": SubResource("Hold"),
+&"Pass": SubResource("Pass")
+}
+
+[sub_resource type="BoxShape3D" id="BodyShape"]
+size = Vector3(0.18, 1.6, 0.33)
+
+[node name="Analyzer" type="StaticBody3D" unique_id=935487053]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+product_id = &"scanner"
+
+[node name="Model" parent="." unique_id=166411944 instance=ExtResource("2")]
+
+[node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=698364392]
+unique_name_in_owner = true
+libraries/ = SubResource("SignalLibrary")
+
+[node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=1554978372]
+unique_name_in_owner = true
+stream = ExtResource("3")
+volume_db = -6.0
+max_distance = 14.0
+bus = &"SFX"
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1586277066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.8, 0)
+shape = SubResource("BodyShape")
+
+[node name="OppositeCollision" type="CollisionShape3D" parent="." unique_id=1952587429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.8, 0)
+shape = SubResource("BodyShape")

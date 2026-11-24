@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cmlq6yxmrstnb"]
+
+[ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://8vwmhblmd4ir" path="res://assets/3d/automation/cassette_set/cassette_set.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="BodyShape"]
+size = Vector3(0.17, 0.08, 0.115)
+
+[node name="CassetteSet" type="StaticBody3D" unique_id=2007932012 groups=["door", "door_leaf"]]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+product_id = &"cassette_set"
+prompt_action = "E  ·  Change cassette"
+
+[node name="Model" parent="." unique_id=1243189557 instance=ExtResource("2")]
+
+[node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=616237324]
+unique_name_in_owner = true
+
+[node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=257758854]
+unique_name_in_owner = true
+volume_db = -6.0
+max_distance = 14.0
+bus = &"SFX"
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1439473971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.041, 0)
+shape = SubResource("BodyShape")

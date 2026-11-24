@@ -7,9 +7,10 @@
 [ext_resource type="Script" uid="uid://cug4ql0doklrw" path="res://scenes/player/aim_assist.gd" id="5_aim_assist"]
 [ext_resource type="Script" uid="uid://dsgydtvhi3jv8" path="res://scenes/player/camera_shake.gd" id="6_camera_shake"]
 [ext_resource type="Script" uid="uid://027rxrwa5qq8" path="res://scenes/player/footstep_audio.gd" id="7_footsteps"]
-[ext_resource type="AudioStream" path="res://resources/audio/footsteps_soft.tres" id="8_soft_steps"]
-[ext_resource type="AudioStream" path="res://resources/audio/footsteps_metal.tres" id="9_metal_steps"]
-[ext_resource type="AudioStream" path="res://resources/audio/cloth_swishes.tres" id="10_cloth_swishes"]
+[ext_resource type="AudioStream" uid="uid://cyonfgvcd4yk7" path="res://resources/audio/footsteps_soft.tres" id="8_soft_steps"]
+[ext_resource type="AudioStream" uid="uid://dy7m5vwrxl56r" path="res://resources/audio/footsteps_metal.tres" id="9_metal_steps"]
+[ext_resource type="AudioStream" uid="uid://uiatio4lscrl" path="res://resources/audio/cloth_swishes.tres" id="10_cloth_swishes"]
+[ext_resource type="PackedScene" uid="uid://d1a4sxa5j6dbk" path="res://scenes/automation/inspection_toolkit.tscn" id="equipment_tools"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.28
@@ -66,6 +67,9 @@ target_position = Vector3(0, -0.22, -0.85)
 margin = 0.025
 collision_mask = 3
 
+[node name="InspectionTools" parent="ShakePivot/Camera3D" unique_id=572680639 instance=ExtResource("equipment_tools")]
+unique_name_in_owner = true
+
 [node name="FocusHighlight" type="Node" parent="." unique_id=1331122389]
 script = ExtResource("3_highlight")
 highlight_material = ExtResource("4_highlight_material")
@@ -103,6 +107,11 @@ hit_from_inside = true
 [node name="StepTimer" type="Timer" parent="Footsteps" unique_id=1869865763]
 one_shot = true
 
+[node name="CoffeeTimer" type="Timer" parent="." unique_id=1882863452]
+unique_name_in_owner = true
+wait_time = 180.0
+one_shot = true
+
 [node name="InspectionAudio" type="AudioStreamPlayer" parent="." unique_id=1527528552]
 unique_name_in_owner = true
 stream = ExtResource("10_cloth_swishes")
@@ -111,3 +120,4 @@ bus = &"SFX"
 
 [connection signal="focus_changed" from="ShakePivot/Camera3D/Interaction" to="FocusHighlight" method="set_focus"]
 [connection signal="timeout" from="Footsteps/StepTimer" to="Footsteps" method="_on_step_timer_timeout"]
+[connection signal="timeout" from="CoffeeTimer" to="." method="_on_coffee_timer_timeout"]

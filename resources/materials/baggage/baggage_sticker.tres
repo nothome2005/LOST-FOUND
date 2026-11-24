@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c7stk8mat001"]
 
-[ext_resource type="Shader" path="res://resources/materials/baggage/baggage_sticker.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://dbowhu2db3bm7" path="res://resources/materials/baggage/baggage_sticker.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" uid="uid://b8xgnfvwdetqu" path="res://assets/textures/baggage/sticker_atlas.png" id="2_atlas"]
 
 [resource]

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3 uid="uid://b44ukfbsqajdg"]
+
+[ext_resource type="Script" uid="uid://cvcm6a60mb4uk" path="res://scripts/resources/find_item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sealed_dispatch"
+display_name = "Sealed Dispatch · Flight 412"
+category = "Security Correspondence"
+description = "Unlogged dispatch, 02:15. Hold bay three was sealed before arrival. If the archive receipt shows one extra case, leave it on the inspection table and report to the night supervisor."
+rarity = 3
+base_value = 80
+protected_shipment = true
+model_path = "res://assets/3d/finds/pocket_notebook/pocket_notebook.glb"
+collision_size = Vector3(0.1095, 0.0255, 0.163)
+collision_center = Vector3(-0.0012, 0.0123, -0.0055)
+material_type = "paper"
