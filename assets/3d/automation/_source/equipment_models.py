@@ -134,15 +134,28 @@ def chassis(width, depth, height, color="enamel"):
 
 def turtle():
     chassis(1.04, 1.23, .36, "ochre")
+    top_treads = []
+    bottom_treads = []
     for x in (-.55, .55):
         box("Track loop", (x, 0, .19), (.23, 1.33, .34), "rubber", .10)
         for y in (-.45, -.22, 0, .22, .45):
             drum("Road wheel", (x * 1.19, y, .19), .125, .05, "steel", "X")
             drum("Hub cap", (x * 1.24, y, .19), .052, .025, "enamel", "X", 12)
         for i in range(15):
-            for z in (.035, .35):
-                box("Tread cleat", (x, (i - 7) * .079, z), (.25, .029, .025), "rubber", .006)
+            y = (i - 7) * .079
+            top_treads.append(box("Tread cleat", (x, y, .35), (.25, .029, .025), "rubber", .006))
+            bottom_treads.append(box("Tread cleat", (x, y, .035), (.25, .029, .025), "rubber", .006))
+    pivot("UpperTreads", (0, 0, 0), top_treads)
+    pivot("LowerTreads", (0, 0, 0), bottom_treads)
     box("Ribbed shell", (0, -.04, .42), (.91, 1.03, .20), "enamel", .079)
+    box("Rear equipment bumper", (0, -.67, .265), (.91, .087, .11), "ochre", .03)
+    box("Battery door", (0, -.574, .396), (.57, .024, .17), "ochre", .016)
+    for x in (-.31, .31):
+        box("Fork guard", (x, .55, .29), (.075, .22, .101), "enamel", .02)
+        drum("Tow point", (x, -.721, .264), .048, .037, "steel", "Y", 20)
+        drum("Direction lamp", (x, .595, .372), .033, .025, "amber", "Y", 16)
+    for x in (-.14, -.07, 0, .07, .14):
+        box("Battery seam vent", (x, -.59, .411), (.027, .009, .056), "rubber", .003)
     for y in (-.34, -.20, -.06, .08, .22, .36):
         box("Load grip", (0, y, .531), (.72, .04, .025), "rubber", .009)
     scoop = []
@@ -169,7 +182,17 @@ def conveyor():
     for y in (-1.97, 1.97):
         drum("End roller", (0, y, .701), .084, .91, "steel", "X")
         bolts(.76, [(-.49, y), (.49, y)])
-    label("SORT / 01", (-.48, -.25, .748), .065)
+    for x in (-.48, .48):
+        box("Replaceable rub rail", (x, 0, .774), (.058, 3.72, .058), "steel", .008)
+        box("Service kick strip", (x * 1.07, 0, .617), (.025, 3.79, .063), "ochre", .009)
+        for y in (-1.61, 0, 1.61):
+            box("Stanchion gusset", (x * .91, y, .51), (.27, .12, .23), "enamel", .016)
+    for y in (-1.62, 1.62):
+        box("Galvanized crossmember", (0, y, .26), (.93, .076, .077), "steel", .01)
+    box("Motor service guard", (.59, 1.30, .57), (.22, .48, .23), "ochre", .033)
+    for y in (1.17, 1.23, 1.29, 1.35, 1.41):
+        box("Cooling slot", (.704, y, .57), (.011, .022, .126), "rubber", .003)
+    label("SORT / 01", (-.48, -.25, .805), .065)
 
 
 def scanner():
@@ -178,8 +201,14 @@ def scanner():
         box("Floor plate", (x, 0, .035), (.29, .48, .07), "steel")
         box("Optical strip", (x * .84, 0, 1.10), (.04, .23, .46), "violet", .009)
     box("Analyzer bridge", (0, 0, 1.69), (1.35, .46, .28), "enamel", .043)
-    box("Readout bezel", (0, -.245, 1.70), (.53, .045, .16), "rubber")
-    label("ANALYZER", (0, -.271, 1.68), .065, True)
+    box("Service header", (0, .062, 1.77), (1.31, .32, .168), "ochre", .033)
+    box("Readout bezel", (0, -.242, 1.70), (.71, .045, .174), "rubber")
+    label("BAGGAGE SCAN", (0, -.271, 1.68), .053, True)
+    for x in (-.58, .58):
+        box("Rear cable duct", (x, .19, .74), (.10, .09, 1.31), "steel", .012)
+        box("Louver panel", (x, -.175, .53), (.13, .032, .47), "rubber", .014)
+        for z in (.36, .42, .48, .54, .60, .66):
+            box("Vent louver", (x, -.195, z), (.095, .018, .020), "enamel", .004)
     for x, color in ((-.28, "green"), (.28, "red")):
         drum("Lamp bezel", (x, -.251, 1.71), .052, .043, "steel", "Y")
         indicator = "PassIndicator" if color == "green" else "HoldIndicator"
@@ -188,15 +217,35 @@ def scanner():
 
 
 def vacuum():
-    chassis(1.46, 1.35, .49, "ochre")
-    rings = [(0.44, .47), (.64, .67), (.68, .79), (.61, .83), (.52, .69), (.30, .47)]
-    segments = 12
-    vertices = [(r * math.cos(i * math.tau / segments), r * math.sin(i * math.tau / segments), z)
-                for r, z in rings for i in range(segments)]
+    for x in (-.52, .52):
+        box("Forklift skid", (x, 0, .074), (.21, 1.30, .132), "steel", .027)
+        box("Skid plate", (x, 0, .031), (.26, 1.40, .040), "rubber", .009)
+    box("Blower cabinet", (0, 0, .272), (1.35, 1.23, .32), "enamel", .044)
+    box("Gasket frame", (0, 0, .433), (1.21, 1.07, .073), "rubber", .026)
+    box("Front access panel", (0, -.623, .284), (1.05, .039, .253), "ochre", .025)
+    box("Front pull handle", (0, -.653, .353), (.28, .045, .027), "steel", .008)
+    for x in (-.447, .447):
+        drum("Quarter turn latch", (x, -.651, .272), .031, .025, "steel", "Y", 12)
+    for x in (-.47, -.395, -.32, .32, .395, .47):
+        badge = box("Intake hazard stripe", (x, -.647, .181), (.017, .008, .051), "rubber", .002)
+        badge.rotation_euler.y = -.52
+    label("VAC / 12", (0, -.647, .227), .082, True)
+
+    rings = [(.39, .36, .45), (.64, .55, .78), (.64, .55, .824),
+             (.581, .491, .824), (.581, .491, .789), (.30, .27, .467)]
+    segments = 8
+    vertices = []
+    for width, depth, z in rings:
+        chamfer = .075
+        corners = [(width, -depth + chamfer), (width, depth - chamfer),
+                   (width - chamfer, depth), (-width + chamfer, depth),
+                   (-width, depth - chamfer), (-width, -depth + chamfer),
+                   (-width + chamfer, -depth), (width - chamfer, -depth)]
+        vertices.extend((x, y, z) for x, y in corners)
     faces = [(j * segments + i, j * segments + (i + 1) % segments,
               (j + 1) * segments + (i + 1) % segments, (j + 1) * segments + i)
              for j in range(len(rings) - 1) for i in range(segments)]
-    mesh = bpy.data.meshes.new("Spun hopper")
+    mesh = bpy.data.meshes.new("Folded sheet intake")
     mesh.from_pydata(vertices, [], faces)
     obj = bpy.data.objects.new("Hopper mouth", mesh)
     bpy.context.collection.objects.link(obj)
@@ -206,12 +255,36 @@ def vacuum():
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.uv.smart_project()
     bpy.ops.object.mode_set(mode="OBJECT")
-    finish(obj, "Hopper mouth", "steel", .014)
-    drum("Intake screen", (0, 0, .48), .33, .035, "rubber", vertices=12)
-    for x in (-.24, -.16, -.08, 0, .08, .16, .24):
-        rod("Intake grille", (x, -.22, .494), (x, .22, .494), .009)
-    hose((.5, .43, .32), (2.2, .88, .32), .18)
-    label("VAC / 12", (0, -.70, .309), .095, True)
+    finish(obj, "Hopper mouth", "ochre", .009)
+    mesh.materials.append(SURFACES["steel"])
+    for polygon in mesh.polygons:
+        polygon.material_index = int(polygon.index >= segments)
+    box("Intake throat", (0, 0, .463), (.61, .55, .056), "rubber", .022)
+    for x in (-.25, -.18, -.11, -.04, .04, .11, .18, .25):
+        box("Welded screen bar", (x, 0, .499), (.025, .51, .024), "steel", .004)
+    for x in (-.60, .60):
+        box("Side stiffener", (x, 0, .724), (.027, .85, .042), "enamel", .008)
+    drum("Outlet coupling", (.678, .43, .245), .192, .136, "steel", "X")
+    hose((.72, .43, .245), (1.79, .73, .23), .155)
+    elbow = bpy.data.curves.new("Apron swept coupling", "CURVE")
+    elbow.dimensions = "3D"
+    elbow.resolution_u = 16
+    elbow.bevel_depth = .149
+    elbow.bevel_resolution = 4
+    spline = elbow.splines.new("BEZIER")
+    spline.bezier_points.add(2)
+    for point, position in zip(spline.bezier_points, [(1.72, .71, .226), (1.98, .787, .201), (2.085, .82, .05)]):
+        point.co = position
+        point.handle_left_type = "AUTO"
+        point.handle_right_type = "AUTO"
+    coupling = bpy.data.objects.new("Apron sweep elbow", elbow)
+    bpy.context.collection.objects.link(coupling)
+    elbow.materials.append(SURFACES["steel"])
+    drum("Apron port collar", (2.085, .82, .035), .187, .053, "enamel")
+    drum("Anchored apron plate", (2.085, .82, .013), .235, .026, "steel")
+    bolts(.03, [(1.894, .82), (2.276, .82), (2.085, .63), (2.085, 1.01)], .012)
+    drum("Blower ready bezel", (.534, -.613, .439), .039, .031, "steel", "Y")
+    drum("Blower ready pilot", (.534, -.634, .439), .028, .018, "amber", "Y")
 
 
 def hose(start, end, radius):
@@ -228,11 +301,16 @@ def hose(start, end, radius):
 def flipper():
     chassis(.53, .62, .77)
     box("Valve cover", (0, 0, .79), (.5, .54, .095), "ochre")
-    drum("Cylinder case", (0, 0, .93), .09, .43, "steel", "X")
+    box("Valve manifold", (-.125, .16, .866), (.24, .15, .105), "enamel", .012)
+    drum("Cylinder case", (0, 0, .93), .103, .43, "steel", "X")
+    for x in (-.213, .214):
+        drum("Cylinder end cap", (x, 0, .93), .123, .05, "ochre", "X")
+    for y in (-.15, .15):
+        rod("Linear guide", (-.22, y, .86), (.31, y, .86), .022)
     moving_parts = [
         drum("Ram", (.32, 0, .93), .039, .31, "steel", "X"),
         box("Pusher plate", (.46, 0, .93), (.08, .52, .24), "ochre"),
-        box("Rubber bumper", (.51, 0, .93), (.035, .48, .17), "rubber"),
+        box("Rubber bumper", (.512, 0, .93), (.035, .48, .17), "rubber"),
     ]
     pivot("Mechanism", (0, 0, 0), moving_parts)
     label("P-09", (0, -.318, .65), .075, True)
@@ -243,13 +321,17 @@ def opener():
         box("Bench clamp", (x, -.035, .025), (.14, .31, .07), "steel")
         box("Press leg", (x, .02, .31), (.11, .13, .62), "enamel")
     box("Press bridge", (0, 0, .67), (.97, .29, .18), "ochre", .035)
+    box("Bridge service seam", (0, .078, .762), (.77, .121, .017), "enamel", .008)
     moving_parts = []
     for x in (-.23, .23):
-        moving_parts.append(drum("Actuator", (x, -.02, .48), .053, .24, "steel"))
-        moving_parts.append(drum("Quick mount", (x, -.02, .34), .077, .07, "rubber", vertices=12))
+        drum("Hydraulic barrel", (x, -.02, .55), .073, .22, "enamel")
+        moving_parts.append(drum("Polished piston", (x, -.02, .425), .038, .22, "steel"))
+        moving_parts.append(drum("Quick mount", (x, -.02, .34), .077, .07, "steel", vertices=12))
+        moving_parts.append(drum("Padded tool face", (x, -.02, .291), .072, .035, "rubber", vertices=16))
     pivot("Mechanism", (0, 0, 0), moving_parts)
     box("Control plate", (0, -.162, .65), (.40, .028, .105), "rubber")
     label("BENCH PRESS", (0, -.18, .634), .045, True)
+    drum("Pressure selector", (.34, -.157, .655), .043, .040, "rubber", "Y")
     box("Foot pedal", (.41, -.45, -.83), (.21, .28, .075), "ochre")
 
 
@@ -259,18 +341,25 @@ def arm():
     fixed_parts = set(bpy.context.scene.objects)
     for a, b in (((0, 0, .19), (.04, .07, .51)), ((.04, .07, .51), (.30, .09, .61)),
                  ((.30, .09, .61), (.44, -.04, .43))):
-        rod("Link arm", a, b, .049, "ochre")
-        drum("Bearing", b, .063, .082, "steel", "Y")
+        rod("Link arm", a, b, .045, "ochre")
+        rod("Protected cable", (a[0], a[1] + .046, a[2]), (b[0], b[1] + .046, b[2]), .012, "rubber")
+        drum("Bearing", b, .072, .093, "steel", "Y")
+        drum("Servo cap", (b[0], b[1] - .059, b[2]), .055, .03, "enamel", "Y", 24)
     drum("Magnet", (.44, -.04, .397), .078, .065, "rubber")
-    for x in (.385, .495):
-        rod("Claw tooth", (x, -.04, .405), (x, -.04, .333), .015, "steel")
-    pivot("Mechanism", (0, 0, 0), set(bpy.context.scene.objects) - fixed_parts)
+    moving_parts = list(set(bpy.context.scene.objects) - fixed_parts)
+    for name, x in (("ClawJawLeft", .385), ("ClawJawRight", .495)):
+        tooth = box("Gripping finger", (x, -.04, .365), (.032, .051, .083), "steel", .008)
+        pad = box("Finger pad", (x, -.04, .327), (.029, .044, .02), "rubber", .004)
+        moving_parts.append(pivot(name, (x, -.04, .405), [tooth, pad]))
+    pivot("Mechanism", (0, 0, 0), moving_parts)
     drum("Status LED", (0, -.125, .119), .024, .023, "green")
 
 
 def chute():
     for x in (-.34, .34):
         box("Chute cheek", (x, 0, .12), (.075, .71, .26), "ochre", .037)
+        box("Folded guide flange", (x * .91, 0, .244), (.078, .703, .03), "steel", .01)
+        box("Service bracket", (x, .19, .046), (.12, .31, .083), "enamel", .009)
         bolts(.255, [(x, -.25), (x, .25)])
     for i in range(7):
         drum("Gravity roller", (0, (i - 3) * .09, .145 + i * .007), .039, .63, "steel", "X")
@@ -284,7 +373,10 @@ def motor():
     drum("Motor casing", (0, 0, .28), .139, .34, "ochre", "X")
     for i in range(9):
         drum("Cooling fin", ((i - 4) * .037, 0, .28), .155, .015, "enamel", "X")
-    drum("Shaft", (.23, 0, .28), .045, .19, "steel", "X")
+    drum("Shaft shroud", (.24, 0, .28), .088, .14, "steel", "X")
+    for y in (-.051, 0, .051):
+        box("Fan guard", (.314, y, .28), (.014, .013, .119), "rubber", .004)
+    drum("Painted fan cap", (-.181, 0, .28), .144, .052, "ochre", "X")
     box("Terminal block", (0, 0, .44), (.19, .17, .11), "bakelite")
 
 
@@ -412,15 +504,22 @@ def station():
     for x in (-.31, .31):
         box("Charge guide", (x, 0, .18), (.065, .61, .07), "steel")
     box("Charging cabinet", (0, -.31, .39), (.71, .16, .49), "enamel")
+    box("Charge socket shield", (0, -.21, .26), (.57, .087, .19), "rubber", .015)
+    for x in (-.12, .12):
+        drum("Recessed charge contact", (x, -.16, .255), .029, .030, "steel", "Y", 16)
+    box("Service lid", (0, -.32, .643), (.65, .151, .036), "ochre", .011)
     label("T-01 / CHARGE", (0, -.395, .47), .059, True)
     drum("Charge indicator", (0, -.401, .34), .03, .027, "green", "Y")
 
 
 def vacuum_outlet():
-    chassis(.52, .45, .82, "enamel")
-    hose((0, .06, .19), (0, .06, .82), .15)
-    rod("Discharge spout", (0, .06, .78), (0, .46, .88), .20, "enamel")
-    drum("Mouth plate", (0, .48, .89), .198, .029, "rubber", "Y")
+    chassis(.52, .42, .82, "enamel")
+    hose((0, -.02, .19), (0, -.02, .82), .15)
+    box("Discharge bonnet", (0, .116, .934), (.58, .33, .32), "ochre", .036)
+    box("Recessed outlet", (0, .29, .937), (.49, .019, .23), "rubber", .029)
+    box("Skid plate", (0, .31, .813), (.49, .17, .029), "steel", .009)
+    for x in (-.252, .252):
+        box("Discharge guide", (x, .315, .88), (.034, .12, .12), "steel", .008)
     drum("Discharge lamp", (.19, -.232, .64), .042, .026, "amber", "Y")
     label("VAC / OUT", (0, -.236, .56), .06, True)
 

@@ -47,9 +47,9 @@ func _check_cargo(use_shell: bool) -> String:
 	if not plane.cargo_accessible:
 		return "The aircraft ramp never signalled ready (shell=%s)." % use_shell
 	# Stop the belt immediately before installing the vacuum so the intake must work with a queue.
-	blocker.begin_automatic_transfer(game)
-	line.bag = blocker
-	line.waiting_at_exit = false
+	line.set_physics_process(false)
+	if not line.place_item(blocker):
+		return "Failed to occupy the conveyor."
 	var economy: DirectiveEconomy = root.get_node("Directives") as DirectiveEconomy
 	economy.balance = 6000
 	if not economy.purchase_equipment(&"vacuum"):
@@ -75,6 +75,8 @@ func _check_cargo(use_shell: bool) -> String:
 	for bag: BaggageBase in pulled:
 		shipments.append(bag.shipment_seed)
 	line.release()
+	blocker.queue_free()
+	line.set_physics_process(true)
 	var delivered: Array[int] = []
 	line.bag_at_analyzer.connect(func(bag: Suitcase) -> void: delivered.append(bag.shipment_seed))
 	await create_timer(3.0).timeout

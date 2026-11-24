@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://bdgoh8ruyf3da" path="res://assets/audio/crane_motor_loop.wav" id="4_motor"]
 [ext_resource type="AudioStream" uid="uid://by4txamwrvc52" path="res://resources/audio/door_closes.tres" id="5_archive"]
 [ext_resource type="PackedScene" uid="uid://bk8e22wpndy4l" path="res://assets/3d/archive/archive_crane/archive_crane.glb" id="6_crane"]
+[ext_resource type="PackedScene" path="res://scenes/automation/archive_receiver.tscn" id="7_receiver"]
 
 [sub_resource type="BoxShape3D" id="Box_cage_floor"]
 size = Vector3(2.4, 0.12, 1.86)
@@ -254,6 +255,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_luggage_detector")
 
 [node name="CraneModel" parent="." unique_id=1308349728 instance=ExtResource("6_crane")]
+unique_name_in_owner = true
+
+[node name="AutomaticReceiver" parent="." instance=ExtResource("7_receiver")]
+unique_name_in_owner = true
 
 [node name="MotorAudio" type="AudioStreamPlayer3D" parent="." unique_id=1637157083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
@@ -310,3 +315,5 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_entrance_barrier")
 disabled = true
+
+[connection signal="case_stored" from="AutomaticReceiver" to="." method="_on_case_stored"]

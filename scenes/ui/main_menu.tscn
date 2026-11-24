@@ -9,7 +9,6 @@
 [ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="9_folder_theme"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="10_font_bold"]
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="11_font"]
-[ext_resource type="AudioStream" uid="uid://bwke2utw7xo4o" path="res://assets/audio/outdoor_ambience.ogg" id="12_ambience"]
 [ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="13_transition_sfx"]
 [ext_resource type="Script" uid="uid://b2hxrny1m7gm8" path="res://scripts/ui/scene_transition_canvas.gd" id="14_fade"]
 [ext_resource type="AudioStream" path="res://resources/audio/main_menu_theme.tres" id="15_music"]
@@ -382,12 +381,6 @@ unique_name_in_owner = true
 stream = ExtResource("13_transition_sfx")
 volume_db = -3.0
 bus = &"SFX"
-
-[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="." unique_id=1520716944]
-stream = ExtResource("12_ambience")
-volume_db = -12.0
-autoplay = true
-bus = &"Ambience"
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1839210948]
 unique_name_in_owner = true

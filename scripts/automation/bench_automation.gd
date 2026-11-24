@@ -142,10 +142,10 @@ func _take_find(find: FindItem, bin: FindItem, compartment: BaggageCompartment, 
 	find.cancel_pickup_tween()
 	confiscator.run_cycle()
 	var transit: Tween = create_tween()
-	transit.tween_property(find, "global_position", _gripper.global_position, 0.15)
+	transit.tween_property(find, "global_position", _gripper.global_position, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	var dock: Marker3D = workbench.get("bin_dock") as Marker3D
 	var destination: Vector3 = dock.global_position if automatic else bin.global_position
-	transit.tween_property(find, "global_position", destination + Vector3.UP * 0.26, 0.18)
+	transit.tween_property(find, "global_position", destination + Vector3.UP * 0.26, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await transit.finished
 	if is_instance_valid(bin) and (automatic or bin.get_parent() == dock):
 		bin.call("accept_automatic_deposit", find, automatic)

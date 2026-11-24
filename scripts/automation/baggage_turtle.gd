@@ -16,6 +16,7 @@ enum State { IDLE, GO_TO_PILE, LOAD_BAGS, GO_TO_DROP, UNLOAD }
 @onready var _agent: NavigationAgent3D = %NavigationAgent
 @onready var _cargo: Marker3D = %Stack
 @onready var _scoop_animation: AnimationPlayer = %ScoopAnimation
+@onready var _track_animation: AnimationPlayer = %TrackAnimation
 
 var state: State = State.IDLE
 var cargo: Array[BaggageBase] = []
@@ -58,7 +59,7 @@ func load_bag(bag: BaggageBase) -> bool:
 	bag.begin_automatic_transfer(_cargo)
 	_scoop_animation.play(&"Load")
 	var stacking: Tween = create_tween()
-	stacking.tween_property(bag, "transform", Transform3D(Basis.IDENTITY, Vector3.UP * cargo.size() * load_spacing), 0.30)
+	stacking.tween_property(bag, "transform", Transform3D(Basis.IDENTITY, Vector3.UP * cargo.size() * load_spacing), 0.30).set_trans(Tween.TRANS_SINE)
 	cargo.append(bag)
 	return true
 
@@ -85,6 +86,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var waypoint: Vector3 = _agent.get_next_path_position()
 	if _agent.is_navigation_finished():
+		_track_animation.pause()
 		if state == State.GO_TO_PILE:
 			state = State.LOAD_BAGS
 			load_requested.emit()
@@ -105,3 +107,8 @@ func _physics_process(delta: float) -> void:
 	if direction.length_squared() > 0.01:
 		rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), minf(1.0, 7.0 * delta))
 	move_and_slide()
+	var traveled: Vector3 = get_real_velocity()
+	var ground_speed: float = Vector2(traveled.x, traveled.z).length()
+	_track_animation.speed_scale = ground_speed / base_speed
+	if not _track_animation.is_playing():
+		_track_animation.play(&"Drive")

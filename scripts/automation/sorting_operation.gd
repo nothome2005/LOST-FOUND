@@ -14,6 +14,7 @@ signal source_bag_collected(bag: RigidBody3D)
 @onready var _turtle: BaggageTurtle = %BaggageTurtle
 @onready var _charge_dock: Node3D = %ChargingStation
 @onready var _vacuum_outlet: Node3D = %VacuumOutlet
+@onready var _vacuum_nozzle: Marker3D = %VacuumNozzle
 @onready var _vacuum: GroundVacuum = %Vacuum
 @onready var _scanner: AutomationStation = %Analyzer
 @onready var _flipper: AutomationStation = %Flipper
@@ -24,7 +25,6 @@ signal source_bag_collected(bag: RigidBody3D)
 @onready var _turtle_pickup: Marker3D = %TurtlePickup
 @onready var _arrival_timer: Timer = %ShipmentTimer
 @onready var _turtle_drop: Marker3D = %TurtleDrop
-@onready var _archive_entry: Marker3D = %ArchiveDelivery
 @onready var _bench_transfer: Marker3D = %BenchTransfer
 @onready var _review_queue: ManualReviewQueue = %ManualReviewQueue
 @onready var _press_cradle: StaticBody3D = %AutomaticPressCradle
@@ -58,6 +58,8 @@ func _refresh_equipment() -> void:
 	_bench.set_inline_layout(inline)
 	_press_cradle.visible = inline
 	_press_cradle.collision_layer = 1 if inline else 0
+	if is_instance_valid(_archive):
+		_archive.set_automatic_intake(_flipper.installed or _economy.is_equipment_active(&"chute"))
 	if has_vacuum and not is_equal_approx(_arrival_timer.wait_time, powered_shipment_interval):
 		_arrival_timer.wait_time = powered_shipment_interval
 		if not _arrival_timer.is_stopped():
@@ -79,14 +81,25 @@ func _on_dispatch_timeout() -> void:
 	if _turtle.state == BaggageTurtle.State.UNLOAD:
 		_on_turtle_unload()
 	if _vacuum.installed:
-		var pending: BaggageBase = _vacuum.next_delivery()
-		if pending != null and _line.place_item(pending):
-			_line.bag.show()
-			_vacuum.finish_delivery()
+		_feed_vacuum()
 		if _aircraft_unloaded and aircraft != null:
-			_vacuum.pull_from(aircraft)
+			_vacuum.pull_from(aircraft, _economy.is_equipment_active(&"fast_motor"))
 	if _economy.is_equipment_active(&"turtle") and _turtle.state == BaggageTurtle.State.IDLE:
 		_dispatch_turtle()
+
+
+func _on_belt_entry_available() -> void:
+	if _turtle.state == BaggageTurtle.State.UNLOAD:
+		_on_turtle_unload()
+	_feed_vacuum()
+
+
+func _feed_vacuum() -> void:
+	if not _vacuum.installed:
+		return
+	var pending: BaggageBase = _vacuum.next_delivery()
+	if pending != null and _line.place_item(pending, _vacuum_nozzle):
+		_vacuum.finish_delivery()
 
 
 func _dispatch_turtle() -> void:
@@ -188,8 +201,8 @@ func _route_exit() -> void:
 		return
 	var manual_review: bool = luggage.requires_manual_review()
 	if _flipper.installed and not manual_review and not _has_security_hit(luggage):
-		_archive_cleared(luggage)
-		_line.release()
+		if _archive_cleared(luggage):
+			_line.release()
 		return
 	if _uses_automatic_press():
 		var problem: String = _bench.automatic_opening_problem(luggage)
@@ -216,7 +229,7 @@ func _push_to_bench(luggage: Suitcase, manual_review: bool, automatic: bool = fa
 	var belt_pose: Transform3D = luggage.global_transform
 	_flipper.run_cycle()
 	var push: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	push.tween_property(luggage, "global_position", _bench_transfer.global_position, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	push.tween_property(luggage, "global_position", _bench_transfer.global_position, 0.30).set_delay(0.05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await push.finished
 	var accepted: bool = _bench.accept_automatic(luggage) if automatic else _bench.deliver(luggage, manual_review, true)
 	if accepted:
@@ -262,18 +275,14 @@ func _queue_for_review(luggage: Suitcase, reason: String) -> bool:
 	return true
 
 
-func _archive_cleared(luggage: Suitcase) -> void:
-	luggage.set_meta(&"archive_in_transit", true)
-	luggage.begin_automatic_transfer(_archive_entry)
-	var transfer: Tween = create_tween()
-	transfer.tween_property(luggage, "global_position", _archive_entry.global_position, 0.54)
-	await transfer.finished
-	receive_chute_delivery(luggage)
+func _archive_cleared(luggage: Suitcase) -> bool:
+	return is_instance_valid(_archive) and _archive.receive_automation_delivery(luggage, _line.bag == luggage)
 
 
-## Shares the archive intake with the equipment and roller chute.
-func receive_chute_delivery(luggage: Suitcase) -> void:
-	if not is_instance_valid(_archive):
-		luggage.queue_free()
-		return
-	_archive.receive_automation_delivery(luggage)
+## Hands off bags from the press or bench chute once their route is available.
+func receive_workshop_delivery(luggage: Suitcase) -> void:
+	if not _archive_cleared(luggage):
+		luggage.remove_meta(&"archive_in_transit")
+		if luggage.opening != null:
+			luggage.opening.close_for_archive()
+		luggage.place(luggage.global_transform)

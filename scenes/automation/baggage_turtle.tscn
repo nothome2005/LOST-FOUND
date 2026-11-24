@@ -38,15 +38,49 @@ tracks/0/path = NodePath("Model/Scoop:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.057, 0.17, 0.22, 0.3),
+"transitions": PackedFloat32Array(0.66, 1.4, 1, 0.62, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.64, 0, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(-0.08, 0, 0), Vector3(0.57, 0, 0), Vector3(0.57, 0, 0), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="ScoopLibrary"]
 _data = {
 &"Load": SubResource("ScoopLoad")
+}
+
+[sub_resource type="Animation" id="Drive"]
+resource_name = "Drive"
+length = 0.073
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/UpperTreads:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.073),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.079)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/LowerTreads:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.073),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.079)]
+}
+
+[sub_resource type="AnimationLibrary" id="TrackLibrary"]
+_data = {
+&"Drive": SubResource("Drive")
 }
 
 [node name="BaggageTurtle" type="CharacterBody3D" unique_id=1983167360]
@@ -85,3 +119,7 @@ autoplay = &"Idle"
 [node name="ScoopAnimation" type="AnimationPlayer" parent="." unique_id=1013235689]
 unique_name_in_owner = true
 libraries/ = SubResource("ScoopLibrary")
+
+[node name="TrackAnimation" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries/ = SubResource("TrackLibrary")

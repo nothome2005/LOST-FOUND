@@ -7,11 +7,13 @@ cargo hold and a hydraulically lowered ramp.
 
 Run:
     blender --background --factory-startup --python create_an225_mriya.py
+    Add `-- --render-previews` to render the studio reference views.
 """
 
 import json
 import math
 import struct
+import sys
 from pathlib import Path
 
 import bmesh
@@ -116,7 +118,7 @@ root = bpy.data.objects.new("AN225_Mriya", None)
 model_collection.objects.link(root)
 root["aircraft"] = "Antonov An-225 Mriya / UR-82060"
 root["length_m"] = 84.0
-root["wingspan_m"] = 88.0
+root["wingspan_m"] = 88.4
 root["engine_count"] = 6
 root["godot_forward"] = "+Z"
 root["ramp_hinge"] = "RearCargoRampHinge"
@@ -244,22 +246,6 @@ def add_beveled_cylinder(name, location, radius, depth, key, vertices=16,
     return obj
 
 
-def add_torus(name, location, major_radius, minor_radius, key, major_segments=20,
-              minor_segments=8, rotation=(0, 0, 0), parent=None):
-    bpy.ops.mesh.primitive_torus_add(major_segments=major_segments,
-                                     minor_segments=minor_segments,
-                                     major_radius=major_radius,
-                                     minor_radius=minor_radius,
-                                     location=location, rotation=rotation)
-    obj = bpy.context.active_object
-    obj.name = name
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    obj.data.materials.append(MATERIALS[MATERIAL_FOR[key]])
-    if parent is not None:
-        adopt(obj, parent)
-    return obj
-
-
 def add_solidify(obj, thickness):
     bpy.context.view_layer.objects.active = obj
     obj.select_set(True)
@@ -267,6 +253,27 @@ def add_solidify(obj, thickness):
     modifier.thickness = thickness
     bpy.ops.object.modifier_apply(modifier="Solidify")
     obj.select_set(False)
+
+
+def section_mesh(name, sections, material_at, parent, closed=False):
+    """Skin equal-sized cross sections, with caps or a continuous inner wall."""
+    count = len(sections[0])
+    vertices = [vertex for section in sections for vertex in section]
+    faces = []
+    colors = []
+    for section in range(len(sections) if closed else len(sections) - 1):
+        first = section * count
+        second = ((section + 1) % len(sections)) * count
+        for sector in range(count):
+            following = (sector + 1) % count
+            faces.append((first + sector, first + following,
+                          second + following, second + sector))
+            colors.append(material_at(section, sector))
+    if not closed:
+        faces.extend([tuple(reversed(range(count))),
+                      tuple((len(sections) - 1) * count + sector for sector in range(count))])
+        colors.extend([material_at(0, 0), material_at(len(sections) - 2, 0)])
+    return mesh_object(name, vertices, faces, colors, parent, smooth=True)
 
 
 def append_box(verts, faces, colors, center, dims, key, rot_z=0.0):
@@ -721,41 +728,52 @@ for side, label in [(1, "Starboard"), (-1, "Port")]:
               9.15, 0.85, f"{label}_Antonov225")
     lettering("INTERNATIONAL CARGO", side, -29.9 if side == 1 else -24.3,
               10.12, 0.38, f"{label}_Cargo")
+    lettering("МРІЯ", side, -37.0 if side == 1 else -34.4,
+              8.98, 0.56, f"{label}_Mriya")
     lettering("UR-82060", side, 18.0 if side == 1 else 23.3,
               9.05, 0.75, f"{label}_Registration", "DARK_SLATE")
 
 cockpit_group = group("CockpitGlazing", body_group)
 
 
-def glazing(name, side, y0, y1, a0, a1, parent):
-    steps_y, steps_a = 4, 3
+def glazing(name, side, y0, y1, a0, a1, rake, offset, key):
+    stations = [y0, *(station[0] for station in FUSELAGE if y0 < station[0] < y1), y1]
+    sample_y = []
+    for start, end in zip(stations, stations[1:]):
+        steps = math.ceil((end - start) / 0.22)
+        sample_y.extend(start + (end - start) * step / steps for step in range(steps))
+    sample_y.append(y1)
+    steps_a = 6
     row = steps_a + 1
     vertices = []
-    for iy in range(steps_y + 1):
-        y = y0 + (y1 - y0) * iy / steps_y
+    for y in sample_y:
         rx, rz, center = fuselage_section(y)
+        sweep = rake * (y - y0) / (y1 - y0)
         for ia in range(row):
-            angle = math.radians(a0 + (a1 - a0) * ia / steps_a)
+            angle = math.radians(a0 + (a1 - a0) * ia / steps_a + sweep)
             nx, nz = math.sin(angle) / rx, math.cos(angle) / rz
             length = math.hypot(nx, nz)
-            vertices.append((side * (rx * math.sin(angle) + nx / length * 0.045), y,
-                             center + rz * math.cos(angle) + nz / length * 0.045))
+            vertices.append((side * (rx * math.sin(angle) + nx / length * offset), y,
+                             center + rz * math.cos(angle) + nz / length * offset))
     faces = [(iy * row + ia, iy * row + ia + 1,
               (iy + 1) * row + ia + 1, (iy + 1) * row + ia)
-             for iy in range(steps_y) for ia in range(steps_a)]
-    obj = mesh_object(name, vertices, faces, ["GLASS"] * len(faces), parent,
-                      smooth=True)
-    add_solidify(obj, 0.025)
-    return obj
+             for iy in range(len(sample_y) - 1) for ia in range(steps_a)]
+    if side < 0:
+        faces = [face[::-1] for face in faces]
+    mesh_object(name, vertices, faces, [key] * len(faces), cockpit_group,
+                smooth=True, recalc_normals=False)
 
 
 for side, label in [(1, "Starboard"), (-1, "Port")]:
-    for index, (a0, a1) in enumerate([(22.0, 36.0), (38.0, 52.0)], start=1):
-        glazing(f"{label}_Windshield_{index}", side, -40.3, -38.8,
-                a0, a1, cockpit_group)
-    for index, (a0, a1) in enumerate([(54.0, 62.0), (64.0, 70.0)], start=1):
-        glazing(f"{label}_SideWindow_{index}", side, -38.6, -36.4,
-                a0, a1, cockpit_group)
+    for name, y0, y1, a0, a1, rake in [
+        ("Windshield_1", -40.42, -39.0, 18.0, 34.0, 3.0),
+        ("Windshield_2", -40.28, -38.82, 36.4, 51.0, 3.0),
+        ("SideWindow_1", -38.72, -37.4, 54.0, 67.0, -1.5),
+        ("SideWindow_2", -37.3, -36.03, 53.0, 65.0, -2.0),
+    ]:
+        glazing(f"{label}_{name}Seal", side, y0, y1, a0, a1, rake, 0.027, "DARK_SLATE")
+        glazing(f"{label}_{name}", side, y0 + 0.035, y1 - 0.035, a0 + 0.6, a1 - 0.6,
+                rake, 0.038, "GLASS")
 
 
 # ---------------------------------------------------------------------------
@@ -763,8 +781,11 @@ for side, label in [(1, "Starboard"), (-1, "Port")]:
 # ---------------------------------------------------------------------------
 
 wings_group = group("Wings")
-AIRFOIL = [(0.0, 0.0), (0.065, 0.34), (0.22, 0.55), (0.48, 0.46),
-           (0.76, 0.24), (1.0, 0.0), (0.76, -0.14), (0.34, -0.23), (0.075, -0.15)]
+AIRFOIL = [(0.0, 0.0), (0.025, 0.21), (0.085, 0.39), (0.20, 0.50),
+           (0.34, 0.52), (0.52, 0.41), (0.71, 0.27), (0.86, 0.13),
+           (0.97, 0.045), (1.0, 0.0), (0.97, -0.032), (0.83, -0.085),
+           (0.63, -0.145), (0.42, -0.21), (0.23, -0.24), (0.09, -0.175),
+           (0.025, -0.085)]
 MAIN_WING = [(0.0, -12.5, 9.0, 10.5, 2.05),
              (3.5, -12.0, 8.8, 10.5, 1.9),
              (10.5, -9.7, 9.0, 10.65, 1.6),
@@ -772,42 +793,27 @@ MAIN_WING = [(0.0, -12.5, 9.0, 10.5, 2.05),
              (33.0, 3.8, 13.6, 11.2, 0.68),
              (41.6, 9.65, 15.3, 11.6, 0.36),
              (43.0, 10.7, 15.8, 11.7, 0.25),
-             (44.0, 11.6, 15.85, 11.85, 0.12)]
+             (44.0, 11.6, 15.75, 11.77, 0.15),
+             (44.2, 12.0, 15.45, 11.77, 0.07)]
 TAIL_WING = [(0.0, 24.5, 35.2, 10.2, 1.0),
              (5.0, 25.5, 36.2, 10.35, 0.9),
-             (13.0, 29.0, 38.1, 10.5, 0.55),
-             (16.0, 31.0, 38.6, 10.7, 0.2)]
+             (13.0, 29.0, 38.1, 10.5, 0.67),
+             (15.6, 30.5, 38.6, 10.68, 0.58),
+             (16.0, 31.0, 38.4, 10.7, 0.31)]
 
 
 def wing(name, stations, side, parent, trim=False):
-    vertices = []
-    for span, leading, trailing, z, thickness in stations:
-        for fraction, height in AIRFOIL:
-            vertices.append((side * span, leading + fraction * (trailing - leading),
-                             z + height * thickness))
-    faces = []
-    colors = []
-    count = len(AIRFOIL)
-    for section in range(len(stations) - 1):
-        for index in range(count):
-            faces.append((section * count + index,
-                          section * count + (index + 1) % count,
-                          (section + 1) * count + (index + 1) % count,
-                          (section + 1) * count + index))
-            color = "WHITE" if index < 5 else "LIGHT_GREY"
-            if trim and section == len(stations) - 3:
-                color = "BLUE"
-            if trim and section == len(stations) - 2:
-                color = "YELLOW"
-            colors.append(color)
-    faces.extend([tuple(reversed(range(count))),
-                  tuple((len(stations) - 1) * count + i for i in range(count))])
-    colors.extend(["WHITE", "WHITE"])
-    return mesh_object(name, vertices, faces, colors, parent)
+    sections = [[(side * span, leading + fraction * (trailing - leading),
+                  z + height * thickness)
+                 for fraction, height in AIRFOIL]
+                for span, leading, trailing, z, thickness in stations]
 
+    def material_at(section, sector):
+        if trim and section >= len(stations) - 3:
+            return "BLUE" if section == len(stations) - 3 else "YELLOW"
+        return "WHITE" if sector < 9 else "LIGHT_GREY"
 
-for side, label in [(1, "Starboard"), (-1, "Port")]:
-    wing(f"{label}_SweptWing", MAIN_WING, side, wings_group, trim=True)
+    return section_mesh(name, sections, material_at, parent)
 
 
 def wing_station(span):
@@ -818,205 +824,231 @@ def wing_station(span):
     return MAIN_WING[-1][1:]
 
 
+def fairing(name, stations, parent, key="LIGHT_GREY"):
+    angles = [TAU * sector / 20 for sector in range(20)]
+    sections = [[(x + width * math.sin(angle), y, z + height * math.cos(angle))
+                 for angle in angles] for y, x, z, width, height in stations]
+    return section_mesh(name, sections, lambda section, sector: key, parent)
+
+
 for side, label in [(1, "Starboard"), (-1, "Port")]:
+    wing(f"{label}_SweptWing", MAIN_WING, side, wings_group, trim=True)
     for index, span in enumerate((7.0, 13.0, 19.0, 25.0, 31.0, 37.0), start=1):
-        leading, trailing, z, thickness = wing_station(span)
-        add_beveled_box(f"{label}_FlapTrackFairing_{index}",
-                        (side * span, trailing + 0.2, z - 0.42),
-                        (0.80, 4.0, 0.70), "LIGHT_GREY",
-                        bevel_width=0.16, parent=wings_group)
+        _, trailing, z, _ = wing_station(span)
+        scale = 1.0 - (span - 7.0) / 65.0
+        x = side * span
+        fairing(f"{label}_FlapTrackFairing_{index}", [
+            (trailing - 3.3 * scale, x, z - 0.12, 0.055, 0.055),
+            (trailing - 2.6 * scale, x, z - 0.22, 0.29 * scale, 0.29 * scale),
+            (trailing - 0.8 * scale, x, z - 0.23, 0.35 * scale, 0.34 * scale),
+            (trailing + 0.1 * scale, x, z - 0.24, 0.29 * scale, 0.26 * scale),
+            (trailing + 1.5 * scale, x, z - 0.14, 0.13 * scale, 0.12 * scale),
+            (trailing + 1.9 * scale, x, z - 0.09, 0.04, 0.04),
+        ], wings_group)
 
 tail_group = group("TwinTail")
-FIN_X = 16.0
+FIN_STATIONS = [
+    (10.50, 30.55, 38.30, 15.62, 0.96, "WHITE"),
+    (11.25, 30.92, 38.44, 15.66, 0.92, "BLUE"),
+    (12.55, 31.63, 38.37, 15.72, 0.81, "YELLOW"),
+    (13.18, 31.96, 38.30, 15.75, 0.73, "WHITE"),
+    (15.50, 33.10, 38.02, 15.86, 0.58, "WHITE"),
+    (17.76, 34.22, 37.74, 15.97, 0.31, "WHITE"),
+    (18.08, 34.58, 37.51, 15.98, 0.15, "WHITE"),
+    (18.10, 34.78, 37.31, 15.98, 0.08, "WHITE"),
+]
 for side, label in [(1, "Starboard"), (-1, "Port")]:
     wing(f"{label}_HorizontalStabilizer", TAIL_WING, side, tail_group)
-    outline = [(30.8, 10.2), (33.6, 15.4), (35.3, 18.3),
-               (38.5, 18.3), (39.3, 10.2)]
-    vertices = [(side * FIN_X + offset, y, z)
-                for offset in (-0.25, 0.25) for y, z in outline]
-    faces = [tuple(range(4, -1, -1)), tuple(range(5, 10))]
-    faces += [(i, (i + 1) % 5, (i + 1) % 5 + 5, i + 5) for i in range(5)]
-    mesh_object(f"{label}_VerticalFin", vertices, faces, ["WHITE"] * len(faces),
-                tail_group)
-    for z0, z1, key in [(11.2, 12.6, "BLUE"), (12.6, 13.3, "YELLOW")]:
-        def leading_at(z):
-            return 30.8 + (z - 10.2) / (15.4 - 10.2) * 2.8
-
-        def trailing_at(z):
-            return 39.3 + (z - 10.2) / (18.3 - 10.2) * (38.5 - 39.3)
-
-        for face_side in (-1, 1):
-            x = side * FIN_X + face_side * 0.255
-            vertices = [(x, leading_at(z0) + 0.03, z0),
-                        (x, trailing_at(z0) - 0.03, z0),
-                        (x, trailing_at(z1) - 0.03, z1),
-                        (x, leading_at(z1) + 0.03, z1)]
-            mesh_object(f"{label}_FinStripe_{key}_{face_side}", vertices,
-                        [(0, 1, 2, 3), (3, 2, 1, 0)], [key, key], tail_group)
+    sections = [[(side * (x + height * thickness), leading + fraction * (trailing - leading), z)
+                 for fraction, height in AIRFOIL]
+                for z, leading, trailing, x, thickness, _ in FIN_STATIONS]
+    section_mesh(f"{label}_VerticalFin", sections,
+                 lambda section, sector: FIN_STATIONS[section][-1], tail_group)
 
 engines_group = group("SixEngines")
-NACELLE_PROFILE = [(-3.8, 1.48), (-3.64, 1.70), (-3.22, 1.83),
-                   (-1.6, 1.88), (1.6, 1.63), (3.35, 1.25),
-                   (3.55, 1.08), (3.55, 0.86), (2.65, 0.92)]
+# The cross section returns through the exhaust and intake to give both lips thickness.
+NACELLE_PROFILE = [
+    (-3.86, 1.41, "STEEL"), (-3.81, 1.57, "STEEL"), (-3.63, 1.69, "LIGHT_GREY"),
+    (-3.31, 1.77, "WHITE"), (-2.70, 1.84, "WHITE"), (-1.05, 1.89, "WHITE"),
+    (0.68, 1.83, "WHITE"), (1.31, 1.72, "DARK_GREY"), (1.39, 1.70, "WHITE"),
+    (2.45, 1.47, "LIGHT_GREY"), (3.11, 1.28, "DARK_GREY"), (3.25, 1.20, "STEEL"),
+    (3.22, 1.10, "DARK_GREY"), (2.42, 1.11, "DARK_GREY"),
+    (0.65, 1.35, "DARK_GREY"), (-2.62, 1.25, "DARK_GREY"),
+    (-3.26, 1.27, "STEEL"), (-3.67, 1.31, "STEEL"),
+]
 
 
-def engine(side, slot, x, y, z, size):
-    parent = group(f"{'Starboard' if side == 1 else 'Port'}_Engine_{slot}", engines_group)
-    angles = 36
-    vertices = []
-    for distance, radius in NACELLE_PROFILE:
-        for sector in range(angles):
-            angle = TAU * sector / angles
-            vertices.append((side * x + size * radius * math.sin(angle),
-                             y + distance, z + size * radius * math.cos(angle)))
-    faces = []
-    colors = []
-    for section in range(len(NACELLE_PROFILE) - 1):
-        for sector in range(angles):
-            following = (sector + 1) % angles
-            faces.append((section * angles + sector,
-                          section * angles + following,
-                          (section + 1) * angles + following,
-                          (section + 1) * angles + sector))
-            angle = min((sector + 0.5) * 360 / angles, 360 - (sector + 0.5) * 360 / angles)
-            color = "WHITE"
-            if section == 0:
-                color = "LIGHT_GREY"
-            elif section >= 6:
-                color = "DARK_GREY"
-            elif section in (2, 3) and 78 <= angle < 95:
-                color = "YELLOW"
-            elif section in (2, 3) and 95 <= angle < 113:
-                color = "BLUE"
-            colors.append(color)
-    shell = mesh_object("Nacelle", vertices, faces, colors, parent, smooth=True)
-    rim_vertices = []
-    for yy, radius in [(-3.8, 1.48), (-3.8, 1.24), (-2.84, 1.19)]:
-        for sector in range(angles):
-            angle = TAU * sector / angles
-            rim_vertices.append((side * x + radius * size * math.sin(angle),
-                                 y + yy, z + radius * size * math.cos(angle)))
-    rim_faces = []
-    for section in range(2):
-        for sector in range(angles):
-            rim_faces.append((section * angles + sector,
-                              section * angles + (sector + 1) % angles,
-                              (section + 1) * angles + (sector + 1) % angles,
-                              (section + 1) * angles + sector))
-    rim = mesh_object("IntakeLip_InnerDuct", rim_vertices, rim_faces,
-                      ["STEEL"] * angles + ["DARK_GREY"] * angles, parent, True)
-    fan_y = y - 2.83
-    fan = adopt(add_beveled_cylinder("FanBack", (side * x, fan_y + 0.08, z),
-                1.19 * size, 0.12, "BLACK", vertices=32, bevel_width=0,
-                rotation=(math.pi / 2, 0, 0)), parent)
-    blades_vertices = []
-    blades_faces = []
-    blades_colors = []
-    for blade in range(12):
-        angle = TAU * blade / 12
-        index = len(blades_vertices)
-        for radius, offset in [(0.26, -0.045), (1.11, 0.19),
-                               (1.11, 0.43), (0.26, 0.30)]:
-            blades_vertices.append((side * x + radius * size * math.sin(angle + offset),
-                                    fan_y - 0.025,
-                                    z + radius * size * math.cos(angle + offset)))
-        blades_faces.extend([tuple(index + i for i in range(4)),
-                             tuple(index + i for i in (3, 2, 1, 0))])
-        blades_colors.extend(["STEEL", "STEEL"])
-    blades = mesh_object("TurbofanBlades", blades_vertices, blades_faces,
-                         blades_colors, parent)
-    spinner = adopt(add_beveled_cylinder("FanSpinner", (side * x, fan_y - 0.20, z),
-                    0.29 * size, 0.48, "LIGHT_GREY", vertices=16, bevel_width=0.10,
-                    rotation=(math.pi / 2, 0, 0)), parent)
-    join_objects([shell, rim, fan, blades, spinner],
-                 f"Engine_{slot}_NacelleAndFan", parent, True)
-    pylon = adopt(add_beveled_box("SweptPylon", (side * x, y + 2.0, z + 2.15),
-                  (0.60, 4.1, 1.7), "WHITE", bevel_width=0.15,
-                  rotation=(math.radians(-12), 0, 0)), parent)
-    pylon.name = f"Engine_{slot}_Pylon"
+def engine(side, slot, span, z, label):
+    parent = group(f"{label}_Engine_{slot}", engines_group)
+    x = side * span
+    leading, trailing, wing_z, _ = wing_station(span)
+    y = leading - 2.60
+    sectors = 48
+    angles = [TAU * sector / sectors for sector in range(sectors)]
+    sections = [[(x + radius * math.sin(angle), y + distance, z + radius * math.cos(angle))
+                 for angle in angles] for distance, radius, _ in NACELLE_PROFILE]
+
+    def nacelle_material(section, sector):
+        angle = (sector + 0.5) * 360 / sectors
+        angle = min(angle, 360 - angle)
+        if 3 <= section <= 6 and 75 <= angle < 112.5:
+            return "YELLOW" if angle < 90 else "BLUE"
+        return NACELLE_PROFILE[section][2]
+
+    shell = section_mesh("Nacelle", sections, nacelle_material, parent, closed=True)
+    fan = add_beveled_cylinder("FanShadow", (x, y - 2.15, z), 1.29, 0.14,
+                              "DARK_SLATE", vertices=40, bevel_width=0,
+                              rotation=(math.pi / 2, 0, 0), parent=parent)
+    blade_sections = [(0.25, -0.12, 0.16, -2.42),
+                      (0.73, 0.03, 0.22, -2.56),
+                      (1.24, 0.29, 0.13, -2.71)]
+    blade_verts = []
+    blade_faces = []
+    for blade in range(24):
+        base_angle = TAU * blade / 24
+        first = len(blade_verts)
+        for radius, sweep, width, distance in blade_sections:
+            for edge in (0, 1):
+                angle = base_angle + sweep + edge * width
+                blade_verts.append((x + radius * math.sin(angle), y + distance + edge * 0.18,
+                                    z + radius * math.cos(angle)))
+        blade_faces.extend([(first + 2 * row, first + 2 * row + 1,
+                             first + 2 * row + 3, first + 2 * row + 2) for row in range(2)])
+    blades = mesh_object("FanBlades", blade_verts, blade_faces, ["STEEL"] * len(blade_faces),
+                         parent, smooth=True, recalc_normals=False)
+    add_solidify(blades, 0.027)
+    spinner = fairing("FanSpinner", [
+        (y - 3.04, x, z, 0.035, 0.035),
+        (y - 2.85, x, z, 0.14, 0.14),
+        (y - 2.63, x, z, 0.26, 0.26),
+        (y - 2.28, x, z, 0.36, 0.36),
+        (y - 2.07, x, z, 0.37, 0.37),
+    ], parent, "LIGHT_GREY")
+    core = fairing("ExhaustCore", [
+        (y + 0.8, x, z, 1.12, 1.12),
+        (y + 2.15, x, z, 0.94, 0.94),
+        (y + 3.25, x, z, 0.73, 0.73),
+        (y + 3.72, x, z, 0.56, 0.56),
+        (y + 4.15, x, z, 0.18, 0.18),
+    ], parent, "DARK_GREY")
+    join_objects([shell, fan, blades, spinner, core],
+                 f"{label}_Engine_{slot}_NacelleAndFan", parent, True)
+
+    # The top section is inside the wing. The foot follows the shoulder of the nacelle.
+    upper_end = min(leading + 4.55, trailing - 0.35)
+    sections = [[(x + side * (height * thickness - 0.12),
+                  front + fraction * (back - front), height_z)
+                 for fraction, height in AIRFOIL]
+                for height_z, front, back, thickness in [
+                    (z + 1.12, y - 1.40, y + 3.10, 0.73),
+                    (z + 1.98, y - 1.22, y + 3.26, 0.76),
+                    ((z + 1.98 + wing_z) * 0.5, leading - 0.24, upper_end - 0.46, 0.83),
+                    (wing_z + 0.12, leading + 0.20, upper_end, 0.91),
+                ]]
+    section_mesh(f"{label}_Engine_{slot}_Pylon", sections,
+                 lambda section, sector: "LIGHT_GREY" if section == 0 else "WHITE", parent)
 
 
-for side in (-1, 1):
-    for slot, (x, y, z, size) in enumerate([(10.5, -11.8, 7.72, 1.0),
-                                           (21.5, -5.7, 7.95, 0.98),
-                                           (33.0, 1.7, 8.2, 0.95)], start=1):
-        engine(side, slot, x, y, z, size)
+for side, label in [(-1, "Port"), (1, "Starboard")]:
+    for slot, (span, z) in enumerate([(10.5, 7.35), (21.5, 7.58), (33.0, 7.93)], start=1):
+        engine(side, slot, span, z, label)
 
 gear_group = group("LandingGear_Extended")
 main_gear = group("MainGear_28Wheels", gear_group)
 nose_gear = group("NoseGear_4Wheels", gear_group)
+MAIN_TIRE_RADIUS = 0.90
+NOSE_TIRE_RADIUS = 0.74
+TIRE_DEFLECTION = 0.047
+wheel_meshes = {}
 
 
-def wheel(name, x, y, z, radius, parent):
-    tire = add_torus("Tire", (x, y, z), radius * 0.76, radius * 0.24, "BLACK",
-                     major_segments=20, minor_segments=8,
-                     rotation=(0, math.pi / 2, 0))
-    hub = add_beveled_cylinder("Hub", (x, y, z), radius * 0.46, radius * 0.57,
-                               "STEEL", vertices=16, bevel_width=0.045,
-                               rotation=(0, math.pi / 2, 0))
-    center = add_beveled_cylinder("AxleCap", (x, y, z), radius * 0.19,
-                                  radius * 0.62, "DARK_GREY", vertices=12,
-                                  bevel_width=0.025, rotation=(0, math.pi / 2, 0))
-    return join_objects([tire, hub, center], name, parent, True)
+def wheel(name, x, y, radius, parent):
+    if radius in wheel_meshes:
+        obj = bpy.data.objects.new(name, wheel_meshes[radius])
+        model_collection.objects.link(obj)
+        obj.parent = parent
+    else:
+        obj = build_wheel(name, radius, parent)
+        wheel_meshes[radius] = obj.data
+    obj.location = (x, y, 0)
+
+
+def build_wheel(name, radius, parent):
+    # A continuous hub, rim, sidewall and tread cross section. The loaded tread
+    # has a flat contact patch at the apron plane, shared by both gear assemblies.
+    profile = [
+        (-0.355, 0.02, "DARK_GREY"), (-0.355, 0.22, "STEEL"),
+        (-0.315, 0.27, "DARK_GREY"), (-0.30, 0.45, "STEEL"),
+        (-0.315, 0.60, "STEEL"), (-0.28, 0.66, "BLACK"),
+        (-0.30, 0.875, "BLACK"), (-0.16, 1.00, "BLACK"),
+        (0.16, 1.00, "BLACK"), (0.30, 0.875, "BLACK"),
+        (0.28, 0.66, "STEEL"), (0.315, 0.60, "STEEL"),
+        (0.30, 0.45, "DARK_GREY"), (0.315, 0.27, "STEEL"),
+        (0.355, 0.22, "DARK_GREY"), (0.355, 0.02, "DARK_GREY"),
+    ]
+    angles = [TAU * sector / 32 for sector in range(32)]
+    height = radius - TIRE_DEFLECTION
+    sections = [[(width * radius, size * radius * math.sin(angle),
+                  max(0.0, height + size * radius * math.cos(angle)))
+                 for angle in angles] for width, size, _ in profile]
+    return section_mesh(name, sections, lambda section, sector: profile[section][-1], parent)
+
+
+def gear_link(name, start, end, radius, key, parent):
+    first, last = Vector(start), Vector(end)
+    direction = last - first
+    rotation = direction.to_track_quat("Z", "Y").to_euler()
+    obj = add_beveled_cylinder(name, (first + last) * 0.5, radius, direction.length, key,
+                               vertices=12, bevel_width=0.025, rotation=rotation, parent=parent)
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = len(polygon.vertices) == 4
 
 
 for side, label in [(-1, "Port"), (1, "Starboard")]:
+    fairing(f"{label}_MainGearSponson", [
+        (-4.7, side * 2.64, 4.91, 0.05, 0.09),
+        (-3.5, side * 2.87, 4.65, 0.49, 0.43),
+        (-1.8, side * 3.15, 4.52, 0.90, 0.84),
+        (0.4, side * 3.33, 4.45, 1.02, 1.02),
+        (8.8, side * 3.33, 4.45, 1.02, 1.02),
+        (11.0, side * 3.19, 4.60, 0.81, 0.84),
+        (12.6, side * 2.89, 4.81, 0.48, 0.50),
+        (14.0, side * 2.69, 4.94, 0.05, 0.08),
+    ], main_gear)
     for axle in range(7):
         y = -0.8 + axle * 1.70
+        name = f"{label}_Main"
+        axle_index = f"{axle + 1:02}"
+        height = MAIN_TIRE_RADIUS - TIRE_DEFLECTION
         for pair, x in enumerate((2.73, 3.65), start=1):
-            wheel(f"{label}_MainWheel_{axle + 1:02}_{pair}", side * x, y, 0.9,
-                  0.9, main_gear)
-        adopt(add_beveled_cylinder(f"{label}_MainStrut_{axle + 1:02}",
-              (side * 2.80, y, 2.5), 0.15, 3.25, "STEEL", vertices=10,
-              bevel_width=0.03), main_gear)
-        adopt(add_beveled_box(f"{label}_Axle_{axle + 1:02}",
-              (side * 3.17, y, 0.98), (1.50, 0.22, 0.25), "DARK_GREY",
-              bevel_width=0.05), main_gear)
-    adopt(add_beveled_box(f"{label}_GearBayDoor", (side * 3.19, 4.3, 3.9),
-          (0.25, 13.5, 0.80), "WHITE", bevel_width=0.18), main_gear)
+            wheel(f"{name}Wheel_{axle_index}_{pair}", side * x, y, MAIN_TIRE_RADIUS, main_gear)
+        gear_link(f"{label}_Axle_{axle_index}", (side * 2.51, y, height),
+                  (side * 3.86, y, height), 0.16, "DARK_GREY", main_gear)
+        gear_link(f"{name}Strut_{axle_index}", (side * 3.19, y, height),
+                  (side * 2.80, y + 0.05, 5.48), 0.19, "STEEL", main_gear)
+        gear_link(f"{name}Oleo_{axle_index}", (side * 3.06, y + 0.016, 2.25),
+                  (side * 2.82, y + 0.047, 5.15), 0.29, "DARK_GREY", main_gear)
+        gear_link(f"{name}Brace_{axle_index}", (side * 3.14, y, 1.44),
+                  (side * 3.61, y + 0.53, 3.64), 0.095, "STEEL", main_gear)
+    add_beveled_box(f"{label}_GearBayDoor", (side * 4.10, 4.29, 3.38),
+                    (0.16, 12.05, 0.80), "LIGHT_GREY", bevel_width=0.075,
+                    rotation=(0, side * math.radians(13), 0), parent=main_gear)
 
 for strut, x in enumerate((-0.90, 0.90), start=1):
+    height = NOSE_TIRE_RADIUS - TIRE_DEFLECTION
     for pair, wheel_x in enumerate((x - 0.36, x + 0.36), start=1):
-        wheel(f"NoseWheel_{strut}_{pair}", wheel_x, -29.0, 0.74, 0.74, nose_gear)
-    adopt(add_beveled_cylinder(f"NoseStrut_{strut}", (x, -29.0, 2.75),
-          0.16, 4.0, "STEEL", vertices=12, bevel_width=0.03), nose_gear)
-    adopt(add_beveled_box(f"NoseDoor_{strut}", (x * 1.60, -29.0, 4.15),
-          (0.20, 2.65, 1.0), "WHITE", bevel_width=0.08), nose_gear)
-
-
-# ---------------------------------------------------------------------------
-# Export and inspect
-# ---------------------------------------------------------------------------
-
-EXPORT.parent.mkdir(parents=True, exist_ok=True)
-bpy.ops.object.select_all(action="DESELECT")
-for obj in model_collection.objects:
-    obj.select_set(True)
-bpy.context.view_layer.objects.active = root
-bpy.ops.export_scene.gltf(filepath=str(EXPORT), export_format="GLB",
-                          use_selection=True, export_apply=True, export_yup=True,
-                          export_cameras=False, export_lights=False,
-                          export_extras=True, export_animations=False,
-                          export_texcoords=False, export_tangents=False,
-                          export_image_format="AUTO")
-
-triangle_count = 0
-for obj in model_collection.objects:
-    if obj.type == "MESH":
-        obj.data.calc_loop_triangles()
-        triangle_count += len(obj.data.loop_triangles)
-
-with open(EXPORT, "rb") as handle:
-    glb = handle.read()
-chunk_length = struct.unpack_from("<I", glb, 12)[0]
-document = json.loads(glb[20:20 + chunk_length])
-print("GLB_MATERIALS:", [material.get("name") for material in document.get("materials", [])])
-print("GLB_NODES:")
-for node_index, node in enumerate(document.get("nodes", [])):
-    name = node.get("name", "")
-    if "AN225" in name or "Ramp" in name or "Cargo" in name or name in (
-            "Fuselage", "Wings", "TwinTail", "SixEngines", "LandingGear_Extended"):
-        print(f"  [{node_index}] {name} children={node.get('children', [])}")
+        wheel(f"NoseWheel_{strut}_{pair}", wheel_x, -29.0, NOSE_TIRE_RADIUS, nose_gear)
+    gear_link(f"NoseAxle_{strut}", (x - 0.57, -29.0, height),
+              (x + 0.57, -29.0, height), 0.13, "DARK_GREY", nose_gear)
+    gear_link(f"NoseStrut_{strut}", (x, -29.0, height), (x, -28.66, 4.64),
+              0.15, "STEEL", nose_gear)
+    gear_link(f"NoseOleo_{strut}", (x, -28.87, 2.22), (x, -28.66, 4.64),
+              0.25, "DARK_GREY", nose_gear)
+    gear_link(f"NoseDragBrace_{strut}", (x, -28.90, 1.82), (x, -26.90, 4.25),
+              0.10, "STEEL", nose_gear)
+    add_beveled_box(f"NoseDoor_{strut}", (x * 1.60, -29.0, 3.92),
+                    (0.22, 3.12, 0.94), "LIGHT_GREY", bevel_width=0.09,
+                    rotation=(0, math.radians(-12 if x < 0 else 12), 0), parent=nose_gear)
 
 # ---------------------------------------------------------------------------
 # Preview studio (never exported)
@@ -1043,8 +1075,8 @@ floor_bsdf.inputs["Base Color"].default_value = (0.18, 0.23, 0.24, 1)
 floor_bsdf.inputs["Roughness"].default_value = 0.82
 floor_mat.node_tree.links.new(floor_bsdf.outputs["BSDF"], floor_output.inputs["Surface"])
 floor_mesh = bpy.data.meshes.new("PreviewGround")
-floor_mesh.from_pydata([(-400, -400, -0.015), (400, -400, -0.015),
-                        (400, 400, -0.015), (-400, 400, -0.015)], [], [(0, 1, 2, 3)])
+floor_mesh.from_pydata([(-400, -400, -0.002), (400, -400, -0.002),
+                        (400, 400, -0.002), (-400, 400, -0.002)], [], [(0, 1, 2, 3)])
 floor = studio_object("PreviewGround", floor_mesh, (0, 0, 0))
 floor_mesh.materials.append(floor_mat)
 
@@ -1103,49 +1135,78 @@ for screen in bpy.data.screens:
             area.spaces.active.region_3d.view_location = Vector((0, 0, 7))
             area.spaces.active.clip_end = 2000
             area.spaces.active.shading.type = "MATERIAL"
-PREVIEW.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
 
-for name, location, scale, target in [
-    ("hero", (115, -140, 76), 121, (0, 0, 7)),
-    ("side", (145, -8, 30), 101, (0, 0, 7)),
-    ("top", (0, -0.01, 180), 149, (0, 0, 7)),
-    ("tail", (-95, 155, 60), 125, (0, 4, 8)),
-    ("nose", (18, -63, 17), 22, (0, -36, 8.6)),
-]:
-    set_view(location, scale, target)
-    scene.render.filepath = str(PREVIEW / f"an225_preview_{name}.png")
-    bpy.ops.render.render(write_still=True)
+EXPORT.parent.mkdir(parents=True, exist_ok=True)
+bpy.ops.object.select_all(action="DESELECT")
+for obj in model_collection.objects:
+    obj.select_set(True)
+bpy.context.view_layer.objects.active = root
+bpy.ops.export_scene.gltf(filepath=str(EXPORT), export_format="GLB",
+                          use_selection=True, export_apply=True, export_yup=True,
+                          export_cameras=False, export_lights=False,
+                          export_extras=True, export_animations=False,
+                          export_texcoords=False, export_tangents=False,
+                          export_image_format="AUTO")
 
-# Temporary open-ramp and hold renders.
-ramp_hinge = bpy.data.objects.get("RearCargoRampHinge")
-if ramp_hinge:
-    ramp_hinge.rotation_euler.x = RAMP_OPEN
-    interior_light_data = bpy.data.lights.new("PreviewHoldLight", "AREA")
-    interior_light_data.energy = 1200
-    interior_light_data.shape = "DISK"
-    interior_light_data.size = 3.0
-    interior_light = studio_object("PreviewHoldLight", interior_light_data, (0, 10, 8.0))
-    interior_light.rotation_euler = (Vector((0, 20, 5.5)) - interior_light.location)\
-        .to_track_quat("-Z", "Y").to_euler()
+triangle_count = 0
+for obj in model_collection.objects:
+    if obj.type == "MESH":
+        obj.data.calc_loop_triangles()
+        triangle_count += len(obj.data.loop_triangles)
 
-    floor.hide_render = False
-    set_view((84, 150, 35), 55, (0, 12, 5.5))
-    scene.render.filepath = str(PREVIEW / "an225_preview_ramp_open.png")
-    bpy.ops.render.render(write_still=True)
+with open(EXPORT, "rb") as handle:
+    glb = handle.read()
+chunk_length = struct.unpack_from("<I", glb, 12)[0]
+document = json.loads(glb[20:20 + chunk_length])
+print("GLB_MATERIALS:", [material.get("name") for material in document.get("materials", [])])
+print("GLB_NODES:")
+for node_index, node in enumerate(document.get("nodes", [])):
+    name = node.get("name", "")
+    if "AN225" in name or "Ramp" in name or "Cargo" in name or name in (
+            "Fuselage", "Wings", "TwinTail", "SixEngines", "LandingGear_Extended"):
+        print(f"  [{node_index}] {name} children={node.get('children', [])}")
 
-    floor.hide_render = True
-    set_view((0, 8.0, 7.0), 18, (0, 28.0, 6.3), ortho=False, lens=18.0)
-    scene.render.filepath = str(PREVIEW / "an225_preview_hold.png")
-    bpy.ops.render.render(write_still=True)
+if "--render-previews" in sys.argv:
+    PREVIEW.mkdir(parents=True, exist_ok=True)
+    for name, location, scale, target in [
+        ("hero", (115, -140, 76), 121, (0, 0, 7)),
+        ("side", (145, -8, 30), 101, (0, 0, 7)),
+        ("top", (0, -0.01, 180), 149, (0, 0, 7)),
+        ("tail", (-95, 155, 60), 125, (0, 4, 8)),
+        ("nose", (18, -63, 17), 22, (0, -36, 8.6)),
+    ]:
+        set_view(location, scale, target)
+        scene.render.filepath = str(PREVIEW / f"an225_preview_{name}.png")
+        bpy.ops.render.render(write_still=True)
 
-    floor.hide_render = False
-    ramp_hinge.rotation_euler.x = RAMP_CLOSED
-    bpy.data.objects.remove(interior_light, do_unlink=True)
-set_view((115, -140, 76), 121)
-bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
+    # Temporary open-ramp and hold renders.
+    ramp_hinge = bpy.data.objects.get("RearCargoRampHinge")
+    if ramp_hinge:
+        ramp_hinge.rotation_euler.x = RAMP_OPEN
+        interior_light_data = bpy.data.lights.new("PreviewHoldLight", "AREA")
+        interior_light_data.energy = 1200
+        interior_light_data.shape = "DISK"
+        interior_light_data.size = 3.0
+        interior_light = studio_object("PreviewHoldLight", interior_light_data, (0, 10, 8.0))
+        interior_light.rotation_euler = (Vector((0, 20, 5.5)) - interior_light.location)\
+            .to_track_quat("-Z", "Y").to_euler()
+
+        floor.hide_render = False
+        set_view((84, 150, 35), 55, (0, 12, 5.5))
+        scene.render.filepath = str(PREVIEW / "an225_preview_ramp_open.png")
+        bpy.ops.render.render(write_still=True)
+
+        floor.hide_render = True
+        set_view((0, 8.0, 7.0), 18, (0, 28.0, 6.3), ortho=False, lens=18.0)
+        scene.render.filepath = str(PREVIEW / "an225_preview_hold.png")
+        bpy.ops.render.render(write_still=True)
+
+        floor.hide_render = False
+        ramp_hinge.rotation_euler.x = RAMP_CLOSED
+        bpy.data.objects.remove(interior_light, do_unlink=True)
+    print(f"PREVIEWS: {PREVIEW}")
 
 print(f"AN225_COMPLETE: {triangle_count} triangles, {EXPORT.stat().st_size} GLB bytes")
 print(f"SOURCE: {SOURCE}")
 print(f"EXPORT: {EXPORT}")
-print(f"PREVIEWS: {PREVIEW}")

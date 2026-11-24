@@ -1,12 +1,15 @@
 class_name SortingConveyor
 extends StaticBody3D
 
-## A single-lane belt keeps custody of a bag until its destination accepts it.
+## The conveyor can accumulate a spaced queue behind an occupied exit.
 signal bag_at_analyzer(bag: Suitcase)
 signal bag_at_exit(bag: Suitcase)
+signal entry_available
 
 @export_range(0.1, 8.0, 0.1, "suffix:m/s") var belt_speed: float = 1.3
-@export_range(1.0, 4.0, 0.1) var upgraded_multiplier: float = 2.0
+@export_range(1.0, 5.0, 0.1) var upgraded_multiplier: float = 4.0
+## Minimum distance between consecutive cases on the powered belt.
+@export_range(0.65, 1.5, 0.05, "suffix:m") var bag_spacing: float = 0.95
 
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _entry: Marker3D = %Entry
@@ -15,11 +18,27 @@ signal bag_at_exit(bag: Suitcase)
 @onready var _output: Marker3D = %Output
 @onready var _belt_animation: AnimationPlayer = %BeltAnimation
 
-var bag: Suitcase
+class Position:
+	var luggage: Suitcase
+	var distance: float
+	var scanned: bool
+	var infeed_offset: Vector3
+
+var bag: Suitcase:
+	get:
+		return _positions.front().luggage if not _positions.is_empty() else null
 var waiting_at_exit: bool
+var _positions: Array[Position] = []
+var _travel_direction: Vector3
+var _exit_distance: float
+var _analysis_distance: float
+var _powered: bool
 
 
 func _ready() -> void:
+	_travel_direction = _entry.global_position.direction_to(_exit.global_position)
+	_exit_distance = _entry.global_position.distance_to(_exit.global_position)
+	_analysis_distance = _entry.global_position.distance_to(_analysis.global_position)
 	_economy.equipment_purchased.connect(_refresh_drive)
 	_economy.equipment_availability_changed.connect(_refresh_drive)
 	_refresh_drive(&"fast_motor")
@@ -27,12 +46,17 @@ func _ready() -> void:
 
 func _refresh_drive(id: StringName = &"fast_motor") -> void:
 	if id == &"fast_motor":
-		_belt_animation.speed_scale = upgraded_multiplier if _economy.is_equipment_active(id) else 1.0
+		_powered = _economy.is_equipment_active(id)
+		_belt_animation.speed_scale = upgraded_multiplier if _powered else 1.0
 
 
 ## The physical feed surface accepts the existing interact-to-place action.
 func can_accept(candidate: RigidBody3D) -> bool:
-	return candidate is BaggageBase and not is_instance_valid(bag)
+	return candidate is BaggageBase and _entry_is_clear()
+
+
+func _entry_is_clear() -> bool:
+	return _positions.is_empty() or (_powered and _positions.back().distance >= bag_spacing)
 
 
 ## Describes the feed from the player interaction ray.
@@ -40,7 +64,7 @@ func get_placement_prompt(candidate: RigidBody3D) -> String:
 	return "E  ·  Feed the conveyor" if can_accept(candidate) else "Conveyor occupied"
 
 
-func place_item(candidate: RigidBody3D) -> bool:
+func place_item(candidate: RigidBody3D, nozzle: Marker3D = null) -> bool:
 	if not can_accept(candidate):
 		return false
 	var luggage: Suitcase = candidate as Suitcase
@@ -50,39 +74,51 @@ func place_item(candidate: RigidBody3D) -> bool:
 			candidate.queue_free()
 	if luggage == null:
 		return false
-	bag = luggage
-	bag.begin_automatic_transfer(_entry)
-	bag.global_transform = _entry.global_transform
-	_run_belt(bag)
+	var slot: Position = Position.new()
+	slot.luggage = luggage
+	if nozzle != null:
+		slot.infeed_offset = nozzle.global_position - _entry.global_position
+	luggage.begin_automatic_transfer(_entry)
+	luggage.global_transform = _entry.global_transform
+	luggage.global_position += slot.infeed_offset
+	luggage.show()
+	_positions.append(slot)
 	return true
 
 
-func _run_belt(luggage: Suitcase) -> void:
-	await _travel(luggage, _analysis)
-	if luggage != bag or not is_instance_valid(luggage):
+func _physics_process(delta: float) -> void:
+	if _positions.is_empty():
 		return
-	bag_at_analyzer.emit(luggage)
-	await _travel(luggage, _exit)
-	if luggage != bag or not is_instance_valid(luggage):
-		return
-	waiting_at_exit = true
-	bag_at_exit.emit(luggage)
-
-
-func _travel(luggage: Suitcase, destination: Marker3D) -> void:
-	var rate: float = belt_speed
-	if _economy.is_equipment_active(&"fast_motor"):
-		rate *= upgraded_multiplier
-	var distance: float = luggage.global_position.distance_to(destination.global_position)
-	var travel: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	travel.tween_property(luggage, "global_position", destination.global_position, distance / rate)
-	await travel.finished
+	var entry_was_clear: bool = _entry_is_clear()
+	var limit: float = _exit_distance
+	var travel: float = belt_speed * (upgraded_multiplier if _powered else 1.0) * delta
+	for slot: Position in _positions.duplicate():
+		if not is_instance_valid(slot.luggage) or slot.luggage.is_queued_for_deletion():
+			if slot == _positions.front():
+				waiting_at_exit = false
+			_positions.erase(slot)
+			continue
+		if slot.distance < limit:
+			slot.distance = minf(slot.distance + travel, limit)
+			var infeed: Vector3 = slot.infeed_offset * (1.0 - smoothstep(0.0, bag_spacing * 0.5, slot.distance))
+			slot.luggage.global_position = _entry.global_position + _travel_direction * slot.distance + infeed
+		limit = slot.distance - bag_spacing
+		if not slot.scanned and slot.distance >= _analysis_distance:
+			slot.scanned = true
+			bag_at_analyzer.emit(slot.luggage)
+	if not waiting_at_exit and not _positions.is_empty() and _positions.front().distance >= _exit_distance:
+		waiting_at_exit = true
+		bag_at_exit.emit(bag)
+	if not entry_was_clear and _entry_is_clear():
+		entry_available.emit()
 
 
 ## Releases the exit slot after a successful downstream handoff.
 func release() -> void:
 	waiting_at_exit = false
-	bag = null
+	_positions.pop_front()
+	if _entry_is_clear():
+		entry_available.emit()
 
 
 ## Drops the current bag into the manual collection area.

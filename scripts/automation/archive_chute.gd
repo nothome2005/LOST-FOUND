@@ -33,8 +33,7 @@ func _archive(luggage: Suitcase) -> void:
 	luggage.set_meta(&"archive_in_transit", true)
 	luggage.begin_automatic_transfer(_rollers)
 	run_cycle()
-	var slide: Tween = create_tween()
+	var slide: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	slide.tween_property(luggage, "global_transform", _rollers.global_transform, 0.22)
-	slide.tween_property(luggage, "global_position", _rollers.global_position + Vector3.DOWN * 0.82, 0.29)
 	await slide.finished
 	archive_requested.emit(luggage)

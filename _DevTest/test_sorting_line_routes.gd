@@ -16,27 +16,52 @@ func _run() -> void:
 	var directives: Node = root.get_node("Directives")
 	var line: Node = get_first_node_in_group(&"sorting_conveyor")
 	var bench: Node = get_first_node_in_group(&"workbench")
+	var lift: ArchiveLiftSystem = get_first_node_in_group(&"archive_lift") as ArchiveLiftSystem
+	var receiver: Node3D = lift.get_node_or_null("AutomaticReceiver") as Node3D
+	var crane: Node3D = lift.get_node("CraneModel") as Node3D
+	if receiver == null or receiver.visible or not crane.visible:
+		_fail("The shaft must initially use the manual crane, with its automatic receiver available as an upgrade.")
+		return
 	directives.set("balance", 6000)
 	for id: StringName in [&"fast_motor", &"flipper", &"opener", &"confiscator", &"chute"]:
 		if not directives.call("purchase_equipment", id):
 			_fail("Could not install %s." % id)
 			return
+	if not receiver.visible or crane.visible:
+		_fail("The archive upgrade did not replace the crane with the automatic receiver.")
+		return
+	var stored: Array[int] = []
+	receiver.connect(&"case_stored", func(luggage: Suitcase) -> void:
+		var local_pose: Vector3 = receiver.to_local(luggage.global_position)
+		if receiver.is_ancestor_of(luggage) and local_pose.y < 0.0 and local_pose.z > 0.0 and not luggage.opening.is_lid_open():
+			stored.append(luggage.get_instance_id()))
 	var clean: Suitcase = _make_bag(&"travel_mug")
+	var clean_id: int = clean.get_instance_id()
 	var starting_balance: int = directives.get("balance")
 	if not line.call("place_item", clean):
 		_fail("The sorting line refused a clear shipment.")
 		return
-	await create_timer(3.3).timeout
-	if is_instance_valid(clean) or directives.get("balance") != starting_balance + 24:
-		_fail("The flipper did not archive a clear bag without the scanner.")
+	var entered_receiver: bool = false
+	for frame: int in range(198):
+		await physics_frame
+		if not is_instance_valid(clean):
+			break
+		if receiver.is_ancestor_of(clean) and receiver.to_local(clean.global_position).z > -0.65:
+			entered_receiver = true
+			if directives.get("balance") != starting_balance:
+				_fail("The archive credited the bag before it traveled inside the receiver.")
+				return
+	if not entered_receiver or stored.count(clean_id) != 1 or is_instance_valid(clean) or directives.get("balance") != starting_balance + 24:
+		_fail("The clear bag must visibly enter the shaft receiver before it is archived and credited.")
 		return
 	var wanted: Suitcase = _make_bag(&"wristwatch")
+	var wanted_id: int = wanted.get_instance_id()
 	if not line.call("place_item", wanted):
 		_fail("The sorting line refused a priority shipment.")
 		return
 	await create_timer(4.1).timeout
 	var log_entries: Array = directives.get("confiscation_log")
-	if is_instance_valid(wanted) or log_entries.is_empty() or log_entries.back().get("item_id") != &"wristwatch":
+	if is_instance_valid(wanted) or stored.count(wanted_id) != 1 or log_entries.is_empty() or log_entries.back().get("item_id") != &"wristwatch":
 		print("Line: ", line.get("bag"), " · Bench: ", bench.get("item"), " · Intake log: ", log_entries)
 		if is_instance_valid(wanted):
 			print("Openness: ", wanted.opening.get_lid_progress(), " · Live contents: ", wanted.get_compartment().live_items, " · Review: ", wanted.has_meta(&"manual_review"))
@@ -73,18 +98,20 @@ func _run() -> void:
 		_fail("The bench chute accepted a bag with a dispatch still inside.")
 		return
 	var empty: Suitcase = _make_bag(&"")
+	var empty_id: int = empty.get_instance_id()
 	if not chute.call("place_item", empty):
 		_fail("The bench chute refused an empty inspected bag.")
 		return
-	await create_timer(1.1).timeout
-	if is_instance_valid(empty) or directives.get("archived_luggage") != 3:
+	await create_timer(2.6).timeout
+	if is_instance_valid(empty) or stored.count(empty_id) != 1 or directives.get("archived_luggage") != 3:
 		_fail("The chute did not record the third archive delivery.")
 		return
 	var pushed: Suitcase = _make_bag(&"")
+	var pushed_id: int = pushed.get_instance_id()
 	pushed.global_position = (chute as Node3D).global_position + Vector3.UP * 0.80
 	pushed.freeze = false
-	await create_timer(1.6).timeout
-	if is_instance_valid(pushed) or directives.get("archived_luggage") != 4:
+	await create_timer(2.9).timeout
+	if is_instance_valid(pushed) or stored.count(pushed_id) != 1 or directives.get("archived_luggage") != 4:
 		_fail("An empty bag sliding into the sensor did not reach the archive.")
 		return
 	print("PASS: clear, prohibited and anomalous shipments plus the archive chute")
