@@ -73,7 +73,7 @@ id = &"fast_motor"
 display_name = "High-Speed Conveyor Motor"
 price = 300
 category = "Sorting Line"
-description = "Doubles the sorting line speed."
+description = "Runs the belt at 5.2 m/s and feeds several bags through the sorting line at once."
 
 [sub_resource type="Resource" id="Product_9"]
 script = ExtResource("1")

@@ -33,12 +33,15 @@ signal cycle_completed
 @onready var archive_cage: AnimatableBody3D = %ArchiveCage
 @onready var luggage_detector: Area3D = %LuggageDetector
 @onready var entrance_barrier: AnimatableBody3D = get_node_or_null("%EntranceBarrier") as AnimatableBody3D
+@onready var _crane: Node3D = %CraneModel
+@onready var _receiver: ArchiveReceiver = %AutomaticReceiver
 
 # 4. State variables
 var is_active: bool = false
 var _descending_luggage: Array[RigidBody3D] = []
 var _motor_volume_db: float = -4.0
 var _motor_tween: Tween = null
+var _receiver_requested: bool = false
 
 
 func _ready() -> void:
@@ -58,11 +61,12 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if not is_active:
 		_update_player_in_cage()
+		_refresh_receiver()
 
 
 ## Starts full automatic descent, archival, and ascent cycle.
 func start_cycle() -> void:
-	if is_active or has_player_in_cage():
+	if is_active or _receiver.visible or has_player_in_cage():
 		return
 	is_active = true
 	_descending_luggage.clear()
@@ -128,17 +132,46 @@ func _archive_contents() -> void:
 	_economy.record_archived_luggage(credited, processing_credit)
 
 
-## Completes transport from an approved sorting route or the empty-bag rollers.
-func receive_automation_delivery(luggage: Suitcase) -> bool:
-	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+## Requests the receiver installation without interrupting an occupied manual lift.
+func set_automatic_intake(enabled: bool) -> void:
+	_receiver_requested = enabled
+	_refresh_receiver()
+
+
+func _refresh_receiver() -> void:
+	if is_active or _receiver.visible == _receiver_requested:
+		return
+	if _receiver_requested:
+		for body: Node3D in luggage_detector.get_overlapping_bodies():
+			if body.is_in_group(&"player") or _is_archivable(body):
+				return
+	elif _receiver.has_transfers():
+		return
+	_crane.visible = not _receiver_requested
+	archive_cage.visible = not _receiver_requested
+	archive_cage.collision_layer = 0 if _receiver_requested else 1
+	if trigger_button != null:
+		trigger_button.visible = not _receiver_requested
+		trigger_button.process_mode = Node.PROCESS_MODE_DISABLED if _receiver_requested else Node.PROCESS_MODE_INHERIT
+	_receiver.set_installed(_receiver_requested)
+
+
+## Routes approved cases through the installed receiver before issuing credit.
+func receive_automation_delivery(luggage: Suitcase, from_belt: bool = false) -> bool:
+	if not _receiver_requested or not _receiver.visible:
 		return false
+	return _receiver.enqueue(luggage, from_belt)
+
+
+func _on_case_stored(luggage: Suitcase) -> void:
+	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+		return
 	luggage.queue_free()
 	if archive_audio != null:
 		archive_audio.pitch_scale = randf_range(0.9, 1.1)
 		archive_audio.play()
 	luggage_archived.emit(1)
 	_economy.record_archived_luggage(1, processing_credit)
-	return true
 
 
 ## Checks if object is luggage/item to archive (not player).

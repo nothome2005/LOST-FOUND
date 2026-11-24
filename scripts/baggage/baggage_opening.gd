@@ -110,6 +110,15 @@ func auto_open(duration: float, has_laser: bool) -> bool:
 	return true
 
 
+## Lowers the lid as an approved shipment leaves its inspection fixture.
+func close_for_archive() -> void:
+	if _lid_progress <= 0.0:
+		return
+	set_at_workbench(false, false)
+	var closing: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	closing.tween_method(_set_lid_progress, _lid_progress, 0.0, 0.20).set_trans(Tween.TRANS_SINE)
+
+
 ## The body uses a collision shape sized for the closed case.
 func can_carry() -> bool:
 	if _grabbed or _popping_lid or _resetting_locks or _automation_running or _lid_progress > 0.0:

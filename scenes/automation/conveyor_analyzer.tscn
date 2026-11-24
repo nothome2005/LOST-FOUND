@@ -13,7 +13,7 @@ emission_energy_multiplier = 1.4
 
 [sub_resource type="Animation" id="Hold"]
 resource_name = "Hold"
-length = 0.5
+length = 0.18
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -38,6 +38,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [SubResource("HoldLens")]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ScanLight:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.045, 0.18),
+"transitions": PackedFloat32Array(1.5, 0.75, 1),
+"update": 0,
+"values": [0.16, 0.54, 0.16]
+}
 
 [sub_resource type="StandardMaterial3D" id="PassLens"]
 albedo_color = Color(0.08, 0.72, 0.18, 1)
@@ -48,7 +60,7 @@ emission_energy_multiplier = 1.4
 
 [sub_resource type="Animation" id="Pass"]
 resource_name = "Pass"
-length = 0.5
+length = 0.18
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -73,6 +85,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [null]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ScanLight:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.045, 0.18),
+"transitions": PackedFloat32Array(1.5, 0.75, 1),
+"update": 0,
+"values": [0.16, 0.54, 0.16]
+}
 
 [sub_resource type="AnimationLibrary" id="SignalLibrary"]
 _data = {
@@ -91,6 +115,14 @@ script = ExtResource("1")
 product_id = &"scanner"
 
 [node name="Model" parent="." unique_id=166411944 instance=ExtResource("2")]
+
+[node name="ScanLight" type="SpotLight3D" parent="."]
+position = Vector3(0, 1.51, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(0.56, 0.78, 1, 1)
+light_energy = 0.16
+spot_range = 0.87
+spot_angle = 38.0
 
 [node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=698364392]
 unique_name_in_owner = true

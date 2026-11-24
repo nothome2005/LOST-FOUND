@@ -63,9 +63,9 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0, 2.14)
 visible = false
 
-[node name="ArchiveDelivery" type="Marker3D" parent="." unique_id=1388661803]
+[node name="VacuumNozzle" type="Marker3D" parent="VacuumOutlet"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.43, 0.18, -4.58)
+position = Vector3(0, 0.93, -0.29)
 
 [node name="BenchTransfer" type="Marker3D" parent="." unique_id=279032588]
 unique_name_in_owner = true
@@ -112,7 +112,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.4, 0, 6.45)
 
 [node name="DispatchTimer" type="Timer" parent="." unique_id=61784961]
-wait_time = 0.35
+wait_time = 0.1
 autostart = true
 
 [node name="ShipmentTimer" type="Timer" parent="." unique_id=19115362]
@@ -213,7 +213,7 @@ position = Vector3(1.75, 0.84, -1.13)
 rotation = Vector3(0, -1.5707963, 0)
 
 [node name="WorkTimer" type="Timer" parent="BenchAutomation" unique_id=747421724]
-wait_time = 0.25
+wait_time = 0.1
 autostart = true
 
 [node name="Amenities" type="Node" parent="." unique_id=2053680157]
@@ -230,16 +230,18 @@ bus = &"Music"
 
 [connection signal="bag_at_analyzer" from="Conveyor" to="." method="_on_bag_at_analyzer"]
 [connection signal="bag_at_exit" from="Conveyor" to="." method="_on_bag_at_exit"]
+[connection signal="entry_available" from="Conveyor" to="." method="_on_belt_entry_available"]
+[connection signal="bag_ready" from="Vacuum" to="." method="_feed_vacuum"]
 [connection signal="load_requested" from="BaggageTurtle" to="." method="_on_turtle_load"]
 [connection signal="unload_requested" from="BaggageTurtle" to="." method="_on_turtle_unload"]
 [connection signal="timeout" from="DispatchTimer" to="." method="_on_dispatch_timeout"]
 [connection signal="timeout" from="ShipmentTimer" to="." method="_on_shipment_timeout"]
 [connection signal="operated" from="Opener" to="BenchAutomation" method="_run_opener"]
-[connection signal="archive_requested" from="Chute" to="." method="receive_chute_delivery"]
+[connection signal="archive_requested" from="Chute" to="." method="receive_workshop_delivery"]
 [connection signal="operated" from="TapeDeck" to="Amenities" method="_on_appliance_operated"]
 [connection signal="operated" from="CassetteSet" to="Amenities" method="_on_appliance_operated"]
 [connection signal="operated" from="CoffeeMaker" to="Amenities" method="_on_appliance_operated"]
-[connection signal="cleared" from="BenchAutomation" to="." method="_archive_cleared"]
+[connection signal="cleared" from="BenchAutomation" to="." method="receive_workshop_delivery"]
 [connection signal="review_requested" from="BenchAutomation" to="." method="_review"]
 [connection signal="automation_rejected" from="BenchAutomation" to="." method="_queue_for_review"]
 [connection signal="timeout" from="BenchAutomation/WorkTimer" to="BenchAutomation" method="_on_work_timeout"]
