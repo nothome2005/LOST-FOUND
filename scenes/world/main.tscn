@@ -306,7 +306,6 @@ process_mode = 1
 original_pile = NodePath("../Baggage")
 aircraft = NodePath("../Aircraft")
 service_door = NodePath("../Hangar/Architecture/Walls/RightFront")
-arrival_scenes = Array[PackedScene]([ExtResource("5_spinner"), ExtResource("6_duck"), ExtResource("7_trunk"), ExtResource("8_metal"), ExtResource("9_duffel")])
 
 [node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "aircraft", "shake", "rumble", "thud")]
 process_mode = 1

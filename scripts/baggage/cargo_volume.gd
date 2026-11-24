@@ -180,6 +180,23 @@ func rebuild_shell() -> void:
 	volume_rebuilt.emit(active_count, frozen_count, virtual_count)
 
 
+## Finds an accessible bag without instantiating items from the virtual layers.
+func nearest_exposed_bag(origin: Vector3) -> BaggageBase:
+	var nearest: BaggageBase
+	var closest: float = INF
+	for slot: CargoGrid.SlotData in _active_slots:
+		var bag: BaggageBase = slot.active_node as BaggageBase
+		if not is_instance_valid(bag) or bag.is_queued_for_deletion() or bag.collision_layer == 0 or not bag.can_pick_up():
+			continue
+		if bag.inspection_view != null or bag.has_meta(&"automation_handled"):
+			continue
+		var distance: float = origin.distance_squared_to(bag.global_position)
+		if distance < closest:
+			closest = distance
+			nearest = bag
+	return nearest
+
+
 ## Evacuates a slot from the shell into a free player-held or falling object.
 func excavate_slot(coord: Vector3i) -> void:
 	if not is_valid_coord(coord):
@@ -189,6 +206,9 @@ func excavate_slot(coord: Vector3i) -> void:
 		return
 
 	var bag: RigidBody3D = slot.active_node
+	# Manual pickup replaces the proxy before its deferred excavation runs.
+	if not is_instance_valid(bag) or bag.is_queued_for_deletion():
+		bag = null
 	slot.state = CargoGrid.SlotState.EXCAVATED
 	slot.active_node = null
 	_active_slots.erase(slot)

@@ -17,7 +17,6 @@ signal bag_at_exit(bag: Suitcase)
 
 var bag: Suitcase
 var waiting_at_exit: bool
-var _entry_reserved: bool
 
 
 func _ready() -> void:
@@ -33,19 +32,7 @@ func _refresh_drive(id: StringName = &"fast_motor") -> void:
 
 ## The physical feed surface accepts the existing interact-to-place action.
 func can_accept(candidate: RigidBody3D) -> bool:
-	return candidate is BaggageBase and not _entry_reserved and not is_instance_valid(bag)
-
-
-## Prevents other feeders from occupying the belt during a vacuum delivery.
-func reserve_entry() -> bool:
-	if _entry_reserved or is_instance_valid(bag):
-		return false
-	_entry_reserved = true
-	return true
-
-
-func cancel_entry_reservation() -> void:
-	_entry_reserved = false
+	return candidate is BaggageBase and not is_instance_valid(bag)
 
 
 ## Describes the feed from the player interaction ray.

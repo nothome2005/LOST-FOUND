@@ -107,7 +107,7 @@ pixel_size = 0.003
 font_size = 28
 text = "MANUAL REVIEW"
 
-[node name="ApronArrivals" type="Node3D" parent="." unique_id=259648059]
+[node name="TurtlePickup" type="Marker3D" parent="." unique_id=259648059]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.4, 0, 6.45)
 
@@ -128,7 +128,7 @@ bus = &"SFX"
 
 [node name="Vacuum" parent="." unique_id=202926479 instance=ExtResource("Vacuum")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0.02, 6.82)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.3, 0.02, 4.55)
 
 [node name="Analyzer" parent="." unique_id=1280488118 instance=ExtResource("Analyzer")]
 unique_name_in_owner = true

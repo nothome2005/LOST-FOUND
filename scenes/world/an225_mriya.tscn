@@ -98,6 +98,7 @@ _data = {
 
 [node name="An225Mriya" type="Node3D" unique_id=1135730769 groups=["aircraft"]]
 script = ExtResource("2_script")
+shipment_scenes = Array[PackedScene]([ExtResource("5_spinner"), ExtResource("6_duck"), ExtResource("7_trunk"), ExtResource("8_metal"), ExtResource("9_duffel")])
 
 [node name="Model" parent="." unique_id=1124888642 instance=ExtResource("1_model")]
 
@@ -155,6 +156,18 @@ shape = SubResource("Box_ramp_rail")
 [node name="StarboardRail" type="CollisionShape3D" parent="RampCollision" unique_id=1392127461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0.55, -5.785)
 shape = SubResource("Box_ramp_rail")
+
+[node name="RampFoot" type="Marker3D" parent="RampCollision"]
+unique_name_in_owner = true
+position = Vector3(0, 0.8, -12.25)
+
+[node name="CargoExit" type="Marker3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 5.57, -25)
+
+[node name="ShipmentRow" type="Marker3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 5.02, -12)
 
 [node name="CargoHoldBags" type="Node3D" parent="." unique_id=828044293]
 unique_name_in_owner = true
