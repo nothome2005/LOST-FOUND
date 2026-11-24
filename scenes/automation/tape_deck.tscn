@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bfcsksugb3v4d"]
+
+[ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://ckeiwk3x73th1" path="res://assets/3d/automation/tape_deck/tape_deck.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="BodyShape"]
+size = Vector3(0.54, 0.19, 0.31)
+
+[node name="TapeDeck" type="StaticBody3D" unique_id=1342747564 groups=["door", "door_leaf"]]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+product_id = &"tape_player"
+prompt_action = "E  ·  Play / Stop cassette"
+
+[node name="Model" parent="." unique_id=331531567 instance=ExtResource("2")]
+
+[node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=693290052]
+unique_name_in_owner = true
+
+[node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=327348973]
+unique_name_in_owner = true
+volume_db = -6.0
+max_distance = 14.0
+bus = &"SFX"
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1532516483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BodyShape")

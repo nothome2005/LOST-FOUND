@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c2bp5ctlam84t"]
+
+[ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cumuvalsjm0g5" path="res://assets/3d/automation/ground_vacuum/ground_vacuum.glb" id="2"]
+[ext_resource type="AudioStream" uid="uid://kbuu5tgbsbbm" path="res://assets/audio/automation/vacuum_intake.wav" id="3"]
+
+[sub_resource type="ParticleProcessMaterial" id="DustMotion"]
+emission_shape = 1
+emission_sphere_radius = 0.42
+direction = Vector3(0, -1, 0)
+spread = 23.0
+initial_velocity_min = 0.9
+initial_velocity_max = 2.6
+gravity = Vector3(0, -1.32, 0)
+scale_min = 0.45
+scale_max = 1.15
+
+[sub_resource type="StandardMaterial3D" id="DustTint"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.62, 0.59, 0.49, 0.34)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="DustSpeck"]
+material = SubResource("DustTint")
+size = Vector2(0.021, 0.021)
+
+[sub_resource type="BoxShape3D" id="BodyShape"]
+size = Vector3(1.48, 0.62, 1.4)
+
+[sub_resource type="BoxShape3D" id="IntakeShape"]
+size = Vector3(3.6, 1.7, 3.4)
+
+[node name="Vacuum" type="StaticBody3D" unique_id=54075194 node_paths=PackedStringArray("active_effect")]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+product_id = &"vacuum"
+active_effect = NodePath("Airflow")
+
+[node name="Model" parent="." unique_id=1218580600 instance=ExtResource("2")]
+
+[node name="Airflow" type="GPUParticles3D" parent="." unique_id=1501712785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+emitting = false
+amount = 68
+lifetime = 0.44
+one_shot = true
+explosiveness = 0.8
+local_coords = true
+process_material = SubResource("DustMotion")
+draw_pass_1 = SubResource("DustSpeck")
+
+[node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=1790547887]
+unique_name_in_owner = true
+
+[node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=521143023]
+unique_name_in_owner = true
+stream = ExtResource("3")
+volume_db = -6.0
+max_distance = 32.0
+bus = &"SFX"
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1305067194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("BodyShape")
+
+[node name="Intake" type="Area3D" parent="." unique_id=1860518820]
+collision_layer = 0
+collision_mask = 34
+monitorable = false
+
+[node name="CollisionShape" type="CollisionShape3D" parent="Intake" unique_id=1733227589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("IntakeShape")

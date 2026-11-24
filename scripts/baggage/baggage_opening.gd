@@ -35,6 +35,7 @@ const GRIP_END_TOLERANCE: float = 0.003
 @export var handle_tag: MeshInstance3D
 
 var _at_workbench: bool = false
+var _player_operated: bool = true
 var _unlocked: bool = false
 var _grabbed: bool = false
 var _popping_lid: bool = false
@@ -44,6 +45,7 @@ var _open_audio_played: bool = false
 var _lid_progress: float = 0.0
 var _clip_length: float = 0.0
 var _grip_arc: PackedVector3Array
+var _automation_running: bool = false
 
 
 func _ready() -> void:
@@ -63,14 +65,54 @@ func set_tag(index: int, mount: int) -> void:
 
 
 ## Restricts lock and lid interaction to the workbench.
-func set_at_workbench(value: bool) -> void:
+func set_at_workbench(value: bool, allow_player: bool = true) -> void:
 	_at_workbench = value
+	_player_operated = allow_player
 	_update_targets()
+
+
+## Adds a shipment-specific mechanism to the lid's existing interlock.
+func register_attachment(lock: BaggageLock) -> void:
+	locks.append(lock)
+	lock.released.connect(_on_lock_released)
+	_update_targets()
+
+
+## Checks whether the press can run without interfering with manual inspection.
+func can_auto_open(has_laser: bool) -> bool:
+	if not _at_workbench or _grabbed or _popping_lid or _resetting_locks or _automation_running:
+		return false
+	return has_laser or not needs_laser()
+
+
+## Exposes hardware requirements before either station accepts the bag.
+func needs_laser() -> bool:
+	for lock: BaggageLock in locks:
+		if not lock.is_released() and not lock.dials.is_empty():
+			return true
+	return false
+
+
+## Releases compatible hardware and runs the authored lid clip in one cycle.
+func auto_open(duration: float, has_laser: bool) -> bool:
+	if not can_auto_open(has_laser):
+		return false
+	_automation_running = true
+	for lock: BaggageLock in locks:
+		lock.force_release()
+	_unlocked = true
+	_update_targets()
+	var cycle: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	cycle.tween_method(_set_lid_progress, _lid_progress, 1.0, duration)
+	await cycle.finished
+	_automation_running = false
+	_update_targets()
+	return true
 
 
 ## The body uses a collision shape sized for the closed case.
 func can_carry() -> bool:
-	if _grabbed or _popping_lid or _resetting_locks or _lid_progress > 0.0:
+	if _grabbed or _popping_lid or _resetting_locks or _automation_running or _lid_progress > 0.0:
 		return false
 	for lock: BaggageLock in locks:
 		if lock.is_releasing():
@@ -93,7 +135,7 @@ func get_prompt() -> String:
 
 ## Returns whether the aimed lid grip is currently available.
 func can_grab_lid(target: Area3D) -> bool:
-	return target == lid_grip and _at_workbench and _unlocked and not _popping_lid and not _resetting_locks
+	return target == lid_grip and _player_operated and _at_workbench and _unlocked and not _popping_lid and not _resetting_locks and not _automation_running
 
 
 ## Describes the action available at the lid edge.
@@ -180,7 +222,7 @@ func end_lid_drag() -> void:
 
 
 func _on_lock_released() -> void:
-	if not _at_workbench:
+	if not _at_workbench or _automation_running or _popping_lid or _unlocked:
 		return
 	for lock: BaggageLock in locks:
 		if not lock.is_released():
@@ -223,5 +265,5 @@ func get_lid_progress() -> float:
 
 func _update_targets() -> void:
 	for lock: BaggageLock in locks:
-		lock.set_available(_at_workbench and not _unlocked and not _resetting_locks)
+		lock.set_available(_player_operated and _at_workbench and not _unlocked and not _resetting_locks and not _automation_running)
 	lid_grip.set_deferred("collision_layer", interaction_layer if can_grab_lid(lid_grip) else 0)

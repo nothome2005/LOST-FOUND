@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c7vgkq1vxq6ut"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_cast_iron_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_cast_iron_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_cast_iron_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://optascm1ah7v" path="res://assets/textures/world/archive_crane_cast_iron_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://jxou5y71gqfa" path="res://assets/textures/world/archive_crane_cast_iron_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://ivrh3h1j5x2r" path="res://assets/textures/world/archive_crane_cast_iron_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Crane Graphite Cast Iron"

@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bpij5te6bm74g"]
 
 [resource]
 resource_name = "Baggage Tag Strap"
 cull_mode = 2
-albedo_color = Color(0.18, 0.18, 0.20, 1)
-roughness = 0.75
+albedo_color = Color(0.18, 0.18, 0.2, 1)
 metallic_specular = 0.2
+roughness = 0.75

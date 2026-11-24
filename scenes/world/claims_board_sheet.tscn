@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2m3s4j5k6l7m"]
 
-[ext_resource type="Script" path="res://scenes/world/claims_board_sheet.gd" id="1_sheet"]
+[ext_resource type="Script" uid="uid://xvcbual0oqm0" path="res://scenes/world/claims_board_sheet.gd" id="1_sheet"]
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="2_font"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_font_bold"]
 
@@ -48,22 +48,21 @@ font = ExtResource("3_font_bold")
 font_size = 28
 font_color = Color(0.85, 0.15, 0.12, 1)
 
-[node name="ClaimsBoardSheet" type="Node3D"]
+[node name="ClaimsBoardSheet" type="Node3D" unique_id=616419837]
 script = ExtResource("1_sheet")
 
-[node name="DisplayMesh" type="MeshInstance3D" parent="."]
+[node name="DisplayMesh" type="MeshInstance3D" parent="." unique_id=1285920390]
 unique_name_in_owner = true
 mesh = SubResource("QuadMesh_sheet")
 surface_material_override/0 = SubResource("StandardMaterial3D_sheet")
 
-[node name="SubViewport" type="SubViewport" parent="."]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1731161966]
 unique_name_in_owner = true
-disable_3d = false
 gui_disable_input = true
 size = Vector2i(512, 640)
 render_target_update_mode = 4
 
-[node name="Background" type="ColorRect" parent="SubViewport"]
+[node name="Background" type="ColorRect" parent="SubViewport" unique_id=66678080]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -71,7 +70,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.965, 0.937, 0.89, 1)
 
-[node name="FrameBorder" type="Panel" parent="SubViewport"]
+[node name="FrameBorder" type="Panel" parent="SubViewport" unique_id=828942142]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -83,7 +82,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_border")
 
-[node name="ContentMargin" type="MarginContainer" parent="SubViewport"]
+[node name="ContentMargin" type="MarginContainer" parent="SubViewport" unique_id=1285953607]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -94,73 +93,73 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="SubViewport/ContentMargin"]
+[node name="VBox" type="VBoxContainer" parent="SubViewport/ContentMargin" unique_id=2002417140]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="AgencyHeader" type="Label" parent="SubViewport/ContentMargin/VBox"]
+[node name="AgencyHeader" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=1929777311]
 layout_mode = 2
 text = "SECURITY SERVICE"
 label_settings = SubResource("LabelSettings_hdr")
 horizontal_alignment = 1
 
-[node name="DocType" type="Label" parent="SubViewport/ContentMargin/VBox"]
+[node name="DocType" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=1288053843]
 layout_mode = 2
 text = "CONFISCATION NOTICE"
 label_settings = SubResource("LabelSettings_sub")
 horizontal_alignment = 1
 
-[node name="SepTop" type="HSeparator" parent="SubViewport/ContentMargin/VBox"]
+[node name="SepTop" type="HSeparator" parent="SubViewport/ContentMargin/VBox" unique_id=389590044]
 layout_mode = 2
 
-[node name="PreviewContainer" type="SubViewportContainer" parent="SubViewport/ContentMargin/VBox"]
+[node name="PreviewContainer" type="SubViewportContainer" parent="SubViewport/ContentMargin/VBox" unique_id=711523361]
 custom_minimum_size = Vector2(0, 260)
 layout_mode = 2
 stretch = true
 
-[node name="PreviewViewport" type="SubViewport" parent="SubViewport/ContentMargin/VBox/PreviewContainer"]
+[node name="PreviewViewport" type="SubViewport" parent="SubViewport/ContentMargin/VBox/PreviewContainer" unique_id=2107495221]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(456, 260)
 render_target_update_mode = 4
 
-[node name="PreviewCamera" type="Camera3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport"]
+[node name="PreviewCamera" type="Camera3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport" unique_id=1347279587]
 transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0.12, 0.42)
 fov = 34.0
 
-[node name="PreviewSun" type="DirectionalLight3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport"]
+[node name="PreviewSun" type="DirectionalLight3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport" unique_id=560312060]
 transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 0, 0)
 light_energy = 1.8
 
-[node name="ItemPreviewRoot" type="Node3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport"]
+[node name="ItemPreviewRoot" type="Node3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport" unique_id=364132500]
 unique_name_in_owner = true
 
-[node name="SepMid" type="HSeparator" parent="SubViewport/ContentMargin/VBox"]
+[node name="SepMid" type="HSeparator" parent="SubViewport/ContentMargin/VBox" unique_id=422023921]
 layout_mode = 2
 
-[node name="ItemNameLabel" type="Label" parent="SubViewport/ContentMargin/VBox"]
+[node name="ItemNameLabel" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=1181917716]
 unique_name_in_owner = true
 layout_mode = 2
 text = "WRISTWATCH"
 label_settings = SubResource("LabelSettings_name")
 horizontal_alignment = 1
 
-[node name="ProgressLabel" type="Label" parent="SubViewport/ContentMargin/VBox"]
+[node name="ProgressLabel" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=622966604]
 unique_name_in_owner = true
 layout_mode = 2
 text = "CONFISCATED: 0 / 1"
 label_settings = SubResource("LabelSettings_stat")
 horizontal_alignment = 1
 
-[node name="RewardLabel" type="Label" parent="SubViewport/ContentMargin/VBox"]
+[node name="RewardLabel" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=905384790]
 unique_name_in_owner = true
 layout_mode = 2
 text = "+60 CR PER PIECE"
 label_settings = SubResource("LabelSettings_reward")
 horizontal_alignment = 1
 
-[node name="StampLabel" type="Label" parent="SubViewport/ContentMargin/VBox"]
+[node name="StampLabel" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=1063188143]
 unique_name_in_owner = true
 layout_mode = 2
 text = "« WANTED »"

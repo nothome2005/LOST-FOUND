@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="ArrivalDirectivesData" format=3 uid="uid://dqa4xfuaiapwx"]
+
+[ext_resource type="Script" uid="uid://ccw6f7kwbfhxp" path="res://scripts/resources/arrival_directives_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://bccaox7hj0wld" path="res://scripts/resources/contraband_directive_data.gd" id="2"]
+[ext_resource type="Script" uid="uid://36i55gojtw0o" path="res://scripts/resources/contraband_entry.gd" id="3"]
+
+[sub_resource type="Resource" id="Entry00"]
+script = ExtResource("3")
+item_id = &"travel_camera"
+display_name = "Travel Camera"
+target_count = 2
+reward_per_unit = 65
+
+[sub_resource type="Resource" id="Directive0"]
+script = ExtResource("2")
+subject = "Notice: Unlogged Cameras"
+memo_text = "Check incoming cabin baggage for unlogged photographic equipment. Log each camera in the secured intake."
+entries = Array[ExtResource("3")]([SubResource("Entry00")])
+completion_bonus = 90
+
+[sub_resource type="Resource" id="Entry10"]
+script = ExtResource("3")
+item_id = &"alarm_clock"
+display_name = "Alarm Clock"
+reward_per_unit = 55
+
+[sub_resource type="Resource" id="Entry11"]
+script = ExtResource("3")
+item_id = &"headphones"
+display_name = "Headphones"
+reward_per_unit = 70
+
+[sub_resource type="Resource" id="Directive1"]
+script = ExtResource("2")
+subject = "Notice: Unlisted Electrical Devices"
+memo_text = "Quarantine portable electrical equipment flagged by receiving. Return the devices to the secured intake."
+entries = Array[ExtResource("3")]([SubResource("Entry10"), SubResource("Entry11")])
+completion_bonus = 90
+
+[sub_resource type="Resource" id="Entry20"]
+script = ExtResource("3")
+item_id = &"toiletry_pouch"
+display_name = "Toiletry Pouch"
+reward_per_unit = 55
+
+[sub_resource type="Resource" id="Entry21"]
+script = ExtResource("3")
+item_id = &"water_bottle"
+display_name = "Water Bottle"
+target_count = 2
+reward_per_unit = 45
+
+[sub_resource type="Resource" id="Directive2"]
+script = ExtResource("2")
+subject = "Notice: Unlisted Containers"
+memo_text = "Examine personal-effects cases and log the listed containers in the secured intake."
+entries = Array[ExtResource("3")]([SubResource("Entry20"), SubResource("Entry21")])
+completion_bonus = 90
+
+[resource]
+script = ExtResource("1")
+templates = Array[ExtResource("2")]([SubResource("Directive0"), SubResource("Directive1"), SubResource("Directive2")])

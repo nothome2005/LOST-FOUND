@@ -304,15 +304,17 @@ func _verify_main_scene() -> void:
 	print("\n--- [Step 10] Verifying the F5 startup scene: %s ---" % main_path)
 	var startup: PackedScene = load(main_path) as PackedScene
 	_check(startup != null, "The configured startup scene loads")
-	if startup == null:
+	var gameplay: PackedScene = load("res://scenes/world/main.tscn") as PackedScene
+	_check(gameplay != null, "The shift scene loads")
+	if startup == null or gameplay == null:
 		return
-	var main: Node3D = startup.instantiate() as Node3D
+	var main: Node3D = gameplay.instantiate() as Node3D
 	add_child(main)
 	var hangar: Node3D = main.get_node("Hangar") as Node3D
 	var player: CharacterBody3D = main.get_node("%Player") as CharacterBody3D
 	var lift: ArchiveLiftSystem = hangar.get_node("Equipment/ArchiveLiftSystem") as ArchiveLiftSystem
 	var button: RedButton = hangar.get_node("Equipment/RedButton") as RedButton
-	_check(lift.trigger_button == button, "The button is wired in the startup scene")
+	_check(lift.trigger_button == button, "The button is wired in the shift scene")
 	var camera: Camera3D = player.get_node("%Camera3D") as Camera3D
 	var interaction: RayCast3D = player.get_node("%Interaction") as RayCast3D
 	if DisplayServer.get_name() != "headless":

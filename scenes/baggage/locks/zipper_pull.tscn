@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://88jjgqvb3hq8" path="res://assets/3d/locks/zipper_pull/zipper_pull.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
-[ext_resource type="AudioStream" path="res://resources/audio/zipper_slides.tres" id="3_slide"]
+[ext_resource type="AudioStream" uid="uid://dux1m0tjrec67" path="res://resources/audio/zipper_slides.tres" id="3_slide"]
 [ext_resource type="Script" uid="uid://fq21mec8hfel" path="res://scripts/baggage/zipper_slide_audio.gd" id="4_slide_audio"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]

@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b6u7qkj3rce3j"]
 
-[ext_resource type="Script" path="res://_DevTest/test_archive_lift.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://bcj0v4ney3c2m" path="res://_DevTest/test_archive_lift.gd" id="1_test"]
 [ext_resource type="PackedScene" uid="uid://cx6g0f3q2y8kp" path="res://scenes/world/archive_lift_system.tscn" id="2_lift"]
 [ext_resource type="PackedScene" uid="uid://cih8g2t8k7w3a" path="res://scenes/world/red_button.tscn" id="3_button"]
 
@@ -40,84 +40,79 @@ roughness = 0.7
 material = SubResource("StandardMaterial3D_wall")
 size = Vector3(0.2, 3, 1.6)
 
-[node name="TestArchiveLift" type="Node3D" node_paths=PackedStringArray("lift_system", "red_button", "test_camera")]
+[node name="TestArchiveLift" type="Node3D" unique_id=514290975 node_paths=PackedStringArray("lift_system", "red_button", "test_camera")]
 script = ExtResource("1_test")
 lift_system = NodePath("ArchiveLiftSystem")
 red_button = NodePath("RedButton")
 test_camera = NodePath("Camera3D")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=156793640]
 environment = SubResource("Environment_test")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1181138620]
 transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 4, 6, 4)
 light_color = Color(1, 0.95, 0.88, 1)
 light_energy = 1.6
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1712379010]
 transform = Transform3D(0.766044, -0.321394, 0.55667, 0, 0.866025, 0.5, -0.642788, -0.383022, 0.663414, -3.2, 3.4, 3.6)
 fov = 62.0
 
-[node name="Environment" type="Node3D" parent="."]
+[node name="Environment" type="Node3D" parent="." unique_id=926272546]
 
-[node name="FloorWest" type="StaticBody3D" parent="Environment"]
+[node name="FloorWest" type="StaticBody3D" parent="Environment" unique_id=733174750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.71, -0.05, 0)
-collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorWest"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorWest" unique_id=777490454]
 shape = SubResource("BoxShape3D_floor_side")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorWest"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorWest" unique_id=1394923376]
 mesh = SubResource("BoxMesh_floor_side")
 
-[node name="FloorEast" type="StaticBody3D" parent="Environment"]
+[node name="FloorEast" type="StaticBody3D" parent="Environment" unique_id=1899310081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.71, -0.05, 0)
-collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorEast"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorEast" unique_id=2000146978]
 shape = SubResource("BoxShape3D_floor_side")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorEast"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorEast" unique_id=680721960]
 mesh = SubResource("BoxMesh_floor_side")
 
-[node name="FloorNorth" type="StaticBody3D" parent="Environment"]
+[node name="FloorNorth" type="StaticBody3D" parent="Environment" unique_id=1462282691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -3.02)
-collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorNorth"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorNorth" unique_id=1000891138]
 shape = SubResource("BoxShape3D_floor_end")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorNorth"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorNorth" unique_id=76898395]
 mesh = SubResource("BoxMesh_floor_end")
 
-[node name="FloorSouth" type="StaticBody3D" parent="Environment"]
+[node name="FloorSouth" type="StaticBody3D" parent="Environment" unique_id=2048562233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 2.49)
-collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorSouth"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/FloorSouth" unique_id=291880046]
 shape = SubResource("BoxShape3D_floor_end")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorSouth"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/FloorSouth" unique_id=1591115036]
 mesh = SubResource("BoxMesh_floor_end")
 
-[node name="ButtonMountWall" type="StaticBody3D" parent="Environment"]
+[node name="ButtonMountWall" type="StaticBody3D" parent="Environment" unique_id=1772113533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.4, 0)
-collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/ButtonMountWall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/ButtonMountWall" unique_id=1822435843]
 shape = SubResource("BoxShape3D_wall")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/ButtonMountWall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/ButtonMountWall" unique_id=1949263655]
 mesh = SubResource("BoxMesh_wall")
 
-[node name="ArchiveLiftSystem" parent="." node_paths=PackedStringArray("trigger_button") instance=ExtResource("2_lift")]
+[node name="ArchiveLiftSystem" parent="." unique_id=599616975 node_paths=PackedStringArray("trigger_button") instance=ExtResource("2_lift")]
 trigger_button = NodePath("../RedButton")
 
-[node name="RedButton" parent="." instance=ExtResource("3_button")]
+[node name="RedButton" parent="." unique_id=728575498 instance=ExtResource("3_button")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.08, 1.35, 0)

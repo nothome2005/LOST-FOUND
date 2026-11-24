@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dvo72njui38lg"]
 
 [ext_resource type="Script" uid="uid://bspuvuo7j6js4" path="res://scenes/items/pile_bag.gd" id="1_script"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/pile/leather_trunk_pile.res" id="2_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://c65p2t3sthmxp" path="res://resources/meshes/pile/leather_trunk_pile.res" id="2_mesh"]
 [ext_resource type="PackedScene" uid="uid://cunxbv38lkgpt" path="res://scenes/items/leather_trunk.tscn" id="3_live"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="7_hits"]
+[ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="5_drops"]
+[ext_resource type="AudioStream" uid="uid://btgxnra4lv6ly" path="res://resources/audio/bag_hits.tres" id="7_hits"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
@@ -17,16 +17,16 @@ mass = 6.0
 linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")
-display_name = "Leather Travel Trunk"
 live_scene = ExtResource("3_live")
 material_category = 1
+display_name = "Leather Travel Trunk"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1157542564]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.025)
 shape = SubResource("Box_case")
 
-[node name="CarryPivot" type="Marker3D" parent="."]
+[node name="CarryPivot" type="Marker3D" parent="." unique_id=92297903]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.025)
 
@@ -34,15 +34,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.025)
 unique_name_in_owner = true
 mesh = ExtResource("2_mesh")
 
-[node name="TagMountLid" type="Marker3D" parent="."]
+[node name="TagMountLid" type="Marker3D" parent="." unique_id=436735519]
 unique_name_in_owner = true
 transform = Transform3D(0.678776, 0, 0.040776, 0, 0.68, 0, -0.040776, 0, 0.678776, -0.105, 0.283, -0.14)
 
-[node name="TagMountHandle" type="Marker3D" parent="."]
+[node name="TagMountHandle" type="Marker3D" parent="." unique_id=533593196]
 unique_name_in_owner = true
 transform = Transform3D(-0.6, 0, 0, 0, 0.09, -0.593212, 0, -0.593212, -0.09, -0.045, 0.164568, -0.276)
 
-[node name="BaggageTag" type="MeshInstance3D" parent="."]
+[node name="BaggageTag" type="MeshInstance3D" parent="." unique_id=98083431]
 unique_name_in_owner = true
 transform = Transform3D(0.678776, 0, 0.040776, 0, 0.68, 0, -0.040776, 0, 0.678776, -0.105, 0.283, -0.14)
 mesh = ExtResource("8_tag_mesh")
@@ -64,7 +64,7 @@ unit_size = 1.5
 max_distance = 16.0
 bus = &"SFX"
 
-[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="." unique_id=1063041167]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, 0)
 stream = ExtResource("7_hits")

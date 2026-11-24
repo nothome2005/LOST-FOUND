@@ -19,6 +19,10 @@ func _run() -> void:
 	if not _check(play != null and play.is_visible_in_tree() and play.get_viewport() == get_viewport(),
 			"Play is directly interactive over the vortex in the main viewport."):
 		return
+	var music: AudioStreamPlayer = menu.get_node_or_null("%MusicPlayer") as AudioStreamPlayer
+	if not _check(music != null and music.stream != null and music.bus == &"Music" and music.autoplay and music.stream.loop,
+			"MusicPlayer is attached to %MusicPlayer with looping stream on the Music bus."):
+		return
 	if not _check(_has_centered_flat_buttons(menu), "Menu buttons use flat theme styles with centered text."):
 		return
 	var style: MeshInstance3D = menu.get_node_or_null("%WarehouseStyle") as MeshInstance3D

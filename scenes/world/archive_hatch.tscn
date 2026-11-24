@@ -1,15 +1,9 @@
-[gd_scene format=3 uid="uid://b5t8j3u1d8k9m"]
+[gd_scene format=3 uid="uid://b5t8j3u1d8lam"]
 
 [ext_resource type="Script" uid="uid://dk6l12eb2cvr2" path="res://scenes/world/archive_hatch.gd" id="1_script"]
 [ext_resource type="AudioStream" uid="uid://b7b0hnifkkm2p" path="res://assets/audio/hatch_slide.wav" id="2_slide"]
 [ext_resource type="AudioStream" uid="uid://by4txamwrvc52" path="res://resources/audio/door_closes.tres" id="3_latch"]
 [ext_resource type="PackedScene" uid="uid://bjh30h2nl1043" path="res://assets/3d/archive/archive_hatch/archive_hatch.glb" id="4_model"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_door_leaf_l"]
-size = Vector3(1.27, 0.08, 2.542)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_door_leaf_r"]
-size = Vector3(1.27, 0.08, 2.542)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_frame_rim_fb"]
 size = Vector3(2.92, 0.08, 0.2728)
@@ -26,57 +20,11 @@ size = Vector3(0.1, 8.8, 2.7776)
 [sub_resource type="BoxShape3D" id="BoxShape3D_pit_floor"]
 size = Vector3(2.68, 0.2, 2.7776)
 
-[sub_resource type="Animation" id="Animation_open"]
-resource_name = "open"
-length = 2.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Model/ArchiveHatch/DoorLeft:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = false
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16, 2.25),
-"transitions": PackedFloat32Array(1, -2.15, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(-1.3, -0.035, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DoorLeftCollision:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = false
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.16, 2.25),
-"transitions": PackedFloat32Array(1, -2.15, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(-1.3, -0.035, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Model/ArchiveHatch/DoorRight:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = false
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.16, 2.25),
-"transitions": PackedFloat32Array(1, -2.15, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(1.3, -0.035, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("DoorRightCollision:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = false
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.16, 2.25),
-"transitions": PackedFloat32Array(1, -2.15, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(1.3, -0.035, 0)]
-}
+[sub_resource type="BoxShape3D" id="BoxShape3D_door_leaf_l"]
+size = Vector3(1.27, 0.08, 2.542)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door_leaf_r"]
+size = Vector3(1.27, 0.08, 2.542)
 
 [sub_resource type="Animation" id="Animation_close"]
 resource_name = "close"
@@ -130,83 +78,129 @@ tracks/3/keys = {
 "values": [Vector3(1.3, -0.035, 0), Vector3(0, -0.035, 0), Vector3(0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_open"]
+resource_name = "open"
+length = 2.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/ArchiveHatch/DoorLeft:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16, 2.25),
+"transitions": PackedFloat32Array(1, -2.15, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(-1.3, -0.035, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorLeftCollision:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16, 2.25),
+"transitions": PackedFloat32Array(1, -2.15, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(-1.3, -0.035, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/ArchiveHatch/DoorRight:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16, 2.25),
+"transitions": PackedFloat32Array(1, -2.15, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(1.3, -0.035, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DoorRightCollision:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16, 2.25),
+"transitions": PackedFloat32Array(1, -2.15, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.035, 0), Vector3(1.3, -0.035, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hatch"]
 _data = {
 &"close": SubResource("Animation_close"),
 &"open": SubResource("Animation_open")
 }
 
-[node name="ArchiveHatch" type="Node3D" node_paths=PackedStringArray("slide_audio", "latch_audio")]
+[node name="ArchiveHatch" type="Node3D" unique_id=245767609 node_paths=PackedStringArray("slide_audio", "latch_audio")]
 script = ExtResource("1_script")
 slide_audio = NodePath("SlideAudio")
 latch_audio = NodePath("LatchAudio")
 
-[node name="Model" parent="." instance=ExtResource("4_model")]
+[node name="Model" parent="." unique_id=1935271175 instance=ExtResource("4_model")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.24, 0, 0, -0.245)
 
-[node name="FrameCollision" type="StaticBody3D" parent="."]
-collision_layer = 1
+[node name="FrameCollision" type="StaticBody3D" parent="." unique_id=1875684067]
 collision_mask = 0
 
-[node name="RimNorth" type="CollisionShape3D" parent="FrameCollision"]
+[node name="RimNorth" type="CollisionShape3D" parent="FrameCollision" unique_id=2046971656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -1.6462)
 shape = SubResource("BoxShape3D_frame_rim_fb")
 
-[node name="RimSouth" type="CollisionShape3D" parent="FrameCollision"]
+[node name="RimSouth" type="CollisionShape3D" parent="FrameCollision" unique_id=436548734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 1.1562)
 shape = SubResource("BoxShape3D_frame_rim_fb")
 
-[node name="RimWest" type="CollisionShape3D" parent="FrameCollision"]
+[node name="RimWest" type="CollisionShape3D" parent="FrameCollision" unique_id=2131309291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.38, -0.04, -0.245)
 shape = SubResource("BoxShape3D_frame_rim_lr")
 
-[node name="RimEast" type="CollisionShape3D" parent="FrameCollision"]
+[node name="RimEast" type="CollisionShape3D" parent="FrameCollision" unique_id=540126899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, -0.04, -0.245)
 shape = SubResource("BoxShape3D_frame_rim_lr")
 
-[node name="ShaftPitCollision" type="StaticBody3D" parent="."]
-collision_layer = 1
+[node name="ShaftPitCollision" type="StaticBody3D" parent="." unique_id=1604367078]
 collision_mask = 0
 
-[node name="WallNorth" type="CollisionShape3D" parent="ShaftPitCollision"]
+[node name="WallNorth" type="CollisionShape3D" parent="ShaftPitCollision" unique_id=930053982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.4, -1.5718)
 shape = SubResource("BoxShape3D_pit_wall_fb")
 
-[node name="WallSouth" type="CollisionShape3D" parent="ShaftPitCollision"]
+[node name="WallSouth" type="CollisionShape3D" parent="ShaftPitCollision" unique_id=1813727382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.4, 1.0818)
 shape = SubResource("BoxShape3D_pit_wall_fb")
 
-[node name="WallWest" type="CollisionShape3D" parent="ShaftPitCollision"]
+[node name="WallWest" type="CollisionShape3D" parent="ShaftPitCollision" unique_id=1001220903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, -4.4, -0.245)
 shape = SubResource("BoxShape3D_pit_wall_lr")
 
-[node name="WallEast" type="CollisionShape3D" parent="ShaftPitCollision"]
+[node name="WallEast" type="CollisionShape3D" parent="ShaftPitCollision" unique_id=2104761843]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.34, -4.4, -0.245)
 shape = SubResource("BoxShape3D_pit_wall_lr")
 
-[node name="PitFloor" type="CollisionShape3D" parent="ShaftPitCollision"]
+[node name="PitFloor" type="CollisionShape3D" parent="ShaftPitCollision" unique_id=1037578645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.85, -0.245)
 shape = SubResource("BoxShape3D_pit_floor")
 
-[node name="DoorLeftCollision" type="AnimatableBody3D" parent="."]
-collision_layer = 1
+[node name="DoorLeftCollision" type="AnimatableBody3D" parent="." unique_id=1823722425]
 collision_mask = 0
-sync_to_physics = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeftCollision"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeftCollision" unique_id=1229907241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.635, -0.04, -0.245)
 shape = SubResource("BoxShape3D_door_leaf_l")
 
-[node name="DoorRightCollision" type="AnimatableBody3D" parent="."]
-collision_layer = 1
+[node name="DoorRightCollision" type="AnimatableBody3D" parent="." unique_id=892930254]
 collision_mask = 0
-sync_to_physics = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorRightCollision"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorRightCollision" unique_id=2099632084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.635, -0.04, -0.245)
 shape = SubResource("BoxShape3D_door_leaf_r")
 
-[node name="SlideAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="SlideAudio" type="AudioStreamPlayer3D" parent="." unique_id=450459815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 stream = ExtResource("2_slide")
 volume_db = -4.0
@@ -214,7 +208,7 @@ unit_size = 2.0
 max_distance = 16.0
 bus = &"SFX"
 
-[node name="LatchAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="LatchAudio" type="AudioStreamPlayer3D" parent="." unique_id=879432900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 stream = ExtResource("3_latch")
 volume_db = -2.0
@@ -222,9 +216,7 @@ unit_size = 2.0
 max_distance = 16.0
 bus = &"SFX"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=961018983]
 unique_name_in_owner = true
 callback_mode_process = 0
-libraries = {
-&"": SubResource("AnimationLibrary_hatch")
-}
+libraries/ = SubResource("AnimationLibrary_hatch")

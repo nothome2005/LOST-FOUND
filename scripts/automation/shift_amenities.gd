@@ -1,0 +1,38 @@
+extends Node
+
+## Operates the purchased desk appliances and cassette collection.
+@export var coffee_duration: float = 180.0
+@export var coffee_multiplier: float = 1.3
+@export var tapes: Array[AudioStream]
+
+@onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
+@onready var _deck_audio: AudioStreamPlayer3D = %CassetteAudio
+
+var _track: int
+
+
+func _on_appliance_operated(product: StringName) -> void:
+	match product:
+		&"tape_player":
+			if _deck_audio.playing:
+				_deck_audio.stop()
+			else:
+				_play_tape()
+		&"cassette_set":
+			if _economy.owns_equipment(&"tape_player") and not tapes.is_empty():
+				_track = (_track + 1) % tapes.size()
+				_play_tape()
+		&"coffee_maker":
+			get_tree().call_group(&"player", &"apply_coffee", coffee_multiplier, coffee_duration)
+			_economy.notification_posted.emit("COFFEE BREAK", "+30% walking speed · 3 minutes", true)
+
+
+func _play_tape() -> void:
+	if tapes.is_empty():
+		return
+	_deck_audio.stream = tapes[_track]
+	_deck_audio.play()
+
+
+func _on_cassette_finished() -> void:
+	_play_tape()

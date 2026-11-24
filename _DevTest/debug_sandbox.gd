@@ -13,6 +13,35 @@ extends Node3D
 @export var apply_door: bool = false
 ## Moves the player to a chosen spot.
 @export var apply_player: bool = false
+## Overrides the player's starting money (credits) balance.
+@export var apply_economy: bool = true
+
+@export_group("Economy")
+## Starting money (credits) balance when apply_economy is enabled.
+@export_range(0, 999999, 10, "suffix:CR") var starting_money: int = 1000:
+	get:
+		var mod: Node = get_node_or_null("Modules/Economy")
+		return mod.starting_money if (mod != null and "starting_money" in mod) else _starting_money
+	set(value):
+		_starting_money = value
+		var mod: Node = get_node_or_null("Modules/Economy")
+		if mod != null and "starting_money" in mod:
+			mod.starting_money = value
+
+var _starting_money: int = 1000
+
+## Backwards compatibility aliases for economy
+var starting_balance: int:
+	get:
+		return starting_money
+	set(value):
+		starting_money = value
+
+var starting_credits: int:
+	get:
+		return starting_money
+	set(value):
+		starting_money = value
 
 ## Programmatic aliases forwarding to Modules (not exposed in the Inspector)
 var max_hangar_baggage: int:
@@ -60,6 +89,10 @@ var remove_pile_decor: bool:
 func _enter_tree() -> void:
 	# Trims the hangar pile before Main._ready(), so LandingSequence counts correctly
 	_prepare(apply_baggage, $Modules/Baggage)
+	var economy_mod: Node = get_node_or_null("Modules/Economy")
+	if economy_mod != null and "starting_money" in economy_mod:
+		economy_mod.starting_money = starting_money
+	_prepare(apply_economy, $Modules/Economy)
 
 
 func _ready() -> void:
@@ -67,6 +100,7 @@ func _ready() -> void:
 	_apply(apply_sequence, $Modules/Sequence)
 	_apply(apply_door, $Modules/Door)
 	_apply(apply_player, $Modules/Player)
+	_apply(apply_economy, $Modules/Economy)
 	_update_status_overlay()
 
 
@@ -95,6 +129,7 @@ func _update_status_overlay() -> void:
 	lines.append(_describe(apply_sequence, $Modules/Sequence, "Alert: unchanged"))
 	lines.append(_describe(apply_door, $Modules/Door, "Door: unchanged"))
 	lines.append(_describe(apply_player, $Modules/Player, "Player: unchanged"))
+	lines.append(_describe(apply_economy, $Modules/Economy, "Economy: unchanged"))
 	_status.text = "\n".join(lines)
 
 

@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bbg3rj5ghkesy"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_enamel_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_enamel_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_crane_enamel_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://bxghk227ylejc" path="res://assets/textures/world/archive_crane_enamel_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://c1u8ogisqy5bh" path="res://assets/textures/world/archive_crane_enamel_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://chvh8sll1jc1s" path="res://assets/textures/world/archive_crane_enamel_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Crane Satin Ochre Enamel"

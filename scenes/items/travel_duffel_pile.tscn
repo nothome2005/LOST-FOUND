@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://7nj36qg0q5k"]
 
 [ext_resource type="Script" uid="uid://bspuvuo7j6js4" path="res://scenes/items/pile_bag.gd" id="1_script"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/pile/travel_duffel_pile.res" id="2_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://bkte53e0mv6kq" path="res://resources/meshes/pile/travel_duffel_pile.res" id="2_mesh"]
 [ext_resource type="PackedScene" uid="uid://gub81l416t0p" path="res://scenes/items/travel_duffel.tscn" id="3_live"]
-[ext_resource type="AudioStream" path="res://resources/audio/cloth_rustles.tres" id="4_cloth"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="5_drops"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="7_hits"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/pile/travel_duffel_pile_teeth.res" id="6_teeth"]
+[ext_resource type="AudioStream" uid="uid://b1qws14wm2sa1" path="res://resources/audio/cloth_rustles.tres" id="4_cloth"]
+[ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="5_drops"]
+[ext_resource type="ArrayMesh" uid="uid://dleurugg8oqr3" path="res://resources/meshes/pile/travel_duffel_pile_teeth.res" id="6_teeth"]
+[ext_resource type="AudioStream" uid="uid://btgxnra4lv6ly" path="res://resources/audio/bag_hits.tres" id="7_hits"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
@@ -19,15 +19,15 @@ mass = 3.0
 linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")
-display_name = "Green Travel Duffel"
 live_scene = ExtResource("3_live")
+display_name = "Green Travel Duffel"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=564445385]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, -0.025)
 shape = SubResource("Box_case")
 
-[node name="CarryPivot" type="Marker3D" parent="."]
+[node name="CarryPivot" type="Marker3D" parent="." unique_id=385238244]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, -0.025)
 
@@ -35,19 +35,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, -0.025)
 unique_name_in_owner = true
 mesh = ExtResource("2_mesh")
 
-[node name="Teeth" type="MeshInstance3D" parent="."]
-mesh = ExtResource("6_teeth")
+[node name="Teeth" type="MeshInstance3D" parent="." unique_id=661063879]
 cast_shadow = 0
+mesh = ExtResource("6_teeth")
 
-[node name="TagMountLid" type="Marker3D" parent="."]
+[node name="TagMountLid" type="Marker3D" parent="." unique_id=1375844906]
 unique_name_in_owner = true
 transform = Transform3D(0, 0, 0.53, 0, 0.53, 0, -0.53, 0, 0, -0.25, 0.311, 0.045)
 
-[node name="TagMountHandle" type="Marker3D" parent="."]
+[node name="TagMountHandle" type="Marker3D" parent="." unique_id=793613798]
 unique_name_in_owner = true
 transform = Transform3D(-0.66, 0, 0, 0, 0.099, -0.652533, 0, -0.652533, -0.099, -0.045, 0.198795, -0.231)
 
-[node name="BaggageTag" type="MeshInstance3D" parent="."]
+[node name="BaggageTag" type="MeshInstance3D" parent="." unique_id=806101500]
 unique_name_in_owner = true
 transform = Transform3D(0, 0, 0.53, 0, 0.53, 0, -0.53, 0, 0, -0.25, 0.311, 0.045)
 mesh = ExtResource("8_tag_mesh")
@@ -70,7 +70,7 @@ unit_size = 1.5
 max_distance = 16.0
 bus = &"SFX"
 
-[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="." unique_id=520917556]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, 0)
 stream = ExtResource("7_hits")

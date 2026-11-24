@@ -1,0 +1,73 @@
+extends SceneTree
+
+## Covers atomic purchases through the real shift economy.
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var directives: Node = root.get_node("Directives")
+	if not directives.has_method("purchase_equipment"):
+		_fail("The shift economy has no equipment purchase entry point.")
+		return
+	var source: PackedScene = load("res://scenes/ui/terminal_pc_ui.tscn") as PackedScene
+	var terminal: CanvasLayer = source.instantiate() as CanvasLayer
+	root.add_child(terminal)
+	var catalog: TabContainer = terminal.get("shop_catalog") as TabContainer
+	var notice: Label = terminal.get("shop_locked_notice") as Label
+	directives.set("balance", 1800)
+	directives.emit_signal("balance_changed", 1800)
+	if catalog.visible or not notice.visible or directives.call("purchase_equipment", &"vacuum") or directives.get("balance") != 1800:
+		_fail("The equipment catalog and orders must wait for the shift's arrival.")
+		return
+	directives.call("set_equipment_available", true)
+	if not catalog.visible or notice.visible:
+		_fail("The terminal did not open its catalog when equipment became available.")
+		return
+	directives.set("balance", 60)
+	if directives.call("purchase_equipment", &"vacuum") or directives.get("balance") != 60:
+		_fail("An unaffordable purchase changed the balance.")
+		return
+	if not directives.call("purchase_equipment", &"seal_cutters") or directives.get("balance") != 10:
+		_fail("Seal cutters must charge exactly 50 CR.")
+		return
+	if directives.call("purchase_equipment", &"seal_cutters") or not directives.call("owns_equipment", &"seal_cutters"):
+		_fail("Owned equipment was purchased twice or ownership was lost.")
+		return
+	var card: Node = terminal.find_child("UvLight", true, false)
+	var buy: Button = card.get_node("Fields/Buy") as Button
+	if not buy.disabled:
+		_fail("The terminal enabled a purchase without enough credits.")
+		return
+	directives.set("balance", 75)
+	directives.emit_signal("balance_changed", 75)
+	if buy.disabled:
+		_fail("Receiving enough credits did not enable the order.")
+		return
+	buy.pressed.emit()
+	if not buy.disabled or directives.get("balance") != 0 or not directives.call("owns_equipment", &"uv_light"):
+		_fail("The terminal purchase did not update the card and deduct 75 CR.")
+		return
+	for id: StringName in [&"wristwatch", &"toy_duck", &"moon_lamp"]:
+		directives.call("confiscate_item", id, String(id))
+	if not directives.has_method("issue_arrival_directive"):
+		_fail("Later arrivals have no directive after the starter circular is complete.")
+		return
+	directives.call("issue_arrival_directive")
+	var active: Array = directives.get("active_directives")
+	if active.size() != 1 or not directives.call("is_item_prohibited", &"travel_camera"):
+		_fail("The next flight did not issue its camera circular.")
+		return
+	directives.call("issue_arrival_directive")
+	if active.size() != 1:
+		_fail("A second inbound bag duplicated the active circular.")
+		return
+	print("PASS: equipment purchases")
+	terminal.queue_free()
+	await process_frame
+	quit()
+
+
+func _fail(message: String) -> void:
+	printerr(message)
+	quit(1)

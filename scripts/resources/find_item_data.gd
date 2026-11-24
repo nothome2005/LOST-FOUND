@@ -18,6 +18,8 @@ extends Resource
 @export_range(1, 3, 1) var rarity: int = 1
 ## Base market value in credits according to GDD.
 @export var base_value: int = 15
+## Requires the shipment to be reviewed by the operator before archive routing.
+@export var protected_shipment: bool = false
 
 @export_group("Visuals & Physics")
 ## Path to the GLB model asset.

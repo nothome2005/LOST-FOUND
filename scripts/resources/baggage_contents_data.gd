@@ -6,6 +6,8 @@ const BaggageSlotRecord = preload("res://scripts/resources/baggage_slot_record.g
 ## Persistent data representation of all items inside a piece of baggage.
 
 @export var is_generated: bool = false
+## Machine manifests stay virtual until the player or press opens the bag.
+@export var awaiting_first_open: bool = false
 @export var slots: Array[BaggageSlotRecord] = []
 
 ## Returns records of all items currently remaining inside the baggage.

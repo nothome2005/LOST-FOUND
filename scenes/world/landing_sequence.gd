@@ -22,6 +22,7 @@ signal sequence_finished
 var _picked_ids: Dictionary = {}
 var _total_bags: int = 0
 var _started: bool = false
+var _arrived: bool = false
 
 
 func _ready() -> void:
@@ -44,6 +45,8 @@ func _on_item_picked_up(item: RigidBody3D) -> void:
 
 
 func _start_landing() -> void:
+	if _started or _arrived:
+		return
 	_started = true
 	door.force_close_and_lock()
 	aircraft.reveal()
@@ -67,4 +70,10 @@ func _on_unlock_timer_timeout() -> void:
 	shake.set_sustain(0.0)
 	shake.add_trauma(0.28)
 	aircraft.open_ramp()
+
+
+func _finish_arrival() -> void:
+	if _arrived:
+		return
+	_arrived = true
 	sequence_finished.emit()

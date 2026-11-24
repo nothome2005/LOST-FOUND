@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://t0n584ehwts6"]
+
+[ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dgd1f33uigim5" path="res://assets/3d/automation/desk_fan/desk_fan.glb" id="2"]
+
+[sub_resource type="Animation" id="Idle"]
+resource_name = "Idle"
+length = 0.28
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Rotor:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 6.2831855)]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {
+&"Idle": SubResource("Idle")
+}
+
+[sub_resource type="BoxShape3D" id="BodyShape"]
+size = Vector3(0.33, 0.53, 0.29)
+
+[node name="DeskFan" type="StaticBody3D" unique_id=273496811]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+product_id = &"desk_fan"
+
+[node name="Model" parent="." unique_id=1756790420 instance=ExtResource("2")]
+
+[node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=1834004709]
+unique_name_in_owner = true
+libraries/ = SubResource("Library")
+
+[node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=257876106]
+unique_name_in_owner = true
+volume_db = -6.0
+max_distance = 14.0
+bus = &"SFX"
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1821236404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+shape = SubResource("BodyShape")

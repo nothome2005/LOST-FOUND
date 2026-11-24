@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bg8jvrgjwsu74"]
+
+[ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://crrdflsbm0kkl" path="res://assets/3d/automation/hydraulic_cutters/hydraulic_cutters.glb" id="2"]
+
+[node name="HydraulicCutters" type="StaticBody3D" unique_id=1650048405]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+product_id = &"hydraulic_cutters"
+required_equipment = &"opener"
+
+[node name="Model" parent="." unique_id=1556003851 instance=ExtResource("2")]
+
+[node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=1416602350]
+unique_name_in_owner = true
+
+[node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=1724018775]
+unique_name_in_owner = true
+volume_db = -6.0
+max_distance = 14.0
+bus = &"SFX"

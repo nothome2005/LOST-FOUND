@@ -1,3 +1,4 @@
+class_name DirectiveEconomy
 extends Node
 
 ## Global coordinator for command directives, notices, and player balance.
@@ -7,15 +8,23 @@ signal item_confiscated(item_id: StringName, reward: int, item_name: String, pro
 signal directive_completed(directive: ContrabandDirectiveData, total_bonus: int)
 signal balance_changed(new_balance: int)
 signal notification_posted(title: String, message: String, is_success: bool)
+signal equipment_purchased(id: StringName)
+signal equipment_availability_changed
+signal luggage_archived(total: int)
 
 const ContrabandEntry = preload("res://scripts/resources/contraband_entry.gd")
 const ContrabandDirectiveData = preload("res://scripts/resources/contraband_directive_data.gd")
 const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd")
+const EQUIPMENT_CATALOG = preload("res://resources/economy/equipment_catalog.tres")
+const ARRIVAL_DIRECTIVES = preload("res://resources/economy/arrival_directives.tres")
 
 var balance: int = 50
 var active_directives: Array[ContrabandDirectiveData] = []
 var completed_directives: Array[ContrabandDirectiveData] = []
 var confiscation_log: Array[Dictionary] = []
+var owned_equipment: Dictionary[StringName, bool] = {}
+var equipment_available: bool = false
+var archived_luggage: int = 0
 
 func _init() -> void:
 	if active_directives.is_empty():
@@ -23,6 +32,65 @@ func _init() -> void:
 
 func _ready() -> void:
 	pass
+
+
+## Returns whether an installation, consumable or tool has been ordered.
+func owns_equipment(id: StringName) -> bool:
+	return owned_equipment.get(id, false)
+
+
+## Enables orders and installations for the current shift after the cargo ramp opens.
+func set_equipment_available(available: bool) -> void:
+	if equipment_available == available:
+		return
+	equipment_available = available
+	equipment_availability_changed.emit()
+
+
+## Existing orders are kept while their installations wait for the next arrival.
+func is_equipment_active(id: StringName) -> bool:
+	return equipment_available and owns_equipment(id)
+
+
+## Charges the catalog price and records ownership before dispatching signals.
+func purchase_equipment(id: StringName) -> bool:
+	if not equipment_available:
+		return false
+	var product: EquipmentProduct = EQUIPMENT_CATALOG.find_product(id)
+	if product == null or owns_equipment(id) or balance < product.price:
+		return false
+	balance -= product.price
+	owned_equipment[id] = true
+	balance_changed.emit(balance)
+	equipment_purchased.emit(id)
+	return true
+
+
+## Posts service credit for cleared baggage delivered to the archive.
+func record_archived_luggage(count: int, reward_per_bag: int) -> void:
+	if count <= 0:
+		return
+	var reward: int = count * reward_per_bag
+	archived_luggage += count
+	balance += reward
+	balance_changed.emit(balance)
+	luggage_archived.emit(archived_luggage)
+	notification_posted.emit("ARCHIVE INTAKE", "%d bag(s) · +%d CR" % [count, reward], true)
+
+
+## Dispatches a fresh circular when a later shipment arrives at an idle post.
+func issue_arrival_directive() -> void:
+	if not active_directives.is_empty() or ARRIVAL_DIRECTIVES.templates.is_empty():
+		return
+	var number: int = maxi(0, completed_directives.size() - 1)
+	var template: ContrabandDirectiveData = ARRIVAL_DIRECTIVES.templates[number % ARRIVAL_DIRECTIVES.templates.size()]
+	var next: ContrabandDirectiveData = template.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as ContrabandDirectiveData
+	next.id = StringName("arrival_security_%d" % (number + 1))
+	next.code_name = "CIRCULAR #%02d-SEC" % (number + 5)
+	next.date_str = "Inbound Shipment %02d · Terminal North" % (number + 2)
+	active_directives.append(next)
+	directive_received.emit(next)
+	notification_posted.emit("NEW SECURITY CIRCULAR", next.subject, true)
 
 ## Creates starting dispatch from command with list of prohibited items.
 func _init_default_directives() -> void:

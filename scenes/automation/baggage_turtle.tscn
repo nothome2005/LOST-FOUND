@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dpff04maguwql"]
+
+[ext_resource type="Script" uid="uid://dhyprui20ojm2" path="res://scripts/automation/baggage_turtle.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://gblgbdeel2rq" path="res://assets/3d/automation/baggage_turtle/baggage_turtle.glb" id="2"]
+
+[sub_resource type="SphereShape3D" id="TurtleBody"]
+radius = 0.42
+
+[sub_resource type="Animation" id="Idle"]
+resource_name = "Idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Beacon:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.48, 1.8, 0.48]
+}
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {
+&"Idle": SubResource("Idle")
+}
+
+[sub_resource type="Animation" id="ScoopLoad"]
+resource_name = "ScoopLoad"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Scoop:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.64, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="ScoopLibrary"]
+_data = {
+&"Load": SubResource("ScoopLoad")
+}
+
+[node name="BaggageTurtle" type="CharacterBody3D" unique_id=1983167360]
+visible = false
+collision_layer = 0
+floor_snap_length = 0.23
+script = ExtResource("1")
+
+[node name="Model" parent="." unique_id=1706777342 instance=ExtResource("2")]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0)
+
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=433879374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.424, 0)
+shape = SubResource("TurtleBody")
+
+[node name="NavigationAgent" type="NavigationAgent3D" parent="." unique_id=1199954376]
+unique_name_in_owner = true
+path_desired_distance = 0.23
+target_desired_distance = 0.59
+
+[node name="Stack" type="Marker3D" parent="." unique_id=1550703315]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+
+[node name="Beacon" type="OmniLight3D" parent="." unique_id=2060446131]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.46, 0.33)
+light_color = Color(1, 0.54, 0.09, 1)
+light_energy = 0.6
+omni_range = 1.7
+
+[node name="BeaconAnimation" type="AnimationPlayer" parent="." unique_id=91444030]
+libraries/ = SubResource("Library")
+autoplay = &"Idle"
+
+[node name="ScoopAnimation" type="AnimationPlayer" parent="." unique_id=1013235689]
+unique_name_in_owner = true
+libraries/ = SubResource("ScoopLibrary")

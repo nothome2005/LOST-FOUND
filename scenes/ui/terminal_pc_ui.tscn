@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c6p7o8jau0y1t"]
 
-[ext_resource type="Script" path="res://scenes/ui/terminal_pc_ui.gd" id="1_pc_ui"]
+[ext_resource type="Script" uid="uid://dhoks77u53rfp" path="res://scenes/ui/terminal_pc_ui.gd" id="1_pc_ui"]
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="2_font"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_font_bold"]
+[ext_resource type="PackedScene" uid="uid://1dw05fkt6yrn" path="res://scenes/ui/equipment_card.tscn" id="4_card"]
+[ext_resource type="Theme" uid="uid://bx47gaxngsx66" path="res://resources/ui/hud_theme.tres" id="5_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0.11, 0.14, 0.16, 0.96)
@@ -25,16 +27,20 @@ font = ExtResource("3_font_bold")
 font_size = 20
 font_color = Color(0.3, 0.95, 0.45, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_shop_title"]
-font = ExtResource("3_font_bold")
-font_size = 24
-font_color = Color(0.95, 0.75, 0.3, 1)
-
-[node name="TerminalPCUI" type="CanvasLayer"]
+[node name="TerminalPCUI" type="CanvasLayer" unique_id=608657811 groups=["shift_terminal_ui"]]
 process_mode = 3
+layer = 8
 script = ExtResource("1_pc_ui")
 
-[node name="MainPanel" type="Panel" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1681073647]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.021, 0.032, 0.032, 0.83)
+
+[node name="MainPanel" type="Panel" parent="." unique_id=1187553837]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -44,9 +50,10 @@ offset_right = -60.0
 offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("5_theme")
 theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 
-[node name="VBox" type="VBoxContainer" parent="MainPanel"]
+[node name="VBox" type="VBoxContainer" parent="MainPanel" unique_id=1821939822]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -55,54 +62,54 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="TopBar" type="PanelContainer" parent="MainPanel/VBox"]
+[node name="TopBar" type="PanelContainer" parent="MainPanel/VBox" unique_id=532578192]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_header")
 
-[node name="Margin" type="MarginContainer" parent="MainPanel/VBox/TopBar"]
+[node name="Margin" type="MarginContainer" parent="MainPanel/VBox/TopBar" unique_id=1059716541]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_right = 16
 
-[node name="HBox" type="HBoxContainer" parent="MainPanel/VBox/TopBar/Margin"]
+[node name="HBox" type="HBoxContainer" parent="MainPanel/VBox/TopBar/Margin" unique_id=1824701701]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="DateLabel" type="Label" parent="MainPanel/VBox/TopBar/Margin/HBox"]
+[node name="DateLabel" type="Label" parent="MainPanel/VBox/TopBar/Margin/HBox" unique_id=208256880]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "SORTING SYSTEM v4.8  ·  SHIFT #1"
 label_settings = SubResource("LabelSettings_top")
 
-[node name="BalanceLabel" type="Label" parent="MainPanel/VBox/TopBar/Margin/HBox"]
+[node name="BalanceLabel" type="Label" parent="MainPanel/VBox/TopBar/Margin/HBox" unique_id=798390696]
 unique_name_in_owner = true
 layout_mode = 2
 text = "BALANCE: 50 CR"
 label_settings = SubResource("LabelSettings_balance")
 
-[node name="CloseButton" type="Button" parent="MainPanel/VBox/TopBar/Margin/HBox"]
+[node name="CloseButton" type="Button" parent="MainPanel/VBox/TopBar/Margin/HBox" unique_id=788753094]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 32)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font_bold")
 text = "[ Esc / Exit ]"
 
-[node name="ContentMargin" type="MarginContainer" parent="MainPanel/VBox"]
+[node name="ContentMargin" type="MarginContainer" parent="MainPanel/VBox" unique_id=106506299]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="TabContainer" type="TabContainer" parent="MainPanel/VBox/ContentMargin"]
+[node name="TabContainer" type="TabContainer" parent="MainPanel/VBox/ContentMargin" unique_id=529765954]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font_bold")
 current_tab = 0
 
-[node name="Security Directives" type="MarginContainer" parent="MainPanel/VBox/ContentMargin/TabContainer"]
+[node name="Security Directives" type="MarginContainer" parent="MainPanel/VBox/ContentMargin/TabContainer" unique_id=1517822135]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
@@ -110,136 +117,264 @@ theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 metadata/_tab_index = 0
 
-[node name="Split" type="HSplitContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives"]
+[node name="Split" type="HSplitContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives" unique_id=653784392]
 layout_mode = 2
+split_offsets = PackedInt32Array(320)
 split_offset = 320
 
-[node name="LeftBox" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split"]
+[node name="LeftBox" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split" unique_id=368580651]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.35
 
-[node name="ListHeader" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/LeftBox"]
+[node name="ListHeader" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/LeftBox" unique_id=1524702202]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font_bold")
 text = "INCOMING CIRCULARS:"
 
-[node name="MailList" type="ItemList" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/LeftBox"]
+[node name="MailList" type="ItemList" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/LeftBox" unique_id=657480049]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("2_font")
 
-[node name="RightBox" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split"]
+[node name="RightBox" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split" unique_id=1604105122]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.65
 theme_override_constants/separation = 8
 
-[node name="MailSenderLabel" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox"]
+[node name="MailSenderLabel" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox" unique_id=2076317360]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font_bold")
 text = "FROM: Aviation Security Service"
 
-[node name="MailSubjectLabel" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox"]
+[node name="MailSubjectLabel" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox" unique_id=398830699]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 text = "SUBJECT: Notice: Undeclared Contraband"
 
-[node name="Sep1" type="HSeparator" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox"]
+[node name="Sep1" type="HSeparator" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox" unique_id=1924729949]
 layout_mode = 2
 
-[node name="MailBodyLabel" type="RichTextLabel" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox"]
+[node name="MailBodyLabel" type="RichTextLabel" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox" unique_id=928526237]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("2_font")
 text = "Official order memo..."
 
-[node name="Sep2" type="HSeparator" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox"]
+[node name="Sep2" type="HSeparator" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox" unique_id=934297305]
 layout_mode = 2
 
-[node name="TargetsHeader" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox"]
+[node name="TargetsHeader" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox" unique_id=405431514]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_font_bold")
 text = "WANTED CONTRABAND ITEMS:"
 
-[node name="MailTargetsVBox" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox"]
+[node name="MailTargetsVBox" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Security Directives/Split/RightBox" unique_id=750250139]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Equipment Shop" type="MarginContainer" parent="MainPanel/VBox/ContentMargin/TabContainer"]
+[node name="Equipment Shop" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer" unique_id=662384180]
 visible = false
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/separation = 12
 metadata/_tab_index = 1
 
-[node name="ShopSplit" type="HSplitContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop"]
-layout_mode = 2
-split_offset = 260
-
-[node name="Categories" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="CatTitle" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit/Categories"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("3_font_bold")
-text = "SUPPLY CATEGORIES:"
-
-[node name="Cat1" type="Button" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit/Categories"]
-layout_mode = 2
-text = "Conveyors & Belts"
-
-[node name="Cat2" type="Button" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit/Categories"]
-layout_mode = 2
-text = "Luggage Scanners"
-
-[node name="Cat3" type="Button" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit/Categories"]
-layout_mode = 2
-text = "Sorting Robots"
-
-[node name="Cat4" type="Button" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit/Categories"]
-layout_mode = 2
-text = "Utility Carts"
-
-[node name="EmptyArea" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit"]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="ShopTitle" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit/EmptyArea"]
-layout_mode = 2
-text = "SUPPLY CATALOG CLOSED FOR INVENTORY"
-label_settings = SubResource("LabelSettings_shop_title")
-horizontal_alignment = 1
-
-[node name="ShopBalanceLabel" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit/EmptyArea"]
+[node name="ShopLockedNotice" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_font_bold")
-text = "Current Balance: 50 CR"
+size_flags_vertical = 6
+text = "Equipment orders open after the AN-225 arrives and lowers its cargo ramp."
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="ShopDesc" type="Label" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/ShopSplit/EmptyArea"]
-custom_minimum_size = Vector2(500, 0)
+[node name="Catalog" type="TabContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop" unique_id=1888028735]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_font")
-text = "Attention shift officers:
-In preparation for the launch of the automated sorting line, direct equipment procurement is suspended.
+size_flags_vertical = 3
+current_tab = 0
 
-New machinery (conveyors, scanners, sorting robots) will arrive on the next flight.
-Confiscate contraband items according to directives and accumulate credits — they will be required to equip the hangar during the next shift."
-horizontal_alignment = 1
-autowrap_mode = 2
+[node name="Logistics" type="ScrollContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog" unique_id=254156224]
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
 
-[node name="Shift Log" type="MarginContainer" parent="MainPanel/VBox/ContentMargin/TabContainer"]
+[node name="Cards" type="GridContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Logistics" unique_id=2072490639]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Turtle" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Logistics/Cards" unique_id=2071142654 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"turtle"
+
+[node name="TurtleCapacity2" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Logistics/Cards" unique_id=277523903 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"turtle_capacity_2"
+
+[node name="TurtleCapacity3" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Logistics/Cards" unique_id=1620979477 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"turtle_capacity_3"
+
+[node name="TurtleSpeed2" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Logistics/Cards" unique_id=1669670046 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"turtle_speed_2"
+
+[node name="TurtleSpeed3" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Logistics/Cards" unique_id=882511285 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"turtle_speed_3"
+
+[node name="Vacuum" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Logistics/Cards" unique_id=188730764 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"vacuum"
+
+[node name="Sorting Line" type="ScrollContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog" unique_id=629590269]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="Cards" type="GridContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Sorting Line" unique_id=1379328467]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Scanner" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Sorting Line/Cards" unique_id=1253732941 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"scanner"
+
+[node name="Flipper" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Sorting Line/Cards" unique_id=1347293959 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"flipper"
+
+[node name="FastMotor" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Sorting Line/Cards" unique_id=1151241438 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"fast_motor"
+
+[node name="Inspection Tools" type="ScrollContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog" unique_id=1169678442]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 2
+
+[node name="Cards" type="GridContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Inspection Tools" unique_id=211479869]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="UvLight" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Inspection Tools/Cards" unique_id=288235985 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"uv_light"
+
+[node name="SealCutters" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Inspection Tools/Cards" unique_id=592698551 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"seal_cutters"
+
+[node name="MasterKey" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Inspection Tools/Cards" unique_id=1173282141 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"master_key"
+
+[node name="Decoder" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Inspection Tools/Cards" unique_id=1761332826 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"decoder"
+
+[node name="Workbench" type="ScrollContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog" unique_id=81629957]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 3
+
+[node name="Cards" type="GridContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Workbench" unique_id=317584892]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Opener" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Workbench/Cards" unique_id=1992626408 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"opener"
+
+[node name="LaserCutter" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Workbench/Cards" unique_id=412650880 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"laser_cutter"
+
+[node name="HydraulicCutters" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Workbench/Cards" unique_id=1906021758 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"hydraulic_cutters"
+
+[node name="Confiscator" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Workbench/Cards" unique_id=943755296 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"confiscator"
+
+[node name="Chute" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Workbench/Cards" unique_id=1237718264 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"chute"
+
+[node name="Amenities" type="ScrollContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog" unique_id=2131885434]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 4
+
+[node name="Cards" type="GridContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Amenities" unique_id=903845683]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="TapePlayer" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Amenities/Cards" unique_id=558949875 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"tape_player"
+
+[node name="CassetteSet" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Amenities/Cards" unique_id=1137823767 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"cassette_set"
+
+[node name="CoffeeMaker" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Amenities/Cards" unique_id=129105307 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"coffee_maker"
+
+[node name="DeskFan" parent="MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Amenities/Cards" unique_id=172376966 instance=ExtResource("4_card")]
+layout_mode = 2
+size_flags_horizontal = 3
+product_id = &"desk_fan"
+
+[node name="Shift Log" type="MarginContainer" parent="MainPanel/VBox/ContentMargin/TabContainer" unique_id=1847051001]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
@@ -248,10 +383,10 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 2
 
-[node name="Scroll" type="ScrollContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Shift Log"]
+[node name="Scroll" type="ScrollContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Shift Log" unique_id=1385561624]
 layout_mode = 2
 
-[node name="LogContainer" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Shift Log/Scroll"]
+[node name="LogContainer" type="VBoxContainer" parent="MainPanel/VBox/ContentMargin/TabContainer/Shift Log/Scroll" unique_id=240786342]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

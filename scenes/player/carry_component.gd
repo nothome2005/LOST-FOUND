@@ -237,6 +237,13 @@ func pick_up(pickup_item: RigidBody3D, carrier: CharacterBody3D) -> void:
 		carry_clearance.add_exception(held_item)
 	if carrier != null:
 		held_item.add_collision_exception_with(carrier)
+		carrier.add_collision_exception_with(held_item)
+		if held_item.has_node("%Contents"):
+			var contents_node: Node = held_item.get_node("%Contents")
+			for child: Node in contents_node.get_children():
+				if child is CollisionObject3D:
+					child.add_collision_exception_with(carrier)
+					carrier.add_collision_exception_with(child)
 	held_item.pick_up(carry_anchor)
 	carry_zoom_target = 0.0
 	_carry_zoom_current = 0.0
@@ -270,9 +277,20 @@ func throw_item(carrier: CharacterBody3D, is_bin_targeted: bool, target_bin: Nod
 	var carrier_vel: Vector3 = Vector3(carrier.velocity.x, 0.0, carrier.velocity.z) if carrier != null else Vector3.ZERO
 	if carrier != null:
 		item.add_collision_exception_with(carrier)
+		carrier.add_collision_exception_with(item)
+		if item.has_node("%Contents"):
+			var contents_node: Node = item.get_node("%Contents")
+			for child: Node in contents_node.get_children():
+				if child is CollisionObject3D:
+					child.add_collision_exception_with(carrier)
+					carrier.add_collision_exception_with(child)
 	var velocity: Vector3
 	var spin: Vector3
-	if item is FindItem and not item.is_in_group("intake_bin"):
+	if item.is_in_group("intake_bin"):
+		velocity = forward * 0.6 + Vector3.DOWN * 0.4 + carrier_vel
+		spin = Vector3.ZERO
+		item.global_position += forward * 0.15
+	elif item is FindItem:
 		var is_sprint: bool = Input.is_action_pressed("sprint")
 		if is_sprint:
 			velocity = forward * 3.5 + Vector3.UP * 0.8 + carrier_vel

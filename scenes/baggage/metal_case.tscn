@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cjkxa30g1mse6"]
 
 [ext_resource type="PackedScene" uid="uid://c7uqb4abtscc0" path="res://assets/3d/baggage/metal_case/metal_case.glb" id="1_model"]
-[ext_resource type="PackedScene" path="res://scenes/baggage/locks/toggle_latch.tscn" id="2_lock"]
+[ext_resource type="PackedScene" uid="uid://dt10i66dry10s" path="res://scenes/baggage/locks/toggle_latch.tscn" id="2_lock"]
 [ext_resource type="Script" uid="uid://de5hi0w8sj72i" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_opens.tres" id="4_opens"]
+[ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="4_opens"]
 [ext_resource type="QuadMesh" path="res://resources/meshes/baggage/sticker_quad.tres" id="5_sticker_quad"]
 [ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
 
@@ -21,7 +21,15 @@ handle_tag = NodePath("Model/MetalCase/Handle/DynamicTagHandle")
 
 [node name="Model" parent="." unique_id=404085952 instance=ExtResource("1_model")]
 
-[node name="LidGrip" type="Area3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1890920055) index="4" unique_id=1674947556]
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/MetalCase/Handle" parent_id_path=PackedInt32Array(404085952, 1503666070) index="1" unique_id=186617867]
+transform = Transform3D(-0.38, 0, 0, 0, 0.057, -0.375701, 0, -0.375701, -0.057, -0.045, 0.007403, -0.061)
+visible = false
+mesh = ExtResource("6_tag_mesh")
+
+[node name="BaggageTag" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1235351892) index="0" unique_id=1342076853]
+visible = false
+
+[node name="LidGrip" type="Area3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1235351892) index="4" unique_id=1674947556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, -0.321)
 collision_layer = 0
 collision_mask = 0
@@ -31,26 +39,18 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/MetalCase/Lid/LidGrip" unique_id=880444990]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="Sticker" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1890920055) index="5" unique_id=1674947557]
+[node name="Sticker" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1235351892) index="5" unique_id=1674947557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.146, 0.055, -0.193)
 mesh = ExtResource("5_sticker_quad")
 
-[node name="ToggleLatch" parent="Model/MetalCase/LockMountLeft" parent_id_path=PackedInt32Array(404085952, 1204972251) index="0" unique_id=1189183508 instance=ExtResource("2_lock")]
-
-[node name="ToggleLatch" parent="Model/MetalCase/LockMountRight" parent_id_path=PackedInt32Array(404085952, 394120220) index="0" unique_id=217947980 instance=ExtResource("2_lock")]
-
-[node name="BaggageTag" parent="Model/MetalCase/Lid" index="0"]
-visible = false
-
-[node name="DynamicTag" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1890920055) index="6"]
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1235351892) index="6" unique_id=770644905]
 transform = Transform3D(0, 0, 0.53, 0, 0.53, 0, -0.53, 0, 0, -0.18, 0.046, -0.245)
 visible = false
 mesh = ExtResource("6_tag_mesh")
 
-[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/MetalCase/Handle" index="1"]
-transform = Transform3D(-0.38, 0, 0, 0, 0.057, -0.375701, 0, -0.375701, -0.057, -0.045, 0.007403, -0.061)
-visible = false
-mesh = ExtResource("6_tag_mesh")
+[node name="ToggleLatch" parent="Model/MetalCase/LockMountLeft" parent_id_path=PackedInt32Array(404085952, 1043878157) index="0" unique_id=1189183508 instance=ExtResource("2_lock")]
+
+[node name="ToggleLatch" parent="Model/MetalCase/LockMountRight" parent_id_path=PackedInt32Array(404085952, 253057716) index="0" unique_id=217947980 instance=ExtResource("2_lock")]
 
 [node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1996054280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

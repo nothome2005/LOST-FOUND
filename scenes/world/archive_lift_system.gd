@@ -24,8 +24,11 @@ signal cycle_completed
 @export var motor_audio: AudioStreamPlayer3D
 ## Baggage archival / processing sound at bottom of shaft
 @export var archive_audio: AudioStreamPlayer3D
+## Service credit for processed and verified luggage.
+@export_range(0, 100, 1, "suffix:CR") var processing_credit: int = 24
 
 # 3. @onready node references
+@onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var archive_cage: AnimatableBody3D = %ArchiveCage
 @onready var luggage_detector: Area3D = %LuggageDetector
@@ -95,6 +98,7 @@ func _on_descent_finished() -> void:
 ## Called by AnimationPlayer when cage reaches bottom to clear archived luggage.
 func _archive_contents() -> void:
 	var count: int = 0
+	var credited: int = 0
 	var to_archive: Array[Node3D] = []
 	
 	# Collect from cage detector
@@ -111,6 +115,8 @@ func _archive_contents() -> void:
 	
 	for body: Node3D in to_archive:
 		count += 1
+		if body is Suitcase and (body as Suitcase).is_empty_for_archive():
+			credited += 1
 		body.queue_free()
 	
 	_descending_luggage.clear()
@@ -119,6 +125,20 @@ func _archive_contents() -> void:
 		archive_audio.play()
 	
 	luggage_archived.emit(count)
+	_economy.record_archived_luggage(credited, processing_credit)
+
+
+## Completes transport from an approved sorting route or the empty-bag rollers.
+func receive_automation_delivery(luggage: Suitcase) -> bool:
+	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+		return false
+	luggage.queue_free()
+	if archive_audio != null:
+		archive_audio.pitch_scale = randf_range(0.9, 1.1)
+		archive_audio.play()
+	luggage_archived.emit(1)
+	_economy.record_archived_luggage(1, processing_credit)
+	return true
 
 
 ## Checks if object is luggage/item to archive (not player).

@@ -2,8 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://b54tbg3gkbpgx" path="res://assets/3d/locks/combination_lock/combination_lock.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
-[ext_resource type="AudioStream" path="res://resources/audio/lock_dials.tres" id="3_dials"]
-[ext_resource type="AudioStream" path="res://resources/audio/lock_unlocks.tres" id="4_unlocks"]
+[ext_resource type="AudioStream" uid="uid://cd4sd3004hxi8" path="res://resources/audio/lock_dials.tres" id="3_dials"]
+[ext_resource type="AudioStream" uid="uid://hrttjrgyfp07" path="res://resources/audio/lock_unlocks.tres" id="4_unlocks"]
+[ext_resource type="Material" path="res://resources/materials/baggage/dial_patina.tres" id="5_wear"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.032, 0.033, 0.034)
@@ -15,6 +16,7 @@ targets = [NodePath("Dial01Area"), NodePath("Dial02Area"), NodePath("Dial03Area"
 interaction_layer = 8
 dials = [NodePath("Model/CombinationLock/Dial01"), NodePath("Model/CombinationLock/Dial02"), NodePath("Model/CombinationLock/Dial03")]
 combination = Vector3i(1, 2, 3)
+dial_wear_material = ExtResource("5_wear")
 dial_audio = NodePath("DialAudio")
 unlock_audio = NodePath("UnlockAudio")
 

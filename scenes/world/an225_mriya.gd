@@ -3,12 +3,16 @@ extends Node3D
 
 ## Opens the rear cargo ramp and runs the ground-idle engine ambience.
 
+## The aircraft has arrived and its ramp has finished lowering.
+signal cargo_ready
+
 ## World position the aircraft occupies once it lands.
 @export var landing_position: Vector3 = Vector3(78, 0, 8)
 
 @onready var _animation: AnimationPlayer = %AnimationPlayer
 @onready var _engine_audio: AudioStreamPlayer3D = %EngineAudio
 @onready var _hydraulic_audio: AudioStreamPlayer3D = %HydraulicAudio
+@onready var cargo_hold: Node3D = %CargoHoldBags
 
 ## True while the ramp is lowered onto the apron.
 var is_ramp_open: bool = false
@@ -45,3 +49,8 @@ func start_engine_idle() -> void:
 	_engine_audio.volume_db = -38.0
 	_engine_audio.play()
 	create_tween().tween_property(_engine_audio, "volume_db", -8.0, 2.4)
+
+
+func _on_ramp_animation_finished(clip: StringName) -> void:
+	if clip == &"open_ramp" and visible and is_ramp_open:
+		cargo_ready.emit()

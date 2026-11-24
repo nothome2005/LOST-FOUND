@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c7t8n4pq1laxm"]
 
-[ext_resource type="Script" path="res://_DevTest/verify_ui_menus.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dhc86t7dopdpk" path="res://_DevTest/verify_ui_menus.gd" id="1_script"]
 
-[node name="VerifyUIMenus" type="Node"]
+[node name="VerifyUIMenus" type="Node" unique_id=501464196]
 script = ExtResource("1_script")

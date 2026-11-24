@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://daygcijg7ojjf"]
+
+[ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bup50caqka48d" path="res://assets/3d/automation/conveyor_motor/conveyor_motor.glb" id="2"]
+
+[sub_resource type="BoxShape3D" id="BodyShape"]
+size = Vector3(0.5, 0.44, 0.4)
+
+[node name="FastMotor" type="StaticBody3D" unique_id=844081857]
+visible = false
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+product_id = &"fast_motor"
+
+[node name="Model" parent="." unique_id=1674529757 instance=ExtResource("2")]
+
+[node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=1668845530]
+unique_name_in_owner = true
+
+[node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=1348652274]
+unique_name_in_owner = true
+volume_db = -6.0
+max_distance = 14.0
+bus = &"SFX"
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=663628235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("BodyShape")

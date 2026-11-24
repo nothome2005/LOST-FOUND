@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cod748xbsr6lo"]
+
+[ext_resource type="Shader" uid="uid://bubvev3j4fbsc" path="res://resources/materials/baggage/dial_patina.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")

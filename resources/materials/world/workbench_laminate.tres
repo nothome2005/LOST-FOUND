@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c54x4k6u06y0i"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_laminate_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_laminate_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_laminate_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://d2pxjfa4uxffb" path="res://assets/textures/world/workbench_laminate_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://c4b4cma1lkp3p" path="res://assets/textures/world/workbench_laminate_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://s843cm1tglin" path="res://assets/textures/world/workbench_laminate_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Workbench Laminate"

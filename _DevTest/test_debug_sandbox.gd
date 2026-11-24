@@ -15,6 +15,7 @@ func _run() -> void:
 	await _test_short_pile()
 	await _test_max_baggage_separate()
 	await _test_parked_aircraft()
+	await _test_economy_starting_money()
 	print("DEBUG SANDBOX ", "PASS" if _failures == 0 else "FAIL", " (", _failures, " failures)")
 	quit(1 if _failures > 0 else 0)
 
@@ -114,6 +115,40 @@ func _test_parked_aircraft() -> void:
 			"player was not moved: %s" % player.global_position)
 	_report("parked aircraft")
 	await _drop(sandbox)
+
+
+func _test_economy_starting_money() -> void:
+	var sandbox: Node3D = load(SANDBOX_SCENE).instantiate()
+	sandbox.apply_economy = true
+	sandbox.starting_money = 2500
+	root.add_child(sandbox)
+	current_scene = sandbox
+	await _frames(2)
+
+	var directives: DirectiveEconomy = root.get_node_or_null("Directives") as DirectiveEconomy
+	_check(directives != null, "Directives autoload is not in tree")
+	if directives != null:
+		_check(directives.balance == 2500, "Directives balance is %d (expected 2500)" % directives.balance)
+
+	var status_text: String = (sandbox.get_node("DebugUI/Margin/DebugStatus") as Label).text
+	_check(status_text.contains("Money: 2500 CR"), "status overlay missing money: " + status_text)
+
+	await _drop(sandbox)
+
+	# Test disabled economy keeps whatever balance was set
+	if directives != null:
+		directives.balance = 77
+	var sandbox2: Node3D = load(SANDBOX_SCENE).instantiate()
+	sandbox2.apply_economy = false
+	root.add_child(sandbox2)
+	current_scene = sandbox2
+	await _frames(2)
+	if directives != null:
+		_check(directives.balance == 77, "Directives balance changed when apply_economy was false")
+	var status_text2: String = (sandbox2.get_node("DebugUI/Margin/DebugStatus") as Label).text
+	_check(status_text2.contains("Economy: unchanged"), "status overlay missing Economy: unchanged: " + status_text2)
+	await _drop(sandbox2)
+	_report("economy starting money")
 
 
 func _drop(sandbox: Node3D) -> void:

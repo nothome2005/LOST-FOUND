@@ -21,6 +21,8 @@ signal inspection_changed(active: bool)
 @onready var camera: Camera3D = %Camera3D
 @onready var interaction: RayCast3D = %Interaction
 @onready var inspection_audio: AudioStreamPlayer = %InspectionAudio
+@onready var _inspection_tools: InspectionTools = %InspectionTools
+@onready var _coffee_timer: Timer = %CoffeeTimer
 
 var _inspection_item: RigidBody3D
 var _walk_view: Transform3D
@@ -28,8 +30,21 @@ var _walk_fov: float
 var _view_tween: Tween
 var _is_rotating_held_item: bool = false
 var _last_lmb_click_time: int = 0
+var _coffee_multiplier: float = 1.0
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_inspecting() or _is_mouse_captured():
+		if event.is_action_pressed(&"cycle_inspection_tool"):
+			_inspection_tools.cycle_tool()
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed(&"toggle_uv_lamp") and _inspection_tools.toggle_uv():
+			get_viewport().set_input_as_handled()
+			return
+		if not is_inspecting() and interaction.held_item == null and event.is_action_pressed(&"operate_baggage") and _inspection_tools.equipped == &"uv_light":
+			_inspection_tools.toggle_uv()
+			get_viewport().set_input_as_handled()
+			return
 	if is_inspecting():
 		_handle_inspection_input(event)
 		return
@@ -204,7 +219,7 @@ func _notification(what: int) -> void:
 func _physics_process(delta: float) -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction: Vector3 = global_basis * Vector3(input.x, 0.0, input.y)
-	var speed: float = sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+	var speed: float = sprint_speed if Input.is_action_pressed("sprint") else walk_speed * _coffee_multiplier
 	if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -217,3 +232,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+
+
+## Starts or refreshes the coffee boost without multiplying repeated drinks.
+func apply_coffee(multiplier: float, duration: float) -> void:
+	_coffee_multiplier = multiplier
+	_coffee_timer.start(duration)
+
+
+func _on_coffee_timer_timeout() -> void:
+	_coffee_multiplier = 1.0

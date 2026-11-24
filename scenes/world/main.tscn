@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://d4itpnee6rw6x" path="res://assets/audio/aircraft_rumble.wav" id="18_rumble"]
 [ext_resource type="AudioStream" uid="uid://d4bfwjcc6amsk" path="res://assets/audio/landing_thud.wav" id="19_thud"]
 [ext_resource type="PackedScene" uid="uid://cctfi36bvbewt" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
+[ext_resource type="PackedScene" uid="uid://fl57br5m8y" path="res://scenes/automation/sorting_operation.tscn" id="21_sorting"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -100,6 +101,7 @@ transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.995
 
 [node name="MoundTrunkB" parent="Baggage" unique_id=121198483 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.9887711, 0, -0.14943814, 0, 1, 0, 0.14943814, 0, 0.9887711, -1.7, 0.03, 2.7)
+shipment_seed = -1
 
 [node name="MoundMetalA" parent="Baggage" unique_id=983496110 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -1.72, 0.28, 2.72)
@@ -112,18 +114,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0.3, 3.45)
 
 [node name="MoundDuckA" parent="Baggage" unique_id=2067584645 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -1.75, 0.28, 3.4)
+shipment_seed = -1
 
 [node name="MoundDuffelA" parent="Baggage" unique_id=1083701776 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.9887711, 0, 0.14943814, 0, 1, 0, -0.14943814, 0, 0.9887711, -2.3, 0.18, 4.1)
+shipment_seed = -1
 
 [node name="MoundSpinnerB" parent="Baggage" unique_id=2118546272 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, -1.6, 0.3, 4.15)
 
 [node name="MoundTrunkD" parent="Baggage" unique_id=1886070820 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -0.95, 0.19, 4.15)
+shipment_seed = -1
 
 [node name="MoundMetalB" parent="Baggage" unique_id=23152734 instance=ExtResource("8_metal")]
 transform = Transform3D(0.99875027, 0, 0.04997917, 0, 1, 0, -0.04997917, 0, 0.99875027, -2.35, 0.46, 2.78)
+shipment_seed = -1
 
 [node name="MoundSpinnerC" parent="Baggage" unique_id=1174287387 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.31532237, 0, 0.9489846, 0, 1, 0, -0.9489846, 0, 0.31532237, -1.7, 0.45, 2.75)
@@ -133,21 +139,26 @@ transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.980
 
 [node name="MoundDuckD" parent="Baggage" unique_id=1771670829 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -1.75, 0.46, 3.42)
+shipment_seed = -1
 
 [node name="MoundMetalC" parent="Baggage" unique_id=1642200791 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9887711, 0, -0.14943814, 0, 1, 0, 0.14943814, 0, 0.9887711, -2.38, 0.57, 3.45)
+shipment_seed = -1
 
 [node name="MoundDuffelB" parent="Baggage" unique_id=1510651006 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -1.05, 0.48, 3.52)
+shipment_seed = -1
 
 [node name="MoundSpinnerD" parent="Baggage" unique_id=412488389 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.120502725, 0, 0.992713, 0, 1, 0, -0.992713, 0, 0.120502725, -1.6, 0.58, 4.15)
+shipment_seed = -1
 
 [node name="MoundDuckC" parent="Baggage" unique_id=1491069779 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -1.72, 0.73, 2.76)
 
 [node name="MoundTrunkF" parent="Baggage" unique_id=1874387191 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.99875027, 0, -0.04997917, 0, 1, 0, 0.04997917, 0, 0.99875027, -1.75, 0.73, 3.42)
+shipment_seed = -1
 
 [node name="MoundMetalD" parent="Baggage" unique_id=2036373739 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -1.6, 0.87, 4.15)
@@ -289,6 +300,14 @@ freeze = true
 [node name="HUD" parent="." unique_id=46066731 instance=ExtResource("4_hud")]
 unique_name_in_owner = true
 
+[node name="SortingOperation" parent="." unique_id=374262946 node_paths=PackedStringArray("original_pile", "aircraft", "service_door") instance=ExtResource("21_sorting")]
+unique_name_in_owner = true
+process_mode = 1
+original_pile = NodePath("../Baggage")
+aircraft = NodePath("../Aircraft")
+service_door = NodePath("../Hangar/Architecture/Walls/RightFront")
+arrival_scenes = Array[PackedScene]([ExtResource("5_spinner"), ExtResource("6_duck"), ExtResource("7_trunk"), ExtResource("8_metal"), ExtResource("9_duffel")])
+
 [node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "aircraft", "shake", "rumble", "thud")]
 process_mode = 1
 script = ExtResource("17_sequence")
@@ -324,6 +343,9 @@ bus = &"SFX"
 [connection signal="item_picked_up" from="Player/ShakePivot/Camera3D/Interaction" to="LandingSequence" method="_on_item_picked_up"]
 [connection signal="quit_requested" from="HUD" to="." method="_on_quit_requested"]
 [connection signal="resume_requested" from="HUD" to="." method="_on_resume_requested"]
+[connection signal="source_bag_collected" from="SortingOperation" to="LandingSequence" method="_on_item_picked_up"]
+[connection signal="cargo_ready" from="Aircraft" to="LandingSequence" method="_finish_arrival"]
+[connection signal="sequence_finished" from="LandingSequence" to="SortingOperation" method="_on_aircraft_unloaded"]
 [connection signal="sequence_finished" from="LandingSequence" to="Yard/Fence/GateAnim" method="play" binds= ["gate_open"]]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 

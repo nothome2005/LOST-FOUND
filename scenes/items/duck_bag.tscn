@@ -2,22 +2,26 @@
 
 [ext_resource type="Script" uid="uid://dmdmopm724f3f" path="res://scenes/items/suitcase.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://clbhbnvj8ixuo" path="res://scenes/baggage/duck_bag.tscn" id="2_model"]
-[ext_resource type="AudioStream" path="res://resources/audio/cloth_rustles.tres" id="3_cloth"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_drops.tres" id="4_drops"]
-[ext_resource type="AudioStream" path="res://resources/audio/bag_hits.tres" id="5_hits"]
+[ext_resource type="AudioStream" uid="uid://b1qws14wm2sa1" path="res://resources/audio/cloth_rustles.tres" id="3_cloth"]
+[ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="4_drops"]
+[ext_resource type="AudioStream" uid="uid://btgxnra4lv6ly" path="res://resources/audio/bag_hits.tres" id="5_hits"]
+[ext_resource type="Script" uid="uid://dp1fr820j5pkw" path="res://scripts/baggage/baggage_compartment.gd" id="inspection_compartment"]
+[ext_resource type="PackedScene" uid="uid://bh4nnkh2xgxn" path="res://scenes/baggage/locks/inspection_attachments.tscn" id="inspection_puzzle"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.51, 0.22, 0.42)
 
-[node name="DuckBag" type="RigidBody3D" unique_id=1310041185 node_paths=PackedStringArray("opening", "cloth_audio", "drop_audio", "impact_audio") groups=["luggage"]]
+[node name="DuckBag" type="RigidBody3D" unique_id=1310041185 node_paths=PackedStringArray("opening", "compartment", "puzzle", "cloth_audio", "drop_audio", "impact_audio") groups=["luggage"]]
 collision_layer = 2
 collision_mask = 7
 mass = 2.0
 linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")
-display_name = "Pink Duck Duffel Bag"
 opening = NodePath("Model")
+compartment = NodePath("BaggageCompartment")
+puzzle = NodePath("InspectionPuzzle")
+display_name = "Pink Duck Duffel Bag"
 cloth_audio = NodePath("ClothAudio")
 drop_audio = NodePath("DropAudio")
 impact_audio = NodePath("ImpactAudio")
@@ -27,9 +31,16 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, -0.025)
 shape = SubResource("Box_case")
 
-[node name="CarryPivot" type="Marker3D" parent="."]
+[node name="CarryPivot" type="Marker3D" parent="." unique_id=1319812688]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, -0.025)
+
+[node name="InspectionPuzzle" parent="." unique_id=1028165188 instance=ExtResource("inspection_puzzle")]
+clue_position = Vector3(0, 0.23, 0.09)
+hardware_position = Vector3(0.12, 0.18, 0.15)
+
+[node name="BaggageCompartment" type="Node3D" parent="." unique_id=1676326619]
+script = ExtResource("inspection_compartment")
 
 [node name="Model" parent="." unique_id=961950592 instance=ExtResource("2_model")]
 

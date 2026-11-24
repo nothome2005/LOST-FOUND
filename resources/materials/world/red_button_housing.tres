@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://o1wc7xtw1ayw"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/red_button_housing_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/red_button_housing_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/red_button_housing_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://d0o8ig8qffp3b" path="res://assets/textures/world/red_button_housing_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://bfe2ty16t0p4i" path="res://assets/textures/world/red_button_housing_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://dutqi02ey7vvm" path="res://assets/textures/world/red_button_housing_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Red Button Industrial Enclosure"

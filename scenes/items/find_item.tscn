@@ -10,37 +10,37 @@ size = Vector3(0.1, 0.1, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_grip"]
 size = Vector3(0.12, 0.12, 0.12)
 
-[node name="FindItem" type="RigidBody3D" groups=["find_item"]]
+[node name="FindItem" type="RigidBody3D" unique_id=1477683201 groups=["find_item"]]
 collision_layer = 2
 collision_mask = 7
 freeze = true
 script = ExtResource("1_script")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1197417700]
 unique_name_in_owner = true
 shape = SubResource("BoxShape3D_body")
 
-[node name="ItemGrip" type="Area3D" parent="."]
+[node name="ItemGrip" type="Area3D" parent="." unique_id=265492420]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
 monitoring = false
 
-[node name="GripCollisionShape" type="CollisionShape3D" parent="ItemGrip"]
+[node name="GripCollisionShape" type="CollisionShape3D" parent="ItemGrip" unique_id=624584291]
 unique_name_in_owner = true
 shape = SubResource("BoxShape3D_grip")
 
-[node name="ModelContainer" type="Node3D" parent="."]
+[node name="ModelContainer" type="Node3D" parent="." unique_id=492410254]
 unique_name_in_owner = true
 
-[node name="PickupAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="PickupAudio" type="AudioStreamPlayer3D" parent="." unique_id=1694731659]
 unique_name_in_owner = true
 stream = ExtResource("2_pickup_audio")
 volume_db = -12.0
 unit_size = 2.0
 bus = &"SFX"
 
-[node name="DropAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="DropAudio" type="AudioStreamPlayer3D" parent="." unique_id=571551774]
 unique_name_in_owner = true
 stream = ExtResource("3_drop_audio")
 volume_db = -10.0

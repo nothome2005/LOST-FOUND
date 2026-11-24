@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://qrk76mrkxysg"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_machined_steel_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_machined_steel_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/archive_machined_steel_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://kpqb20dlyuuk" path="res://assets/textures/world/archive_machined_steel_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://bonlyuoiicdou" path="res://assets/textures/world/archive_machined_steel_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://54q6dbterdar" path="res://assets/textures/world/archive_machined_steel_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Archive Machined Steel"

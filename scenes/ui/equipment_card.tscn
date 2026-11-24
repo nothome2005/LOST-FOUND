@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://1dw05fkt6yrn"]
+
+[ext_resource type="Script" uid="uid://rdi3enktkufw" path="res://scripts/ui/equipment_card_view.gd" id="1"]
+[ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.135, 0.19, 0.19, 1)
+border_width_left = 2
+border_color = Color(0.36, 0.58, 0.47, 1)
+
+[node name="EquipmentCard" type="PanelContainer" unique_id=1194136022]
+theme_override_styles/panel = SubResource("Card")
+script = ExtResource("1")
+
+[node name="Fields" type="VBoxContainer" parent="." unique_id=1978137260]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ProductName" type="Label" parent="Fields" unique_id=755302549]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="Fields" unique_id=1980966091]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2")
+autowrap_mode = 3
+
+[node name="Buy" type="Button" parent="Fields" unique_id=1851764578]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_disabled_color = Color(0.62, 0.69, 0.65, 1)
+theme_override_fonts/font = ExtResource("2")
+
+[connection signal="pressed" from="Fields/Buy" to="." method="_on_buy_pressed"]
