@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"anomaly_detector"
+display_name = "Echo Detector"
+category = "Anomalies"
+description = "Beeps whenever bolts are nearby. An empty canned stew tin is somehow wedged inside."
+rarity = 3
+base_value = 150
+model_path = "res://assets/3d/finds/anomaly_detector/anomaly_detector.glb"
+collision_size = Vector3(0.084, 0.046, 0.148)
+collision_center = Vector3(0, 0.023, -0.01)
+shelf_rotation_deg = Vector3(68, 0, 0)
+material_type = "plastic"

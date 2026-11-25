@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"companion_cube"
+display_name = "Weighted Mini-Cube"
+category = "Anomalies"
+description = "Compact weighted souvenir with pink hearts. Passenger swears it talks and begs not to be thrown into the tube."
+rarity = 3
+base_value = 160
+model_path = "res://assets/3d/finds/companion_cube/companion_cube.glb"
+collision_size = Vector3(0.118, 0.116, 0.118)
+collision_center = Vector3(0, 0.058, 0)
+material_type = "metal"

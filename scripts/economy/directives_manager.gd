@@ -93,14 +93,49 @@ func issue_arrival_directive() -> void:
 	if not active_directives.is_empty() or ARRIVAL_DIRECTIVES.templates.is_empty():
 		return
 	var number: int = maxi(0, completed_directives.size() - 1)
-	var template: ContrabandDirectiveData = ARRIVAL_DIRECTIVES.templates[number % ARRIVAL_DIRECTIVES.templates.size()]
-	var next: ContrabandDirectiveData = template.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as ContrabandDirectiveData
-	next.id = StringName("arrival_security_%d" % (number + 1))
-	next.code_name = "CIRCULAR #%02d-SEC" % (number + 5)
-	next.date_str = "Inbound Shipment %02d · Terminal North" % (number + 2)
+	var settings: GameSettings = get_node_or_null("/root/Settings") as GameSettings
+	var next: ContrabandDirectiveData = null
+	if settings != null and settings.is_secrets_enabled() and randf() < settings.get_secret_chance(&"secret_directive"):
+		next = _build_secret_directive(number)
+	else:
+		var template: ContrabandDirectiveData = ARRIVAL_DIRECTIVES.templates[number % ARRIVAL_DIRECTIVES.templates.size()]
+		next = template.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as ContrabandDirectiveData
+		next.id = StringName("arrival_security_%d" % (number + 1))
+		next.code_name = "CIRCULAR #%02d-SEC" % (number + 5)
+		next.date_str = "Inbound Shipment %02d · Terminal North" % (number + 2)
 	active_directives.append(next)
 	directive_received.emit(next)
 	notification_posted.emit("NEW SECURITY CIRCULAR", next.subject, true)
+
+
+func _build_secret_directive(number: int) -> ContrabandDirectiveData:
+	var d: ContrabandDirectiveData = ContrabandDirectiveData.new()
+	d.id = StringName("arrival_secret_%d" % (number + 1))
+	d.code_name = "CIRCULAR #%02d-X" % (number + 7)
+	d.sender = "Special Anomalies Division"
+	d.subject = "Classified: Unregistered Crossover Artifacts"
+	d.date_str = "Special Transit %02d · Hangar 04" % (number + 2)
+	d.memo_text = "CLASSIFIED NOTICE:\n\nCustoms intelligence detected unauthorized transit of anomalous artifacts from Black Mesa, the Exclusion Zone, and Vault-Tec.\n\nConfiscate flagged items into the RED sorting tube immediately."
+	d.completion_bonus = 220
+	var pool: Array[Array] = [
+		[&"crowbar", "Red Crowbar", 95],
+		[&"portal_device", "Mini Portal Device", 130],
+		[&"companion_cube", "Weighted Mini-Cube", 110],
+		[&"nuka_flask", "Nuka Quantum Flask", 85],
+		[&"anomaly_detector", "Echo Detector", 100],
+		[&"pip_wrist", "Pip-Wrist Computer", 115],
+		[&"pocket_ball", "Pocket Ball Container", 90],
+	]
+	pool.shuffle()
+	for i: int in range(3):
+		var spec: Array = pool[i]
+		var entry: ContrabandEntry = ContrabandEntry.new()
+		entry.item_id = spec[0] as StringName
+		entry.display_name = String(spec[1])
+		entry.target_count = 1
+		entry.reward_per_unit = int(spec[2])
+		d.entries.append(entry)
+	return d
 
 ## Creates starting dispatch from command with list of prohibited items.
 func _init_default_directives() -> void:

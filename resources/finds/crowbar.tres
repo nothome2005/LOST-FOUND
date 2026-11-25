@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"crowbar"
+display_name = "Red Crowbar"
+category = "Anomalies"
+description = "Too heavy for carry-on. Traces of orange paint on the shaft and a 'Black Mesa Property' tag."
+rarity = 3
+base_value = 140
+model_path = "res://assets/3d/finds/crowbar/crowbar.glb"
+collision_size = Vector3(0.22, 0.025, 0.085)
+collision_center = Vector3(0, 0.012, -0.025)
+material_type = "metal"

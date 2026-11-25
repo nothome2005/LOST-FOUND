@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"nuka_flask"
+display_name = "Nuka Quantum Flask"
+category = "Anomalies"
+description = "Glowing blue 2077-vintage soda. Exceeds 100ml liquid limit — do not open during inspection."
+rarity = 2
+base_value = 95
+model_path = "res://assets/3d/finds/nuka_flask/nuka_flask.glb"
+collision_size = Vector3(0.062, 0.058, 0.152)
+collision_center = Vector3(0, 0.029, 0)
+material_type = "ceramic"

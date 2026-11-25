@@ -15,6 +15,12 @@ const ALL_ITEM_IDS: Array[StringName] = [
 	&"travel_mug", &"travel_umbrella", &"water_bottle", &"wristwatch",
 ]
 
+const SECRET_ITEM_IDS: Array[StringName] = [
+	&"crowbar", &"companion_cube", &"portal_device",
+	&"pip_wrist", &"anomaly_detector", &"nuka_flask",
+	&"stalker_bolt", &"pocket_ball", &"retro_cartridge",
+]
+
 const THEMATIC_POOLS: Dictionary = {
 	"duck_bag": [&"toy_duck", &"sunglasses", &"toiletry_pouch", &"folded_scarf"],
 	"travel_duffel": [&"ski_gloves", &"terminal_souvenir", &"water_bottle", &"travel_umbrella"],
@@ -63,6 +69,20 @@ static func pick_items_for_bag(bag_kind: String, count: int = -1) -> Array[FindI
 	var all_ids: Array[StringName] = get_all_item_ids()
 	var selected: Array[FindItemData] = []
 	var chosen_ids: Dictionary = {}
+
+	# Roll configured secret crossover events from Settings
+	var main_loop: MainLoop = Engine.get_main_loop()
+	if main_loop is SceneTree:
+		var settings: GameSettings = (main_loop as SceneTree).root.get_node_or_null("Settings") as GameSettings
+		if settings != null:
+			var rolled_secrets: Array[StringName] = settings.roll_secret_item_ids()
+			rolled_secrets.shuffle()
+			for secret_id: StringName in rolled_secrets:
+				if selected.size() >= count:
+					break
+				if not chosen_ids.has(secret_id):
+					chosen_ids[secret_id] = true
+					selected.append(get_item_data(secret_id))
 
 	# Guarantee at least 1-2 items from the thematic pool
 	var theme_picks: int = mini(count, preferred_pool.size())
