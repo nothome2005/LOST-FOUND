@@ -39,6 +39,16 @@ func owns_equipment(id: StringName) -> bool:
 	return owned_equipment.get(id, false)
 
 
+## Returns the prerequisite catalog entry missing for an equipment order, if any.
+func get_missing_prerequisite(id: StringName) -> EquipmentProduct:
+	var product: EquipmentProduct = EQUIPMENT_CATALOG.find_product(id)
+	if product == null or product.required_equipment == &"":
+		return null
+	if owns_equipment(product.required_equipment):
+		return null
+	return EQUIPMENT_CATALOG.find_product(product.required_equipment)
+
+
 ## Enables orders and installations for the current shift after the cargo ramp opens.
 func set_equipment_available(available: bool) -> void:
 	if equipment_available == available:
@@ -225,3 +235,24 @@ func process_scrap_item(item_id: StringName, item_display_name: String, base_val
 	})
 	notification_posted.emit("RECYCLED DEPOSIT", "%s (+%d CR)" % [item_display_name, payout], false)
 	return payout
+
+
+## Records a sorting mistake when an item is vacuumed into the wrong tube.
+func record_sorting_error(item_id: StringName, item_display_name: String, penalty: int, was_prohibited: bool) -> int:
+	var applied_penalty: int = mini(balance, maxi(0, penalty))
+	balance -= applied_penalty
+	balance_changed.emit(balance)
+	confiscation_log.append({
+		"item_id": item_id,
+		"name": item_display_name + " (Wrong Tube)",
+		"reward": -applied_penalty,
+		"time": Time.get_time_string_from_system()
+	})
+	var title: String = "CONTRABAND MISSED!" if was_prohibited else "SORTING ERROR"
+	var msg: String = (
+		"%s was prohibited — use Red Tube! (-%d CR)" % [item_display_name, applied_penalty]
+		if was_prohibited else
+		"%s is permitted — use Green Tube! (-%d CR)" % [item_display_name, applied_penalty]
+	)
+	notification_posted.emit(title, msg, false)
+	return applied_penalty

@@ -41,6 +41,7 @@ var _workbench: StaticBody3D
 var _bin_workbench: StaticBody3D
 var _find_drop_parent: Node3D
 var _shelf: Node
+var _sorting_tube: Node
 var _door: Node3D
 var _placement: Transform3D
 var _can_place: bool = false
@@ -118,6 +119,12 @@ func pick_up_direct(pickup_item: RigidBody3D) -> void:
 func throw_item() -> void:
 	if held_item == null or is_dragging() or carry_component == null:
 		return
+	if _sorting_tube != null and held_item is FindItem and not held_item.is_in_group("intake_bin"):
+		var tube_item: FindItem = carry_component.release_held_item() as FindItem
+		if tube_item != null:
+			_sorting_tube.call("suck_item", tube_item)
+		_update_context()
+		return
 	var forward: Vector3 = -global_transform.basis.z
 	var is_bin_targeted: bool = not held_item.is_in_group("intake_bin") and (
 		(_find_drop_parent != null and _find_drop_parent.is_in_group("intake_bin_contents")) \
@@ -147,6 +154,8 @@ func get_inspection_item() -> RigidBody3D:
 func set_inspection_item(item: RigidBody3D) -> void:
 	if inspector_component != null:
 		inspector_component.set_inspection_item(item)
+	if item == null and _inspection_tools != null:
+		_inspection_tools.reset_uv_aim()
 	target_position = _body_ray_target
 	if lock_ray != null:
 		lock_ray.target_position = _lock_ray_target
@@ -158,6 +167,9 @@ func set_inspection_item(item: RigidBody3D) -> void:
 func aim_inspection_pointer(pointer: Vector2, camera: Camera3D) -> void:
 	if inspector_component != null and lock_ray != null:
 		inspector_component.aim_pointer(pointer, camera, self, lock_ray, _body_ray_target.length(), _lock_ray_target.length())
+	if _inspection_tools != null and camera != null:
+		var uv_target: Vector3 = get_collision_point() if is_colliding() else camera.project_ray_origin(pointer) + camera.project_ray_normal(pointer) * 1.4
+		_inspection_tools.aim_uv_at(uv_target)
 	_update_context()
 
 
@@ -173,9 +185,14 @@ func operate_baggage() -> void:
 	if lock != null and _inspection_tools != null and lock.apply_inspection_tool(_inspection_tools.equipped, area):
 		_update_context()
 		return
+	var aimed_find: FindItem = _aimed_find_item()
+	if area == null and aimed_find == null and _inspection_tools != null and _inspection_tools.equipped == &"uv_light":
+		_inspection_tools.toggle_uv()
+		_update_context()
+		return
 	var col_pt: Vector3 = lock_ray.get_collision_point() if lock_ray != null else Vector3.ZERO
 	if inspector_component != null:
-		inspector_component.operate(area, col_pt, _aimed_find_item())
+		inspector_component.operate(area, col_pt, aimed_find)
 	_update_context()
 
 
@@ -236,6 +253,9 @@ func interact() -> void:
 			if not placed_in_bag:
 				if _bin_workbench != null:
 					if not _bin_workbench.call("dock_bin", item):
+						return
+				elif _sorting_tube != null and item is FindItem:
+					if not _sorting_tube.call("suck_item", item):
 						return
 				elif _workbench != null and not (item is FindItem):
 					if not _workbench.place_item(item):
@@ -381,6 +401,7 @@ func _update_context() -> void:
 	_bin_workbench = null
 	_find_drop_parent = null
 	_shelf = null
+	_sorting_tube = null
 	_door = null
 
 	if held_item != null:
@@ -411,6 +432,15 @@ func _update_context() -> void:
 					_shelf = shelf
 					_can_place = false
 					action = "Shelf is full"
+				elif not is_bin and surface != null and surface.is_in_group("sorting_tube"):
+					_sorting_tube = surface
+					_can_place = true
+					action = surface.call("get_deposit_prompt")
+				elif not is_bin and surface != null and surface.has_method("get_sorting_tube_at") \
+						and surface.call("get_sorting_tube_at", get_collision_point()) != null:
+					_sorting_tube = surface.call("get_sorting_tube_at", get_collision_point())
+					_can_place = true
+					action = _sorting_tube.call("get_deposit_prompt")
 				elif not is_bin and surface != null and surface.has_method("get_find_drop"):
 					var drop_point: Vector3 = get_collision_point()
 					var points_down: bool = get_collision_normal().dot(Vector3.UP) > 0.7
@@ -455,11 +485,11 @@ func _update_context() -> void:
 					_can_place = true
 					_drop_gravity = false
 					action = "E  ·  Place Down"
-			elif get_collision_normal().dot(Vector3.UP) > 0.7:
+			elif (collider is StaticBody3D and collider.has_method("get_placement_prompt")) or get_collision_normal().dot(Vector3.UP) > 0.7:
 				if collider is StaticBody3D and collider.has_method("can_accept"):
 					_workbench = collider as StaticBody3D
 					_can_place = _workbench.can_accept(held_item)
-				else:
+				elif get_collision_normal().dot(Vector3.UP) > 0.7:
 					var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
 					_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
 					_can_place = held_item.can_place(_placement)
@@ -556,6 +586,9 @@ func _update_context() -> void:
 			cursor = pressed_cur
 	else:
 		cursor = &""
+
+	if _inspection_tools != null:
+		_inspection_tools.set_carrying(held_item != null)
 
 	if cursor != _last_inspection_cursor:
 		_last_inspection_cursor = cursor

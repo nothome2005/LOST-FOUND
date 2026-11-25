@@ -89,15 +89,24 @@ func _run_opener(_product_id: StringName = &"") -> void:
 	if not opener.installed or not is_instance_valid(workbench) or is_instance_valid(_automatic_bag):
 		return
 	var luggage: Suitcase = workbench.get("item") as Suitcase
-	if luggage == null or luggage.opening.is_lid_open():
+	if luggage == null:
+		if _product_id != &"":
+			_economy.notification_posted.emit("BENCH OPENER", "Place a closed case on the workbench first.", false)
+		return
+	if luggage.opening.is_lid_open():
+		if _product_id != &"":
+			_economy.notification_posted.emit("BENCH OPENER", "Case lid is already open.", false)
 		return
 	var problem: String = automatic_opening_problem(luggage)
 	if not problem.is_empty():
-		review_requested.emit(luggage, problem)
+		if luggage.requires_manual_review():
+			review_requested.emit(luggage, problem)
+		else:
+			_economy.notification_posted.emit("BENCH OPENER", problem, false)
 		return
 	var has_laser: bool = _economy.owns_equipment(&"laser_cutter")
 	if not luggage.opening.can_auto_open(has_laser):
-		review_requested.emit(luggage, "Opening cycle could not release the lock")
+		_economy.notification_posted.emit("BENCH OPENER", "Finish or release the active lock first.", false)
 		return
 	opener.run_cycle()
 	await luggage.opening.auto_open(opening_time, has_laser)
@@ -109,20 +118,25 @@ func _on_work_timeout() -> void:
 		return
 	var automatic: bool = is_instance_valid(_automatic_bag)
 	var luggage: Suitcase = _automatic_bag if automatic else workbench.get("item") as Suitcase
-	if luggage == null or not luggage.opening.is_lid_open() or luggage.requires_manual_review():
+	if luggage == null or not luggage.opening.is_ready_for_arm() or luggage.requires_manual_review():
 		return
 	var bin: FindItem = workbench.get("intake_bin") as FindItem
-	if not is_instance_valid(bin):
+	var red_tube: SortingTube = workbench.call("get_red_sorting_tube") as SortingTube if workbench.has_method("get_red_sorting_tube") else null
+	if not is_instance_valid(bin) and not is_instance_valid(red_tube):
 		if automatic:
 			_reject_automatic(luggage, "Secured intake is unavailable")
 		return
-	if not automatic and bin.get_parent() != workbench.get("bin_dock"):
+	if is_instance_valid(bin) and not automatic and bin.get_parent() != workbench.get("bin_dock"):
 		return
+	var player_node: Node = get_tree().get_first_node_in_group(&"player")
+	var dragged_find: FindItem = _get_dragged_find_item(player_node)
 	var compartment: BaggageCompartment = luggage.get_compartment()
 	for record: BaggageSlotRecord in luggage.get_manifest().get_active_records():
 		if not _economy.is_item_prohibited(record.item_id):
 			continue
 		var find: FindItem = compartment.live_items.get(record.item_id) as FindItem
+		if is_instance_valid(find) and find == dragged_find:
+			return
 		if is_instance_valid(find) and find.get_parent() == compartment and (automatic or find.collision_layer != 0):
 			_take_find(find, bin, compartment, automatic)
 		elif automatic:
@@ -132,8 +146,22 @@ func _on_work_timeout() -> void:
 		_automatic_bag = null
 		cleared.emit(luggage)
 	elif luggage == _line_bag and not luggage.has_meta(&"manual_review"):
+		if player_node != null and player_node.call("is_inspecting") and player_node.get("_inspection_item") == luggage:
+			return
 		_line_bag = null
 		cleared.emit(luggage)
+
+
+func _get_dragged_find_item(player_node: Node) -> FindItem:
+	if player_node == null:
+		return null
+	var interaction: Node = player_node.get("interaction") as Node
+	if interaction == null:
+		return null
+	var inspector: Node = interaction.get("inspector_component") as Node
+	if inspector == null:
+		return null
+	return inspector.call("get_grabbed_find_item") as FindItem
 
 
 func _take_find(find: FindItem, bin: FindItem, compartment: BaggageCompartment, automatic: bool) -> void:
@@ -144,10 +172,13 @@ func _take_find(find: FindItem, bin: FindItem, compartment: BaggageCompartment, 
 	var transit: Tween = create_tween()
 	transit.tween_property(find, "global_position", _gripper.global_position, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	var dock: Marker3D = workbench.get("bin_dock") as Marker3D
-	var destination: Vector3 = dock.global_position if automatic else bin.global_position
+	var red_tube: SortingTube = workbench.call("get_red_sorting_tube") as SortingTube if workbench.has_method("get_red_sorting_tube") else null
+	var destination: Vector3 = red_tube.global_position if is_instance_valid(red_tube) else (dock.global_position if automatic else bin.global_position)
 	transit.tween_property(find, "global_position", destination + Vector3.UP * 0.26, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await transit.finished
-	if is_instance_valid(bin) and (automatic or bin.get_parent() == dock):
+	if is_instance_valid(red_tube):
+		red_tube.suck_item(find)
+	elif is_instance_valid(bin) and (automatic or bin.get_parent() == dock):
 		bin.call("accept_automatic_deposit", find, automatic)
 	elif is_instance_valid(compartment):
 		compartment.put_item_inside(find)
