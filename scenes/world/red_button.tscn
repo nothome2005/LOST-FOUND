@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cih8g2t8k7w3a"]
 
 [ext_resource type="Script" uid="uid://df46x7f66r0ay" path="res://scenes/world/red_button.gd" id="1_script"]
-[ext_resource type="AudioStream" path="res://resources/audio/latch_clicks.tres" id="2_click"]
+[ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="2_click"]
 [ext_resource type="PackedScene" uid="uid://coae77edrexkt" path="res://assets/3d/equipment/red_button/red_button.glb" id="3_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_button"]
@@ -44,10 +44,10 @@ shape = SubResource("BoxShape3D_button")
 
 [node name="IndicatorLight" type="OmniLight3D" parent="." unique_id=250227111]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.069, -0.145)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.069, -0.13084294)
 light_color = Color(0.2, 0.95, 0.3, 1)
-light_energy = 0.35
-omni_range = 0.64
+light_energy = 0.5
+omni_range = 0.03373135
 
 [node name="ClickAudio" type="AudioStreamPlayer3D" parent="." unique_id=335851740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.07)

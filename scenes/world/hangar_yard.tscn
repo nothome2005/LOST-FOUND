@@ -45,7 +45,7 @@
 [ext_resource type="Material" uid="uid://cdacbeiqkd1m3" path="res://resources/materials/world/yard_dirt.tres" id="52_dirt"]
 [ext_resource type="Material" uid="uid://bktqxevjvfcbn" path="res://resources/materials/world/yard_gravel.tres" id="53_gravel"]
 [ext_resource type="Material" uid="uid://bb8rcxsr0nm2d" path="res://resources/materials/world/yard_crack.tres" id="54_crack"]
-[ext_resource type="MultiMesh" path="res://resources/meshes/yard_edge_lights.res" id="55_edgemm"]
+[ext_resource type="MultiMesh" uid="uid://cp2rnrhye83ww" path="res://resources/meshes/yard_edge_lights.res" id="55_edgemm"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_grass_north"]
 material = ExtResource("3_grass")
@@ -948,14 +948,6 @@ shape = SubResource("BoxShape_tug")
 
 [node name="Cart01" type="CollisionShape3D" parent="PropCollision" unique_id=1613643536]
 transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 5.525, 0.53, 7.30444)
-shape = SubResource("BoxShape_cart")
-
-[node name="Cart02" type="CollisionShape3D" parent="PropCollision" unique_id=1641252507]
-transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 3.875, 0.53, 6.17444)
-shape = SubResource("BoxShape_cart")
-
-[node name="Cart03" type="CollisionShape3D" parent="PropCollision" unique_id=346348129]
-transform = Transform3D(-0.5646, 0, 0.8253, 0, 1, 0, -0.8253, 0, -0.5646, 2.225, 0.53, 5.04444)
 shape = SubResource("BoxShape_cart")
 
 [node name="Cart04" type="CollisionShape3D" parent="PropCollision" unique_id=2100000101]

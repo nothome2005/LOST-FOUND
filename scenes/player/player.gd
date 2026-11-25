@@ -25,6 +25,7 @@ signal inspection_changed(active: bool)
 @onready var _coffee_timer: Timer = %CoffeeTimer
 
 var _inspection_item: RigidBody3D
+var _in_inspection_view: bool = false
 var _walk_view: Transform3D
 var _walk_fov: float
 var _view_tween: Tween
@@ -117,7 +118,7 @@ func _handle_mouse_motion(event: InputEventMouseMotion) -> void:
 
 ## Returns whether the player is working on a docked case.
 func is_inspecting() -> bool:
-	return is_instance_valid(_inspection_item)
+	return _in_inspection_view and is_instance_valid(_inspection_item)
 
 
 func _begin_inspection() -> void:
@@ -126,6 +127,7 @@ func _begin_inspection() -> void:
 		return
 	var viewpoint: Marker3D = item.get("inspection_view") as Marker3D
 	_inspection_item = item
+	_in_inspection_view = true
 	_walk_view = camera.transform
 	_walk_fov = camera.fov
 	interaction.set_inspection_item(item)
@@ -144,6 +146,7 @@ func _end_inspection(animate: bool) -> void:
 	if _view_tween != null:
 		_view_tween.kill()
 	_inspection_item = null
+	_in_inspection_view = false
 	interaction.set_inspection_item(null)
 	inspection_changed.emit(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_CAPTURED
@@ -217,6 +220,8 @@ func _notification(what: int) -> void:
 			interaction.release_baggage()
 
 func _physics_process(delta: float) -> void:
+	if _in_inspection_view and (not is_instance_valid(_inspection_item) or not is_instance_valid(_inspection_item.get("inspection_view"))):
+		_end_inspection(true)
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction: Vector3 = global_basis * Vector3(input.x, 0.0, input.y)
 	var speed: float = sprint_speed if Input.is_action_pressed("sprint") else walk_speed * _coffee_multiplier
