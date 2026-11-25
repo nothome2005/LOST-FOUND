@@ -16,6 +16,12 @@ extends BaggageBase
 @export_group("Tag")
 ## Chance of having a tag if not explicitly set (0.70 = 70% with tag, 30% mystery without tag).
 @export_range(0.0, 1.0, 0.05) var tag_chance: float = 0.70
+## Whether lid tags on this bag loop around a strap rather than adhering as flat stickers.
+@export var lid_uses_loop_tag: bool = false
+## Mesh assigned when the tag sits on the lid mount.
+@export var lid_tag_mesh: Mesh = preload("res://resources/meshes/baggage/baggage_tag_flat.res")
+## Mesh assigned when the tag hangs from the carry handle mount.
+@export var handle_tag_mesh: Mesh = preload("res://resources/meshes/baggage/baggage_tag.res")
 
 @onready var mesh_instance: MeshInstance3D = (%Mesh if has_node("%Mesh") else get_node_or_null("Mesh")) as MeshInstance3D
 @onready var sticker_mesh: MeshInstance3D = (%Sticker if has_node("%Sticker") else get_node_or_null("Sticker")) as MeshInstance3D
@@ -38,6 +44,8 @@ func _ready() -> void:
 		has_tag = (randf() < tag_chance)
 		if has_tag:
 			var r: float = randf()
+			var max_roll: float = 0.82 if (tag_mount == 0 and not lid_uses_loop_tag) else 1.0
+			r *= max_roll
 			if r < 0.30:
 				tag_index = 0
 			elif r < 0.48:
@@ -51,7 +59,9 @@ func _ready() -> void:
 			else:
 				tag_index = 5
 	if tag_mount < 0:
-		tag_mount = randi() % 2
+		tag_mount = 1 if (not lid_uses_loop_tag and tag_index >= 4) else (randi() % 2)
+	elif tag_mount != 1 and not lid_uses_loop_tag and tag_index >= 4:
+		tag_mount = 1
 	_apply_tag()
 
 
@@ -61,11 +71,17 @@ func _apply_tag() -> void:
 	if not has_tag or tag_index < 0:
 		tag_mesh.visible = false
 		return
+	if tag_mount != 1 and not lid_uses_loop_tag and tag_index >= 4:
+		tag_mount = 1
 	tag_mesh.visible = true
 	tag_mesh.set_instance_shader_parameter("tag_index", tag_index)
 	if tag_mount == 1 and is_instance_valid(tag_mount_handle):
+		if handle_tag_mesh != null:
+			tag_mesh.mesh = handle_tag_mesh
 		tag_mesh.transform = tag_mount_handle.transform
 	elif is_instance_valid(tag_mount_lid):
+		if lid_tag_mesh != null:
+			tag_mesh.mesh = lid_tag_mesh
 		tag_mesh.transform = tag_mount_lid.transform
 
 

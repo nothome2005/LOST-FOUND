@@ -58,9 +58,9 @@ def _duffel(interior, lid, front, w, d, h, lining):
               (w * .345, y, .012), seams)
     for side in (-1, 1):
         x = side * w * .336
-        box("EndPocket", (x, 0, .065), (.081, d * .53, .130), lining, interior, .015)
-        tube("ElasticPocketMouth", [(x - .041, -d * .23, .124),
-                                   (x, -d * .26, .136), (x + .041, -d * .22, .124)],
+        box("EndPocket", (x, 0, .052), (.081, d * .53, .102), lining, interior, .015)
+        tube("ElasticPocketMouth", [(x - .041, -d * .23, .098),
+                                   (x, -d * .26, .108), (x + .041, -d * .22, .098)],
              .004, seams, interior)
     for cover, y in ((lid, d * .25), (front, -d * .25)):
         _pocket(cover, 0, y, h - .015, w * .67, d * .28, canvas, seams, inside_lid=True)
@@ -199,8 +199,8 @@ def build_interior_and_open(kind, interior, hinge, lid, front, w, d, base, h, li
         return 30
     if kind == "travel_duffel":
         _duffel(interior, lid, front, w, d, h, lining)
-        _rotations(hinge, [(1, (0, 0, 0)), (43, (126, 0, 0))])
-        _rotations(front, [(1, (0, 0, 0)), (43, (-117, 0, 0))])
+        _rotations(hinge, [(1, (0, 0, 0)), (43, (128, 0, 0))])
+        _rotations(front, [(1, (0, 0, 0)), (43, (-122, 0, 0))])
         _as_open_clip(hinge, front)
         return 43
     if kind == "metal_case":

@@ -15,6 +15,8 @@ const GRIP_END_TOLERANCE: float = 0.003
 @export var lid_animation: AnimationPlayer
 ## Aim region attached to the moving edge of the lid.
 @export var lid_grip: Area3D
+## Optional additional aim regions (e.g. second flap on a split-top duffel).
+@export var extra_lid_grips: Array[Area3D] = []
 ## Every mechanism that must release before the lid can move.
 @export var locks: Array[BaggageLock]
 ## Initial lift as a fraction of the Open clip when the final lock releases.
@@ -33,11 +35,14 @@ const GRIP_END_TOLERANCE: float = 0.003
 @export var lid_tag: MeshInstance3D
 ## Tag mesh attached to the carry handle.
 @export var handle_tag: MeshInstance3D
+## Whether lid tags wrap around a strap/loop instead of adhering as flat stickers.
+@export var lid_uses_loop_tag: bool = false
 
 var _at_workbench: bool = false
 var _player_operated: bool = true
 var _unlocked: bool = false
 var _grabbed: bool = false
+var _active_grip: Area3D
 var _popping_lid: bool = false
 var _resetting_locks: bool = false
 var _lifted_during_grip: bool = false
@@ -55,7 +60,8 @@ func _ready() -> void:
 
 ## Shows the selected tag on its authored mount. A negative index hides both tags.
 func set_tag(index: int, mount: int) -> void:
-	var active_tag: MeshInstance3D = handle_tag if mount == 1 else lid_tag
+	var resolved_mount: int = 1 if (mount != 1 and not lid_uses_loop_tag and index >= 4) else mount
+	var active_tag: MeshInstance3D = handle_tag if resolved_mount == 1 else lid_tag
 	for tag: MeshInstance3D in [lid_tag, handle_tag]:
 		if tag == null:
 			continue
@@ -144,7 +150,7 @@ func get_prompt() -> String:
 
 ## Returns whether the aimed lid grip is currently available.
 func can_grab_lid(target: Area3D) -> bool:
-	return target == lid_grip and _player_operated and _at_workbench and _unlocked and not _popping_lid and not _resetting_locks and not _automation_running
+	return target != null and _get_all_lid_grips().has(target) and _player_operated and _at_workbench and _unlocked and not _popping_lid and not _resetting_locks and not _automation_running
 
 
 ## Describes the action available at the lid edge.
@@ -159,13 +165,14 @@ func begin_lid_drag(target: Area3D, hit_position: Vector3) -> bool:
 	if _grabbed or not can_grab_lid(target):
 		return false
 	_grabbed = true
+	_active_grip = target
 	_lifted_during_grip = _lid_progress > 0.0
-	var local_grip: Vector3 = lid_grip.to_local(hit_position)
+	var local_grip: Vector3 = target.to_local(hit_position)
 	_grip_arc.resize(GRIP_ARC_SEGMENTS + 1)
 	for index: int in range(GRIP_ARC_SEGMENTS + 1):
 		var progress: float = float(index) / GRIP_ARC_SEGMENTS
 		lid_animation.seek(progress * _clip_length, true, true)
-		_grip_arc[index] = lid_grip.to_global(local_grip)
+		_grip_arc[index] = target.to_global(local_grip)
 	lid_animation.seek(_lid_progress * _clip_length, true, true)
 	return true
 
@@ -214,6 +221,7 @@ func aim_held_lid(ray_start: Vector3, ray_end: Vector3) -> void:
 ## Keeps the current pose and resets the locks only after the lid is fully shut.
 func end_lid_drag() -> void:
 	_grabbed = false
+	_active_grip = null
 	if not _lifted_during_grip:
 		return
 	# The fitted release point can sit a segment past the closed end.
@@ -268,11 +276,27 @@ func is_lid_open() -> bool:
 	return _lid_progress > 0.05
 
 
+## Prevents automated arms from reaching in before the lid opens clear of the cavity.
+func is_ready_for_arm() -> bool:
+	return _lid_progress >= 0.45 and not _automation_running
+
+
 func get_lid_progress() -> float:
 	return _lid_progress
+
+
+func _get_all_lid_grips() -> Array[Area3D]:
+	var grips: Array[Area3D] = []
+	if lid_grip != null:
+		grips.append(lid_grip)
+	for grip: Area3D in extra_lid_grips:
+		if grip != null and not grips.has(grip):
+			grips.append(grip)
+	return grips
 
 
 func _update_targets() -> void:
 	for lock: BaggageLock in locks:
 		lock.set_available(_player_operated and _at_workbench and not _unlocked and not _resetting_locks and not _automation_running)
-	lid_grip.set_deferred("collision_layer", interaction_layer if can_grab_lid(lid_grip) else 0)
+	for grip: Area3D in _get_all_lid_grips():
+		grip.set_deferred("collision_layer", interaction_layer if can_grab_lid(grip) else 0)

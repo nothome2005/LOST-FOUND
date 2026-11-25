@@ -11,7 +11,7 @@ from modeling import box, cylinder, empty, material, mesh, outline, rings, spher
 # Width, depth, base depth, lid depth, corner radius and Blender preview color.
 CASES = {
     "duck_bag": (0.49, 0.34, 0.127, 0.048, 0.090, "C56389"),
-    "travel_duffel": (0.63, 0.34, 0.225, 0.067, 0.115, "517C70"),
+    "travel_duffel": (0.63, 0.38, 0.135, 0.115, 0.115, "517C70"),
     "metal_case": (0.53, 0.36, 0.120, 0.043, 0.035, "D38B55"),
     "leather_trunk": (0.65, 0.43, 0.190, 0.074, 0.040, "996642"),
     "spinner_suitcase": (0.42, 0.64, 0.148, 0.087, 0.070, "467990"),

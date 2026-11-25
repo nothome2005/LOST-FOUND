@@ -220,11 +220,13 @@ func excavate_slot(coord: Vector3i) -> void:
 		_disconnect_bag(bag)
 		var active_container: Node3D = node_pool.get_active_container()
 		if bag.get_parent() == active_container:
-			var global_tr: Transform3D = bag.global_transform
+			var has_transform: bool = bag.is_inside_tree()
+			var global_tr: Transform3D = bag.global_transform if has_transform else Transform3D.IDENTITY
 			active_container.remove_child(bag)
-			if get_parent() != null:
+			if get_parent() != null and is_inside_tree():
 				get_parent().add_child(bag)
-				bag.global_transform = global_tr
+				if has_transform and bag.is_inside_tree():
+					bag.global_transform = global_tr
 			else:
 				bag.queue_free()
 				bag = null
@@ -347,6 +349,8 @@ func _ensure_slot_node(slot: CargoGrid.SlotData) -> void:
 		node.call("set_sticker", slot.sticker_index)
 	if node.has_method("set_tag"):
 		node.call("set_tag", slot.tag_index, slot.tag_mount)
+	if slot.shipment_seed != 0 and "shipment_seed" in node:
+		node.set("shipment_seed", slot.shipment_seed)
 
 	_connect_bag(node, slot.coord)
 

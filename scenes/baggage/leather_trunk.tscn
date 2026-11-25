@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dgcd66eplg184" path="res://scenes/baggage/locks/combination_lock.tscn" id="2_lock"]
 [ext_resource type="Script" uid="uid://de5hi0w8sj72i" path="res://scripts/baggage/baggage_opening.gd" id="3_opening"]
 [ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="4_opens"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://uoqli74lu24y" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag_flat.res" id="7_tag_flat_mesh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.36, 0.108, 0.11)
@@ -21,15 +22,15 @@ handle_tag = NodePath("Model/LeatherTrunk/Handle/DynamicTagHandle")
 
 [node name="Model" parent="." unique_id=16716928 instance=ExtResource("1_model")]
 
-[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/LeatherTrunk/Handle" parent_id_path=PackedInt32Array(16716928, 2025642789) index="1" unique_id=912185982]
-transform = Transform3D(-0.6, 0, 0, 0, 0.09, -0.593212, 0, -0.593212, -0.09, -0.045, 0.004568, -0.061)
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/LeatherTrunk/Handle" parent_id_path=PackedInt32Array(16716928, 1662118436) index="1" unique_id=912185982]
+transform = Transform3D(-1, 0, 0, 0, 0.309017, -0.951057, 0, -0.951057, -0.309017, -0.075, 0, -0.058)
 visible = false
 mesh = ExtResource("6_tag_mesh")
 
-[node name="BaggageTag" parent="Model/LeatherTrunk/Lid" parent_id_path=PackedInt32Array(16716928, 488507188) index="0" unique_id=1476423425]
+[node name="BaggageTag" parent="Model/LeatherTrunk/Lid" parent_id_path=PackedInt32Array(16716928, 1398312294) index="0" unique_id=1122825212]
 visible = false
 
-[node name="LidGrip" type="Area3D" parent="Model/LeatherTrunk/Lid" parent_id_path=PackedInt32Array(16716928, 488507188) index="3" unique_id=129474823]
+[node name="LidGrip" type="Area3D" parent="Model/LeatherTrunk/Lid" parent_id_path=PackedInt32Array(16716928, 1398312294) index="3" unique_id=129474823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.039, -0.382)
 collision_layer = 0
 collision_mask = 0
@@ -39,12 +40,12 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/LeatherTrunk/Lid/LidGrip" unique_id=778027980]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="DynamicTag" type="MeshInstance3D" parent="Model/LeatherTrunk/Lid" parent_id_path=PackedInt32Array(16716928, 488507188) index="4" unique_id=93850008]
-transform = Transform3D(0.678776, 0, 0.040776, 0, 0.68, 0, -0.040776, 0, 0.678776, -0.105, 0.077, -0.355)
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/LeatherTrunk/Lid" parent_id_path=PackedInt32Array(16716928, 1398312294) index="4" unique_id=93850008]
+transform = Transform3D(-0.970296, 0, 0.241922, 0, 1, 0, -0.241922, 0, -0.970296, -0.118, 0.0744, -0.3)
 visible = false
-mesh = ExtResource("6_tag_mesh")
+mesh = ExtResource("7_tag_flat_mesh")
 
-[node name="CombinationLock" parent="Model/LeatherTrunk/LockMount" parent_id_path=PackedInt32Array(16716928, 465508787) index="0" unique_id=705361377 instance=ExtResource("2_lock")]
+[node name="CombinationLock" parent="Model/LeatherTrunk/LockMount" parent_id_path=PackedInt32Array(16716928, 160460634) index="0" unique_id=705361377 instance=ExtResource("2_lock")]
 
 [node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1700490671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

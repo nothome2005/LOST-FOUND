@@ -65,8 +65,8 @@ const PILE_DECOR_LAYER: int = 6
 @export var has_tag: bool = true
 ## Tag variant index (0..5). Set to -1 to hide.
 @export_range(-1, 5, 1) var tag_index: int = -1
-## Tag mount location: 0 = Lid, 1 = Handle.
-@export_range(-1, 1, 1) var tag_mount: int = 0
+## Tag mount location: -1 = Randomize, 0 = Lid, 1 = Handle.
+@export_range(-1, 1, 1) var tag_mount: int = -1
 
 @onready var collision: CollisionShape3D = (%CollisionShape3D if has_node("%CollisionShape3D") else get_node_or_null("CollisionShape3D")) as CollisionShape3D
 @onready var carry_pivot: Marker3D = (%CarryPivot if has_node("%CarryPivot") else get_node_or_null("CarryPivot")) as Marker3D

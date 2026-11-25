@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cvsv5ivwyq46v" path="res://assets/3d/locks/toggle_latch/toggle_latch.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
-[ext_resource type="AudioStream" path="res://resources/audio/latch_clicks.tres" id="3_latch"]
+[ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="3_latch"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.063, 0.08, 0.072)

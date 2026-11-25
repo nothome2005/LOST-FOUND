@@ -6,7 +6,8 @@
 [ext_resource type="Curve3D" uid="uid://cswr3uf7c38r3" path="res://resources/baggage/spinner_suitcase_zipper.tres" id="4_zipper_path"]
 [ext_resource type="Material" uid="uid://dh7rx2ije7u3a" path="res://resources/baggage/zipper_teeth.tres" id="5_zipper_teeth"]
 [ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="6_opens"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://uoqli74lu24y" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag_flat.res" id="7_tag_flat_mesh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.104, 0.115, 0.4)
@@ -22,21 +23,21 @@ handle_tag = NodePath("Model/SpinnerSuitcase/Handle/DynamicTagHandle")
 
 [node name="Model" parent="." unique_id=275494095 instance=ExtResource("1_model")]
 
-[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/SpinnerSuitcase/Handle" parent_id_path=PackedInt32Array(275494095, 1202934362) index="1" unique_id=1662218926]
-transform = Transform3D(-0.5, 0, 0, 0, 0.075, -0.494343, 0, -0.494343, -0.075, -0.045, 0.005857, -0.061)
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/SpinnerSuitcase/Handle" parent_id_path=PackedInt32Array(275494095, 920425822) index="1" unique_id=1662218926]
+transform = Transform3D(-1, 0, 0, 0, 0.309017, -0.951057, 0, -0.951057, -0.309017, -0.038, 0, -0.058)
 visible = false
 mesh = ExtResource("6_tag_mesh")
 
-[node name="BaggageTag" parent="Model/SpinnerSuitcase/Lid/LidFrame" parent_id_path=PackedInt32Array(275494095, 185838079) index="0" unique_id=1610367017]
+[node name="BaggageTag" parent="Model/SpinnerSuitcase/Lid/LidFrame" parent_id_path=PackedInt32Array(275494095, 134431924) index="0" unique_id=1474636611]
 visible = false
 
-[node name="ZipperUpperRow" parent="Model/SpinnerSuitcase/Lid/LidFrame" parent_id_path=PackedInt32Array(275494095, 185838079) index="4" unique_id=1123463690]
+[node name="ZipperUpperRow" parent="Model/SpinnerSuitcase/Lid/LidFrame" parent_id_path=PackedInt32Array(275494095, 134431924) index="4" unique_id=610850895]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, 0.0095, 0)
 
-[node name="LidGrip" type="Area3D" parent="Model/SpinnerSuitcase/Lid" parent_id_path=PackedInt32Array(275494095, 1963380582) index="1" unique_id=528772306]
+[node name="LidGrip" type="Area3D" parent="Model/SpinnerSuitcase/Lid" parent_id_path=PackedInt32Array(275494095, 1745948106) index="1" unique_id=528772306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.053, 0)
 collision_layer = 0
 collision_mask = 0
@@ -46,18 +47,18 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/SpinnerSuitcase/Lid/LidGrip" unique_id=207054283]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="DynamicTag" type="MeshInstance3D" parent="Model/SpinnerSuitcase/Lid" parent_id_path=PackedInt32Array(275494095, 1963380582) index="2" unique_id=1620255628]
-transform = Transform3D(0.49, 0, 0, 0, 0.49, 0, 0, 0, 0.49, 0.118, 0.09, -0.19)
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/SpinnerSuitcase/Lid" parent_id_path=PackedInt32Array(275494095, 1745948106) index="2" unique_id=1620255628]
+transform = Transform3D(-0.948698, 0, -0.049719, 0, 1, 0, 0.049719, 0, -0.948698, 0.10875, 0.0874, -0.125)
 visible = false
-mesh = ExtResource("6_tag_mesh")
+mesh = ExtResource("7_tag_flat_mesh")
 
-[node name="ZipperPull" parent="Model/SpinnerSuitcase/LockMount" parent_id_path=PackedInt32Array(275494095, 49335919) index="0" unique_id=1080823881 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
+[node name="ZipperPull" parent="Model/SpinnerSuitcase/LockMount" parent_id_path=PackedInt32Array(275494095, 668998244) index="0" unique_id=1080823881 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
 drag_path = ExtResource("4_zipper_path")
 zipper_face = 2
 zipper_rows = [NodePath("../../Lid/LidFrame/ZipperUpperRow"), NodePath("../../ZipperLowerRow")]
 zipper_slider_row = NodePath("../../ZipperLowerRow")
 
-[node name="ZipperLowerRow" parent="Model/SpinnerSuitcase" parent_id_path=PackedInt32Array(275494095, 1922143375) index="10" unique_id=723995109]
+[node name="ZipperLowerRow" parent="Model/SpinnerSuitcase" parent_id_path=PackedInt32Array(275494095, 177996844) index="10" unique_id=667732902]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2

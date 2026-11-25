@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bh4nnkh2xgxn" path="res://scenes/baggage/locks/inspection_attachments.tscn" id="inspection_puzzle"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
-size = Vector3(0.65, 0.38, 0.42)
+size = Vector3(0.65, 0.34, 0.45)
 
 [node name="TravelDuffel" type="RigidBody3D" unique_id=425529079 node_paths=PackedStringArray("opening", "compartment", "puzzle", "cloth_audio", "drop_audio", "impact_audio") groups=["luggage"]]
 collision_layer = 2
@@ -28,16 +28,18 @@ impact_audio = NodePath("ImpactAudio")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=466217252]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, -0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -0.025)
 shape = SubResource("Box_case")
 
 [node name="CarryPivot" type="Marker3D" parent="." unique_id=2090911606]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, -0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -0.025)
 
 [node name="InspectionPuzzle" parent="." unique_id=1492910158 instance=ExtResource("inspection_puzzle")]
-clue_position = Vector3(0, 0.308, 0.095)
-hardware_position = Vector3(0.14, 0.34, 0.14)
+clue_position = Vector3(0.195, 0.266, 0.09)
+hardware_position = Vector3(0.14, 0.298, 0.15)
+clue_scale = 0.65
+clue_jitter = Vector2(0.012, 0.012)
 
 [node name="BaggageCompartment" type="Node3D" parent="." unique_id=304505643]
 script = ExtResource("inspection_compartment")

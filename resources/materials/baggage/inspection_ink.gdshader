@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
+render_mode unshaded, blend_add, cull_back, depth_draw_never;
 
 instance uniform float uv_exposure = 0.0;
 instance uniform vec3 code_digits = vec3(0.0);

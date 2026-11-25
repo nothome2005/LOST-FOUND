@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="5_drops"]
 [ext_resource type="ArrayMesh" uid="uid://3r0rivc15ytp" path="res://resources/meshes/pile/duck_bag_pile_teeth.res" id="6_teeth"]
 [ext_resource type="AudioStream" uid="uid://btgxnra4lv6ly" path="res://resources/audio/bag_hits.tres" id="7_hits"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://uoqli74lu24y" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.51, 0.22, 0.42)
@@ -41,11 +41,11 @@ mesh = ExtResource("6_teeth")
 
 [node name="TagMountLid" type="Marker3D" parent="." unique_id=2070365629]
 unique_name_in_owner = true
-transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, -0.17, 0.194, -0.11)
+transform = Transform3D(-0.132214, 0, 0.940755, 0, 1, 0, -0.940755, 0, -0.132214, -0.072, 0.1914, -0.085)
 
 [node name="TagMountHandle" type="Marker3D" parent="." unique_id=1910875349]
 unique_name_in_owner = true
-transform = Transform3D(-0.42, 0, 0, 0, 0.063, -0.415248, 0, -0.415248, -0.063, -0.045, 0.103887, -0.231)
+transform = Transform3D(-1, 0, 0, 0, 0.374607, -0.927184, 0, -0.927184, -0.374607, -0.042, 0.097, -0.228)
 
 [node name="BaggageTag" type="MeshInstance3D" parent="." unique_id=507314667]
 unique_name_in_owner = true

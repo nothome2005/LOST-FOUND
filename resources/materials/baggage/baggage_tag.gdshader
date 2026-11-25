@@ -12,7 +12,8 @@ void fragment() {
 	int idx = clamp(tag_index, 0, 7);
 	float col = float(idx % 4);
 	float row = float(idx / 4);
-	vec2 uv = (UV + vec2(col, row)) * vec2(0.25, 0.5);
+	vec2 cell_uv = clamp(UV, vec2(0.004), vec2(0.996));
+	vec2 uv = (cell_uv + vec2(col, row)) * vec2(0.25, 0.5);
 	vec4 tex = texture(atlas, uv);
 	ALBEDO = tex.rgb;
 	ALPHA = tex.a;
