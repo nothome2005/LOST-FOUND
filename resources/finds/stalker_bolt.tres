@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"stalker_bolt"
+display_name = "Navigation Bolt"
+category = "Anomalies"
+description = "Ordinary heavy steel bolt with a red cloth strip. Passenger insists it is a 'navigation instrument'."
+rarity = 2
+base_value = 65
+model_path = "res://assets/3d/finds/stalker_bolt/stalker_bolt.glb"
+collision_size = Vector3(0.105, 0.040, 0.065)
+collision_center = Vector3(-0.005, 0.020, -0.01)
+material_type = "metal"

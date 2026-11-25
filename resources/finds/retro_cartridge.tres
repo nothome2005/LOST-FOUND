@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"retro_cartridge"
+display_name = "9999-in-1 Cartridge"
+category = "Electronics"
+description = "Grey plastic game cartridge with no label. Blowing on the pins reportedly unlocks a secret level."
+rarity = 2
+base_value = 75
+model_path = "res://assets/3d/finds/retro_cartridge/retro_cartridge.glb"
+collision_size = Vector3(0.115, 0.024, 0.140)
+collision_center = Vector3(0, 0.012, 0)
+shelf_rotation_deg = Vector3(78, 0, 0)
+material_type = "plastic"

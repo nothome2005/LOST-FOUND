@@ -30,5 +30,7 @@ extends Resource
 @export var collision_center: Vector3 = Vector3.ZERO
 ## Natural resting rotation in degrees when placed into luggage (e.g. lying flat for bottles).
 @export var natural_rotation_deg: Vector3 = Vector3.ZERO
+## Optional display rotation in degrees when exhibited on the DisplayShelf.
+@export var shelf_rotation_deg: Vector3 = Vector3.ZERO
 ## Material type for tactile audio response: "metal", "ceramic", "cloth", "paper", "plastic", "general".
 @export var material_type: String = "general"

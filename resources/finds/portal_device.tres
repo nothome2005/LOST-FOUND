@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"portal_device"
+display_name = "Mini Portal Device"
+category = "Anomalies"
+description = "Experimental dual-aperture emitter. Do not look directly into the operational end of the device."
+rarity = 3
+base_value = 210
+protected_shipment = true
+model_path = "res://assets/3d/finds/portal_device/portal_device.glb"
+collision_size = Vector3(0.19, 0.072, 0.082)
+collision_center = Vector3(0.01, 0.038, 0)
+material_type = "metal"

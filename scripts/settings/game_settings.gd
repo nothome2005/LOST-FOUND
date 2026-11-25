@@ -8,10 +8,44 @@ signal bus_volume_changed(bus_name: StringName, volume: float)
 signal frame_rate_changed(max_fps: int)
 signal vsync_changed(enabled: bool)
 signal fullscreen_changed(enabled: bool)
+signal secrets_changed
 
 const CONFIG_PATH: String = "user://settings.cfg"
 const AUDIO_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX", &"Ambience"]
 const PROFILE: SettingsProfile = preload("res://resources/settings/settings_profile.tres")
+
+const SECRET_EVENT_DEFS: Array[Dictionary] = [
+	{
+		"id": &"black_mesa",
+		"title": "Black Mesa Transit (Half-Life / Portal)",
+		"default_chance": 0.15,
+		"items": [&"crowbar", &"companion_cube", &"portal_device"],
+	},
+	{
+		"id": &"wasteland_courier",
+		"title": "Vault-Tec Parcel (Fallout)",
+		"default_chance": 0.15,
+		"items": [&"pip_wrist", &"nuka_flask"],
+	},
+	{
+		"id": &"zone_artifact",
+		"title": "Zone Contraband (S.T.A.L.K.E.R.)",
+		"default_chance": 0.15,
+		"items": [&"anomaly_detector", &"stalker_bolt"],
+	},
+	{
+		"id": &"retro_arcade",
+		"title": "Pocket & 8-Bit (Pokemon / Dendy)",
+		"default_chance": 0.18,
+		"items": [&"pocket_ball", &"retro_cartridge"],
+	},
+	{
+		"id": &"secret_directive",
+		"title": "Classified SB Directives",
+		"default_chance": 0.25,
+		"items": [],
+	},
+]
 
 ## Linear levels keyed by audio bus name.
 var bus_volumes: Dictionary[StringName, float] = {}
@@ -21,6 +55,10 @@ var frame_rate: int = 0
 var vsync_enabled: bool = true
 ## Whether the main window occupies the whole screen.
 var fullscreen_enabled: bool = false
+## Master toggle for Easter-egg secret events during shifts.
+var secrets_enabled: bool = true
+## Per-event spawn probability (0.0 .. 1.0).
+var secret_event_chances: Dictionary[StringName, float] = {}
 
 var _initialized: bool = false
 
@@ -88,6 +126,10 @@ func save_settings() -> void:
 	config.set_value("video", "frame_rate", frame_rate)
 	config.set_value("video", "vsync", vsync_enabled)
 	config.set_value("video", "fullscreen", fullscreen_enabled)
+	config.set_value("secrets", "enabled", secrets_enabled)
+	for def: Dictionary in SECRET_EVENT_DEFS:
+		var ev_id: StringName = def["id"] as StringName
+		config.set_value("secrets", String(ev_id), get_secret_chance(ev_id))
 	var error: Error = config.save(CONFIG_PATH)
 	if error != OK:
 		push_warning("Could not save settings to %s (error %d)." % [CONFIG_PATH, error])
@@ -99,6 +141,9 @@ func _load_settings() -> void:
 	fullscreen_enabled = PROFILE.default_fullscreen
 	for bus_name: StringName in AUDIO_BUSES:
 		bus_volumes[bus_name] = _default_volume(bus_name)
+	secrets_enabled = true
+	for def: Dictionary in SECRET_EVENT_DEFS:
+		secret_event_chances[def["id"] as StringName] = float(def["default_chance"])
 
 	var config: ConfigFile = ConfigFile.new()
 	if config.load(CONFIG_PATH) != OK:
@@ -111,6 +156,53 @@ func _load_settings() -> void:
 	frame_rate = stored_rate if PROFILE.frame_rate_options.has(stored_rate) else PROFILE.default_frame_rate
 	vsync_enabled = bool(config.get_value("video", "vsync", PROFILE.default_vsync))
 	fullscreen_enabled = bool(config.get_value("video", "fullscreen", PROFILE.default_fullscreen))
+	secrets_enabled = bool(config.get_value("secrets", "enabled", true))
+	for def: Dictionary in SECRET_EVENT_DEFS:
+		var ev_id: StringName = def["id"] as StringName
+		var fallback_ch: float = float(def["default_chance"])
+		secret_event_chances[ev_id] = clampf(float(config.get_value("secrets", String(ev_id), fallback_ch)), 0.0, 1.0)
+
+
+func is_secrets_enabled() -> bool:
+	return secrets_enabled
+
+
+func set_secrets_enabled(enabled: bool) -> void:
+	if secrets_enabled == enabled:
+		return
+	secrets_enabled = enabled
+	secrets_changed.emit()
+
+
+func get_secret_chance(event_id: StringName) -> float:
+	return float(secret_event_chances.get(event_id, 0.0))
+
+
+func set_secret_chance(event_id: StringName, chance: float) -> void:
+	var clamped: float = clampf(chance, 0.0, 1.0)
+	if is_equal_approx(get_secret_chance(event_id), clamped):
+		return
+	secret_event_chances[event_id] = clamped
+	secrets_changed.emit()
+
+
+func get_secret_event_definitions() -> Array[Dictionary]:
+	return SECRET_EVENT_DEFS
+
+
+## Rolls configured secret events and returns any triggered Easter-egg item IDs.
+func roll_secret_item_ids() -> Array[StringName]:
+	var rolled: Array[StringName] = []
+	if not secrets_enabled:
+		return rolled
+	for def: Dictionary in SECRET_EVENT_DEFS:
+		var items: Array = def["items"] as Array
+		if items.is_empty():
+			continue
+		var ev_id: StringName = def["id"] as StringName
+		if randf() < get_secret_chance(ev_id):
+			rolled.append(items[randi() % items.size()] as StringName)
+	return rolled
 
 
 func _ensure_audio_buses() -> void:

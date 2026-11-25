@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <mask id="eyelet-hole-mask">
+      <rect x="0" y="0" width="256" height="256" fill="white"/>
+      <circle cx="128" cy="68" r="9.5" fill="black"/>
+    </mask>
+  </defs>
+  <!-- Тёмная подложка иконки -->
+  <rect width="256" height="256" rx="48" fill="#181310"/>
+  <rect x="2" y="2" width="252" height="252" rx="46" fill="none" stroke="#2B211B" stroke-width="2"/>
+
+  <!-- Наклонённая багажная бирка из крафт-бумаги -->
+  <g transform="rotate(-7 128 134)">
+    <!-- Падающая тень под биркой -->
+    <rect x="61" y="46" width="144" height="190" rx="20" fill="#090706" opacity="0.6" mask="url(#eyelet-hole-mask)"/>
+
+    <!-- Основа бирки (#E8DBC2) -->
+    <rect x="56" y="38" width="144" height="190" rx="20" fill="#E8DBC2" mask="url(#eyelet-hole-mask)"/>
+
+    <!-- Внутренняя пунктирная рамка досье -->
+    <rect x="64" y="46" width="128" height="174" rx="14" fill="none" stroke="#2A1F18" stroke-width="1.5" stroke-opacity="0.24" stroke-dasharray="5 4"/>
+
+    <!-- Металлический люверс со сквозным отверстием -->
+    <circle cx="128" cy="68" r="14.5" fill="none" stroke="#9C8B74" stroke-width="5"/>
+    <path d="M 117 61 A 13 13 0 0 1 139 61" fill="none" stroke="#EFE4CF" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="128" cy="68" r="10.5" fill="none" stroke="#2A1F18" stroke-width="2.2"/>
+
+    <!-- Строки бланка досье (#2A1F18) -->
+    <line x1="76" y1="96" x2="180" y2="96" stroke="#2A1F18" stroke-width="3" stroke-linecap="round" stroke-opacity="0.3"/>
+    <line x1="76" y1="107" x2="142" y2="107" stroke="#2A1F18" stroke-width="3" stroke-linecap="round" stroke-opacity="0.22"/>
+    <rect x="158" y="105" width="22" height="4" rx="1" fill="#2A1F18" opacity="0.24"/>
+
+    <!-- Штамп L&F (векторные контуры) -->
+    <g transform="rotate(10 128 162)">
+      <rect x="70" y="130" width="116" height="64" rx="9" fill="none" stroke="#D94E28" stroke-width="6"/>
+      <rect x="76" y="136" width="104" height="52" rx="5" fill="none" stroke="#D94E28" stroke-width="1.5" stroke-opacity="0.65"/>
+      <!-- Буква L -->
+      <path d="M 84 144 H 96 V 170 H 109 V 180 H 84 Z" fill="#D94E28"/>
+      <!-- Амперсанд & -->
+      <path d="M 139 180 L 132 173 C 129 178 124 180.5 119.5 180.5 C 113.5 180.5 110 176.8 110 171.8 C 110 167.2 112.8 164.2 117.5 161.8 C 115 159 113.8 156.2 113.8 153.2 C 113.8 147.8 118 144 123.8 144 C 129.2 144 133 147.4 133 152.2 C 133 156.2 130.4 159 125.8 161.2 L 132.5 168 C 134 165.5 135 162.5 135.5 159.5 H 142.5 C 141.8 164.5 140 169 137.2 172.8 L 144.5 180 Z M 123.6 150 C 121.4 150 120 151.4 120 153.4 C 120 155.1 121 156.5 122.8 158.2 C 125.6 156.8 127 155.2 127 153.2 C 127 151.3 125.6 150 123.6 150 Z M 121.2 165.5 C 118.4 167 117 168.8 117 171.2 C 117 173.6 118.8 175.2 121.4 175.2 C 124 175.2 126.4 173.8 128.2 171.6 Z" fill="#D94E28"/>
+      <!-- Буква F -->
+      <path d="M 148 144 H 173 V 153.5 H 159.5 V 158.5 H 170.5 V 167.5 H 159.5 V 180 H 148 Z" fill="#D94E28"/>
+    </g>
+  </g>
+
+  <!-- Бечёвка / верёвочка, продетая через отверстие люверса вверх -->
+  <path d="M 118 66 C 110 44, 104 20, 112 -10" fill="none" stroke="#9E8868" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 121 68 C 122 42, 134 18, 144 -10" fill="none" stroke="#CBB799" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 121 68 C 122 42, 134 18, 144 -10" fill="none" stroke="#857154" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+</svg>

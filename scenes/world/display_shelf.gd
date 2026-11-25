@@ -66,11 +66,26 @@ func get_free_slots_count() -> int:
 
 
 ## Finds the best placement transform for an item given the world hit point.
-func get_placement_for(_candidate: RigidBody3D, hit_point: Vector3) -> Transform3D:
+func get_placement_for(candidate: RigidBody3D, hit_point: Vector3) -> Transform3D:
 	var slot: Marker3D = get_closest_free_slot(hit_point)
 	if slot != null:
-		return slot.global_transform
+		return _compute_slot_pose(candidate, slot)
 	return Transform3D(global_transform.basis, hit_point)
+
+
+func _compute_slot_pose(candidate: RigidBody3D, slot: Marker3D) -> Transform3D:
+	var target_basis: Basis = slot.global_transform.basis
+	if candidate is FindItem:
+		var item: FindItem = candidate as FindItem
+		if item.item_data != null and item.item_data.shelf_rotation_deg != Vector3.ZERO:
+			var r: Vector3 = item.item_data.shelf_rotation_deg
+			target_basis = target_basis * Basis.from_euler(Vector3(deg_to_rad(r.x), deg_to_rad(r.y), deg_to_rad(r.z)))
+		var local_basis: Basis = slot.global_transform.basis.inverse() * target_basis
+		var bottom_extents: float = item.get_bottom_offset_in_basis(local_basis)
+		var local_pivot: Vector3 = local_basis * item.get_carry_pivot_offset()
+		var y_offset: float = bottom_extents - local_pivot.y
+		return Transform3D(target_basis, slot.global_position + slot.global_transform.basis.y * y_offset)
+	return slot.global_transform
 
 
 ## Finds the unoccupied slot closest in world space to target_pos.
@@ -109,7 +124,7 @@ func place_item(candidate: RigidBody3D, at: Transform3D = Transform3D.IDENTITY) 
 		candidate.picked_up.connect(_on_occupant_picked_up.bind(slot, candidate), CONNECT_ONE_SHOT)
 	
 	# Place the item using its native placement method
-	candidate.place(slot.global_transform)
+	candidate.place(_compute_slot_pose(candidate, slot))
 	
 	# Reparent to PlacedItems container to keep hierarchy clean
 	var target_parent: Node = _items_root if is_instance_valid(_items_root) else self

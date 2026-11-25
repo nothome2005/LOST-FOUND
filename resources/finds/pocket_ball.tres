@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FindItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"pocket_ball"
+display_name = "Pocket Ball Container"
+category = "Toys"
+description = "Snap-shut red and white sphere. Something is definitely scratching from the inside."
+rarity = 2
+base_value = 110
+model_path = "res://assets/3d/finds/pocket_ball/pocket_ball.glb"
+collision_size = Vector3(0.092, 0.092, 0.095)
+collision_center = Vector3(0, 0.046, 0)
+material_type = "plastic"
