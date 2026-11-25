@@ -7,13 +7,13 @@ from modeling import box, cylinder, empty, material, outline, panel, rings, sphe
 
 def _toy_duck(root, m):
     sphere("Body", (0, 0, .030), (.092, .125, .060), m["yellow"], root)
-    sphere("Head", (0, .037, .061), (.059, .058, .060), m["yellow"], root)
-    sphere("Bill", (0, .070, .056), (.043, .033, .018), m["orange"], root)
+    sphere("Head", (0, -.037, .061), (.059, .058, .060), m["yellow"], root)
+    sphere("Bill", (0, -.070, .056), (.043, .033, .018), m["orange"], root)
     for side in (-1, 1):
-        sphere("Eye", (.027 * side, .046, .069), (.007, .008, .008), m["dark"], root)
-        wing = sphere("Wing", (.036 * side, -.012, .034), (.027, .063, .028), m["gold"], root)
-        wing.rotation_euler.x = -.16
-    sphere("Tail", (0, -.050, .043), (.055, .052, .026), m["yellow"], root)
+        sphere("Eye", (.027 * side, -.046, .069), (.007, .008, .008), m["dark"], root)
+        wing = sphere("Wing", (.036 * side, .012, .034), (.027, .063, .028), m["gold"], root)
+        wing.rotation_euler.x = .16
+    sphere("Tail", (0, .050, .043), (.055, .052, .026), m["yellow"], root)
 
 
 def _sunglasses(root, m):
@@ -57,18 +57,18 @@ def _terminal_souvenir(root, m):
 
 def _toy_train(root, m):
     box("Chassis", (0, 0, .024), (.067, .152, .018), m["dark"], root, .004)
-    cylinder("Boiler", (0, .025, .057), .025, .090, m["brick"], root, axis="Y")
-    box("Cab", (0, -.047, .065), (.066, .048, .063), m["green"], root, .007)
-    box("Roof", (0, -.047, .100), (.076, .058, .011), m["dark"], root, .004)
-    cylinder("Smokestack", (0, .048, .092), .009, .028, m["dark"], root, upper=.014)
-    cylinder("BoilerFace", (0, .072, .057), .024, .008, m["dark"], root, axis="Y")
-    cylinder("Headlamp", (0, .075, .074), .009, .010, m["brass"], root, axis="Y")
+    cylinder("Boiler", (0, -.025, .057), .025, .090, m["brick"], root, axis="Y")
+    box("Cab", (0, .047, .065), (.066, .048, .063), m["green"], root, .007)
+    box("Roof", (0, .047, .100), (.076, .058, .011), m["dark"], root, .004)
+    cylinder("Smokestack", (0, -.048, .092), .009, .028, m["dark"], root, upper=.014)
+    cylinder("BoilerFace", (0, -.072, .057), .024, .008, m["dark"], root, axis="Y")
+    cylinder("Headlamp", (0, -.075, .074), .009, .010, m["brass"], root, axis="Y")
     for side in (-1, 1):
-        box("CabWindow", (side * .031, -.046, .077), (.007, .027, .024), m["glass"], root, .003)
+        box("CabWindow", (side * .031, .046, .077), (.007, .027, .024), m["glass"], root, .003)
         for y in (-.05, 0, .05):
             cylinder("Wheel", (side * .030, y, .017), .017, .011, m["dark"], root, axis="X")
-            cylinder("Hub", (side * .036, y, .017), .009, .003, m["cream"], root, axis="X")
-        box("SideRod", (side * .040, 0, .018), (.004, .105, .006), m["steel"], root, .002)
+            cylinder("Hub", (side * .035, y, .017), .009, .004, m["cream"], root, axis="X")
+        box("SideRod", (side * .0365, 0, .018), (.004, .105, .006), m["steel"], root, .002)
 
 
 def _moon_lamp(root, m):
@@ -92,9 +92,9 @@ def _compass(root, m):
         box("Tick", (.026 * math.sin(angle), .026 * math.cos(angle), .019),
             (.0018, .006 if i % 3 == 0 else .003, .001), m["dark"], root, 0,
             rotation=(0, 0, -angle))
-    panel("North", [(-.006, 0), (.019, .015), (.006, .002)], .020, .001, m["brick"], root)
-    panel("South", [(-.006, 0), (.006, .002), (-.019, -.014)], .020, .001, m["blue"], root)
-    cylinder("Pin", (0, 0, .022), .003, .003, m["dark"], root)
+    panel("North", [(-.006, 0), (.019, .015), (.006, .002)], .0182, .0015, m["brick"], root)
+    panel("South", [(-.006, 0), (.006, .002), (-.019, -.014)], .0182, .0015, m["blue"], root)
+    cylinder("Pin", (0, 0, .0195), .003, .005, m["dark"], root)
     tube("LanyardEye", [(.009 * math.cos(i * math.tau / 10), -.041 + .008 * math.sin(i * math.tau / 10), .010)
                        for i in range(10)], .0026, m["brass"], root, closed=True)
 
@@ -155,15 +155,17 @@ def _travel_mug(root, m):
 
 def _alarm_clock(root, m):
     for x in (-.039, .039):
-        box("Foot", (x, -.003, .009), (.024, .040, .018), m["dark"], root, .005)
+        box("Foot", (x, .003, .009), (.024, .040, .018), m["dark"], root, .005)
     cylinder("Housing", (0, 0, .059), .054, .038, m["teal"], root, sides=20, axis="Y")
-    cylinder("Face", (0, .020, .059), .047, .004, m["cream"], root, sides=20, axis="Y")
+    cylinder("Face", (0, -.020, .059), .047, .004, m["cream"], root, sides=20, axis="Y")
     for i in range(12):
         angle = i * math.tau / 12
-        box("HourMark", (.040 * math.sin(angle), .023, .059 + .040 * math.cos(angle)),
-            (.003, .0015, .006), m["dark"], root, 0, rotation=(0, angle, 0))
-    box("HourHand", (-.010, .025, .065), (.004, .002, .026), m["dark"], root, .001, rotation=(0, -.96, 0))
-    box("MinuteHand", (.013, .025, .069), (.003, .002, .036), m["brick"], root, .001, rotation=(0, .92, 0))
+        box("HourMark", (.040 * math.sin(angle), -.0218, .059 + .040 * math.cos(angle)),
+            (.003, .0018, .006), m["dark"], root, 0, rotation=(0, -angle, 0))
+    box("HourHand", (0, -.0225, .049), (.004, .002, .024), m["dark"], root, .001)
+    box("MinuteHand", (.016, -.0230, .059), (.003, .002, .034), m["brick"], root, .001,
+        rotation=(0, math.pi / 2, 0))
+    cylinder("CenterPin", (0, -.0225, .059), .003, .004, m["brass"], root, sides=10, axis="Y")
     for side in (-1, 1):
         bell = cylinder("Bell", (side * .039, 0, .108), .020, .012, m["steel"], root, upper=.015)
         bell.rotation_euler.y = side * .46
@@ -182,8 +184,9 @@ def _wristwatch(root, m):
         a = i * math.tau / 4
         box("Index", (.020 * math.sin(a), .020 * math.cos(a), .019),
             (.002, .004, .001), m["dark"], root, 0, rotation=(0, 0, -a))
-    box("HourHand", (-.005, .003, .020), (.002, .012, .002), m["dark"], root, .001, rotation=(0, 0, .95))
-    box("MinuteHand", (.004, .006, .020), (.002, .018, .002), m["brick"], root, .001, rotation=(0, 0, -.60))
+    box("HourHand", (-.005, .003, .0188), (.002, .012, .002), m["dark"], root, .001, rotation=(0, 0, .95))
+    box("MinuteHand", (.004, .006, .0192), (.002, .018, .002), m["brick"], root, .001, rotation=(0, 0, -.60))
+    cylinder("CenterPin", (0, 0, .0192), .002, .003, m["brass"], root, sides=8)
     cylinder("Crown", (.031, 0, .010), .005, .008, m["brass"], root, axis="X")
     tube("Buckle", [(-.015, .080, .004), (-.015, .101, .004), (.015, .101, .004),
                     (.015, .080, .004)], .0028, m["steel"], root, closed=True)
@@ -195,7 +198,7 @@ def _pocket_notebook(root, m):
         box("Cover", (0, 0, z), (.107, .151, .004), m["teal"], root, .002)
     box("Spine", (-.051, 0, .011), (.010, .152, .023), m["dark"], root, .003)
     box("Elastic", (.030, 0, .023), (.010, .151, .004), m["dark"], root, .001)
-    box("Label", (-.009, .028, .024), (.040, .024, .001), m["cream"], root, .001)
+    box("Label", (-.009, .028, .0232), (.040, .024, .001), m["cream"], root, .001)
     box("Bookmark", (.014, .077, .007), (.009, .020, .002), m["brick"], root, 0)
 
 
@@ -215,7 +218,7 @@ def _folded_scarf(root, m):
 
 def _travel_umbrella(root, m):
     cylinder("Canopy", (0, -.014, .028), .025, .159, m["brick"], root, sides=8, axis="Y", upper=.033)
-    cylinder("WrappedTip", (0, -.108, .028), .013, .028, m["brick"], root, sides=8, axis="Y", upper=.025)
+    cylinder("WrappedTip", (0, -.105, .028), .013, .030, m["brick"], root, sides=8, axis="Y", upper=.025)
     cylinder("Tie", (0, .013, .028), .032, .013, m["dark"], root, sides=8, axis="Y")
     cylinder("Ferrule", (0, .069, .028), .015, .022, m["steel"], root, axis="Y")
     tube("Handle", [(0, .073, .028), (0, .108, .028), (.006, .128, .024),
@@ -228,24 +231,24 @@ def _postcard_set(root, m):
         card = empty("Card", (.012 * i, -.005 * i, .002 * i), root)
         card.rotation_euler.z = angle
         box("Paper", (0, 0, .001), (.133, .089, .002), m["cream"], card, .001)
-    box("Sky", (0, 0, .0022), (.117, .075, .0005), m["blue"], card, 0)
+    box("Sky", (0, 0, .0020), (.117, .075, .0006), m["blue"], card, 0)
     panel("Mountains", [(-.058, -.037), (-.038, .010), (-.010, -.008), (.011, .027),
-                        (.031, .005), (.058, -.019), (.058, -.037)], .0028, .0005, m["green"], card)
-    cylinder("Sun", (.038, .020, .0032), .010, .0006, m["yellow"], card, sides=12)
-    box("CaptionBand", (0, -.031, .004), (.117, .013, .001), m["cream"], card, 0)
+                        (.031, .005), (.058, -.019), (.058, -.037)], .0022, .0006, m["green"], card)
+    cylinder("Sun", (.038, .020, .0025), .010, .0006, m["yellow"], card, sides=12)
+    box("CaptionBand", (0, -.031, .0025), (.117, .013, .001), m["cream"], card, 0)
 
 
 def _ceramic_cat(root, m):
-    sphere("Body", (0, -.015, .033), (.062, .074, .066), m["cream"], root)
-    sphere("Head", (0, .015, .069), (.058, .052, .050), m["cream"], root)
-    for x in (-.020, .020):
-        ear = cylinder("Ear", (x, .010, .096), .015, .029, m["cream"], root, sides=3, upper=.002)
-        ear.rotation_euler.y = x * 10
-        sphere("Paw", (x * .76, .024, .010), (.024, .035, .020), m["cream"], root)
-        sphere("Eye", (x * .62, .037, .077), (.006, .004, .007), m["dark"], root)
-    sphere("Nose", (0, .041, .068), (.008, .006, .005), m["brick"], root)
-    tube("Tail", [(0, -.039, .019), (.028, -.041, .013), (.047, -.021, .013),
-                  (.038, .003, .018), (.030, .010, .023)], .008, m["cream"], root, sides=8)
+    sphere("Body", (0, .010, .032), (.064, .072, .064), m["cream"], root)
+    sphere("Head", (0, -.014, .066), (.056, .052, .048), m["cream"], root)
+    for x in (-.016, .016):
+        ear = cylinder("Ear", (x, -.010, .091), .013, .026, m["cream"], root, sides=3, upper=.002)
+        ear.rotation_euler.y = x * 8
+        sphere("Paw", (x * .95, -.022, .010), (.022, .032, .020), m["cream"], root)
+        sphere("Eye", (x * .72, -.037, .072), (.006, .006, .007), m["dark"], root)
+    sphere("Nose", (0, -.039, .064), (.008, .007, .006), m["brick"], root)
+    tube("Tail", [(0, .038, .016), (.024, .036, .012), (.033, .016, .012),
+                  (.026, -.004, .014)], .008, m["cream"], root, sides=8)
 
 
 def _toiletry_pouch(root, m):
