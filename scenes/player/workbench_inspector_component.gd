@@ -146,6 +146,14 @@ func _release_grabbed_find_item() -> void:
 		for bench: Node in get_tree().get_nodes_in_group("workbench"):
 			if bench.get("item") != _inspection_item:
 				continue
+			if bench.has_method("get_sorting_tube_at"):
+				var tube: SortingTube = bench.call("get_sorting_tube_at", item.global_position) as SortingTube
+				if tube != null:
+					var source: BaggageCompartment = item.get_parent() as BaggageCompartment
+					if source != null:
+						source.put_item_outside(item, tube, item.global_transform)
+					tube.suck_item(item)
+					return
 			var landing: Dictionary = bench.call("get_find_drop", item, item.global_position)
 			if not landing.is_empty():
 				var destination: Node3D = landing["parent"]

@@ -27,6 +27,7 @@ class Position:
 var bag: Suitcase:
 	get:
 		return _positions.front().luggage if not _positions.is_empty() else null
+var installed: bool = false
 var waiting_at_exit: bool
 var _positions: Array[Position] = []
 var _travel_direction: Vector3
@@ -41,18 +42,32 @@ func _ready() -> void:
 	_analysis_distance = _entry.global_position.distance_to(_analysis.global_position)
 	_economy.equipment_purchased.connect(_refresh_drive)
 	_economy.equipment_availability_changed.connect(_refresh_drive)
+	set_installed(_economy.is_equipment_active(&"conveyor"))
 	_refresh_drive(&"fast_motor")
 
 
+## Shows or hides the physical conveyor line based on shop ownership.
+func set_installed(value: bool) -> void:
+	installed = value
+	visible = value
+	collision_layer = 1 if value else 0
+	set_physics_process(value)
+	if not value:
+		_belt_animation.pause()
+	elif not _belt_animation.is_playing():
+		_belt_animation.play(&"Idle")
+
+
 func _refresh_drive(id: StringName = &"fast_motor") -> void:
-	if id == &"fast_motor":
-		_powered = _economy.is_equipment_active(id)
+	if id == &"conveyor" or id == &"fast_motor":
+		set_installed(_economy.is_equipment_active(&"conveyor"))
+		_powered = _economy.is_equipment_active(&"fast_motor")
 		_belt_animation.speed_scale = upgraded_multiplier if _powered else 1.0
 
 
 ## The physical feed surface accepts the existing interact-to-place action.
 func can_accept(candidate: RigidBody3D) -> bool:
-	return candidate is BaggageBase and _entry_is_clear()
+	return installed and candidate is BaggageBase and _entry_is_clear()
 
 
 func _entry_is_clear() -> bool:

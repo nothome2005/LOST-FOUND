@@ -21,16 +21,16 @@
 [ext_resource type="Script" uid="uid://t38opu3o6627" path="res://scripts/automation/sorting_operation.gd" id="operation"]
 [ext_resource type="PackedScene" uid="uid://dvran0uiyqpks" path="res://assets/3d/automation/vacuum_outlet/vacuum_outlet.glb" id="outlet"]
 [ext_resource type="AudioStream" uid="uid://pbtulupnxicj" path="res://assets/audio/automation/quality_alarm.wav" id="quality_alarm"]
+[ext_resource type="Script" uid="uid://nt4k8fybpdyq" path="res://scripts/automation/manual_review_queue.gd" id="review_queue"]
+[ext_resource type="PackedScene" uid="uid://c7c0mt7heq0uh" path="res://assets/3d/equipment/intake_tray/intake_tray.glb" id="review_tray"]
 [ext_resource type="AudioStream" uid="uid://o6k2mkmt8qt8" path="res://assets/audio/automation/scanner_hold.wav" id="scanner_hold"]
-[ext_resource type="PackedScene" path="res://scenes/automation/tape_deck.tscn" id="TapeDeck"]
+[ext_resource type="PackedScene" uid="uid://bfcsksugb3v4d" path="res://scenes/automation/tape_deck.tscn" id="TapeDeck"]
 [ext_resource type="PackedScene" uid="uid://dpff04maguwql" path="res://scenes/automation/baggage_turtle.tscn" id="turtle"]
 [ext_resource type="PackedScene" uid="uid://c2bp5ctlam84t" path="res://scenes/automation/ground_vacuum.tscn" id="Vacuum"]
-[ext_resource type="Script" path="res://scripts/automation/manual_review_queue.gd" id="review_queue"]
-[ext_resource type="PackedScene" path="res://assets/3d/equipment/intake_tray/intake_tray.glb" id="review_tray"]
 
 [sub_resource type="NavigationMesh" id="ServiceRoutes"]
-vertices = PackedVector3Array(-3.1, 0, -2.35, -1.03, 0, -2.35, 1.03, 0, -2.35, 3.26, 0, -2.35, -3.1, 0, 2.08, -1.03, 0, 2.08, 1.03, 0, 2.08, 3.26, 0, 2.08, -3.1, 0, 5.3, -1.03, 0, 5.3, 1.03, 0, 5.3, 3.26, 0, 3.94, 3.26, 0, 4.04, 3.26, 0, 5.3, 5.11, 0, 3.94, 5.11, 0, 4.04, 8.25, 0, 3.88, 8.25, 0, 4.22, 11.8, 0, 5.25, 11.8, 0, 5.8, 13.65, 0, 8.65, 13.65, 0, 9.3, 16.2, 0, 10.6, 16.2, 0, 11.15, 21.85, 0, 10.6, 21.85, 0, 11.15, 45, 0, 3.9, 45, 0, 11.15)
-polygons = [PackedInt32Array(0, 4, 5, 1), PackedInt32Array(2, 6, 7, 3), PackedInt32Array(4, 8, 9, 5), PackedInt32Array(5, 9, 10, 6), PackedInt32Array(6, 10, 13, 12, 11, 7), PackedInt32Array(11, 12, 15, 14), PackedInt32Array(14, 15, 17, 16), PackedInt32Array(16, 17, 19, 18), PackedInt32Array(18, 19, 21, 20), PackedInt32Array(20, 21, 23, 22), PackedInt32Array(22, 23, 25, 24), PackedInt32Array(24, 25, 27, 26)]
+vertices = PackedVector3Array(-2.85, 0, -3.35, -2.45, 0, -3.35, -1.35, 0, -3.35, -0.65, 0, -3.35, 0.92, 0, -3.35, 1.02, 0, -3.35, -2.85, 0, -2.35, -2.45, 0, -2.35, -1.35, 0, -2.35, -0.65, 0, -2.35, 0.92, 0, 1.65, 1.02, 0, 1.65, 2.7, 0, 1.65, -2.45, 0, 2.95, -1.35, 0, 2.95, 0.92, 0, 2.95, 1.02, 0, 2.95, 2.7, 0, 2.95, -2.45, 0, 3.92, 2.7, 0, 3.92, 2.7, 0, 4.08, -2.45, 0, 4.08, -2.45, 0, 5.15, 2.7, 0, 5.15, 5.11, 0, 3.92, 5.11, 0, 4.08, 8.25, 0, 3.88, 8.25, 0, 4.22, 11.8, 0, 5.25, 11.8, 0, 5.8, 13.65, 0, 8.65, 13.65, 0, 9.3, 16.2, 0, 10.6, 16.2, 0, 11.15, 21.85, 0, 10.6, 21.85, 0, 11.15, 45, 0, 3.9, 45, 0, 11.15)
+polygons = [PackedInt32Array(0, 6, 7, 1), PackedInt32Array(1, 7, 8, 2), PackedInt32Array(2, 8, 9, 3), PackedInt32Array(7, 13, 14, 8), PackedInt32Array(4, 10, 11, 5), PackedInt32Array(10, 15, 16, 11), PackedInt32Array(11, 16, 17, 12), PackedInt32Array(13, 18, 14), PackedInt32Array(14, 18, 15), PackedInt32Array(15, 18, 19), PackedInt32Array(15, 19, 16), PackedInt32Array(16, 19, 17), PackedInt32Array(18, 21, 20, 19), PackedInt32Array(21, 22, 23, 20), PackedInt32Array(19, 20, 25, 24), PackedInt32Array(24, 25, 27, 26), PackedInt32Array(26, 27, 29, 28), PackedInt32Array(28, 29, 31, 30), PackedInt32Array(30, 31, 33, 32), PackedInt32Array(32, 33, 35, 34), PackedInt32Array(34, 35, 37, 36)]
 
 [sub_resource type="BoxShape3D" id="ReviewTrayShape"]
 size = Vector3(0.71, 0.85, 0.68)
@@ -43,69 +43,68 @@ navigation_mesh = SubResource("ServiceRoutes")
 
 [node name="Conveyor" parent="." unique_id=1314127363 instance=ExtResource("conveyor")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0, -0.36)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.63, 0, -0.36)
 
 [node name="BaggageTurtle" parent="." unique_id=1540772960 instance=ExtResource("turtle")]
 unique_name_in_owner = true
-transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, 1.94, 0.03, 4.92)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.03, 4.8)
 
 [node name="ChargingStation" parent="." unique_id=645018925 instance=ExtResource("charge")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 0.02, 5.16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0.02, 5.08)
 visible = false
 
 [node name="TurtleDrop" type="Marker3D" parent="." unique_id=1633665332]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.04, 2.67)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.04, 4.0)
 
 [node name="VacuumOutlet" parent="." unique_id=1044821428 instance=ExtResource("outlet")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0, 2.14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.63, 0, 2.14)
 visible = false
 
-[node name="VacuumNozzle" type="Marker3D" parent="VacuumOutlet"]
+[node name="VacuumNozzle" type="Marker3D" parent="VacuumOutlet" unique_id=736043404]
 unique_name_in_owner = true
-position = Vector3(0, 0.93, -0.29)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, -0.29)
 
 [node name="BenchTransfer" type="Marker3D" parent="." unique_id=279032588]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, 0.92, -0.83)
 
-[node name="AutomaticPressCradle" type="StaticBody3D" parent="."]
+[node name="AutomaticPressCradle" type="StaticBody3D" parent="." unique_id=1643225028]
 unique_name_in_owner = true
-position = Vector3(1.75, 0.01, -1.13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.01, -1.13)
 visible = false
 collision_layer = 0
 collision_mask = 0
 
-[node name="Model" parent="AutomaticPressCradle" instance=ExtResource("review_tray")]
-scale = Vector3(0.82, 1, 0.89)
+[node name="Model" parent="AutomaticPressCradle" unique_id=2029737364 instance=ExtResource("review_tray")]
+transform = Transform3D(0.82, 0, 0, 0, 1, 0, 0, 0, 0.89, 0, 0, 0)
 
-[node name="Deck" type="CollisionShape3D" parent="AutomaticPressCradle"]
-position = Vector3(0, 0.42, 0)
+[node name="Deck" type="CollisionShape3D" parent="AutomaticPressCradle" unique_id=1925490299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
 shape = SubResource("ReviewTrayShape")
 
-[node name="ManualReviewQueue" type="StaticBody3D" parent="." groups=["door", "door_leaf"]]
+[node name="ManualReviewQueue" type="StaticBody3D" parent="." unique_id=289016016 groups=["door", "door_leaf"]]
 unique_name_in_owner = true
-position = Vector3(2.63, 0.0, -2.18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.63, 0, -2.18)
 visible = false
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("review_queue")
 
-[node name="Tray" parent="ManualReviewQueue" instance=ExtResource("review_tray")]
-scale = Vector3(0.76, 1, 0.86)
+[node name="Tray" parent="ManualReviewQueue" unique_id=485707724 instance=ExtResource("review_tray")]
+transform = Transform3D(0.76, 0, 0, 0, 1, 0, 0, 0, 0.86, 0, 0, 0)
 
-[node name="HitBox" type="CollisionShape3D" parent="ManualReviewQueue"]
-position = Vector3(0, 0.43, 0)
+[node name="HitBox" type="CollisionShape3D" parent="ManualReviewQueue" unique_id=1113923394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
 shape = SubResource("ReviewTrayShape")
 
-[node name="Sign" type="Label3D" parent="ManualReviewQueue"]
-position = Vector3(0, 0.97, 0)
-rotation = Vector3(0, -1.5707963, 0)
+[node name="Sign" type="Label3D" parent="ManualReviewQueue" unique_id=1783369489]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 0, 0.97, 0)
 pixel_size = 0.003
-font_size = 28
 text = "MANUAL REVIEW"
+font_size = 28
 
 [node name="TurtlePickup" type="Marker3D" parent="." unique_id=259648059]
 unique_name_in_owner = true
@@ -132,16 +131,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.3, 0.02, 4.55)
 
 [node name="Analyzer" parent="." unique_id=1280488118 instance=ExtResource("Analyzer")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0, -0.24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.63, 0, -0.24)
 hold_sound = ExtResource("scanner_hold")
 
 [node name="Flipper" parent="." unique_id=982023189 instance=ExtResource("Flipper")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0, -1.92)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.47, 0, -1.92)
 
 [node name="Opener" parent="." unique_id=2095392946 instance=ExtResource("Opener")]
 unique_name_in_owner = true
 transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 2.77, 0.915, -0.16)
+
+[node name="LaserCutter" parent="Opener" unique_id=774913367 instance=ExtResource("LaserCutter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.675, 0.09)
+
+[node name="HydraulicCutters" parent="Opener" unique_id=487808527 instance=ExtResource("HydraulicCutters")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.675, 0.06)
 
 [node name="Confiscator" parent="." unique_id=175884071 instance=ExtResource("Confiscator")]
 unique_name_in_owner = true
@@ -153,13 +158,7 @@ transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 2.59, 0.
 
 [node name="FastMotor" parent="." unique_id=876672518 instance=ExtResource("FastMotor")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.15, 1.23)
-
-[node name="LaserCutter" parent="Opener" unique_id=774913367 instance=ExtResource("LaserCutter")]
-position = Vector3(0.24, 0.675, 0.09)
-
-[node name="HydraulicCutters" parent="Opener" unique_id=487808527 instance=ExtResource("HydraulicCutters")]
-position = Vector3(-0.26, 0.675, 0.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.15, 1.23)
 
 [node name="TapeDeck" parent="." unique_id=1817319642 instance=ExtResource("TapeDeck")]
 unique_name_in_owner = true
@@ -179,7 +178,7 @@ transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 3.5, 0.7
 
 [node name="PassLamp" type="OmniLight3D" parent="." unique_id=746564367]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 1.72, 0.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.91, 1.72, 0.06)
 visible = false
 light_color = Color(0.12, 1, 0.26, 1)
 light_energy = 2.4
@@ -187,7 +186,7 @@ omni_range = 1.45
 
 [node name="HoldLamp" type="OmniLight3D" parent="." unique_id=1533511029]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.72, 0.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.72, 0.06)
 visible = false
 light_color = Color(1, 0.08, 0.02, 1)
 light_energy = 2.4
@@ -203,14 +202,13 @@ confiscator = NodePath("../Confiscator")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.68, 1.38, 0.55)
 
-[node name="AutomaticPressSlot" type="Marker3D" parent="BenchAutomation"]
+[node name="AutomaticPressSlot" type="Marker3D" parent="BenchAutomation" unique_id=2101481113]
 unique_name_in_owner = true
-position = Vector3(1.75, 0.84, -1.13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.84, -1.13)
 
-[node name="InlineOpenerMount" type="Marker3D" parent="BenchAutomation"]
+[node name="InlineOpenerMount" type="Marker3D" parent="BenchAutomation" unique_id=1600097595]
 unique_name_in_owner = true
-position = Vector3(1.75, 0.84, -1.13)
-rotation = Vector3(0, -1.5707963, 0)
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 1.75, 0.84, -1.13)
 
 [node name="WorkTimer" type="Timer" parent="BenchAutomation" unique_id=747421724]
 wait_time = 0.1
@@ -231,18 +229,19 @@ bus = &"Music"
 [connection signal="bag_at_analyzer" from="Conveyor" to="." method="_on_bag_at_analyzer"]
 [connection signal="bag_at_exit" from="Conveyor" to="." method="_on_bag_at_exit"]
 [connection signal="entry_available" from="Conveyor" to="." method="_on_belt_entry_available"]
-[connection signal="bag_ready" from="Vacuum" to="." method="_feed_vacuum"]
 [connection signal="load_requested" from="BaggageTurtle" to="." method="_on_turtle_load"]
+[connection signal="route_failed" from="BaggageTurtle" to="." method="_on_turtle_route_failed"]
 [connection signal="unload_requested" from="BaggageTurtle" to="." method="_on_turtle_unload"]
 [connection signal="timeout" from="DispatchTimer" to="." method="_on_dispatch_timeout"]
 [connection signal="timeout" from="ShipmentTimer" to="." method="_on_shipment_timeout"]
+[connection signal="bag_ready" from="Vacuum" to="." method="_feed_vacuum"]
 [connection signal="operated" from="Opener" to="BenchAutomation" method="_run_opener"]
 [connection signal="archive_requested" from="Chute" to="." method="receive_workshop_delivery"]
 [connection signal="operated" from="TapeDeck" to="Amenities" method="_on_appliance_operated"]
 [connection signal="operated" from="CassetteSet" to="Amenities" method="_on_appliance_operated"]
 [connection signal="operated" from="CoffeeMaker" to="Amenities" method="_on_appliance_operated"]
+[connection signal="automation_rejected" from="BenchAutomation" to="." method="_queue_for_review"]
 [connection signal="cleared" from="BenchAutomation" to="." method="receive_workshop_delivery"]
 [connection signal="review_requested" from="BenchAutomation" to="." method="_review"]
-[connection signal="automation_rejected" from="BenchAutomation" to="." method="_queue_for_review"]
 [connection signal="timeout" from="BenchAutomation/WorkTimer" to="BenchAutomation" method="_on_work_timeout"]
 [connection signal="finished" from="CassetteAudio" to="Amenities" method="_on_cassette_finished"]

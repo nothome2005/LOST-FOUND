@@ -12,6 +12,8 @@ extends StaticBody3D
 @export var staging_surfaces: Array[CollisionShape3D]
 ## Bottom of the recess, used as the placement target for a carried bin.
 @export var bin_cradle: CollisionShape3D
+## Pneumatic sorting tubes mounted on the right side of the workbench.
+@export var sorting_tubes: Array[SortingTube]
 
 ## Current occupant. Its pickup signal frees the slot.
 var item: RigidBody3D
@@ -40,7 +42,7 @@ func place_item(candidate: RigidBody3D) -> bool:
 
 ## An empty recess only accepts its own bin.
 func can_dock_bin(candidate: RigidBody3D, point: Vector3) -> bool:
-	return candidate == intake_bin and candidate.get_parent() != bin_dock \
+	return is_instance_valid(intake_bin) and candidate == intake_bin and candidate.get_parent() != bin_dock \
 		and _surface_contains(bin_cradle, point)
 
 ## Restores the bin's exact seated pose without replacing any finds.
@@ -51,12 +53,30 @@ func dock_bin(candidate: RigidBody3D) -> bool:
 	intake_bin.reparent(bin_dock)
 	return true
 
+## Returns the sorting tube whose mouth covers the given world point, if any.
+func get_sorting_tube_at(point: Vector3) -> SortingTube:
+	for tube: SortingTube in sorting_tubes:
+		if is_instance_valid(tube) and tube.is_over_tube(point):
+			return tube
+	return null
+
+
+## Returns the prohibited (red) sorting tube for automated confiscator arm delivery.
+func get_red_sorting_tube() -> SortingTube:
+	for tube: SortingTube in sorting_tubes:
+		if is_instance_valid(tube) and tube.mode == SortingTube.TubeMode.PROHIBITED:
+			return tube
+	return null
+
+
 ## Resolves the surface beneath the aimed point and accounts for the find's footprint.
 func get_find_drop(candidate: FindItem, point: Vector3, basis_override: Variant = null) -> Dictionary:
 	if candidate.is_in_group("intake_bin"):
 		return {}
+	if get_sorting_tube_at(point) != null:
+		return {}
 	if _surface_contains(bin_cradle, point):
-		if intake_bin.get_parent() == bin_dock:
+		if is_instance_valid(intake_bin) and intake_bin.get_parent() == bin_dock:
 			return intake_bin.call("get_find_drop", candidate, point, basis_override)
 		return {}
 	var basis: Basis = candidate.global_basis if basis_override == null else basis_override

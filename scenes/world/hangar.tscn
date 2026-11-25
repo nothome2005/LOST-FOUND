@@ -44,7 +44,7 @@
 [ext_resource type="PackedScene" uid="uid://cih8g2t8k7w3a" path="res://scenes/world/red_button.tscn" id="55_button"]
 [ext_resource type="Script" uid="uid://bxjsj802ggnc2" path="res://scenes/world/claims_board.gd" id="56_claims"]
 [ext_resource type="PackedScene" uid="uid://b7v8dax0y102a" path="res://scenes/world/terminal_pc.tscn" id="57_pc"]
-[ext_resource type="PackedScene" uid="uid://mwhwdwpkkgd6" path="res://scenes/items/workbench_intake_bin.tscn" id="workbench_bin"]
+[ext_resource type="PackedScene" path="res://scenes/items/sorting_tube.tscn" id="sorting_tube"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_interior_zone"]
 size = Vector3(7.8, 4.4, 11.9)
@@ -92,6 +92,21 @@ size = Vector3(0.388, 0.122, 0.363)
 
 [sub_resource type="BoxShape3D" id="Box_roof"]
 size = Vector3(4.17, 0.139, 12)
+
+[sub_resource type="BoxOccluder3D" id="Occ_side_wall"]
+size = Vector3(0.1, 4.14, 12)
+
+[sub_resource type="BoxOccluder3D" id="Occ_end_wall"]
+size = Vector3(8, 4.14, 0.1)
+
+[sub_resource type="BoxOccluder3D" id="Occ_gable"]
+size = Vector3(4, 0.44, 0.1)
+
+[sub_resource type="BoxOccluder3D" id="Occ_right_lower_wall"]
+size = Vector3(0.1, 2.08, 8)
+
+[sub_resource type="BoxOccluder3D" id="Occ_roof"]
+size = Vector3(4.12, 0.09, 12)
 
 [sub_resource type="BoxShape3D" id="BenchDeck"]
 size = Vector3(1.39, 0.064, 0.82)
@@ -451,9 +466,43 @@ shape = SubResource("Box_roof")
 transform = Transform3D(0.9730206, 0.23071827, 0, -0.23071827, 0.9730206, 0, 0, 0, 1, 2.02, 4.665, 0)
 shape = SubResource("Box_roof")
 
+[node name="Occluders" type="Node3D" parent="Architecture" unique_id=2088900001]
+
+[node name="LeftWallOccluder" type="OccluderInstance3D" parent="Architecture/Occluders" unique_id=2088900002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.07, 0)
+occluder = SubResource("Occ_side_wall")
+
+[node name="RearWallOccluder" type="OccluderInstance3D" parent="Architecture/Occluders" unique_id=2088900003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.07, -6)
+occluder = SubResource("Occ_end_wall")
+
+[node name="RearGableOccluder" type="OccluderInstance3D" parent="Architecture/Occluders" unique_id=2088900004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.37, -6.04)
+occluder = SubResource("Occ_gable")
+
+[node name="FrontWallOccluder" type="OccluderInstance3D" parent="Architecture/Occluders" unique_id=2088900005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.07, 6)
+occluder = SubResource("Occ_end_wall")
+
+[node name="FrontGableOccluder" type="OccluderInstance3D" parent="Architecture/Occluders" unique_id=2088900006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.37, 6.04)
+occluder = SubResource("Occ_gable")
+
+[node name="RightLowerWallOccluder" type="OccluderInstance3D" parent="Architecture/Occluders" unique_id=2088900007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.04, -2)
+occluder = SubResource("Occ_right_lower_wall")
+
+[node name="LeftRoofOccluder" type="OccluderInstance3D" parent="Architecture/Occluders" unique_id=2088900008]
+transform = Transform3D(0.9730206, -0.23071827, 0, 0.23071827, 0.9730206, 0, 0, 0, 1, -2.02, 4.665, 0)
+occluder = SubResource("Occ_roof")
+
+[node name="RightRoofOccluder" type="OccluderInstance3D" parent="Architecture/Occluders" unique_id=2088900009]
+transform = Transform3D(0.9730206, 0.23071827, 0, -0.23071827, 0.9730206, 0, 0, 0, 1, 2.02, 4.665, 0)
+occluder = SubResource("Occ_roof")
+
 [node name="Equipment" type="Node3D" parent="." unique_id=1418147151]
 
-[node name="Workbench" type="StaticBody3D" parent="Equipment" unique_id=1342347345 node_paths=PackedStringArray("slot", "inspection_view", "bin_dock", "intake_bin", "staging_surfaces", "bin_cradle") groups=["workbench"]]
+[node name="Workbench" type="StaticBody3D" parent="Equipment" unique_id=1342347345 node_paths=PackedStringArray("slot", "inspection_view", "bin_dock", "staging_surfaces", "bin_cradle", "sorting_tubes") groups=["workbench"]]
 unique_name_in_owner = true
 transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 2.65, 0, 0)
 collision_mask = 0
@@ -461,9 +510,9 @@ script = ExtResource("23_workbench")
 slot = NodePath("BaggageSlot")
 inspection_view = NodePath("InspectionView")
 bin_dock = NodePath("BinDock")
-intake_bin = NodePath("BinDock/IntakeBin")
 staging_surfaces = [NodePath("StagingTray"), NodePath("OrganizerLeft"), NodePath("OrganizerRight"), NodePath("MatCollision"), NodePath("DeckCollision")]
 bin_cradle = NodePath("BinCradle")
+sorting_tubes = [NodePath("GreenSortingTube"), NodePath("RedSortingTube")]
 
 [node name="BaggageSlot" type="Marker3D" parent="Equipment/Workbench" unique_id=401070616]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.16, 0.916, 0.057)
@@ -477,7 +526,12 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 [node name="BinDock" type="Marker3D" parent="Equipment/Workbench" unique_id=605649505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.742, 0.2)
 
-[node name="IntakeBin" parent="Equipment/Workbench/BinDock" unique_id=490822556 instance=ExtResource("workbench_bin")]
+[node name="GreenSortingTube" parent="Equipment/Workbench" instance=ExtResource("sorting_tube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.865, 0.742, 0.2)
+
+[node name="RedSortingTube" parent="Equipment/Workbench" instance=ExtResource("sorting_tube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.615, 0.742, 0.2)
+mode = 1
 
 [node name="DeckCollision" type="CollisionShape3D" parent="Equipment/Workbench" unique_id=386816580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.205, 0.876, 0)
@@ -559,8 +613,10 @@ shape = SubResource("BenchLeg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0.43, -0.335)
 shape = SubResource("BenchLeg")
 
-[node name="IntakeTray" type="StaticBody3D" parent="Equipment" unique_id=1767037846]
-transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 0.17, 0, -3.13)
+[node name="IntakeTray" type="StaticBody3D" parent="Equipment" unique_id=1767037846 groups=["intake_tray"]]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, -1.38, 0, -3.13)
+visible = false
+collision_layer = 0
 collision_mask = 0
 
 [node name="Model" parent="Equipment/IntakeTray" unique_id=2052525628 instance=ExtResource("9_intake")]
@@ -646,16 +702,6 @@ script = ExtResource("56_claims")
 transform = Transform3D(0.877583, 0, 0.479426, 0, 1, 0, -0.479426, 0, 0.877583, -3.35, 0, 4.9)
 
 [node name="Model" parent="Equipment/BaggageCart" unique_id=1207297633 instance=ExtResource("29_cart")]
-
-[node name="SortingRobot" type="Node3D" parent="Equipment" unique_id=12552709]
-transform = Transform3D(0, 0, -1.75, 0, 1.75, 0, 1.75, 0, 0, -1.15, 0, -0.9)
-
-[node name="Model" parent="Equipment/SortingRobot" unique_id=121037261 instance=ExtResource("32_robot")]
-
-[node name="LeftCage" type="Node3D" parent="Equipment" unique_id=837587704]
-transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, -2.9, 0, 0.1)
-
-[node name="Model" parent="Equipment/LeftCage" unique_id=266403108 instance=ExtResource("33_cage")]
 
 [node name="SetDressing" type="Node3D" parent="." unique_id=561037572]
 

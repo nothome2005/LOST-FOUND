@@ -17,6 +17,7 @@ id = &"turtle_capacity_2"
 display_name = "Turtle · Capacity II"
 price = 220
 category = "Logistics"
+required_equipment = &"turtle"
 description = "Carries up to two bags per trip."
 
 [sub_resource type="Resource" id="Product_2"]
@@ -25,6 +26,7 @@ id = &"turtle_capacity_3"
 display_name = "Turtle · Capacity III"
 price = 500
 category = "Logistics"
+required_equipment = &"turtle_capacity_2"
 description = "Carries up to four bags per trip."
 
 [sub_resource type="Resource" id="Product_3"]
@@ -33,6 +35,7 @@ id = &"turtle_speed_2"
 display_name = "Turtle · Drive II"
 price = 180
 category = "Logistics"
+required_equipment = &"turtle"
 description = "Raises travel speed to 3.0 m/s."
 
 [sub_resource type="Resource" id="Product_4"]
@@ -41,6 +44,7 @@ id = &"turtle_speed_3"
 display_name = "Turtle · Drive III"
 price = 420
 category = "Logistics"
+required_equipment = &"turtle_speed_2"
 description = "Raises travel speed to 4.8 m/s."
 
 [sub_resource type="Resource" id="Product_5"]
@@ -49,7 +53,16 @@ id = &"vacuum"
 display_name = "Ground Vacuum Hopper"
 price = 1200
 category = "Logistics"
+required_equipment = &"conveyor"
 description = "Draws bags from the aircraft apron and feeds the hangar line."
+
+[sub_resource type="Resource" id="Product_conveyor"]
+script = ExtResource("1")
+id = &"conveyor"
+display_name = "Sorting Conveyor Line"
+price = 320
+category = "Sorting Line"
+description = "Installs the motorized sorting belt and output tray in the hangar."
 
 [sub_resource type="Resource" id="Product_6"]
 script = ExtResource("1")
@@ -57,7 +70,8 @@ id = &"scanner"
 display_name = "Conveyor Analyzer"
 price = 450
 category = "Sorting Line"
-description = "Checks active security directives. Green means clear, red means a security hit."
+required_equipment = &"conveyor"
+description = "Checks active security directives. Certifies clean bags for archive and sends hits to the bench."
 
 [sub_resource type="Resource" id="Product_7"]
 script = ExtResource("1")
@@ -65,6 +79,7 @@ id = &"flipper"
 display_name = "Pneumatic Flipper"
 price = 550
 category = "Sorting Line"
+required_equipment = &"conveyor"
 description = "Sends cleared bags to the archive and security hits to the workbench."
 
 [sub_resource type="Resource" id="Product_8"]
@@ -73,6 +88,7 @@ id = &"fast_motor"
 display_name = "High-Speed Conveyor Motor"
 price = 300
 category = "Sorting Line"
+required_equipment = &"conveyor"
 description = "Runs the belt at 5.2 m/s and feeds several bags through the sorting line at once."
 
 [sub_resource type="Resource" id="Product_9"]
@@ -121,6 +137,7 @@ id = &"laser_cutter"
 display_name = "Laser Cutter Attachment"
 price = 180
 category = "Workbench"
+required_equipment = &"opener"
 description = "Allows the bench opener to release combination locks."
 
 [sub_resource type="Resource" id="Product_15"]
@@ -129,6 +146,7 @@ id = &"hydraulic_cutters"
 display_name = "Hydraulic Cutter Attachment"
 price = 250
 category = "Workbench"
+required_equipment = &"opener"
 description = "Allows the bench opener to force rigid metal cases."
 
 [sub_resource type="Resource" id="Product_16"]
@@ -161,6 +179,7 @@ id = &"cassette_set"
 display_name = "Jazz & Synthwave Cassettes"
 price = 40
 category = "Amenities"
+required_equipment = &"tape_player"
 description = "Adds two tracks to the deck. Use the cassette case to change tracks."
 
 [sub_resource type="Resource" id="Product_20"]
@@ -181,4 +200,4 @@ description = "Adds a working fan and souvenirs to the hangar desk."
 
 [resource]
 script = ExtResource("2")
-products = Array[ExtResource("1")]([SubResource("Product_0"), SubResource("Product_1"), SubResource("Product_2"), SubResource("Product_3"), SubResource("Product_4"), SubResource("Product_5"), SubResource("Product_6"), SubResource("Product_7"), SubResource("Product_8"), SubResource("Product_9"), SubResource("Product_10"), SubResource("Product_11"), SubResource("Product_12"), SubResource("Product_13"), SubResource("Product_14"), SubResource("Product_15"), SubResource("Product_16"), SubResource("Product_17"), SubResource("Product_18"), SubResource("Product_19"), SubResource("Product_20"), SubResource("Product_21")])
+products = Array[ExtResource("1")]([SubResource("Product_0"), SubResource("Product_1"), SubResource("Product_2"), SubResource("Product_3"), SubResource("Product_4"), SubResource("Product_5"), SubResource("Product_conveyor"), SubResource("Product_6"), SubResource("Product_7"), SubResource("Product_8"), SubResource("Product_9"), SubResource("Product_10"), SubResource("Product_11"), SubResource("Product_12"), SubResource("Product_13"), SubResource("Product_14"), SubResource("Product_15"), SubResource("Product_16"), SubResource("Product_17"), SubResource("Product_18"), SubResource("Product_19"), SubResource("Product_20"), SubResource("Product_21")])

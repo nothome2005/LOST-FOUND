@@ -33,6 +33,9 @@ var _archive: ArchiveLiftSystem
 var _turtle_collecting_aircraft: bool
 var _aircraft_unloaded: bool
 var _routing_to_bench: bool
+var _dispatched_source: BaggageBase
+var _unreachable_until: Dictionary = {}
+var _turtle_drop_index: int = 0
 
 
 func _ready() -> void:
@@ -49,11 +52,20 @@ func _on_equipment_purchased(_id: StringName) -> void:
 
 
 func _refresh_equipment() -> void:
+	var has_conveyor: bool = _economy.is_equipment_active(&"conveyor")
+	_line.set_installed(has_conveyor)
+	var intake_tray: StaticBody3D = get_tree().get_first_node_in_group(&"intake_tray") as StaticBody3D
+	if is_instance_valid(intake_tray):
+		intake_tray.visible = has_conveyor
+		intake_tray.collision_layer = 1 if has_conveyor else 0
 	var has_carrier: bool = _economy.is_equipment_active(&"turtle")
 	_turtle.set_installed(has_carrier)
 	_charge_dock.visible = has_carrier
-	var has_vacuum: bool = _economy.is_equipment_active(&"vacuum")
+	var has_vacuum: bool = has_conveyor and _economy.is_equipment_active(&"vacuum")
 	_vacuum_outlet.visible = has_vacuum
+	if not _scanner.installed:
+		_green.visible = false
+		_red.visible = false
 	var inline: bool = _uses_automatic_press()
 	_bench.set_inline_layout(inline)
 	_press_cradle.visible = inline
@@ -80,12 +92,21 @@ func _on_dispatch_timeout() -> void:
 		_route_exit()
 	if _turtle.state == BaggageTurtle.State.UNLOAD:
 		_on_turtle_unload()
+	_keep_door_open_for_turtle()
 	if _vacuum.installed:
 		_feed_vacuum()
 		if _aircraft_unloaded and aircraft != null:
 			_vacuum.pull_from(aircraft, _economy.is_equipment_active(&"fast_motor"))
-	if _economy.is_equipment_active(&"turtle") and _turtle.state == BaggageTurtle.State.IDLE:
+	if _economy.is_equipment_active(&"turtle") and _turtle.can_accept_dispatch():
 		_dispatch_turtle()
+
+
+func _keep_door_open_for_turtle() -> void:
+	if not _economy.is_equipment_active(&"turtle") or service_door == null or service_door.is_locked or service_door.is_open:
+		return
+	var active_leg: bool = _turtle.state in [BaggageTurtle.State.GO_TO_PILE, BaggageTurtle.State.GO_TO_DROP, BaggageTurtle.State.GO_TO_DOCK]
+	if active_leg and (_turtle_collecting_aircraft or _turtle.global_position.x > 3.1):
+		service_door.toggle_door()
 
 
 func _on_belt_entry_available() -> void:
@@ -103,34 +124,88 @@ func _feed_vacuum() -> void:
 
 
 func _dispatch_turtle() -> void:
-	var source: BaggageBase = _nearest_bag(original_pile, _turtle.global_position)
+	var source: BaggageBase = _nearest_bag(original_pile, _turtle.global_position, INF, true)
 	if source != null:
+		_dispatched_source = source
 		_turtle_collecting_aircraft = false
 		_turtle.dispatch(source.global_position)
-	elif _aircraft_unloaded and not _vacuum.installed and aircraft != null and aircraft.nearest_cargo() != null:
-		if service_door != null and not service_door.is_open:
-			service_door.toggle_door()
-			return
+		return
+	if _aircraft_unloaded and aircraft != null and aircraft.nearest_cargo() != null:
+		if service_door != null:
+			if service_door.is_locked:
+				return
+			if not service_door.is_open:
+				service_door.toggle_door()
+				return
+			if not service_door.is_fully_open():
+				return
+		_dispatched_source = null
 		_turtle_collecting_aircraft = true
 		_turtle.dispatch(_turtle_pickup.global_position)
+		return
+	if _turtle.state == BaggageTurtle.State.IDLE and _turtle.cargo.is_empty():
+		var dock_pos: Vector3 = _charge_dock.global_position + Vector3(0, 0.01, -0.28)
+		if Vector2(_turtle.global_position.x - dock_pos.x, _turtle.global_position.z - dock_pos.z).length() > 0.35:
+			_turtle.return_to_dock(dock_pos, 0.0)
 
 
-func _nearest_bag(source: Node3D, origin: Vector3, radius: float = INF) -> BaggageBase:
+func _nearest_bag(source: Node3D, origin: Vector3, radius: float = INF, check_reachable: bool = false) -> BaggageBase:
 	if not is_instance_valid(source):
 		return null
+	var now_s: float = Time.get_ticks_msec() * 0.001
 	var closest: float = radius * radius
 	var candidate: BaggageBase
 	for child: Node in source.get_children():
 		var bag: BaggageBase = child as BaggageBase
-		if bag == null or bag.is_queued_for_deletion() or bag.collision_layer == 0 or not bag.can_pick_up():
-			continue
-		if bag.has_meta(&"automation_handled") or bag.inspection_view != null:
+		if not _is_bag_collectible(bag, now_s, check_reachable):
 			continue
 		var distance: float = origin.distance_squared_to(bag.global_position)
 		if distance < closest:
 			closest = distance
 			candidate = bag
 	return candidate
+
+
+func _is_bag_collectible(bag: BaggageBase, now_s: float, check_reachable: bool) -> bool:
+	if bag == null or bag.is_queued_for_deletion() or bag.collision_layer == 0 or not bag.can_pick_up():
+		return false
+	if bag.has_meta(&"automation_handled") or bag.has_meta(&"archive_in_transit") or bag.inspection_view != null:
+		return false
+	if bag.global_position.y > 1.25:
+		return false
+	if bag is Suitcase:
+		var suitcase: Suitcase = bag as Suitcase
+		if suitcase.is_empty_for_archive() or suitcase.has_meta(&"scanner_cleared"):
+			return false
+		if suitcase.contents_data != null and suitcase.contents_data.is_generated and not suitcase.contents_data.awaiting_first_open:
+			return false
+	if is_instance_valid(_archive) and _archive.luggage_detector != null and _archive.luggage_detector.overlaps_body(bag):
+		return false
+	if is_instance_valid(_turtle_drop) and bag.global_position.distance_squared_to(_turtle_drop.global_position) < 4.0:
+		return false
+	if float(_unreachable_until.get(bag.get_instance_id(), 0.0)) > now_s:
+		return false
+	if check_reachable and not _is_bag_nav_reachable(bag):
+		return false
+	return true
+
+
+func _is_bag_nav_reachable(bag: BaggageBase) -> bool:
+	var nav_map: RID = _turtle.get_world_3d().navigation_map
+	if not nav_map.is_valid() or NavigationServer3D.map_get_iteration_id(nav_map) == 0:
+		return true
+	var closest: Vector3 = NavigationServer3D.map_get_closest_point(nav_map, bag.global_position)
+	return Vector2(closest.x - bag.global_position.x, closest.z - bag.global_position.z).length() <= 2.1
+
+
+func _mark_bag_unreachable(bag: BaggageBase) -> void:
+	if is_instance_valid(bag):
+		_unreachable_until[bag.get_instance_id()] = Time.get_ticks_msec() * 0.001 + 4.0
+
+
+func _on_turtle_route_failed() -> void:
+	_mark_bag_unreachable(_dispatched_source)
+	_dispatched_source = null
 
 
 func _on_turtle_load() -> void:
@@ -145,8 +220,12 @@ func _on_turtle_load() -> void:
 		if live != null:
 			_turtle.load_bag(live)
 	if _turtle.cargo.is_empty():
+		if not _turtle_collecting_aircraft:
+			_mark_bag_unreachable(_dispatched_source)
+		_dispatched_source = null
 		_turtle.finish_unload()
 	else:
+		_dispatched_source = null
 		_turtle.deliver(_turtle_drop.global_position)
 
 
@@ -155,13 +234,14 @@ func _on_turtle_unload() -> void:
 	if top == null:
 		_turtle.finish_unload()
 		return
-	if top is Suitcase and not _scanner.installed and not _flipper.installed:
-		if _bench.deliver(top as Suitcase, false):
-			top.set_meta(&"automation_handled", true)
-			_turtle.finish_unload()
-			return
-	if _line.place_item(top):
-		_turtle.finish_unload()
+	var col: int = _turtle_drop_index % 3 - 1
+	var row: int = (_turtle_drop_index / 3) % 2
+	_turtle_drop_index = (_turtle_drop_index + 1) % 6
+	var drop_pose: Transform3D = _turtle_drop.global_transform
+	drop_pose.origin += Vector3(float(col) * 0.65, 0.04, float(row) * 0.65)
+	top.place(drop_pose)
+	top.remove_meta(&"automation_handled")
+	_turtle.finish_unload()
 
 
 func _on_aircraft_unloaded() -> void:
@@ -180,9 +260,10 @@ func _on_shipment_timeout() -> void:
 
 
 func _on_bag_at_analyzer(luggage: Suitcase) -> void:
-	if not _scanner.installed:
+	if not _scanner.installed or not is_instance_valid(luggage):
 		return
 	var inspected: bool = _has_security_hit(luggage) or luggage.requires_manual_review()
+	luggage.mark_scanner_result(inspected)
 	_green.visible = not inspected
 	_red.visible = inspected
 	_scanner.run_cycle(&"Hold" if inspected else &"Pass")
@@ -200,7 +281,8 @@ func _route_exit() -> void:
 		_line.release()
 		return
 	var manual_review: bool = luggage.requires_manual_review()
-	if _flipper.installed and not manual_review and not _has_security_hit(luggage):
+	var security_hit: bool = _has_security_hit(luggage)
+	if _flipper.installed and not manual_review and not security_hit:
 		if _archive_cleared(luggage):
 			_line.release()
 		return
@@ -217,10 +299,14 @@ func _route_exit() -> void:
 	if _flipper.installed:
 		if _bench.can_deliver(luggage):
 			_push_to_bench(luggage, manual_review)
-	elif _bench.deliver(luggage, manual_review):
-		luggage.set_meta(&"automation_handled", true)
-		_line.release()
+		elif _queue_for_review(luggage, "Workbench occupied"):
+			_line.release()
+	elif _scanner.installed and not manual_review and not security_hit:
+		if _line.unload_manually():
+			luggage.set_meta(&"automation_handled", true)
 	elif not manual_review and _line.unload_manually():
+		luggage.set_meta(&"automation_handled", true)
+	elif _line.unload_manually():
 		luggage.set_meta(&"automation_handled", true)
 
 
@@ -231,6 +317,9 @@ func _push_to_bench(luggage: Suitcase, manual_review: bool, automatic: bool = fa
 	var push: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	push.tween_property(luggage, "global_position", _bench_transfer.global_position, 0.30).set_delay(0.05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await push.finished
+	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+		_routing_to_bench = false
+		return
 	var accepted: bool = _bench.accept_automatic(luggage) if automatic else _bench.deliver(luggage, manual_review, true)
 	if accepted:
 		luggage.set_meta(&"automation_handled", true)
