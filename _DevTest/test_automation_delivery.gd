@@ -19,6 +19,10 @@ func _run() -> void:
 		return
 	var directives: Node = root.get_node("Directives")
 	directives.set("balance", 3000)
+	if not directives.call("purchase_equipment", &"conveyor"):
+		printerr("The base conveyor could not be purchased.")
+		quit(1)
+		return
 	if not directives.call("purchase_equipment", &"fast_motor"):
 		printerr("The conveyor motor could not be purchased independently.")
 		quit(1)
@@ -30,8 +34,8 @@ func _run() -> void:
 		return
 	await create_timer(4.0).timeout
 	var held: RigidBody3D = line.get("bag") as RigidBody3D
-	if held != null or not is_instance_valid(main.get_node("Hangar/Equipment/Workbench").get("item")):
-		printerr("A standalone conveyor did not feed the workbench.")
+	if held != null or is_instance_valid(main.get_node("Hangar/Equipment/Workbench").get("item")):
+		printerr("A standalone conveyor should unload to IntakeTray without teleporting to the workbench.")
 		quit(1)
 		return
 	if not await _check_analyzer(main, line, directives) or not _check_appliances(main, directives):
