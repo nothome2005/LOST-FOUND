@@ -12,5 +12,5 @@ rarity = 2
 base_value = 60
 model_path = "res://assets/3d/finds/toy_duck/toy_duck.glb"
 collision_size = Vector3(0.099, 0.091, 0.1625)
-collision_center = Vector3(0, 0.0455, -0.0052)
+collision_center = Vector3(0, 0.0455, 0.0052)
 material_type = "plastic"
