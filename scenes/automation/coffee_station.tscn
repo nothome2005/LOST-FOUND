@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bb1tbxq6dtmeh" path="res://assets/3d/automation/coffee_maker/coffee_maker.glb" id="2"]
-[ext_resource type="AudioStream" path="res://resources/audio/latch_clicks.tres" id="3"]
+[ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="3"]
 
 [sub_resource type="BoxShape3D" id="BodyShape"]
 size = Vector3(0.39, 0.48, 0.38)

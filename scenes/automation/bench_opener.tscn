@@ -14,7 +14,7 @@ tracks/0/path = NodePath("Model/Mechanism:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.065, 0.12, 0.20, 0.34),
+"times": PackedFloat32Array(0, 0.065, 0.12, 0.2, 0.34),
 "transitions": PackedFloat32Array(1.6, 0.58, 1, 0.65, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, -0.091, 0), Vector3(0, -0.146, 0), Vector3(0, -0.146, 0), Vector3(0, 0, 0)]
@@ -28,13 +28,16 @@ _data = {
 [sub_resource type="BoxShape3D" id="BodyShape"]
 size = Vector3(0.25, 0.18, 0.3)
 
+[sub_resource type="BoxShape3D" id="BridgeShape"]
+size = Vector3(0.68, 0.22, 0.2)
+
 [node name="Opener" type="StaticBody3D" unique_id=1888857632 groups=["door", "door_leaf"]]
 visible = false
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1")
 product_id = &"opener"
-prompt_action = "E  ·  Press pedal"
+prompt_action = "E  ·  Run bench opener"
 
 [node name="Model" parent="." unique_id=1997378571 instance=ExtResource("2")]
 
@@ -52,3 +55,7 @@ bus = &"SFX"
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1128245227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, -0.79, 0.45)
 shape = SubResource("BodyShape")
+
+[node name="BridgeCollision" type="CollisionShape3D" parent="." unique_id=1128245228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0.06)
+shape = SubResource("BridgeShape")

@@ -5,7 +5,7 @@
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="3_font"]
 [ext_resource type="Texture2D" uid="uid://woc2i3cx840m" path="res://assets/textures/ui/coffee_ring.png" id="4_coffee"]
 [ext_resource type="Texture2D" uid="uid://blexwa7i33yqk" path="res://assets/textures/ui/stamp_seal.png" id="5_stamp"]
-[ext_resource type="AudioStream" path="res://resources/audio/latch_clicks.tres" id="6_hover_sfx"]
+[ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="6_hover_sfx"]
 [ext_resource type="AudioStream" uid="uid://hrttjrgyfp07" path="res://resources/audio/lock_unlocks.tres" id="7_click_sfx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]

@@ -19,13 +19,22 @@ func _ready() -> void:
 	_description.text = _product.description
 	_economy.balance_changed.connect(_refresh)
 	_economy.equipment_availability_changed.connect(_refresh)
+	_economy.equipment_purchased.connect(_refresh)
 	_refresh()
 
 
-func _refresh(_new_balance: int = 0) -> void:
+func _refresh(_changed: Variant = null) -> void:
 	var owned: bool = _economy.owns_equipment(product_id)
-	_buy.disabled = not _economy.equipment_available or owned or _economy.balance < _product.price
-	_buy.text = "OWNED" if owned else "ORDER · %d CR" % _product.price
+	var prerequisite: EquipmentProduct = _economy.get_missing_prerequisite(product_id)
+	if owned:
+		_buy.disabled = true
+		_buy.text = "OWNED"
+	elif prerequisite != null:
+		_buy.disabled = true
+		_buy.text = "REQUIRES: %s" % prerequisite.display_name
+	else:
+		_buy.disabled = not _economy.equipment_available or _economy.balance < _product.price
+		_buy.text = "ORDER · %d CR" % _product.price
 
 
 func _on_buy_pressed() -> void:
