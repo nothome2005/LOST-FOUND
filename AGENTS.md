@@ -218,6 +218,7 @@ res://
 3. **Экспорт для Godot (`.glb`):** из Blender модель экспортируется в `assets/3d/<category>/<asset_name>/<asset_name>.glb` (правильный масштаб `1 unit = 1 meter`, применённые трансформации `Ctrl+A`, корректный pivot/origin, оси glTF: `-Z` вперёд, `+Y` вверх).
 4. **Использование в Godot:** все сцены `.tscn` и ресурсы `.tres` ссылаются **только на `.glb`**.
 5. **Изоляция исходников:** папка `src/` внутри каждого 3D-ассета должна содержать `.gdignore`, чтобы Godot Editor не пытался импортировать `.blend`/`.py` файлы, а GitHub Actions автоматически удалял их при сборке ветки `main`.
+6. **Материалы и текстуры (Material Maker):** для создания процедурных PBR-материалов и текстур используется **Material Maker** (`G:\_Programs\material_maker_1_8_windows\material_maker.exe`). Исходные файлы материалов (`.ptex`) хранятся в `src/` (под `.gdignore`), а экспортированные текстуры и материалы — в `assets/textures/` или `resources/`.
 
 ---
 

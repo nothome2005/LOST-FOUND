@@ -62,6 +62,23 @@ func _run() -> void:
 	if active.size() != 1:
 		_fail("A second inbound bag duplicated the active circular.")
 		return
+	directives.set("balance", 1500)
+	directives.emit_signal("balance_changed", 1500)
+	var cap2_buy: Button = terminal.find_child("TurtleCapacity2", true, false).get_node("Fields/Buy") as Button
+	var cap3_buy: Button = terminal.find_child("TurtleCapacity3", true, false).get_node("Fields/Buy") as Button
+	var turtle_buy: Button = terminal.find_child("Turtle", true, false).get_node("Fields/Buy") as Button
+	var laser_buy: Button = terminal.find_child("LaserCutter", true, false).get_node("Fields/Buy") as Button
+	if not cap2_buy.disabled or not "REQUIRES" in cap2_buy.text or not laser_buy.disabled or not "REQUIRES" in laser_buy.text:
+		_fail("Dependent upgrades must stay disabled with a REQUIRES label until their base machine is ordered.")
+		return
+	turtle_buy.pressed.emit()
+	if cap2_buy.disabled or not cap3_buy.disabled:
+		_fail("Ordering Baggage Turtle must unlock Capacity II while keeping Capacity III gated on Capacity II.")
+		return
+	cap2_buy.pressed.emit()
+	if cap3_buy.disabled:
+		_fail("Ordering Capacity II must unlock Capacity III.")
+		return
 	print("PASS: equipment purchases")
 	terminal.queue_free()
 	await process_frame

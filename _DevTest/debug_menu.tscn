@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8qv7x1a5k6p4"]
 
-[ext_resource type="Script" uid="uid://bwfk614y8k891" path="res://_DevTest/debug_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://dioe18pry62i1" path="res://_DevTest/debug_menu.gd" id="1_menu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Menu"]
 content_margin_left = 18.0
@@ -17,10 +17,9 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-shadow_color = Color(0, 0, 0, 0.6)
 shadow_size = 12
 
-[node name="DebugMenu" type="Control"]
+[node name="DebugMenu" type="Control" unique_id=922613025]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,7 +29,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_menu")
 
-[node name="OpenButton" type="Button" parent="."]
+[node name="OpenButton" type="Button" parent="." unique_id=626127046]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
@@ -45,7 +44,7 @@ focus_mode = 0
 theme_override_colors/font_color = Color(1, 0.88, 0.5, 1)
 text = "⚙ Upgrades / Cheats (F1)"
 
-[node name="MenuPanel" type="PanelContainer" parent="."]
+[node name="MenuPanel" type="PanelContainer" parent="." unique_id=1823742112]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -62,90 +61,90 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_Menu")
 
-[node name="VBox" type="VBoxContainer" parent="MenuPanel"]
+[node name="VBox" type="VBoxContainer" parent="MenuPanel" unique_id=326940154]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TitleBar" type="HBoxContainer" parent="MenuPanel/VBox"]
+[node name="TitleBar" type="HBoxContainer" parent="MenuPanel/VBox" unique_id=1537348685]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="MenuPanel/VBox/TitleBar"]
+[node name="TitleLabel" type="Label" parent="MenuPanel/VBox/TitleBar" unique_id=376975556]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.851, 0.353, 1)
 theme_override_font_sizes/font_size = 18
 text = "DEBUG SANDBOX — UPGRADES & CHEATS"
 
-[node name="TitleSpacer" type="Control" parent="MenuPanel/VBox/TitleBar"]
+[node name="TitleSpacer" type="Control" parent="MenuPanel/VBox/TitleBar" unique_id=162637711]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CloseButton" type="Button" parent="MenuPanel/VBox/TitleBar"]
+[node name="CloseButton" type="Button" parent="MenuPanel/VBox/TitleBar" unique_id=673537881]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 focus_mode = 0
 text = "✕"
 
-[node name="ActiveStatusLabel" type="Label" parent="MenuPanel/VBox"]
+[node name="ActiveStatusLabel" type="Label" parent="MenuPanel/VBox" unique_id=208174453]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.84, 0.95, 1)
 theme_override_font_sizes/font_size = 13
 text = "Status: 22/22 Active  |  State: ACTIVE  |  Balance: 1000 CR"
 
-[node name="PresetsBar" type="HBoxContainer" parent="MenuPanel/VBox"]
+[node name="PresetsBar" type="HBoxContainer" parent="MenuPanel/VBox" unique_id=1707683752]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="PresetsLabel" type="Label" parent="MenuPanel/VBox/PresetsBar"]
+[node name="PresetsLabel" type="Label" parent="MenuPanel/VBox/PresetsBar" unique_id=72827948]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
 theme_override_font_sizes/font_size = 13
 text = "Presets:"
 
-[node name="PresetAll" type="Button" parent="MenuPanel/VBox/PresetsBar"]
+[node name="PresetAll" type="Button" parent="MenuPanel/VBox/PresetsBar" unique_id=544805656]
 layout_mode = 2
 focus_mode = 0
 text = "★ All"
 
-[node name="PresetFactory" type="Button" parent="MenuPanel/VBox/PresetsBar"]
+[node name="PresetFactory" type="Button" parent="MenuPanel/VBox/PresetsBar" unique_id=1694447398]
 layout_mode = 2
 focus_mode = 0
 text = "⚙ Factory"
 
-[node name="PresetLogistics" type="Button" parent="MenuPanel/VBox/PresetsBar"]
+[node name="PresetLogistics" type="Button" parent="MenuPanel/VBox/PresetsBar" unique_id=111999857]
 layout_mode = 2
 focus_mode = 0
 text = "🐢 Logistics"
 
-[node name="PresetTools" type="Button" parent="MenuPanel/VBox/PresetsBar"]
+[node name="PresetTools" type="Button" parent="MenuPanel/VBox/PresetsBar" unique_id=2075955210]
 layout_mode = 2
 focus_mode = 0
 text = "🔍 Tools"
 
-[node name="PresetWorkbench" type="Button" parent="MenuPanel/VBox/PresetsBar"]
+[node name="PresetWorkbench" type="Button" parent="MenuPanel/VBox/PresetsBar" unique_id=1839121110]
 layout_mode = 2
 focus_mode = 0
 text = "🪑 Bench"
 
-[node name="PresetAmenities" type="Button" parent="MenuPanel/VBox/PresetsBar"]
+[node name="PresetAmenities" type="Button" parent="MenuPanel/VBox/PresetsBar" unique_id=954395273]
 layout_mode = 2
 focus_mode = 0
 text = "☕ Amenities"
 
-[node name="PresetClear" type="Button" parent="MenuPanel/VBox/PresetsBar"]
+[node name="PresetClear" type="Button" parent="MenuPanel/VBox/PresetsBar" unique_id=1754693244]
 layout_mode = 2
 focus_mode = 0
 text = "✖ Clear"
 
-[node name="SepTop" type="HSeparator" parent="MenuPanel/VBox"]
+[node name="SepTop" type="HSeparator" parent="MenuPanel/VBox" unique_id=828031304]
 layout_mode = 2
 
-[node name="Scroll" type="ScrollContainer" parent="MenuPanel/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="MenuPanel/VBox" unique_id=1064867228]
 custom_minimum_size = Vector2(0, 320)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ItemsContainer" type="MarginContainer" parent="MenuPanel/VBox/Scroll"]
+[node name="ItemsContainer" type="MarginContainer" parent="MenuPanel/VBox/Scroll" unique_id=732818187]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -155,240 +154,240 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 4
 
-[node name="CategoryList" type="VBoxContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer"]
+[node name="CategoryList" type="VBoxContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer" unique_id=1577015847]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="LogisticsLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="LogisticsLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=2098704104]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
 text = "LOGISTICS & APRON CARRIERS"
 
-[node name="LogisticsGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="LogisticsGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=1174626770]
 layout_mode = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="Turtle" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid"]
+[node name="Turtle" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid" unique_id=824739659]
 layout_mode = 2
 focus_mode = 0
 text = "Baggage Turtle (Carrier Bot)"
 metadata/upgrade_id = &"turtle"
 
-[node name="Vacuum" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid"]
+[node name="Vacuum" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid" unique_id=1034315397]
 layout_mode = 2
 focus_mode = 0
 text = "Ground Vacuum Hopper (Apron Suction)"
 metadata/upgrade_id = &"vacuum"
 
-[node name="TurtleCap2" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid"]
+[node name="TurtleCap2" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid" unique_id=2110216002]
 layout_mode = 2
 focus_mode = 0
 text = "Turtle · Capacity II (2 Bags)"
 metadata/upgrade_id = &"turtle_capacity_2"
 
-[node name="TurtleCap3" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid"]
+[node name="TurtleCap3" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid" unique_id=1034565597]
 layout_mode = 2
 focus_mode = 0
 text = "Turtle · Capacity III (4 Bags Stack)"
 metadata/upgrade_id = &"turtle_capacity_3"
 
-[node name="TurtleSpeed2" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid"]
+[node name="TurtleSpeed2" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid" unique_id=644877298]
 layout_mode = 2
 focus_mode = 0
 text = "Turtle · Drive II (3.0 m/s)"
 metadata/upgrade_id = &"turtle_speed_2"
 
-[node name="TurtleSpeed3" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid"]
+[node name="TurtleSpeed3" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LogisticsGrid" unique_id=219616617]
 layout_mode = 2
 focus_mode = 0
 text = "Turtle · Drive III (4.8 m/s)"
 metadata/upgrade_id = &"turtle_speed_3"
 
-[node name="LineLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="LineLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=834441847]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
 text = "SORTING CONVEYOR LINE"
 
-[node name="LineGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="LineGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=466499015]
 layout_mode = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="Scanner" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LineGrid"]
+[node name="Scanner" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LineGrid" unique_id=1013905928]
 layout_mode = 2
 focus_mode = 0
 text = "Conveyor Analyzer (Security Lamp)"
 metadata/upgrade_id = &"scanner"
 
-[node name="Flipper" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LineGrid"]
+[node name="Flipper" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LineGrid" unique_id=807330584]
 layout_mode = 2
 focus_mode = 0
 text = "Pneumatic Flipper (Diverter Arm)"
 metadata/upgrade_id = &"flipper"
 
-[node name="FastMotor" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LineGrid"]
+[node name="FastMotor" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LineGrid" unique_id=1203951563]
 layout_mode = 2
 focus_mode = 0
 text = "High-Speed Conveyor Motor (2x Rate)"
 metadata/upgrade_id = &"fast_motor"
 
-[node name="ToolsLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="ToolsLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=54543245]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
 text = "INSPECTION & LOCK TOOLS (Q to cycle, V for UV)"
 
-[node name="ToolsGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="ToolsGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=1866049264]
 layout_mode = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="UvLight" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid"]
+[node name="UvLight" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid" unique_id=38142026]
 layout_mode = 2
 focus_mode = 0
 text = "UV Inspection Lamp (Invisible Ink)"
 metadata/upgrade_id = &"uv_light"
 
-[node name="SealCutters" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid"]
+[node name="SealCutters" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid" unique_id=2121648027]
 layout_mode = 2
 focus_mode = 0
 text = "Seal Cutters (Security Zip-ties)"
 metadata/upgrade_id = &"seal_cutters"
 
-[node name="MasterKey" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid"]
+[node name="MasterKey" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid" unique_id=103373664]
 layout_mode = 2
 focus_mode = 0
 text = "Customs Master Key (Padlocks)"
 metadata/upgrade_id = &"master_key"
 
-[node name="Decoder" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid"]
+[node name="Decoder" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid" unique_id=1976180048]
 layout_mode = 2
 focus_mode = 0
 text = "Electronic Dial Decoder (1.5s Auto)"
 metadata/upgrade_id = &"decoder"
 
-[node name="BenchLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="BenchLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=50807251]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
 text = "WORKBENCH AUTOMATION"
 
-[node name="BenchGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="BenchGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=122368137]
 layout_mode = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="Opener" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid"]
+[node name="Opener" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid" unique_id=934622108]
 layout_mode = 2
 focus_mode = 0
 text = "Pneumatic Bench Opener (Pedal)"
 metadata/upgrade_id = &"opener"
 
-[node name="LaserCutter" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid"]
+[node name="LaserCutter" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid" unique_id=1720526257]
 layout_mode = 2
 focus_mode = 0
 text = "Laser Cutter Attachment (Dial Locks)"
 metadata/upgrade_id = &"laser_cutter"
 
-[node name="HydraulicCutters" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid"]
+[node name="HydraulicCutters" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid" unique_id=490840193]
 layout_mode = 2
 focus_mode = 0
 text = "Hydraulic Cutters (Metal Cases)"
 metadata/upgrade_id = &"hydraulic_cutters"
 
-[node name="Confiscator" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid"]
+[node name="Confiscator" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid" unique_id=1330200082]
 layout_mode = 2
 focus_mode = 0
 text = "Magnetic Confiscator Arm (+CR Bin)"
 metadata/upgrade_id = &"confiscator"
 
-[node name="Chute" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid"]
+[node name="Chute" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/BenchGrid" unique_id=1159675642]
 layout_mode = 2
 focus_mode = 0
 text = "Workbench Archive Chute (Slide Exit)"
 metadata/upgrade_id = &"chute"
 
-[node name="AmenitiesLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="AmenitiesLabel" type="Label" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=1985894031]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
 text = "OFFICE & SHIFT AMENITIES"
 
-[node name="AmenitiesGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList"]
+[node name="AmenitiesGrid" type="GridContainer" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList" unique_id=1657250687]
 layout_mode = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="TapePlayer" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/AmenitiesGrid"]
+[node name="TapePlayer" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/AmenitiesGrid" unique_id=1840177154]
 layout_mode = 2
 focus_mode = 0
 text = "Tape Deck & Cassette 01"
 metadata/upgrade_id = &"tape_player"
 
-[node name="CassetteSet" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/AmenitiesGrid"]
+[node name="CassetteSet" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/AmenitiesGrid" unique_id=1668470622]
 layout_mode = 2
 focus_mode = 0
 text = "Cassettes (Jazz & Synthwave)"
 metadata/upgrade_id = &"cassette_set"
 
-[node name="CoffeeMaker" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/AmenitiesGrid"]
+[node name="CoffeeMaker" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/AmenitiesGrid" unique_id=315174922]
 layout_mode = 2
 focus_mode = 0
 text = "Electric Coffee Maker (+30% Walk Speed)"
 metadata/upgrade_id = &"coffee_maker"
 
-[node name="DeskFan" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/AmenitiesGrid"]
+[node name="DeskFan" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/AmenitiesGrid" unique_id=1967696515]
 layout_mode = 2
 focus_mode = 0
 text = "Desk Fan & Souvenirs"
 metadata/upgrade_id = &"desk_fan"
 
-[node name="SepBottom" type="HSeparator" parent="MenuPanel/VBox"]
+[node name="SepBottom" type="HSeparator" parent="MenuPanel/VBox" unique_id=270261632]
 layout_mode = 2
 
-[node name="BottomActions" type="HBoxContainer" parent="MenuPanel/VBox"]
+[node name="BottomActions" type="HBoxContainer" parent="MenuPanel/VBox" unique_id=634424659]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Add1000" type="Button" parent="MenuPanel/VBox/BottomActions"]
+[node name="Add1000" type="Button" parent="MenuPanel/VBox/BottomActions" unique_id=1450454007]
 layout_mode = 2
 focus_mode = 0
 text = "+1,000 CR"
 
-[node name="Add10000" type="Button" parent="MenuPanel/VBox/BottomActions"]
+[node name="Add10000" type="Button" parent="MenuPanel/VBox/BottomActions" unique_id=1546456770]
 layout_mode = 2
 focus_mode = 0
 text = "+10,000 CR"
 
-[node name="EquipActiveBtn" type="Button" parent="MenuPanel/VBox/BottomActions"]
+[node name="EquipActiveBtn" type="Button" parent="MenuPanel/VBox/BottomActions" unique_id=2001274697]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 text = "Equip Active: [ON]"
 
-[node name="ToggleDoorBtn" type="Button" parent="MenuPanel/VBox/BottomActions"]
+[node name="ToggleDoorBtn" type="Button" parent="MenuPanel/VBox/BottomActions" unique_id=235373738]
 layout_mode = 2
 focus_mode = 0
 text = "Toggle Door"
 
-[node name="OpenRampBtn" type="Button" parent="MenuPanel/VBox/BottomActions"]
+[node name="OpenRampBtn" type="Button" parent="MenuPanel/VBox/BottomActions" unique_id=192745439]
 layout_mode = 2
 focus_mode = 0
 text = "Open Ramp"
 
-[node name="FeedBagBtn" type="Button" parent="MenuPanel/VBox/BottomActions"]
+[node name="FeedBagBtn" type="Button" parent="MenuPanel/VBox/BottomActions" unique_id=201339664]
 layout_mode = 2
 focus_mode = 0
 text = "Feed Bag"
 
-[node name="BottomSpacer" type="Control" parent="MenuPanel/VBox/BottomActions"]
+[node name="BottomSpacer" type="Control" parent="MenuPanel/VBox/BottomActions" unique_id=1056202887]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CloseHint" type="Label" parent="MenuPanel/VBox/BottomActions"]
+[node name="CloseHint" type="Label" parent="MenuPanel/VBox/BottomActions" unique_id=1193747944]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_font_sizes/font_size = 12

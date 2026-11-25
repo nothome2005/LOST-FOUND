@@ -45,12 +45,12 @@ _subresources={
 "equipment_enamel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/automation/equipment_enamel.tres",
-"use_external/path": "res://resources/materials/automation/equipment_enamel.tres"
+"use_external/path": "uid://be4qsaun84sen"
 },
 "equipment_steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/automation/equipment_steel.tres",
-"use_external/path": "res://resources/materials/automation/equipment_steel.tres"
+"use_external/path": "uid://b3phovss0kcmd"
 }
 }
 }

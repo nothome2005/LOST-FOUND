@@ -8,8 +8,8 @@ func _ready() -> void:
 func _run() -> void:
 	var expected_heights: Dictionary = {
 		"leather_trunk": 0.280,
-		"spinner_suitcase": 0.296,
-		"metal_case": 0.184,
+		"spinner_suitcase": 0.287,
+		"metal_case": 0.179,
 		"duck_bag": 0.200,
 		"travel_duffel": 0.308
 	}

@@ -55,7 +55,7 @@ func _test_default_all_upgrades() -> void:
 	var scanner: AutomationStation = sorting_op.get_node("%Analyzer") as AutomationStation
 	_check(scanner.installed and scanner.visible, "conveyor scanner should be installed and visible")
 
-	var opener: AutomationStation = sorting_op.get_node("%BenchOpener") as AutomationStation
+	var opener: AutomationStation = sorting_op.get_node("%Opener") as AutomationStation
 	_check(opener.installed and opener.visible, "bench opener should be installed and visible")
 
 	_report("default all upgrades")

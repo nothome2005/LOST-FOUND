@@ -216,14 +216,53 @@ func _run() -> void:
 			_check(absf(bag.to_local(lock.slider.global_position).y - (route_end.y - 0.0105)) < 0.002,
 				"The duck bag slider stays seated on the lower zipper tape")
 		else:
-			var tape_end: Vector3 = Vector3(-0.2483, 0.067, -0.159)
+			var tape_end: Vector3 = Vector3(-0.2483, 0.115, -0.179)
 			_check(bag_lid.to_local(lock.slider.global_position).distance_to(tape_end) < 0.002,
 				"The duffel slider stays seated on the rear flap's zipper tape")
 		_move_lid(interaction, camera, bag, 0.0)
 		await _frames(35)
+		if bag_name == "LooseDuffel":
+			var front_grip: Area3D = bag.find_child("FrontFlapGrip", true, false) as Area3D
+			_check(front_grip != null, "TravelDuffel has a grabbable front flap")
+			if front_grip != null:
+				_aim(camera, pull.global_position)
+				interaction.call("operate_baggage")
+				_drag_zipper(interaction, camera, pull, 0.0, 1.0)
+				_release(interaction)
+				await _frames(120)
+				_aim(camera, front_grip.global_position)
+				interaction.call("operate_baggage")
+				_check(interaction.call("is_dragging"), "TravelDuffel front flap can be grabbed after unlocking")
+				var front_ray: RayCast3D = interaction.get("lock_ray") as RayCast3D
+				_aim_held_point(interaction, camera, bag, front_grip, front_grip.to_local(front_ray.get_collision_point()), 1.0)
+				_release(interaction)
+				_check(bag_closed.angle_to(bag_lid.quaternion) > 1.0, "Pulling the front flap opens TravelDuffel fully")
+				await _frames(2)
+				_aim(camera, front_grip.global_position)
+				interaction.call("operate_baggage")
+				front_ray = interaction.get("lock_ray") as RayCast3D
+				var front_local: Vector3 = front_grip.to_local(front_ray.get_collision_point())
+				_aim_held_point(interaction, camera, bag, front_grip, front_local, 0.5)
+				_aim_held_point(interaction, camera, bag, front_grip, front_local, 0.0)
+				_release(interaction)
+				await _frames(35)
 		_check(pull.global_transform.is_equal_approx(pull_start) and pull.get_collision_layer_value(4),
 			"Closing %s restores the zipper's starting pose and interaction" % bag_name)
 		_check(_rows_at_progress(rows, 0.0, 0.01), "Closing %s reconnects both rows" % bag_name)
+		if bag_name == "LooseDuffel":
+			var slot_marker: Marker3D = bench.get("slot") as Marker3D
+			bag.get("compartment").call("on_undocked")
+			await _frames(2)
+			var can_put: bool = bag.call("can_place", slot_marker.global_transform)
+			if not can_put:
+				var q := PhysicsShapeQueryParameters3D.new()
+				q.shape = (bag.get("collision") as CollisionShape3D).shape
+				q.transform = slot_marker.global_transform * (bag.get("collision") as CollisionShape3D).transform
+				q.collision_mask = 7
+				q.exclude = [bag.get_rid()]
+				q.margin = 0.008
+				print("DEBUG can_place hits: ", bag.get_world_3d().direct_space_state.intersect_shape(q, 4))
+			_check(can_put, "Live TravelDuffel can be placed back on the workbench slot")
 		bag.queue_free()
 		await _frames(3)
 	world.queue_free()

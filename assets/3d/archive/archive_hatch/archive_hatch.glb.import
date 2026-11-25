@@ -45,22 +45,22 @@ _subresources={
 "archive_crane_paint": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_crane_paint.tres",
-"use_external/path": "res://resources/materials/world/archive_crane_paint.tres"
+"use_external/path": "uid://cy3kns3xfpn1k"
 },
 "archive_hatch_steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_hatch_steel.tres",
-"use_external/path": "res://resources/materials/world/archive_hatch_steel.tres"
+"use_external/path": "uid://cakekn51x42vg"
 },
 "archive_hazard_stripes": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_hazard_stripes.tres",
-"use_external/path": "res://resources/materials/world/archive_hazard_stripes.tres"
+"use_external/path": "uid://s3yt53hpt04q"
 },
 "archive_machined_steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_machined_steel.tres",
-"use_external/path": "res://resources/materials/world/archive_machined_steel.tres"
+"use_external/path": "uid://qrk76mrkxysg"
 }
 }
 }

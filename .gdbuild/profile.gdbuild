@@ -2,7 +2,7 @@
     "disabled_build_options": {
         "disable_3d": false,
         "disable_navigation_2d": true,
-        "disable_navigation_3d": true,
+        "disable_navigation_3d": false,
         "disable_physics_2d": true,
         "disable_physics_3d": false,
         "disable_xr": true,

@@ -22,11 +22,14 @@ func _run() -> void:
 	root.add_child(sandbox)
 	current_scene = sandbox
 
+	var main: Node3D = sandbox.get_node("Main")
+	var sorting_op: Node = main.get_node_or_null("SortingOperation")
+	if sorting_op != null:
+		sorting_op.process_mode = Node.PROCESS_MODE_DISABLED
+
 	# Let scene settle
 	for i in range(10):
 		await process_frame
-
-	var main: Node3D = sandbox.get_node("Main")
 	var aircraft: An225Mriya = main.get_node("Aircraft")
 	var hold: Node3D = aircraft.get_node("CargoHoldBags")
 	var vol: CargoVolume = hold.get_node("CargoVolume") as CargoVolume
