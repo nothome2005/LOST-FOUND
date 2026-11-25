@@ -718,18 +718,18 @@ def _cardboard_box(root, m):
     box("FlapSeam", (0, 0, .341), (.526, .004, .004), m["cardboard_dark"], root, 0)
     box("Label", (.16, .202, .24), (.12, .004, .09), m["paper"], root, .001)
     box("LabelLine", (.16, .205, .225), (.08, .002, .012), m["dark"], root, 0)
-    box("SideMark", (-.263, .07, .19), (.004, .09, .05), m["cardboard_dark"], root, 0)
+    box("SideMark", (-.259, .07, .19), (.006, .09, .05), m["cardboard_dark"], root, 0)
 
 
 def _cardboard_box_open(root, m):
     box("BoxBody", (0, 0, .17), (.52, .40, .34), m["cardboard"], root, .006)
     box("BoxInterior", (0, 0, .336), (.47, .35, .01), m["cardboard_dark"], root, 0)
-    box("FrontFlap", (0, .212, .425), (.52, .018, .175), m["cardboard"], root, .003)
-    box("BackFlap", (0, -.212, .425), (.52, .018, .175), m["cardboard"], root, .003)
-    box("LeftFlap", (-.268, 0, .42), (.018, .36, .165), m["cardboard"], root, .003)
-    box("RightFlap", (.268, 0, .42), (.018, .36, .165), m["cardboard"], root, .003)
+    box("FrontFlap", (0, .200, .415), (.52, .018, .175), m["cardboard"], root, .003)
+    box("BackFlap", (0, -.200, .415), (.52, .018, .175), m["cardboard"], root, .003)
+    box("LeftFlap", (-.255, 0, .412), (.018, .36, .165), m["cardboard"], root, .003)
+    box("RightFlap", (.255, 0, .412), (.018, .36, .165), m["cardboard"], root, .003)
     sphere("PackingPaper", (0, 0, .315), (.30, .24, .14), m["paper"], root, segments=10, belts=5)
-    box("Tag", (.18, .205, .39), (.09, .004, .06), m["paper"], root, .001)
+    box("Tag", (.18, .209, .39), (.09, .004, .06), m["paper"], root, .001)
 
 
 def _wooden_pallet(root, m):
@@ -737,11 +737,11 @@ def _wooden_pallet(root, m):
         box("Stringer", (x, 0, .06), (.10, .80, .10), m["wood_dark"], root, .004)
     for y in (-.34, 0, .34):
         box("BottomBoard", (0, y, .011), (1.20, .13, .022), m["wood_dark"], root, .003)
-    for x in (-.55, -.183, .183, .55):
-        box("DeckBoard", (x, 0, .122), (.145, .80, .024), m["wood"], root, .003)
+    for y in (-.32, -.11, .11, .32):
+        box("DeckBoard", (0, y, .121), (1.20, .145, .024), m["wood"], root, .003)
     for x in (-.52, .52):
         for y in (-.34, .34):
-            cylinder("Nail", (x, y, .136), .007, .008, m["steel_dark"], root, sides=6)
+            cylinder("Nail", (x, y, .135), .007, .008, m["steel_dark"], root, sides=6)
 
 
 def _steel_drum(root, m):
@@ -753,7 +753,7 @@ def _steel_drum(root, m):
     cylinder("Lid", (0, 0, .878), .268, .016, m["drum"], root, sides=20)
     for x in (-.13, .13):
         cylinder("Bung", (x, 0, .89), .028, .016, m["drum_dark"], root, sides=8)
-    box("Label", (0, -.292, .50), (.18, .006, .10), m["yellow"], root, .001)
+    box("Label", (0, -.283, .50), (.18, .012, .10), m["yellow"], root, .001)
 
 
 def _traffic_cone(root, m):
@@ -770,7 +770,7 @@ def _trash_bin(root, m):
     cylinder("Liner", (0, 0, .652), .205, .028, m["liner"], root, sides=14)
     for x, y, size in ((.34, .10, (.105, .095, .09)), (.28, -.12, (.085, .07, .07)),
                        (-.30, .16, (.07, .06, .05))):
-        sphere("PaperWad", (x, y, .045), size, m["paper"], root, segments=8, belts=4)
+        sphere("PaperWad", (x, y, size[2] * .5), size, m["paper"], root, segments=8, belts=4)
 
 
 def _canvas_sack(root, m):
@@ -779,7 +779,8 @@ def _canvas_sack(root, m):
     cylinder("Neck", (0, .01, .60), .105, .10, m["sack"], root, sides=10, upper=.075)
     cylinder("Tie", (0, .01, .588), .112, .034, m["rope"], root, sides=10)
     cylinder("TopKnot", (0, .01, .662), .055, .06, m["sack"], root, sides=8, upper=.02)
-    box("Tag", (.115, .155, .54), (.07, .006, .10), m["paper"], root, .001, rotation=(0, .25, 0))
+    tube("TagCord", [(.06, .09, .588), (.092, .128, .565)], .004, m["rope"], root, sides=5)
+    box("Tag", (.092, .128, .535), (.07, .006, .10), m["paper"], root, .001, rotation=(0, .25, 0))
 
 
 def _fire_hose_reel(root, m):

@@ -112,8 +112,8 @@ def _baggage_tug(root, m):
                  axis="X", sides=12)
         cylinder("Headlight", (1.315, y, .68), .068, .05, m["white"], root,
                  axis="X", sides=12)
-    box("Bumper", (1.37, 0, .40), (.12, .90, .15), m["rubber"], root, .03)
-    box("TowHookFront", (1.42, 0, .30), (.08, .12, .06), m["steel_dark"], root, .008)
+    box("Bumper", (1.30, 0, .44), (.12, .90, .15), m["rubber"], root, .03)
+    box("TowHookFront", (1.35, 0, .34), (.08, .12, .06), m["steel_dark"], root, .008)
 
     tub = empty("RearTub", (0, 0, .55), root)
     tub.rotation_euler = (math.radians(90), 0, math.radians(90))
@@ -127,8 +127,8 @@ def _baggage_tug(root, m):
             _tug_wheel(root, m, x, y)
             box("Fender", (x, y, .66), (.72, .24, .07), m["yellow_dark"], root, .03)
     for y in (-.52, .52):
-        box("MudFlap", (-1.16, y, .42), (.03, .20, .22), m["rubber"], root, .004)
-        box("StepPlate", (-.10, y * 1.12, .44), (.34, .14, .04), m["steel_dark"], root, .006)
+        box("MudFlap", (-1.14, y, .48), (.03, .20, .34), m["rubber"], root, .004)
+        box("StepPlate", (-.10, y * .96, .42), (.34, .14, .04), m["steel_dark"], root, .006)
 
     box("SeatBase", (-.42, 0, .76), (.50, .56, .14), m["dark"], root, .02)
     box("SeatCushion", (-.42, 0, .86), (.54, .60, .12), m["blue"], root, .045)
@@ -137,7 +137,7 @@ def _baggage_tug(root, m):
     box("SeatBackShell", (-.80, 0, 1.08), (.05, .60, .46), m["yellow_dark"], root, .02,
         rotation=(0, math.radians(-7), 0))
 
-    dash = empty("DashBody", (0, 0, .88), root)
+    dash = empty("DashBody", (0, 0, .82), root)
     dash.rotation_euler = (math.radians(90), 0, math.radians(90))
     rings("DashShell", [(.02, .74, .18, .06), (.20, .72, .24, .06),
                         (.30, .62, .18, .05)], m["yellow_dark"], (0, 0, 0), dash)
@@ -164,7 +164,7 @@ def _baggage_tug(root, m):
         box("MirrorGlass", (.295, y * 1.36, 1.66), (.01, .08, .15), m["glass"], root, .003)
 
     tube("Exhaust", [(.02, -.42, .72), (.02, -.42, 1.30)], .034, m["steel_dark"], root, sides=8)
-    cylinder("ExhaustCap", (.02, -.42, 1.32), .045, .04, m["dark"], root, sides=8)
+    cylinder("ExhaustCap", (.02, -.42, 1.31), .045, .04, m["dark"], root, sides=8)
     box("HeatShield", (.02, -.36, .95), (.09, .02, .30), m["galvanized"], root, .004)
     cylinder("FuelCap", (-.90, .30, .71), .05, .03, m["brass"], root, sides=10)
 
@@ -172,9 +172,9 @@ def _baggage_tug(root, m):
     tube("TowBar", [(-1.18, 0, .34), (-1.55, 0, .30), (-1.55, 0, .20)],
          .034, m["steel_dark"], root, sides=8)
     cylinder("TowPin", (-1.55, 0, .26), .055, .10, m["steel"], root, sides=8)
-    box("RearPlate", (-1.17, 0, .54), (.02, .30, .12), m["white"], root, .003)
+    box("RearPlate", (-1.09, 0, .54), (.02, .30, .12), m["white"], root, .003)
     for y in (-.30, .30):
-        box("TailLight", (-1.15, y, .60), (.03, .10, .07), m["lamp_red"], root, .006)
+        box("TailLight", (-1.08, y, .60), (.03, .10, .07), m["lamp_red"], root, .006)
     box("WorkLight", (-1.06, 0, 1.70), (.09, .18, .11), m["steel_dark"], root, .008)
     box("WorkLightGlass", (-1.11, 0, 1.70), (.02, .15, .08), m["white"], root, .003)
 
@@ -199,12 +199,12 @@ def _cable_reel(root, m):
 
 def _tyre_stack(root, m):
     for i, (x, y, rot) in enumerate(((0, 0, 0), (.03, -.02, .3), (-.02, .03, .8))):
-        z = .12 + i * .235
+        z = .11 + i * .215
         tire = empty("TireUnit", (x, y, z), root)
         tire.rotation_euler.z = rot
         cylinder("Tire", (0, 0, 0), .34, .22, m["rubber"], tire, sides=18)
-        cylinder("TireInner", (0, 0, .02), .19, .20, m["dark"], tire, sides=14)
-    cylinder("TopHub", (-.02, .03, .60), .16, .03, m["steel_dark"], root, sides=12)
+        cylinder("TireInner", (0, 0, 0), .19, .22, m["dark"], tire, sides=14)
+    cylinder("TopHub", (-.02, .03, .65), .20, .03, m["steel_dark"], root, sides=12)
 
 
 def _wheel_chocks(root, m):
@@ -213,7 +213,7 @@ def _wheel_chocks(root, m):
         chock = empty("Chock", (0, y, 0), root)
         chock.rotation_euler.x = math.radians(90)
         panel("ChockBody", points, -.09, .18, m["yellow"], chock)
-        box("ChockBase", (0, -.075, 0), (.34, .03, .20), m["rubber"], chock, .004)
+        box("ChockBase", (0, .015, 0), (.34, .03, .20), m["rubber"], chock, .004)
         box("ChockGrip", (-.02, .10, 0), (.20, .02, .19), m["yellow_dark"], chock, .003,
             rotation=(0, 0, math.radians(-24)))
     tube("ChockRope", [(0, -.22, .14), (0, 0, .05), (0, .22, .14)], .012, m["rubber"], root, sides=6)
@@ -339,7 +339,7 @@ def _fence_sign(root, m):
 
     # Horizontal mounting channels on back (+Y)
     for z in (0.17, -0.17):
-        box("MountChannel", (0, 0.012, z), (0.44, 0.018, 0.038), mat_galv, root, bevel=0.002)
+        box("MountChannel", (0, 0.010, z), (0.44, 0.018, 0.038), mat_galv, root, bevel=0.002)
         box("ClampBracket", (0, 0.028, z), (0.07, 0.022, 0.05), mat_steel, root, bevel=0.002)
         cylinder("ClampNut", (0, 0.042, z), 0.012, 0.016, mat_galv, root, axis="Y", sides=8)
 
@@ -691,6 +691,8 @@ def _gas_cylinder(root, m):
     cylinder("Neck", (0, 0, 1.18), .065, .12, m["steel"], root, sides=10)
     box("Valve", (0, 0, 1.28), (.13, .13, .10), m["brass"], root, .006)
     cylinder("ValveStem", (0, 0, 1.35), .022, .10, m["brass"], root, sides=6)
+    for x in (-.11, .11):
+        cylinder("GuardPost", (x, 0, 1.16), .014, .13, m["steel_dark"], root, sides=8)
     tube("GuardRing", [(math.cos(a * math.tau / 12) * .12,
                         math.sin(a * math.tau / 12) * .12, 1.22)
                        for a in range(12)], .018, m["steel_dark"], root, sides=5,
