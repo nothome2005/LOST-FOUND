@@ -26,6 +26,7 @@ var _in_flight: int = 0
 
 ## Claims one batch of physical bags, regardless of whether the belt is available.
 func pull_from(aircraft: An225Mriya, continuous: bool) -> void:
+	_prune_buffer()
 	if not installed or not _wave_timer.is_stopped():
 		return
 	if not continuous and (_in_flight > 0 or not _buffer.is_empty()):
@@ -46,14 +47,24 @@ func pull_from(aircraft: An225Mriya, continuous: bool) -> void:
 			run_cycle()
 
 
-## Returns the next bag waiting inside the hopper.
+## Returns the next valid bag waiting inside the hopper.
 func next_delivery() -> BaggageBase:
+	_prune_buffer()
 	return _buffer.front() if not _buffer.is_empty() else null
 
 
 ## Removes a bag from the hopper after the conveyor accepts it.
 func finish_delivery() -> void:
-	_buffer.pop_front()
+	if not _buffer.is_empty():
+		_buffer.pop_front()
+
+
+func _prune_buffer() -> void:
+	var valid_buffer: Array[BaggageBase] = []
+	for item: BaggageBase in _buffer:
+		if is_instance_valid(item) and not item.is_queued_for_deletion():
+			valid_buffer.append(item)
+	_buffer = valid_buffer
 
 
 func _pull_bag(bag: BaggageBase, cargo_exit: Marker3D, ramp_foot: Marker3D, lane: float, delay: float, speed: float) -> void:
@@ -79,8 +90,8 @@ func _pull_bag(bag: BaggageBase, cargo_exit: Marker3D, ramp_foot: Marker3D, lane
 
 
 func _store_bag(bag: BaggageBase, full_size: Vector3) -> void:
-	_in_flight -= 1
-	if is_instance_valid(bag):
+	_in_flight = maxi(0, _in_flight - 1)
+	if is_instance_valid(bag) and not bag.is_queued_for_deletion():
 		bag.hide()
 		bag.scale = full_size
 		_buffer.append(bag)

@@ -45,17 +45,17 @@ _subresources={
 "Workbench coated steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/workbench_coated_steel.tres",
-"use_external/path": "res://resources/materials/world/workbench_coated_steel.tres"
+"use_external/path": "uid://sf640sf4gplv"
 },
 "Workbench laminate": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/workbench_laminate.tres",
-"use_external/path": "res://resources/materials/world/workbench_laminate.tres"
+"use_external/path": "uid://c54x4k6u06y0i"
 },
 "Workbench rubber": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/workbench_rubber.tres",
-"use_external/path": "res://resources/materials/world/workbench_rubber.tres"
+"use_external/path": "uid://bj4e8wfd2j2xe"
 }
 }
 }

@@ -120,6 +120,6 @@ autoplay = &"Idle"
 unique_name_in_owner = true
 libraries/ = SubResource("ScoopLibrary")
 
-[node name="TrackAnimation" type="AnimationPlayer" parent="."]
+[node name="TrackAnimation" type="AnimationPlayer" parent="." unique_id=1520427206]
 unique_name_in_owner = true
 libraries/ = SubResource("TrackLibrary")

@@ -19,7 +19,10 @@ func _on_appliance_operated(product: StringName) -> void:
 			else:
 				_play_tape()
 		&"cassette_set":
-			if _economy.owns_equipment(&"tape_player") and not tapes.is_empty():
+			if not _economy.owns_equipment(&"tape_player"):
+				_economy.notification_posted.emit("CASSETTE COLLECTION", "Order Tape Deck & Cassette 01 first.", false)
+				return
+			if not tapes.is_empty():
 				_track = (_track + 1) % tapes.size()
 				_play_tape()
 		&"coffee_maker":

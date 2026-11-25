@@ -11,7 +11,7 @@
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="11_font"]
 [ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="13_transition_sfx"]
 [ext_resource type="Script" uid="uid://b2hxrny1m7gm8" path="res://scripts/ui/scene_transition_canvas.gd" id="14_fade"]
-[ext_resource type="AudioStream" path="res://resources/audio/main_menu_theme.tres" id="15_music"]
+[ext_resource type="AudioStream" uid="uid://c548q46srbnwn" path="res://resources/audio/main_menu_theme.tres" id="15_music"]
 [ext_resource type="PackedScene" uid="uid://csrwrt0ccj4j1" path="res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb" id="prop_box"]
 [ext_resource type="PackedScene" uid="uid://cakmfgrbc8gp0" path="res://assets/3d/finds/travel_camera/travel_camera.glb" id="prop_camera"]
 [ext_resource type="PackedScene" uid="uid://c7uqb4abtscc0" path="res://assets/3d/baggage/metal_case/metal_case.glb" id="prop_case"]

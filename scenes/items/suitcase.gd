@@ -66,7 +66,36 @@ func can_pick_up() -> bool:
 
 
 func get_opening_prompt() -> String:
-	return opening.get_prompt() if opening != null else "E  ·  Take"
+	var base: String = opening.get_prompt() if opening != null else "E  ·  Take"
+	if has_meta(&"scanner_hold"):
+		return base + "  [SCANNER: HOLD]"
+	if is_cleared_by_scanner():
+		return base + "  [SCANNER: CLEAR]"
+	if has_meta(&"scanner_cleared"):
+		return base + "  [RE-SCAN NEEDED]"
+	return base
+
+
+## Records the analyzer's directive check for later prompt and archive checks.
+func mark_scanner_result(inspected: bool) -> void:
+	if inspected:
+		remove_meta(&"scanner_cleared")
+		set_meta(&"scanner_hold", true)
+	else:
+		remove_meta(&"scanner_hold")
+		set_meta(&"scanner_cleared", true)
+
+
+## Returns whether the analyzer cleared this bag with no active directive contraband inside.
+func is_cleared_by_scanner() -> bool:
+	if not has_meta(&"scanner_cleared") or has_meta(&"scanner_hold") or requires_manual_review():
+		return false
+	var directives: Node = get_node_or_null("/root/Directives")
+	if directives != null:
+		for record: BaggageSlotRecord in get_manifest().get_active_records():
+			if directives.call("is_item_prohibited", record.item_id):
+				return false
+	return true
 
 
 func pick_up(anchor: Node3D) -> void:

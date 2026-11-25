@@ -31,6 +31,11 @@ func get_door_prompt() -> String:
 	return "E  ·  Close" if is_open else "E  ·  Open"
 
 
+## True once the door has swung open and cleared its frame for transit.
+func is_fully_open() -> bool:
+	return is_open and not _animation.is_playing()
+
+
 ## Runs the matching swing animation unless the door is locked or already moving.
 func toggle_door() -> void:
 	if is_locked or _animation.is_playing():

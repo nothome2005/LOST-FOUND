@@ -119,8 +119,10 @@ func _archive_contents() -> void:
 	
 	for body: Node3D in to_archive:
 		count += 1
-		if body is Suitcase and (body as Suitcase).is_empty_for_archive():
-			credited += 1
+		if body is Suitcase:
+			var suitcase: Suitcase = body as Suitcase
+			if suitcase.is_empty_for_archive() or suitcase.is_cleared_by_scanner():
+				credited += 1
 		body.queue_free()
 	
 	_descending_luggage.clear()
@@ -154,6 +156,11 @@ func _refresh_receiver() -> void:
 		trigger_button.visible = not _receiver_requested
 		trigger_button.process_mode = Node.PROCESS_MODE_DISABLED if _receiver_requested else Node.PROCESS_MODE_INHERIT
 	_receiver.set_installed(_receiver_requested)
+
+
+## Returns whether the shaft receiver is currently ready to accept cases.
+func is_automatic_intake_ready() -> bool:
+	return _receiver_requested and _receiver.visible
 
 
 ## Routes approved cases through the installed receiver before issuing credit.

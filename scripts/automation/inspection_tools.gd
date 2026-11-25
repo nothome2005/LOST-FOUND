@@ -43,6 +43,24 @@ func toggle_uv() -> bool:
 	return true
 
 
+## Stows the handheld model while carrying bulky luggage or finds.
+func set_carrying(carrying: bool) -> void:
+	if _grip != null:
+		_grip.visible = not carrying
+
+
+## Steers the UV spotlight onto the inspection cursor during close-up bag checks.
+func aim_uv_at(world_point: Vector3) -> void:
+	if _beam != null and _beam.global_position.distance_squared_to(world_point) > 0.0025:
+		_beam.look_at(world_point, Vector3.UP)
+
+
+## Restores forward UV beam orientation after leaving workbench inspection.
+func reset_uv_aim() -> void:
+	if _beam != null:
+		_beam.rotation = Vector3.ZERO
+
+
 func _select(id: StringName) -> void:
 	equipped = id
 	_beam.hide()

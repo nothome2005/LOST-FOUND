@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2bp5ctlam84t"]
 
-[ext_resource type="Script" path="res://scripts/automation/ground_vacuum.gd" id="1"]
+[ext_resource type="Script" uid="uid://di2asrvia8ysa" path="res://scripts/automation/ground_vacuum.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://cumuvalsjm0g5" path="res://assets/3d/automation/ground_vacuum/ground_vacuum.glb" id="2"]
 [ext_resource type="AudioStream" uid="uid://kbuu5tgbsbbm" path="res://assets/audio/automation/vacuum_intake.wav" id="3"]
 
@@ -63,15 +63,15 @@ bus = &"SFX"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
 shape = SubResource("BodyShape")
 
-[node name="IntakeApproach" type="Marker3D" parent="."]
+[node name="IntakeApproach" type="Marker3D" parent="." unique_id=85124919]
 unique_name_in_owner = true
-position = Vector3(0, 1.22, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
 
-[node name="IntakeMouth" type="Marker3D" parent="."]
+[node name="IntakeMouth" type="Marker3D" parent="." unique_id=750516817]
 unique_name_in_owner = true
-position = Vector3(0, 0.57, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
 
-[node name="WaveTimer" type="Timer" parent="."]
+[node name="WaveTimer" type="Timer" parent="." unique_id=1160945588]
 unique_name_in_owner = true
 wait_time = 0.33
 one_shot = true

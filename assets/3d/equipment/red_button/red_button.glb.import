@@ -45,27 +45,27 @@ _subresources={
 "archive_crane_paint": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_crane_paint.tres",
-"use_external/path": "res://resources/materials/world/archive_crane_paint.tres"
+"use_external/path": "uid://cy3kns3xfpn1k"
 },
 "archive_machined_steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_machined_steel.tres",
-"use_external/path": "res://resources/materials/world/archive_machined_steel.tres"
+"use_external/path": "uid://qrk76mrkxysg"
 },
 "red_button_cap": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/red_button_cap.tres",
-"use_external/path": "res://resources/materials/world/red_button_cap.tres"
+"use_external/path": "uid://cuysxp47640hq"
 },
 "red_button_housing": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/red_button_housing.tres",
-"use_external/path": "res://resources/materials/world/red_button_housing.tres"
+"use_external/path": "uid://o1wc7xtw1ayw"
 },
 "red_button_lamp": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/red_button_lamp.tres",
-"use_external/path": "res://resources/materials/world/red_button_lamp.tres"
+"use_external/path": "uid://blg8epg34bdw1"
 }
 }
 }

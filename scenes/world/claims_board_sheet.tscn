@@ -1,52 +1,123 @@
 [gd_scene format=3 uid="uid://b2m3s4j5k6l7m"]
 
 [ext_resource type="Script" uid="uid://xvcbual0oqm0" path="res://scenes/world/claims_board_sheet.gd" id="1_sheet"]
-[ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="2_font"]
-[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_font_bold"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_sheet"]
 size = Vector2(0.28, 0.38)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sheet"]
-roughness = 0.9
+roughness = 0.92
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_border"]
+[sub_resource type="SystemFont" id="Font_display"]
+font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "DejaVu Sans", "Liberation Sans")
+font_weight = 800
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="Font_caption"]
+font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "DejaVu Sans", "Liberation Sans")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_outer_frame"]
 draw_center = false
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.35, 0.28, 0.22, 0.8)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16, 0.13, 0.105, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_hdr"]
-font = ExtResource("3_font_bold")
-font_size = 20
-font_color = Color(0.2, 0.16, 0.12, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_sub"]
-font = ExtResource("2_font")
-font_size = 15
-font_color = Color(0.4, 0.32, 0.25, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_name"]
-font = ExtResource("3_font_bold")
-font_size = 26
-font_color = Color(0.12, 0.1, 0.08, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_stat"]
-font = ExtResource("2_font")
-font_size = 20
-font_color = Color(0.22, 0.18, 0.14, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_reward"]
-font = ExtResource("3_font_bold")
-font_size = 22
-font_color = Color(0.18, 0.35, 0.2, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+bg_color = Color(0.7, 0.15, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16, 0.13, 0.105, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_stamp"]
-font = ExtResource("3_font_bold")
-font_size = 28
-font_color = Color(0.85, 0.15, 0.12, 1)
+font = SubResource("Font_display")
+font_size = 42
+font_color = Color(0.99, 0.98, 0.95, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preview_box"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.23, 0.3, 0.34, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16, 0.13, 0.105, 1)
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 0
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.83, 0.88, 1)
+ambient_light_energy = 0.72
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_name_plate"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.902, 0.863, 0.796, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16, 0.13, 0.105, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_name"]
+line_spacing = -4.0
+font = SubResource("Font_display")
+font_size = 46
+font_color = Color(0.09, 0.075, 0.06, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_target_card"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.902, 0.863, 0.796, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16, 0.13, 0.105, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_caption_dark"]
+font = SubResource("Font_display")
+font_size = 27
+font_color = Color(0.2, 0.16, 0.125, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_progress"]
+font = SubResource("Font_display")
+font_size = 56
+font_color = Color(0.09, 0.075, 0.06, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reward_card"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.863, 0.918, 0.851, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.133, 0.349, 0.196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_caption_green"]
+font = SubResource("Font_display")
+font_size = 27
+font_color = Color(0.11, 0.31, 0.165, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_reward"]
+font = SubResource("Font_display")
+font_size = 50
+font_color = Color(0.078, 0.302, 0.137, 1)
 
 [node name="ClaimsBoardSheet" type="Node3D" unique_id=616419837]
 script = ExtResource("1_sheet")
@@ -59,8 +130,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_sheet")
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1731161966]
 unique_name_in_owner = true
 gui_disable_input = true
-size = Vector2i(512, 640)
-render_target_update_mode = 4
+size = Vector2i(560, 760)
+render_target_update_mode = 1
 
 [node name="Background" type="ColorRect" parent="SubViewport" unique_id=66678080]
 anchors_preset = 15
@@ -68,19 +139,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.965, 0.937, 0.89, 1)
+color = Color(0.953, 0.925, 0.878, 1)
 
 [node name="FrameBorder" type="Panel" parent="SubViewport" unique_id=828942142]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = -12.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_border")
+theme_override_styles/panel = SubResource("StyleBoxFlat_outer_frame")
 
 [node name="ContentMargin" type="MarginContainer" parent="SubViewport" unique_id=1285953607]
 anchors_preset = 15
@@ -88,80 +159,133 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
 
 [node name="VBox" type="VBoxContainer" parent="SubViewport/ContentMargin" unique_id=2002417140]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 10
 
-[node name="AgencyHeader" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=1929777311]
+[node name="StampBanner" type="PanelContainer" parent="SubViewport/ContentMargin/VBox" unique_id=1929777311]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
-text = "SECURITY SERVICE"
-label_settings = SubResource("LabelSettings_hdr")
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="StampLabel" type="Label" parent="SubViewport/ContentMargin/VBox/StampBanner" unique_id=1063188143]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "WANTED"
+label_settings = SubResource("LabelSettings_stamp")
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="DocType" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=1288053843]
+[node name="PreviewFrame" type="PanelContainer" parent="SubViewport/ContentMargin/VBox" unique_id=1288053843]
 layout_mode = 2
-text = "CONFISCATION NOTICE"
-label_settings = SubResource("LabelSettings_sub")
-horizontal_alignment = 1
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview_box")
 
-[node name="SepTop" type="HSeparator" parent="SubViewport/ContentMargin/VBox" unique_id=389590044]
-layout_mode = 2
-
-[node name="PreviewContainer" type="SubViewportContainer" parent="SubViewport/ContentMargin/VBox" unique_id=711523361]
-custom_minimum_size = Vector2(0, 260)
+[node name="PreviewContainer" type="SubViewportContainer" parent="SubViewport/ContentMargin/VBox/PreviewFrame" unique_id=711523361]
 layout_mode = 2
 stretch = true
 
-[node name="PreviewViewport" type="SubViewport" parent="SubViewport/ContentMargin/VBox/PreviewContainer" unique_id=2107495221]
+[node name="PreviewViewport" type="SubViewport" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer" unique_id=2107495221]
+unique_name_in_owner = true
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(456, 260)
-render_target_update_mode = 4
+msaa_3d = 2
+size = Vector2i(516, 396)
+render_target_update_mode = 1
 
-[node name="PreviewCamera" type="Camera3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport" unique_id=1347279587]
-transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0.12, 0.42)
-fov = 34.0
+[node name="PreviewWorldEnvironment" type="WorldEnvironment" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=422023921]
+environment = SubResource("Environment_preview")
 
-[node name="PreviewSun" type="DirectionalLight3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport" unique_id=560312060]
-transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 0, 0)
-light_energy = 1.8
+[node name="PreviewCamera" type="Camera3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=1347279587]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9612617, 0.27563736, 0, -0.27563736, 0.9612617, 0, 0.11, 0.37)
+current = true
+fov = 30.0
+near = 0.02
+far = 10.0
 
-[node name="ItemPreviewRoot" type="Node3D" parent="SubViewport/ContentMargin/VBox/PreviewContainer/PreviewViewport" unique_id=364132500]
+[node name="PreviewSun" type="DirectionalLight3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=560312060]
+transform = Transform3D(0.76604444, -0.45451948, 0.45451948, 0, 0.70710677, 0.70710677, -0.6427876, -0.5416752, 0.5416752, 0, 0, 0)
+light_energy = 1.9
+
+[node name="PreviewRim" type="DirectionalLight3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=389590044]
+transform = Transform3D(-0.76604444, 0.3213938, -0.5566704, 0, 0.8660254, 0.5, 0.6427876, 0.38302222, -0.66341394, 0, 0, 0)
+light_color = Color(0.82, 0.9, 1, 1)
+light_energy = 0.85
+
+[node name="ItemPreviewRoot" type="Node3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=364132500]
 unique_name_in_owner = true
 
-[node name="SepMid" type="HSeparator" parent="SubViewport/ContentMargin/VBox" unique_id=422023921]
+[node name="NamePlate" type="PanelContainer" parent="SubViewport/ContentMargin/VBox" unique_id=2050011001]
+custom_minimum_size = Vector2(0, 98)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_name_plate")
 
-[node name="ItemNameLabel" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=1181917716]
+[node name="ItemNameLabel" type="Label" parent="SubViewport/ContentMargin/VBox/NamePlate" unique_id=1181917716]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 1
 text = "WRISTWATCH"
 label_settings = SubResource("LabelSettings_name")
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="ProgressLabel" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=622966604]
-unique_name_in_owner = true
+[node name="FooterSplit" type="HBoxContainer" parent="SubViewport/ContentMargin/VBox" unique_id=2050011002]
+custom_minimum_size = Vector2(0, 124)
 layout_mode = 2
-text = "CONFISCATED: 0 / 1"
-label_settings = SubResource("LabelSettings_stat")
+theme_override_constants/separation = 10
+
+[node name="TargetCard" type="PanelContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit" unique_id=2050011003]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_target_card")
+
+[node name="VBox" type="VBoxContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit/TargetCard" unique_id=2050011004]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TargetCaption" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/TargetCard/VBox" unique_id=2050011005]
+layout_mode = 2
+text = "SEIZED"
+label_settings = SubResource("LabelSettings_caption_dark")
 horizontal_alignment = 1
 
-[node name="RewardLabel" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=905384790]
+[node name="ProgressLabel" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/TargetCard/VBox" unique_id=622966604]
 unique_name_in_owner = true
 layout_mode = 2
-text = "+60 CR PER PIECE"
+text = "0 / 1"
+label_settings = SubResource("LabelSettings_progress")
+horizontal_alignment = 1
+
+[node name="RewardCard" type="PanelContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit" unique_id=2050011006]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_reward_card")
+
+[node name="VBox" type="VBoxContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit/RewardCard" unique_id=2050011007]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="RewardCaption" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/RewardCard/VBox" unique_id=2050011008]
+layout_mode = 2
+text = "REWARD"
+label_settings = SubResource("LabelSettings_caption_green")
+horizontal_alignment = 1
+
+[node name="RewardLabel" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/RewardCard/VBox" unique_id=905384790]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+60 CR"
 label_settings = SubResource("LabelSettings_reward")
-horizontal_alignment = 1
-
-[node name="StampLabel" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=1063188143]
-unique_name_in_owner = true
-layout_mode = 2
-text = "« WANTED »"
-label_settings = SubResource("LabelSettings_stamp")
 horizontal_alignment = 1

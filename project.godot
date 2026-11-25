@@ -316,3 +316,4 @@ lights_and_shadows/multi_bounce_occlusion/enabled=true
 limits/global_shader_variables/buffer_size=1048576
 lights_and_shadows/tighter_shadow_caster_culling=false
 anti_aliasing/quality/screen_space_aa=2
+occlusion_culling/use_occlusion_culling=true

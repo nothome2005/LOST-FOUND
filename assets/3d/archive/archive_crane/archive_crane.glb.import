@@ -50,17 +50,17 @@ _subresources={
 "archive_crane_cast_iron": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_crane_cast_iron.tres",
-"use_external/path": "res://resources/materials/world/archive_crane_cast_iron.tres"
+"use_external/path": "uid://c7vgkq1vxq6ut"
 },
 "archive_crane_enamel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_crane_enamel.tres",
-"use_external/path": "res://resources/materials/world/archive_crane_enamel.tres"
+"use_external/path": "uid://bbg3rj5ghkesy"
 },
 "archive_machined_steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/archive_machined_steel.tres",
-"use_external/path": "res://resources/materials/world/archive_machined_steel.tres"
+"use_external/path": "uid://qrk76mrkxysg"
 }
 }
 }

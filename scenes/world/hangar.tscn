@@ -18,8 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://dpdrq4a0kpcpm" path="res://assets/3d/equipment/pegboard/pegboard.glb" id="25_pegboard"]
 [ext_resource type="PackedScene" uid="uid://b0h10w62wpsm3" path="res://assets/3d/equipment/notice_board/notice_board.glb" id="26_notice"]
 [ext_resource type="PackedScene" uid="uid://biu0wfkx4y3yt" path="res://assets/3d/equipment/baggage_cart/baggage_cart.glb" id="29_cart"]
-[ext_resource type="PackedScene" uid="uid://4cfgxsav5mtc" path="res://assets/3d/equipment/sorting_robot/sorting_robot.glb" id="32_robot"]
-[ext_resource type="PackedScene" uid="uid://cmn03moh0t1g6" path="res://assets/3d/archive/archive_cage/archive_cage.glb" id="33_cage"]
 [ext_resource type="PackedScene" uid="uid://tnt8ei27jo2d" path="res://assets/3d/environment/hangar_gable/hangar_gable.glb" id="34_gable"]
 [ext_resource type="PackedScene" uid="uid://1536pka6qbds" path="res://assets/3d/environment/ceiling_duct/ceiling_duct.glb" id="35_duct"]
 [ext_resource type="PackedScene" uid="uid://dyj2iikc0fl1" path="res://assets/3d/environment/wall_conduit/wall_conduit.glb" id="36_conduit"]
@@ -526,10 +524,10 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 [node name="BinDock" type="Marker3D" parent="Equipment/Workbench" unique_id=605649505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.742, 0.2)
 
-[node name="GreenSortingTube" parent="Equipment/Workbench" instance=ExtResource("sorting_tube")]
+[node name="GreenSortingTube" parent="Equipment/Workbench" unique_id=1831876710 instance=ExtResource("sorting_tube")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.865, 0.742, 0.2)
 
-[node name="RedSortingTube" parent="Equipment/Workbench" instance=ExtResource("sorting_tube")]
+[node name="RedSortingTube" parent="Equipment/Workbench" unique_id=1160566105 instance=ExtResource("sorting_tube")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.615, 0.742, 0.2)
 mode = 1
 

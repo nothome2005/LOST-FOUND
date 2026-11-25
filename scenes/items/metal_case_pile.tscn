@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://b8w6lh02unu3i" path="res://scenes/items/metal_case.tscn" id="3_live"]
 [ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="5_drops"]
 [ext_resource type="AudioStream" uid="uid://btgxnra4lv6ly" path="res://resources/audio/bag_hits.tres" id="7_hits"]
-[ext_resource type="QuadMesh" path="res://resources/meshes/baggage/sticker_quad.tres" id="8_sticker_quad"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag.res" id="9_tag_mesh"]
+[ext_resource type="QuadMesh" uid="uid://1uvn314b3xee" path="res://resources/meshes/baggage/sticker_quad.tres" id="8_sticker_quad"]
+[ext_resource type="ArrayMesh" uid="uid://uoqli74lu24y" path="res://resources/meshes/baggage/baggage_tag.res" id="9_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.55, 0.2, 0.44)
@@ -43,11 +43,11 @@ mesh = ExtResource("8_sticker_quad")
 
 [node name="TagMountLid" type="Marker3D" parent="." unique_id=1413286891]
 unique_name_in_owner = true
-transform = Transform3D(0, 0, 0.53, 0, 0.53, 0, -0.53, 0, 0, -0.18, 0.182, -0.065)
+transform = Transform3D(-0.062781, 0, 0.897808, 0, 1, 0, -0.897808, 0, -0.062781, -0.12, 0.1794, -0.131)
 
 [node name="TagMountHandle" type="Marker3D" parent="." unique_id=138794862]
 unique_name_in_owner = true
-transform = Transform3D(-0.38, 0, 0, 0, 0.057, -0.375701, 0, -0.375701, -0.057, -0.045, 0.097403, -0.241)
+transform = Transform3D(-1, 0, 0, 0, 0.438371, -0.898794, 0, -0.898794, -0.438371, -0.048, 0.09, -0.238)
 
 [node name="BaggageTag" type="MeshInstance3D" parent="." unique_id=964523414]
 unique_name_in_owner = true

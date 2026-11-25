@@ -45,22 +45,22 @@ _subresources={
 "equipment_bakelite": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/automation/equipment_bakelite.tres",
-"use_external/path": "res://resources/materials/automation/equipment_bakelite.tres"
+"use_external/path": "uid://dj88t7fw3u30r"
 },
 "equipment_ochre": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/automation/equipment_ochre.tres",
-"use_external/path": "res://resources/materials/automation/equipment_ochre.tres"
+"use_external/path": "uid://bwl872or1tuu3"
 },
 "equipment_rubber": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/automation/equipment_rubber.tres",
-"use_external/path": "res://resources/materials/automation/equipment_rubber.tres"
+"use_external/path": "uid://dcan1pheu6d8i"
 },
 "equipment_steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/automation/equipment_steel.tres",
-"use_external/path": "res://resources/materials/automation/equipment_steel.tres"
+"use_external/path": "uid://b3phovss0kcmd"
 }
 }
 }

@@ -44,8 +44,8 @@ func set_bag_kind(kind: String) -> void:
 			compartment_size = Vector3(0.38, 0.10, 0.236)
 			compartment_offset = Vector3(0.0, 0.05, 0.0)
 		"travel_duffel":
-			compartment_size = Vector3(0.50, 0.14, 0.222)
-			compartment_offset = Vector3(0.0, 0.07, 0.0)
+			compartment_size = Vector3(0.50, 0.12, 0.260)
+			compartment_offset = Vector3(0.0, 0.05, 0.0)
 		"metal_case":
 			compartment_size = Vector3(0.428, 0.09, 0.284)
 			compartment_offset = Vector3(0.0, 0.05, 0.0)

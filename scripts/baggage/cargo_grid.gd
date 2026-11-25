@@ -19,6 +19,7 @@ class SlotData extends RefCounted:
 	var sticker_index: int = -1
 	var tag_index: int = -1
 	var tag_mount: int = 0
+	var shipment_seed: int = 0
 	var state: SlotState = SlotState.VIRTUAL
 	var active_node: RigidBody3D = null
 	var dist_from_air: int = 999
@@ -81,6 +82,7 @@ func generate(dims: Vector3i, spacing: Vector3, offset: Vector3, jitter: Vector3
 				slot.sticker_index = rng.randi() % 8 if rng.randf() < 0.35 else -1
 				slot.tag_index = rng.randi() % 6 if rng.randf() < 0.55 else -1
 				slot.tag_mount = rng.randi() % 2
+				slot.shipment_seed = rng.randi_range(1, 0x7fffffff)
 
 				y_slice.append(slot)
 			x_slice.append(y_slice)

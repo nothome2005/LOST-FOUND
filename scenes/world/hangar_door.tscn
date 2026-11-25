@@ -5,6 +5,24 @@
 [ext_resource type="AudioStream" uid="uid://6hrjmqugb2qx" path="res://resources/audio/door_hinges.tres" id="3_hinges"]
 [ext_resource type="AudioStream" uid="uid://by4txamwrvc52" path="res://resources/audio/door_closes.tres" id="4_closes"]
 
+[sub_resource type="BoxOccluder3D" id="Occ_leaf_bottom"]
+size = Vector3(1.04, 1.2, 0.04)
+
+[sub_resource type="BoxOccluder3D" id="Occ_leaf_top"]
+size = Vector3(1.04, 0.36, 0.04)
+
+[sub_resource type="BoxOccluder3D" id="Occ_leaf_left"]
+size = Vector3(0.18, 0.5, 0.04)
+
+[sub_resource type="BoxOccluder3D" id="Occ_leaf_right"]
+size = Vector3(0.3, 0.5, 0.04)
+
+[sub_resource type="BoxOccluder3D" id="Occ_door_side"]
+size = Vector3(1.36, 4.14, 0.1)
+
+[sub_resource type="BoxOccluder3D" id="Occ_door_header"]
+size = Vector3(1.24, 1.88, 0.1)
+
 [sub_resource type="BoxShape3D" id="Box_jamb"]
 size = Vector3(0.09, 2.2, 0.23)
 
@@ -92,8 +110,38 @@ close_audio = NodePath("CloseAudio")
 
 [node name="Model" parent="." unique_id=1695368191 instance=ExtResource("1_model")]
 
-[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1595386182) index="0" unique_id=1283870210]
+[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="0" unique_id=1062429174]
 gi_mode = 0
+
+[node name="LeafBottomOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="1" unique_id=2088800001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.66, -0.015)
+occluder = SubResource("Occ_leaf_bottom")
+
+[node name="LeafTopOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="2" unique_id=2088800002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 1.97, -0.015)
+occluder = SubResource("Occ_leaf_top")
+
+[node name="LeafLeftOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="3" unique_id=2088800003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 1.53, -0.015)
+occluder = SubResource("Occ_leaf_left")
+
+[node name="LeafRightOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="4" unique_id=2088800004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 1.53, -0.015)
+occluder = SubResource("Occ_leaf_right")
+
+[node name="Occluders" type="Node3D" parent="." unique_id=2088800005]
+
+[node name="LeftWallOccluder" type="OccluderInstance3D" parent="Occluders" unique_id=2088800006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.31, 2.07, 0)
+occluder = SubResource("Occ_door_side")
+
+[node name="RightWallOccluder" type="OccluderInstance3D" parent="Occluders" unique_id=2088800007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.31, 2.07, 0)
+occluder = SubResource("Occ_door_side")
+
+[node name="HeaderWallOccluder" type="OccluderInstance3D" parent="Occluders" unique_id=2088800008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.21, 0)
+occluder = SubResource("Occ_door_header")
 
 [node name="FrameCollision" type="StaticBody3D" parent="." unique_id=1027552009]
 collision_mask = 0
@@ -139,6 +187,7 @@ shape = SubResource("Box_rail_side")
 
 [node name="ExteriorLight" type="OmniLight3D" parent="." unique_id=1823811631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46, 0.36)
+visible = false
 light_color = Color(1, 0.86, 0.66, 1)
 light_energy = 1.35
 light_indirect_energy = 0.0

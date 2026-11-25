@@ -7,4 +7,5 @@ extends Resource
 @export var display_name: String
 @export_range(0, 9999, 1, "suffix:CR") var price: int
 @export var category: String
+@export var required_equipment: StringName = &""
 @export_multiline var description: String

@@ -4,8 +4,9 @@ extends CharacterBody3D
 ## Navigates between collection points and unloads up to four real bags.
 signal load_requested()
 signal unload_requested()
+signal route_failed()
 
-enum State { IDLE, GO_TO_PILE, LOAD_BAGS, GO_TO_DROP, UNLOAD }
+enum State { IDLE, GO_TO_PILE, LOAD_BAGS, GO_TO_DROP, UNLOAD, GO_TO_DOCK }
 
 @export var load_spacing: float = 0.34
 @export var base_speed: float = 1.5
@@ -20,6 +21,11 @@ enum State { IDLE, GO_TO_PILE, LOAD_BAGS, GO_TO_DROP, UNLOAD }
 
 var state: State = State.IDLE
 var cargo: Array[BaggageBase] = []
+var _stack_tweens: Dictionary = {}
+var _dock_yaw: float = 0.0
+var _stall_timer: float = 0.0
+var _last_position: Vector3 = Vector3.ZERO
+var _repather_tried: bool = false
 
 
 func _ready() -> void:
@@ -31,11 +37,18 @@ func set_installed(value: bool) -> void:
 	visible = value
 	collision_layer = 1 if value else 0
 	set_physics_process(value)
+	if not value:
+		_track_animation.pause()
+
+
+## Returns whether the carrier is ready for a new collection dispatch.
+func can_accept_dispatch() -> bool:
+	return state == State.IDLE or state == State.GO_TO_DOCK
 
 
 ## Starts a collection route through the scene's navigation region.
 func dispatch(pile: Vector3) -> void:
-	if state != State.IDLE:
+	if not can_accept_dispatch():
 		return
 	_go_to(pile, State.GO_TO_PILE)
 
@@ -43,6 +56,14 @@ func dispatch(pile: Vector3) -> void:
 ## Runs the return leg after loading the stack.
 func deliver(destination: Vector3) -> void:
 	_go_to(destination, State.GO_TO_DROP)
+
+
+## Parks the carrier back at its charging station when no bags are queued.
+func return_to_dock(dock_position: Vector3, dock_yaw: float = 0.0) -> void:
+	if state != State.IDLE or not cargo.is_empty():
+		return
+	_dock_yaw = dock_yaw
+	_go_to(dock_position, State.GO_TO_DOCK)
 
 
 ## Capacity can be upgraded independently of drive speed and purchase order.
@@ -54,49 +75,83 @@ func capacity() -> int:
 
 ## Moves a bag onto the next tier of the shell.
 func load_bag(bag: BaggageBase) -> bool:
-	if cargo.size() >= capacity():
+	_prune_cargo()
+	if cargo.size() >= capacity() or not is_instance_valid(bag):
 		return false
+	_kill_stack_tween(bag)
 	bag.begin_automatic_transfer(_cargo)
 	_scoop_animation.play(&"Load")
 	var stacking: Tween = create_tween()
 	stacking.tween_property(bag, "transform", Transform3D(Basis.IDENTITY, Vector3.UP * cargo.size() * load_spacing), 0.30).set_trans(Tween.TRANS_SINE)
+	_stack_tweens[bag.get_instance_id()] = stacking
 	cargo.append(bag)
 	return true
 
 
-## Returns the topmost case without shifting the rest of the stack.
+## Returns the topmost valid case without shifting the rest of the stack.
 func top_bag() -> BaggageBase:
+	_prune_cargo()
 	return cargo.back() if not cargo.is_empty() else null
 
 
 func finish_unload() -> void:
+	_prune_cargo()
 	if not cargo.is_empty():
-		cargo.pop_back()
+		var released: BaggageBase = cargo.pop_back()
+		_kill_stack_tween(released)
 	if cargo.is_empty():
 		state = State.IDLE
 
 
+func _kill_stack_tween(bag: BaggageBase) -> void:
+	if bag == null:
+		return
+	var id: int = bag.get_instance_id()
+	if _stack_tweens.has(id):
+		var tween: Tween = _stack_tweens[id] as Tween
+		if tween != null and tween.is_running():
+			tween.kill()
+		_stack_tweens.erase(id)
+
+
+func _prune_cargo() -> void:
+	var valid_cargo: Array[BaggageBase] = []
+	for item: BaggageBase in cargo:
+		if is_instance_valid(item) and not item.is_queued_for_deletion():
+			valid_cargo.append(item)
+	cargo = valid_cargo
+
+
 func _go_to(target: Vector3, next_state: State) -> void:
 	state = next_state
+	_stall_timer = 0.0
+	_repather_tried = false
+	_last_position = global_position
+	_agent.target_desired_distance = 0.25 if next_state == State.GO_TO_DOCK else 0.59
 	_agent.target_position = target
 
 
 func _physics_process(delta: float) -> void:
-	if state != State.GO_TO_PILE and state != State.GO_TO_DROP:
+	if state != State.GO_TO_PILE and state != State.GO_TO_DROP and state != State.GO_TO_DOCK:
 		return
 	var waypoint: Vector3 = _agent.get_next_path_position()
 	if _agent.is_navigation_finished():
 		_track_animation.pause()
+		velocity = Vector3.ZERO
 		if state == State.GO_TO_PILE:
 			state = State.LOAD_BAGS
 			load_requested.emit()
-		else:
+		elif state == State.GO_TO_DROP:
 			state = State.UNLOAD
 			unload_requested.emit()
+		else:
+			rotation.y = _dock_yaw
+			state = State.IDLE
 		return
 	var direction: Vector3 = waypoint - global_position
 	direction.y = 0.0
-	direction = direction.normalized()
+	var dir_len_sq: float = direction.length_squared()
+	direction = direction / sqrt(dir_len_sq) if dir_len_sq > 0.0001 else Vector3.ZERO
 	var speed: float = base_speed
 	if _economy.owns_equipment(&"turtle_speed_3"):
 		speed = speed_tier_three
@@ -104,11 +159,35 @@ func _physics_process(delta: float) -> void:
 		speed = speed_tier_two
 	velocity = direction * speed
 	velocity.y = -3.0 if not is_on_floor() else 0.0
-	if direction.length_squared() > 0.01:
+	if dir_len_sq > 0.01:
 		rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), minf(1.0, 7.0 * delta))
 	move_and_slide()
 	var traveled: Vector3 = get_real_velocity()
 	var ground_speed: float = Vector2(traveled.x, traveled.z).length()
-	_track_animation.speed_scale = ground_speed / base_speed
-	if not _track_animation.is_playing():
-		_track_animation.play(&"Drive")
+	_track_animation.speed_scale = maxf(0.25, ground_speed / base_speed)
+	if ground_speed > 0.05:
+		if not _track_animation.is_playing():
+			_track_animation.play(&"Drive")
+	else:
+		_track_animation.pause()
+	if Vector2(global_position.x - _last_position.x, global_position.z - _last_position.z).length() > 0.12:
+		_last_position = global_position
+		_stall_timer = 0.0
+		_repather_tried = false
+	else:
+		_stall_timer += delta
+		if _stall_timer >= 2.0 and not _repather_tried:
+			_repather_tried = true
+			_agent.target_position = _agent.target_position
+		elif _stall_timer >= 4.0:
+			_stall_timer = 0.0
+			_repather_tried = false
+			if state == State.GO_TO_DROP:
+				_agent.target_position = _agent.target_position
+			else:
+				var failed_pickup: bool = state == State.GO_TO_PILE
+				_track_animation.pause()
+				velocity = Vector3.ZERO
+				state = State.IDLE
+				if failed_pickup:
+					route_failed.emit()

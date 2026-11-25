@@ -87,17 +87,34 @@ func can_operate(target: Area3D) -> bool:
 
 ## Returns the input hint for the targeted part of the mechanism.
 func get_prompt(_target: Area3D) -> String:
+	var tools: Node = get_tree().get_first_node_in_group(&"inspection_uv_lamp") if is_inside_tree() else null
+	var directives: Node = get_node_or_null("/root/Directives") if is_inside_tree() else null
+	var equipped_tool: StringName = tools.get("equipped") if tools != null else &""
 	match attachment:
 		Attachment.PADLOCK:
-			return "LMB  ·  Unlock" if _has_found_key else "Find the key on the bag, or use a master key"
+			if _has_found_key:
+				return "LMB  ·  Unlock"
+			if equipped_tool == &"master_key":
+				return "LMB  ·  Unlock with Master Key"
+			if directives != null and directives.call("is_equipment_active", &"master_key"):
+				return "Press Q for Master Key (or find key on bag)"
+			return "Find the key on the bag (or order Master Key)"
 		Attachment.SEAL:
-			return "Equip seal cutters or use the bench opener"
+			if equipped_tool == &"seal_cutters":
+				return "LMB  ·  Cut security seal"
+			if directives != null and directives.call("is_equipment_active", &"seal_cutters"):
+				return "Press Q for Seal Cutters (or use bench opener)"
+			return "Equip Seal Cutters or use Bench Opener"
 		Attachment.KEY:
 			return "LMB  ·  Take the key"
 	if drag_path != null:
 		return "Hold LMB and pull"
 	if dials.is_empty():
 		return "LMB  ·  Release latch"
+	if equipped_tool == &"decoder":
+		return "LMB  ·  Decode combination (1.5s)"
+	if directives != null and directives.call("is_equipment_active", &"decoder"):
+		return "LMB  ·  Turn dial   |   Q · Dial Decoder"
 	var digits: Vector3i = _current_combination()
 	if not _clue_hint.is_empty():
 		return "LMB  ·  Rotate dial  ·  Entered %d%d%d\n%s" % [digits.x, digits.y, digits.z, _clue_hint]

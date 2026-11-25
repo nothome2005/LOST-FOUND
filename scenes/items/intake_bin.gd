@@ -87,13 +87,20 @@ func capture_contained_items() -> void:
 
 func _on_interior_body_entered(body: Node) -> void:
 	if body is FindItem and body != self:
-		var item: FindItem = body as FindItem
-		item.freeze = true
-		if item.get_parent() != contents:
-			item.reparent(contents, true)
-		add_collision_exception_with(item)
-		item.add_collision_exception_with(self)
-		_process_deposited_item(item)
+		_capture_entered_item.call_deferred(body as FindItem)
+
+
+func _capture_entered_item(item: FindItem) -> void:
+	if not is_instance_valid(item) or item.is_queued_for_deletion():
+		return
+	if item.get_parent() != contents and not is_over_bin(item.global_position):
+		return
+	item.freeze = true
+	if item.get_parent() != contents:
+		item.reparent(contents, true)
+	add_collision_exception_with(item)
+	item.add_collision_exception_with(self)
+	_process_deposited_item(item)
 
 ## Processes item deposit: checks against prohibited directives and awards reward
 func _process_deposited_item(item: FindItem) -> void:
@@ -123,8 +130,7 @@ func accept_automatic_deposit(item: FindItem, secure_immediately: bool = false) 
 		_process_deposited_item(item)
 		item.queue_free()
 		return true
-	var landing: Dictionary = get_find_drop(item, global_position + Vector3.UP * floor_height)
-	var pose: Transform3D = landing.get("pose", Transform3D(global_basis, global_position + Vector3.UP * 0.19))
+	var pose: Transform3D = _find_bin_slot_pose(item)
 	item.place(pose)
 	if item.get_parent() != contents:
 		item.reparent(contents)
@@ -133,6 +139,27 @@ func accept_automatic_deposit(item: FindItem, secure_immediately: bool = false) 
 	add_collision_exception_with(item)
 	_process_deposited_item(item)
 	return true
+
+
+func _find_bin_slot_pose(item: FindItem) -> Transform3D:
+	var offsets: Array[Vector2] = [
+		Vector2.ZERO,
+		Vector2(-0.11, -0.06),
+		Vector2(0.11, 0.06),
+		Vector2(-0.11, 0.06),
+		Vector2(0.11, -0.06),
+		Vector2(0.0, -0.08),
+		Vector2(0.0, 0.08),
+	]
+	for offset: Vector2 in offsets:
+		var world_point: Vector3 = to_global(Vector3(offset.x, floor_height, offset.y))
+		var landing: Dictionary = get_find_drop(item, world_point, global_basis)
+		if not landing.is_empty():
+			return landing["pose"] as Transform3D
+	var tier: int = contents.get_child_count()
+	var fallback_x: float = ((tier % 3) - 1) * 0.11
+	var fallback_z: float = ((tier / 3) % 2 - 0.5) * 0.10
+	return Transform3D(global_basis, to_global(Vector3(fallback_x, floor_height + 0.12 + float(tier / 6) * 0.06, fallback_z)))
 
 func _set_contents_pickable(enabled: bool) -> void:
 	for child: Node in contents.get_children():

@@ -45,22 +45,22 @@ _subresources={
 "Workbench coated steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/workbench_coated_steel.tres",
-"use_external/path": "res://resources/materials/world/workbench_coated_steel.tres"
+"use_external/path": "uid://sf640sf4gplv"
 },
 "Workbench intake edge": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/workbench_intake_edge.tres",
-"use_external/path": "res://resources/materials/world/workbench_intake_edge.tres"
+"use_external/path": "uid://hjlxp4w3k8qm"
 },
 "Workbench intake polymer": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/workbench_intake_polymer.tres",
-"use_external/path": "res://resources/materials/world/workbench_intake_polymer.tres"
+"use_external/path": "uid://br28u6hhww32a"
 },
 "Workbench intake rim": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/workbench_intake_rim.tres",
-"use_external/path": "res://resources/materials/world/workbench_intake_rim.tres"
+"use_external/path": "uid://rl511sjsgv7q"
 }
 }
 }
