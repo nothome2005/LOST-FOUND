@@ -12,6 +12,7 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1")
 product_id = &"fast_motor"
+required_equipment = &"conveyor"
 
 [node name="Model" parent="." unique_id=1674529757 instance=ExtResource("2")]
 

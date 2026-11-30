@@ -29,8 +29,11 @@ signal quit_requested
 @onready var focus_action_label: Label = %FocusAction
 @onready var hud_balance_label: Label = get_node_or_null("%HudBalanceLabel") as Label
 @onready var hud_toast_label: Label = get_node_or_null("%HudToastLabel") as Label
+@onready var _hud_layout: Control = get_node_or_null("%Layout") as Control
+@onready var _crosshair_center: Control = get_node_or_null("%CrosshairCenter") as Control
 
 var _toast_tween: Tween
+var _terminal_open: bool = false
 
 ## Tracks whether this HUD has installed a native cursor.
 var _inspection_cursor_active: bool = false
@@ -156,8 +159,20 @@ func _process(_delta: float) -> void:
 			point.x = clampf(point.x, 12.0, view.x - size.x - 12.0)
 			point.y = clampf(point.y, 12.0, view.y - size.y - 12.0)
 			focus_tag.position = point
-	focus_tag.visible = tagged
-	context_panel.visible = _context_active and not tagged
+	focus_tag.visible = tagged and not _terminal_open
+	context_panel.visible = _context_active and not tagged and not _terminal_open
+
+
+## Hides the walking HUD and reticle while the player operates the terminal PC.
+func set_terminal_open(active: bool) -> void:
+	_terminal_open = active
+	if _hud_layout != null:
+		_hud_layout.visible = not active
+	if _crosshair_center != null:
+		_crosshair_center.visible = not active
+	if active:
+		focus_tag.visible = false
+		context_panel.visible = false
 
 ## Measures the item's visual bounds once so the tag sits on its body.
 func _visual_height(target: Node3D) -> float:

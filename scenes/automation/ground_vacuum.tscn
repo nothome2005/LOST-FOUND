@@ -34,6 +34,7 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1")
 product_id = &"vacuum"
+required_equipment = &"conveyor"
 active_effect = NodePath("Airflow")
 
 [node name="Model" parent="." unique_id=1218580600 instance=ExtResource("2")]

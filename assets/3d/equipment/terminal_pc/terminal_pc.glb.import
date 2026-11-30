@@ -40,7 +40,45 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Workbench coated steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/workbench_coated_steel.tres",
+"use_external/path": "uid://sf640sf4gplv"
+},
+"Workbench laminate": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/workbench_laminate.tres",
+"use_external/path": "uid://c54x4k6u06y0i"
+},
+"equipment_bakelite": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/automation/equipment_bakelite.tres",
+"use_external/path": "uid://dj88t7fw3u30r"
+},
+"equipment_ceramic": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/automation/equipment_ceramic.tres",
+"use_external/path": "uid://b4mnarql5p4lb"
+},
+"equipment_ochre": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/automation/equipment_ochre.tres",
+"use_external/path": "uid://bwl872or1tuu3"
+},
+"equipment_rubber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/automation/equipment_rubber.tres",
+"use_external/path": "uid://dcan1pheu6d8i"
+},
+"equipment_steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/automation/equipment_steel.tres",
+"use_external/path": "uid://b3phovss0kcmd"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

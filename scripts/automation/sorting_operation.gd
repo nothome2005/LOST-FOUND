@@ -8,6 +8,8 @@ signal source_bag_collected(bag: RigidBody3D)
 @export var service_door: HangarDoor
 ## Minimum interval between new cargo consignments with the powered feeder installed.
 @export_range(1.0, 23.0, 0.1, "suffix:s") var powered_shipment_interval: float = 9.6
+## Maximum number of bags the turtle will stage in the hangar drop piles.
+@export_range(4, 24, 1) var max_drop_pile_bags: int = 12
 
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _line: SortingConveyor = %Conveyor
@@ -124,6 +126,9 @@ func _feed_vacuum() -> void:
 
 
 func _dispatch_turtle() -> void:
+	if _count_drop_pile_bags() >= max_drop_pile_bags:
+		_return_turtle_to_dock()
+		return
 	var source: BaggageBase = _nearest_bag(original_pile, _turtle.global_position, INF, true)
 	if source != null:
 		_dispatched_source = source
@@ -143,10 +148,30 @@ func _dispatch_turtle() -> void:
 		_turtle_collecting_aircraft = true
 		_turtle.dispatch(_turtle_pickup.global_position)
 		return
+	_return_turtle_to_dock()
+
+
+func _return_turtle_to_dock() -> void:
 	if _turtle.state == BaggageTurtle.State.IDLE and _turtle.cargo.is_empty():
 		var dock_pos: Vector3 = _charge_dock.global_position + Vector3(0, 0.01, -0.28)
 		if Vector2(_turtle.global_position.x - dock_pos.x, _turtle.global_position.z - dock_pos.z).length() > 0.35:
 			_turtle.return_to_dock(dock_pos, 0.0)
+
+
+func _count_drop_pile_bags() -> int:
+	if not is_instance_valid(_turtle_drop):
+		return 0
+	var count: int = _turtle.cargo.size()
+	var drop_origin: Vector3 = _turtle_drop.global_position
+	for node: Node in get_tree().get_nodes_in_group(&"luggage"):
+		var bag: BaggageBase = node as BaggageBase
+		if bag == null or bag.is_queued_for_deletion() or bag.collision_layer == 0:
+			continue
+		if bag.has_meta(&"automation_handled") or bag.has_meta(&"archive_in_transit") or bag.inspection_view != null:
+			continue
+		if bag.global_position.distance_squared_to(drop_origin) <= 4.0:
+			count += 1
+	return count
 
 
 func _nearest_bag(source: Node3D, origin: Vector3, radius: float = INF, check_reachable: bool = false) -> BaggageBase:
@@ -209,7 +234,8 @@ func _on_turtle_route_failed() -> void:
 
 
 func _on_turtle_load() -> void:
-	for index: int in range(_turtle.capacity()):
+	var remaining_slots: int = maxi(0, max_drop_pile_bags - _count_drop_pile_bags())
+	for index: int in range(mini(_turtle.capacity(), remaining_slots)):
 		var bag: BaggageBase = aircraft.nearest_cargo() if _turtle_collecting_aircraft else _nearest_bag(original_pile, _turtle.global_position, 2.5)
 		if bag == null:
 			break
@@ -234,11 +260,13 @@ func _on_turtle_unload() -> void:
 	if top == null:
 		_turtle.finish_unload()
 		return
-	var col: int = _turtle_drop_index % 3 - 1
-	var row: int = (_turtle_drop_index / 3) % 2
-	_turtle_drop_index = (_turtle_drop_index + 1) % 6
+	var pile_slot: int = _turtle_drop_index % 4
+	var col: int = pile_slot % 2
+	var row: int = pile_slot / 2
+	var tier: int = (_turtle_drop_index / 4) % 3
+	_turtle_drop_index = (_turtle_drop_index + 1) % max_drop_pile_bags
 	var drop_pose: Transform3D = _turtle_drop.global_transform
-	drop_pose.origin += Vector3(float(col) * 0.65, 0.04, float(row) * 0.65)
+	drop_pose.origin += Vector3((float(col) - 0.5) * 0.72, 0.04 + float(tier) * 0.36, (float(row) - 0.5) * 0.72)
 	top.place(drop_pose)
 	top.remove_meta(&"automation_handled")
 	_turtle.finish_unload()

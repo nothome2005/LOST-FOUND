@@ -2,28 +2,101 @@
 
 [ext_resource type="Script" uid="uid://rdi3enktkufw" path="res://scripts/ui/equipment_card_view.gd" id="1"]
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="2"]
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_bold"]
 
-[sub_resource type="StyleBoxFlat" id="Card"]
+[sub_resource type="StyleBoxFlat" id="CardReady"]
 content_margin_left = 12.0
-content_margin_top = 9.0
+content_margin_top = 8.0
 content_margin_right = 12.0
-content_margin_bottom = 9.0
-bg_color = Color(0.135, 0.19, 0.19, 1)
-border_width_left = 2
-border_color = Color(0.36, 0.58, 0.47, 1)
+content_margin_bottom = 8.0
+bg_color = Color(0.042, 0.1, 0.075, 0.96)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.82, 0.52, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="CardOwned"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.035, 0.088, 0.056, 0.95)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.72, 0.32, 0.92)
+corner_radius_top_left = 2
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="CardLocked"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.025, 0.048, 0.04, 0.92)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.34, 0.3, 0.65)
+corner_radius_top_left = 2
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 2
 
 [node name="EquipmentCard" type="PanelContainer" unique_id=1194136022]
-theme_override_styles/panel = SubResource("Card")
+theme_override_styles/panel = SubResource("CardReady")
 script = ExtResource("1")
+style_ready = SubResource("CardReady")
+style_owned = SubResource("CardOwned")
+style_locked = SubResource("CardLocked")
 
 [node name="Fields" type="VBoxContainer" parent="." unique_id=1978137260]
 layout_mode = 2
-theme_override_constants/separation = 5
+theme_override_constants/separation = 4
+
+[node name="StatusRow" type="HBoxContainer" parent="Fields" unique_id=144200101]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CategoryTag" type="Label" parent="Fields/StatusRow" unique_id=144200102]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.72, 0.6, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 11
+text = "LOGISTICS"
+
+[node name="StatusTag" type="Label" parent="Fields/StatusRow" unique_id=144200103]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 11
+text = "· AVAILABLE"
+
+[node name="PriceTag" type="Label" parent="Fields/StatusRow" unique_id=144200104]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.36, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 13
+text = "350 CR"
+horizontal_alignment = 2
 
 [node name="ProductName" type="Label" parent="Fields" unique_id=755302549]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2")
+theme_override_colors/font_color = Color(0.9, 0.98, 0.92, 1)
+theme_override_fonts/font = ExtResource("3_bold")
 theme_override_font_sizes/font_size = 17
 autowrap_mode = 3
 
@@ -31,13 +104,16 @@ autowrap_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.7, 0.86, 0.76, 1)
 theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 
 [node name="Buy" type="Button" parent="Fields" unique_id=1851764578]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_disabled_color = Color(0.62, 0.69, 0.65, 1)
-theme_override_fonts/font = ExtResource("2")
+theme_override_colors/font_disabled_color = Color(0.5, 0.62, 0.56, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 14
 
 [connection signal="pressed" from="Fields/Buy" to="." method="_on_buy_pressed"]

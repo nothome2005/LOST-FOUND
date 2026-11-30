@@ -56,7 +56,7 @@ visible = false
 
 [node name="TurtleDrop" type="Marker3D" parent="." unique_id=1633665332]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0.04, 4.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.04, 4.45)
 
 [node name="VacuumOutlet" parent="." unique_id=1044821428 instance=ExtResource("outlet")]
 unique_name_in_owner = true
@@ -162,11 +162,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.15, 1.23)
 
 [node name="TapeDeck" parent="." unique_id=1817319642 instance=ExtResource("TapeDeck")]
 unique_name_in_owner = true
-transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 3.47, 0.76, 1.52)
+transform = Transform3D(-0.9902681, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, -0.9902681, 3.47, 0.765, 1.24)
 
 [node name="CassetteSet" parent="." unique_id=2054612216 instance=ExtResource("CassetteSet")]
 unique_name_in_owner = true
-transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 3.49, 0.76, 1.87)
+transform = Transform3D(-0.3420201, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, -0.3420201, 3.13, 0.765, 1.35)
 
 [node name="CoffeeMaker" parent="." unique_id=1040559438 instance=ExtResource("CoffeeMaker")]
 unique_name_in_owner = true
@@ -174,7 +174,7 @@ transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 3.07, 0.
 
 [node name="DeskFan" parent="." unique_id=679314286 instance=ExtResource("DeskFan")]
 unique_name_in_owner = true
-transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 3.5, 0.76, 2.15)
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 3.48, 0.765, 2.09)
 
 [node name="PassLamp" type="OmniLight3D" parent="." unique_id=746564367]
 unique_name_in_owner = true
@@ -220,7 +220,7 @@ tapes = Array[AudioStream]([ExtResource("cassette_01"), ExtResource("cassette_02
 
 [node name="CassetteAudio" type="AudioStreamPlayer3D" parent="." unique_id=1236095037]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47, 0.89, 1.52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.43, 0.89, 1.25)
 volume_db = -9.0
 unit_size = 2.6
 max_distance = 14.0

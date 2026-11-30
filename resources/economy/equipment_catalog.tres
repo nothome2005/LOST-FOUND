@@ -9,7 +9,7 @@ id = &"turtle"
 display_name = "Baggage Turtle"
 price = 350
 category = "Logistics"
-description = "Collects one bag per trip at 1.5 m/s. Delivers to the line or the workbench."
+description = "Collects one bag per trip at 1.1 m/s. Delivers to the hangar drop piles."
 
 [sub_resource type="Resource" id="Product_1"]
 script = ExtResource("1")
@@ -36,7 +36,7 @@ display_name = "Turtle · Drive II"
 price = 180
 category = "Logistics"
 required_equipment = &"turtle"
-description = "Raises travel speed to 3.0 m/s."
+description = "Raises travel speed to 1.8 m/s."
 
 [sub_resource type="Resource" id="Product_4"]
 script = ExtResource("1")
@@ -45,7 +45,7 @@ display_name = "Turtle · Drive III"
 price = 420
 category = "Logistics"
 required_equipment = &"turtle_speed_2"
-description = "Raises travel speed to 4.8 m/s."
+description = "Raises travel speed to 2.6 m/s."
 
 [sub_resource type="Resource" id="Product_5"]
 script = ExtResource("1")
@@ -53,8 +53,8 @@ id = &"vacuum"
 display_name = "Ground Vacuum Hopper"
 price = 1200
 category = "Logistics"
-required_equipment = &"conveyor"
-description = "Draws bags from the aircraft apron and feeds the hangar line."
+required_equipment = &"turtle"
+description = "Dismantles the Baggage Turtle to draw bags from the aircraft apron straight to the hangar line. Also requires Sorting Conveyor Line."
 
 [sub_resource type="Resource" id="Product_conveyor"]
 script = ExtResource("1")
