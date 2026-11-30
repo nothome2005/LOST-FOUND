@@ -89,7 +89,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.84, 0.95, 1)
 theme_override_font_sizes/font_size = 13
-text = "Status: 22/22 Active  |  State: ACTIVE  |  Balance: 1000 CR"
+text = "Status: 23/23 Active  |  State: ACTIVE  |  Balance: 1000 CR"
 
 [node name="PresetsBar" type="HBoxContainer" parent="MenuPanel/VBox" unique_id=1707683752]
 layout_mode = 2
@@ -215,6 +215,12 @@ layout_mode = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
 columns = 2
+
+[node name="Conveyor" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LineGrid" unique_id=1957294011]
+layout_mode = 2
+focus_mode = 0
+text = "Sorting Conveyor Line (Belt)"
+metadata/upgrade_id = &"conveyor"
 
 [node name="Scanner" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/LineGrid" unique_id=1013905928]
 layout_mode = 2

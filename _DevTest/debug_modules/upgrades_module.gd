@@ -23,6 +23,7 @@ const ALL_UPGRADES: Array[StringName] = [
 	&"turtle_speed_3",
 	&"vacuum",
 	# Sorting Line
+	&"conveyor",
 	&"scanner",
 	&"flipper",
 	&"fast_motor",
@@ -51,6 +52,7 @@ const UPGRADE_NAMES: Dictionary = {
 	&"turtle_speed_2": "Turtle · Drive II",
 	&"turtle_speed_3": "Turtle · Drive III",
 	&"vacuum": "Ground Vacuum Hopper",
+	&"conveyor": "Sorting Conveyor Line",
 	&"scanner": "Conveyor Analyzer",
 	&"flipper": "Pneumatic Flipper",
 	&"fast_motor": "High-Speed Motor",
@@ -86,6 +88,7 @@ const UPGRADE_NAMES: Dictionary = {
 @export var vacuum: bool = true
 
 @export_group("Sorting Line")
+@export var conveyor: bool = true
 @export var scanner: bool = true
 @export var flipper: bool = true
 @export var fast_motor: bool = true
@@ -182,6 +185,7 @@ func get_configured_upgrades() -> Dictionary:
 		Preset.AUTOMATION_LINE:
 			for id: StringName in ALL_UPGRADES:
 				result[id] = false
+			result[&"conveyor"] = true
 			result[&"scanner"] = true
 			result[&"flipper"] = true
 			result[&"fast_motor"] = true
@@ -220,6 +224,7 @@ func get_configured_upgrades() -> Dictionary:
 			result[&"turtle_speed_2"] = turtle_speed_2
 			result[&"turtle_speed_3"] = turtle_speed_3
 			result[&"vacuum"] = vacuum
+			result[&"conveyor"] = conveyor
 			result[&"scanner"] = scanner
 			result[&"flipper"] = flipper
 			result[&"fast_motor"] = fast_motor
@@ -255,6 +260,11 @@ func _resolve_dependencies(map: Dictionary) -> void:
 		map[&"turtle"] = true
 	if map.get(&"turtle_speed_3", false):
 		map[&"turtle_speed_2"] = true
+	if map.get(&"vacuum", false):
+		map[&"turtle"] = true
+		map[&"conveyor"] = true
+	if map.get(&"scanner", false) or map.get(&"flipper", false) or map.get(&"fast_motor", false):
+		map[&"conveyor"] = true
 	if map.get(&"laser_cutter", false) or map.get(&"hydraulic_cutters", false):
 		map[&"opener"] = true
 	if map.get(&"cassette_set", false):
@@ -278,6 +288,14 @@ func set_equipment_enabled(id: StringName, enabled: bool) -> void:
 		if id in [&"turtle_capacity_2", &"turtle_capacity_3", &"turtle_speed_2", &"turtle_speed_3"]:
 			economy.owned_equipment[&"turtle"] = true
 			economy.equipment_purchased.emit(&"turtle")
+		if id == &"vacuum":
+			economy.owned_equipment[&"turtle"] = true
+			economy.equipment_purchased.emit(&"turtle")
+			economy.owned_equipment[&"conveyor"] = true
+			economy.equipment_purchased.emit(&"conveyor")
+		if id in [&"scanner", &"flipper", &"fast_motor"]:
+			economy.owned_equipment[&"conveyor"] = true
+			economy.equipment_purchased.emit(&"conveyor")
 		if id in [&"laser_cutter", &"hydraulic_cutters"]:
 			economy.owned_equipment[&"opener"] = true
 			economy.equipment_purchased.emit(&"opener")
@@ -352,6 +370,7 @@ func _sync_property_from_id(id: StringName, value: bool) -> void:
 		&"turtle_speed_2": turtle_speed_2 = value
 		&"turtle_speed_3": turtle_speed_3 = value
 		&"vacuum": vacuum = value
+		&"conveyor": conveyor = value
 		&"scanner": scanner = value
 		&"flipper": flipper = value
 		&"fast_motor": fast_motor = value

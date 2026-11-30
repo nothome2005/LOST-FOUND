@@ -25,11 +25,8 @@
 [ext_resource type="PackedScene" uid="uid://bc76dyx8kw3jn" path="res://assets/3d/archive/archive_tag/archive_tag.glb" id="prop_tag"]
 [ext_resource type="PackedScene" uid="uid://cc2bohvhcheot" path="res://assets/3d/equipment/terminal_pc/terminal_pc.glb" id="prop_terminal"]
 [ext_resource type="PackedScene" uid="uid://dupvbad0svh64" path="res://assets/3d/baggage/leather_trunk/leather_trunk.glb" id="prop_trunk"]
+[ext_resource type="PackedScene" uid="uid://vmswj45cspd0" path="res://assets/3d/ui/unlock_secrets_button/unlock_secrets_button.glb" id="prop_unlock_secrets"]
 [ext_resource type="PackedScene" uid="uid://eoerf75nsyuw" path="res://assets/3d/environment/wall_clock/wall_clock.glb" id="prop_wall_clock"]
-[ext_resource type="PackedScene" path="res://assets/3d/ui/unlock_secrets_button/unlock_secrets_button.glb" id="prop_unlock_secrets"]
-
-[sub_resource type="BoxShape3D" id="BoxShape_secret_btn"]
-size = Vector3(0.62, 0.28, 0.22)
 
 [sub_resource type="Environment" id="Environment_menu"]
 background_mode = 1
@@ -47,6 +44,9 @@ size = Vector2(2, 2)
 
 [sub_resource type="QuadMesh" id="QuadMesh_vortex"]
 size = Vector2(36, 36)
+
+[sub_resource type="BoxShape3D" id="BoxShape_secret_btn"]
+size = Vector3(0.62, 0.28, 0.22)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_about_panel"]
 bg_color = Color(0.91, 0.86, 0.76, 1)
@@ -172,25 +172,25 @@ transform = Transform3D(2.14116, 0.398976, -1.07757, 0.0241233, 2.2627, 0.885711
 [node name="ArchiveTag" parent="VortexRoot/VortexItems" unique_id=2059212531 instance=ExtResource("prop_tag")]
 transform = Transform3D(2.34993, 0.70949, 0.749248, -0.900111, 2.32064, 0.625587, -0.504534, -0.835571, 2.37365, 0.14, -1.55, -7.4)
 
-[node name="UnlockSecretsButton" type="StaticBody3D" parent="VortexRoot/VortexItems" groups=["unlock_secrets_3d"]]
+[node name="UnlockSecretsButton" type="StaticBody3D" parent="VortexRoot/VortexItems" unique_id=2088256468 groups=["unlock_secrets_3d"]]
 unique_name_in_owner = true
 transform = Transform3D(0.74, 0.1, -0.08, -0.08, 0.75, 0.06, 0.09, -0.05, 0.75, -1.85, 0.95, -4.65)
 collision_layer = 16
 collision_mask = 0
 
-[node name="Model" parent="VortexRoot/VortexItems/UnlockSecretsButton" instance=ExtResource("prop_unlock_secrets")]
+[node name="Model" parent="VortexRoot/VortexItems/UnlockSecretsButton" unique_id=1396787702 instance=ExtResource("prop_unlock_secrets")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="VortexRoot/VortexItems/UnlockSecretsButton"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VortexRoot/VortexItems/UnlockSecretsButton" unique_id=1043937755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
 shape = SubResource("BoxShape_secret_btn")
 
-[node name="Label3D" type="Label3D" parent="VortexRoot/VortexItems/UnlockSecretsButton"]
+[node name="Label3D" type="Label3D" parent="VortexRoot/VortexItems/UnlockSecretsButton" unique_id=1549488140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.092)
 pixel_size = 0.0024
+modulate = Color(0.72, 0.65, 0.54, 0.78)
 text = "UNLOCK SECRETS"
 font_size = 15
 outline_size = 3
-modulate = Color(0.72, 0.65, 0.54, 0.78)
 
 [node name="MenuLayer" type="CanvasLayer" parent="." unique_id=1131526231]
 
@@ -213,12 +213,12 @@ anchor_right = 1.0
 anchor_bottom = 0.24
 mouse_filter = 2
 
-[node name="TitleRow" type="HBoxContainer" parent="MenuLayer/FrontMenu/TitleAnchor"]
+[node name="TitleRow" type="HBoxContainer" parent="MenuLayer/FrontMenu/TitleAnchor" unique_id=128724747]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 18
 
-[node name="GameIcon" type="TextureRect" parent="MenuLayer/FrontMenu/TitleAnchor/TitleRow"]
+[node name="GameIcon" type="TextureRect" parent="MenuLayer/FrontMenu/TitleAnchor/TitleRow" unique_id=2110239579]
 custom_minimum_size = Vector2(78, 78)
 layout_mode = 2
 size_flags_vertical = 4
@@ -369,11 +369,11 @@ theme_override_constants/margin_bottom = 32
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="HeaderRow" type="HBoxContainer" parent="AboutLayer/Center/AboutPanel/Margin/VBox"]
+[node name="HeaderRow" type="HBoxContainer" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=434245959]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="AboutIcon" type="TextureRect" parent="AboutLayer/Center/AboutPanel/Margin/VBox/HeaderRow"]
+[node name="AboutIcon" type="TextureRect" parent="AboutLayer/Center/AboutPanel/Margin/VBox/HeaderRow" unique_id=532040957]
 custom_minimum_size = Vector2(68, 68)
 layout_mode = 2
 size_flags_vertical = 4
@@ -381,7 +381,7 @@ texture = ExtResource("16_game_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HeaderText" type="VBoxContainer" parent="AboutLayer/Center/AboutPanel/Margin/VBox/HeaderRow"]
+[node name="HeaderText" type="VBoxContainer" parent="AboutLayer/Center/AboutPanel/Margin/VBox/HeaderRow" unique_id=364212335]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -433,12 +433,12 @@ theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_close_btn")
 text = "BACK"
 
-[node name="SecretsLayer" type="CanvasLayer" parent="."]
+[node name="SecretsLayer" type="CanvasLayer" parent="." unique_id=1096651499]
 unique_name_in_owner = true
 layer = 10
 visible = false
 
-[node name="Backdrop" type="ColorRect" parent="SecretsLayer"]
+[node name="Backdrop" type="ColorRect" parent="SecretsLayer" unique_id=823960572]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -446,50 +446,50 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.04, 0.05, 0.07, 0.78)
 
-[node name="Center" type="CenterContainer" parent="SecretsLayer"]
+[node name="Center" type="CenterContainer" parent="SecretsLayer" unique_id=418992791]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SecretsPanel" type="PanelContainer" parent="SecretsLayer/Center"]
+[node name="SecretsPanel" type="PanelContainer" parent="SecretsLayer/Center" unique_id=695994250]
 custom_minimum_size = Vector2(660, 480)
 layout_mode = 2
 theme = ExtResource("9_folder_theme")
 theme_override_styles/panel = SubResource("StyleBoxFlat_about_panel")
 
-[node name="Margin" type="MarginContainer" parent="SecretsLayer/Center/SecretsPanel"]
+[node name="Margin" type="MarginContainer" parent="SecretsLayer/Center/SecretsPanel" unique_id=991148554]
 layout_mode = 2
 theme_override_constants/margin_left = 36
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 36
 theme_override_constants/margin_bottom = 28
 
-[node name="VBox" type="VBoxContainer" parent="SecretsLayer/Center/SecretsPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="SecretsLayer/Center/SecretsPanel/Margin" unique_id=2094048080]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox"]
+[node name="Title" type="Label" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=291684409]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.15, 0.11, 0.08, 1)
 theme_override_fonts/font = ExtResource("10_font_bold")
 theme_override_font_sizes/font_size = 26
 text = "CLASSIFIED SECRETS & ANOMALY EVENTS"
 
-[node name="Subtitle" type="Label" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox"]
+[node name="Subtitle" type="Label" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=1969023064]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.32, 0.25, 1)
 theme_override_fonts/font = ExtResource("11_font")
 theme_override_font_sizes/font_size = 16
 text = "Toggle crossover events and tune their spawn probabilities per shift."
 
-[node name="Divider" type="ColorRect" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox"]
+[node name="Divider" type="ColorRect" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=603952630]
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
 color = Color(0.3, 0.22, 0.16, 0.3)
 
-[node name="SecretsEnabledCheck" type="CheckButton" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox"]
+[node name="SecretsEnabledCheck" type="CheckButton" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=1976109242]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.15, 0.11, 0.08, 1)
@@ -498,13 +498,13 @@ theme_override_font_sizes/font_size = 18
 button_pressed = true
 text = "Enable Secret Crossover Events"
 
-[node name="SecretsList" type="VBoxContainer" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox"]
+[node name="SecretsList" type="VBoxContainer" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=1677970617]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 12
 
-[node name="SecretsCloseButton" type="Button" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox"]
+[node name="SecretsCloseButton" type="Button" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=747704250]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 42)
 layout_mode = 2

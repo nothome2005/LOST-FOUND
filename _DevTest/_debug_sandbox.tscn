@@ -13,6 +13,7 @@
 
 [node name="DebugSandbox" type="Node3D" unique_id=1937627623]
 script = ExtResource("1_lpiiy")
+starting_money = 34910
 
 [node name="Main" parent="." unique_id=1231748632 instance=ExtResource("2_22gmi")]
 

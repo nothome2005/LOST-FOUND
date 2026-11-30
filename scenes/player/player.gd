@@ -32,8 +32,17 @@ var _view_tween: Tween
 var _is_rotating_held_item: bool = false
 var _last_lmb_click_time: int = 0
 var _coffee_multiplier: float = 1.0
+var _terminal_open: bool = false
+
+
+## Locks world movement and input while using the workstation terminal UI.
+func set_terminal_open(active: bool) -> void:
+	_terminal_open = active
+
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _terminal_open:
+		return
 	if is_inspecting() or _is_mouse_captured():
 		if event.is_action_pressed(&"cycle_inspection_tool"):
 			_inspection_tools.cycle_tool()
@@ -214,7 +223,7 @@ func _notification(what: int) -> void:
 		_last_lmb_click_time = 0
 		if interaction != null:
 			interaction.end_drag_held_item()
-		if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
+		if _terminal_open or is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 			_end_inspection(false)
 		else:
 			interaction.release_baggage()
@@ -225,7 +234,7 @@ func _physics_process(delta: float) -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction: Vector3 = global_basis * Vector3(input.x, 0.0, input.y)
 	var speed: float = sprint_speed if Input.is_action_pressed("sprint") else walk_speed * _coffee_multiplier
-	if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
+	if _terminal_open or is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 		velocity.x = 0.0
 		velocity.z = 0.0
 	else:

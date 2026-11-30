@@ -922,10 +922,10 @@ transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 10.05, 0
 transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -10.6, 0, 12.5)
 
 [node name="ChocksFront" parent="Props" unique_id=1666896962 instance=ExtResource("48_chock")]
-transform = Transform3D(0.8251, 0, 0.565, 0, 1, 0, -0.565, 0, 0.8251, 8.239, 0.09, 7.68244)
+transform = Transform3D(-0.8253, 0, -0.5646, 0, 1, 0, 0.5646, 0, -0.8253, 7.667, 0, 7.201)
 
 [node name="ChocksRear" parent="Props" unique_id=450803059 instance=ExtResource("48_chock")]
-transform = Transform3D(0.8251, 0, 0.565, 0, 1, 0, -0.565, 0, 0.8251, 6.011, 0.09, 9.20644)
+transform = Transform3D(0.8253, 0, 0.5646, 0, 1, 0, -0.5646, 0, 0.8253, 5.719, 0, 8.533)
 
 [node name="BarrierA" parent="Props" unique_id=99146415 instance=ExtResource("49_barrier")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, 15.5)

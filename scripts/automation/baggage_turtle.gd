@@ -9,9 +9,9 @@ signal route_failed()
 enum State { IDLE, GO_TO_PILE, LOAD_BAGS, GO_TO_DROP, UNLOAD, GO_TO_DOCK }
 
 @export var load_spacing: float = 0.34
-@export var base_speed: float = 1.5
-@export var speed_tier_two: float = 3.0
-@export var speed_tier_three: float = 4.8
+@export var base_speed: float = 1.1
+@export var speed_tier_two: float = 1.8
+@export var speed_tier_three: float = 2.6
 
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _agent: NavigationAgent3D = %NavigationAgent
@@ -39,6 +39,20 @@ func set_installed(value: bool) -> void:
 	set_physics_process(value)
 	if not value:
 		_track_animation.pause()
+		_release_cargo_on_dismantle()
+		state = State.IDLE
+
+
+func _release_cargo_on_dismantle() -> void:
+	_prune_cargo()
+	for index: int in range(cargo.size()):
+		var bag: BaggageBase = cargo[index]
+		_kill_stack_tween(bag)
+		var drop_pose: Transform3D = global_transform
+		drop_pose.origin += Vector3(0.0, 0.1 + float(index) * 0.25, 0.0)
+		bag.place(drop_pose)
+		bag.remove_meta(&"automation_handled")
+	cargo.clear()
 
 
 ## Returns whether the carrier is ready for a new collection dispatch.

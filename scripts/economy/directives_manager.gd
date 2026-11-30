@@ -42,11 +42,13 @@ func owns_equipment(id: StringName) -> bool:
 ## Returns the prerequisite catalog entry missing for an equipment order, if any.
 func get_missing_prerequisite(id: StringName) -> EquipmentProduct:
 	var product: EquipmentProduct = EQUIPMENT_CATALOG.find_product(id)
-	if product == null or product.required_equipment == &"":
+	if product == null:
 		return null
-	if owns_equipment(product.required_equipment):
-		return null
-	return EQUIPMENT_CATALOG.find_product(product.required_equipment)
+	if product.required_equipment != &"" and not owns_equipment(product.required_equipment):
+		return EQUIPMENT_CATALOG.find_product(product.required_equipment)
+	if id == &"vacuum" and not owns_equipment(&"conveyor"):
+		return EQUIPMENT_CATALOG.find_product(&"conveyor")
+	return null
 
 
 ## Enables orders and installations for the current shift after the cargo ramp opens.
@@ -59,7 +61,11 @@ func set_equipment_available(available: bool) -> void:
 
 ## Existing orders are kept while their installations wait for the next arrival.
 func is_equipment_active(id: StringName) -> bool:
-	return equipment_available and owns_equipment(id)
+	if not equipment_available or not owns_equipment(id):
+		return false
+	if String(id).begins_with("turtle") and owns_equipment(&"vacuum"):
+		return false
+	return true
 
 
 ## Charges the catalog price and records ownership before dispatching signals.
@@ -67,12 +73,14 @@ func purchase_equipment(id: StringName) -> bool:
 	if not equipment_available:
 		return false
 	var product: EquipmentProduct = EQUIPMENT_CATALOG.find_product(id)
-	if product == null or owns_equipment(id) or balance < product.price:
+	if product == null or owns_equipment(id) or get_missing_prerequisite(id) != null or balance < product.price:
 		return false
 	balance -= product.price
 	owned_equipment[id] = true
 	balance_changed.emit(balance)
 	equipment_purchased.emit(id)
+	if id == &"vacuum":
+		notification_posted.emit("GROUND VACUUM INSTALLED", "Baggage Turtle dismantled for turbine parts.", false)
 	return true
 
 
