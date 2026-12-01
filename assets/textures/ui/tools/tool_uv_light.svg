@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke="#14191C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flashlight body (angled 45deg, head pointing top-right) -->
+    <path d="M13 43 L33 23 L41 31 L21 51 C18 54 14 54 12 52 C10 50 10 46 13 43 Z" fill="#E6E1D3"/>
+    <!-- Grip bands -->
+    <path d="M17 39 L25 47 M21 35 L29 43 M25 31 L33 39" fill="none" stroke="#14191C" stroke-width="2"/>
+    <!-- Flared UV head -->
+    <path d="M32 22 L38 14 L50 26 L42 32 Z" fill="#FFFFFF"/>
+    <!-- Emitter rim -->
+    <path d="M38 14 L42 10 L54 22 L50 26 Z" fill="#C9C3B4"/>
+    <!-- Thumb switch -->
+    <rect x="27" y="25" width="7" height="4" rx="1.5" transform="rotate(-45 30.5 27)" fill="#FFFFFF"/>
+    <!-- UV beam rays -->
+    <path d="M49 13 L56 6 M53 19 L60 16 M43 9 L46 2" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  </g>
+</svg>

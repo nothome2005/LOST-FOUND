@@ -135,8 +135,9 @@ func _archive_contents() -> void:
 
 
 ## Requests the receiver installation without interrupting an occupied manual lift.
-func set_automatic_intake(enabled: bool) -> void:
+func set_automatic_intake(enabled: bool, has_main: bool = true, has_workshop: bool = true, inline_press: bool = false) -> void:
 	_receiver_requested = enabled
+	_receiver.configure_branches(has_main, has_workshop, inline_press)
 	_refresh_receiver()
 
 

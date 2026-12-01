@@ -30,6 +30,23 @@ func has_automatic_processing() -> bool:
 ## Mounts the purchased press above the active fixture.
 func set_inline_layout(enabled: bool) -> void:
 	opener.global_transform = _inline_mount.global_transform if enabled else _manual_opener_pose
+	var manual_model: Node3D = opener.get_node_or_null("%ManualModel") as Node3D
+	if manual_model == null:
+		manual_model = opener.get_node_or_null("Model") as Node3D
+	var manual_pedal: Node3D = opener.get_node_or_null("%ManualPedal") as Node3D
+	var inline_model: Node3D = opener.get_node_or_null("%InlineModel") as Node3D
+	var body_col: CollisionShape3D = opener.get_node_or_null("%BodyCollision") as CollisionShape3D
+	var inline_col: CollisionShape3D = opener.get_node_or_null("%InlineDeckCollision") as CollisionShape3D
+	if manual_model != null:
+		manual_model.visible = not enabled
+	if manual_pedal != null:
+		manual_pedal.visible = not enabled
+	if inline_model != null:
+		inline_model.visible = enabled
+	if body_col != null:
+		body_col.disabled = enabled
+	if inline_col != null:
+		inline_col.disabled = not enabled
 
 
 func can_accept_automatic() -> bool:

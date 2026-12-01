@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://bgp7wq86i1kwd" path="res://scripts/automation/archive_chute.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://wrdgfgxj7fqd" path="res://assets/3d/automation/archive_chute/archive_chute.glb" id="2"]
 [ext_resource type="AudioStream" uid="uid://b7b0hnifkkm2p" path="res://assets/audio/hatch_slide.wav" id="3"]
+[ext_resource type="PackedScene" uid="uid://ccot48eu2htlm" path="res://assets/3d/automation/archive_chute_press_bridge/archive_chute_press_bridge.glb" id="4"]
 
 [sub_resource type="BoxShape3D" id="BodyShape"]
-size = Vector3(0.74, 0.52, 0.68)
+size = Vector3(0.95, 0.86, 0.95)
 
 [sub_resource type="BoxShape3D" id="IntakeShape"]
-size = Vector3(0.72, 0.62, 0.66)
+size = Vector3(0.86, 0.56, 0.84)
 
 [node name="Chute" type="StaticBody3D" unique_id=1343346374]
 visible = false
@@ -19,6 +20,10 @@ product_id = &"chute"
 prompt_action = "Push an empty bag onto the rollers"
 
 [node name="Model" parent="." unique_id=1322808514 instance=ExtResource("2")]
+
+[node name="PressBridge" parent="." unique_id=1322808515 instance=ExtResource("4")]
+unique_name_in_owner = true
+visible = false
 
 [node name="MachineAnimation" type="AnimationPlayer" parent="." unique_id=468807259]
 unique_name_in_owner = true
@@ -31,7 +36,7 @@ max_distance = 14.0
 bus = &"SFX"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=2169466]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.04)
 shape = SubResource("BodyShape")
 
 [node name="Intake" type="Area3D" parent="." unique_id=1099852831]
@@ -40,11 +45,11 @@ collision_mask = 34
 monitorable = false
 
 [node name="CollisionShape" type="CollisionShape3D" parent="Intake" unique_id=237413445]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.02)
 shape = SubResource("IntakeShape")
 
 [node name="Rollers" type="Marker3D" parent="." unique_id=765476462]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -0.2, 0.77, 0)
 
 [connection signal="body_entered" from="Intake" to="." method="_on_intake_body_entered"]

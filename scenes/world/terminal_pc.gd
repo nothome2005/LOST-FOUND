@@ -10,9 +10,11 @@ const ContrabandEntry = preload("res://scripts/resources/contraband_entry.gd")
 
 @export var prompt_name: String = "Shift Supervisor Workstation"
 @export var prompt_action: String = "E  ·  Log into System"
+@export var prompt_offline: String = "Offline  ·  Awaiting AN-225 Arrival"
 @export var screen_material: ShaderMaterial
 
 @onready var ui: TerminalPCUI = %TerminalPCUI
+@onready var monitor_glow: OmniLight3D = %MonitorGlow
 @onready var screen_viewport: SubViewport = %ScreenViewport
 @onready var screen_balance_label: Label = %ScreenBalanceLabel
 @onready var screen_directive_title: Label = %ScreenDirectiveTitle
@@ -59,7 +61,23 @@ func _on_economy_changed(_a: Variant = null, _b: Variant = null, _c: Variant = n
 	_refresh_screen()
 
 
+func _is_usable() -> bool:
+	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+	return d_mgr != null and d_mgr.equipment_available
+
+
 func _refresh_screen() -> void:
+	var usable: bool = _is_usable()
+	if monitor_glow != null:
+		monitor_glow.visible = usable
+	if screen_material != null:
+		screen_material.set_shader_parameter(&"power_on", 1.0 if usable else 0.0)
+	if not usable:
+		if ui != null and ui.visible:
+			ui.close()
+		if screen_viewport != null:
+			screen_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		return
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	if d_mgr != null:
 		screen_balance_label.text = "%d CR" % d_mgr.balance
@@ -74,8 +92,7 @@ func _refresh_screen() -> void:
 				var state_tag: String = "DONE" if entry.is_fulfilled else entry.get_progress_string()
 				lines.append("> %s [%s]" % [entry.display_name.to_upper(), state_tag])
 			screen_targets_label.text = "\n".join(lines)
-		var shop_state: String = "SHOP: OPEN" if d_mgr.equipment_available else "SHOP: STANDBY"
-		screen_status_label.text = "[E] ACCESS  ·  %s  ·  ARCH: %d" % [shop_state, d_mgr.archived_luggage]
+		screen_status_label.text = "[E] ACCESS  ·  SHOP: OPEN  ·  ARCH: %d" % d_mgr.archived_luggage
 	if screen_viewport != null:
 		screen_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
@@ -87,7 +104,7 @@ func get_door_name() -> String:
 
 ## Action prompt in HUD.
 func get_door_prompt() -> String:
-	return prompt_action
+	return prompt_action if _is_usable() else prompt_offline
 
 
 ## Called on interact key press.
@@ -96,6 +113,8 @@ func toggle_door() -> void:
 
 
 func interact() -> void:
+	if not _is_usable():
+		return
 	if ui != null:
 		ui.open()
 

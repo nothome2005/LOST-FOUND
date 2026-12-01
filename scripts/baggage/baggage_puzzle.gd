@@ -25,7 +25,7 @@ const CARRIER_CODES: Array[String] = ["PS", "LO", "LH", "KL", "AF", "OS", "SK", 
 var special_find: StringName
 var requires_review: bool
 var _needs_uv: bool
-var _uv_visible: bool
+var _uv_exposure: float = 0.0
 var _opening: BaggageOpening
 var _lid: Node3D
 var _lid_rest_transform: Transform3D = Transform3D.IDENTITY
@@ -166,13 +166,20 @@ func _ready() -> void:
 	_clue.outline_size = 0
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var lamp: Node3D = get_tree().get_first_node_in_group(&"inspection_uv_lamp") as Node3D
-	var visible_ink: bool = lamp != null and lamp.call("illuminates", _clue.global_position, get_parent())
-	if visible_ink == _uv_visible:
+	var target_exposure: float = 0.0
+	if lamp != null and lamp.has_method(&"is_uv_lit_at"):
+		if lamp.call(&"is_uv_lit_at", _clue.global_position, get_parent()):
+			target_exposure = 1.0
+	elif lamp != null and lamp.call(&"illuminates", _clue.global_position, get_parent()):
+		target_exposure = 1.0
+	var rate: float = 16.0 if target_exposure > _uv_exposure else 5.0
+	var next_exposure: float = move_toward(_uv_exposure, target_exposure, rate * delta)
+	if is_equal_approx(next_exposure, _uv_exposure):
 		return
-	_uv_visible = visible_ink
-	_ink.set_instance_shader_parameter(&"uv_exposure", 1.0 if visible_ink else 0.0)
+	_uv_exposure = next_exposure
+	_ink.set_instance_shader_parameter(&"uv_exposure", _uv_exposure)
 
 
 func _bind_to_lid(opening: BaggageOpening) -> void:

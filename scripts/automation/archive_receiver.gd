@@ -18,9 +18,34 @@ signal case_stored(luggage: Suitcase)
 @onready var _discharge: Marker3D = %ShaftDischarge
 @onready var _spacing: Timer = %CaseSpacing
 @onready var _rollers: AnimationPlayer = %RollerAnimation
+@onready var _main_branch: Node3D = %MainBranch
+@onready var _workshop_full: Node3D = %WorkshopFull
+@onready var _workshop_press: Node3D = %WorkshopPress
+@onready var _cap_main: Node3D = %CapMain
+@onready var _cap_workshop: Node3D = %CapWorkshop
+@onready var _workshop_bay_col: CollisionShape3D = %WorkshopBayCollision
 
 var _waiting: Array[Suitcase] = []
 var _moving: int = 0
+
+
+## Shows only the physical roller branches matching the installed upstream equipment.
+func configure_branches(has_main: bool, has_workshop: bool, inline_press: bool) -> void:
+	_main_branch.visible = has_main
+	for i: int in range(4):
+		var col: CollisionShape3D = get_node_or_null("MainDeckCol%d" % i) as CollisionShape3D
+		if col != null:
+			col.disabled = not has_main
+	_workshop_full.visible = has_workshop and not inline_press
+	_workshop_press.visible = has_workshop and inline_press
+	for i: int in range(7):
+		var col: CollisionShape3D = get_node_or_null("WorkshopDeckCol%d" % i) as CollisionShape3D
+		if col != null:
+			col.disabled = not has_workshop
+	if _workshop_bay_col != null:
+		_workshop_bay_col.disabled = not (has_workshop and not inline_press)
+	_cap_main.visible = has_main and not has_workshop
+	_cap_workshop.visible = has_workshop and not has_main
 
 
 ## Switches the physical shaft intake on after the manual lift is clear.

@@ -17,7 +17,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.032, 0.11, 0.15, 0.33),
 "transitions": PackedFloat32Array(0.65, 1.8, 1, 0.55, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.015, 0, 0), Vector3(0.48, 0, 0), Vector3(0.48, 0, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(-0.015, 0, 0), Vector3(0.56, 0, 0), Vector3(0.56, 0, 0), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="Library"]
@@ -26,7 +26,7 @@ _data = {
 }
 
 [sub_resource type="BoxShape3D" id="BodyShape"]
-size = Vector3(0.53, 0.78, 0.62)
+size = Vector3(0.46, 0.88, 0.56)
 
 [node name="Flipper" type="StaticBody3D" unique_id=2125266781]
 visible = false
@@ -50,5 +50,5 @@ max_distance = 14.0
 bus = &"SFX"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=2067093841]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.44, 0)
 shape = SubResource("BodyShape")
