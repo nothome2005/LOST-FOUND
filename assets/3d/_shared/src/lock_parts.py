@@ -102,7 +102,153 @@ def _combination(root, dark, metal, highlight):
     mesh("ReadoutHousing", vertices, faces, metal, drum_center, root)
 
 
-LOCKS = {"zipper_pull": _zipper, "toggle_latch": _toggle, "combination_lock": _combination}
+LOCKS = {
+    "zipper_pull": _zipper,
+    "toggle_latch": _toggle,
+    "combination_lock": _combination,
+}
+
+
+def _padlock(root, dark, metal, highlight):
+    """Compact brass-and-steel luggage padlock with animated pivoting shackle."""
+    brass = material("Padlock brass", "CFA352", .35, .74)
+    steel = material("Shackle steel", "B8C5CA", .28, .82)
+    keyway = material("Keyway slot", "1E2429", .72, .15)
+
+    # Origin (0, 0, 0) sits at the shackle hook center so the lock hangs naturally from a zipper/latch.
+    shackle_pivot = empty("Shackle", (-.0095, 0, -.005), root)
+    tube("ShackleArc", [
+        (0, 0, -.004),
+        (0, 0, .009),
+        (.0025, 0, .0155),
+        (.0095, 0, .0180),
+        (.0165, 0, .0155),
+        (.0190, 0, .009),
+        (.0190, 0, -.004),
+    ], .0027, steel, shackle_pivot, sides=10)
+
+    # Lock body hanging below the shackle arch
+    body_z = -.025
+    box("PadlockBody", (0, 0, body_z), (.033, .015, .034), brass, root, .003)
+    box("TopCollar", (0, 0, body_z + .0155), (.0342, .0162, .0045), dark, root, .0015)
+    box("BottomCollar", (0, 0, body_z - .0155), (.0342, .0162, .0045), dark, root, .0015)
+    for x in (-.0095, .0095):
+        cylinder("ShackleCollar", (x, 0, body_z + .0185), .0042, .003, steel, root, sides=12)
+    for side in (-1, 1):
+        # Front (+Y -> Godot -Z) and back (-Y -> Godot +Z) keyway plates
+        cylinder("KeyCylinder", (0, side * .0076, body_z), .0072, .0018, highlight, root, sides=14, axis="Y")
+        box("KeySlot", (0, side * .0083, body_z), (.0020, .0016, .0082), keyway, root, .0004)
+        # Subtle side grip flutes
+        for gz in (-.006, 0.0, .006):
+            box("SideGroove", (side * .0166, 0, body_z + gz), (.0014, .010, .0020), dark, root, .0004)
+
+    for frame, dz, ang in ((1, 0.0, 0.0), (5, .0075, 0.0), (14, .0085, 52.0)):
+        shackle_pivot.location = (-.0095, 0, -.005 + dz)
+        shackle_pivot.rotation_euler.y = math.radians(ang)
+        shackle_pivot.keyframe_insert(data_path="location", frame=frame)
+        shackle_pivot.keyframe_insert(data_path="rotation_euler", frame=frame)
+    shackle_pivot.animation_data.action.name = "Release"
+    bpy.context.scene.frame_end = 15
+
+
+def _security_seal(root, dark, metal, highlight):
+    """Tamper-evident pull-tight security zip-tie seal with serial flag and snapping loop."""
+    seal_red = material("Seal polymer red", "C9372C", .46, .05)
+    seal_strap = material("Seal strap crimson", "D64B3E", .50, .04)
+    flag_cream = material("Seal tag cream", "F0DF9B", .52, .0)
+    ink_dark = material("Seal ink", "222A30", .70, .05)
+
+    # Locking ratchet head on the left (-X), loop curving over (+Z), tail extending down-left
+    head = empty("SealHeadGroup", (0, 0, 0), root)
+    box("LockingHead", (-.013, .001, -.004), (.011, .0085, .0115), seal_red, head, .002)
+    box("HeadCollar", (-.013, .001, .0025), (.0085, .0065, .0035), dark, head, .001)
+
+    # High-contrast tamper flag protruding cleanly to the left of the locking head
+    box("TamperFlag", (-.027, .001, -.004), (.022, .0028, .0135), flag_cream, head, .0012)
+    for y_sign in (-1, 1):
+        box("FlagHeader", (-.027, .001 + y_sign * .0015, -.0005), (.017, .0006, .0024), seal_red, head, 0)
+        for bx in (-.033, -.029, -.026, -.022, -.019):
+            box("FlagBarcode", (bx, .001 + y_sign * .0015, -.0062), (.0014, .0006, .0048), ink_dark, head, 0)
+
+    # Ribbed tail sticking out of the bottom of the locking head
+    tail_pts = [(-.013, .001, -.009), (-.014, .001, -.019), (-.017, .001, -.031), (-.020, .001, -.039)]
+    tube("SealTail", tail_pts, .0015, seal_strap, head, sides=6)
+    for tz in (-.014, -.019, -.024, -.029, -.034):
+        tx = -.013 - (-.009 - tz) * .22
+        box("TailTooth", (tx, .001, tz), (.0036, .0038, .0012), seal_red, head, .0003)
+
+    # Two snapping halves of the security loop (meet cleanly at the top-right apex)
+    left_loop = empty("SealLoopLeft", (-.013, .001, .001), root)
+    tube("LoopArcLeft", [
+        (0, 0, 0),
+        (-.001, 0, .011),
+        (.005, 0, .017),
+        (.014, 0, .0175),
+    ], .0017, seal_strap, left_loop, sides=6)
+
+    right_loop = empty("SealLoopRight", (-.009, .001, -.004), root)
+    tube("LoopArcRight", [
+        (0, 0, 0),
+        (.013, 0, -.001),
+        (.022, 0, .004),
+        (.024, 0, .014),
+        (.018, 0, .021),
+        (.010, 0, .0225),
+    ], .0017, seal_strap, right_loop, sides=6)
+
+    for frame, l_ang, r_ang, dz in ((1, 0.0, 0.0, 0.0), (5, 22.0, -32.0, -.002), (12, 42.0, -58.0, -.006)):
+        left_loop.rotation_euler.y = math.radians(l_ang)
+        left_loop.keyframe_insert(data_path="rotation_euler", frame=frame)
+        right_loop.rotation_euler.y = math.radians(r_ang)
+        right_loop.keyframe_insert(data_path="rotation_euler", frame=frame)
+        head.location = (0, 0, dz)
+        head.keyframe_insert(data_path="location", frame=frame)
+    for obj in (left_loop, right_loop, head):
+        anim = obj.animation_data
+        act = anim.action
+        track = anim.nla_tracks.new()
+        track.name = "Release"
+        track.strips.new(act.name, 1, act)
+        anim.action = None
+    bpy.context.scene.frame_end = 13
+
+
+def _baggage_key(root, dark, metal, highlight):
+    """Small brass luggage key with split ring and red leather fob lying flat on XY (Godot XZ)."""
+    brass = material("Key brass", "D2A854", .34, .76)
+    steel = material("Key ring steel", "B5C2C8", .32, .78)
+    fob_red = material("Key fob red", "B93E36", .58, .05)
+
+    # Bow (handle) and blade sit just above Z=0 so the bottom rests cleanly on bag surfaces.
+    zc = .0024
+    bow_pts = [
+        (-.004, -.009, zc), (-.010, -.013, zc), (-.011, -.021, zc), (-.005, -.026, zc),
+        (.005, -.026, zc), (.011, -.021, zc), (.010, -.013, zc), (.004, -.009, zc),
+    ]
+    tube("KeyBow", bow_pts, .0026, brass, root, sides=8, closed=True)
+    box("BowNeck", (0, -.007, zc), (.010, .007, .0036), brass, root, .001)
+    box("KeyBlade", (0, .012, zc), (.0052, .033, .0024), brass, root, .0006)
+    box("BladeGroove", (-.0012, .012, zc), (.0015, .029, .0032), dark, root, .0004)
+    for y, depth in ((.005, .0030), (.013, .0022), (.021, .0032)):
+        box("KeyTooth", (.0026 + depth * .5, y, zc), (depth, .0030, .0022), brass, root, .0004)
+
+    # Split ring + tilted crimson fob tag for high visibility on dark or light luggage
+    ring_pts = [
+        (.0052 * math.cos(i * math.tau / 12), -.029 + .0052 * math.sin(i * math.tau / 12), zc + .0006)
+        for i in range(12)
+    ]
+    tube("SplitRing", ring_pts, .0010, steel, root, sides=6, closed=True)
+    fob = empty("FobPivot", (.003, -.033, zc + .0006), root)
+    fob.rotation_euler.z = math.radians(-26)
+    box("KeyFob", (0, -.012, 0), (.013, .022, .0030), fob_red, fob, .0012)
+    cylinder("FobEyelet", (0, -.004, 0), .0024, .0036, brass, fob, sides=10)
+
+
+LOCKS.update({
+    "padlock": _padlock,
+    "security_seal": _security_seal,
+    "baggage_key": _baggage_key,
+})
 
 
 def build_lock(root, kind):

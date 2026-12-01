@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 144" width="160" height="288">
+  <!-- Soft drop shadow -->
+  <rect x="9" y="34" width="66" height="104" rx="7" fill="#0B0706" fill-opacity="0.38"/>
+
+  <!-- Metal D-ring attaching to lanyard loop -->
+  <path d="M 30 14 C 28 5, 33 2, 40 2 C 47 2, 52 5, 50 14" fill="none" stroke="#160E0B" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M 30 14 C 28 5, 33 2, 40 2 C 47 2, 52 5, 50 14" fill="none" stroke="#A69F95" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 32 7 C 35 3.5, 42 3, 46 5" fill="none" stroke="#EAE3D7" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Metal swivel clasp -->
+  <rect x="33.5" y="12" width="13" height="19" rx="2.5" fill="#8C847A" stroke="#160E0B" stroke-width="2.4"/>
+  <rect x="35.5" y="14" width="4" height="14" rx="1" fill="#CFC7BC"/>
+  <circle cx="40" cy="22" r="2.2" fill="#2A221E"/>
+
+  <!-- Clasp lower clip into badge slot -->
+  <rect x="36" y="28" width="8" height="7" rx="1.2" fill="#6F675E" stroke="#160E0B" stroke-width="2.0"/>
+
+  <!-- Outer dark charcoal plastic ID holder -->
+  <rect x="7" y="31" width="66" height="101" rx="6" fill="#3D3430" stroke="#160E0B" stroke-width="2.8"/>
+  <!-- Top rim highlight bevel -->
+  <path d="M 12 33.5 L 68 33.5" stroke="#857B72" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Subtle inner frame shading -->
+  <rect x="10.5" y="36" width="59" height="92" rx="3.5" fill="#29221F" stroke="#160E0B" stroke-width="1.2"/>
+
+  <!-- Cream ID card insert -->
+  <rect x="14.5" y="42.5" width="51" height="81.5" rx="2" fill="#F2E7D4" stroke="#160E0B" stroke-width="1.6"/>
+
+  <!-- Top icon box -->
+  <rect x="18" y="46" width="44" height="47" rx="1" fill="#FBF3E6" stroke="#A89A88" stroke-width="1.1"/>
+
+  <!-- Crisp vector airplane silhouette -->
+  <path d="M 40 53.5 L 42.6 63.5 L 57.5 72.5 L 57.5 75.8 L 42.6 71.2 L 42.0 81.5 L 46.8 85.0 L 46.8 87.6 L 40 85.4 L 33.2 87.6 L 33.2 85.0 L 38.0 81.5 L 37.4 71.2 L 22.5 75.8 L 22.5 72.5 L 37.4 63.5 Z" fill="#221916" stroke="#160E0B" stroke-width="0.6" stroke-linejoin="round"/>
+
+  <!-- Bottom barcode strip -->
+  <rect x="18" y="97.5" width="44" height="22" rx="1" fill="#E6DAC5" stroke="#A89A88" stroke-width="1.0"/>
+  <g fill="#231A17">
+    <rect x="21" y="100" width="2.2" height="17"/>
+    <rect x="24.5" y="100" width="1.1" height="17"/>
+    <rect x="27" y="100" width="3.0" height="17"/>
+    <rect x="31.5" y="100" width="1.2" height="17"/>
+    <rect x="34" y="100" width="2.1" height="17"/>
+    <rect x="37.5" y="100" width="1.1" height="17"/>
+    <rect x="40" y="100" width="2.8" height="17"/>
+    <rect x="44" y="100" width="1.3" height="17"/>
+    <rect x="46.8" y="100" width="2.4" height="17"/>
+    <rect x="50.5" y="100" width="1.1" height="17"/>
+    <rect x="53" y="100" width="2.5" height="17"/>
+    <rect x="56.8" y="100" width="1.4" height="17"/>
+  </g>
+</svg>

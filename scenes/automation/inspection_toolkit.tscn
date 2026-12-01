@@ -31,11 +31,12 @@ metadata/product_id = &"decoder"
 
 [node name="UvBeam" type="SpotLight3D" parent="." unique_id=1259454150]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.1, -0.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.14, -0.52)
 visible = false
-light_color = Color(0.48, 0.2, 1, 1)
-light_energy = 2.5
+light_color = Color(0.54, 0.24, 1, 1)
+light_energy = 4.5
 shadow_enabled = true
-spot_range = 2.8
-spot_angle = 18.0
-spot_angle_attenuation = 1.8
+spot_range = 4.2
+spot_attenuation = 0.85
+spot_angle = 24.0
+spot_angle_attenuation = 1.2

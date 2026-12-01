@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://dqhccktaftdqx"]
+
+[ext_resource type="Script" uid="uid://b3c3q0nbhnt8i" path="res://_DevTest/guide_preview/test_guide_preview.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://_DevTest/guide_preview/guide_character.tscn" id="2_guide"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.08, 0.09, 0.11, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.86, 0.62, 0.2, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_call_frame"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.09, 0.07, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.32, 0.82, 0.48, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TestGuidePreview" type="Control" unique_id=1738664373]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BackgroundRect" type="ColorRect" parent="." unique_id=103484494]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.13, 0.17, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=315406534]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox" type="HBoxContainer" parent="Margin" unique_id=364708967]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="FullBodyCard" type="PanelContainer" parent="Margin/HBox" unique_id=1006716096]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Margin/HBox/FullBodyCard" unique_id=1625259540]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FullLabel" type="Label" parent="Margin/HBox/FullBodyCard/VBox" unique_id=703628114]
+layout_mode = 2
+text = "FULL-BODY VIEW (1536x2048 GPU + SKELETAL RIG)"
+horizontal_alignment = 1
+
+[node name="FullStage" type="Control" parent="Margin/HBox/FullBodyCard/VBox" unique_id=868768099]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FullGuide" parent="Margin/HBox/FullBodyCard/VBox/FullStage" unique_id=1352177603 instance=ExtResource("2_guide")]
+unique_name_in_owner = true
+
+[node name="CenterCol" type="VBoxContainer" parent="Margin/HBox" unique_id=892874126]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CallFrame" type="PanelContainer" parent="Margin/HBox/CenterCol" unique_id=394633086]
+custom_minimum_size = Vector2(380, 440)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_call_frame")
+
+[node name="VBox" type="VBoxContainer" parent="Margin/HBox/CenterCol/CallFrame" unique_id=187722235]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Margin/HBox/CenterCol/CallFrame/VBox" unique_id=2028972975]
+layout_mode = 2
+
+[node name="CallStatusLabel" type="Label" parent="Margin/HBox/CenterCol/CallFrame/VBox/Header" unique_id=1353929751]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "● LIVE TRANSMISSION — DISPATCH"
+
+[node name="WaveBars" type="HBoxContainer" parent="Margin/HBox/CenterCol/CallFrame/VBox/Header" unique_id=1589826297]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 26)
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 2
+
+[node name="Bar1" type="ColorRect" parent="Margin/HBox/CenterCol/CallFrame/VBox/Header/WaveBars" unique_id=440111930]
+custom_minimum_size = Vector2(5, 10)
+layout_mode = 2
+size_flags_vertical = 8
+color = Color(0.45, 0.96, 0.58, 1)
+
+[node name="Bar2" type="ColorRect" parent="Margin/HBox/CenterCol/CallFrame/VBox/Header/WaveBars" unique_id=219635144]
+custom_minimum_size = Vector2(5, 18)
+layout_mode = 2
+size_flags_vertical = 8
+color = Color(0.45, 0.96, 0.58, 1)
+
+[node name="Bar3" type="ColorRect" parent="Margin/HBox/CenterCol/CallFrame/VBox/Header/WaveBars" unique_id=51782438]
+custom_minimum_size = Vector2(5, 14)
+layout_mode = 2
+size_flags_vertical = 8
+color = Color(0.45, 0.96, 0.58, 1)
+
+[node name="Bar4" type="ColorRect" parent="Margin/HBox/CenterCol/CallFrame/VBox/Header/WaveBars" unique_id=1259484057]
+custom_minimum_size = Vector2(5, 22)
+layout_mode = 2
+size_flags_vertical = 8
+color = Color(0.45, 0.96, 0.58, 1)
+
+[node name="Bar5" type="ColorRect" parent="Margin/HBox/CenterCol/CallFrame/VBox/Header/WaveBars" unique_id=935297194]
+custom_minimum_size = Vector2(5, 12)
+layout_mode = 2
+size_flags_vertical = 8
+color = Color(0.45, 0.96, 0.58, 1)
+
+[node name="CallStage" type="Control" parent="Margin/HBox/CenterCol/CallFrame/VBox" unique_id=1581472759]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CallGuide" parent="Margin/HBox/CenterCol/CallFrame/VBox/CallStage" unique_id=1481519937 instance=ExtResource("2_guide")]
+unique_name_in_owner = true
+
+[node name="ControlsCard" type="PanelContainer" parent="Margin/HBox/CenterCol" unique_id=1552947515]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Margin/HBox/CenterCol/ControlsCard" unique_id=65882098]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Margin/HBox/CenterCol/ControlsCard/VBox" unique_id=1930844820]
+layout_mode = 2
+text = "GUIDE ANIMATION CONTROLS"
+horizontal_alignment = 1
+
+[node name="ButtonsRow" type="HBoxContainer" parent="Margin/HBox/CenterCol/ControlsCard/VBox" unique_id=193820580]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TalkButton" type="Button" parent="Margin/HBox/CenterCol/ControlsCard/VBox/ButtonsRow" unique_id=2069641460]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Talking: ON (Space)"
+
+[node name="BlinkButton" type="Button" parent="Margin/HBox/CenterCol/ControlsCard/VBox/ButtonsRow" unique_id=1353612246]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Blink (B)"
+
+[node name="ExprRow" type="HBoxContainer" parent="Margin/HBox/CenterCol/ControlsCard/VBox" unique_id=924929837]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/HBox/CenterCol/ControlsCard/VBox/ExprRow" unique_id=1284129306]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Idle Expression:"
+
+[node name="ExpressionOption" type="OptionButton" parent="Margin/HBox/CenterCol/ControlsCard/VBox/ExprRow" unique_id=2009125565]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BgRow" type="HBoxContainer" parent="Margin/HBox/CenterCol/ControlsCard/VBox" unique_id=503083275]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/HBox/CenterCol/ControlsCard/VBox/BgRow" unique_id=1721649203]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Backdrop:"
+
+[node name="BgOption" type="OptionButton" parent="Margin/HBox/CenterCol/ControlsCard/VBox/BgRow" unique_id=72593569]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BreathRow" type="HBoxContainer" parent="Margin/HBox/CenterCol/ControlsCard/VBox" unique_id=517329337]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/HBox/CenterCol/ControlsCard/VBox/BreathRow" unique_id=1271945827]
+custom_minimum_size = Vector2(115, 0)
+layout_mode = 2
+text = "Breathing:"
+
+[node name="BreathSlider" type="HSlider" parent="Margin/HBox/CenterCol/ControlsCard/VBox/BreathRow" unique_id=1614888333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.5
+step = 0.05
+value = 1.0
+
+[node name="BreathValue" type="Label" parent="Margin/HBox/CenterCol/ControlsCard/VBox/BreathRow" unique_id=1189575417]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+text = "1.00x"
+horizontal_alignment = 2
+
+[node name="HairRow" type="HBoxContainer" parent="Margin/HBox/CenterCol/ControlsCard/VBox" unique_id=12081733]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/HBox/CenterCol/ControlsCard/VBox/HairRow" unique_id=1633432335]
+custom_minimum_size = Vector2(115, 0)
+layout_mode = 2
+text = "Hair Breeze:"
+
+[node name="HairSlider" type="HSlider" parent="Margin/HBox/CenterCol/ControlsCard/VBox/HairRow" unique_id=1215511728]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.5
+step = 0.05
+value = 1.0
+
+[node name="HairValue" type="Label" parent="Margin/HBox/CenterCol/ControlsCard/VBox/HairRow" unique_id=1054280279]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+text = "1.00x"
+horizontal_alignment = 2

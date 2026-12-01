@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="1_lock"]
+[ext_resource type="PackedScene" uid="uid://dafgwr77aqmfw" path="res://assets/3d/automation/padlock/padlock.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://hrttjrgyfp07" path="res://resources/audio/lock_unlocks.tres" id="3_audio"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_padlock"]
+size = Vector3(0.056, 0.068, 0.042)
+
+[node name="Padlock" type="Node3D" node_paths=PackedStringArray("targets", "release_animation", "attachment_model", "unlock_audio")]
+script = ExtResource("1_lock")
+display_name = "Padlock"
+targets = [NodePath("Target")]
+interaction_layer = 8
+release_animation = NodePath("Model/AnimationPlayer")
+attachment = 1
+attachment_model = NodePath("Model")
+unlock_audio = NodePath("ReleaseAudio")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Target" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.016, 0)
+shape = SubResource("BoxShape3D_padlock")
+
+[node name="ReleaseAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_audio")
+bus = &"SFX"

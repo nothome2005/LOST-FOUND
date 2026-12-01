@@ -61,11 +61,17 @@ var _releasing: bool = false
 var _progress: float = 0.0
 var _has_found_key: bool = false
 var _clue_hint: String = ""
+var _blockers: Array[BaggageLock] = []
+var _rattle_tween: Tween
+var _model_rest_rot: Vector3 = Vector3.ZERO
+var _unlock_audio_played: bool = false
 
 
 ## Prepares the dial animations and initializes zippers in the fully joined pose.
 func _ready() -> void:
 	_dial_tweens.resize(dials.size())
+	if attachment_model != null:
+		_model_rest_rot = attachment_model.rotation
 	# Imported animation players can lose saved signal connections on reimport.
 	if release_animation != null and drag_path == null and not release_animation.animation_finished.is_connected(_on_release_animation_finished):
 		release_animation.animation_finished.connect(_on_release_animation_finished)
@@ -80,9 +86,24 @@ func set_available(value: bool) -> void:
 	_update_targets()
 
 
+## Registers an external attachment (padlock/seal) that prevents operating this lock until released.
+func add_blocker(blocker: BaggageLock) -> void:
+	if blocker != null and blocker != self and not _blockers.has(blocker):
+		_blockers.append(blocker)
+		_update_targets()
+
+
+## Returns whether an active padlock or security seal blocks this mechanism.
+func is_blocked() -> bool:
+	for blocker: BaggageLock in _blockers:
+		if is_instance_valid(blocker) and not blocker.is_released():
+			return true
+	return false
+
+
 ## Returns whether the given region can currently be operated.
 func can_operate(target: Area3D) -> bool:
-	return _available and not _releasing and not _released and targets.has(target)
+	return _available and not _releasing and not _released and not is_blocked() and targets.has(target)
 
 
 ## Returns the input hint for the targeted part of the mechanism.
@@ -93,18 +114,18 @@ func get_prompt(_target: Area3D) -> String:
 	match attachment:
 		Attachment.PADLOCK:
 			if _has_found_key:
-				return "LMB  ·  Unlock"
+				return "LMB  ·  Unlock with found key"
 			if equipped_tool == &"master_key":
 				return "LMB  ·  Unlock with Master Key"
 			if directives != null and directives.call("is_equipment_active", &"master_key"):
-				return "Press Q for Master Key (or find key on bag)"
+				return "Press Q / 3 for Master Key (or find key on bag)"
 			return "Find the key on the bag (or order Master Key)"
 		Attachment.SEAL:
 			if equipped_tool == &"seal_cutters":
 				return "LMB  ·  Cut security seal"
 			if directives != null and directives.call("is_equipment_active", &"seal_cutters"):
-				return "Press Q for Seal Cutters (or use bench opener)"
-			return "Equip Seal Cutters or use Bench Opener"
+				return "Press Q / 2 for Seal Cutters (or use bench opener)"
+			return "Order Seal Cutters (50 CR) or use Bench Opener"
 		Attachment.KEY:
 			return "LMB  ·  Take the key"
 	if drag_path != null:
@@ -129,7 +150,9 @@ func operate(target: Area3D) -> void:
 		return
 	if attachment != Attachment.STANDARD:
 		if attachment == Attachment.KEY or (attachment == Attachment.PADLOCK and _has_found_key):
-			force_release()
+			_play_attachment_release()
+		else:
+			_play_locked_rattle()
 		return
 	if dials.is_empty():
 		_releasing = true
@@ -189,7 +212,7 @@ func apply_inspection_tool(tool: StringName, target: Area3D) -> bool:
 	if not can_operate(target):
 		return false
 	if (attachment == Attachment.PADLOCK and tool == &"master_key") or (attachment == Attachment.SEAL and tool == &"seal_cutters"):
-		force_release()
+		_play_attachment_release()
 		return true
 	if tool != &"decoder" or dials.is_empty():
 		return false
@@ -201,6 +224,57 @@ func apply_inspection_tool(tool: StringName, target: Area3D) -> bool:
 		decode.tween_interval(0.3)
 	decode.tween_callback(force_release)
 	return true
+
+
+## Plays the attachment's release animation (or instant hide for loose keys) before completing release.
+func _play_attachment_release() -> void:
+	if _released or _releasing:
+		return
+	if _rattle_tween != null:
+		_rattle_tween.kill()
+		if attachment_model != null:
+			attachment_model.rotation = _model_rest_rot
+	if attachment == Attachment.KEY:
+		if unlock_audio != null:
+			unlock_audio.play()
+			_unlock_audio_played = true
+		if attachment_model != null:
+			_releasing = true
+			_update_targets()
+			var lift: Tween = create_tween().set_parallel(true)
+			lift.tween_property(attachment_model, "position:y", attachment_model.position.y + 0.045, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			lift.tween_property(attachment_model, "scale", Vector3.ONE * 0.15, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			lift.finished.connect(func() -> void:
+				attachment_model.hide()
+				_finish_release()
+			)
+		else:
+			force_release()
+		return
+	if release_animation != null and release_animation.has_animation(&"Release"):
+		_releasing = true
+		_update_targets()
+		if unlock_audio != null:
+			unlock_audio.play()
+			_unlock_audio_played = true
+		release_animation.play(&"Release")
+		return
+	force_release()
+
+
+func _play_locked_rattle() -> void:
+	if attachment_model == null:
+		return
+	if _rattle_tween != null:
+		_rattle_tween.kill()
+		attachment_model.rotation = _model_rest_rot
+	if dial_audio != null:
+		dial_audio.play()
+	_rattle_tween = create_tween()
+	_rattle_tween.tween_property(attachment_model, "rotation:z", _model_rest_rot.z + 0.11, 0.04)
+	_rattle_tween.tween_property(attachment_model, "rotation:z", _model_rest_rot.z - 0.10, 0.05)
+	_rattle_tween.tween_property(attachment_model, "rotation:z", _model_rest_rot.z + 0.05, 0.04)
+	_rattle_tween.tween_property(attachment_model, "rotation:z", _model_rest_rot.z, 0.04)
 
 
 ## Releases the material mechanism and synchronizes the visible hardware.
@@ -320,6 +394,8 @@ func reset_lock() -> void:
 
 func _on_release_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"Release" and _releasing:
+		if attachment != Attachment.STANDARD and attachment_model != null:
+			attachment_model.hide()
 		_finish_release()
 
 
@@ -329,8 +405,9 @@ func _finish_release() -> void:
 	_released = true
 	if slide_audio != null:
 		slide_audio.stop_slide()
-	if unlock_audio != null:
+	if unlock_audio != null and not _unlock_audio_played:
 		unlock_audio.play()
+	_unlock_audio_played = false
 	_update_targets()
 	released.emit()
 

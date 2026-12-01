@@ -274,13 +274,26 @@ def _hangar_frame(root, m):
         tube("KneeBrace", [(x, 0, 3.41), (x - side * .948, 0, 4.256)],
              .069, m["steel_dark"], root, sides=4)
     box("RidgePlate", (0, 0, 5.050), (.391, .245, .224), m["steel_dark"], root)
-    for x in (-2.0, 2.0):
-        box("Luminaire", (x, 0, 4.420), (.757, .215, .090), m["dark"], root)
-        box("Diffuser", (x, 0, 4.371), (.666, .145, .019), m["lamp"], root, .004)
-        roof_z = 5.0726 - math.tan(pitch) * abs(x)
-        for offset in (-.26, .26):
-            tube("LampRod", [(x + offset, 0, 4.465), (x + offset, 0, roof_z + .02)],
-                 .010, m["steel_dark"], root, sides=6)
+
+
+def _ceiling_bay_lamp(root, m):
+    """Wide twin-tube industrial high-bay luminaire suspended cleanly below the central duct."""
+    pitch = math.atan2(.92, 3.88)
+    # Main reflector hood & end caps (1.76m wide x 0.34m deep, mounted at y=4.02 in hangar)
+    box("ReflectorHood", (0, 0, .035), (1.76, .34, .075), m["steel_dark"], root, .008)
+    box("BallastSpine", (0, 0, .085), (1.42, .12, .035), m["dark"], root, .005)
+    # Twin emissive diffuser tubes
+    for y_off in (-.075, .075):
+        box("DiffuserTube", (0, y_off, -.012), (1.64, .095, .024), m["lamp"], root, .005)
+    # Center baffle & end ribs
+    box("CenterBaffle", (0, 0, -.006), (1.64, .025, .028), m["dark"], root, .002)
+    for x in (-.82, 0.0, .82):
+        box("GuardRib", (x, 0, -.016), (.024, .31, .022), m["steel_dark"], root, .003)
+    # Suspension rods at x = +-0.55 (clearing the 0.62m central duct) up to roof slope
+    rod_top = 5.0726 - math.tan(pitch) * .55 - 4.02 + .02
+    for x in (-.55, .55):
+        tube("HangerRod", [(x, 0, .072), (x, 0, rod_top)], .010, m["steel_dark"], root, sides=6)
+        box("RoofClamp", (x, 0, rod_top), (.06, .06, .03), m["dark"], root, .003)
 
 
 def _hangar_gable(root, m):
@@ -829,7 +842,7 @@ BUILDERS = {
     "terminal_pc": _terminal_pc,
     "ceiling_duct": _ceiling_duct, "wall_conduit": _wall_conduit,
     "electrical_panel": _electrical_panel, "fire_extinguisher": _fire_extinguisher,
-    "wall_clock": _wall_clock, "pendant_lamp": _pendant_lamp,
+    "wall_clock": _wall_clock, "pendant_lamp": _pendant_lamp, "ceiling_bay_lamp": _ceiling_bay_lamp,
     "shelving_rack": _shelving_rack, "cardboard_box": _cardboard_box,
     "cardboard_box_open": _cardboard_box_open, "wooden_pallet": _wooden_pallet,
     "steel_drum": _steel_drum, "traffic_cone": _traffic_cone,

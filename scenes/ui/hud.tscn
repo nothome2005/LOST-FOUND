@@ -355,229 +355,6 @@ theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
 theme_override_font_sizes/font_size = 13
 text = "E  ·  Take"
 
-[node name="ToolHotbar" type="PanelContainer" parent="Layout/Rows" unique_id=1745201901]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-theme_override_styles/panel = SubResource("ToolBarPanelStyle")
-
-[node name="ToolSlots" type="HBoxContainer" parent="Layout/Rows/ToolHotbar" unique_id=1745201903]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 6
-alignment = 1
-
-[node name="SlotUvLight" type="Button" parent="Layout/Rows/ToolHotbar/ToolSlots" unique_id=1745201904]
-visible = false
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
-theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
-theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
-metadata/tool_id = &"uv_light"
-
-[node name="IconPad" type="MarginContainer" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotUvLight" unique_id=1745201911]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 11
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 7
-
-[node name="Icon" type="TextureRect" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotUvLight/IconPad" unique_id=1745201912]
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("25_icon_uv")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="SlotNumPad" type="MarginContainer" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotUvLight" unique_id=1745201913]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 2
-
-[node name="SlotNum" type="Label" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotUvLight/SlotNumPad" unique_id=1745201914]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.68, 0.74, 0.72, 0.85)
-theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 11
-text = "1"
-
-[node name="SlotSealCutters" type="Button" parent="Layout/Rows/ToolHotbar/ToolSlots" unique_id=1745201905]
-visible = false
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
-theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
-theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
-metadata/tool_id = &"seal_cutters"
-
-[node name="IconPad" type="MarginContainer" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotSealCutters" unique_id=1745201921]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 11
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 7
-
-[node name="Icon" type="TextureRect" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotSealCutters/IconPad" unique_id=1745201922]
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("26_icon_cutters")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="SlotNumPad" type="MarginContainer" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotSealCutters" unique_id=1745201923]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 2
-
-[node name="SlotNum" type="Label" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotSealCutters/SlotNumPad" unique_id=1745201924]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.68, 0.74, 0.72, 0.85)
-theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 11
-text = "2"
-
-[node name="SlotMasterKey" type="Button" parent="Layout/Rows/ToolHotbar/ToolSlots" unique_id=1745201906]
-visible = false
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
-theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
-theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
-metadata/tool_id = &"master_key"
-
-[node name="IconPad" type="MarginContainer" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotMasterKey" unique_id=1745201931]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 11
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 7
-
-[node name="Icon" type="TextureRect" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotMasterKey/IconPad" unique_id=1745201932]
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("27_icon_key")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="SlotNumPad" type="MarginContainer" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotMasterKey" unique_id=1745201933]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 2
-
-[node name="SlotNum" type="Label" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotMasterKey/SlotNumPad" unique_id=1745201934]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.68, 0.74, 0.72, 0.85)
-theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 11
-text = "3"
-
-[node name="SlotDecoder" type="Button" parent="Layout/Rows/ToolHotbar/ToolSlots" unique_id=1745201907]
-visible = false
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
-theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
-theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
-metadata/tool_id = &"decoder"
-
-[node name="IconPad" type="MarginContainer" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotDecoder" unique_id=1745201941]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 11
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 7
-
-[node name="Icon" type="TextureRect" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotDecoder/IconPad" unique_id=1745201942]
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("28_icon_decoder")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="SlotNumPad" type="MarginContainer" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotDecoder" unique_id=1745201943]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 2
-
-[node name="SlotNum" type="Label" parent="Layout/Rows/ToolHotbar/ToolSlots/SlotDecoder/SlotNumPad" unique_id=1745201944]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.68, 0.74, 0.72, 0.85)
-theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 11
-text = "4"
-
 [node name="Footer" type="HBoxContainer" parent="Layout/Rows" unique_id=127903476]
 layout_mode = 2
 mouse_filter = 2
@@ -606,6 +383,246 @@ theme_override_colors/font_color = Color(0.81, 0.85, 0.81, 1)
 theme_override_font_sizes/font_size = 13
 text = "WASD  Move    SHIFT  Run    E  Take / Place    LMB  Lock    ESC  Pause"
 horizontal_alignment = 2
+
+[node name="ToolHotbar" type="PanelContainer" parent="." unique_id=1745201901]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -84.0
+offset_right = 130.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("ToolBarPanelStyle")
+
+[node name="ToolSlots" type="HBoxContainer" parent="ToolHotbar" unique_id=1745201903]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="SlotUvLight" type="Button" parent="ToolHotbar/ToolSlots" unique_id=1745201904]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
+theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
+theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
+theme_override_styles/disabled = SubResource("ToolSlotNormalStyle")
+metadata/tool_id = &"uv_light"
+
+[node name="IconPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotUvLight" unique_id=1745201911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 7
+
+[node name="Icon" type="TextureRect" parent="ToolHotbar/ToolSlots/SlotUvLight/IconPad" unique_id=1745201912]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("25_icon_uv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotNumPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotUvLight" unique_id=1745201913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="SlotNum" type="Label" parent="ToolHotbar/ToolSlots/SlotUvLight/SlotNumPad" unique_id=1745201914]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.68, 0.74, 0.72, 0.85)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 11
+text = "1"
+
+[node name="SlotSealCutters" type="Button" parent="ToolHotbar/ToolSlots" unique_id=1745201905]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
+theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
+theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
+theme_override_styles/disabled = SubResource("ToolSlotNormalStyle")
+metadata/tool_id = &"seal_cutters"
+
+[node name="IconPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotSealCutters" unique_id=1745201921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 7
+
+[node name="Icon" type="TextureRect" parent="ToolHotbar/ToolSlots/SlotSealCutters/IconPad" unique_id=1745201922]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("26_icon_cutters")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotNumPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotSealCutters" unique_id=1745201923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="SlotNum" type="Label" parent="ToolHotbar/ToolSlots/SlotSealCutters/SlotNumPad" unique_id=1745201924]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.68, 0.74, 0.72, 0.85)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 11
+text = "2"
+
+[node name="SlotMasterKey" type="Button" parent="ToolHotbar/ToolSlots" unique_id=1745201906]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
+theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
+theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
+theme_override_styles/disabled = SubResource("ToolSlotNormalStyle")
+metadata/tool_id = &"master_key"
+
+[node name="IconPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotMasterKey" unique_id=1745201931]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 7
+
+[node name="Icon" type="TextureRect" parent="ToolHotbar/ToolSlots/SlotMasterKey/IconPad" unique_id=1745201932]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("27_icon_key")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotNumPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotMasterKey" unique_id=1745201933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="SlotNum" type="Label" parent="ToolHotbar/ToolSlots/SlotMasterKey/SlotNumPad" unique_id=1745201934]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.68, 0.74, 0.72, 0.85)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 11
+text = "3"
+
+[node name="SlotDecoder" type="Button" parent="ToolHotbar/ToolSlots" unique_id=1745201907]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
+theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
+theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
+theme_override_styles/disabled = SubResource("ToolSlotNormalStyle")
+metadata/tool_id = &"decoder"
+
+[node name="IconPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotDecoder" unique_id=1745201941]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 7
+
+[node name="Icon" type="TextureRect" parent="ToolHotbar/ToolSlots/SlotDecoder/IconPad" unique_id=1745201942]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("28_icon_decoder")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotNumPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotDecoder" unique_id=1745201943]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="SlotNum" type="Label" parent="ToolHotbar/ToolSlots/SlotDecoder/SlotNumPad" unique_id=1745201944]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.68, 0.74, 0.72, 0.85)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 11
+text = "4"
 
 [node name="FocusTag" type="PanelContainer" parent="." unique_id=2137038807]
 unique_name_in_owner = true

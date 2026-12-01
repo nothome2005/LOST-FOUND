@@ -39,7 +39,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.005)
 
 [node name="InspectionPuzzle" parent="." unique_id=1857890176 instance=ExtResource("inspection_puzzle")]
 clue_position = Vector3(0.062, 0.287, 0.256)
-hardware_position = Vector3(0.18, 0.26, 0.27)
+hardware_position = Vector3(-0.188, 0.194, -0.334)
+hardware_rotation_degrees = Vector3(14, 22, 0)
+key_position = Vector3(0.172, 0.288, -0.19)
+key_rotation_degrees = Vector3(0, 6, 0)
 clue_scale = 0.55
 clue_jitter = Vector2(0.045, 0.004)
 

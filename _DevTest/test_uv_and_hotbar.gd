@@ -39,22 +39,33 @@ func _run() -> void:
 	var hotbar: PanelContainer = hud.get_node("%ToolHotbar") as PanelContainer
 	var slots: HBoxContainer = hud.get_node("%ToolSlots") as HBoxContainer
 
-	if hotbar.visible:
-		_fail("ToolHotbar should be hidden when no tools are owned.", game)
+	if not hotbar.visible:
+		_fail("ToolHotbar should always be visible even when no tools are owned.", game)
 		return
+	for slot_name: String in ["SlotUvLight", "SlotSealCutters", "SlotMasterKey", "SlotDecoder"]:
+		var slot_btn: Button = slots.get_node(slot_name) as Button
+		if not slot_btn.visible or not slot_btn.disabled or (slot_btn.get_node("IconPad/Icon") as TextureRect).visible:
+			_fail("Empty slot %s should be visible, disabled, and have its icon hidden." % slot_name, game)
+			return
 
 	directives.purchase_equipment(&"uv_light")
 	directives.purchase_equipment(&"seal_cutters")
 	await process_frame
 
 	if not hotbar.visible:
-		_fail("ToolHotbar should become visible after purchasing tools.", game)
+		_fail("ToolHotbar should remain visible after purchasing tools.", game)
 		return
-	if not (slots.get_node("SlotUvLight") as Button).visible or not (slots.get_node("SlotSealCutters") as Button).visible:
-		_fail("Purchased tool slots should be visible in ToolHotbar.", game)
+	var uv_btn: Button = slots.get_node("SlotUvLight") as Button
+	var cutters_btn: Button = slots.get_node("SlotSealCutters") as Button
+	var key_btn: Button = slots.get_node("SlotMasterKey") as Button
+	if not uv_btn.visible or uv_btn.disabled or not (uv_btn.get_node("IconPad/Icon") as TextureRect).visible:
+		_fail("Purchased uv_light slot should be enabled with visible icon.", game)
 		return
-	if (slots.get_node("SlotMasterKey") as Button).visible:
-		_fail("Unowned tool slot should remain hidden.", game)
+	if not cutters_btn.visible or cutters_btn.disabled or not (cutters_btn.get_node("IconPad/Icon") as TextureRect).visible:
+		_fail("Purchased seal_cutters slot should be enabled with visible icon.", game)
+		return
+	if not key_btn.visible or not key_btn.disabled or (key_btn.get_node("IconPad/Icon") as TextureRect).visible:
+		_fail("Unowned tool slot should remain visible, disabled, and without icon.", game)
 		return
 
 	if _read_uv_energy(tools) > 0.001:
