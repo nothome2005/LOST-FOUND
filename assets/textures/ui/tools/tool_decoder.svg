@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke="#14191C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sensor prongs at top -->
+    <path d="M23 15 L23 7 M32 15 L32 5 M41 15 L41 7" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <!-- Device body -->
+    <rect x="16" y="15" width="32" height="42" rx="5" fill="#E6E1D3"/>
+    <!-- Screen cutout -->
+    <rect x="21" y="20" width="22" height="14" rx="2" fill="#14191C"/>
+    <!-- Digital signal bars inside screen -->
+    <path d="M25 30 L25 26 M30 30 L30 23 M35 30 L35 25 M40 30 L40 22" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+    <!-- Keypad dots -->
+    <circle cx="24" cy="41" r="2" fill="#14191C" stroke="none"/>
+    <circle cx="32" cy="41" r="2" fill="#14191C" stroke="none"/>
+    <circle cx="40" cy="41" r="2" fill="#14191C" stroke="none"/>
+    <circle cx="24" cy="49" r="2" fill="#14191C" stroke="none"/>
+    <circle cx="32" cy="49" r="2" fill="#14191C" stroke="none"/>
+    <circle cx="40" cy="49" r="2" fill="#14191C" stroke="none"/>
+  </g>
+</svg>

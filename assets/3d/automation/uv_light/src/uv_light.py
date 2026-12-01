@@ -1,9 +1,13 @@
-"""Generate uv light in Blender."""
+"""Generate the UV inspection lamp model in Blender."""
+
 from pathlib import Path
 import sys
 
-DESTINATION = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(DESTINATION.parent / "_source"))
-from equipment_models import export
+source = Path(__file__).resolve()
+sys.path.insert(0, str(source.parents[3] / "_shared" / "src"))
+sys.dont_write_bytecode = True
 
-export("uv_light", DESTINATION)
+from inspection_tools import build_tool
+from modeling import build_asset
+
+build_asset(source, lambda root: build_tool(root, "uv_light"))

@@ -17,6 +17,10 @@ signal entry_available
 @onready var _exit: Marker3D = %Exit
 @onready var _output: Marker3D = %Output
 @onready var _belt_animation: AnimationPlayer = %BeltAnimation
+@onready var _entry_manual: Node3D = %EntryManual
+@onready var _rail_solid: Node3D = %RailSolid
+@onready var _diverter_bay: Node3D = %DiverterBay
+@onready var _tray_bridge: Node3D = %TrayBridge
 
 class Position:
 	var luggage: Suitcase
@@ -59,10 +63,17 @@ func set_installed(value: bool) -> void:
 
 
 func _refresh_drive(id: StringName = &"fast_motor") -> void:
-	if id == &"conveyor" or id == &"fast_motor":
-		set_installed(_economy.is_equipment_active(&"conveyor"))
+	if id in [&"conveyor", &"fast_motor", &"flipper", &"vacuum"]:
+		var has_conveyor: bool = _economy.is_equipment_active(&"conveyor")
+		set_installed(has_conveyor)
 		_powered = _economy.is_equipment_active(&"fast_motor")
 		_belt_animation.speed_scale = upgraded_multiplier if _powered else 1.0
+		var has_flipper: bool = has_conveyor and _economy.is_equipment_active(&"flipper")
+		var has_vacuum: bool = has_conveyor and _economy.is_equipment_active(&"vacuum")
+		_entry_manual.visible = not has_vacuum
+		_rail_solid.visible = not has_flipper
+		_diverter_bay.visible = has_flipper
+		_tray_bridge.visible = has_conveyor and not has_flipper
 
 
 ## The physical feed surface accepts the existing interact-to-place action.

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ckeiwk3x73th1" path="res://assets/3d/automation/tape_deck/tape_deck.glb" id="2"]
 
 [sub_resource type="BoxShape3D" id="BodyShape"]
-size = Vector3(0.54, 0.19, 0.31)
+size = Vector3(0.36, 0.14, 0.22)
 
 [node name="TapeDeck" type="StaticBody3D" unique_id=1342747564 groups=["door", "door_leaf"]]
 visible = false

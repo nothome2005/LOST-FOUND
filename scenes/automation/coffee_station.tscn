@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="3"]
 
 [sub_resource type="BoxShape3D" id="BodyShape"]
-size = Vector3(0.39, 0.48, 0.38)
+size = Vector3(0.42, 1.2, 0.42)
 
 [node name="CoffeeMaker" type="StaticBody3D" unique_id=242331712 groups=["door", "door_leaf"]]
 visible = false
@@ -28,5 +28,5 @@ max_distance = 14.0
 bus = &"SFX"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=455134928]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BodyShape")

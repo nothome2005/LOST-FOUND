@@ -48,6 +48,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			_inspection_tools.cycle_tool()
 			get_viewport().set_input_as_handled()
 			return
+		for slot_idx: int in range(4):
+			if event.is_action_pressed(StringName("equip_tool_%d" % (slot_idx + 1))):
+				if _inspection_tools.select_slot(slot_idx):
+					get_viewport().set_input_as_handled()
+					return
 		if event.is_action_pressed(&"toggle_uv_lamp") and _inspection_tools.toggle_uv():
 			get_viewport().set_input_as_handled()
 			return

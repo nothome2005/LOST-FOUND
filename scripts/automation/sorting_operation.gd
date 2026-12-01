@@ -29,7 +29,7 @@ signal source_bag_collected(bag: RigidBody3D)
 @onready var _turtle_drop: Marker3D = %TurtleDrop
 @onready var _bench_transfer: Marker3D = %BenchTransfer
 @onready var _review_queue: ManualReviewQueue = %ManualReviewQueue
-@onready var _press_cradle: StaticBody3D = %AutomaticPressCradle
+@onready var _chute: AutomationStation = %Chute
 
 var _archive: ArchiveLiftSystem
 var _turtle_collecting_aircraft: bool
@@ -56,24 +56,29 @@ func _on_equipment_purchased(_id: StringName) -> void:
 func _refresh_equipment() -> void:
 	var has_conveyor: bool = _economy.is_equipment_active(&"conveyor")
 	_line.set_installed(has_conveyor)
+	var has_flipper: bool = has_conveyor and _economy.is_equipment_active(&"flipper")
+	var show_intake_tray: bool = has_conveyor and not has_flipper
 	var intake_tray: StaticBody3D = get_tree().get_first_node_in_group(&"intake_tray") as StaticBody3D
 	if is_instance_valid(intake_tray):
-		intake_tray.visible = has_conveyor
-		intake_tray.collision_layer = 1 if has_conveyor else 0
+		intake_tray.visible = show_intake_tray
+		intake_tray.collision_layer = 1 if show_intake_tray else 0
 	var has_carrier: bool = _economy.is_equipment_active(&"turtle")
 	_turtle.set_installed(has_carrier)
 	_charge_dock.visible = has_carrier
 	var has_vacuum: bool = has_conveyor and _economy.is_equipment_active(&"vacuum")
 	_vacuum_outlet.visible = has_vacuum
-	if not _scanner.installed:
+	if not _economy.is_equipment_active(&"scanner") or not has_conveyor:
 		_green.visible = false
 		_red.visible = false
-	var inline: bool = _uses_automatic_press()
+	var inline: bool = has_flipper and _economy.is_equipment_active(&"opener") and _economy.is_equipment_active(&"confiscator")
 	_bench.set_inline_layout(inline)
-	_press_cradle.visible = inline
-	_press_cradle.collision_layer = 1 if inline else 0
+	var has_chute: bool = _economy.is_equipment_active(&"chute")
+	var press_bridge: Node3D = _chute.get_node_or_null("%PressBridge") as Node3D
+	if press_bridge != null:
+		press_bridge.visible = has_chute and inline
 	if is_instance_valid(_archive):
-		_archive.set_automatic_intake(_flipper.installed or _economy.is_equipment_active(&"chute"))
+		var has_workshop_branch: bool = has_chute or inline
+		_archive.set_automatic_intake(has_flipper or has_chute, has_flipper, has_workshop_branch, inline)
 	if has_vacuum and not is_equal_approx(_arrival_timer.wait_time, powered_shipment_interval):
 		_arrival_timer.wait_time = powered_shipment_interval
 		if not _arrival_timer.is_stopped():

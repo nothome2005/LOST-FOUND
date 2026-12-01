@@ -50,7 +50,7 @@ _data = {
 }
 
 [sub_resource type="BoxShape3D" id="BodyShape"]
-size = Vector3(0.3, 0.33, 0.29)
+size = Vector3(0.42, 1.2, 0.42)
 
 [node name="Confiscator" type="StaticBody3D" unique_id=833760602]
 visible = false
@@ -73,5 +73,5 @@ max_distance = 14.0
 bus = &"SFX"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=460154640]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BodyShape")

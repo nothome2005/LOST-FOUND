@@ -2,12 +2,17 @@ extends CanvasLayer
 
 signal resume_requested
 signal quit_requested
+signal tool_slot_pressed(tool_id: StringName)
 
 @export_group("Inspection Cursor")
 ## Native cursor images keyed by the workbench interaction state.
 @export var inspection_cursors: Dictionary[StringName, Texture2D]
 ## Pixel where the glove makes contact or the neutral ring is centered.
 @export var inspection_cursor_hotspot: Vector2 = Vector2(16, 16)
+@export_group("Tool Hotbar")
+@export var tool_slot_normal_style: StyleBox
+@export var tool_slot_active_style: StyleBox
+@export var tool_slot_uv_on_style: StyleBox
 
 @onready var context_panel: PanelContainer = %ContextPanel
 @onready var item_badge_label: Label = %ItemBadge
@@ -31,9 +36,14 @@ signal quit_requested
 @onready var hud_toast_label: Label = get_node_or_null("%HudToastLabel") as Label
 @onready var _hud_layout: Control = get_node_or_null("%Layout") as Control
 @onready var _crosshair_center: Control = get_node_or_null("%CrosshairCenter") as Control
+@onready var _tool_hotbar: PanelContainer = get_node_or_null("%ToolHotbar") as PanelContainer
+@onready var _tool_slots: HBoxContainer = get_node_or_null("%ToolSlots") as HBoxContainer
 
 var _toast_tween: Tween
 var _terminal_open: bool = false
+var _equipped_tool: StringName = &""
+var _uv_active: bool = false
+var _carrying_item: bool = false
 
 ## Tracks whether this HUD has installed a native cursor.
 var _inspection_cursor_active: bool = false
@@ -56,7 +66,16 @@ func _ready() -> void:
 		var d_mgr = get_node("/root/Directives")
 		d_mgr.balance_changed.connect(_on_directives_balance_changed)
 		d_mgr.notification_posted.connect(_on_directives_notification)
+		d_mgr.equipment_availability_changed.connect(_refresh_tool_hotbar)
+		d_mgr.equipment_purchased.connect(_on_equipment_purchased_for_hotbar)
 		_on_directives_balance_changed(d_mgr.balance)
+	if _tool_slots != null:
+		for child: Node in _tool_slots.get_children():
+			var btn: Button = child as Button
+			if btn != null:
+				var id: StringName = btn.get_meta(&"tool_id", &"")
+				btn.pressed.connect(func() -> void: _on_tool_slot_clicked(id))
+	_refresh_tool_hotbar()
 
 func _on_directives_balance_changed(new_balance: int) -> void:
 	if hud_balance_label != null:
@@ -283,6 +302,67 @@ func _tween_button_scale(button: Button, target_scale: Vector2) -> void:
 ## Hides the walking reticle while the player uses the pointer at the workbench.
 func show_inspection(active: bool) -> void:
 	crosshair.visible = not active
+
+
+## Updates the bottom tool hotbar when equipped tool, UV state, or carry state changes.
+func show_tools_state(equipped_id: StringName, uv_active: bool, carrying: bool) -> void:
+	_equipped_tool = equipped_id
+	_uv_active = uv_active
+	_carrying_item = carrying
+	_refresh_tool_hotbar()
+
+
+func _on_equipment_purchased_for_hotbar(_id: StringName) -> void:
+	_refresh_tool_hotbar()
+
+
+func _on_tool_slot_clicked(tool_id: StringName) -> void:
+	if tool_id == &"":
+		return
+	tool_slot_pressed.emit(tool_id)
+	var tools: Node = get_tree().get_first_node_in_group(&"inspection_uv_lamp")
+	if tools != null and not tool_slot_pressed.is_connected(Callable(tools, &"select_tool")):
+		tools.call(&"select_tool", tool_id)
+
+
+func _refresh_tool_hotbar() -> void:
+	if _tool_hotbar == null or _tool_slots == null:
+		return
+	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+	if d_mgr == null:
+		_tool_hotbar.visible = false
+		return
+	var any_owned: bool = false
+	for child: Node in _tool_slots.get_children():
+		var btn: Button = child as Button
+		if btn == null:
+			continue
+		var id: StringName = btn.get_meta(&"tool_id", &"")
+		var active: bool = d_mgr.is_equipment_active(id)
+		btn.visible = active
+		if not active:
+			continue
+		any_owned = true
+		var is_selected: bool = (_equipped_tool == id)
+		var is_uv_lit: bool = (id == &"uv_light" and is_selected and _uv_active and not _carrying_item)
+		btn.text = ""
+		btn.set_meta(&"selected", is_selected)
+		btn.set_meta(&"uv_lit", is_uv_lit)
+		var style: StyleBox = tool_slot_uv_on_style if is_uv_lit else (tool_slot_active_style if is_selected else tool_slot_normal_style)
+		if style != null:
+			btn.add_theme_stylebox_override(&"normal", style)
+			if is_selected:
+				btn.add_theme_stylebox_override(&"hover", style)
+			else:
+				btn.remove_theme_stylebox_override(&"hover")
+		var icon_rect: TextureRect = btn.get_node_or_null("IconPad/Icon") as TextureRect
+		if icon_rect != null:
+			icon_rect.modulate = Color(0.88, 0.76, 1.0) if is_uv_lit else (Color(0.99, 0.85, 0.46) if is_selected else Color(0.84, 0.89, 0.86, 0.92))
+		var num_label: Label = btn.get_node_or_null("SlotNumPad/SlotNum") as Label
+		if num_label != null:
+			num_label.add_theme_color_override(&"font_color", Color(0.86, 0.74, 1.0) if is_uv_lit else (Color(0.99, 0.85, 0.46) if is_selected else Color(0.68, 0.74, 0.72, 0.85)))
+	_tool_hotbar.visible = any_owned
+	_tool_hotbar.modulate.a = 0.48 if _carrying_item else 1.0
 
 ## Applies the cursor selected by the workbench ray, or restores the system arrow.
 func show_inspection_cursor(cursor: StringName) -> void:

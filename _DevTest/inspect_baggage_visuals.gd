@@ -54,8 +54,13 @@ func _run() -> void:
 			ink.visible = true
 			ink.set_instance_shader_parameter(&"uv_exposure", 1.0)
 			ink.set_instance_shader_parameter(&"code_digits", Vector3(4, 7, 9))
+			RenderingServer.global_shader_parameter_set(&"uv_beam_pos", ink.global_position + Vector3(0.0, 0.6, 0.0))
+			RenderingServer.global_shader_parameter_set(&"uv_beam_dir", Vector3.DOWN)
+			RenderingServer.global_shader_parameter_set(&"uv_beam_params", Vector4(2.8, 0.9, 0.5, 1.0))
+			RenderingServer.global_shader_parameter_set(&"uv_beam_energy", 1.0)
 			await _frames(3)
 			await _save_shot(OUT_DIR + "wb_leather_trunk_uv_ink.png")
+			RenderingServer.global_shader_parameter_set(&"uv_beam_energy", 0.0)
 			ink.visible = false
 			for extra_seed: int in [1, 3, 101]:
 				bag.shipment_seed = extra_seed

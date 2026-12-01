@@ -237,12 +237,12 @@ def _build_terminal_pc(root):
     for r_idx, ry in enumerate((-0.024, -0.004, 0.016, 0.036, 0.056)):
         _keycap_strip(f"Numpad_{r_idx}", (-0.152, ry, 0.015), 0.072, 0.016, 0.010, 4, ceramic if r_idx < 4 else bakelite, kb)
 
-    # 5. Retro 3-Button Mouse (Right side of DeskMat, X < 0)
+    # 5. Retro 3-Button Mouse (Right side of DeskMat, X < 0; buttons face -Y toward cable)
     mouse = empty("Mouse", (-0.26, 0.165, desk_top_z + 0.014), root)
     box("MouseShell", (0.0, 0.0, 0.0), (0.064, 0.106, 0.024), ceramic, mouse, bevel=0.009)
-    box("MouseBackHump", (0.0, -0.016, 0.005), (0.060, 0.062, 0.018), ceramic, mouse, bevel=0.008)
+    box("MouseBackHump", (0.0, 0.016, 0.005), (0.060, 0.062, 0.018), ceramic, mouse, bevel=0.008)
     for bx in (0.018, 0.0, -0.018):
-        box("MouseButton", (bx, 0.028, 0.012), (0.015, 0.034, 0.005), bakelite if bx == 0.0 else ceramic, mouse, bevel=0.0015)
+        box("MouseButton", (bx, -0.028, 0.012), (0.015, 0.034, 0.005), bakelite if bx == 0.0 else ceramic, mouse, bevel=0.0015)
 
     # 6. Cables routing cleanly into grommet and down to PC tower
     tube("KeyboardCable", [(0.04, 0.072, desk_top_z + 0.010), (0.02, -0.04, desk_top_z + 0.006), (-0.04, -0.22, desk_top_z + 0.006), (-0.06, -0.265, desk_top_z - 0.01)], 0.0045, rubber, root, sides=6)

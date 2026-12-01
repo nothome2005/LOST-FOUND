@@ -45,8 +45,29 @@ func _run() -> void:
 	var hud: CanvasLayer = world.get_node("HUD")
 	var dm: DirectiveEconomy = root.get_node("Directives") as DirectiveEconomy
 
+	# 0. Verify TerminalPC is locked and screen is powered off before AN-225 arrival
+	_check(not dm.equipment_available, "equipment_available must start false")
+	_check(not pc.monitor_glow.visible, "MonitorGlow must be off while TerminalPC is unusable")
+	_check(is_zero_approx(float(pc.screen_material.get_shader_parameter(&"power_on"))), "CRT power_on must be 0.0 while TerminalPC is unusable")
+	_check(pc.get_door_prompt() == pc.prompt_offline, "Prompt must indicate TerminalPC is offline before arrival")
+	pc.interact()
+	await _wait_frames(2)
+	_check(not pc.ui.visible, "TerminalPCUI must not open while TerminalPC is unusable")
+
+	hud.visible = false
+	camera.fov = 52.0
+	player.position = pc.global_position + Vector3(-1.45, 0.0, 0.45)
+	await _wait_frames(2)
+	camera.look_at(pc.global_position + Vector3(0.08, 0.86, 0.0))
+	await _wait_frames(4)
+	await _capture("verify_terminal_3d_offline")
+
 	# Populate a realistic mid-shift state before taking 3D & UI shots
 	dm.set_equipment_available(true)
+	await _wait_frames(2)
+	_check(pc.monitor_glow.visible, "MonitorGlow must turn on once equipment_available is true")
+	_check(is_equal_approx(float(pc.screen_material.get_shader_parameter(&"power_on")), 1.0), "CRT power_on must be 1.0 once usable")
+	_check(pc.get_door_prompt() == pc.prompt_action, "Prompt must allow logging in once usable")
 	dm.balance = 1450
 	dm.emit_signal("balance_changed", dm.balance)
 	dm.confiscate_item(&"wristwatch", "Wristwatch")

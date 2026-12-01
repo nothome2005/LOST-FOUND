@@ -1,0 +1,214 @@
+extends SceneTree
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var game_scene: PackedScene = load("res://scenes/world/main.tscn") as PackedScene
+	var game: Node3D = game_scene.instantiate() as Node3D
+	root.add_child(game)
+	current_scene = game
+	await physics_frame
+	game.get_node("LandingSequence").emit_signal("sequence_finished")
+	var directives: Node = root.get_node("Directives")
+	var line: Node = get_first_node_in_group(&"sorting_conveyor")
+	var bench: Node = get_first_node_in_group(&"workbench")
+	var lift: ArchiveLiftSystem = get_first_node_in_group(&"archive_lift") as ArchiveLiftSystem
+	var receiver: Node3D = lift.get_node_or_null("AutomaticReceiver") as Node3D
+	var crane: Node3D = lift.get_node("CraneModel") as Node3D
+	directives.set("balance", 25000)
+
+	# 0A. Standalone conveyor + manual bench opener modular state & Workbench InspectionView clearance
+	for id: StringName in [&"conveyor", &"opener"]:
+		if not directives.call("purchase_equipment", id):
+			_fail("Could not install %s." % id)
+			return
+	if not line.get_node("%EntryManual").visible or not line.get_node("%RailSolid").visible or not line.get_node("%TrayBridge").visible or line.get_node("%DiverterBay").visible:
+		_fail("Standalone conveyor modular parts mismatch.")
+		return
+	var intake_tray: Node3D = game.get_node("Hangar").find_child("IntakeTray", true, false) as Node3D
+	if intake_tray == null or not intake_tray.visible:
+		_fail("IntakeTray must be visible when conveyor is installed without flipper.")
+		return
+	var bench_opener: Node3D = game.get_node("SortingOperation/Opener") as Node3D
+	if not bench_opener.get_node("Model").visible or not bench_opener.get_node("%ManualPedal").visible or bench_opener.get_node("%InlineModel").visible:
+		_fail("Manual bench opener modular parts mismatch.")
+		return
+	# Verify clean bag placed on bench does not collide with manual opener and can be inspected
+	var bench_bag: Suitcase = _make_bag(&"travel_mug")
+	if not bench.call("place_item", bench_bag):
+		_fail("Workbench refused suitcase when manual opener is installed.")
+		return
+	var inspect_view: Node3D = bench.get_node("InspectionView") as Node3D
+	var space: PhysicsDirectSpaceState3D = game.get_world_3d().direct_space_state
+	var ray_q := PhysicsRayQueryParameters3D.create(inspect_view.global_position, bench_bag.global_position + Vector3.UP * 0.08)
+	ray_q.exclude = [bench_bag.get_rid()]
+	ray_q.collision_mask = 1
+	var ray_hit: Dictionary = space.intersect_ray(ray_q)
+	if not ray_hit.is_empty():
+		_fail("InspectionView ray to suitcase obstructed by collider: %s" % ray_hit.get("collider"))
+		return
+	bench.call("take_item", bench_bag)
+	bench_bag.queue_free()
+	await physics_frame
+	print("OK 0A: standalone conveyor & manual opener + InspectionView clear")
+
+	# 0B. Purchase remaining upgrades and verify connected modular state
+	for id: StringName in [
+		&"fast_motor", &"scanner", &"flipper",
+		&"confiscator", &"chute",
+		&"turtle", &"turtle_capacity_2", &"turtle_capacity_3",
+		&"turtle_speed_2", &"turtle_speed_3", &"vacuum",
+		&"tape_player", &"cassette_set", &"coffee_maker", &"desk_fan",
+	]:
+		if not directives.call("purchase_equipment", id):
+			_fail("Could not install %s." % id)
+			return
+	if line.get_node("%EntryManual").visible or line.get_node("%RailSolid").visible or line.get_node("%TrayBridge").visible or not line.get_node("%DiverterBay").visible:
+		_fail("Connected conveyor modular parts mismatch.")
+		return
+	if intake_tray.visible:
+		_fail("IntakeTray must hide when flipper connects conveyor to diverter bay.")
+		return
+	if bench_opener.get_node("Model").visible or bench_opener.get_node("%ManualPedal").visible or not bench_opener.get_node("%InlineModel").visible:
+		_fail("Inline press opener modular parts mismatch.")
+		return
+	if not game.get_node("SortingOperation/Chute/%PressBridge").visible:
+		_fail("Chute PressBridge must be visible in connected inline press setup.")
+		return
+	if not receiver.get_node("%MainBranch").visible or not receiver.get_node("%WorkshopPress").visible or receiver.get_node("%WorkshopFull").visible or receiver.get_node("%CapMain").visible or receiver.get_node("%CapWorkshop").visible:
+		_fail("ArchiveReceiver modular branches mismatch for combined conveyor + inline press setup.")
+		return
+	# Verify solid player-height physics collision across conveyor, inline press, chute, and curved ArchiveReceiver tracks
+	var space_p: PhysicsDirectSpaceState3D = game.get_world_3d().direct_space_state
+	for probe_pos: Vector3 in [
+		Vector3(-1.63, 0.50, 0.0),    # SortingConveyor
+		Vector3(1.55, 0.50, -1.24),   # InlineOpener
+		Vector3(2.65, 0.50, -1.24),   # Chute
+		Vector3(-1.87, 0.50, -2.98),  # MainBranch curve
+		Vector3(0.68, 0.50, -1.28),   # Workshop outfeed straight
+		Vector3(-0.19, 0.50, -2.24),  # Workshop northbound elbow
+		Vector3(-1.055, 0.50, -3.12), # Workshop merge approach
+	]:
+		var pq := PhysicsPointQueryParameters3D.new()
+		pq.position = probe_pos
+		pq.collision_mask = 1
+		if space_p.intersect_point(pq).is_empty():
+			_fail("Missing player-height collision on equipment at world %s!" % probe_pos)
+			return
+	print("OK 0B: connected modular variants + solid collisions verified")
+
+	if not receiver.visible or crane.visible:
+		_fail("Archive receiver did not replace manual crane.")
+		return
+
+	var stored: Array[int] = []
+	receiver.connect(&"case_stored", func(luggage: Suitcase) -> void:
+		var local_pose: Vector3 = receiver.to_local(luggage.global_position)
+		if receiver.is_ancestor_of(luggage) and local_pose.y < 0.0 and local_pose.z > 0.0 and not luggage.opening.is_lid_open():
+			stored.append(luggage.get_instance_id()))
+
+	# 1. Clean bag through conveyor -> MainBranch -> archive
+	var clean: Suitcase = _make_bag(&"travel_mug")
+	var clean_id: int = clean.get_instance_id()
+	var starting_balance: int = directives.get("balance")
+	if not line.call("place_item", clean):
+		_fail("Sorting line refused clean bag.")
+		return
+	var entered_receiver: bool = false
+	for frame: int in range(220):
+		await physics_frame
+		if not is_instance_valid(clean):
+			break
+		if receiver.is_ancestor_of(clean) and receiver.to_local(clean.global_position).z > -0.65:
+			entered_receiver = true
+	if not entered_receiver or stored.count(clean_id) != 1 or is_instance_valid(clean) or directives.get("balance") != starting_balance + 24:
+		_fail("Clean bag failed MainBranch delivery: entered=%s count=%d valid=%s bal=%d" % [
+			entered_receiver, stored.count(clean_id), is_instance_valid(clean), directives.get("balance")
+		])
+		return
+	print("OK 1: clean bag conveyor -> MainBranch -> archive")
+
+	# 2. Wanted bag through conveyor -> flipper -> inline opener -> confiscator -> chute -> WorkshopPress -> archive
+	var wanted: Suitcase = _make_bag(&"wristwatch")
+	var wanted_id: int = wanted.get_instance_id()
+	if not line.call("place_item", wanted):
+		_fail("Sorting line refused wanted bag.")
+		return
+	await create_timer(5.5).timeout
+	var log_entries: Array = directives.get("confiscation_log")
+	if is_instance_valid(wanted) or stored.count(wanted_id) != 1 or log_entries.is_empty() or log_entries.back().get("item_id") != &"wristwatch":
+		_fail("Inline press/arm/chute/WorkshopPress failed for wanted bag: valid=%s stored=%d log=%s" % [
+			is_instance_valid(wanted), stored.count(wanted_id), log_entries
+		])
+		return
+	print("OK 2: wanted bag conveyor -> flipper -> inline press -> confiscator -> chute -> WorkshopPress -> archive")
+
+	# 3. Anomaly -> ManualReviewQueue -> player retrieve -> manual bench & chute rejection -> empty chute -> WorkshopPress
+	var anomaly: Suitcase = _make_bag(&"sealed_dispatch")
+	if not line.call("place_item", anomaly):
+		_fail("Sorting line refused anomaly.")
+		return
+	await create_timer(3.5).timeout
+	var queue: ManualReviewQueue = game.get_node("SortingOperation/ManualReviewQueue") as ManualReviewQueue
+	if is_instance_valid(anomaly) or queue.pending_count() != 1 or is_instance_valid(bench.get("item")):
+		_fail("Anomaly did not move to review queue: valid=%s pending=%d" % [is_instance_valid(anomaly), queue.pending_count()])
+		return
+	var player: CharacterBody3D = game.get_node("%Player") as CharacterBody3D
+	var camera: Camera3D = player.get_node("%Camera3D") as Camera3D
+	var interaction: RayCast3D = player.get_node("%Interaction") as RayCast3D
+	camera.look_at_from_position(Vector3(1.35, 1.47, -2.56), queue.global_position + Vector3.UP * 0.56)
+	interaction.call("interact")
+	anomaly = bench.get("item") as Suitcase
+	if not is_instance_valid(anomaly) or queue.pending_count() != 0:
+		_fail("Player interaction did not retrieve anomaly from ReviewQueue HitBox.")
+		return
+	print("OK 3: anomaly -> ReviewQueue -> retrieve to workbench")
+
+	# Clear bench by queuing empty bag on chute directly
+	var empty: Suitcase = _make_bag(&"")
+	var empty_id: int = empty.get_instance_id()
+	var chute: Node = game.get_node("SortingOperation/Chute")
+	if not chute.call("place_item", empty):
+		_fail("Chute refused empty bag.")
+		return
+	await create_timer(3.2).timeout
+	if is_instance_valid(empty) or stored.count(empty_id) != 1:
+		_fail("Chute did not deliver empty bag to archive: valid=%s stored=%d" % [is_instance_valid(empty), stored.count(empty_id)])
+		return
+	print("OK 4: chute -> WorkshopPress -> archive")
+
+	# 4. Physical drop onto chute sensor
+	var pushed: Suitcase = _make_bag(&"")
+	var pushed_id: int = pushed.get_instance_id()
+	pushed.global_position = (chute as Node3D).global_position + Vector3.UP * 1.15
+	pushed.freeze = false
+	await create_timer(3.4).timeout
+	if is_instance_valid(pushed) or stored.count(pushed_id) != 1:
+		_fail("Dropped empty bag did not trigger chute sensor -> archive: valid=%s stored=%d" % [is_instance_valid(pushed), stored.count(pushed_id)])
+		return
+	print("OK 5: dropped bag -> chute sensor -> archive")
+
+	print("ALL ROUTES PASSED!")
+	game.queue_free()
+	await process_frame
+	quit()
+
+
+func _make_bag(item_id: StringName) -> Suitcase:
+	var source: PackedScene = load("res://scenes/items/spinner_suitcase.tscn") as PackedScene
+	var bag: Suitcase = source.instantiate() as Suitcase
+	var manifest: BaggageContentsData = BaggageContentsData.new()
+	manifest.is_generated = true
+	if not item_id.is_empty():
+		manifest.add_or_update_record(item_id, Transform3D(Basis.IDENTITY, Vector3(0, 0.12, 0)))
+	bag.contents_data = manifest
+	bag.position = Vector3(-1.6, 0.10, 1.30)
+	current_scene.add_child(bag)
+	return bag
+
+
+func _fail(message: String) -> void:
+	printerr(message)
+	quit(1)
