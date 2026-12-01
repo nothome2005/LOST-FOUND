@@ -329,23 +329,32 @@ func _refresh_tool_hotbar() -> void:
 	if _tool_hotbar == null or _tool_slots == null:
 		return
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
-	if d_mgr == null:
-		_tool_hotbar.visible = false
-		return
-	var any_owned: bool = false
+	_tool_hotbar.visible = true
+	_tool_hotbar.modulate.a = 0.48 if _carrying_item else 1.0
 	for child: Node in _tool_slots.get_children():
 		var btn: Button = child as Button
 		if btn == null:
 			continue
 		var id: StringName = btn.get_meta(&"tool_id", &"")
-		var active: bool = d_mgr.is_equipment_active(id)
-		btn.visible = active
+		var active: bool = d_mgr != null and d_mgr.is_equipment_active(id)
+		btn.visible = true
+		btn.disabled = not active
+		btn.text = ""
+		var icon_rect: TextureRect = btn.get_node_or_null("IconPad/Icon") as TextureRect
+		var num_label: Label = btn.get_node_or_null("SlotNumPad/SlotNum") as Label
 		if not active:
+			btn.set_meta(&"selected", false)
+			btn.set_meta(&"uv_lit", false)
+			if tool_slot_normal_style != null:
+				btn.add_theme_stylebox_override(&"normal", tool_slot_normal_style)
+			btn.remove_theme_stylebox_override(&"hover")
+			if icon_rect != null:
+				icon_rect.visible = false
+			if num_label != null:
+				num_label.add_theme_color_override(&"font_color", Color(0.68, 0.74, 0.72, 0.45))
 			continue
-		any_owned = true
 		var is_selected: bool = (_equipped_tool == id)
 		var is_uv_lit: bool = (id == &"uv_light" and is_selected and _uv_active and not _carrying_item)
-		btn.text = ""
 		btn.set_meta(&"selected", is_selected)
 		btn.set_meta(&"uv_lit", is_uv_lit)
 		var style: StyleBox = tool_slot_uv_on_style if is_uv_lit else (tool_slot_active_style if is_selected else tool_slot_normal_style)
@@ -355,14 +364,11 @@ func _refresh_tool_hotbar() -> void:
 				btn.add_theme_stylebox_override(&"hover", style)
 			else:
 				btn.remove_theme_stylebox_override(&"hover")
-		var icon_rect: TextureRect = btn.get_node_or_null("IconPad/Icon") as TextureRect
 		if icon_rect != null:
+			icon_rect.visible = true
 			icon_rect.modulate = Color(0.88, 0.76, 1.0) if is_uv_lit else (Color(0.99, 0.85, 0.46) if is_selected else Color(0.84, 0.89, 0.86, 0.92))
-		var num_label: Label = btn.get_node_or_null("SlotNumPad/SlotNum") as Label
 		if num_label != null:
 			num_label.add_theme_color_override(&"font_color", Color(0.86, 0.74, 1.0) if is_uv_lit else (Color(0.99, 0.85, 0.46) if is_selected else Color(0.68, 0.74, 0.72, 0.85)))
-	_tool_hotbar.visible = any_owned
-	_tool_hotbar.modulate.a = 0.48 if _carrying_item else 1.0
 
 ## Applies the cursor selected by the workbench ray, or restores the system arrow.
 func show_inspection_cursor(cursor: StringName) -> void:

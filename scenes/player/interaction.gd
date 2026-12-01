@@ -173,6 +173,11 @@ func aim_inspection_pointer(pointer: Vector2, camera: Camera3D) -> void:
 	_update_context()
 
 
+## Re-evaluates the HUD prompt and cursor immediately after tool changes.
+func refresh_context() -> void:
+	_update_context()
+
+
 func operate_baggage() -> void:
 	if held_item != null or is_dragging():
 		return
@@ -181,8 +186,9 @@ func operate_baggage() -> void:
 		lock_ray.force_raycast_update()
 	_update_context()
 	var area: Area3D = _aimed_baggage_area()
-	var lock: BaggageLock = area.owner as BaggageLock if area != null else null
+	var lock: BaggageLock = _resolve_lock(area)
 	if lock != null and _inspection_tools != null and lock.apply_inspection_tool(_inspection_tools.equipped, area):
+		_inspection_tools.play_tool_action(_inspection_tools.equipped)
 		_update_context()
 		return
 	var aimed_find: FindItem = _aimed_find_item()
@@ -357,6 +363,32 @@ func _find_compartment_at(point: Vector3) -> BaggageCompartment:
 	return null
 
 
+func _resolve_lock(area: Area3D) -> BaggageLock:
+	if area == null:
+		return null
+	if area.owner is BaggageLock:
+		return area.owner as BaggageLock
+	var node: Node = area.get_parent()
+	while node != null and not node.is_in_group("luggage"):
+		if node is BaggageLock:
+			return node as BaggageLock
+		node = node.get_parent()
+	return null
+
+
+func _resolve_opening(area: Area3D) -> BaggageOpening:
+	if area == null:
+		return null
+	if area.owner is BaggageOpening:
+		return area.owner as BaggageOpening
+	var node: Node = area.get_parent()
+	while node != null and not node.is_in_group("luggage"):
+		if node is BaggageOpening:
+			return node as BaggageOpening
+		node = node.get_parent()
+	return null
+
+
 func _aimed_baggage_area() -> Area3D:
 	if lock_ray == null:
 		return null
@@ -366,8 +398,8 @@ func _aimed_baggage_area() -> Area3D:
 	var inspecting_item: RigidBody3D = inspector_component.get_inspection_item() if inspector_component != null else null
 	if is_instance_valid(inspecting_item) and not inspecting_item.is_ancestor_of(area):
 		return null
-	var lock: BaggageLock = area.owner as BaggageLock
-	var opening: BaggageOpening = area.owner as BaggageOpening
+	var lock: BaggageLock = _resolve_lock(area)
+	var opening: BaggageOpening = _resolve_opening(area)
 	if not ((lock != null and lock.can_operate(area)) or (opening != null and opening.can_grab_lid(area))):
 		return null
 	if is_colliding() and (_target == null or not _target.is_ancestor_of(area)):
@@ -537,8 +569,8 @@ func _update_context() -> void:
 		cursor = &"lid_held"
 	else:
 		var area: Area3D = _aimed_baggage_area()
-		var lock: BaggageLock = area.owner as BaggageLock if area != null else null
-		var opening: BaggageOpening = area.owner as BaggageOpening if area != null else null
+		var lock: BaggageLock = _resolve_lock(area)
+		var opening: BaggageOpening = _resolve_opening(area)
 		if inspecting and lock != null:
 			item_name = lock.display_name
 			action = lock.get_prompt(area)

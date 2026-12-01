@@ -73,8 +73,8 @@ func aim_pointer(pointer: Vector2, camera: Camera3D, body_ray: RayCast3D, lock_r
 
 func operate(area: Area3D, lock_col_pt: Vector3, find_item: FindItem) -> void:
 	if area != null:
-		var lock: BaggageLock = area.owner as BaggageLock
-		var opening: BaggageOpening = area.owner as BaggageOpening
+		var lock: BaggageLock = _resolve_lock(area)
+		var opening: BaggageOpening = _resolve_opening(area)
 		if lock != null:
 			if lock.begin_drag(area):
 				_grabbed_lock = lock
@@ -90,6 +90,28 @@ func operate(area: Area3D, lock_col_pt: Vector3, find_item: FindItem) -> void:
 		_grabbed_find_item = find_item
 		_find_drag_origin = find_item.global_transform
 		find_item.play_pickup()
+
+
+func _resolve_lock(area: Area3D) -> BaggageLock:
+	if area.owner is BaggageLock:
+		return area.owner as BaggageLock
+	var node: Node = area.get_parent()
+	while node != null and not node.is_in_group("luggage"):
+		if node is BaggageLock:
+			return node as BaggageLock
+		node = node.get_parent()
+	return null
+
+
+func _resolve_opening(area: Area3D) -> BaggageOpening:
+	if area.owner is BaggageOpening:
+		return area.owner as BaggageOpening
+	var node: Node = area.get_parent()
+	while node != null and not node.is_in_group("luggage"):
+		if node is BaggageOpening:
+			return node as BaggageOpening
+		node = node.get_parent()
+	return null
 
 
 func drag_baggage(motion: Vector2, camera: Camera3D) -> void:

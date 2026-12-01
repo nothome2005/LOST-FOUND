@@ -79,9 +79,35 @@ func set_at_workbench(value: bool, allow_player: bool = true) -> void:
 
 ## Adds a shipment-specific mechanism to the lid's existing interlock.
 func register_attachment(lock: BaggageLock) -> void:
+	if lock == null:
+		return
+	if lock.attachment == BaggageLock.Attachment.PADLOCK or lock.attachment == BaggageLock.Attachment.SEAL:
+		_attach_blocker_to_hardware(lock)
 	locks.append(lock)
-	lock.released.connect(_on_lock_released)
+	if not lock.released.is_connected(_on_lock_released):
+		lock.released.connect(_on_lock_released)
 	_update_targets()
+
+
+func _attach_blocker_to_hardware(blocker: BaggageLock) -> void:
+	var standard: Array[BaggageLock] = []
+	for lock: BaggageLock in locks:
+		if lock != null and lock.attachment == BaggageLock.Attachment.STANDARD:
+			standard.append(lock)
+	if standard.is_empty():
+		return
+	if standard.size() == 1 or not is_inside_tree() or not blocker.is_inside_tree():
+		for lock: BaggageLock in standard:
+			lock.add_blocker(blocker)
+		return
+	var best: BaggageLock = standard[0]
+	var best_dist: float = best.global_position.distance_squared_to(blocker.global_position)
+	for i: int in range(1, standard.size()):
+		var dist: float = standard[i].global_position.distance_squared_to(blocker.global_position)
+		if dist < best_dist:
+			best_dist = dist
+			best = standard[i]
+	best.add_blocker(blocker)
 
 
 ## Checks whether the press can run without interfering with manual inspection.
@@ -239,6 +265,7 @@ func end_lid_drag() -> void:
 
 
 func _on_lock_released() -> void:
+	_update_targets()
 	if not _at_workbench or _automation_running or _popping_lid or _unlocked:
 		return
 	for lock: BaggageLock in locks:

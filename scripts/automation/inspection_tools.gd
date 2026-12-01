@@ -17,6 +17,11 @@ var _uv_energy: float = 0.0
 var _carrying: bool = false
 var _base_beam_energy: float = 2.5
 var _grip_rest_basis: Basis = Basis.IDENTITY
+var _grip_rest_pos: Vector3 = Vector3(0.21, -0.15, -0.42)
+var _base_fov: float = 78.0
+var _action_offset: Vector3 = Vector3.ZERO
+var _action_roll: float = 0.0
+var _action_tween: Tween
 var _has_aim_target: bool = false
 var _aim_world_point: Vector3 = Vector3.ZERO
 
@@ -26,6 +31,10 @@ func _ready() -> void:
 		_base_beam_energy = _beam.light_energy
 	if _grip != null:
 		_grip_rest_basis = _grip.basis
+		_grip_rest_pos = _grip.position
+	var cam: Camera3D = get_parent() as Camera3D
+	if cam != null:
+		_base_fov = cam.fov
 	_economy.equipment_availability_changed.connect(_on_equipment_availability_changed)
 	_economy.equipment_purchased.connect(_on_equipment_purchased)
 	_sync_shader_globals()
@@ -39,13 +48,46 @@ func _process(delta: float) -> void:
 	if _beam != null:
 		_beam.light_energy = _base_beam_energy * _uv_energy
 	if _grip != null:
+		var fov_scale: float = 1.0
+		var cam: Camera3D = get_parent() as Camera3D
+		if cam != null and _base_fov > 1.0:
+			fov_scale = clampf(tan(deg_to_rad(cam.fov * 0.5)) / tan(deg_to_rad(_base_fov * 0.5)), 0.35, 1.0)
+		var target_pos: Vector3 = Vector3(_grip_rest_pos.x * fov_scale, _grip_rest_pos.y * fov_scale, _grip_rest_pos.z) + _action_offset
+		_grip.position = _grip.position.lerp(target_pos, 1.0 - exp(-18.0 * delta))
 		var target_basis: Basis = _grip_rest_basis
 		if _has_aim_target and _grip.global_position.distance_squared_to(_aim_world_point) > 0.0025:
 			var look_xform: Transform3D = _grip.global_transform.looking_at(_aim_world_point, Vector3.UP)
 			var parent_basis: Basis = (_grip.get_parent() as Node3D).global_basis if _grip.get_parent() is Node3D else Basis.IDENTITY
 			target_basis = (parent_basis.inverse() * look_xform.basis).orthonormalized()
+		if not is_zero_approx(_action_roll):
+			target_basis = target_basis * Basis(Vector3.FORWARD, _action_roll)
 		_grip.basis = _grip.basis.slerp(target_basis, 1.0 - exp(-18.0 * delta)).orthonormalized()
 	_sync_shader_globals()
+
+
+## Plays a snappy lunge/twist feedback motion when a hand tool operates on a lock or seal.
+func play_tool_action(tool_id: StringName) -> void:
+	if _grip == null or tool_id == &"":
+		return
+	if _action_tween != null:
+		_action_tween.kill()
+	_action_offset = Vector3.ZERO
+	_action_roll = 0.0
+	_action_tween = create_tween()
+	match tool_id:
+		&"seal_cutters":
+			_action_tween.tween_property(self, "_action_offset", Vector3(-0.04, 0.02, -0.09), 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			_action_tween.parallel().tween_property(self, "_action_roll", -0.35, 0.07)
+			_action_tween.tween_property(self, "_action_offset", Vector3.ZERO, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+			_action_tween.parallel().tween_property(self, "_action_roll", 0.0, 0.14)
+		&"master_key":
+			_action_tween.tween_property(self, "_action_offset", Vector3(-0.03, 0.015, -0.08), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			_action_tween.tween_property(self, "_action_roll", 1.35, 0.12).set_trans(Tween.TRANS_SINE)
+			_action_tween.tween_property(self, "_action_offset", Vector3.ZERO, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+			_action_tween.parallel().tween_property(self, "_action_roll", 0.0, 0.14)
+		_:
+			_action_tween.tween_property(self, "_action_offset", Vector3(0.0, 0.0, -0.04), 0.08)
+			_action_tween.tween_property(self, "_action_offset", Vector3.ZERO, 0.14)
 
 
 func _on_equipment_availability_changed() -> void:

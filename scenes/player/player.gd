@@ -35,6 +35,16 @@ var _coffee_multiplier: float = 1.0
 var _terminal_open: bool = false
 
 
+func _ready() -> void:
+	if _inspection_tools != null and not _inspection_tools.tools_state_changed.is_connected(_on_tools_state_changed):
+		_inspection_tools.tools_state_changed.connect(_on_tools_state_changed)
+
+
+func _on_tools_state_changed(_equipped_id: StringName, _uv_active: bool, _carrying: bool) -> void:
+	if is_inspecting() and interaction != null:
+		interaction.refresh_context()
+
+
 ## Locks world movement and input while using the workstation terminal UI.
 func set_terminal_open(active: bool) -> void:
 	_terminal_open = active
