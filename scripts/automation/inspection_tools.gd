@@ -5,7 +5,7 @@ extends Node3D
 
 signal tools_state_changed(equipped_id: StringName, uv_active: bool, carrying: bool)
 
-const TOOL_ORDER: Array[StringName] = [&"uv_light", &"seal_cutters", &"master_key", &"decoder"]
+const TOOL_ORDER: Array[StringName] = [&"uv_light", &"seal_cutters", &"lockpick", &"decoder"]
 
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _grip: Node3D = %ToolGrip
@@ -80,11 +80,12 @@ func play_tool_action(tool_id: StringName) -> void:
 			_action_tween.parallel().tween_property(self, "_action_roll", -0.35, 0.07)
 			_action_tween.tween_property(self, "_action_offset", Vector3.ZERO, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 			_action_tween.parallel().tween_property(self, "_action_roll", 0.0, 0.14)
-		&"master_key":
-			_action_tween.tween_property(self, "_action_offset", Vector3(-0.03, 0.015, -0.08), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			_action_tween.tween_property(self, "_action_roll", 1.35, 0.12).set_trans(Tween.TRANS_SINE)
-			_action_tween.tween_property(self, "_action_offset", Vector3.ZERO, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-			_action_tween.parallel().tween_property(self, "_action_roll", 0.0, 0.14)
+		&"lockpick":
+			_action_tween.tween_property(self, "_action_offset", Vector3(-0.025, 0.012, -0.075), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			_action_tween.tween_property(self, "_action_roll", 0.55, 0.07).set_trans(Tween.TRANS_SINE)
+			_action_tween.tween_property(self, "_action_roll", -0.35, 0.07).set_trans(Tween.TRANS_SINE)
+			_action_tween.tween_property(self, "_action_offset", Vector3.ZERO, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+			_action_tween.parallel().tween_property(self, "_action_roll", 0.0, 0.12)
 		_:
 			_action_tween.tween_property(self, "_action_offset", Vector3(0.0, 0.0, -0.04), 0.08)
 			_action_tween.tween_property(self, "_action_offset", Vector3.ZERO, 0.14)

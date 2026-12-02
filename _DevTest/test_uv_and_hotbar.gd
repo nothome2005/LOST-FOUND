@@ -42,7 +42,7 @@ func _run() -> void:
 	if not hotbar.visible:
 		_fail("ToolHotbar should always be visible even when no tools are owned.", game)
 		return
-	for slot_name: String in ["SlotUvLight", "SlotSealCutters", "SlotMasterKey", "SlotDecoder"]:
+	for slot_name: String in ["SlotUvLight", "SlotSealCutters", "SlotLockpick", "SlotDecoder"]:
 		var slot_btn: Button = slots.get_node(slot_name) as Button
 		if not slot_btn.visible or not slot_btn.disabled or (slot_btn.get_node("IconPad/Icon") as TextureRect).visible:
 			_fail("Empty slot %s should be visible, disabled, and have its icon hidden." % slot_name, game)
@@ -57,7 +57,7 @@ func _run() -> void:
 		return
 	var uv_btn: Button = slots.get_node("SlotUvLight") as Button
 	var cutters_btn: Button = slots.get_node("SlotSealCutters") as Button
-	var key_btn: Button = slots.get_node("SlotMasterKey") as Button
+	var key_btn: Button = slots.get_node("SlotLockpick") as Button
 	if not uv_btn.visible or uv_btn.disabled or not (uv_btn.get_node("IconPad/Icon") as TextureRect).visible:
 		_fail("Purchased uv_light slot should be enabled with visible icon.", game)
 		return

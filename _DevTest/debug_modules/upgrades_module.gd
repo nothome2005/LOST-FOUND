@@ -30,7 +30,7 @@ const ALL_UPGRADES: Array[StringName] = [
 	# Inspection Tools
 	&"uv_light",
 	&"seal_cutters",
-	&"master_key",
+	&"lockpick",
 	&"decoder",
 	# Workbench
 	&"opener",
@@ -58,7 +58,7 @@ const UPGRADE_NAMES: Dictionary = {
 	&"fast_motor": "High-Speed Motor",
 	&"uv_light": "UV Inspection Lamp",
 	&"seal_cutters": "Seal Cutters",
-	&"master_key": "Customs Master Key",
+	&"lockpick": "Lockpick",
 	&"decoder": "Dial Decoder",
 	&"opener": "Bench Opener (Pedal)",
 	&"laser_cutter": "Laser Cutter Attachment",
@@ -96,7 +96,7 @@ const UPGRADE_NAMES: Dictionary = {
 @export_group("Inspection Tools")
 @export var uv_light: bool = true
 @export var seal_cutters: bool = true
-@export var master_key: bool = true
+@export var lockpick: bool = true
 @export var decoder: bool = true
 
 @export_group("Workbench")
@@ -200,7 +200,7 @@ func get_configured_upgrades() -> Dictionary:
 				result[id] = false
 			result[&"uv_light"] = true
 			result[&"seal_cutters"] = true
-			result[&"master_key"] = true
+			result[&"lockpick"] = true
 			result[&"decoder"] = true
 		Preset.WORKBENCH:
 			for id: StringName in ALL_UPGRADES:
@@ -230,7 +230,7 @@ func get_configured_upgrades() -> Dictionary:
 			result[&"fast_motor"] = fast_motor
 			result[&"uv_light"] = uv_light
 			result[&"seal_cutters"] = seal_cutters
-			result[&"master_key"] = master_key
+			result[&"lockpick"] = lockpick
 			result[&"decoder"] = decoder
 			result[&"opener"] = opener
 			result[&"laser_cutter"] = laser_cutter
@@ -376,7 +376,7 @@ func _sync_property_from_id(id: StringName, value: bool) -> void:
 		&"fast_motor": fast_motor = value
 		&"uv_light": uv_light = value
 		&"seal_cutters": seal_cutters = value
-		&"master_key": master_key = value
+		&"lockpick": lockpick = value
 		&"decoder": decoder = value
 		&"opener": opener = value
 		&"laser_cutter": laser_cutter = value

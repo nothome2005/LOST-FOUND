@@ -103,6 +103,21 @@ def _master_key(root, m):
         box("KeyTooth", (.0048 + depth * .5, y, 0), (depth, .0048, .0034), m["steel"], root, .0006)
 
 
+def _lockpick(root, m):
+    # Precision lockpick + tension wrench held together, pointing along +Y
+    box("PickHandle", (-.005, -.024, 0), (.011, .052, .0055), m["graphite"], root, .0015)
+    box("PickCollar", (-.005, .004, 0), (.012, .006, .0065), m["brass"], root, .001)
+    for y in (-.036, -.026, -.016):
+        box("HandleRivet", (-.005, y, 0), (.0035, .0035, .0068), m["steel"], root, .0006)
+    box("PickShaft", (-.005, .032, 0), (.0032, .054, .0022), m["steel"], root, .0004)
+    panel("PickHook", [(-.0066, .057), (-.0034, .057), (.0025, .064), (.0005, .067), (-.0066, .062)], -.0011, .0022, m["steel"], root)
+
+    # Companion L-shaped tension wrench
+    box("WrenchGrip", (.009, -.018, .003), (.0055, .048, .0026), m["steel_dark"], root, .0005)
+    box("WrenchBlade", (.009, .022, .003), (.0036, .036, .0020), m["steel"], root, .0004)
+    panel("WrenchTip", [(.0072, .039), (.0108, .039), (.0108, .045), (.020, .045), (.020, .0485), (.0072, .0485)], .0020, .0020, m["steel"], root)
+
+
 def _dial_decoder(root, m):
     # Compact handheld electronic dial decoder pointing along +Y, readout facing +Z
     box("MainChassis", (0, -.004, 0), (.064, .114, .022), m["graphite"], root, .005)
@@ -144,6 +159,7 @@ TOOLS = {
     "uv_light": _uv_light,
     "seal_cutters": _seal_cutters,
     "master_key": _master_key,
+    "lockpick": _lockpick,
     "dial_decoder": _dial_decoder,
 }
 

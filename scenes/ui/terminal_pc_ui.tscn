@@ -581,10 +581,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 product_id = &"seal_cutters"
 
-[node name="MasterKey" parent="MonitorBezel/BezelVBox/ScreenWell/ScreenRoot/MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Inspection Tools/Cards" unique_id=1173282141 instance=ExtResource("4_card")]
+[node name="Lockpick" parent="MonitorBezel/BezelVBox/ScreenWell/ScreenRoot/MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Inspection Tools/Cards" unique_id=1173282141 instance=ExtResource("4_card")]
 layout_mode = 2
 size_flags_horizontal = 3
-product_id = &"master_key"
+product_id = &"lockpick"
 
 [node name="Decoder" parent="MonitorBezel/BezelVBox/ScreenWell/ScreenRoot/MainPanel/VBox/ContentMargin/TabContainer/Equipment Shop/Catalog/Inspection Tools/Cards" unique_id=1761332826 instance=ExtResource("4_card")]
 layout_mode = 2

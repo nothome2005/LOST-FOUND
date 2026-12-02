@@ -11,10 +11,6 @@ const CARRIER_CODES: Array[String] = ["PS", "LO", "LH", "KL", "AF", "OS", "SK", 
 @export var hardware_position: Vector3 = Vector3(0.14, 0.20, 0.26)
 ## Orientation of attached padlock / security seal in bag-local space.
 @export var hardware_rotation_degrees: Vector3 = Vector3.ZERO
-## Explicit safe surface position for the found key on this bag; falls back near clue_position if zero.
-@export var key_position: Vector3 = Vector3.ZERO
-## Orientation of the found key lying on the bag surface.
-@export var key_rotation_degrees: Vector3 = Vector3(0.0, 18.0, 0.0)
 ## Uniform planar scale factor for fitting inscriptions cleanly inside narrow case panels.
 @export_range(0.4, 1.4, 0.05) var clue_scale: float = 1.0
 ## Safe random planar jitter (X, Z) around clue_position in metres.
@@ -25,7 +21,6 @@ const CARRIER_CODES: Array[String] = ["PS", "LO", "LH", "KL", "AF", "OS", "SK", 
 @onready var _clue: Label3D = %Clue
 @onready var _ink: MeshInstance3D = %Ink
 @onready var _padlock: BaggageLock = %Padlock
-@onready var _key: BaggageLock = %Key
 @onready var _seal: BaggageLock = %Seal
 
 var special_find: StringName
@@ -84,13 +79,6 @@ func configure(opening: BaggageOpening, seed_value: int) -> void:
 	_padlock.rotation_degrees = hardware_rotation_degrees
 	_seal.position = hardware_position
 	_seal.rotation_degrees = hardware_rotation_degrees
-	if key_position != Vector3.ZERO:
-		_key.position = key_position + Vector3(rng.randf_range(-0.008, 0.008), 0.0, rng.randf_range(-0.008, 0.008))
-		_key.rotation_degrees = key_rotation_degrees + Vector3(0.0, rng.randf_range(-12.0, 12.0), 0.0)
-	else:
-		var opp_sign: float = -1.0 if placed_pos.x >= 0.0 else 1.0
-		_key.position = Vector3(opp_sign * rng.randf_range(0.04, 0.11), clue_position.y + 0.002, clampf(clue_position.z - 0.11, -0.07, 0.07))
-		_key.rotation_degrees = key_rotation_degrees
 	var dial_found: bool = false
 	for lock: BaggageLock in opening.locks:
 		if lock.dials.is_empty():
@@ -102,13 +90,7 @@ func configure(opening: BaggageOpening, seed_value: int) -> void:
 	var attachment_roll: int = rng.randi_range(0, 5)
 	if attachment_roll == 0:
 		_padlock.show()
-		_key.show()
-		if not _key.released.is_connected(_padlock.accept_found_key):
-			_key.released.connect(_padlock.accept_found_key)
-		if not _padlock.released.is_connected(_key.force_release):
-			_padlock.released.connect(_key.force_release)
 		opening.register_attachment(_padlock)
-		opening.register_attachment(_key)
 	elif attachment_roll == 1:
 		_seal.show()
 		opening.register_attachment(_seal)

@@ -25,8 +25,9 @@
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="24_mono_bold"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/tools/tool_uv_light.svg" id="25_icon_uv"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/tools/tool_seal_cutters.svg" id="26_icon_cutters"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tools/tool_master_key.svg" id="27_icon_key"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tools/tool_lockpick.svg" id="27_icon_lockpick"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/tools/tool_decoder.svg" id="28_icon_decoder"]
+[ext_resource type="PackedScene" path="res://scenes/ui/lockpick_skill_check.tscn" id="29_skill_check"]
 
 [sub_resource type="StyleBoxFlat" id="DossierPanelStyle"]
 content_margin_left = 16.0
@@ -516,7 +517,7 @@ theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 11
 text = "2"
 
-[node name="SlotMasterKey" type="Button" parent="ToolHotbar/ToolSlots" unique_id=1745201906]
+[node name="SlotLockpick" type="Button" parent="ToolHotbar/ToolSlots" unique_id=1745201906]
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 focus_mode = 0
@@ -525,9 +526,9 @@ theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
 theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
 theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
 theme_override_styles/disabled = SubResource("ToolSlotNormalStyle")
-metadata/tool_id = &"master_key"
+metadata/tool_id = &"lockpick"
 
-[node name="IconPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotMasterKey" unique_id=1745201931]
+[node name="IconPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotLockpick" unique_id=1745201931]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -540,15 +541,15 @@ theme_override_constants/margin_top = 11
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 7
 
-[node name="Icon" type="TextureRect" parent="ToolHotbar/ToolSlots/SlotMasterKey/IconPad" unique_id=1745201932]
+[node name="Icon" type="TextureRect" parent="ToolHotbar/ToolSlots/SlotLockpick/IconPad" unique_id=1745201932]
 visible = false
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("27_icon_key")
+texture = ExtResource("27_icon_lockpick")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SlotNumPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotMasterKey" unique_id=1745201933]
+[node name="SlotNumPad" type="MarginContainer" parent="ToolHotbar/ToolSlots/SlotLockpick" unique_id=1745201933]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -561,7 +562,7 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 2
 
-[node name="SlotNum" type="Label" parent="ToolHotbar/ToolSlots/SlotMasterKey/SlotNumPad" unique_id=1745201934]
+[node name="SlotNum" type="Label" parent="ToolHotbar/ToolSlots/SlotLockpick/SlotNumPad" unique_id=1745201934]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -666,6 +667,9 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "·"
+
+[node name="LockpickSkillCheck" parent="." instance=ExtResource("29_skill_check")]
+unique_name_in_owner = true
 
 [node name="PauseOverlay" type="ColorRect" parent="." unique_id=1785509152]
 unique_name_in_owner = true

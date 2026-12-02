@@ -69,7 +69,7 @@ func _run() -> void:
 			break
 	_check(padlock_seed > 0 and seal_seed > 0, "Found test seeds for padlock (%d) and seal (%d)" % [padlock_seed, seal_seed])
 
-	# 1. Test Found Key + Padlock on duck_bag without owning master_key
+	# 1. Test Padlock without owning lockpick on duck_bag
 	var bag1: Suitcase = (load("res://scenes/items/duck_bag.tscn") as PackedScene).instantiate() as Suitcase
 	bag1.shipment_seed = padlock_seed
 	world.add_child(bag1)
@@ -80,7 +80,6 @@ func _run() -> void:
 	_check(player.call("is_inspecting"), "Entered workbench inspection on duck_bag")
 
 	var pad1: BaggageLock = bag1.puzzle.get_node("%Padlock") as BaggageLock
-	var key1: BaggageLock = bag1.puzzle.get_node("%Key") as BaggageLock
 	var zip1: BaggageLock = bag1.opening.locks[0]
 	_check(zip1.is_blocked(), "ZipperPull is blocked while Padlock is locked")
 	_check(not zip1.can_operate(zip1.targets[0]), "Blocked ZipperPull cannot be operated")
@@ -91,23 +90,7 @@ func _run() -> void:
 	_click(player, pad1_pt, true)
 	_click(player, pad1_pt, false)
 	await _frames(4)
-	_check(not pad1.is_released(), "Clicking Padlock without key or Master Key keeps it locked")
-
-	var key1_pt: Vector2 = camera.unproject_position(key1.targets[0].global_position)
-	_move_pointer(player, key1_pt)
-	_check(_cursor == &"latch" and _prompt_name == "Baggage Key", "Hovering found Baggage Key detects it (got cursor=%s, name=%s)" % [_cursor, _prompt_name])
-	_click(player, key1_pt, true)
-	_click(player, key1_pt, false)
-	await _frames(18)
-	_check(key1.is_released(), "Clicking Baggage Key collects it")
-
-	_move_pointer(player, pad1_pt)
-	_check("found key" in _prompt_action.to_lower(), "Padlock prompt updates after collecting found key (got '%s')" % _prompt_action)
-	_click(player, pad1_pt, true)
-	_click(player, pad1_pt, false)
-	await _frames(36)
-	_check(pad1.is_released(), "Clicking Padlock with found key unlocks it after animation")
-	_check(not zip1.is_blocked() and zip1.can_operate(zip1.targets[0]), "ZipperPull unblocks immediately when Padlock releases")
+	_check(not pad1.is_released(), "Clicking Padlock without Lockpick keeps it locked")
 
 	_exit_inspection(player)
 	await _frames(22)
@@ -115,8 +98,8 @@ func _run() -> void:
 	bag1.queue_free()
 	await _frames(2)
 
-	# 2. Test Master Key tool on metal_case Padlock + ToolGrip framing screenshot
-	directives.purchase_equipment(&"master_key")
+	# 2. Test Lockpick tool + DbD skill check on metal_case Padlock
+	directives.purchase_equipment(&"lockpick")
 	directives.purchase_equipment(&"seal_cutters")
 	var bag2: Suitcase = (load("res://scenes/items/metal_case.tscn") as PackedScene).instantiate() as Suitcase
 	bag2.shipment_seed = padlock_seed
@@ -127,21 +110,40 @@ func _run() -> void:
 	await _frames(24)
 
 	var pad2: BaggageLock = bag2.puzzle.get_node("%Padlock") as BaggageLock
-	var key2: BaggageLock = bag2.puzzle.get_node("%Key") as BaggageLock
+	var zip2: BaggageLock = bag2.opening.locks[0]
 	var pad2_pt: Vector2 = camera.unproject_position(pad2.targets[0].global_position)
 	_move_pointer(player, pad2_pt)
-	_check("Master Key" in _prompt_action, "Padlock shows Master Key equip hint (got '%s')" % _prompt_action)
+	_check("Lockpick" in _prompt_action, "Padlock shows Lockpick equip hint (got '%s')" % _prompt_action)
 
-	tools.select_slot(2) # master_key
+	tools.select_slot(2) # lockpick
 	await _frames(8)
-	_check(tools.equipped == &"master_key", "Master Key equipped")
-	_check("Unlock with Master Key" in _prompt_action, "Context prompt updates immediately on tool equip (got '%s')" % _prompt_action)
-	_check(not camera.is_position_behind(grip.global_position) and camera.is_position_in_frustum(grip.global_position), "MasterKey grip is inside inspection camera frustum")
+	_check(tools.equipped == &"lockpick", "Lockpick equipped")
+	_check("Pick padlock" in _prompt_action, "Context prompt updates immediately on tool equip (got '%s')" % _prompt_action)
+	_check(not camera.is_position_behind(grip.global_position) and camera.is_position_in_frustum(grip.global_position), "Lockpick grip is inside inspection camera frustum")
 
+	var skill_check: LockpickSkillCheck = root.get_tree().get_first_node_in_group(&"lockpick_skill_check") as LockpickSkillCheck
+	_check(skill_check != null, "LockpickSkillCheck HUD overlay exists")
+
+	# Click Padlock to start skill check, then miss intentionally at needle_deg = 10
 	_click(player, pad2_pt, true)
 	_click(player, pad2_pt, false)
+	await _frames(2)
+	_check(skill_check.is_active(), "Skill check opens on clicking Padlock with Lockpick")
+	skill_check._needle_deg = 10.0
+	skill_check.attempt_hit()
+	await _frames(20)
+	_check(not pad2.is_released() and not skill_check.is_active(), "Missing skill check keeps Padlock locked and closes overlay")
+
+	# Click Padlock again and hit inside target zone
+	_click(player, pad2_pt, true)
+	_click(player, pad2_pt, false)
+	await _frames(2)
+	_check(skill_check.is_active(), "Skill check opens on retry")
+	skill_check._needle_deg = skill_check._zone_start_deg + skill_check.zone_span_deg * 0.5
+	skill_check.attempt_hit()
 	await _frames(36)
-	_check(pad2.is_released() and key2.is_released(), "Master Key unlocks Padlock and clears paired Baggage Key")
+	_check(pad2.is_released(), "Passing skill check unlocks Padlock")
+	_check(not zip2.is_blocked() and zip2.can_operate(zip2.targets[0]), "ZipperPull unblocks immediately when Padlock releases")
 
 	_exit_inspection(player)
 	await _frames(22)

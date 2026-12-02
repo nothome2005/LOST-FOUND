@@ -10,25 +10,28 @@ func _run() -> void:
 	var attachments: Node3D = attachments_scene.instantiate() as Node3D
 	root.add_child(attachments)
 	var padlock: BaggageLock = attachments.get_node("Padlock") as BaggageLock
-	var key: BaggageLock = attachments.get_node("Key") as BaggageLock
 	var seal: BaggageLock = attachments.get_node("Seal") as BaggageLock
 	padlock.set_available(true)
-	key.set_available(true)
 	seal.set_available(true)
 	padlock.operate(padlock.targets[0])
 	if padlock.is_released():
-		_fail("A padlock opened before its key was found.")
+		_fail("A padlock opened without a lockpick.")
 		return
-	key.released.connect(padlock.accept_found_key)
-	key.operate(key.targets[0])
-	padlock.operate(padlock.targets[0])
+	if not padlock.apply_inspection_tool(&"lockpick", padlock.targets[0]):
+		_fail("The lockpick could not start on the padlock.")
+		return
+	await create_timer(0.6).timeout
 	if not padlock.is_released():
-		_fail("The baggage key could not open the padlock.")
+		_fail("The lockpick did not release the padlock.")
 		return
-	if seal.apply_inspection_tool(&"master_key", seal.targets[0]):
-		_fail("The master key opened a plastic seal.")
+	if seal.apply_inspection_tool(&"lockpick", seal.targets[0]):
+		_fail("The lockpick opened a plastic seal.")
 		return
-	if not seal.apply_inspection_tool(&"seal_cutters", seal.targets[0]) or not seal.is_released():
+	if not seal.apply_inspection_tool(&"seal_cutters", seal.targets[0]):
+		_fail("The seal cutters did not start on the plastic seal.")
+		return
+	await create_timer(0.6).timeout
+	if not seal.is_released():
 		_fail("The seal cutters did not release the plastic seal.")
 		return
 	var combination_scene: PackedScene = load("res://scenes/baggage/locks/combination_lock.tscn") as PackedScene

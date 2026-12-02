@@ -267,7 +267,7 @@ metadata/upgrade_id = &"seal_cutters"
 layout_mode = 2
 focus_mode = 0
 text = "Customs Master Key (Padlocks)"
-metadata/upgrade_id = &"master_key"
+metadata/upgrade_id = &"lockpick"
 
 [node name="Decoder" type="CheckBox" parent="MenuPanel/VBox/Scroll/ItemsContainer/CategoryList/ToolsGrid" unique_id=1976180048]
 layout_mode = 2

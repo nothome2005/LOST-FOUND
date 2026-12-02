@@ -24,7 +24,7 @@
 ## Overview
 
 In **LOST&FOUND**, the player works at a retro-industrial airport baggage terminal receiving massive cargo deliveries from the **An-225 Mriya**:
-- **Tactile Inspection:** Haul suitcases to the workbench, crack 3-digit combination locks (via baggage tags, scribbled math hints, or **UV lamp** invisible ink), find keys for padlocks, snip security zip-ties, and unzip compartments.
+- **Tactile Inspection:** Haul suitcases to the workbench, crack 3-digit combination locks (via baggage tags, scribbled math hints, or **UV lamp** invisible ink), pick padlocks with a **lockpick** reaction skill check, snip security zip-ties, and unzip compartments.
 - **Security Directives:** Cross-check items against active Security Service circulars and route them into the proper pneumatic chute or archive lift.
 - **Modular Automation:** Upgrade the hangar via the terminal shop with autonomous **Luggage Turtles**, a **Ground Vacuum Hopper**, **Sorting Conveyor** + **Scanner** + **Pneumatic Flipper**, and workbench auto-openers.
 - **Collectibles & Secrets:** Discover rare lost items and hidden Easter eggs for the display shelf.

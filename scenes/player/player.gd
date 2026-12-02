@@ -167,6 +167,9 @@ func _show_inspection_pointer() -> void:
 
 
 func _end_inspection(animate: bool) -> void:
+	var skill_check: Node = get_tree().get_first_node_in_group(&"lockpick_skill_check") if is_inside_tree() else null
+	if skill_check != null and skill_check.has_method(&"cancel"):
+		skill_check.call(&"cancel")
 	if _view_tween != null:
 		_view_tween.kill()
 	_inspection_item = null
@@ -189,6 +192,21 @@ func _slide_camera(pose: Transform3D, fov: float) -> void:
 
 
 func _handle_inspection_input(event: InputEvent) -> void:
+	var skill_check: Node = get_tree().get_first_node_in_group(&"lockpick_skill_check") if is_inside_tree() else null
+	if skill_check != null and skill_check.call(&"is_active"):
+		if event.is_action_pressed("pause") or event.is_action_pressed("inspect_baggage") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed):
+			skill_check.call(&"cancel")
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_SPACE or event.is_action("ui_accept")):
+			skill_check.call(&"attempt_hit")
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			skill_check.call(&"attempt_hit")
+			get_viewport().set_input_as_handled()
+			return
+		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("inspect_baggage"):
 		_end_inspection(true)
 		get_viewport().set_input_as_handled()

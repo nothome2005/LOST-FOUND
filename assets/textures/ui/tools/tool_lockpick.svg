@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke="#14191C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tension wrench (L-shaped flat bar) -->
+    <path d="M16 49 L40 25 L48 33 L44 37 L38 31 L20 49 Z" fill="#F2ECE0"/>
+    <!-- Lockpick handle -->
+    <path d="M11 40 L27 24 L32 29 L16 45 Z" fill="#FFFFFF"/>
+    <!-- Lockpick slender shaft and hook tip -->
+    <path d="M29 26 L48 7 L53 8 L52 13 L48 11 L31 28" fill="none" stroke="#14191C" stroke-width="2.6"/>
+    <!-- Handle rivet -->
+    <circle cx="19" cy="37" r="1.8" fill="#14191C"/>
+  </g>
+</svg>

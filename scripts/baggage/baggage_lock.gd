@@ -3,7 +3,7 @@ extends Node3D
 
 ## Operates one mechanism and signals when it has released.
 enum ZipperFace { TOP, ROUTE_RIGHT, ROUTE_LEFT }
-enum Attachment { STANDARD, PADLOCK, SEAL, KEY }
+enum Attachment { STANDARD, PADLOCK, SEAL }
 
 signal released
 
@@ -59,7 +59,6 @@ var _dial_tweens: Array[Tween]
 var _dragging: bool = false
 var _releasing: bool = false
 var _progress: float = 0.0
-var _has_found_key: bool = false
 var _clue_hint: String = ""
 var _blockers: Array[BaggageLock] = []
 var _rattle_tween: Tween
@@ -113,21 +112,17 @@ func get_prompt(_target: Area3D) -> String:
 	var equipped_tool: StringName = tools.get("equipped") if tools != null else &""
 	match attachment:
 		Attachment.PADLOCK:
-			if _has_found_key:
-				return "LMB  ·  Unlock with found key"
-			if equipped_tool == &"master_key":
-				return "LMB  ·  Unlock with Master Key"
-			if directives != null and directives.call("is_equipment_active", &"master_key"):
-				return "Press Q / 3 for Master Key (or find key on bag)"
-			return "Find the key on the bag (or order Master Key)"
+			if equipped_tool == &"lockpick":
+				return "LMB  ·  Pick padlock"
+			if directives != null and directives.call("is_equipment_active", &"lockpick"):
+				return "Press Q / 3 for Lockpick (or use bench opener)"
+			return "Order Lockpick (80 CR) or use Bench Opener"
 		Attachment.SEAL:
 			if equipped_tool == &"seal_cutters":
 				return "LMB  ·  Cut security seal"
 			if directives != null and directives.call("is_equipment_active", &"seal_cutters"):
 				return "Press Q / 2 for Seal Cutters (or use bench opener)"
 			return "Order Seal Cutters (50 CR) or use Bench Opener"
-		Attachment.KEY:
-			return "LMB  ·  Take the key"
 	if drag_path != null:
 		return "Hold LMB and pull"
 	if dials.is_empty():
@@ -149,10 +144,7 @@ func operate(target: Area3D) -> void:
 	if drag_path != null or not can_operate(target):
 		return
 	if attachment != Attachment.STANDARD:
-		if attachment == Attachment.KEY or (attachment == Attachment.PADLOCK and _has_found_key):
-			_play_attachment_release()
-		else:
-			_play_locked_rattle()
+		_play_locked_rattle()
 		return
 	if dials.is_empty():
 		_releasing = true
@@ -202,16 +194,29 @@ func wear_combination_digits() -> void:
 					marking.set_instance_shader_parameter(&"worn_digit", float(combination[i]))
 
 
-## Records a key collected from this exact piece of luggage.
-func accept_found_key() -> void:
-	_has_found_key = true
+## Unlocks a padlock after passing the lockpick reaction check.
+func complete_lockpick_success() -> void:
+	_play_attachment_release()
+
+
+## Plays feedback when the player misses a lockpick reaction check.
+func fail_lockpick() -> void:
+	_play_locked_rattle()
 
 
 ## Runs a supported hand tool against this mechanism.
 func apply_inspection_tool(tool: StringName, target: Area3D) -> bool:
 	if not can_operate(target):
 		return false
-	if (attachment == Attachment.PADLOCK and tool == &"master_key") or (attachment == Attachment.SEAL and tool == &"seal_cutters"):
+	if attachment == Attachment.PADLOCK and tool == &"lockpick":
+		var skill_check: Node = get_tree().get_first_node_in_group(&"lockpick_skill_check") if is_inside_tree() else null
+		var tools: Node = get_tree().get_first_node_in_group(&"inspection_uv_lamp") if is_inside_tree() else null
+		if skill_check != null and skill_check.has_method(&"start"):
+			skill_check.call(&"start", self, tools)
+			return true
+		_play_attachment_release()
+		return true
+	if attachment == Attachment.SEAL and tool == &"seal_cutters":
 		_play_attachment_release()
 		return true
 	if tool != &"decoder" or dials.is_empty():
@@ -226,7 +231,7 @@ func apply_inspection_tool(tool: StringName, target: Area3D) -> bool:
 	return true
 
 
-## Plays the attachment's release animation (or instant hide for loose keys) before completing release.
+## Plays the attachment's release animation before completing release.
 func _play_attachment_release() -> void:
 	if _released or _releasing:
 		return
@@ -234,23 +239,6 @@ func _play_attachment_release() -> void:
 		_rattle_tween.kill()
 		if attachment_model != null:
 			attachment_model.rotation = _model_rest_rot
-	if attachment == Attachment.KEY:
-		if unlock_audio != null:
-			unlock_audio.play()
-			_unlock_audio_played = true
-		if attachment_model != null:
-			_releasing = true
-			_update_targets()
-			var lift: Tween = create_tween().set_parallel(true)
-			lift.tween_property(attachment_model, "position:y", attachment_model.position.y + 0.045, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			lift.tween_property(attachment_model, "scale", Vector3.ONE * 0.15, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			lift.finished.connect(func() -> void:
-				attachment_model.hide()
-				_finish_release()
-			)
-		else:
-			force_release()
-		return
 	if release_animation != null and release_animation.has_animation(&"Release"):
 		_releasing = true
 		_update_targets()

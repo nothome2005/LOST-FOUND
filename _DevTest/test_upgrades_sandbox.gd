@@ -95,7 +95,7 @@ func _test_preset_tools() -> void:
 		_check(not directives.is_equipment_active(&"turtle"), "turtle should not be active in tools preset")
 		_check(directives.is_equipment_active(&"uv_light"), "uv_light should be active in tools preset")
 		_check(directives.is_equipment_active(&"seal_cutters"), "seal_cutters should be active in tools preset")
-		_check(directives.is_equipment_active(&"master_key"), "master_key should be active in tools preset")
+		_check(directives.is_equipment_active(&"lockpick"), "lockpick should be active in tools preset")
 		_check(directives.is_equipment_active(&"decoder"), "decoder should be active in tools preset")
 
 	_report("tools preset")
