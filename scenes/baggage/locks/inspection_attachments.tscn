@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bvavim1g11peg" path="res://scripts/baggage/baggage_puzzle.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/padlock.tscn" id="2_padlock"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/security_seal.tscn" id="3_seal"]
-[ext_resource type="PackedScene" path="res://scenes/baggage/locks/baggage_key.tscn" id="4_key"]
 [ext_resource type="Shader" uid="uid://cit0jmlwv6ha7" path="res://resources/materials/baggage/inspection_ink.gdshader" id="6"]
 [ext_resource type="FontFile" path="res://resources/fonts/font_marker.tres" id="8_font_marker"]
 
@@ -49,9 +48,5 @@ unique_name_in_owner = true
 visible = false
 
 [node name="Seal" parent="." unique_id=907611685 instance=ExtResource("3_seal")]
-unique_name_in_owner = true
-visible = false
-
-[node name="Key" parent="." unique_id=429513481 instance=ExtResource("4_key")]
 unique_name_in_owner = true
 visible = false

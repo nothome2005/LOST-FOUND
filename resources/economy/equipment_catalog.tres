@@ -109,11 +109,11 @@ description = "Equip with Q and click a security seal to cut it."
 
 [sub_resource type="Resource" id="Product_11"]
 script = ExtResource("1")
-id = &"master_key"
-display_name = "Customs Master Key"
-price = 140
+id = &"lockpick"
+display_name = "Lockpick"
+price = 80
 category = "Inspection Tools"
-description = "Equip with Q and click a padlock to open it."
+description = "Equip with Q and click a padlock to pick it via a reaction skill check."
 
 [sub_resource type="Resource" id="Product_12"]
 script = ExtResource("1")

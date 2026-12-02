@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d0dxesq1u8lb5"
-path="res://.godot/imported/baggage_key.glb-f552f20b89fce92073293769c29960e4.scn"
+uid="uid://uv52vnh7scy2"
+path="res://.godot/imported/lockpick.glb-c556001ea772cc8c8df10a34bf8515b3.scn"
 
 [deps]
 
-source_file="res://assets/3d/locks/baggage_key/baggage_key.glb"
-dest_files=["res://.godot/imported/baggage_key.glb-f552f20b89fce92073293769c29960e4.scn"]
+source_file="res://assets/3d/automation/lockpick/lockpick.glb"
+dest_files=["res://.godot/imported/lockpick.glb-c556001ea772cc8c8df10a34bf8515b3.scn"]
 
 [params]
 

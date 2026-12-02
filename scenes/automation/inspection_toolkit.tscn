@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://rbvx72313kp4" path="res://scripts/automation/inspection_tools.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dvhephgfu8apn" path="res://assets/3d/automation/uv_light/uv_light.glb" id="2"]
 [ext_resource type="PackedScene" uid="uid://dc0ddb7gh1dwb" path="res://assets/3d/automation/seal_cutters/seal_cutters.glb" id="3"]
-[ext_resource type="PackedScene" uid="uid://bivsnt5m3qqe0" path="res://assets/3d/automation/master_key/master_key.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/3d/automation/lockpick/lockpick.glb" id="4"]
 [ext_resource type="PackedScene" uid="uid://dtyogmf66sm6g" path="res://assets/3d/automation/dial_decoder/dial_decoder.glb" id="5"]
 
 [node name="InspectionTools" type="Node3D" unique_id=917230538 groups=["inspection_uv_lamp"]]
@@ -21,9 +21,9 @@ metadata/product_id = &"uv_light"
 visible = false
 metadata/product_id = &"seal_cutters"
 
-[node name="MasterKey" parent="ToolGrip" unique_id=873130951 instance=ExtResource("4")]
+[node name="Lockpick" parent="ToolGrip" unique_id=873130951 instance=ExtResource("4")]
 visible = false
-metadata/product_id = &"master_key"
+metadata/product_id = &"lockpick"
 
 [node name="Decoder" parent="ToolGrip" unique_id=1248239570 instance=ExtResource("5")]
 visible = false

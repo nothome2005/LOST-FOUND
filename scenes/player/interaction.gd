@@ -188,7 +188,8 @@ func operate_baggage() -> void:
 	var area: Area3D = _aimed_baggage_area()
 	var lock: BaggageLock = _resolve_lock(area)
 	if lock != null and _inspection_tools != null and lock.apply_inspection_tool(_inspection_tools.equipped, area):
-		_inspection_tools.play_tool_action(_inspection_tools.equipped)
+		if _inspection_tools.equipped != &"lockpick":
+			_inspection_tools.play_tool_action(_inspection_tools.equipped)
 		_update_context()
 		return
 	var aimed_find: FindItem = _aimed_find_item()
