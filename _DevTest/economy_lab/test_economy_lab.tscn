@@ -68,7 +68,7 @@ text = "Лабораторія економіки"
 
 [node name="Description" type="Label" parent="Viewport/Center/Margin/Body"]
 layout_mode = 2
-text = "Тестовий рахунок зміни після прибуття рейсу."
+text = "Тестовий рахунок після відкриття рампи Ан-225."
 autowrap_mode = 2
 
 [node name="Stats" type="Label" parent="Viewport/Center/Margin/Body"]

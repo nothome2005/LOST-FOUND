@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOST &amp; FOUND — Прогрессия оборудования (Референс)</title>
+  <style>
+    @layer reset, tokens, layout, components, states;
+
+    @layer reset {
+      html {
+        color-scheme: light;
+        box-sizing: border-box;
+      }
+      *, *::before, *::after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+        line-height: 1.35;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+    }
+
+    @layer tokens {
+      :root {
+        --kraft-light: #dcc49c;
+        --kraft-mid: #cab085;
+        --kraft-dark: #b49669;
+        --kraft-border: #59442c;
+
+        --paper-white: #f5efe2;
+        --paper-cream: #efe3c6;
+        --paper-yellow: #efe09a;
+        --paper-locked: #b9aa92;
+        --paper-dismantled: #e4c1b3;
+        --paper-rule: rgba(75, 102, 134, 0.2);
+        --tape-bg: rgba(235, 223, 188, 0.62);
+
+        --ink-black: #1c1611;
+        --ink-soft: #483c30;
+        --ink-muted: #6c5d4c;
+
+        --stamp-green: #1b6938;
+        --stamp-green-bg: rgba(27, 105, 56, 0.07);
+        --stamp-amber: #9b520c;
+        --stamp-amber-bg: rgba(155, 82, 12, 0.09);
+        --stamp-red: #a62f25;
+        --stamp-red-bg: rgba(166, 47, 37, 0.08);
+        --stamp-locked: #463e36;
+
+        /* Procedural canvas textures injected by JS */
+        --tex-kraft: none;
+        --tex-paper: none;
+      }
+    }
+
+    @layer layout {
+      body {
+        /* Warm dark wood/hangar desk surface matching reference edges */
+        background:
+          radial-gradient(ellipse at 50% 45%, rgba(74, 52, 30, 0.35) 0%, rgba(22, 17, 13, 0.92) 72%, #110d0a 100%),
+          repeating-linear-gradient(92deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 9px),
+          #191410;
+        color: var(--ink-black);
+        padding: clamp(16px, 2.4vw, 34px);
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .desk-stage {
+        position: relative;
+        width: 100%;
+        max-width: 1420px;
+        display: flex;
+      }
+
+      /* Multi-sheet stacked folder layers beneath the top spread */
+      .folder-stack-1,
+      .folder-stack-2,
+      .folder-stack-3 {
+        position: absolute;
+        inset: 0;
+        border-radius: 7px 10px 9px 9px;
+        pointer-events: none;
+      }
+      .folder-stack-3 {
+        z-index: 1;
+        transform: translate(9px, 7px) rotate(0.35deg);
+        background: linear-gradient(175deg, #ab8f62 0%, #987b4f 100%);
+        border: 1.5px solid #473521;
+        box-shadow: 0 28px 70px rgba(4, 2, 1, 0.88);
+      }
+      .folder-stack-2 {
+        z-index: 1;
+        transform: translate(5px, 4px) rotate(-0.25deg);
+        background: linear-gradient(175deg, #c1a67a 0%, #af9164 100%);
+        border: 1.5px solid #523e28;
+        box-shadow: 0 10px 24px rgba(10, 6, 2, 0.55);
+      }
+      .folder-stack-1 {
+        z-index: 1;
+        transform: translate(-5px, 3px) rotate(-0.3deg);
+        background: linear-gradient(175deg, #d0b78d 0%, #bea173 100%);
+        border: 1.5px solid #59442c;
+        box-shadow: 0 8px 20px rgba(10, 6, 2, 0.45);
+      }
+
+      /* Desk props peeking UNDER the folder edges */
+      .desk-under-props {
+        position: absolute;
+        inset: -14px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* Open Manila Folder */
+      .manila-folder {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        background-color: var(--kraft-mid);
+        background-image:
+          /* Center spine groove + edge shading */
+          linear-gradient(90deg,
+            rgba(38, 24, 10, 0.24) 0%,
+            transparent 1.8%,
+            transparent 48.4%,
+            rgba(44, 28, 12, 0.36) 49.85%,
+            rgba(255, 240, 208, 0.16) 50.15%,
+            rgba(44, 28, 12, 0.22) 50.8%,
+            transparent 52.2%,
+            transparent 98.2%,
+            rgba(38, 24, 10, 0.26) 100%
+          ),
+          /* Diagonal soft ambient lighting */
+          radial-gradient(ellipse at 22% 18%, rgba(255, 244, 218, 0.3) 0%, transparent 52%),
+          radial-gradient(ellipse at 82% 82%, rgba(92, 62, 28, 0.28) 0%, transparent 58%),
+          var(--tex-kraft),
+          linear-gradient(172deg, #dec69e 0%, #cdb286 52%, #bc9e6f 100%);
+        background-blend-mode: normal, normal, normal, multiply, normal;
+        border: 2px solid var(--kraft-border);
+        border-radius: 6px 9px 8px 8px;
+        padding: 14px 20px 26px 26px;
+        box-shadow:
+          0 32px 75px rgba(5, 3, 1, 0.85),
+          0 5px 0 #765d3f,
+          inset 0 0 65px rgba(64, 40, 16, 0.32),
+          inset 0 1px 0 rgba(255, 245, 224, 0.42);
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Worn corner creases & weathered edges */
+      .manila-folder::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background:
+          linear-gradient(135deg, rgba(58, 38, 16, 0.22) 0%, transparent 7%),
+          linear-gradient(225deg, rgba(58, 38, 16, 0.22) 0%, transparent 7%),
+          linear-gradient(45deg, rgba(58, 38, 16, 0.24) 0%, transparent 8%),
+          linear-gradient(315deg, rgba(58, 38, 16, 0.24) 0%, transparent 8%);
+      }
+
+      /* Folder Top Bar */
+      .folder-top-bar {
+        position: relative;
+        z-index: 8;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 6px;
+      }
+
+      /* Torn-right paper strip stacked over a second strip */
+      .title-stack-wrap {
+        position: relative;
+        display: inline-block;
+      }
+      .title-stack-under {
+        position: absolute;
+        inset: 2px -4px -3px 3px;
+        background: #dfd3ba;
+        border: 1px solid #96856c;
+        transform: rotate(0.9deg);
+        box-shadow: 1px 3px 6px rgba(28, 18, 8, 0.28);
+        pointer-events: none;
+      }
+      .title-label {
+        position: relative;
+        background-color: var(--paper-white);
+        background-image: var(--tex-paper);
+        background-blend-mode: multiply;
+        padding: 8px 34px 9px 26px;
+        box-shadow: 2px 4px 8px rgba(32, 22, 10, 0.32);
+        transform: rotate(-0.45deg);
+        clip-path: polygon(
+          0% 0%, 98.5% 0%, 100% 18%, 98% 36%, 99.6% 56%, 97.8% 76%, 99.4% 92%, 98% 100%, 0% 100%
+        );
+        border-left: 1px solid #a6957c;
+        border-top: 1px solid #b5a48b;
+        border-bottom: 1px solid #96856c;
+      }
+      /* Right staple on title strip */
+      .title-label::after {
+        content: "";
+        position: absolute;
+        right: 13px;
+        bottom: 10px;
+        width: 14px;
+        height: 2.8px;
+        background: linear-gradient(180deg, #98a0a8, #4b5258);
+        border-radius: 1px;
+        box-shadow: 0 1px 1px rgba(0,0,0,0.45);
+      }
+
+      .header-clip {
+        position: absolute;
+        left: -16px;
+        top: 50%;
+        width: 24px;
+        transform: translateY(-50%) rotate(84deg);
+        pointer-events: none;
+        filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.45));
+      }
+
+      .title-main {
+        margin: 0;
+        font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        color: var(--ink-black);
+      }
+      .title-sub {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        letter-spacing: 0.05em;
+      }
+
+      /* Top-right receipt + kraft buttons */
+      .hud-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Carbon-copy receipt stack */
+      .receipt-stack-wrap {
+        position: relative;
+        display: inline-block;
+      }
+      .receipt-under {
+        position: absolute;
+        inset: 3px -3px -3px 4px;
+        background: #ebe0c8;
+        border: 1px solid #a6957b;
+        transform: rotate(-1.4deg);
+        box-shadow: 1px 3px 6px rgba(25, 16, 6, 0.28);
+        pointer-events: none;
+      }
+      .receipt-slip {
+        position: relative;
+        background-color: var(--paper-white);
+        background-image: var(--tex-paper);
+        background-blend-mode: multiply;
+        padding: 13px 14px 8px;
+        box-shadow: 2px 4px 10px rgba(28, 18, 8, 0.34);
+        transform: rotate(1.1deg);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        clip-path: polygon(
+          0% 6px, 4% 0%, 8% 6px, 12% 0%, 16% 6px, 20% 0%, 24% 6px, 28% 0%, 32% 6px, 36% 0%, 40% 6px,
+          44% 0%, 48% 6px, 52% 0%, 56% 6px, 60% 0%, 64% 6px, 68% 0%, 72% 6px, 76% 0%, 80% 6px,
+          84% 0%, 88% 6px, 92% 0%, 96% 6px, 100% 0%, 100% 100%, 0% 100%
+        );
+      }
+      /* Red staple at top of receipt */
+      .receipt-slip::before {
+        content: "";
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        width: 15px;
+        height: 3.2px;
+        transform: translateX(-50%);
+        background: linear-gradient(180deg, #d94c3d, #8c2319);
+        border-radius: 1px;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+      }
+      .receipt-stamp {
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: var(--stamp-red);
+        border: 1.5px solid var(--stamp-red);
+        padding: 2px 8px;
+        letter-spacing: 0.05em;
+        background: var(--stamp-red-bg);
+        text-align: center;
+      }
+      .receipt-sub-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      /* Peeking folder pocket sheets on right half */
+      .pocket-sheets {
+        position: absolute;
+        top: 68px;
+        right: 20px;
+        width: 48%;
+        height: 48px;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .pocket-tab-yellow {
+        position: absolute;
+        left: 2%;
+        top: -6px;
+        width: 68%;
+        height: 40px;
+        background: linear-gradient(180deg, #f3e4a6 0%, #e4cf86 100%);
+        border: 1px solid #968158;
+        border-radius: 5px 12px 0 0;
+        transform: rotate(-0.9deg);
+        box-shadow: 0 -2px 6px rgba(40, 26, 12, 0.22);
+      }
+      .pocket-tab-cream {
+        position: absolute;
+        right: 4px;
+        top: 6px;
+        width: 90%;
+        height: 34px;
+        background: linear-gradient(180deg, #f5eee0 0%, #e5dbc7 100%);
+        border: 1px solid #9e8d74;
+        border-radius: 3px 6px 0 0;
+        transform: rotate(0.4deg);
+        box-shadow: 0 -2px 6px rgba(40, 26, 12, 0.22);
+      }
+      .pocket-flap-cover {
+        position: absolute;
+        left: -6px;
+        right: -2px;
+        bottom: -2px;
+        height: 15px;
+        background: linear-gradient(180deg, #d7be95 0%, #cbb186 100%);
+        border-top: 1.5px solid #6b5338;
+        box-shadow: 0 -3px 6px rgba(35, 22, 10, 0.18);
+      }
+
+      /* Folder Tabs */
+      .tabs-strip {
+        position: relative;
+        z-index: 6;
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        border-bottom: 2px solid var(--kraft-border);
+        padding-inline-start: 4px;
+      }
+
+      .folder-tab {
+        padding: 7px 16px;
+        font-size: 0.79rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        background: linear-gradient(180deg, #bfa376 0%, #ae9064 100%);
+        color: var(--ink-soft);
+        border: 1.5px solid var(--kraft-border);
+        border-bottom: none;
+        border-radius: 6px 6px 0 0;
+        margin-bottom: -2px;
+        box-shadow: inset 0 1px 0 rgba(255, 245, 225, 0.25);
+        transition: background 120ms ease, color 120ms ease;
+      }
+      .folder-tab:hover {
+        color: var(--ink-black);
+      }
+      .folder-tab[aria-selected="true"] {
+        background: linear-gradient(180deg, #dec69e 0%, #d4ba90 100%);
+        color: var(--ink-black);
+        padding-bottom: 9px;
+        border-bottom: 2px solid #d4ba90;
+      }
+
+      /* Main Workspace Grid */
+      .folder-workspace {
+        position: relative;
+        z-index: 5;
+        display: grid;
+        grid-template-columns: 1fr 312px;
+        gap: 18px;
+        padding-top: 14px;
+        align-items: start;
+      }
+
+      @media (max-width: 1120px) {
+        .folder-workspace {
+          grid-template-columns: 1fr;
+        }
+        .pocket-sheets {
+          display: none;
+        }
+      }
+
+      .board-area {
+        position: relative;
+        min-width: 0;
+      }
+
+      .board-header-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .board-heading {
+        font-size: 0.98rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: var(--ink-black);
+      }
+
+      /* Wrinkled taped legend strip with real paperclip on right */
+      .legend-strip {
+        position: relative;
+        background-color: var(--paper-white);
+        background-image: var(--tex-paper);
+        background-blend-mode: multiply;
+        border: 1px solid #a89880;
+        padding: 6px 38px 6px 14px;
+        box-shadow: 2px 3px 6px rgba(25, 18, 10, 0.22);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        transform: rotate(-0.3deg);
+      }
+      .legend-strip::before {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 6px;
+        width: 24px;
+        height: 12px;
+        background: var(--tape-bg);
+        border: 1px solid rgba(155, 138, 108, 0.4);
+        transform: rotate(-38deg);
+      }
+      .legend-clip {
+        position: absolute;
+        right: 10px;
+        top: -13px;
+        width: 22px;
+        transform: rotate(-12deg);
+        pointer-events: none;
+        filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.42));
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .legend-swatch {
+        width: 9px;
+        height: 9px;
+        border-radius: 1px;
+        background: currentColor;
+      }
+    }
+
+    @layer components {
+      .kraft-btn {
+        padding: 6px 12px;
+        background: linear-gradient(180deg, #d7be95 0%, #be9f70 100%);
+        border: 1.5px solid #4e3b27;
+        border-radius: 3px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--ink-black);
+        box-shadow: 1px 2px 4px rgba(25, 18, 10, 0.32), inset 0 1px 0 rgba(255, 245, 224, 0.35);
+        transition: transform 100ms ease, filter 120ms ease;
+      }
+      .kraft-btn:hover {
+        filter: brightness(1.06);
+      }
+      .kraft-btn:active {
+        transform: translateY(1px);
+      }
+
+      .tree-scroll {
+        overflow-x: auto;
+        padding: 4px 4px 8px 4px;
+        display: grid;
+      }
+
+      .tree-scroll > [role="tabpanel"] {
+        grid-area: 1 / 1;
+      }
+
+      .tab-hidden {
+        visibility: hidden !important;
+        pointer-events: none !important;
+        opacity: 0 !important;
+      }
+
+      .tree-stage {
+        position: relative;
+        width: 100%;
+        min-width: 680px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .tree-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      /* Second torn sheet stacked under left notebook scrap */
+      .roots-scrap-under {
+        position: absolute;
+        inset: 4px -5px -5px -4px;
+        background: #e6dac2;
+        border: 1px solid #9e8e76;
+        transform: rotate(1.7deg);
+        box-shadow: 2px 4px 8px rgba(28, 18, 8, 0.25);
+        clip-path: polygon(
+          0% 2%, 22% 0%, 48% 1.8%, 74% 0.2%, 100% 2%,
+          98.6% 32%, 100% 64%, 98.5% 100%,
+          70% 98.2%, 38% 100%, 12% 98.4%, 0% 100%
+        );
+        pointer-events: none;
+      }
+      /* Torn-edge Lined Notebook Sheet behind Col 1 roots */
+      .roots-notebook-scrap {
+        position: relative;
+        padding: 18px 14px 18px 22px;
+        background-color: var(--paper-white);
+        background-image:
+          linear-gradient(90deg, transparent 15px, rgba(186, 68, 62, 0.3) 15px, rgba(186, 68, 62, 0.3) 16.5px, transparent 16.5px),
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 20px,
+            var(--paper-rule) 20px,
+            var(--paper-rule) 21px
+          ),
+          var(--tex-paper);
+        background-blend-mode: normal, normal, multiply;
+        box-shadow: 3px 5px 10px rgba(25, 18, 10, 0.28);
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        transform: rotate(-0.5deg);
+        clip-path: polygon(
+          2% 0%, 14% 1.8%, 27% 0.4%, 44% 2%, 62% 0.3%, 81% 1.6%, 98% 0%,
+          100% 22%, 98.8% 51%, 100% 78%, 98.5% 100%,
+          82% 98.4%, 64% 100%, 42% 98.2%, 22% 99.8%, 4% 98.5%, 0% 99.5%,
+          1.2% 76%, 0% 48%, 1.4% 21%
+        );
+      }
+
+      /* Translucent masking tape helper */
+      .mask-tape {
+        position: absolute;
+        width: 48px;
+        height: 15px;
+        background: var(--tape-bg);
+        border: 1px solid rgba(155, 138, 105, 0.38);
+        box-shadow: 0 1px 2px rgba(25, 18, 10, 0.16);
+        pointer-events: none;
+        z-index: 6;
+      }
+
+      .dag-grid {
+        position: relative;
+        z-index: 5;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(205px, 1fr));
+        gap: 12px 34px;
+        align-items: center;
+      }
+
+      .dag-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* Physical Horizontal Folder Crease above Workbench */
+      .workbench-section {
+        position: relative;
+        z-index: 5;
+        padding-top: 16px;
+      }
+      .workbench-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(180deg, rgba(44, 28, 12, 0.34) 0%, rgba(255, 240, 210, 0.24) 55%, transparent 100%);
+        pointer-events: none;
+      }
+
+      .section-meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .section-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: var(--ink-black);
+      }
+      .section-note {
+        font-size: 0.72rem;
+        color: var(--ink-soft);
+      }
+
+      .workbench-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(205px, 1fr));
+        gap: 12px 34px;
+        align-items: center;
+      }
+
+      .flat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(240px, 1fr));
+        gap: 14px 28px;
+      }
+
+      /* Individual Cardstock / Index Strip */
+      .node-card {
+        position: relative;
+        text-align: left;
+        width: 100%;
+        padding: 8px 10px;
+        background-color: var(--paper-cream);
+        background-image: var(--tex-paper);
+        background-blend-mode: multiply;
+        border: 1.5px solid #3f3224;
+        border-radius: 2px;
+        box-shadow:
+          2px 3px 6px rgba(25, 18, 10, 0.26),
+          inset 0 1px 0 rgba(255, 250, 238, 0.48),
+          inset 0 0 14px rgba(85, 62, 35, 0.14);
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        transition: transform 110ms ease, box-shadow 120ms ease;
+      }
+
+      .node-card:hover {
+        transform: translateY(-1px);
+        box-shadow: 3px 5px 10px rgba(25, 18, 10, 0.34);
+      }
+
+      .node-card:focus-visible,
+      .kraft-btn:focus-visible,
+      .folder-tab:focus-visible,
+      .stamp-action-btn:focus-visible {
+        outline: 2.5px solid var(--stamp-red);
+        outline-offset: 2px;
+      }
+
+      .node-row-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .node-name {
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: var(--ink-black);
+        line-height: 1.15;
+      }
+
+      .node-price {
+        font-size: 0.79rem;
+        font-weight: 800;
+        color: var(--ink-black);
+        white-space: nowrap;
+      }
+
+      .node-row-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        min-height: 34px;
+      }
+
+      .node-left-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .node-cat {
+        font-size: 0.67rem;
+        color: var(--ink-soft);
+      }
+
+      .node-stamp {
+        display: inline-block;
+        width: fit-content;
+        font-size: 0.64rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        padding: 1px 5px;
+        border: 1.5px solid currentColor;
+        border-radius: 2px;
+        transform: rotate(-1.6deg);
+      }
+
+      .node-art {
+        width: 68px;
+        height: 40px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        color: var(--ink-black);
+      }
+      .node-art svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Yellow Legal-Pad Slip for Ground Vacuum Hopper */
+      .node-card[data-id="vacuum"] {
+        background-color: var(--paper-yellow);
+        background-image:
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 14px,
+            rgba(95, 118, 145, 0.24) 14px,
+            rgba(95, 118, 145, 0.24) 15px
+          ),
+          var(--tex-paper);
+        background-blend-mode: normal, multiply;
+        border-color: #6b5b36;
+      }
+      .node-card[data-id="vacuum"][data-state="locked"] {
+        background-color: #dcd094;
+      }
+      .node-warning-line {
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: var(--stamp-red);
+        line-height: 1.18;
+      }
+
+      /* Multi-sheet stack wrapper for right-side Inspector Dossier */
+      .inspector-stack {
+        position: relative;
+        z-index: 6;
+      }
+      .inspector-under-1,
+      .inspector-under-2,
+      .inspector-under-3 {
+        position: absolute;
+        inset: 0;
+        border: 1px solid #94846c;
+        pointer-events: none;
+      }
+      .inspector-under-3 {
+        background: #dfd2b6;
+        transform: translate(7px, 7px) rotate(1.8deg);
+        box-shadow: 4px 7px 18px rgba(15, 9, 4, 0.42);
+      }
+      .inspector-under-2 {
+        background: #eae0ca;
+        transform: translate(-5px, 5px) rotate(-1.5deg);
+        box-shadow: 3px 5px 12px rgba(15, 9, 4, 0.32);
+      }
+      .inspector-under-1 {
+        background: #f2ead9;
+        transform: translate(3px, 3px) rotate(0.75deg);
+        box-shadow: 2px 4px 9px rgba(15, 9, 4, 0.25);
+      }
+
+      /* Right Pinned White Dossier Slip */
+      .inspector-sheet {
+        position: relative;
+        background-color: var(--paper-white);
+        background-image:
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 23px,
+            var(--paper-rule) 23px,
+            var(--paper-rule) 24px
+          ),
+          var(--tex-paper);
+        background-blend-mode: normal, multiply;
+        border: 1px solid #9c8c74;
+        padding: 20px 18px 16px;
+        box-shadow:
+          5px 7px 18px rgba(18, 12, 6, 0.38),
+          inset 0 0 24px rgba(110, 85, 55, 0.16);
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        transform: rotate(0.35deg);
+      }
+      /* Subtle pencil smudge at bottom-right of inspector slip */
+      .inspector-sheet::after {
+        content: "";
+        position: absolute;
+        right: 12px;
+        bottom: 52px;
+        width: 90px;
+        height: 28px;
+        background: radial-gradient(ellipse, rgba(60, 52, 44, 0.12) 0%, transparent 72%);
+        transform: rotate(-12deg);
+        pointer-events: none;
+      }
+
+      .inspector-clip {
+        position: absolute;
+        top: -17px;
+        right: 16px;
+        width: 34px;
+        pointer-events: none;
+        transform: rotate(3deg);
+        filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.45));
+      }
+
+      .insp-cat {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+        text-transform: uppercase;
+      }
+      .insp-title {
+        margin: 2px 0 0;
+        font-size: 1.12rem;
+        font-weight: 800;
+        color: var(--ink-black);
+      }
+      .insp-desc {
+        margin: 0;
+        font-size: 0.79rem;
+        color: var(--ink-soft);
+      }
+
+      .insp-box {
+        border: 1.5px solid #2b221a;
+        padding: 8px 10px;
+        background: rgba(255, 252, 245, 0.58);
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .insp-box-title {
+        font-size: 0.71rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-black);
+        margin-bottom: 1px;
+      }
+      .insp-kv {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.77rem;
+      }
+
+      .req-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.75rem;
+        padding: 3px 6px;
+        border: 1px dashed #8a7b68;
+      }
+      .req-row.met {
+        color: var(--stamp-green);
+        border-color: var(--stamp-green);
+        background: var(--stamp-green-bg);
+      }
+      .req-row.missing {
+        color: var(--stamp-red);
+        border-color: var(--stamp-red);
+        background: var(--stamp-red-bg);
+      }
+
+      .insp-illustration {
+        height: 112px;
+        display: grid;
+        place-items: center;
+        padding: 4px;
+        color: var(--ink-black);
+      }
+      .insp-illustration svg {
+        max-height: 104px;
+        max-width: 196px;
+      }
+
+      .stamp-action-btn {
+        width: 100%;
+        padding: 9px 12px;
+        border: 2.5px solid var(--stamp-green);
+        background: var(--stamp-green-bg);
+        color: var(--stamp-green);
+        font-size: 0.9rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transform: rotate(-1.6deg);
+        box-shadow: inset 0 0 0 1px var(--stamp-green);
+        transition: background-color 120ms ease, transform 100ms ease;
+      }
+      .stamp-action-btn:hover:not(:disabled) {
+        background: rgba(27, 105, 56, 0.16);
+        transform: rotate(0deg) scale(1.01);
+      }
+      .stamp-action-btn:disabled {
+        border-color: var(--stamp-locked);
+        box-shadow: none;
+        color: var(--stamp-locked);
+        background: rgba(80, 72, 62, 0.08);
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .insp-log {
+        border-top: 1.5px dashed #8a7b68;
+        padding-top: 8px;
+        font-size: 0.71rem;
+        color: var(--ink-soft);
+        min-height: 34px;
+      }
+
+      /* Folder & Desk Micro-props */
+      .binder-clip-left {
+        position: absolute;
+        left: -14px;
+        top: 52%;
+        width: 34px;
+        pointer-events: none;
+        z-index: 12;
+        filter: drop-shadow(2px 3px 4px rgba(15, 10, 4, 0.55));
+      }
+      .binder-clip-top {
+        position: absolute;
+        left: -12px;
+        top: 29%;
+        width: 28px;
+        pointer-events: none;
+        z-index: 12;
+        filter: drop-shadow(2px 3px 4px rgba(15, 10, 4, 0.5));
+      }
+      .folder-splatter {
+        position: absolute;
+        pointer-events: none;
+        opacity: 0.34;
+        z-index: 2;
+      }
+      .bottom-props {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: -14px;
+        height: 44px;
+        pointer-events: none;
+        z-index: 12;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+
+    @layer states {
+      .node-card[data-state="ready"] {
+        background-color: var(--paper-cream);
+        border-color: #3a2e22;
+      }
+      .node-card[data-state="ready"] .node-stamp {
+        color: var(--stamp-green);
+        background: var(--stamp-green-bg);
+      }
+
+      .node-card[data-state="owned"] {
+        background-color: #ead7ad;
+        border-color: var(--stamp-amber);
+      }
+      .node-card[data-state="owned"] .node-stamp {
+        color: var(--stamp-amber);
+        background: var(--stamp-amber-bg);
+      }
+
+      .node-card[data-state="locked"] {
+        background-color: var(--paper-locked);
+        border-color: #5a4f42;
+      }
+      .node-card[data-state="locked"] .node-stamp {
+        color: var(--stamp-locked);
+        border-color: transparent;
+        padding-inline: 0;
+        transform: none;
+      }
+
+      .node-card[data-state="dismantled"] {
+        background-color: var(--paper-dismantled);
+        border-color: var(--stamp-red);
+      }
+      .node-card[data-state="dismantled"] .node-stamp {
+        color: var(--stamp-red);
+        background: var(--stamp-red-bg);
+      }
+
+      .node-card[data-selected="true"] {
+        border-color: var(--stamp-red);
+        box-shadow:
+          0 0 0 1.5px var(--stamp-red),
+          3px 5px 12px rgba(25, 18, 10, 0.35),
+          inset 0 0 12px rgba(166, 47, 37, 0.12);
+      }
+
+      /* Subtle hand-handled ink smudge on select cards */
+      .node-card[data-id="fast_motor"]::after,
+      .node-card[data-id="opener"]::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        bottom: 2px;
+        width: 44px;
+        height: 16px;
+        background: radial-gradient(ellipse, rgba(30, 22, 16, 0.2) 0%, transparent 72%);
+        transform: rotate(-8deg);
+        pointer-events: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition: none !important;
+        }
+      }
+
+      @media (forced-colors: active) {
+        .node-card, .folder-tab, .kraft-btn, .stamp-action-btn {
+          border: 2px solid ButtonText;
+        }
+        .node-card[data-selected="true"] {
+          outline: 3px solid Highlight;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="desk-stage">
+    <!-- Peeking desk props under folder edges -->
+    <div class="desk-under-props" aria-hidden="true">
+      <!-- Folded blueprint scrap under bottom-left -->
+      <svg style="position:absolute; left:18%; bottom:-6px; width:160px; height:26px;" viewBox="0 0 160 26">
+        <path d="M4 26 L16 2 L148 4 L156 26 Z" fill="#e8dfd0" stroke="#7d6e5a" stroke-width="1"/>
+        <path d="M26 10 H120 M24 16 H95" stroke="#4d6782" stroke-width="1" stroke-dasharray="6 3"/>
+      </svg>
+      <!-- Yellow wooden pencil peeking on far right edge -->
+      <svg style="position:absolute; right:-10px; top:48%; width:22px; height:140px;" viewBox="0 0 22 140">
+        <path d="M6 12 L12 0 L18 12 V136 H6 Z" fill="#e6b84c" stroke="#5e4722" stroke-width="1"/>
+        <path d="M6 12 L12 0 L18 12 Z" fill="#ebd3b0" stroke="#5e4722" stroke-width="0.9"/>
+        <path d="M10 4 L12 0 L14 4 Z" fill="#2b2622"/>
+      </svg>
+    </div>
+
+    <!-- Stacked folder pages underneath -->
+    <div class="folder-stack-3" aria-hidden="true"></div>
+    <div class="folder-stack-2" aria-hidden="true"></div>
+    <div class="folder-stack-1" aria-hidden="true"></div>
+
+    <main class="manila-folder" aria-label="Архивная папка прогрессии оборудования">
+      <!-- Ink splatters & smudges matching reference -->
+      <svg class="folder-splatter" style="bottom: 185px; left: 145px; width: 110px;" viewBox="0 0 110 65" fill="#1c1611" aria-hidden="true">
+        <circle cx="26" cy="34" r="4.2"/><circle cx="38" cy="24" r="2.2"/><circle cx="15" cy="44" r="1.8"/>
+        <circle cx="56" cy="38" r="2.8"/><circle cx="72" cy="28" r="1.4"/><circle cx="45" cy="48" r="1.5"/>
+        <circle cx="88" cy="44" r="2"/><circle cx="64" cy="18" r="1.2"/>
+      </svg>
+      <svg class="folder-splatter" style="top: 124px; left: 325px; width: 75px;" viewBox="0 0 80 50" fill="#1c1611" aria-hidden="true">
+        <circle cx="18" cy="22" r="2.6"/><circle cx="29" cy="18" r="1.4"/><circle cx="12" cy="31" r="1.1"/><circle cx="42" cy="27" r="1.6"/>
+      </svg>
+
+      <!-- Top Bar -->
+      <header class="folder-top-bar">
+        <div class="title-stack-wrap">
+          <div class="title-stack-under" aria-hidden="true"></div>
+          <div class="title-label">
+            <img class="header-clip" src="../../assets/textures/ui/paperclip.svg" alt="" />
+            <h1 class="title-main">LOST &amp; FOUND // СЛУЖБА ПОТЕРЯННОГО БАГАЖА</h1>
+            <div class="title-sub">// ПРОГРЕССИЯ ОБОРУДОВАНИЯ</div>
+          </div>
+        </div>
+
+        <div class="hud-bar">
+          <div class="receipt-stack-wrap">
+            <div class="receipt-under" aria-hidden="true"></div>
+            <div class="receipt-slip" aria-live="polite">
+              <span class="receipt-stamp" id="balance-value">CREDITS: $1,500</span>
+              <div class="receipt-sub-row">
+                <span>CREDITS:</span>
+                <span id="balance-sub">$1,500</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="kraft-btn" id="add-funds-btn">+ $500</button>
+          <button type="button" class="kraft-btn" id="unlock-all-btn">Открыть всё</button>
+          <button type="button" class="kraft-btn" id="reset-btn">Сброс</button>
+        </div>
+      </header>
+
+      <!-- Peeking folder pocket sheets (4 staggered tabs & sheets) -->
+      <div class="pocket-sheets" aria-hidden="true">
+        <div class="pocket-tab-yellow" style="left: -4%; top: -10px; width: 42%; background: linear-gradient(180deg, #dfcb8c 0%, #cfb672 100%); transform: rotate(-1.3deg);"></div>
+        <div class="pocket-tab-yellow"></div>
+        <div class="pocket-tab-cream" style="right: 12px; top: 2px; width: 82%; background: #e8dcc4; transform: rotate(0.8deg);"></div>
+        <div class="pocket-tab-cream"></div>
+        <div class="pocket-flap-cover"></div>
+      </div>
+
+      <!-- Two black binder clips gripping the left edge -->
+      <svg class="binder-clip-top" viewBox="0 0 36 44" fill="none" aria-hidden="true">
+        <path d="M8 14 C2 14, 2 6, 10 8 L20 12" stroke="#c3cad1" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8 30 C2 30, 2 38, 10 36 L20 32" stroke="#c3cad1" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 10 L30 14 V30 L12 34 Z" fill="#23211e" stroke="#4e4a45" stroke-width="1.2"/>
+      </svg>
+      <svg class="binder-clip-left" viewBox="0 0 36 44" fill="none" aria-hidden="true">
+        <path d="M8 14 C2 14, 2 6, 10 8 L20 12" stroke="#c3cad1" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M8 30 C2 30, 2 38, 10 36 L20 32" stroke="#c3cad1" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M12 10 L31 14 V30 L12 34 Z" fill="#22201e" stroke="#4e4a45" stroke-width="1.2"/>
+        <path d="M15 14 L27 17 V27 L15 30 Z" fill="#383531"/>
+      </svg>
+
+      <!-- Manila Folder Tabs -->
+      <div class="tabs-strip" role="tablist" aria-label="Разделы папки">
+        <button type="button" class="folder-tab" role="tab" id="tab-tree" aria-selected="true" aria-controls="panel-tree">
+          [01] ДЕРЕВО АВТОМАТИЗАЦИИ (15)
+        </button>
+        <button type="button" class="folder-tab" role="tab" id="tab-catalog" aria-selected="false" aria-controls="panel-catalog">
+          [02] ИНСТРУМЕНТЫ И УДОБСТВА (8)
+        </button>
+      </div>
+
+      <!-- Workspace -->
+      <div class="folder-workspace">
+        <div class="board-area">
+          <div class="board-header-row">
+            <span class="board-heading" id="board-heading">[01] ДЕРЕВО АВТОМАТИЗАЦИИ (15)</span>
+            <div class="legend-strip" aria-label="Обозначения статусов">
+              <img class="legend-clip" src="../../assets/textures/ui/paperclip.svg" alt="" />
+              <span class="legend-item" style="color: var(--stamp-green)"><span class="legend-swatch"></span>Доступно</span>
+              <span class="legend-item" style="color: var(--stamp-amber)"><span class="legend-swatch"></span>Установлено</span>
+              <span class="legend-item" style="color: var(--stamp-locked)"><span class="legend-swatch"></span>Закрыто</span>
+              <span class="legend-item" style="color: var(--stamp-red)"><span class="legend-swatch"></span>Списано</span>
+            </div>
+          </div>
+
+          <div class="tree-scroll">
+            <!-- TAB 1: AUTOMATION TREE -->
+            <div id="panel-tree" role="tabpanel" aria-labelledby="tab-tree" class="tree-stage">
+              <svg class="tree-svg" id="tree-svg" aria-hidden="true"></svg>
+
+              <div class="dag-grid">
+                <!-- Col 1: Torn Notebook Sheet Stack + Masking Tape -->
+                <div style="position: relative;">
+                  <div class="roots-scrap-under" aria-hidden="true"></div>
+                  <div class="mask-tape" style="top:-7px; left:36%; transform:rotate(-2.5deg);"></div>
+                  <div class="mask-tape" style="bottom:-7px; left:28%; transform:rotate(2deg);"></div>
+                  <div class="roots-notebook-scrap">
+                    <div data-slot="turtle"></div>
+                    <div data-slot="conveyor"></div>
+                  </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="dag-col" style="position:relative;">
+                  <div class="mask-tape" style="top:196px; left:36%; width:42px; height:13px; transform:rotate(1.5deg); z-index:8;"></div>
+                  <div data-slot="turtle_capacity_2"></div>
+                  <div data-slot="turtle_speed_2"></div>
+                  <div data-slot="scanner"></div>
+                  <div data-slot="flipper"></div>
+                  <div data-slot="fast_motor"></div>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="dag-col" style="position:relative;">
+                  <div class="mask-tape" style="top:-6px; left:38%; width:40px; height:12px; transform:rotate(-2deg); z-index:8;"></div>
+                  <div data-slot="turtle_capacity_3"></div>
+                  <div data-slot="turtle_speed_3"></div>
+                  <div data-slot="vacuum"></div>
+                </div>
+              </div>
+
+              <!-- Bottom Workbench Section with physical horizontal fold crease -->
+              <section class="workbench-section" aria-label="Верстак">
+                <div class="section-meta-row">
+                  <span class="section-label">ВЕРСТАК (WORKBENCH)</span>
+                  <span class="section-note">Ветка открывателя / автономные модули верстака</span>
+                </div>
+                <div class="workbench-grid">
+                  <div class="dag-col">
+                    <div data-slot="opener"></div>
+                  </div>
+                  <div class="dag-col">
+                    <div data-slot="laser_cutter"></div>
+                    <div data-slot="hydraulic_cutters"></div>
+                  </div>
+                  <div class="dag-col">
+                    <div data-slot="confiscator"></div>
+                    <div data-slot="chute"></div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- TAB 2: TOOLS & AMENITIES -->
+            <div id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog" class="tab-hidden" inert style="position:relative; display:flex; flex-direction:column; gap:22px;">
+              <svg class="tree-svg" id="catalog-svg" aria-hidden="true"></svg>
+              <div>
+                <div class="section-meta-row">
+                  <span class="section-label">ИНСТРУМЕНТЫ ДОСМОТРА (INSPECTION TOOLS)</span>
+                  <span class="section-note">Независимые позиции · переключаются в руках клавишей Q</span>
+                </div>
+                <div class="flat-grid">
+                  <div data-slot="uv_light"></div>
+                  <div data-slot="seal_cutters"></div>
+                  <div data-slot="lockpick"></div>
+                  <div data-slot="decoder"></div>
+                </div>
+              </div>
+
+              <div class="workbench-section">
+                <div class="section-meta-row">
+                  <span class="section-label">УДОБСТВА СМЕНЫ (AMENITIES)</span>
+                  <span class="section-note">Tape Deck открывает кассеты Jazz &amp; Synthwave</span>
+                </div>
+                <div class="flat-grid">
+                  <div data-slot="tape_player"></div>
+                  <div data-slot="cassette_set"></div>
+                  <div data-slot="coffee_maker"></div>
+                  <div data-slot="desk_fan"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Pinned White Dossier Stack -->
+        <div class="inspector-stack">
+          <div class="inspector-under-3" aria-hidden="true"></div>
+          <div class="inspector-under-2" aria-hidden="true"></div>
+          <div class="inspector-under-1" aria-hidden="true"></div>
+          <aside class="inspector-sheet" aria-label="Бланк выбранного модуля">
+            <img class="inspector-clip" src="../../assets/textures/ui/paperclip.svg" alt="" />
+            <div>
+              <div class="insp-cat" id="insp-category">LOGISTICS</div>
+              <h2 class="insp-title" id="insp-name">Baggage Turtle</h2>
+            </div>
+
+            <p class="insp-desc" id="insp-desc">
+              Собирает по 1 сумке за рейс (1.1 м/с) и доставляет к зонам сброса в ангаре.
+            </p>
+
+            <div class="insp-box">
+              <div class="insp-box-title">ПАРАМЕТРЫ ЗАКАЗА</div>
+              <div class="insp-kv">
+                <span>ID ресурса:</span>
+                <code id="insp-id">&amp;"turtle"</code>
+              </div>
+              <div class="insp-kv">
+                <span>Стоимость:</span>
+                <strong id="insp-price">$350</strong>
+              </div>
+              <div class="insp-kv">
+                <span>Статус:</span>
+                <strong id="insp-status">ДОСТУПНО</strong>
+              </div>
+            </div>
+
+            <div class="insp-box">
+              <div class="insp-box-title">ТРЕБУЕТСЯ ПРЕДВАРИТЕЛЬНО</div>
+              <div id="insp-reqs-list" style="display:flex; flex-direction:column; gap:5px;"></div>
+            </div>
+
+            <div class="insp-illustration" id="insp-art" aria-hidden="true"></div>
+
+            <button type="button" class="stamp-action-btn" id="insp-buy-btn">УСТАНОВИТЬ ЗА $350</button>
+
+            <div class="insp-log" id="toast-log" aria-live="polite">
+              &gt; TERMINAL READY. SELECT MODULE TO INSPECT.
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Bottom tactile props -->
+      <div class="bottom-props" aria-hidden="true">
+        <div style="display:flex; align-items:flex-end; gap:14px;">
+          <img src="../../assets/textures/ui/paperclip.svg" alt="" style="width:20px; transform:rotate(72deg); opacity:0.92; filter:drop-shadow(1px 2px 3px rgba(0,0,0,0.45));" />
+          <svg width="96" height="44" viewBox="0 0 96 44" fill="none" style="filter:drop-shadow(2px 3px 4px rgba(0,0,0,0.52));">
+            <!-- Blue stamp pad -->
+            <rect x="4" y="22" width="34" height="18" rx="2" fill="#2c446e" stroke="#18263d" stroke-width="1.3" transform="rotate(-14 21 31)"/>
+            <rect x="7" y="25" width="28" height="10" rx="1" fill="#3a598f" transform="rotate(-14 21 31)"/>
+            <!-- Wooden rubber stamp -->
+            <path d="M40 34 L62 19 L74 30 L52 42 Z" fill="#5e3a22" stroke="#301c0f" stroke-width="1.2"/>
+            <path d="M55 21 L67 7 C71 3, 78 9, 74 13 L62 27 Z" fill="#8c5938" stroke="#301c0f" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:20px; margin-right: 320px;">
+          <!-- Realistic steel bolts/screws -->
+          <svg width="96" height="28" viewBox="0 0 96 28" fill="none" style="filter:drop-shadow(1px 2px 3px rgba(0,0,0,0.5));">
+            <path d="M10 18 L28 11 L30 15 L12 22 Z" fill="#b8c0c8" stroke="#3c4248" stroke-width="1"/>
+            <path d="M14 16 L16 20 M19 14 L21 18 M24 12 L26 16" stroke="#5b6268" stroke-width="0.8"/>
+            <rect x="6" y="15" width="6" height="9" rx="1" fill="#889098" stroke="#3c4248" stroke-width="1" transform="rotate(-20 9 19)"/>
+
+            <path d="M48 16 L66 20 L65 24 L47 20 Z" fill="#b8c0c8" stroke="#3c4248" stroke-width="1"/>
+            <path d="M53 17 L52 21 M58 18 L57 22 M63 19 L62 23" stroke="#5b6268" stroke-width="0.8"/>
+            <circle cx="46" cy="18" r="3.8" fill="#889098" stroke="#3c4248" stroke-width="1"/>
+
+            <path d="M74 21 L92 15 L93 18 L75 24 Z" fill="#aeb6be" stroke="#3c4248" stroke-width="1"/>
+          </svg>
+          <img src="../../assets/textures/ui/paperclip.svg" alt="" style="width:18px; transform:rotate(16deg); opacity:0.9; filter:drop-shadow(1px 2px 3px rgba(0,0,0,0.45));" />
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Generate realistic procedural paper & kraft cardboard textures onto offscreen canvases
+    (function generatePaperTextures() {
+      function makeTexture(size, baseRgb, fiberCount, speckleCount, stainCount) {
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d");
+
+        ctx.fillStyle = `rgb(${baseRgb[0]}, ${baseRgb[1]}, ${baseRgb[2]})`;
+        ctx.fillRect(0, 0, size, size);
+
+        // Mottled organic pulp clouds
+        for (let i = 0; i < 65; i++) {
+          const x = Math.random() * size;
+          const y = Math.random() * size;
+          const r = 18 + Math.random() * 55;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          const dark = Math.random() > 0.45;
+          g.addColorStop(0, dark ? "rgba(75, 52, 26, 0.055)" : "rgba(255, 245, 224, 0.055)");
+          g.addColorStop(1, "transparent");
+          ctx.fillStyle = g;
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+
+        // Cellulose speckles
+        for (let i = 0; i < speckleCount; i++) {
+          const x = Math.random() * size;
+          const y = Math.random() * size;
+          const s = 0.6 + Math.random() * 1.4;
+          ctx.fillStyle = Math.random() > 0.35
+            ? `rgba(60, 40, 20, ${0.06 + Math.random() * 0.14})`
+            : `rgba(255, 248, 232, ${0.08 + Math.random() * 0.12})`;
+          ctx.fillRect(x, y, s, s);
+        }
+
+        // Short organic paper fibers
+        ctx.lineWidth = 0.7;
+        for (let i = 0; i < fiberCount; i++) {
+          const x = Math.random() * size;
+          const y = Math.random() * size;
+          const ang = Math.random() * Math.PI * 2;
+          const len = 3 + Math.random() * 9;
+          ctx.strokeStyle = Math.random() > 0.4
+            ? `rgba(72, 48, 24, ${0.06 + Math.random() * 0.1})`
+            : `rgba(255, 246, 228, ${0.07 + Math.random() * 0.1})`;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.quadraticCurveTo(
+            x + Math.cos(ang + 0.3) * len * 0.5,
+            y + Math.sin(ang + 0.3) * len * 0.5,
+            x + Math.cos(ang) * len,
+            y + Math.sin(ang) * len
+          );
+          ctx.stroke();
+        }
+
+        // Subtle age spots
+        for (let i = 0; i < stainCount; i++) {
+          const x = Math.random() * size;
+          const y = Math.random() * size;
+          const r = 4 + Math.random() * 14;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, "rgba(88, 56, 24, 0.08)");
+          g.addColorStop(1, "transparent");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        return `url("${c.toDataURL("image/png")}")`;
+      }
+
+      const root = document.documentElement.style;
+      root.setProperty("--tex-kraft", makeTexture(320, [238, 224, 198], 950, 2600, 10));
+      root.setProperty("--tex-paper", makeTexture(256, [252, 248, 240], 450, 1400, 4));
+    })();
+
+    // Fine-line pen-and-ink technical drafting illustrations (0.9px-1.2px strokes, transparent paper wash, cross-hatching)
+    const ART = {
+      turtle: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="42" cy="43" rx="28" ry="3.2" fill="rgba(45,32,18,0.12)" stroke="none"/>
+        <!-- Rear wheels -->
+        <ellipse cx="22" cy="36" rx="4.2" ry="4.5" fill="#e5d7be" stroke-width="1.15"/>
+        <ellipse cx="22" cy="36" rx="1.6" ry="1.8" fill="#1c1611" stroke="none"/>
+        <ellipse cx="56" cy="32" rx="4.2" ry="4.5" fill="#e5d7be" stroke-width="1.15"/>
+        <ellipse cx="56" cy="32" rx="1.6" ry="1.8" fill="#1c1611" stroke="none"/>
+        <!-- Flatbed chassis -->
+        <path d="M12 28 L42 17 L66 24 L36 35 Z" fill="rgba(255,248,235,0.55)" stroke-width="1.15"/>
+        <path d="M12 28 V32 L36 39 L66 28 V24" fill="rgba(168,142,102,0.35)" stroke-width="1.15"/>
+        <path d="M36 35 V39" stroke-width="1"/>
+        <!-- Crosshatch shading on bed skirt -->
+        <path d="M16 30 V33 M21 31.5 V34.5 M26 33 V36 M31 34.5 V37.5" stroke-width="0.7" opacity="0.65"/>
+        <!-- Front wheel -->
+        <ellipse cx="38" cy="39" rx="4.4" ry="4.6" fill="#e5d7be" stroke-width="1.2"/>
+        <ellipse cx="38" cy="39" rx="1.7" ry="1.8" fill="#1c1611" stroke="none"/>
+        <!-- Cab / Engine hood -->
+        <path d="M44 24 V16 L53 12 L62 15 V23 L53 26 Z" fill="rgba(235,220,192,0.68)" stroke-width="1.15"/>
+        <path d="M44 16 L53 19 L62 15 M53 19 V26" stroke-width="0.95"/>
+        <path d="M47 15 L53 12.8 L59 14.8 L53 17 Z" fill="#f5efe2" stroke-width="0.8"/>
+        <!-- Strapped suitcase on bed -->
+        <path d="M18 25 V17 L30 12 L40 15 V23 L28 28 Z" fill="#f5efe2" stroke-width="1.15"/>
+        <path d="M18 17 L28 20 L40 15 M28 20 V28" stroke-width="0.95"/>
+        <path d="M23 15 L33 18 M25 14 V12 L30 10.5 V12.5" stroke-width="0.85"/>
+        <!-- Hatching on suitcase side -->
+        <path d="M31 20 V26 M34 19 V25 M37 17.5 V23.5" stroke-width="0.65" opacity="0.55"/>
+      </svg>`,
+
+      turtle_capacity_2: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="40" cy="44" rx="28" ry="3" fill="rgba(45,32,18,0.12)" stroke="none"/>
+        <path d="M10 35 L40 24 L70 33 L40 43 Z" fill="rgba(180,152,112,0.35)" stroke-width="1.15"/>
+        <path d="M10 35 V38 L40 46 L70 36 V33" stroke-width="1.1"/>
+        <path d="M16 32 V17 L29 12 L38 15 V30 L25 35 Z" fill="#f5efe2" stroke-width="1.15"/>
+        <path d="M16 17 L25 20 L38 15 M25 20 V35" stroke-width="0.95"/>
+        <path d="M28 20 V33 M32 18.5 V31.5 M35 17 V30" stroke-width="0.65" opacity="0.5"/>
+        <path d="M41 33 V18 L54 13 L63 16 V31 L50 36 Z" fill="rgba(235,220,192,0.75)" stroke-width="1.15"/>
+        <path d="M41 18 L50 21 L63 16 M50 21 V36" stroke-width="0.95"/>
+        <path d="M25 13 V10.5 L30 9.5 V12 M50 14 V11.5 L55 10.5 V13" stroke-width="0.85"/>
+      </svg>`,
+
+      turtle_capacity_3: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="40" cy="45" rx="29" ry="3" fill="rgba(45,32,18,0.12)" stroke="none"/>
+        <path d="M11 36 L40 26 L69 34 L40 44 Z" fill="rgba(168,142,102,0.35)" stroke-width="1.1"/>
+        <path d="M15 34 V22 L28 17 L38 20 V32 L25 37 Z" fill="#f5efe2" stroke-width="1.1"/>
+        <path d="M15 22 L25 25 L38 20 M25 25 V37" stroke-width="0.9"/>
+        <path d="M41 34 V22 L54 17 L64 20 V32 L51 37 Z" fill="rgba(235,220,192,0.75)" stroke-width="1.1"/>
+        <path d="M41 22 L51 25 L64 20 M51 25 V37" stroke-width="0.9"/>
+        <path d="M21 19 V9 L34 4 L43 7 V17 L30 22 Z" fill="#f5efe2" stroke-width="1.1"/>
+        <path d="M21 9 L30 12 L43 7 M30 12 V22" stroke-width="0.9"/>
+        <path d="M44 19 V10 L56 6 L63 8 V17 L51 21 Z" fill="rgba(235,220,192,0.8)" stroke-width="1.1"/>
+        <path d="M44 10 L51 12 L63 8 M51 12 V21" stroke-width="0.9"/>
+      </svg>`,
+
+      turtle_speed_2: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="42" cy="26" r="18" fill="rgba(235,220,192,0.6)" stroke-width="1.2"/>
+        <circle cx="42" cy="26" r="14.5" fill="#f5efe2" stroke-width="0.95"/>
+        <path d="M30 34 A13 13 0 1 1 54 34" stroke-width="1" stroke-dasharray="1.5 2.5"/>
+        <path d="M42 13 V16 M31 18 L33 20 M53 18 L51 20 M28 26 H31 M53 26 H56" stroke-width="0.9"/>
+        <path d="M42 26 L51 17" stroke="#a62f25" stroke-width="1.5"/>
+        <circle cx="42" cy="26" r="2.2" fill="#1c1611"/>
+        <path d="M10 21 H20 M7 26 H18 M11 31 H20" stroke-width="0.9" opacity="0.7"/>
+      </svg>`,
+
+      turtle_speed_3: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 19 L38 11 L52 16 V32 L28 40 L14 35 Z" fill="rgba(235,220,192,0.65)" stroke-width="1.2"/>
+        <path d="M14 19 L28 24 L52 16 M28 24 V40" stroke-width="0.95"/>
+        <path d="M32 25 L48 19 M32 29 L48 23 M32 33 L48 27" stroke-width="0.8"/>
+        <circle cx="58" cy="26" r="6.5" fill="#f5efe2" stroke-width="1.1"/>
+        <circle cx="58" cy="26" r="2.2" fill="#1c1611"/>
+        <path d="M48 4 L40 15 H46 L43 24 L53 13 H47 Z" fill="#efe09a" stroke-width="1"/>
+      </svg>`,
+
+      vacuum: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="36" cy="44" rx="26" ry="3" fill="rgba(45,32,18,0.12)" stroke="none"/>
+        <path d="M14 19 L36 11 L48 15 V35 L26 43 L14 38 Z" fill="rgba(235,220,192,0.68)" stroke-width="1.2"/>
+        <path d="M14 19 L26 23 L48 15 M26 23 V43" stroke-width="0.95"/>
+        <path d="M21 14 L25 7 H41 L37 15 Z" fill="#f5efe2" stroke-width="1.1"/>
+        <circle cx="20" cy="30" r="5" fill="#e5d7be" stroke-width="1"/>
+        <path d="M20 26 V34 M16 30 H24" stroke-width="0.85"/>
+        <path d="M48 24 H58 C64 24, 66 15, 70 12" stroke-width="2.2"/>
+        <path d="M66 12 L71 10 L71 16" stroke-width="1.1"/>
+      </svg>`,
+
+      conveyor: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="40" cy="44" rx="29" ry="3" fill="rgba(45,32,18,0.12)" stroke="none"/>
+        <!-- Legs -->
+        <path d="M16 31 V40 M38 38 V44 M64 27 V37" stroke-width="1.2"/>
+        <!-- Belt deck -->
+        <path d="M10 26 L44 13 L70 21 L36 34 Z" fill="rgba(235,220,192,0.72)" stroke-width="1.15"/>
+        <path d="M10 26 V30 L36 38 L70 25 V21" fill="rgba(168,142,102,0.38)" stroke-width="1.15"/>
+        <path d="M15 26 L44 15 L65 21.5 L36 32.5 Z" fill="rgba(60,48,36,0.18)" stroke-width="0.9"/>
+        <!-- Rollers -->
+        <circle cx="15" cy="30" r="1.4" fill="#1c1611" stroke="none"/>
+        <circle cx="25" cy="33" r="1.4" fill="#1c1611" stroke="none"/>
+        <circle cx="35" cy="36" r="1.4" fill="#1c1611" stroke="none"/>
+        <circle cx="52" cy="29.5" r="1.4" fill="#1c1611" stroke="none"/>
+        <circle cx="64" cy="25" r="1.4" fill="#1c1611" stroke="none"/>
+        <!-- Suitcase -->
+        <path d="M29 21 V13 L40 9 L48 12 V20 L37 24 Z" fill="#f5efe2" stroke-width="1.15"/>
+        <path d="M29 13 L37 16 L48 12 M37 16 V24" stroke-width="0.95"/>
+        <path d="M36 11 V8.5 L41 7.5 V10" stroke-width="0.85"/>
+      </svg>`,
+
+      scanner: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 35 L40 23 L72 33 L40 45 Z" fill="rgba(168,142,102,0.35)" stroke-width="1.1"/>
+        <path d="M21 32 V14 L40 7 L59 13 V31 L40 38 Z" fill="#f5efe2" stroke-width="1.15"/>
+        <path d="M21 14 L40 20 L59 13 M40 20 V38" stroke-width="0.95"/>
+        <path d="M26 31 V20 L36 16.5 V27.5 Z" fill="rgba(45,36,28,0.75)" stroke-width="0.9"/>
+        <rect x="44" y="21" width="9" height="7" fill="rgba(45,36,28,0.8)" stroke-width="0.8"/>
+        <path d="M46 24.5 H51" stroke="#73c287" stroke-width="1"/>
+        <rect x="37" y="4" width="6" height="3.5" fill="#f0b354" stroke-width="0.8"/>
+      </svg>`,
+
+      flipper: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 33 L42 21 L70 30 L38 42 Z" fill="rgba(235,220,192,0.65)" stroke-width="1.15"/>
+        <path d="M10 33 V37 L38 46 L70 34 V30" fill="rgba(168,142,102,0.35)" stroke-width="1.15"/>
+        <rect x="16" y="18" width="13" height="5" rx="1" fill="#e5d7be" stroke-width="1" transform="rotate(-18 22 20)"/>
+        <path d="M28 19 L38 16" stroke-width="1.4"/>
+        <path d="M35 28 L56 12 L59 15 L38 31 Z" fill="#f5efe2" stroke-width="1.15"/>
+        <circle cx="37" cy="29.5" r="2.6" fill="#e5d7be" stroke-width="1"/>
+        <path d="M54 8 H64 V18" stroke="#1b6938" stroke-width="1.3"/>
+      </svg>`,
+
+      fast_motor: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 20 L37 11 L51 16 V32 L27 41 L13 36 Z" fill="rgba(235,220,192,0.68)" stroke-width="1.15"/>
+        <path d="M13 20 L27 25 L51 16 M27 25 V41" stroke-width="0.95"/>
+        <path d="M31 27 L47 21 M31 31 L47 25 M31 35 L47 29" stroke-width="0.8"/>
+        <path d="M51 24 H59" stroke-width="1.8"/>
+        <circle cx="62" cy="24" r="6" fill="#f5efe2" stroke-width="1.1"/>
+        <circle cx="62" cy="24" r="2" fill="#1c1611" stroke="none"/>
+      </svg>`,
+
+      opener: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 38 L40 28 L66 36 L40 46 Z" fill="rgba(168,142,102,0.35)" stroke-width="1.15"/>
+        <path d="M22 35 V10 L36 5 L47 9 V18 L31 23 V34 Z" fill="rgba(235,220,192,0.72)" stroke-width="1.15"/>
+        <path d="M22 10 L31 13 L47 9 M31 13 V23" stroke-width="0.95"/>
+        <rect x="36" y="16" width="7" height="8" fill="#e5d7be" stroke-width="1"/>
+        <path d="M39.5 24 V30 M33 30 H46" stroke-width="1.4"/>
+        <path d="M52 40 L62 37 L67 40 L57 43 Z" fill="#f5efe2" stroke-width="1"/>
+      </svg>`,
+
+      laser_cutter: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 7 L40 3 L54 7 V19 L40 23 L26 19 Z" fill="rgba(235,220,192,0.72)" stroke-width="1.15"/>
+        <path d="M26 7 L40 11 L54 7 M40 11 V23" stroke-width="0.95"/>
+        <path d="M34 22 L38 29 H42 L46 22" fill="#e5d7be" stroke-width="1"/>
+        <path d="M40 29 V41" stroke="#a62f25" stroke-width="1.8"/>
+        <ellipse cx="40" cy="43" rx="14" ry="3.5" fill="#f5efe2" stroke-width="1"/>
+      </svg>`,
+
+      hydraulic_cutters: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="29" y="6" width="22" height="11" rx="1.5" fill="rgba(235,220,192,0.7)" stroke-width="1.1"/>
+        <path d="M34 17 L25 28 M46 17 L55 28" stroke-width="1.6"/>
+        <path d="M20 27 L40 43 L44 39 L26 23 Z" fill="#f5efe2" stroke-width="1.15"/>
+        <path d="M60 27 L40 43 L36 39 L54 23 Z" fill="#e5d7be" stroke-width="1.15"/>
+        <circle cx="40" cy="35" r="2.8" fill="#1c1611"/>
+      </svg>`,
+
+      confiscator: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 10 H46" stroke-width="2"/>
+        <rect x="23" y="6" width="12" height="7" fill="#e5d7be" stroke-width="1.05"/>
+        <path d="M29 13 L41 21 V27" stroke-width="1.6"/>
+        <path d="M33 27 V34 A8 8 0 0 0 49 34 V27" stroke="#a62f25" stroke-width="2.6"/>
+        <rect x="37" y="40" width="8" height="5" fill="#f5efe2" stroke-width="0.95"/>
+      </svg>`,
+
+      chute: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 12 L22 8 L52 27 L40 32 Z" fill="#f5efe2" stroke-width="1.15"/>
+        <path d="M10 12 V19 L40 38 L52 33 V27" fill="rgba(168,142,102,0.38)" stroke-width="1.15"/>
+        <path d="M40 32 H68 L64 41 H40 Z" fill="rgba(235,220,192,0.72)" stroke-width="1.1"/>
+        <circle cx="46" cy="36.5" r="1.6" fill="#1c1611" stroke="none"/>
+        <circle cx="53" cy="36.5" r="1.6" fill="#1c1611" stroke="none"/>
+        <circle cx="60" cy="36.5" r="1.6" fill="#1c1611" stroke="none"/>
+      </svg>`,
+
+      uv_light: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 29 L33 18 L38 26 L16 37 Z" fill="rgba(75,62,48,0.7)" stroke-width="1.15"/>
+        <path d="M33 18 L43 12 L49 24 L38 26 Z" fill="#e5d7be" stroke-width="1.15"/>
+        <ellipse cx="46" cy="18" rx="2.6" ry="6" transform="rotate(-24 46 18)" fill="#efe09a" stroke-width="1"/>
+        <path d="M51 15 L67 9 M52 19 L69 20 M51 23 L66 30" stroke="#5d3f8c" stroke-width="1.15" stroke-dasharray="3 2"/>
+      </svg>`,
+
+      seal_cutters: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 16 C22 18, 32 22, 40 26" stroke="#a62f25" stroke-width="3"/>
+        <path d="M12 37 C22 35, 32 31, 40 27" stroke="#a62f25" stroke-width="3"/>
+        <path d="M38 24 L58 17 L52 26 Z" fill="#f5efe2" stroke-width="1.1"/>
+        <path d="M38 28 L58 35 L52 26 Z" fill="#e5d7be" stroke-width="1.1"/>
+        <circle cx="40" cy="26" r="2.6" fill="#1c1611"/>
+        <path d="M56 10 V40" stroke="#1b6938" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+      </svg>`,
+
+      lockpick: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M48 20 V14 A8 8 0 0 1 64 14 V20" stroke-width="2"/>
+        <rect x="44" y="20" width="24" height="21" rx="2" fill="rgba(235,220,192,0.75)" stroke-width="1.15"/>
+        <circle cx="56" cy="29" r="2.4" fill="#1c1611" stroke="none"/>
+        <path d="M56 31 V36" stroke-width="1.5"/>
+        <rect x="10" y="20" width="16" height="4.5" rx="1" fill="#483c30" stroke-width="1"/>
+        <path d="M26 22 H46 L50 19 M12 35 H48 L52 31" stroke-width="1.4"/>
+      </svg>`,
+
+      decoder: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 10 H43 L47 14 V41 H22 L18 37 Z" fill="rgba(235,220,192,0.75)" stroke-width="1.15"/>
+        <rect x="23" y="14" width="19" height="9" fill="#3b3229" stroke-width="0.9"/>
+        <path d="M26 18.5 H39" stroke="#73c287" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <path d="M47 22 C55 22, 54 31, 60 31" stroke-width="1.2"/>
+        <circle cx="64" cy="31" r="6.5" fill="#f5efe2" stroke-width="1.1"/>
+        <circle cx="64" cy="31" r="2.4" fill="#e5d7be" stroke-width="0.9"/>
+      </svg>`,
+
+      tape_player: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 15 L20 11 H63 L67 15 V39 H13 Z" fill="rgba(235,220,192,0.72)" stroke-width="1.15"/>
+        <rect x="18" y="20" width="27" height="14" rx="1" fill="#3b3229" stroke-width="0.95"/>
+        <circle cx="26" cy="27" r="3" fill="#f5efe2" stroke-width="0.8"/>
+        <circle cx="37" cy="27" r="3" fill="#f5efe2" stroke-width="0.8"/>
+        <circle cx="56" cy="27" r="6.5" fill="#e5d7be" stroke-width="1"/>
+        <path d="M20 13 H26 M30 13 H36 M40 13 H46" stroke-width="1.3"/>
+      </svg>`,
+
+      cassette_set: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="9" width="38" height="24" rx="2" fill="rgba(210,185,145,0.7)" stroke-width="1.1"/>
+        <rect x="19" y="13" width="28" height="7" fill="#efe09a" stroke-width="0.8"/>
+        <rect x="28" y="17" width="38" height="24" rx="2" fill="#f5efe2" stroke-width="1.15"/>
+        <rect x="33" y="21" width="28" height="7" fill="#e5d7be" stroke-width="0.8"/>
+        <circle cx="40" cy="33" r="2.4" fill="#1c1611" stroke="none"/>
+        <circle cx="54" cy="33" r="2.4" fill="#1c1611" stroke="none"/>
+      </svg>`,
+
+      coffee_maker: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 10 H46 V43 H18 Z" fill="rgba(235,220,192,0.72)" stroke-width="1.15"/>
+        <path d="M31 24 H46 L48 38 H29 Z" fill="#f5efe2" stroke-width="1.1"/>
+        <path d="M30 32 H47 L48 38 H29 Z" fill="#4e3524" stroke="none"/>
+        <path d="M46 26 H51 A3 3 0 0 1 51 33 H47" stroke-width="1.1"/>
+        <path d="M56 17 C54 13, 58 11, 56 7 M62 19 C60 15, 64 13, 62 9" stroke-width="1" opacity="0.7"/>
+      </svg>`,
+
+      desk_fan: `<svg viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="40" cy="43" rx="13" ry="3.5" fill="rgba(210,185,145,0.7)" stroke-width="1.1"/>
+        <path d="M40 41 V31" stroke-width="2"/>
+        <circle cx="40" cy="19" r="13.5" fill="rgba(245,239,226,0.55)" stroke-width="1.15"/>
+        <circle cx="40" cy="19" r="9" stroke-width="0.6" stroke-dasharray="2 2"/>
+        <path d="M40 19 C35 11, 43 8, 45 13 Z" fill="rgba(72,60,48,0.65)" stroke-width="0.9"/>
+        <path d="M40 19 C48 17, 50 25, 44 26 Z" fill="rgba(72,60,48,0.65)" stroke-width="0.9"/>
+        <path d="M40 19 C34 27, 28 21, 34 16 Z" fill="rgba(72,60,48,0.65)" stroke-width="0.9"/>
+        <circle cx="40" cy="19" r="2.2" fill="#f5efe2" stroke-width="0.95"/>
+      </svg>`,
+
+      padlock: `<svg viewBox="0 0 46 46" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 20 V14 A8 8 0 0 1 31 14 V20" stroke-width="2.1"/>
+        <rect x="11" y="20" width="24" height="19" rx="2.5" fill="rgba(235,220,192,0.45)" stroke-width="1.2"/>
+        <path d="M14 23 H32" stroke-width="0.7" opacity="0.4"/>
+        <circle cx="23" cy="28" r="2.2" fill="none" stroke-width="1.2"/>
+        <path d="M23 30.2 V34" stroke-width="1.5"/>
+      </svg>`
+    };
+
+    const PRODUCTS = [
+      { id: "turtle", name: "Baggage Turtle", price: 350, category: "Logistics", reqs: [], desc: "Собирает по 1 сумке за рейс (1.1 м/с) и доставляет к зонам сброса в ангаре." },
+      { id: "turtle_capacity_2", name: "Turtle · Capacity II", price: 220, category: "Logistics", reqs: ["turtle"], desc: "Увеличивает вместимость черепашки до 2 сумок за рейс." },
+      { id: "turtle_capacity_3", name: "Turtle · Capacity III", price: 500, category: "Logistics", reqs: ["turtle_capacity_2"], desc: "Увеличивает вместимость черепашки до 4 сумок за рейс." },
+      { id: "turtle_speed_2", name: "Turtle · Drive II", price: 180, category: "Logistics", reqs: ["turtle"], desc: "Повышает скорость передвижения черепашки до 1.8 м/с." },
+      { id: "turtle_speed_3", name: "Turtle · Drive III", price: 420, category: "Logistics", reqs: ["turtle_speed_2"], desc: "Повышает скорость передвижения черепашки до 2.6 м/с." },
+      { id: "vacuum", name: "Ground Vacuum Hopper", price: 1200, category: "Logistics", reqs: ["turtle", "conveyor"], note: "Разбирает Baggage Turtle на турбину", desc: "Разбирает Baggage Turtle на турбину и засасывает сумки с перрона напрямую на сортировочную линию." },
+
+      { id: "conveyor", name: "Sorting Conveyor Line", price: 320, category: "Sorting Line", reqs: [], desc: "Устанавливает моторизованную сортировочную ленту и выходной лоток в ангаре." },
+      { id: "scanner", name: "Conveyor Analyzer", price: 450, category: "Sorting Line", reqs: ["conveyor"], desc: "Проверяет директивы безопасности: чистые сумки сертифицирует в архив, нарушения — на верстак." },
+      { id: "flipper", name: "Pneumatic Flipper", price: 550, category: "Sorting Line", reqs: ["conveyor"], desc: "Автоматически отправляет проверенные чистые сумки в архив, а сработавшие — на верстак." },
+      { id: "fast_motor", name: "High-Speed Motor", price: 300, category: "Sorting Line", reqs: ["conveyor"], desc: "Разгоняет ленту до 5.2 м/с и пропускает несколько сумок одновременно." },
+
+      { id: "opener", name: "Pneumatic Bench Opener", price: 400, category: "Workbench", reqs: [], desc: "Открыватель на верстаке: педаль запускает цикл 0.3 сек. Принимает режущие насадки." },
+      { id: "laser_cutter", name: "Laser Cutter Attachment", price: 180, category: "Workbench", reqs: ["opener"], desc: "Позволяет открывателю на верстаке вскрывать кодовые замки." },
+      { id: "hydraulic_cutters", name: "Hydraulic Cutter", price: 250, category: "Workbench", reqs: ["opener"], desc: "Позволяет открывателю на верстаке вскрывать жёсткие металлические кейсы." },
+      { id: "confiscator", name: "Magnetic Confiscator Arm", price: 500, category: "Workbench", reqs: [], desc: "Магнитный манипулятор: отправляет запрещённые находки из открытых сумок в приёмный бункер." },
+      { id: "chute", name: "Workbench Archive Chute", price: 250, category: "Workbench", reqs: [], desc: "Архивный жёлоб у верстака: сдвиньте пустую сумку на ролики, чтобы засчитать её в архив." },
+
+      { id: "uv_light", name: "UV Inspection Lamp", price: 75, category: "Inspection Tools", reqs: [], desc: "Нажмите V или кликните лампой в руках, чтобы проявить невидимые надписи." },
+      { id: "seal_cutters", name: "Seal Cutters", price: 50, category: "Inspection Tools", reqs: [], desc: "Выберите на Q и кликните по защитной пломбе, чтобы перерезать её." },
+      { id: "lockpick", name: "Lockpick", price: 80, category: "Inspection Tools", reqs: [], desc: "Выберите на Q и кликните по навесному замку для вскрытия через skill check." },
+      { id: "decoder", name: "Electronic Dial Decoder", price: 220, category: "Inspection Tools", reqs: [], desc: "Выберите на Q и кликните по кодовому замку, чтобы расшифровать за 1.5 сек." },
+
+      { id: "tape_player", name: "Tape Deck & Cassette 01", price: 60, category: "Amenities", reqs: [], desc: "Кассетная дека на столе: воспроизведение и остановка первой кассеты." },
+      { id: "cassette_set", name: "Jazz & Synthwave Tapes", price: 40, category: "Amenities", reqs: ["tape_player"], desc: "Добавляет 2 трека в деку. Переключение через коробку с кассетами." },
+      { id: "coffee_maker", name: "Electric Coffee Maker", price: 110, category: "Amenities", reqs: [], desc: "Даёт +30% к скорости ходьбы на 3 минуты." },
+      { id: "desk_fan", name: "Desk Fan & Souvenirs", price: 35, category: "Amenities", reqs: [], desc: "Добавляет работающий вентилятор и сувениры на стол в ангаре." }
+    ];
+
+    const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+    const state = {
+      balance: 1500,
+      owned: new Set(),
+      selectedId: "turtle"
+    };
+
+    const els = {
+      balance: document.getElementById("balance-value"),
+      balanceSub: document.getElementById("balance-sub"),
+      svg: document.getElementById("tree-svg"),
+      catalogSvg: document.getElementById("catalog-svg"),
+      panelTree: document.getElementById("panel-tree"),
+      panelCatalog: document.getElementById("panel-catalog"),
+      tabTree: document.getElementById("tab-tree"),
+      tabCatalog: document.getElementById("tab-catalog"),
+      boardHeading: document.getElementById("board-heading"),
+      inspCategory: document.getElementById("insp-category"),
+      inspName: document.getElementById("insp-name"),
+      inspDesc: document.getElementById("insp-desc"),
+      inspId: document.getElementById("insp-id"),
+      inspPrice: document.getElementById("insp-price"),
+      inspStatus: document.getElementById("insp-status"),
+      inspReqsList: document.getElementById("insp-reqs-list"),
+      inspArt: document.getElementById("insp-art"),
+      inspBuyBtn: document.getElementById("insp-buy-btn"),
+      toast: document.getElementById("toast-log")
+    };
+
+    function getProductState(p) {
+      if (p.id.startsWith("turtle") && state.owned.has("vacuum")) {
+        return "dismantled";
+      }
+      if (state.owned.has(p.id)) {
+        return "owned";
+      }
+      return p.reqs.every(reqId => state.owned.has(reqId)) ? "ready" : "locked";
+    }
+
+    function statusLabel(st) {
+      switch (st) {
+        case "owned": return "УСТАНОВЛЕНО";
+        case "ready": return "ДОСТУПНО";
+        case "dismantled": return "СПИСАНО";
+        default: return "ЗАКРЫТО";
+      }
+    }
+
+    function logMsg(msg) {
+      els.toast.textContent = `> ${msg}`;
+    }
+
+    function buyProduct(id) {
+      const p = byId[id];
+      const st = getProductState(p);
+      if (st !== "ready") {
+        logMsg(`Отказано (${p.name}): статус ${statusLabel(st)}.`);
+        return;
+      }
+      if (state.balance < p.price) {
+        logMsg(`Недостаточно средств для ${p.name} (нужно $${p.price}).`);
+        return;
+      }
+      state.balance -= p.price;
+      state.owned.add(id);
+      if (id === "vacuum") {
+        logMsg("GROUND VACUUM INSTALLED: Baggage Turtle разобрана на турбину.");
+      } else {
+        logMsg(`Установлено: ${p.name} (-$${p.price}).`);
+      }
+      render();
+    }
+
+    function createCards() {
+      for (const p of PRODUCTS) {
+        const slot = document.querySelector(`[data-slot="${p.id}"]`);
+        if (!slot) continue;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "node-card";
+        btn.dataset.id = p.id;
+        btn.innerHTML = `
+          <div class="node-row-top">
+            <span class="node-name">${p.name}</span>
+            <span class="node-price">$${p.price}</span>
+          </div>
+          ${p.note ? `<div class="node-warning-line">⚠ ${p.note}</div>` : ""}
+          <div class="node-row-bottom">
+            <div class="node-left-info">
+              <span class="node-stamp"></span>
+              <span class="node-cat">${p.category}</span>
+            </div>
+            <div class="node-art" aria-hidden="true"></div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedId = p.id;
+          render();
+        });
+        btn.addEventListener("dblclick", () => {
+          state.selectedId = p.id;
+          buyProduct(p.id);
+        });
+        slot.replaceWith(btn);
+      }
+    }
+
+    function renderInspector() {
+      const p = byId[state.selectedId];
+      if (!p) return;
+      const st = getProductState(p);
+      els.inspCategory.textContent = p.category.toUpperCase();
+      els.inspName.textContent = p.name;
+      els.inspDesc.textContent = p.desc;
+      els.inspId.textContent = `&"${p.id}"`;
+      els.inspPrice.textContent = `$${p.price}`;
+      els.inspStatus.textContent = statusLabel(st);
+      els.inspArt.innerHTML = ART[p.id] || "";
+
+      els.inspReqsList.innerHTML = "";
+      if (p.reqs.length === 0) {
+        els.inspReqsList.innerHTML = `<span style="font-size:0.78rem; color: var(--ink-soft);">Базовый модуль (без зависимостей)</span>`;
+      } else {
+        for (const reqId of p.reqs) {
+          const req = byId[reqId];
+          const met = state.owned.has(reqId);
+          const row = document.createElement("div");
+          row.className = `req-row ${met ? "met" : "missing"}`;
+          row.innerHTML = `<span>${req.name}</span><span>${met ? "[✓] ОК" : "[ ] НЕТ"}</span>`;
+          els.inspReqsList.appendChild(row);
+        }
+      }
+
+      const canBuy = st === "ready" && state.balance >= p.price;
+      els.inspBuyBtn.disabled = !canBuy;
+      if (st === "owned") {
+        els.inspBuyBtn.textContent = "УСТАНОВЛЕНО";
+      } else if (st === "dismantled") {
+        els.inspBuyBtn.textContent = "СПИСАНО (VACUUM)";
+      } else if (st === "locked") {
+        els.inspBuyBtn.textContent = "ТРЕБУЕТСЯ ДОПУСК";
+      } else if (state.balance < p.price) {
+        els.inspBuyBtn.textContent = `НЕ ХВАТАЕТ $${p.price - state.balance}`;
+      } else {
+        els.inspBuyBtn.textContent = `УСТАНОВИТЬ ЗА $${p.price}`;
+      }
+    }
+
+    function drawConnections() {
+      if (!els.panelCatalog.classList.contains("tab-hidden")) {
+        const catRect = els.panelCatalog.getBoundingClientRect();
+        els.catalogSvg.setAttribute("viewBox", `0 0 ${catRect.width} ${catRect.height}`);
+        const tapeEl = els.panelCatalog.querySelector('.node-card[data-id="tape_player"]');
+        const setEl = els.panelCatalog.querySelector('.node-card[data-id="cassette_set"]');
+        if (tapeEl && setEl) {
+          const tRect = tapeEl.getBoundingClientRect();
+          const sRect = setEl.getBoundingClientRect();
+          const x1 = tRect.right - catRect.left;
+          const y1 = tRect.top + tRect.height / 2 - catRect.top;
+          const x2 = sRect.left - catRect.left - 3;
+          const y2 = sRect.top + sRect.height / 2 - catRect.top;
+          const isLocked = !state.owned.has("tape_player");
+          els.catalogSvg.innerHTML = `
+            <defs>
+              <marker id="cat-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c1611" />
+              </marker>
+            </defs>
+            <path d="M ${x1} ${y1} L ${x2} ${y2}" fill="none" stroke="#1c1611" stroke-width="${isLocked ? "1.4" : "1.9"}" ${isLocked ? 'stroke-dasharray="4 3"' : ""} marker-end="url(#cat-arrow)" />
+          `;
+        }
+      }
+      if (els.panelTree.classList.contains("tab-hidden")) return;
+      const stageRect = els.panelTree.getBoundingClientRect();
+      els.svg.setAttribute("viewBox", `0 0 ${stageRect.width} ${stageRect.height}`);
+      els.svg.innerHTML = `
+        <defs>
+          <marker id="ink-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c1611" />
+          </marker>
+          <marker id="ink-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a62f25" />
+          </marker>
+        </defs>
+      `;
+
+      for (const child of PRODUCTS) {
+        const childEl = els.panelTree.querySelector(`.node-card[data-id="${child.id}"]`);
+        if (!childEl) continue;
+        const cRect = childEl.getBoundingClientRect();
+
+        child.reqs.forEach((reqId, idx) => {
+          const parentEl = els.panelTree.querySelector(`.node-card[data-id="${reqId}"]`);
+          if (!parentEl) return;
+          const pRect = parentEl.getBoundingClientRect();
+
+          const x1 = pRect.right - stageRect.left;
+          const y1 = pRect.top + pRect.height / 2 - stageRect.top + (reqId === "turtle" && child.id === "vacuum" ? 8 : 0);
+          const x2 = cRect.left - stageRect.left - 3;
+          const y2 = cRect.top + cRect.height / 2 - stageRect.top + (child.id === "vacuum" ? (idx === 0 ? -8 : 8) : 0);
+
+          let d;
+          if (reqId === "turtle" && child.id === "vacuum") {
+            const drive2 = els.panelTree.querySelector('.node-card[data-id="turtle_speed_2"]').getBoundingClientRect();
+            const analyzer = els.panelTree.querySelector('.node-card[data-id="scanner"]').getBoundingClientRect();
+            const gapY = ((drive2.bottom + analyzer.top) / 2) - stageRect.top;
+            const laneX1 = x1 + 22;
+            const laneX2 = x2 - 20;
+            d = `M ${x1} ${y1} L ${laneX1} ${y1} L ${laneX1} ${gapY} L ${laneX2} ${gapY} L ${laneX2} ${y2} L ${x2} ${y2}`;
+          } else if (reqId === "conveyor" && child.id === "vacuum") {
+            const flipper = els.panelTree.querySelector('.node-card[data-id="flipper"]').getBoundingClientRect();
+            const motor = els.panelTree.querySelector('.node-card[data-id="fast_motor"]').getBoundingClientRect();
+            const gapY = ((flipper.bottom + motor.top) / 2) - stageRect.top;
+            const laneX1 = x1 + 22;
+            const laneX2 = x2 - 14;
+            d = `M ${x1} ${y1} L ${laneX1} ${y1} L ${laneX1} ${gapY} L ${laneX2} ${gapY} L ${laneX2} ${y2} L ${x2} ${y2}`;
+          } else {
+            const midX = x1 + (x2 - x1) * 0.48;
+            d = `M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2} ${y2}`;
+          }
+
+          const parentSt = getProductState(byId[reqId]);
+          const childSt = getProductState(child);
+          const isDismantled = parentSt === "dismantled" || childSt === "dismantled";
+          const isLocked = parentSt !== "owned";
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", d);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", isDismantled ? "#a62f25" : "#1c1611");
+          path.setAttribute("stroke-width", isLocked ? "1.4" : "1.9");
+          if (isLocked || isDismantled) {
+            path.setAttribute("stroke-dasharray", "5 3.5");
+          }
+          path.setAttribute("marker-end", isDismantled ? "url(#ink-arrow-red)" : "url(#ink-arrow)");
+          els.svg.appendChild(path);
+        });
+      }
+    }
+
+    function render() {
+      const formatted = `$${state.balance.toLocaleString("en-US")}`;
+      els.balance.textContent = `CREDITS: ${formatted}`;
+      els.balanceSub.textContent = formatted;
+      for (const p of PRODUCTS) {
+        const card = document.querySelector(`.node-card[data-id="${p.id}"]`);
+        if (!card) continue;
+        const st = getProductState(p);
+        card.dataset.state = st;
+        card.dataset.selected = String(state.selectedId === p.id);
+        card.querySelector(".node-stamp").textContent = statusLabel(st);
+        card.querySelector(".node-art").innerHTML = st === "locked" ? ART.padlock : (ART[p.id] || "");
+      }
+      renderInspector();
+      requestAnimationFrame(drawConnections);
+    }
+
+    function switchTab(tabName) {
+      const isTree = tabName === "tree";
+      els.tabTree.setAttribute("aria-selected", String(isTree));
+      els.tabCatalog.setAttribute("aria-selected", String(!isTree));
+      els.panelTree.classList.toggle("tab-hidden", !isTree);
+      els.panelCatalog.classList.toggle("tab-hidden", isTree);
+      els.panelTree.inert = !isTree;
+      els.panelCatalog.inert = isTree;
+      els.boardHeading.textContent = isTree
+        ? "[01] ДЕРЕВО АВТОМАТИЗАЦИИ (15)"
+        : "[02] ИНСТРУМЕНТЫ И УДОБСТВА (8)";
+      requestAnimationFrame(drawConnections);
+    }
+
+    els.tabTree.addEventListener("click", () => switchTab("tree"));
+    els.tabCatalog.addEventListener("click", () => switchTab("catalog"));
+    els.inspBuyBtn.addEventListener("click", () => buyProduct(state.selectedId));
+    document.getElementById("add-funds-btn").addEventListener("click", () => {
+      state.balance += 500;
+      logMsg("Начислено +$500 на счёт смены.");
+      render();
+    });
+    document.getElementById("unlock-all-btn").addEventListener("click", () => {
+      for (const p of PRODUCTS) state.owned.add(p.id);
+      logMsg("Установлено всё оборудование (включая Ground Vacuum).");
+      render();
+    });
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      state.balance = 1500;
+      state.owned.clear();
+      logMsg("Сброс смены. Баланс: $1,500.");
+      render();
+    });
+
+    window.addEventListener("resize", drawConnections);
+
+    createCards();
+    const params = new URLSearchParams(location.search);
+    if (params.get("unlock") === "1") {
+      for (const p of PRODUCTS) state.owned.add(p.id);
+    }
+    if (params.get("tab") === "catalog") {
+      switchTab("catalog");
+    }
+    render();
+  </script>
+</body>
+</html>

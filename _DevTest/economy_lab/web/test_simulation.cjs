@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { simulate } = require('./simulation.js');
+const { simulate, estimateTiming } = require('./simulation.js');
 
 const data = {
   startingBalance: 50,
@@ -61,4 +61,23 @@ test('can spend starting credits at the ramp before unloading the first plane ba
   assert.equal(result.goalBag, 0);
   assert.equal(result.points[0].balance, 20);
   assert.deepEqual(result.stages[0].purchases, ['carrier']);
+});
+
+test('applies equipment pace after the purchase and includes ramp wait in elapsed time', () => {
+  const result = simulate(data, { ...defaults, goals: ['vacuum'] });
+  const timing = estimateTiming(result, {
+    hangarBags: 2, planeBags: 8, hangarSeconds: 60, rampSeconds: 15,
+    manualSeconds: 40, equippedSeconds: 20,
+  });
+  assert.deepEqual([timing.ramp, timing.goal, timing.finish, timing.manualFinish], [135, 335, 395, 455]);
+  assert.deepEqual([0, 1, 2, 5, 10].map(timing.atBag), [0, 60, 135, 255, 395]);
+});
+
+test('keeps the manual pace if the goal is unaffordable and can start equipped at an empty hangar', () => {
+  const scenario = { ...defaults, hangarBags: 0, planeBags: 1, archiveCredit: 0 };
+  const timingInputs = { ...scenario, hangarSeconds: 60, rampSeconds: 12, manualSeconds: 40, equippedSeconds: 20 };
+  const missed = estimateTiming(simulate(data, { ...scenario, goals: ['vacuum'] }), timingInputs);
+  assert.deepEqual([missed.goal, missed.finish, missed.manualFinish], [null, 52, 52]);
+  const reached = estimateTiming(simulate(data, { ...scenario, goals: ['carrier'] }), timingInputs);
+  assert.deepEqual([reached.goal, reached.finish, reached.manualFinish], [12, 32, 52]);
 });
