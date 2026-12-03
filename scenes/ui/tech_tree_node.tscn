@@ -195,7 +195,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.18, 0.15, 1)
 theme_override_fonts/font = ExtResource("4_mono_bold")
 theme_override_font_sizes/font_size = 9
-text = "⚠ Разбирает Baggage Turtle"
+text = "⚠ Dismantles Baggage Turtle"
 autowrap_mode = 3
 
 [node name="BottomRow" type="HBoxContainer" parent="ContentPad/VBox"]
@@ -216,7 +216,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_mono_bold")
 theme_override_font_sizes/font_size = 9
-text = "[ ДОСТУПНО ]"
+text = "[ AVAILABLE ]"
 
 [node name="CategoryLabel" type="Label" parent="ContentPad/VBox/BottomRow/MetaCol"]
 unique_name_in_owner = true

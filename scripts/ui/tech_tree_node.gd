@@ -106,25 +106,25 @@ func refresh_state() -> void:
 	match state_key:
 		&"owned":
 			_apply_card_style(style_vacuum_ready if is_vacuum else style_owned)
-			_stamp_label.text = "[ УСТАНОВЛЕНО ]"
+			_stamp_label.text = "[ INSTALLED ]"
 			_stamp_label.modulate = Color(0.61, 0.32, 0.05, 1.0)
 			_icon_rect.texture = icon_texture
 			_icon_rect.modulate = Color.WHITE
 		&"dismantled":
 			_apply_card_style(style_dismantled)
-			_stamp_label.text = "[ СПИСАНО ]"
+			_stamp_label.text = "[ DISMANTLED ]"
 			_stamp_label.modulate = Color(0.65, 0.18, 0.15, 1.0)
 			_icon_rect.texture = icon_texture
 			_icon_rect.modulate = Color(0.85, 0.75, 0.72, 0.9)
 		&"ready":
 			_apply_card_style(style_vacuum_ready if is_vacuum else style_ready)
-			_stamp_label.text = "[ ДОСТУПНО ]"
+			_stamp_label.text = "[ AVAILABLE ]"
 			_stamp_label.modulate = Color(0.11, 0.41, 0.22, 1.0)
 			_icon_rect.texture = icon_texture
 			_icon_rect.modulate = Color.WHITE
 		_:
 			_apply_card_style(style_vacuum_locked if is_vacuum else style_locked)
-			_stamp_label.text = "ЗАКРЫТО"
+			_stamp_label.text = "LOCKED"
 			_stamp_label.modulate = Color(0.28, 0.24, 0.21, 1.0)
 			_icon_rect.texture = padlock_texture if padlock_texture != null else icon_texture
 			_icon_rect.modulate = Color.WHITE
