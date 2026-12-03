@@ -55,6 +55,8 @@ func set_paused(value: bool) -> void:
 		var terminal: TerminalPCUI = get_tree().get_first_node_in_group(&"shift_terminal_ui") as TerminalPCUI
 		if terminal != null and terminal.visible:
 			terminal.close()
+		if hud.has_method(&"is_tech_tree_open") and bool(hud.call(&"is_tech_tree_open")):
+			hud.call(&"close_tech_tree")
 	get_tree().paused = value
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
 	hud.show_pause(value)

@@ -38,9 +38,15 @@ signal tool_slot_pressed(tool_id: StringName)
 @onready var _crosshair_center: Control = get_node_or_null("%CrosshairCenter") as Control
 @onready var _tool_hotbar: PanelContainer = get_node_or_null("%ToolHotbar") as PanelContainer
 @onready var _tool_slots: HBoxContainer = get_node_or_null("%ToolSlots") as HBoxContainer
+@onready var _tech_tree_hud_badge: PanelContainer = get_node_or_null("%TechTreeHudBadge") as PanelContainer
+@onready var _tech_tree_hud_btn: Button = get_node_or_null("%TechTreeHudBtn") as Button
+@onready var _tech_tree_notify_dot: ColorRect = get_node_or_null("%TechTreeNotifyDot") as ColorRect
+@onready var tech_tree_overlay: TechTreeOverlay = get_node_or_null("%TechTreeOverlay") as TechTreeOverlay
 
 var _toast_tween: Tween
+var _badge_pulse_tween: Tween
 var _terminal_open: bool = false
+var _tech_tree_open: bool = false
 var _equipped_tool: StringName = &""
 var _uv_active: bool = false
 var _carrying_item: bool = false
@@ -75,7 +81,18 @@ func _ready() -> void:
 			if btn != null:
 				var id: StringName = btn.get_meta(&"tool_id", &"")
 				btn.pressed.connect(func() -> void: _on_tool_slot_clicked(id))
+	if tech_tree_overlay != null:
+		tech_tree_overlay.closed.connect(_on_tech_tree_closed)
+	if _tech_tree_hud_btn != null:
+		_tech_tree_hud_btn.pressed.connect(toggle_tech_tree)
+		_attach_button_feedback(_tech_tree_hud_btn)
+	if get_node_or_null("/root/Directives") != null:
+		var d_mgr2: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
+		d_mgr2.balance_changed.connect(func(_b: int) -> void: _refresh_tech_tree_badge())
+		d_mgr2.equipment_availability_changed.connect(_refresh_tech_tree_badge)
+		d_mgr2.equipment_purchased.connect(func(_id: StringName) -> void: _refresh_tech_tree_badge())
 	_refresh_tool_hotbar()
+	_refresh_tech_tree_badge()
 
 func _on_directives_balance_changed(new_balance: int) -> void:
 	if hud_balance_label != null:
@@ -178,20 +195,107 @@ func _process(_delta: float) -> void:
 			point.x = clampf(point.x, 12.0, view.x - size.x - 12.0)
 			point.y = clampf(point.y, 12.0, view.y - size.y - 12.0)
 			focus_tag.position = point
-	focus_tag.visible = tagged and not _terminal_open
-	context_panel.visible = _context_active and not tagged and not _terminal_open
+	focus_tag.visible = tagged and not _terminal_open and not _tech_tree_open
+	context_panel.visible = _context_active and not tagged and not _terminal_open and not _tech_tree_open
 
 
 ## Hides the walking HUD and reticle while the player operates the terminal PC.
 func set_terminal_open(active: bool) -> void:
 	_terminal_open = active
+	_sync_hud_visibility()
+
+
+## Handles Tab shortcut for toggling the paper dossier tech tree.
+func _unhandled_input(event: InputEvent) -> void:
+	if tech_tree_overlay == null:
+		return
+	if event.is_action_pressed(&"toggle_tech_tree"):
+		if get_tree().paused or _terminal_open:
+			return
+		var skill_check: Node = get_tree().get_first_node_in_group(&"lockpick_skill_check")
+		if skill_check != null and bool(skill_check.call(&"is_active")):
+			return
+		toggle_tech_tree()
+		get_viewport().set_input_as_handled()
+	elif _tech_tree_open and (event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel")):
+		close_tech_tree()
+		get_viewport().set_input_as_handled()
+
+
+## Toggles the Tab paper dossier tech tree overlay.
+func toggle_tech_tree() -> void:
+	if _tech_tree_open:
+		close_tech_tree()
+	else:
+		open_tech_tree()
+
+
+## Opens the paper dossier tech tree and frees the cursor for selection.
+func open_tech_tree() -> void:
+	if tech_tree_overlay == null or _tech_tree_open:
+		return
+	_tech_tree_open = true
+	_sync_hud_visibility()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().call_group(&"player", &"set_terminal_open", true)
+	tech_tree_overlay.open()
+
+
+## Closes the paper dossier tech tree if open.
+func close_tech_tree() -> void:
+	if tech_tree_overlay == null or not _tech_tree_open:
+		return
+	tech_tree_overlay.close()
+
+
+## Reports whether the Tab paper dossier tech tree is currently open.
+func is_tech_tree_open() -> bool:
+	return _tech_tree_open
+
+
+func _on_tech_tree_closed() -> void:
+	_tech_tree_open = false
+	_sync_hud_visibility()
+	get_tree().call_group(&"player", &"set_terminal_open", false)
+	var player_node: Node = get_tree().get_first_node_in_group(&"player")
+	var inspecting: bool = player_node != null and bool(player_node.call(&"is_inspecting"))
+	if not get_tree().paused and not _terminal_open and not inspecting:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _sync_hud_visibility() -> void:
+	var overlay_active: bool = _terminal_open or _tech_tree_open
 	if _hud_layout != null:
-		_hud_layout.visible = not active
+		_hud_layout.visible = not overlay_active
 	if _crosshair_center != null:
-		_crosshair_center.visible = not active
-	if active:
+		_crosshair_center.visible = not overlay_active
+	if _tool_hotbar != null:
+		_tool_hotbar.visible = not overlay_active
+	if _tech_tree_hud_badge != null:
+		_tech_tree_hud_badge.visible = not overlay_active
+	if overlay_active:
 		focus_tag.visible = false
 		context_panel.visible = false
+
+
+func _refresh_tech_tree_badge() -> void:
+	if _tech_tree_hud_badge == null or _tech_tree_notify_dot == null:
+		return
+	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+	var can_buy_any: bool = false
+	if d_mgr != null and d_mgr.equipment_available:
+		for prod: EquipmentProduct in DirectiveEconomy.EQUIPMENT_CATALOG.products:
+			if not d_mgr.owns_equipment(prod.id) and d_mgr.get_missing_prerequisite(prod.id) == null and d_mgr.balance >= prod.price:
+				can_buy_any = true
+				break
+	_tech_tree_notify_dot.visible = can_buy_any
+	if _badge_pulse_tween != null and _badge_pulse_tween.is_valid():
+		_badge_pulse_tween.kill()
+	if can_buy_any:
+		_tech_tree_notify_dot.modulate.a = 1.0
+		_badge_pulse_tween = create_tween().set_loops()
+		_badge_pulse_tween.tween_property(_tech_tree_notify_dot, "modulate:a", 0.35, 0.7)
+		_badge_pulse_tween.tween_property(_tech_tree_notify_dot, "modulate:a", 1.0, 0.7)
 
 ## Measures the item's visual bounds once so the tag sits on its body.
 func _visual_height(target: Node3D) -> float:
@@ -329,7 +433,7 @@ func _refresh_tool_hotbar() -> void:
 	if _tool_hotbar == null or _tool_slots == null:
 		return
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
-	_tool_hotbar.visible = true
+	_tool_hotbar.visible = not _terminal_open and not _tech_tree_open
 	_tool_hotbar.modulate.a = 0.48 if _carrying_item else 1.0
 	for child: Node in _tool_slots.get_children():
 		var btn: Button = child as Button
