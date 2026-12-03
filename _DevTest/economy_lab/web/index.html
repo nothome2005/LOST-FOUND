@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-text="title">Баланс зміни · LOST&amp;FOUND</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="balance_data.js"></script>
+  <script defer src="simulation.js"></script>
+  <script defer src="localization.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">+</span> LOST&amp;FOUND</div>
+      <div class="header-controls">
+        <nav aria-label="Розділи" data-label="sections">
+          <a href="#forecast" data-text="forecast">Прогноз</a>
+          <a href="#ledger" data-text="ledger">Журнал</a>
+          <a href="#catalog" data-text="catalog">Каталог</a>
+        </nav>
+        <select id="language" aria-label="Мова" data-label="language">
+          <option value="uk" lang="uk" selected>Українська</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="page-heading" id="forecast">
+      <div>
+        <h1 data-text="heading">Баланс зміни</h1>
+        <p data-text="subtitle">Скільки заробляєш за зміну і коли вистачить кредитів на обладнання.</p>
+      </div>
+      <div class="source-rates">
+        <div><span data-text="starting">На старті</span><strong id="start-rate">—</strong></div>
+        <div><span data-text="archiveRate">За валізу</span><strong id="archive-rate">—</strong></div>
+        <div><span data-text="penaltyRate">Штраф до</span><strong id="penalty-rate">—</strong></div>
+      </div>
+    </div>
+    <p id="error" class="error panel" role="alert" hidden></p>
+    <div class="workspace" id="workspace">
+      <form class="panel settings" id="scenario">
+        <div class="panel-heading">
+          <h2 data-text="scenario">Сценарій</h2>
+          <button class="text-button" type="reset" data-text="reset">Скинути</button>
+        </div>
+        <div class="fields">
+          <label><span data-text="shifts">Зміни</span><input name="shifts" type="number" min="1" max="30" value="8"></label>
+          <label><span data-text="firstShiftBags">Валіз за 1-шу зміну</span><input name="bags" type="number" min="0" max="1000" value="8"></label>
+          <label><span data-text="bagGrowth">Приріст валіз, %/зміну</span><input name="growth" type="number" min="-50" max="50" value="10"></label>
+          <label><span data-text="mistakes">Помилок за зміну</span><input name="mistakes" type="number" min="0" max="1000" value="1"></label>
+          <label><span data-text="recycled">Знахідок за зміну</span><input name="recycled" type="number" min="0" max="1000" value="3"></label>
+          <label><span data-text="extraCost">Витрати за зміну, CR</span><input name="extraCost" type="number" min="0" max="100000" value="0"></label>
+        </div>
+        <label><span data-text="recycleItem">Знахідка для переробки</span><select name="recycleItem"></select></label>
+        <label class="check"><input name="starter" type="checkbox" checked><span><span data-text="completeCircular">Виконати перший циркуляр</span> <small id="circular-rate"></small></span></label>
+        <div class="target">
+          <label><span data-text="purchaseGoal">Запланована покупка</span><select name="goal"></select></label>
+          <div class="route-summary"><span data-text="routeTotal">Разом з обов’язковими покупками</span><strong id="route-cost">—</strong></div>
+          <ol class="route" id="route"></ol>
+        </div>
+      </form>
+      <div class="report">
+        <div class="metrics" aria-live="polite">
+          <div class="panel metric highlight"><span data-text="finalBalance">Підсумковий баланс</span><strong id="balance">—</strong><small id="net">—</small></div>
+          <div class="panel metric"><span data-text="income">Дохід</span><strong id="earned">—</strong><small id="income-growth">—</small></div>
+          <div class="panel metric"><span data-text="expenses">Витрати</span><strong id="spent">—</strong><small id="purchases">—</small></div>
+          <div class="panel metric"><span data-text="goal">Ціль</span><strong id="goal-shift">—</strong><small id="goal-status">—</small></div>
+        </div>
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-heading"><h2 id="chart-title" data-text="chartTitle">Баланс за змінами</h2><span class="unit">CR</span></div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="line-key"></i><span data-text="withPurchases">З покупками</span></span>
+            <span><i class="line-key baseline-key"></i><span data-text="noPurchases">Без покупок</span></span>
+            <span><i class="point-key"></i><span data-text="purchase">Покупка</span></span>
+          </div>
+          <canvas id="chart" role="img" aria-label="Графік балансу. Точні суми наведено в журналі змін." data-label="chartDescription"></canvas>
+          <p class="chart-note" id="unpaid" hidden></p>
+        </section>
+      </div>
+    </div>
+    <section id="ledger" class="panel table-panel" aria-labelledby="ledger-title">
+      <div class="panel-heading"><h2 id="ledger-title" data-text="shiftLedger">Журнал змін</h2></div>
+      <div class="table-scroll" tabindex="0" aria-label="Таблиця прогнозу за змінами" data-label="forecastTable">
+        <table>
+          <thead><tr><th scope="col" data-text="shift">Зміна</th><th scope="col" data-text="bags">Валізи</th><th scope="col" data-text="income">Дохід</th><th scope="col" data-text="expenses">Витрати</th><th scope="col" data-text="balance">Баланс</th><th scope="col" data-text="purchases">Покупки</th></tr></thead>
+          <tbody id="ledger-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="catalog" class="panel table-panel" aria-labelledby="catalog-title">
+      <div class="panel-heading catalog-heading">
+        <h2 id="catalog-title" data-text="equipmentCatalog">Каталог обладнання</h2>
+        <label class="search"><span data-text="search">Пошук</span><input id="catalog-search" type="search" placeholder="Назва або категорія" data-placeholder="searchPlaceholder"></label>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Таблиця обладнання" data-label="equipmentTable">
+        <table>
+          <thead><tr><th scope="col" data-text="equipment">Обладнання</th><th scope="col" data-text="price">Ціна</th><th scope="col" data-text="requires">Вимоги</th><th scope="col" data-text="plan">План</th></tr></thead>
+          <tbody id="catalog-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <details class="panel model">
+      <summary data-text="forecastSources">Як розраховано прогноз і звідки взято дані</summary>
+      <p data-text="forecastSteps">За зміну калькулятор спочатку додає виплати за архівування, переробку та перший циркуляр, а потім віднімає штрафи й задані витрати. За решту кредитів він купує доступне обладнання, починаючи з обов’язкових покупок.</p>
+      <p data-text="forecastScope">Ти задаєш темп обробки вручну. Прогноз враховує вибрані операції, а приріст доходу обчислюється без разової виплати за перший циркуляр.</p>
+      <ul>
+        <li><span data-text="equipmentSource">Ціни обладнання</span> — <code>resources/economy/equipment_catalog.tres</code>.</li>
+        <li><span data-text="findsSource">Базова вартість знахідок</span> — <code>resources/finds/*.tres</code>. <span data-text="recyclingSource">Виплату за переробку розраховує ігрова економіка.</span></li>
+        <li><span data-text="startingSource">Стартовий баланс і перший циркуляр</span> — <code>scripts/economy/directives_manager.gd</code>. <span data-text="arrivalsSource">Для наступних рейсів є окремий ресурс</span> <code>resources/economy/arrival_directives.tres</code>.</li>
+        <li id="circular-breakdown" hidden></li>
+        <li><span data-text="sceneSource">Виплату за архівування та штрафи визначають сцени архіву й сортувальної труби.</span> <span data-text="refreshInstruction">Щоб оновити дані, відкрий</span> <code>test_economy_lab.tscn</code> <span data-text="refreshButton">через F6 і натисни «Оновити дані й відкрити HTML».</span></li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>
