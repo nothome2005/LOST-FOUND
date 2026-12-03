@@ -497,14 +497,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 15
-text = "LOST & FOUND // СЛУЖБА ПОТЕРЯННОГО БАГАЖА"
+text = "LOST & FOUND // LOST LUGGAGE SERVICE"
 
 [node name="TitleSub" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack/TitleText"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 11
-text = "// ПРОГРЕССИЯ ОБОРУДОВАНИЯ"
+text = "// EQUIPMENT PROGRESSION"
 
 [node name="TitleClip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack"]
 layout_mode = 0
@@ -610,7 +610,7 @@ custom_minimum_size = Vector2(124, 34)
 layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0
-text = "Закрыть [Tab]"
+text = "Close [Tab]"
 
 [node name="TabsRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox"]
 layout_mode = 2
@@ -623,7 +623,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("TabSelectedStyle")
 theme_override_styles/pressed = SubResource("TabSelectedStyle")
 theme_override_styles/hover = SubResource("TabSelectedStyle")
-text = "[01] ДЕРЕВО АВТОМАТИЗАЦИИ (15)"
+text = "[01] AUTOMATION TREE (15)"
 
 [node name="TabCatalogButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
 unique_name_in_owner = true
@@ -632,7 +632,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("TabUnselectedStyle")
 theme_override_styles/pressed = SubResource("TabUnselectedStyle")
 theme_override_styles/hover = SubResource("TabSelectedStyle")
-text = "[02] ИНСТРУМЕНТЫ И УДОБСТВА (8)"
+text = "[02] TOOLS & AMENITIES (8)"
 
 [node name="TabBorderFill" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
 layout_mode = 2
@@ -670,7 +670,7 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 13
-text = "[01] ДЕРЕВО АВТОМАТИЗАЦИИ (15)"
+text = "[01] AUTOMATION TREE (15)"
 
 [node name="LegendWrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow"]
 custom_minimum_size = Vector2(360, 28)
@@ -695,28 +695,28 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.41, 0.22, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
-text = "■ Доступно"
+text = "■ Available"
 
 [node name="LegOwned" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.61, 0.32, 0.05, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
-text = "■ Установлено"
+text = "■ Installed"
 
 [node name="LegLocked" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.21, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
-text = "■ Закрыто"
+text = "■ Locked"
 
 [node name="LegDismantled" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.18, 0.15, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
-text = "■ Списано"
+text = "■ Dismantled"
 
 [node name="LegendTape" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap"]
 layout_mode = 0
@@ -914,7 +914,7 @@ custom_minimum_size = Vector2(226, 78)
 layout_mode = 2
 product_id = &"vacuum"
 icon_texture = ExtResource("35_vacuum")
-note_warning = "Разбирает Turtle на турбину"
+note_warning = "Dismantles Turtle for turbine"
 
 [node name="FoldCrease" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox"]
 custom_minimum_size = Vector2(0, 8)
@@ -932,14 +932,14 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
-text = "ВЕРСТАК (WORKBENCH)"
+text = "WORKBENCH"
 
 [node name="WorkbenchNote" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchHeader"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("6_mono")
 theme_override_font_sizes/font_size = 10
-text = "Ветка открывателя / автономные модули верстака"
+text = "Opener branch / standalone workbench modules"
 horizontal_alignment = 2
 
 [node name="WorkbenchColumns" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox"]
@@ -1026,14 +1026,14 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
-text = "ИНСТРУМЕНТЫ ДОСМОТРА (INSPECTION TOOLS)"
+text = "INSPECTION TOOLS"
 
 [node name="Note" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsHeader"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("6_mono")
 theme_override_font_sizes/font_size = 10
-text = "Переключаются в руках клавишей Q"
+text = "Cycle held tools with [Q]"
 
 [node name="ToolsGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
 layout_mode = 2
@@ -1077,14 +1077,14 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
-text = "УДОБСТВА СМЕНЫ (AMENITIES)"
+text = "SHIFT AMENITIES"
 
 [node name="Note" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesHeader"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("6_mono")
 theme_override_font_sizes/font_size = 10
-text = "Tape Deck открывает кассеты Jazz & Synthwave"
+text = "Tape Deck unlocks Jazz & Synthwave cassettes"
 
 [node name="AmenitiesGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
 layout_mode = 2
@@ -1240,7 +1240,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
-text = "ПАРАМЕТРЫ ЗАКАЗА"
+text = "REQUISITION SPECS"
 
 [node name="RowId" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
 layout_mode = 2
@@ -1249,7 +1249,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
-text = "ID ресурса:"
+text = "Module ID:"
 
 [node name="InspId" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowId"]
 unique_name_in_owner = true
@@ -1264,7 +1264,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
-text = "Стоимость:"
+text = "Cost:"
 
 [node name="InspPrice" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowPrice"]
 unique_name_in_owner = true
@@ -1280,14 +1280,14 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
-text = "Статус:"
+text = "Status:"
 
 [node name="InspStatus" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowStatus"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 11
-text = "ДОСТУПНО"
+text = "AVAILABLE"
 
 [node name="ReqsBox" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
 layout_mode = 2
@@ -1301,7 +1301,7 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
-text = "ТРЕБУЕТСЯ ПРЕДВАРИТЕЛЬНО"
+text = "PREREQUISITES"
 
 [node name="InspReqsList" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap"]
 unique_name_in_owner = true
@@ -1313,7 +1313,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-text = "Базовый модуль"
+text = "Base module"
 autowrap_mode = 3
 
 [node name="ReqLabel1" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
@@ -1348,7 +1348,7 @@ grow_vertical = 2
 pivot_offset = Vector2(126, 21)
 focus_mode = 0
 theme_type_variation = &"StampButton"
-text = "УСТАНОВИТЬ · 350 CR"
+text = "INSTALL · 350 CR"
 
 [node name="ToastLog" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
 unique_name_in_owner = true

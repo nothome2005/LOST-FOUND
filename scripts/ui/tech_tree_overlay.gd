@@ -172,7 +172,7 @@ func _switch_tab(tab_key: StringName, animate: bool) -> void:
 	var is_tree: bool = (tab_key == &"tree")
 	_panel_tree.visible = is_tree
 	_panel_catalog.visible = not is_tree
-	_board_heading.text = "[01] ДЕРЕВО АВТОМАТИЗАЦИИ (15)" if is_tree else "[02] ИНСТРУМЕНТЫ И УДОБСТВА (8)"
+	_board_heading.text = "[01] AUTOMATION TREE (15)" if is_tree else "[02] TOOLS & AMENITIES (8)"
 	_apply_tab_style(_tab_tree_btn, is_tree)
 	_apply_tab_style(_tab_catalog_btn, not is_tree)
 	_queue_redraw_connectors()
@@ -218,16 +218,16 @@ func _attempt_purchase(id: StringName) -> void:
 	if prod == null:
 		return
 	if not _economy.equipment_available:
-		_toast_log.text = "> Ожидайте посадки AN-225 и открытия рампы."
+		_toast_log.text = "> Awaiting AN-225 landing & ramp clearance."
 		return
 	if _economy.purchase_equipment(id):
 		if id == &"vacuum":
-			_toast_log.text = "> GROUND VACUUM: Черепашка разобрана на турбину."
+			_toast_log.text = "> GROUND VACUUM: Baggage Turtle dismantled for turbine."
 		else:
-			_toast_log.text = "> Установлено: %s (-%d CR)." % [prod.display_name, prod.price]
+			_toast_log.text = "> Installed: %s (-%d CR)." % [prod.display_name, prod.price]
 		_animate_purchase_pop()
 	else:
-		_toast_log.text = "> Заказ отклонён (%s)." % prod.display_name
+		_toast_log.text = "> Order declined (%s)." % prod.display_name
 
 
 func _animate_inspector_refresh() -> void:
@@ -312,7 +312,7 @@ func _refresh_selection_and_inspector() -> void:
 	var reqs: Array[StringName] = _get_prerequisites(prod)
 	if reqs.is_empty():
 		_req_label_0.visible = true
-		_req_label_0.text = "Базовый модуль (без зависимостей)"
+		_req_label_0.text = "Base module (no prerequisites)"
 		_req_label_0.add_theme_color_override(&"font_color", Color(0.28, 0.24, 0.19, 1.0))
 		_req_label_1.visible = false
 	else:
@@ -334,17 +334,17 @@ func _refresh_selection_and_inspector() -> void:
 	var can_buy: bool = available and state_key == &"ready" and balance >= prod.price
 	_buy_btn.disabled = not can_buy
 	if state_key == &"owned":
-		_buy_btn.text = "УСТАНОВЛЕНО"
+		_buy_btn.text = "INSTALLED"
 	elif state_key == &"dismantled":
-		_buy_btn.text = "СПИСАНО (VACUUM)"
+		_buy_btn.text = "DISMANTLED (VACUUM)"
 	elif state_key == &"locked":
-		_buy_btn.text = "ТРЕБУЕТСЯ ДОПУСК"
+		_buy_btn.text = "PREREQUISITE REQUIRED"
 	elif not available:
-		_buy_btn.text = "ЖДЁМ БОРТ AN-225"
+		_buy_btn.text = "AWAITING AN-225"
 	elif balance < prod.price:
-		_buy_btn.text = "НЕ ХВАТАЕТ %d CR" % (prod.price - balance)
+		_buy_btn.text = "NEED %d MORE CR" % (prod.price - balance)
 	else:
-		_buy_btn.text = "УСТАНОВИТЬ · %d CR" % prod.price
+		_buy_btn.text = "INSTALL · %d CR" % prod.price
 
 
 func _get_prerequisites(prod: EquipmentProduct) -> Array[StringName]:
@@ -359,13 +359,13 @@ func _get_prerequisites(prod: EquipmentProduct) -> Array[StringName]:
 func _status_text(state_key: StringName) -> String:
 	match state_key:
 		&"owned":
-			return "УСТАНОВЛЕНО"
+			return "INSTALLED"
 		&"ready":
-			return "ДОСТУПНО"
+			return "AVAILABLE"
 		&"dismantled":
-			return "СПИСАНО"
+			return "DISMANTLED"
 		_:
-			return "ЗАКРЫТО"
+			return "LOCKED"
 
 
 func _queue_redraw_connectors() -> void:
