@@ -1,17 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64" viewBox="0 0 32 64">
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64" viewBox="0 0 64 128">
   <defs>
-    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d6dade"/>
-      <stop offset="0.45" stop-color="#8d949b"/>
-      <stop offset="0.7" stop-color="#5d646b"/>
-      <stop offset="1" stop-color="#aeb5bc"/>
+    <linearGradient id="steel_body" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#f1f4f7"/>
+      <stop offset="28%" stop-color="#aeb6be"/>
+      <stop offset="55%" stop-color="#5e666e"/>
+      <stop offset="80%" stop-color="#cfd5db"/>
+      <stop offset="100%" stop-color="#7c848c"/>
+    </linearGradient>
+    <linearGradient id="steel_rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#dfe5eb" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.75"/>
     </linearGradient>
   </defs>
-  <path d="M22 14 v30 a6 6 0 0 1 -12 0 V12 a4.5 4.5 0 0 1 9 0 v30 a2.5 2.5 0 0 1 -5 0 V16"
-        fill="none" stroke="#000000" stroke-opacity="0.4" stroke-width="4"
-        stroke-linecap="round" transform="translate(1.4 2.2)"/>
-  <path d="M22 14 v30 a6 6 0 0 1 -12 0 V12 a4.5 4.5 0 0 1 9 0 v30 a2.5 2.5 0 0 1 -5 0 V16"
-        fill="none" stroke="url(#steel)" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="M22 16 v26" fill="none" stroke="#f2f5f7" stroke-opacity="0.55" stroke-width="1"
-        stroke-linecap="round"/>
+  <!-- Soft contact shadow -->
+  <path d="M46 28 V96 A14 14 0 0 1 18 96 V22 A10 10 0 0 1 38 22 V92 A6 6 0 0 1 26 92 V36"
+        fill="none" stroke="#000000" stroke-opacity="0.36" stroke-width="5.4"
+        stroke-linecap="round" stroke-linejoin="round" transform="translate(2.5 4.2)"/>
+  <!-- Outer dark bevel -->
+  <path d="M46 28 V96 A14 14 0 0 1 18 96 V22 A10 10 0 0 1 38 22 V92 A6 6 0 0 1 26 92 V36"
+        fill="none" stroke="#23272b" stroke-opacity="0.6" stroke-width="5.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brushed steel wire -->
+  <path d="M46 28 V96 A14 14 0 0 1 18 96 V22 A10 10 0 0 1 38 22 V92 A6 6 0 0 1 26 92 V36"
+        fill="none" stroke="url(#steel_body)" stroke-width="4.2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Specular highlight -->
+  <path d="M46 28 V96 A14 14 0 0 1 18 96 V22 A10 10 0 0 1 38 22 V92 A6 6 0 0 1 26 92 V36"
+        fill="none" stroke="url(#steel_rim)" stroke-width="1.35"
+        stroke-linecap="round" stroke-linejoin="round" transform="translate(-0.7 -0.7)"/>
 </svg>
