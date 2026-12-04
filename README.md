@@ -2,17 +2,17 @@
   <img src="lost_and_found_lf.svg" width="112" alt="LOST&amp;FOUND icon">
   <h1>LOST&amp;FOUND — Developer Workspace (<code>dev</code>)</h1>
   <p>
-    <strong>First-person tactile baggage inspection &amp; modular factory automation simulator</strong><br>
-    Built with <strong>Godot 4.8</strong> · <strong>Forward Plus</strong> · <strong>Jolt Physics</strong>
+	<strong>First-person tactile baggage inspection &amp; modular factory automation simulator</strong><br>
+	Built with <strong>Godot 4.8</strong> · <strong>Forward Plus</strong> · <strong>Jolt Physics</strong>
   </p>
   <p>
-    <strong>English</strong> | <a href="README.uk.md">Українська</a>
+	<strong>English</strong> | <a href="README.uk.md">Українська</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white" alt="Godot 4.8">
-    <img src="https://img.shields.io/badge/Renderer-Forward%2B-orange" alt="Forward Plus">
-    <img src="https://img.shields.io/badge/Physics-Jolt-blue" alt="Jolt Physics">
-    <img src="https://img.shields.io/badge/Branch-dev-yellow" alt="Branch dev">
+	<img src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white" alt="Godot 4.8">
+	<img src="https://img.shields.io/badge/Renderer-Forward%2B-orange" alt="Forward Plus">
+	<img src="https://img.shields.io/badge/Physics-Jolt-blue" alt="Jolt Physics">
+	<img src="https://img.shields.io/badge/Branch-dev-yellow" alt="Branch dev">
   </p>
 </div>
 
