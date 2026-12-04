@@ -1,9 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="40" cy="43" rx="13" ry="3.5" fill="#d2b991" stroke-width="1.15"/>
-      <path d="M40 41 V31" stroke-width="2.1"/>
-      <circle cx="40" cy="19" r="13.5" fill="#f5efe2" fill-opacity="0.7" stroke-width="1.2"/>
-      <path d="M40 19 C35 11, 43 8, 45 13 Z" fill="#483c30" fill-opacity="0.75" stroke-width="0.95"/>
-      <path d="M40 19 C48 17, 50 25, 44 26 Z" fill="#483c30" fill-opacity="0.75" stroke-width="0.95"/>
-      <path d="M40 19 C34 27, 28 21, 34 16 Z" fill="#483c30" fill-opacity="0.75" stroke-width="0.95"/>
-      <circle cx="40" cy="19" r="2.2" fill="#f5efe2" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="80" cy="90" rx="34" ry="5.5" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
+      <!-- Weighted stepped circular pedestal base -->
+      <ellipse cx="80" cy="86" rx="28" ry="7.5" fill="#c4ad86" stroke-width="2.5"/>
+      <ellipse cx="80" cy="82" rx="21" ry="5.5" fill="#e7d8bc" stroke-width="1.8"/>
+      <!-- Front speed push-buttons on base -->
+      <rect x="69" y="83" width="5" height="3.5" rx="0.8" fill="#3f352c" stroke="none"/>
+      <rect x="77" y="84" width="6" height="3.5" rx="0.8" fill="#d9902b" stroke="none"/>
+      <rect x="86" y="83" width="5" height="3.5" rx="0.8" fill="#3f352c" stroke="none"/>
+      <!-- Curved gooseneck neck & oscillation stem -->
+      <path d="M80 80 V62" stroke="#1a140f" stroke-width="5.2"/>
+      <path d="M80 80 V62" stroke="#e7d8bc" stroke-width="2.0"/>
+      <!-- Protective outer wire-mesh cage -->
+      <circle cx="80" cy="39" r="29" fill="#f8f2e4" fill-opacity="0.78" stroke-width="2.7"/>
+      <!-- 4 sculpted ochre-brass fan blades inside cage -->
+      <path d="M80 39 C71 24 84 14 91 22 C95 27 89 35 80 39 Z" fill="#efb44c" stroke-width="2.0"/>
+      <path d="M80 39 C95 30 105 43 97 50 C92 54 84 48 80 39 Z" fill="#d9902b" stroke-width="2.0"/>
+      <path d="M80 39 C89 54 76 64 69 56 C65 51 71 43 80 39 Z" fill="#efb44c" stroke-width="2.0"/>
+      <path d="M80 39 C65 48 55 35 63 28 C68 24 76 30 80 39 Z" fill="#d9902b" stroke-width="2.0"/>
+      <!-- Concentric safety rings & radial guard spokes over blades -->
+      <circle cx="80" cy="39" r="19" stroke="#2b2118" stroke-width="1.15" stroke-opacity="0.75"/>
+      <path d="M80 10 V68 M51 39 H109 M59.5 18.5 L100.5 59.5 M100.5 18.5 L59.5 59.5" stroke="#2b2118" stroke-width="0.95" stroke-opacity="0.55"/>
+      <!-- Central spinner hub cap -->
+      <circle cx="80" cy="39" r="6.5" fill="#e7d8bc" stroke-width="2.2"/>
+      <circle cx="80" cy="39" r="2.2" fill="#3f352c" stroke="none"/>
+      <!-- Delicate airflow breeze wisps -->
+      <path d="M117 27 C124 25 130 27 137 25 M119 39 C127 37 134 39 142 37 M117 51 C124 49 130 51 136 49" stroke="#2b2118" stroke-width="1.6" stroke-opacity="0.7"/>
     </svg>

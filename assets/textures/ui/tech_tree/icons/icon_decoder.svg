@@ -1,8 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 10 H43 L47 14 V41 H22 L18 37 Z" fill="#ebdcc0" stroke-width="1.2"/>
-      <rect x="23" y="14" width="19" height="9" fill="#3b3229" stroke-width="0.95"/>
-      <path d="M26 18.5 H39" stroke="#73c287" stroke-width="1.3"/>
-      <path d="M47 22 C55 22, 54 31, 60 31" stroke-width="1.3"/>
-      <circle cx="64" cy="31" r="6.5" fill="#f5efe2" stroke-width="1.15"/>
-      <circle cx="64" cy="31" r="2.4" fill="#e5d7be" stroke-width="0.95"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="82" cy="89" rx="54" ry="6" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
+      <!-- Coiled sensor cable from handheld unit to acoustic dial probe -->
+      <path d="M84 44 C95 44 95 56 102 56 C109 56 108 66 117 66" stroke="#1a140f" stroke-width="2.5"/>
+      <path d="M90 48 C93 52 97 50 99 54 M103 58 C105 62 109 61 112 64" stroke="#5d5043" stroke-width="1.4"/>
+      <!-- Retro 1980s chamfered handheld decoder casing -->
+      <path d="M24 14 H76 L84 22 V82 H32 L24 74 Z" fill="#e7d8bc" stroke-width="2.6"/>
+      <path d="M76 14 L84 22 V82 H76 Z" fill="#c4ad86" stroke-width="1.5"/>
+      <!-- Top sensor antenna stub -->
+      <path d="M36 14 V7 M44 14 V9" stroke-width="2.4"/>
+      <!-- Recessed dark CRT/LCD display screen -->
+      <rect x="31" y="21" width="40" height="22" rx="2.5" fill="#3f352c" stroke-width="1.8"/>
+      <!-- Phosphor-green acoustic signal bars inside screen -->
+      <path d="M37 37 V31 M44 37 V26 M51 37 V29 M58 37 V24 M65 37 V32" stroke="#62c983" stroke-width="2.6"/>
+      <!-- 3x3 tactile keypad grid -->
+      <circle cx="38" cy="52" r="2.6" fill="#5d5043" stroke-width="1.3"/>
+      <circle cx="51" cy="52" r="2.6" fill="#5d5043" stroke-width="1.3"/>
+      <circle cx="64" cy="52" r="2.6" fill="#5d5043" stroke-width="1.3"/>
+      <circle cx="38" cy="62" r="2.6" fill="#5d5043" stroke-width="1.3"/>
+      <circle cx="51" cy="62" r="2.6" fill="#5d5043" stroke-width="1.3"/>
+      <circle cx="64" cy="62" r="2.6" fill="#d9902b" stroke-width="1.3"/>
+      <circle cx="38" cy="72" r="2.6" fill="#5d5043" stroke-width="1.3"/>
+      <circle cx="51" cy="72" r="2.6" fill="#5d5043" stroke-width="1.3"/>
+      <circle cx="64" cy="72" r="2.6" fill="#b53226" stroke-width="1.3"/>
+      <!-- Circular combination dial + suction-cup acoustic probe on right -->
+      <circle cx="127" cy="62" r="19" fill="#f8f2e4" stroke-width="2.5"/>
+      <circle cx="127" cy="62" r="13.5" fill="#e7d8bc" stroke-width="1.5"/>
+      <circle cx="127" cy="62" r="6.5" fill="#5d5043" stroke-width="1.6"/>
+      <path d="M127 45 V49 M127 75 V79 M110 62 H114 M140 62 H144 M115 50 L118 53 M136 71 L139 74 M139 50 L136 53 M118 71 L115 74" stroke-width="1.5"/>
+      <!-- Acoustic probe pulse waves -->
+      <path d="M119 36 C124 33 130 33 135 36 M115 30 C122 26 132 26 139 30" stroke="#2c8249" stroke-width="1.7"/>
     </svg>

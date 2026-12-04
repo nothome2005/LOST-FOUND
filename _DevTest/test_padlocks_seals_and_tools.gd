@@ -124,25 +124,37 @@ func _run() -> void:
 	var skill_check: LockpickSkillCheck = root.get_tree().get_first_node_in_group(&"lockpick_skill_check") as LockpickSkillCheck
 	_check(skill_check != null, "LockpickSkillCheck HUD overlay exists")
 
-	# Click Padlock to start skill check, then miss intentionally at needle_deg = 10
+	# Click Padlock to start skill check, hit check 1, then miss on check 2
 	_click(player, pad2_pt, true)
 	_click(player, pad2_pt, false)
 	await _frames(2)
 	_check(skill_check.is_active(), "Skill check opens on clicking Padlock with Lockpick")
+	_check(skill_check._total_checks >= 2 and skill_check._total_checks <= 5, "Skill check count is between 2 and 5 inclusive (got %d)" % skill_check._total_checks)
+	skill_check._needle_deg = skill_check._zone_start_deg + skill_check.zone_span_deg * 0.5
+	skill_check.attempt_hit()
+	await _frames(2)
+	_check(skill_check.is_active() and not pad2.is_released(), "Hitting 1/%d keeps skill check active and Padlock locked" % skill_check._total_checks)
+	await _frames(20)
 	skill_check._needle_deg = 10.0
 	skill_check.attempt_hit()
 	await _frames(20)
-	_check(not pad2.is_released() and not skill_check.is_active(), "Missing skill check keeps Padlock locked and closes overlay")
+	_check(not pad2.is_released() and not skill_check.is_active(), "Missing subsequent check keeps Padlock locked and closes overlay")
 
-	# Click Padlock again and hit inside target zone
+	# Click Padlock again and pass all 2..5 checks
 	_click(player, pad2_pt, true)
 	_click(player, pad2_pt, false)
 	await _frames(2)
 	_check(skill_check.is_active(), "Skill check opens on retry")
-	skill_check._needle_deg = skill_check._zone_start_deg + skill_check.zone_span_deg * 0.5
-	skill_check.attempt_hit()
+	var total_checks: int = skill_check._total_checks
+	_check(total_checks >= 2 and total_checks <= 5, "Retry skill check count is between 2 and 5 inclusive (got %d)" % total_checks)
+	for i: int in range(total_checks):
+		skill_check._needle_deg = skill_check._zone_start_deg + skill_check.zone_span_deg * 0.5
+		skill_check.attempt_hit()
+		if i < total_checks - 1:
+			await _frames(20)
+			_check(skill_check.is_active() and not pad2.is_released(), "Check %d/%d succeeded, continuing to next check" % [i + 1, total_checks])
 	await _frames(36)
-	_check(pad2.is_released(), "Passing skill check unlocks Padlock")
+	_check(pad2.is_released(), "Passing all %d skill checks unlocks Padlock" % total_checks)
 	_check(not zip2.is_blocked() and zip2.can_operate(zip2.targets[0]), "ZipperPull unblocks immediately when Padlock releases")
 
 	_exit_inspection(player)

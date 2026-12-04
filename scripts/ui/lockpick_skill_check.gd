@@ -4,23 +4,34 @@ extends Control
 ## Dead by Daylight style circular reaction check for picking padlocks.
 
 signal completed(success: bool)
+signal check_progressed(completed_checks: int, total_checks: int)
 
 @export_group("Skill Check")
+## Minimum number of consecutive reaction checks required to pick a padlock.
+@export_range(1, 10, 1) var min_checks: int = 2
+## Maximum number of consecutive reaction checks required to pick a padlock.
+@export_range(1, 10, 1) var max_checks: int = 5
 ## Angular width of the valid hit zone in degrees.
 @export_range(20.0, 90.0, 1.0, "suffix:deg") var zone_span_deg: float = 52.0
 ## Sweep speed of the needle in degrees per second.
 @export_range(120.0, 480.0, 5.0, "suffix:deg/s") var sweep_speed_deg: float = 270.0
 ## Radius of the circular track in pixels.
 @export_range(48.0, 140.0, 2.0, "suffix:px") var ring_radius: float = 78.0
+## Pause between consecutive reaction checks in seconds.
+@export_range(0.05, 1.0, 0.01, "suffix:s") var inter_check_delay: float = 0.22
 
 @onready var _dial_panel: Control = %DialPanel
 @onready var _dial_canvas: Control = %DialCanvas
+@onready var _title_label: Label = %TitleLabel
 @onready var _prompt_label: Label = %PromptLabel
 
 var _active: bool = false
 var _armed: bool = false
+var _transitioning: bool = false
 var _needle_deg: float = 0.0
 var _zone_start_deg: float = 160.0
+var _total_checks: int = 1
+var _completed_checks: int = 0
 var _target_lock: BaggageLock
 var _tools: Node
 var _feedback_color: Color = Color.TRANSPARENT
@@ -47,19 +58,35 @@ func start(lock: BaggageLock, tools: Node = null) -> void:
 		_anim_tween.kill()
 	_target_lock = lock
 	_tools = tools
+	var low: int = mini(min_checks, max_checks)
+	var high: int = maxi(min_checks, max_checks)
+	_total_checks = randi_range(low, high)
+	_completed_checks = 0
+	_active = true
+	visible = true
+	modulate.a = 1.0
+	_prepare_check(true)
+
+
+func _prepare_check(initial: bool) -> void:
+	if not _active:
+		return
 	_needle_deg = 0.0
 	_zone_start_deg = randf_range(115.0, 285.0)
 	_feedback_color = Color.TRANSPARENT
-	_active = true
+	_transitioning = false
 	_armed = false
-	visible = true
-	modulate.a = 1.0
 	if _dial_panel != null:
 		_dial_panel.position = Vector2.ZERO
 		_dial_panel.pivot_offset = _dial_panel.size * 0.5
-		_dial_panel.scale = Vector2(0.86, 0.86)
+		var start_scale: float = 0.86 if initial else 0.94
+		_dial_panel.scale = Vector2(start_scale, start_scale)
+		if _anim_tween != null:
+			_anim_tween.kill()
 		_anim_tween = create_tween()
-		_anim_tween.tween_property(_dial_panel, "scale", Vector2.ONE, 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_anim_tween.tween_property(_dial_panel, "scale", Vector2.ONE, 0.10 if initial else 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if _title_label != null:
+		_title_label.text = "PICK LOCK %d/%d" % [_completed_checks + 1, _total_checks]
 	if _prompt_label != null:
 		_prompt_label.text = "SPACE / LMB"
 	if _dial_canvas != null:
@@ -68,12 +95,12 @@ func start(lock: BaggageLock, tools: Node = null) -> void:
 
 
 func _arm_input() -> void:
-	_armed = _active
+	_armed = _active and not _transitioning
 
 
 ## Evaluates whether the needle is inside the target arc at the moment of input.
 func attempt_hit() -> void:
-	if not _active or not _armed:
+	if not _active or not _armed or _transitioning:
 		return
 	if _needle_deg >= _zone_start_deg and _needle_deg <= _zone_start_deg + zone_span_deg:
 		_succeed()
@@ -87,13 +114,16 @@ func cancel() -> void:
 		_anim_tween.kill()
 	_active = false
 	_armed = false
+	_transitioning = false
+	_completed_checks = 0
+	_total_checks = 0
 	_target_lock = null
 	_tools = null
 	visible = false
 
 
 func _process(delta: float) -> void:
-	if not _active:
+	if not _active or _transitioning:
 		return
 	_needle_deg += sweep_speed_deg * delta
 	if _dial_canvas != null:
@@ -103,17 +133,27 @@ func _process(delta: float) -> void:
 
 
 func _succeed() -> void:
-	_active = false
+	_completed_checks += 1
 	_armed = false
 	_feedback_color = Color(0.28, 0.92, 0.48, 1.0)
 	if _dial_canvas != null:
 		_dial_canvas.queue_redraw()
+	if _tools != null and _tools.has_method(&"play_tool_action"):
+		_tools.call(&"play_tool_action", &"lockpick")
+	check_progressed.emit(_completed_checks, _total_checks)
+	if _completed_checks < _total_checks:
+		_transitioning = true
+		if _anim_tween != null:
+			_anim_tween.kill()
+		_anim_tween = create_tween()
+		_anim_tween.tween_interval(inter_check_delay)
+		_anim_tween.tween_callback(func() -> void: _prepare_check(false))
+		return
+	_active = false
+	_transitioning = false
 	var lock: BaggageLock = _target_lock
-	var tools: Node = _tools
 	_target_lock = null
 	_tools = null
-	if tools != null and tools.has_method(&"play_tool_action"):
-		tools.call(&"play_tool_action", &"lockpick")
 	if is_instance_valid(lock):
 		lock.complete_lockpick_success()
 	completed.emit(true)
@@ -123,6 +163,9 @@ func _succeed() -> void:
 func _fail() -> void:
 	_active = false
 	_armed = false
+	_transitioning = false
+	_completed_checks = 0
+	_total_checks = 0
 	_feedback_color = Color(0.95, 0.28, 0.28, 1.0)
 	if _dial_canvas != null:
 		_dial_canvas.queue_redraw()

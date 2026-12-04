@@ -1,0 +1,133 @@
+/*
+ * LOST&FOUND — Custom CSS for itch.io Game Page (< 3.5 KB)
+ * Scoped cleanly inside .wrapper; preserves itch.io navigation, footer, and accessibility.
+ */
+
+.wrapper {
+  background-color: #16120E;
+  color: #F2E9D8;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.wrapper .inner_column {
+  background-color: #211B16;
+  border: 2px solid #3D3228;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.wrapper h1,
+.wrapper h2,
+.wrapper h3 {
+  color: #E8DBC2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wrapper a {
+  color: #D99B26;
+}
+
+.wrapper a:hover {
+  color: #F2E9D8;
+}
+
+.wrapper .button {
+  background-color: #D94E28;
+  color: #FFFFFF;
+  border: 2px solid #F37652;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wrapper .button:hover {
+  background-color: #EE5D35;
+}
+
+/* Description Dossier Components */
+.wrapper .lf-hero-note {
+  background-color: #E8DBC2;
+  color: #2A1F18;
+  border: 2px dashed rgba(42, 31, 24, 0.35);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 0 0 20px;
+}
+
+.wrapper .lf-hero-note h2 {
+  color: #2A1F18;
+  margin: 6px 0 10px;
+}
+
+.wrapper .lf-stamp {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 8px;
+  border: 2px solid #D94E28;
+  color: #D94E28;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.wrapper .lf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+
+.wrapper .lf-card {
+  background-color: #191410;
+  border: 1px solid #3D3228;
+  border-top: 3px solid #D94E28;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.wrapper .lf-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #E8DBC2;
+}
+
+.wrapper .lf-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #C5B69D;
+}
+
+.wrapper .lf-controls {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #E8DBC2;
+  color: #2A1F18;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 12px 0 20px;
+}
+
+.wrapper .lf-controls td {
+  padding: 8px 12px;
+  border-bottom: 1px dashed rgba(42, 31, 24, 0.25);
+  font-size: 13.5px;
+}
+
+.wrapper .lf-controls tr:last-child td {
+  border-bottom: none;
+}
+
+.wrapper .lf-dossier img {
+  border-radius: 6px;
+  border: 1px solid #3D3228;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .wrapper .lf-grid {
+    grid-template-columns: 1fr;
+  }
+}

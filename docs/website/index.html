@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru" data-uv="off" data-motion="play">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOST&amp;FOUND — Симулятор досмотра багажа и автоматизации ангара</title>
+  <meta name="description" content="LOST&amp;FOUND — тактильный симулятор досмотра багажа и модульной автоматизации в ретро-индустриальном ангаре с бортом Ан-225 «Мрія». Сделано на Godot 4.8.">
+  <meta name="theme-color" content="#16120E">
+  <link rel="icon" href="assets/images/lost_and_found_lf.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="LOST&amp;FOUND — на главную">
+        <img src="assets/images/lost_and_found_lf.svg" alt="" width="40" height="40" aria-hidden="true">
+        <span class="brand-text">
+          <strong>LOST&amp;FOUND</strong>
+          <small>TERMINAL 04 // AN-225</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация по странице">
+        <ul>
+          <li><a href="#clips" data-i18n="nav_clips">Гифки</a></li>
+          <li><a href="#progression" data-i18n="nav_progression">Автоматизация</a></li>
+          <li><a href="#inspection" data-i18n="nav_inspection">Замки и досмотр</a></li>
+          <li><a href="#gallery" data-i18n="nav_gallery">Скриншоты</a></li>
+          <li><a href="#specs" data-i18n="nav_specs">Управление</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" id="uv-toggle" class="tool-btn uv-btn" aria-pressed="false">
+          <span class="keycap" aria-hidden="true">V</span>
+          <span data-i18n="btn_uv">УФ-лампа</span>
+        </button>
+        <button type="button" id="motion-toggle" class="tool-btn">
+          <span data-i18n="btn_pause_gif">Пауза GIF</span>
+        </button>
+        <button type="button" id="lang-toggle" class="tool-btn lang-btn" aria-label="Switch language">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-dossier">
+          <div class="dossier-eyebrow">
+            <span class="crt-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">ТЕРМИНАЛ 04 // СЛУЖБА ЗАБЫТЫХ ВЕЩЕЙ</span>
+          </div>
+
+          <h1 class="hero-title">LOST&amp;FOUND</h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Взламывайте невостребованные чемоданы, выявляйте контрабанду по директивам СБ и превратите ручной пост досмотра в автономную сортировочную линию под крылом гиганта Ан-225 «Мрія».
+          </p>
+
+          <div class="baggage-tag-strip">
+            <div class="tag-meta">
+              <span class="tag-label" data-i18n="meta_flight">БОРТ</span>
+              <strong>AN-225 MRIYA</strong>
+            </div>
+            <div class="tag-meta">
+              <span class="tag-label" data-i18n="meta_engine">ДВИЖОК</span>
+              <strong>GODOT 4.8 · JOLT</strong>
+            </div>
+            <div class="tag-meta">
+              <span class="tag-label" data-i18n="meta_platforms">ПЛАТФОРМЫ</span>
+              <strong>WINDOWS / LINUX</strong>
+            </div>
+            <span class="uv-secret uv-hero-code" aria-hidden="true">UV // CODE 9-3-1 · FLIGHT SU-412</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-primary" data-i18n="cta_play">Страницы itch.io / Game Jolt</a>
+            <a href="https://github.com/nothome2005/LOST-FOUND" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="cta_github">Репозиторий GitHub</a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="crt-frame">
+            <div class="crt-frame-bar">
+              <span>CAM-01 // HANGAR BAY 04</span>
+              <span class="crt-status">LIVE · 60 FPS</span>
+            </div>
+            <div class="hero-viewport">
+              <img
+                id="hero-stage-img"
+                src="assets/images/hero_hangar.webp"
+                alt="Интерьер ретро-индустриального ангара LOST&amp;FOUND с сортировочным конвейером, рентген-сканером и верстаком"
+                width="1440"
+                height="810"
+                fetchpriority="high"
+              >
+              <button type="button" class="stage-zoom-btn" id="hero-zoom-btn" data-i18n="btn_zoom">Увеличить</button>
+            </div>
+            <div class="hero-switcher" role="group" aria-label="Переключение вида превью">
+              <button type="button" class="switch-pill is-active" data-src="assets/images/hero_hangar.webp" data-alt="Интерьер ангара LOST&amp;FOUND" data-caption="Ангар Терминала 04 — полная линия автоматизации" data-i18n="sw_hangar">Ангар</button>
+              <button type="button" class="switch-pill" data-src="assets/images/hero_mriya.webp" data-alt="Транспортный самолёт Ан-225 Мрія с опущенной грузовой рампой" data-caption="Ан-225 «Мрія» — выгрузка багажа на перроне" data-i18n="sw_mriya">Ан-225 «Мрія»</button>
+              <button type="button" class="switch-pill" data-src="assets/gifs/automation_line.gif" data-poster="assets/posters/automation_line.webp" data-alt="Сортировочный конвейер и сканер контрабанды в действии" data-caption="Сортировочный конвейер и рентген-анализатор" data-i18n="sw_conveyor">Конвейер GIF</button>
+              <button type="button" class="switch-pill" data-src="assets/gifs/vortex_menu.gif" data-poster="assets/posters/vortex_menu.webp" data-alt="Трёхмерная воронка забытых вещей в главном меню LOST&amp;FOUND" data-caption="Главное меню — 3D-воронка забытых вещей" data-i18n="sw_menu">Меню GIF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard-divider" aria-hidden="true"></div>
+
+    <!-- LIVE GAMEPLAY GIFS SECTION -->
+    <section id="clips" class="section reveal-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-code">[01] // MOTION ARCHIVE</p>
+            <h2 data-i18n="clips_title">Геймплей в движении</h2>
+          </div>
+          <p class="section-desc" data-i18n="clips_desc">
+            Живые GIF-фрагменты, записанные напрямую из Godot 4.8 и оптимизированные под лимит 3 МБ для itch.io и Game Jolt.
+          </p>
+        </div>
+
+        <div class="gif-grid">
+          <figure class="dossier-card gif-card reveal-block">
+            <div class="media-box">
+              <img
+                class="gif-media"
+                src="assets/gifs/automation_line.gif"
+                data-gif="assets/gifs/automation_line.gif"
+                data-poster="assets/posters/automation_line.webp"
+                alt="Чемодан едет по сортировочному конвейеру через рентген-сканер, срабатывает красная тревожная лампа контрабанды"
+                width="640"
+                height="360"
+                loading="lazy"
+              >
+              <span class="stamp-badge stamp-red">1.42 MB · ITCH READY</span>
+              <button type="button" class="card-zoom" data-lightbox-index="0" aria-label="Открыть клип «Сортировочный конвейер» в полном размере">⤢</button>
+            </div>
+            <figcaption>
+              <h3 data-i18n="gif1_title">Конвейер и сканер СБ</h3>
+              <p data-i18n="gif1_desc">Рентген-анализатор на лету сверяет багаж с директивами Службы Безопасности и зажигает тревожный сигнал для пневмоштовхача.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="dossier-card gif-card reveal-block">
+            <div class="media-box">
+              <img
+                class="gif-media"
+                src="assets/gifs/mriya_ramp.gif"
+                data-gif="assets/gifs/mriya_ramp.gif"
+                data-poster="assets/posters/mriya_ramp.webp"
+                alt="Гигантский транспортный самолёт Ан-225 Мрія на перроне медленно опускает заднюю грузовую рампу"
+                width="640"
+                height="360"
+                loading="lazy"
+              >
+              <span class="stamp-badge stamp-green">0.25 MB · ITCH READY</span>
+              <button type="button" class="card-zoom" data-lightbox-index="1" aria-label="Открыть клип «Ан-225 Мрія» в полном размере">⤢</button>
+            </div>
+            <figcaption>
+              <h3 data-i18n="gif2_title">Прибытие Ан-225 «Мрія»</h3>
+              <p data-i18n="gif2_desc">Никаких таймеров смены: вся игра — одна непрерывная операция по разгрузке гигантского грузового борта у ворот вашего ангара.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="dossier-card gif-card reveal-block">
+            <div class="media-box">
+              <img
+                class="gif-media"
+                src="assets/gifs/workbench_tour.gif"
+                data-gif="assets/gifs/workbench_tour.gif"
+                data-poster="assets/posters/workbench_tour.webp"
+                alt="Пролёт камеры по рабочему месту: верстак досмотра, пневмотрубы, доска розыска, CRT-компьютер, магнитофон, вентилятор и кофеварка"
+                width="480"
+                height="270"
+                loading="lazy"
+              >
+              <span class="stamp-badge stamp-amber">2.13 MB · ITCH READY</span>
+              <button type="button" class="card-zoom" data-lightbox-index="2" aria-label="Открыть клип «Рабочее место инспектора» в полном размере">⤢</button>
+            </div>
+            <figcaption>
+              <h3 data-i18n="gif3_title">Уютный ретро-пост</h3>
+              <p data-i18n="gif3_desc">Верстак с зелёной и красной пневмотрубами, доска ориентировок, ЭПТ-терминал, кассетный магнитофон и кофе для ускорения смены.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="dossier-card gif-card reveal-block">
+            <div class="media-box">
+              <img
+                class="gif-media"
+                src="assets/gifs/vortex_menu.gif"
+                data-gif="assets/gifs/vortex_menu.gif"
+                data-poster="assets/posters/vortex_menu.webp"
+                alt="Главное меню LOST&amp;FOUND с вращающейся 3D-воронкой из чемоданов, фотоаппаратов, резиновой уточки и терминала"
+                width="480"
+                height="270"
+                loading="lazy"
+              >
+              <span class="stamp-badge stamp-red">2.43 MB · ITCH READY</span>
+              <button type="button" class="card-zoom" data-lightbox-index="3" aria-label="Открыть клип «Главное меню» в полном размере">⤢</button>
+            </div>
+            <figcaption>
+              <h3 data-i18n="gif4_title">Воронка потерянных вещей</h3>
+              <p data-i18n="gif4_desc">Фирменное 3D-меню с физическим пролётом камеры в воронку забытого багажа и секретной кнопкой пасхалок.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STAGE PROGRESSION NOTEBOOK -->
+    <section id="progression" class="section section-paper reveal-block">
+      <div class="container">
+        <div class="notebook-shell">
+          <div class="notebook-header">
+            <div>
+              <p class="notebook-code">LOST &amp; FOUND // EQUIPMENT PROGRESSION</p>
+              <h2 data-i18n="prog_title">От ручного досмотра до автономного цеха</h2>
+            </div>
+            <span class="stamp-outline" data-i18n="prog_stamp">МОДУЛЬНАЯ СХЕМА</span>
+          </div>
+
+          <div class="folder-tabs" role="tablist" aria-label="Этапы развития ангара">
+            <button type="button" class="folder-tab is-active" role="tab" id="tab-manual" aria-selected="true" aria-controls="panel-manual" data-i18n="tab_1">
+              [01] Ручной досмотр
+            </button>
+            <button type="button" class="folder-tab" role="tab" id="tab-assisted" aria-selected="false" aria-controls="panel-assisted" data-i18n="tab_2">
+              [02] Помощь автоматики
+            </button>
+            <button type="button" class="folder-tab" role="tab" id="tab-factory" aria-selected="false" aria-controls="panel-factory" data-i18n="tab_3">
+              [03] Полная линия
+            </button>
+          </div>
+
+          <div class="folder-panels">
+            <article id="panel-manual" class="folder-panel is-active" role="tabpanel" aria-labelledby="tab-manual">
+              <div class="panel-grid">
+                <div>
+                  <h3 data-i18n="p1_title">Тактильная работа руками</h3>
+                  <p data-i18n="p1_desc">
+                    Вы начинаете как рядовой инспектор: носите чемоданы из кучи на верстак, подбираете коды на колёсиках, вскрываете навесные замки отмычкой, срезаете пломбы и распределяете находки по пневмотрубам.
+                  </p>
+                  <ul class="dossier-list">
+                    <li data-i18n="p1_b1"><strong>Зелёная пневмотруба:</strong> чистые вещи пассажиров (+CR на счёт).</li>
+                    <li data-i18n="p1_b2"><strong>Красная пневмотруба:</strong> контрабанда из ориентировок СБ (+CR и прогресс директив).</li>
+                    <li data-i18n="p1_b3"><strong>Шахтный лифт архива:</strong> отправка пустого багажа в хранилище.</li>
+                  </ul>
+                  <p class="uv-secret uv-inline" aria-hidden="true">[UV-NOTE] Проверяй бирки рейса и нацарапанные примеры у ручки чемодана.</p>
+                </div>
+                <div class="panel-visual">
+                  <img src="assets/images/gallery_workbench.webp" alt="Верстак инспектора с механическим прессом и пневмотрубами" width="1280" height="720" loading="lazy">
+                </div>
+              </div>
+            </article>
+
+            <article id="panel-assisted" class="folder-panel" role="tabpanel" aria-labelledby="tab-assisted" hidden>
+              <div class="panel-grid">
+                <div>
+                  <h3 data-i18n="p2_title">Каждый модуль снимает ровно одну рутину</h3>
+                  <p data-i18n="p2_desc">
+                    Все устройства работают автономно — покупайте апгрейды на ЭПТ-терминале в любом порядке, под свой стиль игры.
+                  </p>
+                  <ul class="dossier-list">
+                    <li data-i18n="p2_b1"><strong>Робот-«Черепаха»:</strong> сама ползёт к самолёту, грузит до 4 сумок стопкой на панцирь и привозит в ангар.</li>
+                    <li data-i18n="p2_b2"><strong>Скидний люк верстака:</strong> смахивайте пустые чемоданы прямо со стола в архив без беготни через цех.</li>
+                    <li data-i18n="p2_b3"><strong>Уют и бонусы:</strong> кофеварка даёт ускорение бега, кассетник задаёт ритм, а вентилятор охлаждает смену.</li>
+                  </ul>
+                  <p class="uv-secret uv-inline" aria-hidden="true">[UV-NOTE] Внимание: установка Вакуумного бункера разбирает Черепаху на детали турбины!</p>
+                </div>
+                <div class="panel-visual">
+                  <img src="assets/images/gallery_archive.webp" alt="Робот-черепаха на зарядной станции рядом со стеллажом архива" width="1280" height="720" loading="lazy">
+                </div>
+              </div>
+            </article>
+
+            <article id="panel-factory" class="folder-panel" role="tabpanel" aria-labelledby="tab-factory" hidden>
+              <div class="panel-grid">
+                <div>
+                  <h3 data-i18n="p3_title">Конвейер перемалывает 90% рутины</h3>
+                  <p data-i18n="p3_desc">
+                    Наземный вакуум у трапа Ан-225 затягивает багаж на магистральный конвейер, где сканер, пневмоштовхач, автовідкривач с лазером и магнитная клешня делают свою работу.
+                  </p>
+                  <ul class="dossier-list">
+                    <li data-i18n="p3_b1"><strong>Наземный вакуумный бункер:</strong> засасывает сумки прямо от рампы самолёта на ленту.</li>
+                    <li data-i18n="p3_b2"><strong>Сканер + Пневмоштовхач:</strong> чистые чемоданы едут в архив, подозрительные — отстреливаются на вскрытие.</li>
+                    <li data-i18n="p3_b3"><strong>Контроль качества:</strong> сложные шифры, аномалии и редкие артефакты с сиреной подаются лично вам на верстак.</li>
+                  </ul>
+                  <p class="uv-secret uv-inline" aria-hidden="true">[UV-NOTE] 29 предметов в бестиарии, включая секретные пасхалки на полку!</p>
+                </div>
+                <div class="panel-visual">
+                  <img src="assets/images/gallery_tech_tree.webp" alt="Дерево технологий и модулей автоматизации в служебном блокноте" width="1280" height="720" loading="lazy">
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCKS & TACTILE INSPECTION -->
+    <section id="inspection" class="section reveal-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-code">[02] // TACTILE INSPECTION</p>
+            <h2 data-i18n="insp_title">Замки, шифры и бестиарий находок</h2>
+          </div>
+          <p class="section-desc" data-i18n="insp_desc">
+            Каждый чемодан — маленькая тактильная головоломка с физикой Jolt, подсказками прямо на корпусе и редкими коллекционными предметами.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal-block">
+            <span class="feature-num">01</span>
+            <h3 data-i18n="f1_title">Кодовые замки 0-0-0</h3>
+            <p data-i18n="f1_desc">Ищите шифр в багажных бирках (номер рейса или места), нацарапанных математических примерах или по потёртостям на колёсиках.</p>
+            <span class="uv-secret uv-card-code" aria-hidden="true">SU-412 → [4][1][2]</span>
+          </article>
+
+          <article class="feature-card reveal-block">
+            <span class="feature-num">02</span>
+            <h3 data-i18n="f2_title">УФ-лампа и невидимые чернила</h3>
+            <p data-i18n="f2_desc">Нажмите <code>V</code>, чтобы подсветить люминесцентные метки контрабандистов, скрытые в обычном освещении.</p>
+            <span class="uv-secret uv-card-code" aria-hidden="true">INK DETECTED: 9-3-1</span>
+          </article>
+
+          <article class="feature-card reveal-block">
+            <span class="feature-num">03</span>
+            <h3 data-i18n="f3_title">Отмычка и скилл-чек</h3>
+            <p data-i18n="f3_desc">Миниатюрные навесные замки взламываются отмычкой в напряжённой проверке реакции в духе Dead by Daylight, а пломбы срезаются кусачками.</p>
+            <span class="uv-secret uv-card-code" aria-hidden="true">LOCKPICK SECTOR: 82°</span>
+          </article>
+
+          <article class="feature-card reveal-block">
+            <span class="feature-num">04</span>
+            <h3 data-i18n="f4_title">Бестиарий и пасхалки</h3>
+            <p data-i18n="f4_desc">29 уникальных предметов — от будильников и резиновых уточек до легендарных артефактов для вашей личной полки трофеев.</p>
+            <span class="uv-secret uv-card-code" aria-hidden="true">SHELF SECRET: UNLOCKED</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOT GALLERY -->
+    <section id="gallery" class="section section-alt reveal-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-code">[03] // EVIDENCE PHOTOS</p>
+            <h2 data-i18n="gal_title">Скриншоты из игры</h2>
+          </div>
+          <p class="section-desc" data-i18n="gal_desc">
+            Нажмите на любой кадр, чтобы открыть его в полноразмерном просмотрщике (клавиши ← / → и Esc).
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item" data-lightbox-index="4">
+            <img src="assets/images/gallery_overview.webp" alt="Общий вид ангара с установленной автоматизацией" width="1280" height="720" loading="lazy">
+            <span class="gallery-cap" data-i18n="g1_cap">Ангар — полная автоматизация</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-lightbox-index="5">
+            <img src="assets/images/hero_mriya.webp" alt="Самолёт Ан-225 Мрія с открытой грузовой рампой" width="1440" height="810" loading="lazy">
+            <span class="gallery-cap" data-i18n="g2_cap">Борт Ан-225 «Мрія» на перроне</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-lightbox-index="6">
+            <img src="assets/images/gallery_workbench.webp" alt="Верстак досмотра с механическим автовідкривачем" width="1280" height="720" loading="lazy">
+            <span class="gallery-cap" data-i18n="g3_cap">Верстак и пневмо-пресс</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-lightbox-index="7">
+            <img src="assets/images/gallery_terminal.webp" alt="Служебный ЭПТ-терминал, доска розыска, магнитофон и кофеварка" width="1280" height="720" loading="lazy">
+            <span class="gallery-cap" data-i18n="g4_cap">ЭПТ-терминал и зона отдыха</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-lightbox-index="8">
+            <img src="assets/images/gallery_tech_tree.webp" alt="Дерево улучшений оборудования в крафтовом блокноте" width="1280" height="720" loading="lazy">
+            <span class="gallery-cap" data-i18n="g5_cap">Дерево технологий и магазин</span>
+          </button>
+
+          <button type="button" class="gallery-item" data-lightbox-index="9">
+            <img src="assets/images/gallery_bestiary.webp" alt="Бестиарий найденных предметов и резиновая уточка" width="1280" height="720" loading="lazy">
+            <span class="gallery-cap" data-i18n="g6_cap">Бестиарий находок (29 шт.)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTROLS & SYSTEM SPECS + PLATFORM WIDGET SLOT -->
+    <section id="specs" class="section reveal-block">
+      <div class="container specs-grid">
+        <div class="dossier-sheet">
+          <p class="sheet-tag">FORM 04-B // CONTROLS</p>
+          <h2 data-i18n="ctrl_title">Управление</h2>
+          <table class="controls-table">
+            <tbody>
+              <tr><th><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></th><td data-i18n="c_move">Передвижение по ангару и перрону</td></tr>
+              <tr><th><kbd>Shift</kbd></th><td data-i18n="c_sprint">Бег</td></tr>
+              <tr><th><kbd>E</kbd> / <kbd>LMB</kbd></th><td data-i18n="c_interact">Взаимодействие, перенос и работа с замками</td></tr>
+              <tr><th><kbd>Q</kbd> / <kbd>1–4</kbd></th><td data-i18n="c_tools">Переключение инструментов досмотра</td></tr>
+              <tr><th><kbd>V</kbd></th><td data-i18n="c_uv">Включить / выключить УФ-лампу</td></tr>
+              <tr><th><kbd>Tab</kbd></th><td data-i18n="c_tech">Дерево технологий и бестиарий</td></tr>
+              <tr><th><kbd>Esc</kbd></th><td data-i18n="c_pause">Пауза / Служебная папка</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="download" class="dossier-sheet sheet-dark">
+          <p class="sheet-tag crt-tag">TERMINAL // BUILD &amp; PLATFORMS</p>
+          <h2 data-i18n="dl_title">Скачать и системные требования</h2>
+
+          <dl class="specs-list">
+            <dt data-i18n="sp_os_k">ОС</dt>
+            <dd>Windows 10/11 (64-bit) · Linux</dd>
+            <dt data-i18n="sp_gpu_k">Графика</dt>
+            <dd>Vulkan 1.2+ / Direct3D 12 (Forward+)</dd>
+            <dt data-i18n="sp_eng_k">Движок</dt>
+            <dd>Godot 4.8 · Jolt Physics</dd>
+          </dl>
+
+          <!-- Game Jolt Sites widget: {% game-packages dark %} -->
+          <div class="store-buttons">
+            <a href="https://itch.io/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="btn_itch">Открыть на itch.io</span>
+            </a>
+            <a href="https://gamejolt.com/" class="btn btn-crt" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="btn_gj">Открыть на Game Jolt</span>
+            </a>
+            <a href="https://github.com/nothome2005/LOST-FOUND" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              <span>GitHub Source</span>
+            </a>
+          </div>
+
+          <p class="platform-note" data-i18n="dl_note">
+            Готово к публикации: этот сайт можно загрузить ZIP-архивом в Game Jolt Sites, а в папке <code>itch-io/</code> лежит готовый HTML, CSS и все 4 GIF до 3 МБ для itch.io.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/lost_and_found_lf.svg" alt="" width="28" height="28" aria-hidden="true">
+        <span><strong>LOST&amp;FOUND</strong> · Terminal 04 Service Dossier</span>
+      </div>
+      <p class="footer-meta" data-i18n="footer_meta">
+        Создано на Godot 4.8 (Forward Plus + Jolt Physics) · Нажмите <kbd>V</kbd> на клавиатуре для проверки УФ-лампы
+      </p>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL LIGHTBOX DIALOG -->
+  <dialog id="media-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <h2 id="lightbox-title" class="lightbox-title">Предпросмотр</h2>
+        <form method="dialog">
+          <button type="submit" class="lightbox-close" aria-label="Закрыть просмотр">✕</button>
+        </form>
+      </div>
+      <div class="lightbox-body">
+        <button type="button" id="lightbox-prev" class="lightbox-nav" aria-label="Предыдущий кадр">‹</button>
+        <img id="lightbox-img" src="" alt="" width="1280" height="720">
+        <button type="button" id="lightbox-next" class="lightbox-nav" aria-label="Следующий кадр">›</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
