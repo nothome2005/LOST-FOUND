@@ -1,4 +1,4 @@
-"""Build the modular shaft receiver and smooth tangent-continuous approach conveyors."""
+"""Build the modular pitched-roof Archive Receiver, straight MainBranch, and Overhead Return Gantry."""
 
 import math
 from pathlib import Path
@@ -10,429 +10,342 @@ from mathutils import Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "_source"))
 
-from equipment_models import apply_finish, box, drum, floor_leg, gauge_dial, label, materials, pivot
-
-# Cross-section shared identically with sorting_conveyor, bench_opener_inline, and archive_chute
-CHANNEL_MID = 0.475
-CHANNEL_HALF_W = 0.036
-RAIL_INNER = 0.452
-RAIL_OUTER = 0.498
-CAP_INNER = 0.449
-CAP_OUTER = 0.501
-TRAY_HALF = 0.455
-ROLLER_TOP = 0.770
-ROLLER_R = 0.017  # 34mm diameter -> zero overlap even on R = 0.72m inner curve at 0.11m spacing
-ROLLER_WIDTH = 0.78
-
-
-def fp(pt):
-    return Vector((pt[0], -pt[1]))
-
-
-def left_normal(delta):
-    return Vector((-delta.y, delta.x)).normalized()
-
-
-def arc_pts(center, radius, a0, a1, steps=16):
-    return [
-        Vector((center.x + radius * math.cos(a0 + (a1 - a0) * (i / steps)),
-                center.y + radius * math.sin(a0 + (a1 - a0) * (i / steps))))
-        for i in range(steps + 1)
-    ]
-
-
-def offset_polyline(path, offset):
-    out = []
-    for i, p in enumerate(path):
-        before = left_normal(p - path[i - 1]) if i else left_normal(path[1] - p)
-        after = left_normal(path[i + 1] - p) if i < len(path) - 1 else before
-        bis = before + after
-        bis = after if bis.length < 1e-4 else bis.normalized()
-        denom = max(abs(bis.dot(after)), 0.45)
-        out.append(p + bis * (offset / denom))
-    return out
-
-
-def resample_polyline(pts, min_step=0.03):
-    cleaned = [pts[0]]
-    for p in pts[1:]:
-        if (p - cleaned[-1]).length >= min_step:
-            cleaned.append(p)
-    if (pts[-1] - cleaned[-1]).length > 1e-4:
-        cleaned.append(pts[-1])
-    return cleaned
-
-
-def sheet(name, vertices, faces, material, bevel=0.002):
-    mesh = bpy.data.meshes.new(name)
-    mesh.from_pydata(vertices, [], faces)
-    mesh.update()
-    uv_map = mesh.uv_layers.new(name="UVMap")
-    for polygon in mesh.polygons:
-        projection = max(range(3), key=lambda axis: abs(polygon.normal[axis]))
-        axes = [axis for axis in range(3) if axis != projection]
-        for loop_index in polygon.loop_indices:
-            point = vertices[mesh.loops[loop_index].vertex_index]
-            uv_map.data[loop_index].uv = (point[axes[0]], point[axes[1]])
-    part = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(part)
-    apply_finish(part, name, material, bevel, 1)
-    return part
-
-
-def swept_strip(name, path, inner, outer, bottom, top, material, bevel=0.002):
-    vertices = []
-    n_pts = len(path)
-    for index, point in enumerate(path):
-        before = left_normal(point - path[index - 1]) if index else left_normal(path[1] - point)
-        after = left_normal(path[index + 1] - point) if index < n_pts - 1 else before
-        # Use clean perpendicular endcaps on start/end so junction terminals never form miter horns
-        if index == 0:
-            miter = after
-        elif index == n_pts - 1:
-            miter = before
-        else:
-            bisector = before + after
-            bisector = after if bisector.length < 1e-4 else bisector.normalized()
-            denom = max(abs(bisector.dot(after)), 0.45)
-            miter = bisector / denom
-        for offset, height in ((inner, bottom), (outer, bottom), (outer, top), (inner, top)):
-            pos = point + miter * offset
-            vertices.append((*pos, height))
-    faces = [(0, 3, 2, 1)]
-    for start in range(0, len(vertices) - 4, 4):
-        for side in range(4):
-            ns = (side + 1) % 4
-            faces.append((start + side, start + ns, start + ns + 4, start + side + 4))
-    n = len(vertices)
-    faces.append((n - 4, n - 3, n - 2, n - 1))
-    return sheet(name, vertices, faces, material, bevel)
-
-
-def ribbon_strip(name, left_pts, right_pts, bottom, top, material):
-    count = len(left_pts)
-    vertices = []
-    for lp, rp in zip(left_pts, right_pts):
-        vertices.extend([(*lp, bottom), (*rp, bottom), (*rp, top), (*lp, top)])
-    faces = [(0, 3, 2, 1)]
-    for i in range(count - 1):
-        s = i * 4
-        for side in range(4):
-            ns = (side + 1) % 4
-            faces.append((s + side, s + ns, s + ns + 4, s + side + 4))
-    n = len(vertices)
-    faces.append((n - 4, n - 3, n - 2, n - 1))
-    return sheet(name, vertices, faces, material, 0.002)
-
-
-def _dist_to_polyline(pt, poly):
-    best = 1e9
-    for a, b in zip(poly, poly[1:]):
-        ab = b - a
-        l2 = ab.length_squared
-        t = 0.0 if l2 < 1e-8 else max(0.0, min(1.0, (pt - a).dot(ab) / l2))
-        d = (pt - (a + ab * t)).length
-        if d < best:
-            best = d
-    return best
-
-
-def sample_arc_frames(path, spacing=0.11, trim_start=0.06, trim_end=0.06):
-    cum = [0.0]
-    for a, b in zip(path, path[1:]):
-        cum.append(cum[-1] + (b - a).length)
-    total = cum[-1]
-    span = total - trim_start - trim_end
-    if span <= 0.02:
-        return []
-    count = max(1, round(span / spacing))
-    frames = []
-    for i in range(count + 1):
-        s = trim_start + span * (i / max(count, 1))
-        seg = 0
-        while seg < len(cum) - 2 and cum[seg + 1] < s:
-            seg += 1
-        d = max(cum[seg + 1] - cum[seg], 1e-5)
-        t = (s - cum[seg]) / d
-        pos = path[seg].lerp(path[seg + 1], t)
-        tang = (path[seg + 1] - path[seg]).normalized()
-        frames.append((pos, tang, left_normal(tang)))
-    return frames
-
-
-def smooth_rollers(path, spacing=0.11, width=ROLLER_WIDTH, trim_start=0.06, trim_end=0.06, radius=ROLLER_R, clear_of=None, keep_inside=False):
-    for pos, tang, norm in sample_arc_frames(path, spacing, trim_start, trim_end):
-        if clear_of is not None:
-            # Skip rollers whose endpoints would collide with Main's roller corridor
-            p_a = pos + norm * (width * 0.5)
-            p_b = pos - norm * (width * 0.5)
-            inside = min(_dist_to_polyline(pos, clear_of), _dist_to_polyline(p_a, clear_of), _dist_to_polyline(p_b, clear_of)) < 0.49
-            if keep_inside != inside:
-                continue
-        angle = math.atan2(tang.y, tang.x)
-        roller = drum("TransferRoller", (*pos, ROLLER_TOP - radius), radius, width, "steel", "Y", 14, 0.0015)
-        roller.rotation_euler.z = angle
-
-
-def support_bents(path, fractions):
-    cum = [0.0]
-    for a, b in zip(path, path[1:]):
-        cum.append(cum[-1] + (b - a).length)
-    total = cum[-1]
-    for f in fractions:
-        s = total * f
-        seg = 0
-        while seg < len(cum) - 2 and cum[seg + 1] < s:
-            seg += 1
-        d = max(cum[seg + 1] - cum[seg], 1e-5)
-        t = (s - cum[seg]) / d
-        pos = path[seg].lerp(path[seg + 1], t)
-        tang = (path[seg + 1] - path[seg]).normalized()
-        norm = left_normal(tang)
-        angle = math.atan2(tang.y, tang.x)
-        for side in (-1, 1):
-            foot = pos + norm * (CHANNEL_MID * side)
-            floor_leg((*foot,), 0.60, 0.068, 0.16, "enamel")
-            box("LegGusset", (*(pos + norm * (CHANNEL_MID * 0.88 * side)), 0.50), (0.07, 0.12, 0.16), "steel", 0.003, (0, 0, angle))
-        box("CrossTie", (*pos, 0.22), (0.056, 0.90, 0.056), "steel", 0.003, (0, 0, angle))
-        box("BedCrossMember", (*pos, 0.63), (0.068, 0.90, 0.072), "steel", 0.003, (0, 0, angle))
-
-
-def _channel_and_tray(name_prefix, path, side_left=True, side_right=True, tray_mat="enamel", top_z=0.705):
-    swept_strip(f"{name_prefix}TrayBed", path, -TRAY_HALF, TRAY_HALF, 0.640, top_z, tray_mat)
-    if side_left:
-        swept_strip(f"{name_prefix}LeftChannel", path, CHANNEL_MID - CHANNEL_HALF_W, CHANNEL_MID + CHANNEL_HALF_W, 0.585, 0.755, "enamel")
-        swept_strip(f"{name_prefix}LeftFlange", path, CHANNEL_MID - 0.048, CHANNEL_MID + 0.045, 0.572, 0.598, "steel")
-    if side_right:
-        swept_strip(f"{name_prefix}RightChannel", path, -CHANNEL_MID - CHANNEL_HALF_W, -CHANNEL_MID + CHANNEL_HALF_W, 0.585, 0.755, "enamel")
-        swept_strip(f"{name_prefix}RightFlange", path, -CHANNEL_MID - 0.045, -CHANNEL_MID + 0.048, 0.572, 0.598, "steel")
-
-
-def _rail_pair(path, side):
-    if side > 0:
-        swept_strip("SideRail", path, RAIL_INNER, RAIL_OUTER, 0.755, 0.828, "steel")
-        swept_strip("RailCap", path, CAP_INNER, CAP_OUTER, 0.828, 0.848, "ochre")
-    else:
-        swept_strip("SideRail", path, -RAIL_OUTER, -RAIL_INNER, 0.755, 0.828, "steel")
-        swept_strip("RailCap", path, -CAP_OUTER, -CAP_INNER, 0.828, 0.848, "ochre")
-
-
-def _s_bend_pts(p0, p1, radius=0.74, steps_per_arc=16):
-    dx = p1.x - p0.x
-    dy = p1.y - p0.y
-    sgn = 1.0 if dx >= 0 else -1.0
-    adx = abs(dx)
-    ady = abs(dy)
-    lo, hi = 0.001, math.pi * 0.49
-    for _ in range(40):
-        mid = 0.5 * (lo + hi)
-        rx = adx - 2.0 * radius * (1.0 - math.cos(mid))
-        ry = ady - 2.0 * radius * math.sin(mid)
-        if rx < 0 or ry < 0:
-            hi = mid
-            continue
-        ang = math.atan2(rx, max(ry, 1e-6))
-        if ang > mid:
-            lo = mid
-        else:
-            hi = mid
-    phi = 0.5 * (lo + hi)
-    if 2.0 * radius * (1.0 - math.cos(phi)) >= adx - 1e-4:
-        phi = 2.0 * math.atan2(adx, ady)
-        r = ady / (2.0 * math.sin(phi))
-    else:
-        r = radius
-    c1 = Vector((p0.x + sgn * r, p0.y))
-    c2 = Vector((p1.x - sgn * r, p1.y))
-    a1_0 = math.pi if sgn > 0 else 0.0
-    a1_1 = a1_0 + sgn * phi
-    a2_0 = (0.0 if sgn > 0 else math.pi) + sgn * phi
-    a2_1 = 0.0 if sgn > 0 else math.pi
-    return resample_polyline(arc_pts(c1, r, a1_0, a1_1, steps_per_arc) + arc_pts(c2, r, a2_0, a2_1, steps_per_arc), 0.025)
-
-
-def _intersect_segments(a1, a2, b1, b2):
-    da = a2 - a1
-    db = b2 - b1
-    denom = da.x * db.y - da.y * db.x
-    if abs(denom) < 1e-7:
-        return None
-    diff = b1 - a1
-    t = (diff.x * db.y - diff.y * db.x) / denom
-    u = (diff.x * da.y - diff.y * da.x) / denom
-    if 0.0 <= t <= 1.0 and 0.0 <= u <= 1.0:
-        return a1 + da * t, t, u
-    return None
-
-
-def _find_rail_intersection(rail_a, rail_b):
-    for ia in range(len(rail_a) - 1):
-        for ib in range(len(rail_b) - 1):
-            hit = _intersect_segments(rail_a[ia], rail_a[ia + 1], rail_b[ib], rail_b[ib + 1])
-            if hit is not None:
-                pt, _, _ = hit
-                return pt, ia, ib
-    raise RuntimeError("Main East rail and Workshop South rail did not intersect cleanly")
-
-
-THROAT_PATH = [fp((0.0, -0.96)), fp((0.0, 0.38))]
-
-# Main: (-0.87, -2.34) -> straight stub -> R=0.72m smooth S-bend to (0, -0.96)
-MAIN_PATH = resample_polyline(
-    [fp((-0.87, -2.34)), fp((-0.87, -2.26))] + _s_bend_pts(fp((-0.87, -2.26)), fp((0.0, -0.96)), radius=0.72, steps_per_arc=16),
-    0.03,
+from equipment_models import (
+    a_frame_leg,
+    bolts,
+    box,
+    caged_beacon,
+    drum,
+    gauge_dial,
+    hazard_strip,
+    label,
+    materials,
+    pivot,
+    rod,
 )
 
+# Coordinate mapping (ArchiveLiftSystem at world (-2.50, 0, -4.75), rotated 180 deg Y):
+#   Blender bx = -2.50 - world_x
+#   Blender by = world_z + 4.75
+#   Blender bz = world_y
+# Key landmarks:
+#   ArchiveReceiver Core: (0.0, 0.0, 0.0)       -> world (-2.50, 0, -4.75)
+#   MainBranch:           bx=0, by in [0.96, 2.35] -> world X=-2.50, Z in [-3.79, -2.40]
+#   LiftTower Base:       (-5.15, 1.33, 0)      -> world (+2.65, 0, -3.42)
+#   Overhead Bridge:      bz=3.35, by=1.33, bx in [-5.15, 0.0] -> world Y=3.35, Z=-3.42
+#   Drop Chute:           (0.0, 0.30, 1.82..3.35) -> world (-2.50, 1.82..3.35, -4.45)
 
-def _workshop_curve_path(start_x_local):
-    # Straight horizontal outfeed along z_local = -3.51 -> R=0.85m 90deg turn North at x=-2.30 (clears DiverterBay!) -> R=0.82m smooth S-bend
-    p_start = fp((start_x_local, -3.51))
-    p_elbow_in = fp((-3.15, -3.51))
-    elbow_1 = arc_pts(fp((-3.15, -2.66)), 0.85, +math.pi * 0.5, 0.0, 16)
-    p_sbend_in = fp((-2.30, -2.30))
-    sbend = _s_bend_pts(p_sbend_in, fp((0.0, -0.96)), radius=0.82, steps_per_arc=16)
-    return resample_polyline([p_start, p_elbow_in] + elbow_1 + [p_sbend_in] + sbend, 0.03)
-
-
-WORKSHOP_PRESS_PATH = _workshop_curve_path(-3.55)
-WORKSHOP_FULL_PATH = _workshop_curve_path(-4.675)
-
-_MAIN_EAST_CL = offset_polyline(MAIN_PATH, -CHANNEL_MID)
-_WK_SOUTH_CL = offset_polyline(WORKSHOP_PRESS_PATH, +CHANNEL_MID)
-P_NOSE, _IDX_MAIN_NOSE, _IDX_WK_NOSE = _find_rail_intersection(_MAIN_EAST_CL, _WK_SOUTH_CL)
-
-
-def _trim_before_nose_recessed(path, side, idx_cut, nose_pt, recess=0.025):
-    offset_pts = offset_polyline(path, side * CHANNEL_MID)
-    pts = offset_pts[:idx_cut + 1]
-    tang = (nose_pt - pts[-1])
-    if tang.length > recess + 0.01:
-        pts.append(nose_pt - tang.normalized() * recess)
-    return pts
+ROLLER_TOP = 0.770
+BRIDGE_Z = 3.350
+LIFT_X = -5.15
+LIFT_Y = 1.33
+DROP_Y = 0.30
 
 
-def _trim_after_nose_recessed(path, side, idx_cut, nose_pt, recess=0.025):
-    offset_pts = offset_polyline(path, side * CHANNEL_MID)
-    pts = offset_pts[idx_cut + 1:]
-    tang = pts[0] - nose_pt
-    if tang.length > recess + 0.01:
-        pts = [nose_pt + tang.normalized() * recess] + pts
-    return pts
+def _straight_roller_section(prefix, x_center, y0, y1, z_top=ROLLER_TOP, with_legs=True, leg_y_fracs=(0.5,)):
+    length = abs(y1 - y0)
+    y_mid = 0.5 * (y0 + y1)
+    for sx in (-1, 1):
+        x = x_center + sx * 0.475
+        box(f"{prefix}Channel", (x, y_mid, z_top - 0.10), (0.072, length, 0.17), "enamel", 0.005)
+        box(f"{prefix}Flange", (x, y_mid, z_top - 0.185), (0.090, length - 0.02, 0.024), "cast_iron", 0.003)
+        box(f"{prefix}Skirt", (x, y_mid, z_top + 0.024), (0.046, length, 0.076), "steel", 0.004)
+        box(f"{prefix}Cap", (x, y_mid, z_top + 0.070), (0.056, length, 0.022), "ochre", 0.005, segments=2)
+    box(f"{prefix}Pan", (x_center, y_mid, z_top - 0.09), (0.88, length - 0.02, 0.048), "steel", 0.004)
+    count = max(2, int(round(length / 0.108)))
+    for i in range(count):
+        y = y0 + (i + 0.5) * (length / count)
+        drum(f"{prefix}Roller", (x_center, y, z_top - 0.028), 0.028, 0.84, "steel", "X", 16, 0.002)
+    if with_legs:
+        for f in leg_y_fracs:
+            ly = y0 + (y1 - y0) * f
+            for sx in (-1, 1):
+                a_frame_leg((x_center + sx * 0.475, ly), z_top - 0.185, -sx, 0.064, 0.16, "enamel")
+            box(f"{prefix}CrossTie", (x_center, ly, 0.22), (0.90, 0.052, 0.052), "cast_iron", 0.003)
+            box(f"{prefix}BedCross", (x_center, ly, z_top - 0.14), (0.90, 0.064, 0.068), "cast_iron", 0.003)
 
 
 def create_receiver_core():
-    for x in (-0.69, 0.69):
-        box("ShaftSill", (x, 0.08, 0.075), (0.30, 2.22, 0.15), "steel", 0.006)
-        box("SideWall", (x, -0.04, 0.90), (0.17, 2.04, 1.66), "enamel", 0.008)
-        box("AccessPanel", (x * 1.13, -0.22, 0.92), (0.024, 1.12, 0.96), "ochre", 0.004)
-        box("PanelLatch", (x * 1.15, 0.06, 0.93), (0.036, 0.16, 0.030), "steel", 0.003)
-        box("FacePost", (x, 0.94, 0.94), (0.16, 0.10, 1.68), "ochre", 0.005)
-        for y in (0.55, 0.65, 0.75, 0.85, 0.95):
-            box("VentLouver", (x * 1.15, -0.55, y), (0.026, 0.24, 0.022), "rubber", 0.002)
+    # Authentic pitched-roof 1980s Airport Automated Baggage Shaft Housing
+    for sx in (-1, 1):
+        x = sx * 0.69
+        box("ShaftSill", (x, 0.06, 0.075), (0.30, 2.24, 0.15), "cast_iron", 0.006)
+        if sx == 1:
+            box("SideWall", (x, -0.04, 0.90), (0.17, 2.04, 1.66), "enamel", 0.008)
+            # Bolted hinged inspection hatch + lever handle + louver vents (West wall side)
+            box("AccessPanel", (x + sx * 0.095, -0.22, 0.92), (0.026, 1.06, 0.92), "ochre", 0.005)
+            box("AccessFrame", (x + sx * 0.090, -0.22, 0.92), (0.020, 1.12, 0.98), "cast_iron", 0.004)
+            box("PanelLatch", (x + sx * 0.120, 0.10, 0.93), (0.036, 0.16, 0.032), "brass", 0.003)
+            for z_v in (0.58, 0.66, 0.74, 0.82, 0.90):
+                box("VentLouver", (x + sx * 0.115, -0.54, z_v), (0.024, 0.24, 0.020), "cast_iron", 0.002)
+        else:
+            # East aisle-facing wall (sx = -1) with open East Side Intake Portal at by in [-0.18, +0.78], bz in [0.77, 1.42]
+            box("SideWallLower", (x, -0.04, 0.42), (0.17, 2.04, 0.70), "enamel", 0.006)
+            box("SideWallUpper", (x, -0.04, 1.575), (0.17, 2.04, 0.31), "enamel", 0.006)
+            box("SideWallRearPier", (x, -0.62, 1.095), (0.17, 0.88, 0.65), "enamel", 0.006)
+            box("SideWallFrontPier", (x, 0.88, 1.095), (0.17, 0.20, 0.65), "enamel", 0.006)
+            # Portal surround frame, rubber curtain flaps, and side-entry slide pan
+            box("SidePortalHeader", (x - 0.06, DROP_Y, 1.46), (0.10, 1.08, 0.12), "ochre", 0.005)
+            for py in (-0.21, 0.81):
+                box("SidePortalPost", (x - 0.06, py, 1.095), (0.09, 0.08, 0.66), "ochre", 0.004)
+            for i in range(6):
+                fy = -0.10 + i * 0.16
+                box("SideIntakeFlap", (x - 0.05, fy, 1.24), (0.018, 0.145, 0.34), "rubber", 0.002)
+            box("SideEntryPan", (x + 0.06, DROP_Y, ROLLER_TOP - 0.055), (0.28, 0.90, 0.048), "steel", 0.004)
+        # Corner structural angle-iron exo-posts
+        for y_p in (-1.04, 0.94):
+            box("ExoPost", (x + sx * 0.06, y_p, 0.92), (0.075, 0.075, 1.72), "cast_iron", 0.004)
+        hazard_strip("SideBaseHazard", (x + sx * 0.10, -0.04, 0.22), 1.68, 0.055, 0.012, "Y", 10)
+        box("FacePost", (x, 0.94, 0.94), (0.16, 0.11, 1.68), "ochre", 0.005)
 
-    box("RearWall", (0, -1.07, 0.94), (1.42, 0.12, 1.68), "enamel", 0.006)
-    box("TopBonnet", (0, -0.06, 1.75), (1.52, 2.12, 0.14), "enamel", 0.008)
-    box("InputHeader", (0, 0.945, 1.55), (1.38, 0.14, 0.30), "ochre", 0.006)
-    box("RubberCurtain", (0, -0.88, 1.05), (1.20, 0.028, 1.16), "rubber", 0.003)
-    box("Nameplate", (0, 1.020, 1.57), (0.70, 0.020, 0.120), "enamel", 0.003)
-    stencil = label("ARCHIVE  /  A01", (0, 1.034, 1.547), 0.076, True)
+    box("RearWall", (0, -1.07, 0.94), (1.44, 0.12, 1.68), "enamel", 0.006)
+    # Pitched industrial roof bonnet (matches hangar aesthetic!)
+    box("BonnetBase", (0, -0.06, 1.74), (1.56, 2.14, 0.10), "cast_iron", 0.006)
+    box("BonnetSlopeL", (-0.38, -0.06, 1.82), (0.80, 2.10, 0.06), "enamel", 0.005, (0, -0.14, 0))
+    box("BonnetSlopeR", (0.38, -0.06, 1.82), (0.80, 2.10, 0.06), "enamel", 0.005, (0, 0.14, 0))
+    box("BonnetRidge", (0, -0.06, 1.875), (0.18, 2.12, 0.045), "ochre", 0.005)
+
+    # Flanged Top Intake Collar at (0, DROP_Y, 1.84) for Overhead Return Drop Chute!
+    box("TopIntakeCollar", (0, DROP_Y, 1.84), (1.06, 1.06, 0.14), "cast_iron", 0.005)
+    box("TopIntakeRim", (0, DROP_Y, 1.915), (1.12, 1.12, 0.030), "ochre", 0.004)
+    caged_beacon((0.56, 0.86, 1.82), "amber", 0.88)
+
+    # Front header marquee + hooded green lamp + brass gauge
+    box("InputHeader", (0, 0.945, 1.56), (1.40, 0.15, 0.30), "ochre", 0.006)
+    box("Nameplate", (0, 1.028, 1.57), (0.74, 0.024, 0.130), "cast_iron", 0.004)
+    stencil = label("ARCHIVE  /  A01", (0, 1.044, 1.547), 0.072, True)
     stencil.rotation_euler.z = math.pi
-    drum("StatusBezel", (-0.49, 1.028, 1.57), 0.046, 0.028, "steel", "Y", 18)
-    drum("StatusLamp", (-0.49, 1.048, 1.57), 0.032, 0.020, "green", "Y", 16)
-    gauge_dial((0.49, 1.028, 1.57), 0.038, "Y")
+    drum("StatusBezel", (-0.50, 1.032, 1.57), 0.048, 0.028, "cast_iron", "Y", 18)
+    drum("StatusLamp", (-0.50, 1.050, 1.57), 0.032, 0.020, "green", "Y", 16)
+    gauge_dial((0.50, 1.032, 1.57), 0.038, "Y", sign=+1.0)
 
-    swept_strip("ThroatTray", THROAT_PATH, -TRAY_HALF, TRAY_HALF, 0.640, 0.705, "enamel")
-    smooth_rollers(THROAT_PATH, spacing=0.105, width=0.84, trim_start=0.05, trim_end=0.08, radius=0.026)
-    _rail_pair(THROAT_PATH, +1)
-    _rail_pair(THROAT_PATH, -1)
+    # Front strip curtain + internal throat rollers + DriveRoller pivot (keep exact name!)
+    for i in range(7):
+        cx = (i - 3) * 0.155
+        box("IntakeFlap", (cx, 0.92, 1.24), (0.142, 0.018, 0.36), "rubber", 0.002)
+    box("RubberCurtain", (0, -0.88, 1.05), (1.20, 0.028, 1.16), "rubber", 0.003)
 
+    _straight_roller_section("Throat", 0.0, -0.38, 0.96, ROLLER_TOP, with_legs=False)
     drive = drum("ShaftFeedDrum", (0, 1.06, 0.721), 0.048, 1.08, "rubber", "X", 22)
     stripe = box("DrumGrip", (0, 1.06, 0.768), (1.00, 0.015, 0.012), "steel", 0.002)
     pivot("DriveRoller", (0, 1.06, 0.721), [drive, stripe])
 
-    for x in (-0.52, 0.52):
-        box("DropLiner", (x, -0.68, 0.31), (0.055, 0.45, 0.70), "steel", 0.004)
-    box("ShaftShadow", (0, -0.68, -0.04), (1.08, 0.52, 0.09), "rubber", 0.004)
+    for x in (-0.56, 0.56):
+        box("DropLiner", (x, -0.62, -0.25), (0.055, 0.76, 1.90), "steel", 0.004)
+    box("DropLinerRear", (0, -0.98, -0.25), (1.16, 0.055, 1.90), "steel", 0.004)
+    box("DropLinerFront", (0, -0.26, -0.60), (1.16, 0.055, 1.20), "steel", 0.004)
+    box("ShaftShadow", (0, -0.62, -1.15), (1.14, 0.74, 0.09), "rubber", 0.004)
 
 
 def create_main_branch():
-    # Smooth S-bend keeping ALL non-overlapping curved rollers all the way to ARCHIVE / A01!
-    _channel_and_tray("Main", MAIN_PATH, side_left=True, side_right=False)
-    smooth_rollers(MAIN_PATH, spacing=0.11, width=ROLLER_WIDTH, trim_start=0.06, trim_end=0.06, radius=ROLLER_R)
-    support_bents(MAIN_PATH, (0.48,))
-
-    _rail_pair(MAIN_PATH, +1)
-
-    east_pts = _trim_before_nose_recessed(MAIN_PATH, -1, _IDX_MAIN_NOSE, P_NOSE, 0.025)
-    if len(east_pts) >= 2:
-        swept_strip("MainEastChannel", east_pts, -CHANNEL_HALF_W, CHANNEL_HALF_W, 0.585, 0.755, "enamel")
-        swept_strip("MainEastFlange", east_pts, -0.045, 0.048, 0.572, 0.598, "steel")
-        swept_strip("MainEastRail", east_pts, -0.023, 0.023, 0.755, 0.828, "steel")
-        swept_strip("MainEastCap", east_pts, -0.026, 0.026, 0.828, 0.848, "ochre")
-
-    drum("MergeNosePost", (*P_NOSE, 0.58), 0.052, 0.54, "steel", "Z", 16)
-    drum("MergeNoseCap", (*P_NOSE, 0.838), 0.048, 0.026, "ochre", "Z", 16)
-    box("ConveyorCouplingFlange", (-0.87, 2.34, 0.67), (0.98, 0.036, 0.16), "steel", 0.003)
+    # Razor-straight 1.39m roller bridge along bx=0, by in [0.96, 2.35] (world X=-2.50, Z in [-3.79, -2.40])
+    _straight_roller_section("Main", 0.0, 0.96, 2.35, ROLLER_TOP, with_legs=True, leg_y_fracs=(0.50,))
+    box("ConveyorCouplingFlange", (0.0, 2.35, 0.67), (0.98, 0.038, 0.17), "cast_iron", 0.003)
 
 
-def _build_workshop_branch(path, flange_x, idx_nose, nose_pt):
-    _channel_and_tray("Workshop", path, side_left=False, side_right=True)
-    # Place rollers cleanly ONLY strictly outside Main's corridor so ZERO rollers cross!
-    smooth_rollers(path, spacing=0.11, width=ROLLER_WIDTH, trim_start=0.06, trim_end=0.06, radius=ROLLER_R, clear_of=MAIN_PATH, keep_inside=False)
-    # Flush brushed-steel transfer pan across the V-apron where Workshop feeds onto Main's East edge (zero overlapping cylinders!)
-    apron_frames = [f for f in sample_arc_frames(path, 0.05, 0.10, 0.04)
-                    if _dist_to_polyline(f[0], MAIN_PATH) < 0.75 and f[0].y > 1.02]
-    if len(apron_frames) >= 2:
-        apron_path = [f[0] for f in apron_frames]
-        swept_strip("MergeTransferApron", apron_path, -0.44, 0.44, 0.700, 0.756, "steel", 0.002)
+def _build_lift_tower_and_overhead_bridge():
+    # 1. Right-Side Vertical Lift Tower at (LIFT_X=-5.15, LIFT_Y=1.33, z=0..3.65) -> world (2.65, 0..3.65, -3.42)
+    half = 0.49
+    # Heavy bolted baseplate & hazard safety skirt
+    box("LiftBasePlate", (LIFT_X, LIFT_Y, 0.020), (1.10, 1.10, 0.040), "cast_iron", 0.005)
+    hazard_strip("LiftBaseHazardW", (LIFT_X + half + 0.02, LIFT_Y, 0.14), 0.94, 0.065, 0.014, "Y", 6)
+    hazard_strip("LiftBaseHazardS", (LIFT_X, LIFT_Y + half + 0.02, 0.14), 0.94, 0.065, 0.014, "X", 6)
 
-    support_bents(path, (0.20, 0.52, 0.82))
-    _rail_pair(path, -1)
+    # 4 corner structural angle posts rising to Z = 3.65
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            px = LIFT_X + sx * half
+            py = LIFT_Y + sy * half
+            box("LiftCornerPost", (px, py, 1.825), (0.072, 0.072, 3.65), "enamel", 0.004)
+            box("LiftPostFoot", (px, py, 0.06), (0.12, 0.12, 0.08), "cast_iron", 0.003)
 
-    south_pts = _trim_before_nose_recessed(path, +1, idx_nose, nose_pt, 0.025)
-    swept_strip("WkSouthChannel", south_pts, -CHANNEL_HALF_W, CHANNEL_HALF_W, 0.585, 0.755, "enamel")
-    swept_strip("WkSouthFlange", south_pts, -0.048, 0.045, 0.572, 0.598, "steel")
-    swept_strip("WkSouthRail", south_pts, -0.023, 0.023, 0.755, 0.828, "steel")
-    swept_strip("WkSouthCap", south_pts, -0.026, 0.026, 0.828, 0.848, "ochre")
+    # Horizontal steel cage tie rings at spaced heights (open cage so player watches bags rise!)
+    for z_ring in (0.58, 1.48, 2.35, 3.20, 3.62):
+        for sy in (-1, 1):
+            box("LiftRingX", (LIFT_X, LIFT_Y + sy * half, z_ring), (0.98, 0.048, 0.056), "cast_iron", 0.003)
+        for sx in (-1, 1):
+            # Leave West (+X Blender) bridge exit open at z_ring = 3.62? Keep top frame at 3.62 clear above bags!
+            if sx == 1 and abs(z_ring - 3.20) < 0.1:
+                continue
+            box("LiftRingY", (LIFT_X + sx * half, LIFT_Y, z_ring), (0.048, 0.98, 0.056), "cast_iron", 0.003)
 
-    box("UpstreamFlange", (flange_x, 3.51, 0.67), (0.036, 0.98, 0.16), "steel", 0.003)
+    # Diagonal X-bracing on East (-X Blender) wall-facing side and North (-Y Blender) side
+    for z0, z1 in ((0.58, 1.48), (1.48, 2.35), (2.35, 3.20)):
+        rod("LiftBraceE1", (LIFT_X - half, LIFT_Y - half, z0), (LIFT_X - half, LIFT_Y + half, z1), 0.014, "steel", 8)
+        rod("LiftBraceE2", (LIFT_X - half, LIFT_Y + half, z0), (LIFT_X - half, LIFT_Y - half, z1), 0.014, "steel", 8)
+        rod("LiftBraceN1", (LIFT_X - half, LIFT_Y - half, z0), (LIFT_X + half, LIFT_Y - half, z1), 0.014, "steel", 8)
+        rod("LiftBraceN2", (LIFT_X + half, LIFT_Y - half, z0), (LIFT_X - half, LIFT_Y - half, z1), 0.014, "steel", 8)
 
+    # Vertical lift guide rails inside shaft + entry roller deck at z = 0.770
+    for sy in (-0.42, 0.42):
+        box("LiftGuideRail", (LIFT_X - 0.44, LIFT_Y + sy, 2.05), (0.036, 0.046, 2.75), "steel", 0.003)
+    box("LiftEntryPan", (LIFT_X, LIFT_Y, ROLLER_TOP - 0.09), (0.88, 0.92, 0.048), "steel", 0.004)
+    for i in range(8):
+        y = LIFT_Y - 0.38 + i * 0.108
+        drum("LiftEntryRoller", (LIFT_X, y, ROLLER_TOP - 0.028), 0.026, 0.82, "steel", "X", 14, 0.002)
+    # South coupling flange at by = LIFT_Y + 0.49 = 1.82 mating InlineOpener / WorkshopFull!
+    box("LiftSouthFlange", (LIFT_X, LIFT_Y + half, 0.685), (0.98, 0.036, 0.16), "cast_iron", 0.003)
+    # Aisle-facing (+X Blender) nameplate on lift tower
+    box("LiftSignPlate", (LIFT_X + half + 0.016, LIFT_Y, 1.48), (0.020, 0.62, 0.12), "cast_iron", 0.004)
+    label("ARCHIVE LIFT", (LIFT_X + half + 0.030, LIFT_Y, 1.465), 0.044, True, rot_z=math.pi / 2)
 
-def create_workshop_full():
-    wk_full_south = offset_polyline(WORKSHOP_FULL_PATH, +CHANNEL_MID)
-    pt, _, idx_wk = _find_rail_intersection(_MAIN_EAST_CL, wk_full_south)
-    _build_workshop_branch(WORKSHOP_FULL_PATH, -4.675, idx_wk, pt)
+    # Top winch drive motor housing & pulley drum at z = 3.65..3.98
+    box("WinchDeck", (LIFT_X, LIFT_Y, 3.66), (1.06, 1.06, 0.050), "cast_iron", 0.005)
+    box("WinchMotorBox", (LIFT_X - 0.14, LIFT_Y, 3.82), (0.46, 0.56, 0.28), "ochre", 0.008)
+    drum("WinchDrum", (LIFT_X + 0.22, LIFT_Y, 3.80), 0.12, 0.48, "cast_iron", "Y", 18)
+    caged_beacon((LIFT_X + 0.36, LIFT_Y + 0.36, 3.685), "amber", 0.78)
+
+    # 2. Overhead Gantry Bridge at BRIDGE_Z = 3.35m (underside 3.20m -> cleanly above FlightBoard & 100% walk-under!)
+    # Runs straight West from LiftTower (bx = -4.66) to above MainBranch (bx = +0.475) along by = LIFT_Y (1.33)
+    bx0, bx1 = LIFT_X + half, 0.475
+    b_len = bx1 - bx0
+    bx_mid = 0.5 * (bx0 + bx1)
+    for sy in (-1, 1):
+        y = LIFT_Y + sy * 0.475
+        # Leave North (-Y) side open at corner (bx in [-0.475, +0.475]) for the 90-deg turn to Drop Chute!
+        if sy == -1:
+            seg_len = (-0.475) - bx0
+            seg_mid = 0.5 * (bx0 + (-0.475))
+            box("BridgeGirderN", (seg_mid, y, BRIDGE_Z - 0.085), (seg_len, 0.068, 0.14), "enamel", 0.005)
+            box("BridgeRailN", (seg_mid, y, BRIDGE_Z + 0.045), (seg_len, 0.048, 0.085), "ochre", 0.004)
+        else:
+            box("BridgeGirderS", (bx_mid, y, BRIDGE_Z - 0.085), (b_len, 0.068, 0.14), "enamel", 0.005)
+            box("BridgeRailS", (bx_mid, y, BRIDGE_Z + 0.045), (b_len, 0.048, 0.085), "ochre", 0.004)
+    # West end bumper on bridge corner at bx = +0.475
+    box("BridgeCornerEnd", (0.475, LIFT_Y, BRIDGE_Z - 0.085), (0.068, 0.98, 0.14), "enamel", 0.005)
+    box("BridgeCornerCap", (0.475, LIFT_Y, BRIDGE_Z + 0.045), (0.056, 0.98, 0.085), "ochre", 0.004)
+    # Bridge pan + brushed steel rollers along X
+    box("BridgePan", (bx_mid, LIFT_Y, BRIDGE_Z - 0.080), (b_len, 0.88, 0.044), "steel", 0.004)
+    r_count = int(round(b_len / 0.135))
+    for i in range(r_count):
+        rx = bx0 + (i + 0.5) * (b_len / r_count)
+        drum("BridgeRoller", (rx, LIFT_Y, BRIDGE_Z - 0.024), 0.024, 0.84, "steel", "Y", 14, 0.002)
+
+    # Side truss ribs + 2 pairs of slim vertical ceiling suspension rods up into hangar roof (ZERO floor columns!)
+    for hx in (-3.25, -1.35):
+        box("HangerBeam", (hx, LIFT_Y, BRIDGE_Z - 0.165), (0.085, 1.06, 0.052), "cast_iron", 0.004)
+        for sy in (-1, 1):
+            hy = LIFT_Y + sy * 0.50
+            rod("CeilingHangerRod", (hx, hy, BRIDGE_Z - 0.15), (hx, hy, 4.62), 0.016, "steel", 10)
+            drum("HangerTurnbuckle", (hx, hy, BRIDGE_Z + 0.35), 0.026, 0.12, "brass", "Z", 12)
+
+    # 90-degree North turn bridge stub from by = LIFT_Y - 0.475 (0.855) to DROP_Y - 0.475 (-0.175) along bx = 0.0
+    stub_y0, stub_y1 = DROP_Y - 0.475, LIFT_Y - 0.475
+    stub_len = stub_y1 - stub_y0
+    stub_mid = 0.5 * (stub_y0 + stub_y1)
+    for sx in (-1, 1):
+        box("TurnGirder", (sx * 0.475, stub_mid, BRIDGE_Z - 0.085), (0.068, stub_len, 0.14), "enamel", 0.005)
+        box("TurnRail", (sx * 0.475, stub_mid, BRIDGE_Z + 0.045), (0.048, stub_len, 0.085), "ochre", 0.004)
+    box("TurnEndRail", (0.0, stub_y0, BRIDGE_Z + 0.045), (0.98, 0.056, 0.085), "ochre", 0.004)
+    box("TurnPan", (0.0, stub_mid, BRIDGE_Z - 0.080), (0.88, stub_len, 0.044), "steel", 0.004)
+
+    # 3. Vertical Drop Chute descending cleanly from Bridge (z = 3.20) onto ArchiveReceiver Top Collar (z = 1.92)!
+    z_bot, z_top = 1.92, BRIDGE_Z - 0.14
+    z_mid = 0.5 * (z_bot + z_top)
+    chute_h = z_top - z_bot
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box("DropPost", (sx * 0.47, DROP_Y + sy * 0.47, z_mid), (0.068, 0.068, chute_h), "enamel", 0.004)
+    # Ribbed sheet-metal side panels (open front/rear slots so descending bag is visible!)
+    for sx in (-1, 1):
+        box("DropSidePanel", (sx * 0.475, DROP_Y, z_mid), (0.032, 0.88, chute_h - 0.08), "enamel", 0.004)
+    for z_band in (z_bot + 0.06, z_mid, z_top - 0.06):
+        box("DropBandN", (0.0, DROP_Y - 0.475, z_band), (0.98, 0.044, 0.064), "cast_iron", 0.003)
+        box("DropBandS", (0.0, DROP_Y + 0.475, z_band), (0.98, 0.044, 0.064), "cast_iron", 0.003)
+    hazard_strip("DropHazard", (0.0, DROP_Y + 0.502, z_bot + 0.14), 0.84, 0.055, 0.012, "X", 6)
 
 
 def create_workshop_press():
-    _build_workshop_branch(WORKSHOP_PRESS_PATH, -3.55, _IDX_WK_NOSE, P_NOSE)
+    _build_lift_tower_and_overhead_bridge()
 
 
-def _post_nose_cap(path, side, idx_cut, nose_pt):
-    pts = _trim_after_nose_recessed(path, side, idx_cut, nose_pt, 0.025)
-    swept_strip("CapChannel", pts, -CHANNEL_HALF_W, CHANNEL_HALF_W, 0.585, 0.755, "enamel")
-    swept_strip("CapFlange", pts, -0.045, 0.045, 0.572, 0.598, "steel")
-    swept_strip("CapRail", pts, -0.023, 0.023, 0.755, 0.828, "steel")
-    swept_strip("CapOchre", pts, -0.026, 0.026, 0.828, 0.848, "ochre")
+def create_workshop_full():
+    # When Chute is installed WITHOUT InlineOpener, add the 1.00m straight floor roller link
+    # bridging Chute north flange (by = 2.83, world Z = -1.92) to LiftTower south flange (by = 1.82, world Z = -2.92)!
+    _build_lift_tower_and_overhead_bridge()
+    _straight_roller_section("WkLink", LIFT_X, LIFT_Y + 0.49, 2.83, ROLLER_TOP, with_legs=True, leg_y_fracs=(0.50,))
+    box("WkUpstreamFlange", (LIFT_X, 2.83, 0.685), (0.98, 0.036, 0.16), "cast_iron", 0.003)
 
 
 def create_main_inner_cap():
-    _post_nose_cap(MAIN_PATH, -1, _IDX_MAIN_NOSE, P_NOSE)
+    # Bolted steel hatch cover sealing Top Intake Collar when Workshop is NOT installed
+    box("TopHatchPlate", (0.0, DROP_Y, 1.945), (1.06, 1.06, 0.036), "cast_iron", 0.005)
+    box("TopHatchRib", (0.0, DROP_Y, 1.972), (0.86, 0.12, 0.024), "ochre", 0.003)
+    bolts(1.970, [(-0.44, DROP_Y - 0.44), (0.44, DROP_Y - 0.44), (-0.44, DROP_Y + 0.44), (0.44, DROP_Y + 0.44)], 0.014, mat="brass")
 
 
 def create_workshop_inner_cap():
-    _post_nose_cap(WORKSHOP_PRESS_PATH, +1, _IDX_WK_NOSE, P_NOSE)
-    # Complete the merge-zone rollers on Workshop when Main is NOT installed!
-    smooth_rollers(WORKSHOP_PRESS_PATH, spacing=0.11, width=ROLLER_WIDTH, trim_start=0.06, trim_end=0.06, radius=ROLLER_R, clear_of=MAIN_PATH, keep_inside=True)
+    # Bolted heavy louvered steel front shutter sealing Front Mouth when MainBranch is NOT installed
+    box("FrontShutterPlate", (0.0, 0.96, 1.08), (1.16, 0.044, 0.72), "cast_iron", 0.005)
+    for z_l in (0.86, 0.96, 1.06, 1.16, 1.26):
+        box("ShutterRib", (0.0, 0.99, z_l), (0.92, 0.020, 0.028), "enamel", 0.002)
+    hazard_strip("ShutterHazard", (0.0, 0.995, 0.76), 1.02, 0.055, 0.012, "X", 8)
+
+
+def create_auto_branch():
+    # Left-Side Automated Processing Station return roller branch:
+    # Straight run along bx = -1.28 (world X = -1.22), by in [+0.78, +2.34] (world Z in [-3.97, -2.41]),
+    # plus 90-degree corner turning West (+bx) into ArchiveReceiver East Side Intake Portal at (-0.69, +0.30)!
+    ax = -1.28
+    _straight_roller_section("AutoMain", ax, 0.78, 2.34, ROLLER_TOP, with_legs=True, leg_y_fracs=(0.50,))
+    box("AutoSouthFlange", (ax, 2.34, 0.67), (0.98, 0.038, 0.17), "cast_iron", 0.003)
+
+    # 90-degree corner deck spanning bx in [-1.755, -0.69], by in [-0.175, +0.775] (centered y = DROP_Y = +0.30)
+    cx0, cx1 = ax - 0.475, -0.69
+    cy0, cy1 = DROP_Y - 0.475, DROP_Y + 0.475
+    cx_mid, cy_mid = 0.5 * (cx0 + cx1), DROP_Y
+    c_w = cx1 - cx0
+    c_l = cy1 - cy0
+    # Outer East rail (bx = cx0)
+    box("AutoCornerChannelE", (cx0, cy_mid, ROLLER_TOP - 0.10), (0.072, c_l, 0.17), "enamel", 0.005)
+    box("AutoCornerSkirtE", (cx0, cy_mid, ROLLER_TOP + 0.024), (0.046, c_l, 0.076), "steel", 0.004)
+    box("AutoCornerCapE", (cx0, cy_mid, ROLLER_TOP + 0.070), (0.056, c_l, 0.022), "ochre", 0.005)
+    # Outer North rail (by = cy0)
+    box("AutoCornerChannelN", (cx_mid, cy0, ROLLER_TOP - 0.10), (c_w, 0.072, 0.17), "enamel", 0.005)
+    box("AutoCornerSkirtN", (cx_mid, cy0, ROLLER_TOP + 0.024), (c_w, 0.046, 0.076), "steel", 0.004)
+    box("AutoCornerCapN", (cx_mid, cy0, ROLLER_TOP + 0.070), (c_w, 0.056, 0.022), "ochre", 0.005)
+    # Short inner South rail connecting straight section inner edge (ax + 0.475 = -0.805) to receiver wall (-0.69)
+    in_x_mid = 0.5 * ((ax + 0.475) + cx1)
+    in_w = cx1 - (ax + 0.475)
+    box("AutoCornerChannelS", (in_x_mid, cy1, ROLLER_TOP - 0.10), (in_w + 0.06, 0.072, 0.17), "enamel", 0.005)
+    box("AutoCornerCapS", (in_x_mid, cy1, ROLLER_TOP + 0.070), (in_w + 0.06, 0.056, 0.022), "ochre", 0.005)
+    # Diagonal 45-degree corner bumper guiding bags smoothly into the West turn
+    box("AutoCornerBumper", (cx0 + 0.14, cy0 + 0.14, ROLLER_TOP + 0.048), (0.38, 0.044, 0.068), "ochre", 0.004, (0, 0, -math.pi / 4))
+
+    # Corner pan + West-feeding rollers (axes along Y)
+    box("AutoCornerPan", (cx_mid, cy_mid, ROLLER_TOP - 0.09), (c_w - 0.04, c_l - 0.08, 0.048), "steel", 0.004)
+    r_count = 8
+    for i in range(r_count):
+        rx = cx0 + 0.08 + (i + 0.5) * ((c_w - 0.12) / r_count)
+        drum("AutoCornerRoller", (rx, cy_mid, ROLLER_TOP - 0.028), 0.028, 0.84, "steel", "Y", 16, 0.002)
+
+    # Support legs under the corner
+    for ly in (cy0 + 0.06, cy1 - 0.06):
+        a_frame_leg((cx0 + 0.02, ly), ROLLER_TOP - 0.185, +1, 0.064, 0.16, "enamel")
+    a_frame_leg((cx1 - 0.10, cy0 + 0.06), ROLLER_TOP - 0.185, -1, 0.064, 0.16, "enamel")
+    box("AutoCornerTieE", (cx0 + 0.02, cy_mid, 0.22), (0.052, c_l - 0.12, 0.052), "cast_iron", 0.003)
+    box("AutoCornerTieN", (cx_mid, cy0 + 0.06, 0.22), (c_w - 0.16, 0.052, 0.052), "cast_iron", 0.003)
+
+
+def create_auto_side_cap():
+    # Bolted ochre/cast-iron access door sealing East Side Intake Portal when AutoBranch is NOT installed
+    box("AutoSideCapPlate", (-0.775, DROP_Y, 1.095), (0.044, 1.02, 0.72), "ochre", 0.005)
+    box("AutoSideCapFrame", (-0.768, DROP_Y, 1.095), (0.032, 1.08, 0.78), "cast_iron", 0.004)
+    box("AutoSideCapLatch", (-0.805, DROP_Y + 0.34, 1.10), (0.034, 0.14, 0.032), "brass", 0.003)
+    for z_l in (0.90, 1.02, 1.14, 1.26):
+        box("AutoSideCapRib", (-0.802, DROP_Y - 0.14, z_l), (0.020, 0.56, 0.026), "cast_iron", 0.002)
+    hazard_strip("AutoSideCapHazard", (-0.802, DROP_Y, 0.78), 0.94, 0.052, 0.012, "Y", 8)
 
 
 RECEIVER_PARTS = {
     "archive_receiver": create_receiver_core,
     "archive_receiver_main": create_main_branch,
+    "archive_receiver_auto": create_auto_branch,
     "archive_receiver_workshop_full": create_workshop_full,
     "archive_receiver_workshop_press": create_workshop_press,
     "archive_receiver_cap_main": create_main_inner_cap,
     "archive_receiver_cap_workshop": create_workshop_inner_cap,
+    "archive_receiver_cap_auto": create_auto_side_cap,
 }
 
 
@@ -461,31 +374,7 @@ def export_part(part_name, dest_dir):
 
 
 if __name__ == "__main__":
-    print(f"P_NOSE={P_NOSE} IDX_MAIN={_IDX_MAIN_NOSE} IDX_WK={_IDX_WK_NOSE}")
-    for tag, p in (("MAIN", MAIN_PATH), ("WK_PRESS", WORKSHOP_PRESS_PATH), ("WK_FULL", WORKSHOP_FULL_PATH)):
-        # Print 5-7 collision box segments covering the entire path from floor y=0 to y=0.85
-        cum = [0.0]
-        for a, b in zip(p, p[1:]):
-            cum.append(cum[-1] + (b - a).length)
-        total = cum[-1]
-        n = 4 if tag == "MAIN" else (7 if tag == "WK_PRESS" else 8)
-        for k in range(n):
-            s0 = total * (k / n)
-            s1 = total * ((k + 1) / n)
-            pts_k = []
-            for s in (s0, s1):
-                i = 0
-                while i < len(cum) - 2 and cum[i + 1] < s:
-                    i += 1
-                t = (s - cum[i]) / max(cum[i + 1] - cum[i], 1e-5)
-                pts_k.append(p[i].lerp(p[i + 1], t))
-            a, b = pts_k[0], pts_k[1]
-            mid = (a + b) * 0.5
-            # Convert Blender (x, y) back to Godot local (x, -y)
-            d = Vector((b.x - a.x, -(b.y - a.y)))
-            length = d.length + 0.14
-            ang = math.atan2(-d.x, d.y)  # Godot Y rotation mapping local +Z to d
-            print(f"COL {tag}_{k}: length={length:.3f} center=({mid.x:.3f}, 0.425, {-mid.y:.3f}) rot_y={ang:.4f}")
     for name in RECEIVER_PARTS:
         target = HERE.parents[1] / name if name != "archive_receiver" else HERE.parent
         export_part(name, target)
+    print("EXPORTED ALL 6 ARCHIVE RECEIVER PARTS SUCCESSFULLY")
