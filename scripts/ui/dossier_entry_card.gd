@@ -10,6 +10,8 @@ signal entry_selected(entry_id: StringName)
 @export var style_locked: StyleBox
 @export var style_selected: StyleBox
 
+@onready var _icon_frame: Control = %IconFrame
+@onready var _item_icon: TextureRect = %ItemIcon
 @onready var _title_label: Label = %TitleLabel
 @onready var _badge_label: Label = %BadgeLabel
 @onready var _sub_label: Label = %SubLabel
@@ -25,14 +27,15 @@ func _ready() -> void:
 	_click_btn.pressed.connect(func() -> void: entry_selected.emit(entry_id))
 
 
-## Populates the card with title, right badge, subtitle, status line, and unlock state.
+## Populates the card with title, right badge, subtitle, status line, unlock state, and optional item icon.
 func configure(
 	id: StringName,
 	title: String,
 	badge: String,
 	subtitle: String,
 	status_text: String,
-	unlocked: bool
+	unlocked: bool,
+	icon_texture: Texture2D = null
 ) -> void:
 	entry_id = id
 	_is_unlocked = unlocked
@@ -44,6 +47,11 @@ func configure(
 		&"font_color",
 		Color(0.11, 0.41, 0.22, 1.0) if unlocked else Color(0.28, 0.23, 0.18, 1.0)
 	)
+	_icon_frame.visible = (icon_texture != null)
+	_item_icon.texture = icon_texture
+	var mat: ShaderMaterial = _item_icon.material as ShaderMaterial
+	if mat != null:
+		mat.set_shader_parameter(&"is_discovered", unlocked)
 	_apply_style()
 
 
