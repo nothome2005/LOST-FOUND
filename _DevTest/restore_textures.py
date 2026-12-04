@@ -14,8 +14,8 @@ BACKUP_DIR = os.path.join(PROJECT_ROOT, "_DevTest", "backup_imports")
 TEXTURES_DIR = os.path.join(PROJECT_ROOT, "assets", "textures")
 
 GODOT_PATHS = [
-    r"E:\Godot\Godot_v4.8-beta4_win64_console.exe",
-    r"E:\Godot\Godot_v4.8-beta4_win64.exe",
+    r"E:\Godot\Godot_v4.8-beta5_win64_console.exe",
+    r"E:\Godot\Godot_v4.8-beta5_win64.exe",
     r"E:\Godot\Godot_v4.7.2-stable_win64_console.exe",
     "godot",
 ]

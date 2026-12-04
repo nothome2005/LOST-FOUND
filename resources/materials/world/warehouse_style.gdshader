@@ -52,9 +52,12 @@ void vertex() {
 
 float view_depth(vec2 uv, mat4 inverse_projection) {
 	// In Godot's reversed-Z Forward+ buffer, zero is the far plane.
+	// Rows 2 and 3 of inverse_projection have zero X/Y terms for both
+	// perspective (including frustum-shifted) and orthographic cameras.
 	float depth = textureLod(scene_depth, uv, 0.0).r;
-	vec4 view_position = inverse_projection * vec4(uv * 2.0 - 1.0, depth, 1.0);
-	return -view_position.z / max(view_position.w, 0.000001);
+	float view_z = inverse_projection[2][2] * depth + inverse_projection[3][2];
+	float view_w = inverse_projection[2][3] * depth + inverse_projection[3][3];
+	return -view_z / max(view_w, 0.000001);
 }
 
 float depth_break(float center, float first, float second) {
