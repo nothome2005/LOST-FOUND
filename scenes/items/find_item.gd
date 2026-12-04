@@ -222,6 +222,7 @@ func pick_up(anchor: Node3D) -> void:
 		var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 		if economy != null:
 			economy.record_item_discovered(item_data.id)
+			economy.register_extracted_find(self)
 
 ## Cancels pickup tween if the player immediately inspects or rotates the item.
 func cancel_pickup_tween() -> void:
@@ -290,6 +291,9 @@ func place(at: Transform3D) -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	_notify_removed_from_source_baggage()
+	var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+	if economy != null:
+		economy.register_extracted_find(self)
 	play_drop()
 	dropped.emit()
 
@@ -304,3 +308,6 @@ func throw(velocity: Vector3, spin: Vector3) -> void:
 	linear_velocity = velocity
 	angular_velocity = spin
 	_notify_removed_from_source_baggage()
+	var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+	if economy != null:
+		economy.register_extracted_find(self)

@@ -238,6 +238,34 @@ func _run() -> void:
 		return
 	print("OK 5: dropped bag -> chute sensor -> archive")
 
+	# 5. FIFO loose FindItem pool (max 12 loose items; DisplayShelf items excluded)
+	var find_scene: PackedScene = load("res://scenes/items/find_item.tscn") as PackedScene
+	var mug_data: Resource = load("res://resources/finds/travel_mug.tres")
+	var shelf: DisplayShelf = get_first_node_in_group(&"display_shelf") as DisplayShelf
+	var shelf_item: FindItem = find_scene.instantiate() as FindItem
+	game.add_child(shelf_item)
+	shelf_item.setup_item(mug_data)
+	shelf.place_item(shelf_item)
+	var loose_items: Array[FindItem] = []
+	for i: int in range(14):
+		var fi: FindItem = find_scene.instantiate() as FindItem
+		game.add_child(fi)
+		fi.setup_item(mug_data)
+		fi.place(Transform3D(Basis.IDENTITY, Vector3(1.5, 0.5, 0.5 + float(i) * 0.1)))
+		loose_items.append(fi)
+	await process_frame
+	if not is_instance_valid(shelf_item):
+		_fail("DisplayShelf item must never be evicted by loose FIFO pool.")
+		return
+	if is_instance_valid(loose_items[0]) or is_instance_valid(loose_items[1]):
+		_fail("Oldest 2 loose FindItems (FIFO) were not evicted when exceeding 12.")
+		return
+	for idx: int in range(2, 14):
+		if not is_instance_valid(loose_items[idx]):
+			_fail("Newer loose FindItem %d should remain in FIFO pool." % idx)
+			return
+	print("OK 6: FIFO loose FindItem pool (max 12, DisplayShelf excluded)")
+
 	print("ALL ROUTES PASSED!")
 	game.queue_free()
 	await process_frame

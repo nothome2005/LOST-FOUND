@@ -130,6 +130,9 @@ func place_item(candidate: RigidBody3D, at: Transform3D = Transform3D.IDENTITY) 
 	var target_parent: Node = _items_root if is_instance_valid(_items_root) else self
 	if candidate.get_parent() != target_parent:
 		candidate.reparent(target_parent)
+	var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+	if economy != null:
+		economy.unregister_extracted_find(candidate)
 	
 	item_placed.emit(candidate, slot)
 	return true
