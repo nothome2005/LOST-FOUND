@@ -49,14 +49,43 @@ func _run() -> void:
 	if not ray_hit.is_empty():
 		_fail("InspectionView ray to suitcase obstructed by collider: %s" % ray_hit.get("collider"))
 		return
-	bench.call("take_item", bench_bag)
+	bench_bag.picked_up.emit()
 	bench_bag.queue_free()
 	await physics_frame
 	print("OK 0A: standalone conveyor & manual opener + InspectionView clear")
 
-	# 0B. Purchase remaining upgrades and verify connected modular state
+	# 0B. Verify Flipper (without closed loop) hides floor hatch & routes flagged bag to ManualReviewQueue (NEVER player Workbench!)
+	for id: StringName in [&"fast_motor", &"scanner", &"flipper"]:
+		if not directives.call("purchase_equipment", id):
+			_fail("Could not install %s." % id)
+			return
+	await physics_frame
+	await physics_frame
+	if lift.hatch != null and lift.hatch.visible:
+		_fail("ArchiveHatch must be hidden when AutomaticReceiver replaces the manual lift!")
+		return
+	var queue: ManualReviewQueue = game.get_node("SortingOperation/ManualReviewQueue") as ManualReviewQueue
+	if not queue.visible:
+		_fail("ManualReviewQueue must be visible when Flipper is installed.")
+		return
+	var early_hit: Suitcase = _make_bag(&"wristwatch")
+	if not line.call("place_item", early_hit):
+		_fail("Sorting line refused early flagged bag.")
+		return
+	await create_timer(2.8).timeout
+	if not is_instance_valid(early_hit) or not early_hit.visible or queue.pending_count() != 1 or is_instance_valid(bench.get("item")):
+		_fail("Flipper without closed loop must keep flagged bag visibly on ManualReviewQueue and leave player Workbench empty! valid=%s pending=%d bench=%s" % [is_instance_valid(early_hit), queue.pending_count(), bench.get("item")])
+		return
+	queue.toggle_door()
+	var retrieved: Suitcase = bench.get("item") as Suitcase
+	if is_instance_valid(retrieved):
+		retrieved.picked_up.emit()
+		retrieved.queue_free()
+	await physics_frame
+	print("OK 0B-early: closed floor hatch hidden + flipper routes flagged bag to ReviewQueue without touching player Workbench")
+
+	# 0C. Purchase remaining upgrades (completing closed left-side Auto-Workbench loop + right-side Chute)
 	for id: StringName in [
-		&"fast_motor", &"scanner", &"flipper",
 		&"confiscator", &"chute",
 		&"turtle", &"turtle_capacity_2", &"turtle_capacity_3",
 		&"turtle_speed_2", &"turtle_speed_3", &"vacuum",
@@ -74,22 +103,24 @@ func _run() -> void:
 	if bench_opener.get_node("Model").visible or bench_opener.get_node("%ManualPedal").visible or not bench_opener.get_node("%InlineModel").visible:
 		_fail("Inline press opener modular parts mismatch.")
 		return
-	if not game.get_node("SortingOperation/Chute/%PressBridge").visible:
-		_fail("Chute PressBridge must be visible in connected inline press setup.")
+	if not game.get_node("SortingOperation/%AutoRedTube").visible:
+		_fail("AutoRedTube must be visible in closed left-side Auto-Workbench setup.")
 		return
-	if not receiver.get_node("%MainBranch").visible or not receiver.get_node("%WorkshopPress").visible or receiver.get_node("%WorkshopFull").visible or receiver.get_node("%CapMain").visible or receiver.get_node("%CapWorkshop").visible:
-		_fail("ArchiveReceiver modular branches mismatch for combined conveyor + inline press setup.")
+	if not receiver.get_node("%MainBranch").visible or not receiver.get_node("%AutoBranch").visible or not receiver.get_node("%WorkshopFull").visible or receiver.get_node("%CapMain").visible or receiver.get_node("%CapWorkshop").visible or receiver.get_node("%CapAuto").visible:
+		_fail("ArchiveReceiver modular branches mismatch for full conveyor + auto-workbench + chute setup.")
 		return
-	# Verify solid player-height physics collision across conveyor, inline press, chute, and curved ArchiveReceiver tracks
+	await physics_frame
+	await physics_frame
+	# Verify solid player-height physics collision across conveyor, left-side Auto-Workbench, AutoBranch, right-side Chute, MainBranch, and LiftTower
 	var space_p: PhysicsDirectSpaceState3D = game.get_world_3d().direct_space_state
 	for probe_pos: Vector3 in [
-		Vector3(-1.63, 0.50, 0.0),    # SortingConveyor
-		Vector3(1.55, 0.50, -1.24),   # InlineOpener
-		Vector3(2.65, 0.50, -1.24),   # Chute
-		Vector3(-1.87, 0.50, -2.98),  # MainBranch curve
-		Vector3(0.68, 0.50, -1.28),   # Workshop outfeed straight
-		Vector3(-0.19, 0.50, -2.24),  # Workshop northbound elbow
-		Vector3(-1.055, 0.50, -3.12), # Workshop merge approach
+		Vector3(-2.50, 0.50, 0.0),    # SortingConveyor
+		Vector3(-1.22, 0.50, -1.91),  # Left-Side Auto-Workbench (InlineOpener)
+		Vector3(-1.22, 0.50, -3.20),  # Left-Side AutoBranch return
+		Vector3(2.65, 0.50, -1.49),   # Right-Side Chute
+		Vector3(-2.50, 0.50, -3.10),  # Straight MainBranch
+		Vector3(2.65, 1.50, -3.42),   # Right-Side LiftTower
+		Vector3(0.0, 3.38, -3.42),    # Overhead Return Bridge
 	]:
 		var pq := PhysicsPointQueryParameters3D.new()
 		pq.position = probe_pos
@@ -97,7 +128,7 @@ func _run() -> void:
 		if space_p.intersect_point(pq).is_empty():
 			_fail("Missing player-height collision on equipment at world %s!" % probe_pos)
 			return
-	print("OK 0B: connected modular variants + solid collisions verified")
+	print("OK 0C: connected modular variants + solid collisions verified")
 
 	if not receiver.visible or crane.visible:
 		_fail("Archive receiver did not replace manual crane.")
@@ -130,7 +161,7 @@ func _run() -> void:
 		return
 	print("OK 1: clean bag conveyor -> MainBranch -> archive")
 
-	# 2. Wanted bag through conveyor -> flipper -> inline opener -> confiscator -> chute -> WorkshopPress -> archive
+	# 2. Wanted bag through conveyor -> flipper -> Left-Side Auto-Workbench -> AutoRedTube -> AutoBranch -> archive (player Workbench stays empty!)
 	var wanted: Suitcase = _make_bag(&"wristwatch")
 	var wanted_id: int = wanted.get_instance_id()
 	if not line.call("place_item", wanted):
@@ -138,27 +169,26 @@ func _run() -> void:
 		return
 	await create_timer(5.5).timeout
 	var log_entries: Array = directives.get("confiscation_log")
-	if is_instance_valid(wanted) or stored.count(wanted_id) != 1 or log_entries.is_empty() or log_entries.back().get("item_id") != &"wristwatch":
-		_fail("Inline press/arm/chute/WorkshopPress failed for wanted bag: valid=%s stored=%d log=%s" % [
-			is_instance_valid(wanted), stored.count(wanted_id), log_entries
+	if is_instance_valid(wanted) or stored.count(wanted_id) != 1 or log_entries.is_empty() or log_entries.back().get("item_id") != &"wristwatch" or is_instance_valid(bench.get("item")):
+		_fail("Left-Side Auto-Workbench/AutoRedTube/AutoBranch failed for wanted bag: valid=%s stored=%d log=%s bench=%s" % [
+			is_instance_valid(wanted), stored.count(wanted_id), log_entries, bench.get("item")
 		])
 		return
-	print("OK 2: wanted bag conveyor -> flipper -> inline press -> confiscator -> chute -> WorkshopPress -> archive")
+	print("OK 2: wanted bag conveyor -> flipper -> Auto-Workbench -> AutoRedTube -> AutoBranch -> archive (Workbench untouched)")
 
-	# 3. Anomaly -> ManualReviewQueue -> player retrieve -> manual bench & chute rejection -> empty chute -> WorkshopPress
+	# 3. Anomaly -> ManualReviewQueue -> player retrieve -> workbench
 	var anomaly: Suitcase = _make_bag(&"sealed_dispatch")
 	if not line.call("place_item", anomaly):
 		_fail("Sorting line refused anomaly.")
 		return
 	await create_timer(3.5).timeout
-	var queue: ManualReviewQueue = game.get_node("SortingOperation/ManualReviewQueue") as ManualReviewQueue
-	if is_instance_valid(anomaly) or queue.pending_count() != 1 or is_instance_valid(bench.get("item")):
-		_fail("Anomaly did not move to review queue: valid=%s pending=%d" % [is_instance_valid(anomaly), queue.pending_count()])
+	if not is_instance_valid(anomaly) or queue.pending_count() != 1 or is_instance_valid(bench.get("item")):
+		_fail("Anomaly did not stay physically visible on review queue: valid=%s pending=%d" % [is_instance_valid(anomaly), queue.pending_count()])
 		return
 	var player: CharacterBody3D = game.get_node("%Player") as CharacterBody3D
 	var camera: Camera3D = player.get_node("%Camera3D") as Camera3D
 	var interaction: RayCast3D = player.get_node("%Interaction") as RayCast3D
-	camera.look_at_from_position(Vector3(1.35, 1.47, -2.56), queue.global_position + Vector3.UP * 0.56)
+	camera.look_at_from_position(Vector3(-0.20, 0.65, -0.95), queue.global_position + Vector3.UP * 0.45)
 	interaction.call("interact")
 	anomaly = bench.get("item") as Suitcase
 	if not is_instance_valid(anomaly) or queue.pending_count() != 0:
