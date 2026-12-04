@@ -43,9 +43,15 @@ signal tool_slot_pressed(tool_id: StringName)
 @onready var _tech_tree_hud_badge: PanelContainer = get_node_or_null("%TechTreeHudBadge") as PanelContainer
 @onready var _tech_tree_hud_btn: Button = get_node_or_null("%TechTreeHudBtn") as Button
 @onready var _tech_tree_notify_dot: ColorRect = get_node_or_null("%TechTreeNotifyDot") as ColorRect
+@onready var _achievement_toast: PanelContainer = get_node_or_null("%AchievementToast") as PanelContainer
+@onready var _achievement_toast_title: Label = get_node_or_null("%AchievementToastTitle") as Label
+@onready var _achievement_toast_desc: Label = get_node_or_null("%AchievementToastDesc") as Label
 @onready var tech_tree_overlay: TechTreeOverlay = get_node_or_null("%TechTreeOverlay") as TechTreeOverlay
 
 var _toast_tween: Tween
+var _achievement_tween: Tween
+var _achievement_queue: Array[Dictionary] = []
+var _achievement_showing: bool = false
 var _badge_pulse_tween: Tween
 var _terminal_open: bool = false
 var _tech_tree_open: bool = false
@@ -76,6 +82,7 @@ func _ready() -> void:
 		d_mgr.notification_posted.connect(_on_directives_notification)
 		d_mgr.equipment_availability_changed.connect(_refresh_tool_hotbar)
 		d_mgr.equipment_purchased.connect(_on_equipment_purchased_for_hotbar)
+		d_mgr.achievement_unlocked.connect(_on_achievement_unlocked)
 		_on_directives_balance_changed(d_mgr.balance)
 	if _tool_slots != null:
 		for child: Node in _tool_slots.get_children():
@@ -102,6 +109,8 @@ func _on_directives_balance_changed(new_balance: int) -> void:
 		hud_balance_label.text = "BALANCE: %d CR" % new_balance
 
 func _on_directives_notification(title: String, message: String, _is_success: bool) -> void:
+	if title == "ACHIEVEMENT UNLOCKED":
+		return
 	if hud_toast_label == null:
 		return
 	hud_toast_label.text = "[ %s: %s ]" % [title, message]
@@ -113,6 +122,55 @@ func _on_directives_notification(title: String, message: String, _is_success: bo
 	_toast_tween.tween_interval(2.5)
 	_toast_tween.tween_property(hud_toast_label, "modulate:a", 0.0, 0.5)
 	_toast_tween.tween_callback(func(): hud_toast_label.visible = false)
+
+
+func _on_achievement_unlocked(achievement_id: StringName, title: String) -> void:
+	if _achievement_toast == null:
+		return
+	var desc: String = ""
+	for def: Dictionary in DirectiveEconomy.ACHIEVEMENT_DEFS:
+		if def.get("id", &"") == achievement_id:
+			desc = String(def.get("desc", ""))
+			break
+	_achievement_queue.append({
+		"id": achievement_id,
+		"title": title,
+		"desc": desc,
+	})
+	if not _achievement_showing:
+		_show_next_achievement_toast()
+
+
+func _show_next_achievement_toast() -> void:
+	if _achievement_toast == null or _achievement_queue.is_empty():
+		_achievement_showing = false
+		return
+	_achievement_showing = true
+	var entry: Dictionary = _achievement_queue.pop_front()
+	if _achievement_toast_title != null:
+		_achievement_toast_title.text = String(entry.get("title", "Achievement Unlocked"))
+	if _achievement_toast_desc != null:
+		_achievement_toast_desc.text = String(entry.get("desc", ""))
+
+	if _achievement_tween != null and _achievement_tween.is_running():
+		_achievement_tween.kill()
+
+	_achievement_toast.visible = true
+	_achievement_toast.pivot_offset = _achievement_toast.size * 0.5
+	_achievement_toast.modulate.a = 0.0
+	_achievement_toast.scale = Vector2(0.88, 0.88)
+
+	_achievement_tween = create_tween()
+	_achievement_tween.set_parallel(true)
+	_achievement_tween.tween_property(_achievement_toast, "modulate:a", 1.0, 0.22)
+	_achievement_tween.tween_property(_achievement_toast, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_achievement_tween.set_parallel(false)
+	_achievement_tween.tween_interval(3.4)
+	_achievement_tween.tween_property(_achievement_toast, "modulate:a", 0.0, 0.35)
+	_achievement_tween.tween_callback(func() -> void:
+		_achievement_toast.visible = false
+		_show_next_achievement_toast()
+	)
 
 func _ensure_nodes() -> void:
 	if context_panel == null and has_node("%ContextPanel"):

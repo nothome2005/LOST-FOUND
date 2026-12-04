@@ -6,6 +6,8 @@ extends ColorRect
 signal closed
 
 const ENTRY_CARD_SCENE: PackedScene = preload("res://scenes/ui/dossier_entry_card.tscn")
+const BESTIARY_ICON_SHADER: Shader = preload("res://resources/ui/bestiary_item_icon.gdshader")
+const BESTIARY_ICON_PATTERN: String = "res://assets/textures/ui/bestiary/%s.png"
 const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd")
 const FindItemData = preload("res://scripts/resources/find_item_data.gd")
 
@@ -77,6 +79,8 @@ const CATALOG_EDGES: Array[Dictionary] = [
 
 var _nodes_by_id: Dictionary[StringName, TechTreeNode] = {}
 var _bestiary_cards: Dictionary[StringName, DossierEntryCard] = {}
+var _bestiary_icons: Dictionary[StringName, Texture2D] = {}
+var _bestiary_insp_material: ShaderMaterial
 var _achievement_cards: Dictionary[StringName, DossierEntryCard] = {}
 var _selected_id: StringName = &"turtle"
 var _selected_bestiary_id: StringName = &"alarm_clock"
@@ -120,7 +124,7 @@ func _ready() -> void:
 		_economy.equipment_availability_changed.connect(_on_economy_updated)
 		_economy.equipment_purchased.connect(_on_equipment_purchased)
 		_economy.bestiary_updated.connect(_on_economy_updated)
-		_economy.achievement_unlocked.connect(_on_economy_updated)
+		_economy.achievement_unlocked.connect(func(_id: StringName, _title: String) -> void: _on_economy_updated())
 
 	_switch_tab(&"tree", false)
 	_refresh_all()
@@ -367,6 +371,7 @@ func _refresh_selection_and_inspector() -> void:
 	_reqs_head.text = "PREREQUISITES"
 	_stamp_btn_wrap.visible = true
 	_insp_icon.visible = true
+	_insp_icon.material = null
 
 	for id: StringName in _nodes_by_id.keys():
 		_nodes_by_id[id].set_selected(id == _selected_id)
@@ -490,6 +495,15 @@ func _on_achievement_selected(aid: StringName) -> void:
 	_refresh_achievement_inspector()
 
 
+func _get_bestiary_icon(item_id: StringName) -> Texture2D:
+	if _bestiary_icons.has(item_id):
+		return _bestiary_icons[item_id]
+	var path: String = BESTIARY_ICON_PATTERN % String(item_id)
+	var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	_bestiary_icons[item_id] = tex
+	return tex
+
+
 func _refresh_bestiary_cards() -> void:
 	var std_found: int = 0
 	for item_id: StringName in FindItemRegistry.ALL_ITEM_IDS:
@@ -505,7 +519,8 @@ func _refresh_bestiary_cards() -> void:
 				"%d CR" % data.base_value if discovered else "---",
 				data.category if discovered else "Uncataloged Effect",
 				"[ CATALOGED ]" if discovered else "[ UNDISCOVERED ]",
-				discovered
+				discovered,
+				_get_bestiary_icon(item_id)
 			)
 	_bestiary_std_header.text = "STANDARD PASSENGER EFFECTS (%d / %d)" % [std_found, FindItemRegistry.ALL_ITEM_IDS.size()]
 
@@ -523,7 +538,8 @@ func _refresh_bestiary_cards() -> void:
 				"%d CR" % data.base_value if discovered else "???",
 				"Classified Anomaly" if not discovered else data.category,
 				"[ CATALOGED ]" if discovered else "[ CLASSIFIED ]",
-				discovered
+				discovered,
+				_get_bestiary_icon(item_id)
 			)
 	_bestiary_sec_header.text = "CLASSIFIED ANOMALIES (%d / %d)" % [sec_found, FindItemRegistry.SECRET_ITEM_IDS.size()]
 
@@ -563,7 +579,15 @@ func _refresh_bestiary_inspector() -> void:
 	_spec_key_2.text = "Rarity:"
 	_reqs_head.text = "HANDLING NOTES"
 	_stamp_btn_wrap.visible = false
-	_insp_icon.visible = false
+	var icon_tex: Texture2D = _get_bestiary_icon(_selected_bestiary_id)
+	_insp_icon.visible = (icon_tex != null)
+	_insp_icon.texture = icon_tex
+	if _bestiary_insp_material == null:
+		_bestiary_insp_material = ShaderMaterial.new()
+		_bestiary_insp_material.shader = BESTIARY_ICON_SHADER
+		_bestiary_insp_material.set_shader_parameter(&"outline_width", 3.2)
+	_bestiary_insp_material.set_shader_parameter(&"is_discovered", discovered)
+	_insp_icon.material = _bestiary_insp_material
 
 	_insp_category.text = "CLASSIFIED ANOMALY" if is_secret else data.category.to_upper()
 	_insp_title.text = data.display_name if discovered else ("Classified Item" if is_secret else "Undiscovered Item")
@@ -601,6 +625,7 @@ func _refresh_achievement_inspector() -> void:
 	_reqs_head.text = "REQUIREMENT"
 	_stamp_btn_wrap.visible = false
 	_insp_icon.visible = false
+	_insp_icon.material = null
 
 	var unlocked: bool = bool(selected.get("unlocked", false))
 	_insp_category.text = "SERVICE COMMENDATION"

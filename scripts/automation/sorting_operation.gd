@@ -29,8 +29,6 @@ signal source_bag_collected(bag: RigidBody3D)
 @onready var _turtle_drop: Marker3D = %TurtleDrop
 @onready var _bench_transfer: Marker3D = %BenchTransfer
 @onready var _review_queue: ManualReviewQueue = %ManualReviewQueue
-@onready var _diverter_review_mount: Marker3D = %DiverterReviewMount
-@onready var _auto_review_pose: Transform3D = _review_queue.global_transform
 @onready var _chute: AutomationStation = %Chute
 
 var _archive: ArchiveLiftSystem
@@ -75,7 +73,6 @@ func _refresh_equipment() -> void:
 		_red.visible = false
 	var inline: bool = has_flipper and _economy.is_equipment_active(&"opener") and _economy.is_equipment_active(&"confiscator")
 	_bench.set_inline_layout(inline)
-	_review_queue.global_transform = _auto_review_pose if inline else _diverter_review_mount.global_transform
 	_review_queue.visible = has_flipper or _review_queue.pending_count() > 0
 	_review_queue.collision_layer = 1 if _review_queue.visible else 0
 	var has_chute: bool = _economy.is_equipment_active(&"chute")
