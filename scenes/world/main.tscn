@@ -28,6 +28,11 @@ script = ExtResource("1_main")
 [node name="Hangar" parent="." unique_id=1241147942 instance=ExtResource("2_hangar")]
 process_mode = 1
 
+[node name="Sun" parent="Hangar/Lighting" parent_id_path=PackedInt32Array(1241147942, 1444874443) index="3" unique_id=1028045526]
+directional_shadow_split_1 = 0.054
+directional_shadow_split_2 = 0.15
+directional_shadow_split_3 = 0.44
+directional_shadow_max_distance = 120.0
 [node name="Yard" parent="." unique_id=1452443455 instance=ExtResource("2_yard")]
 process_mode = 1
 
@@ -55,7 +60,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4.5)
 process_mode = 1
 
 [node name="StarterCase" parent="Baggage" unique_id=643698149 instance=ExtResource("5_spinner")]
-transform = Transform3D(0.96105546, 0, -0.27635565, 0, 1, 0, 0.27635565, 0, 0.96105546, 1.9, 0.03, 4.7)
+transform = Transform3D(0.96105546, 0, -0.27635565, 0, 1, 0, 0.27635565, 0, 0.96105546, 1.25, 0.03, 4.55)
 
 [node name="PinkBag" parent="Baggage" unique_id=1452436674 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9553365, 0, -0.29552022, 0, 1, 0, 0.29552022, 0, 0.9553365, -1.75, 1, 3.42)
@@ -367,4 +372,5 @@ bus = &"SFX"
 [connection signal="sequence_finished" from="LandingSequence" to="Yard/Fence/GateAnim" method="play" binds= ["gate_open"]]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 
+[editable path="Hangar"]
 [editable path="Player"]

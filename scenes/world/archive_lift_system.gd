@@ -135,9 +135,9 @@ func _archive_contents() -> void:
 
 
 ## Requests the receiver installation without interrupting an occupied manual lift.
-func set_automatic_intake(enabled: bool, has_main: bool = true, has_workshop: bool = true, inline_press: bool = false) -> void:
+func set_automatic_intake(enabled: bool, has_main: bool = true, has_auto: bool = false, has_chute: bool = false) -> void:
 	_receiver_requested = enabled
-	_receiver.configure_branches(has_main, has_workshop, inline_press)
+	_receiver.configure_branches(has_main, has_auto, has_chute)
 	_refresh_receiver()
 
 
@@ -153,6 +153,8 @@ func _refresh_receiver() -> void:
 	_crane.visible = not _receiver_requested
 	archive_cage.visible = not _receiver_requested
 	archive_cage.collision_layer = 0 if _receiver_requested else 1
+	if hatch != null:
+		hatch.set_automatic_override(_receiver_requested)
 	if trigger_button != null:
 		trigger_button.visible = not _receiver_requested
 		trigger_button.process_mode = Node.PROCESS_MODE_DISABLED if _receiver_requested else Node.PROCESS_MODE_INHERIT
@@ -165,10 +167,10 @@ func is_automatic_intake_ready() -> bool:
 
 
 ## Routes approved cases through the installed receiver before issuing credit.
-func receive_automation_delivery(luggage: Suitcase, from_belt: bool = false) -> bool:
+func receive_automation_delivery(luggage: Suitcase, branch: int = ArchiveReceiver.IntakeBranch.CHUTE) -> bool:
 	if not _receiver_requested or not _receiver.visible:
 		return false
-	return _receiver.enqueue(luggage, from_belt)
+	return _receiver.enqueue(luggage, branch)
 
 
 func _on_case_stored(luggage: Suitcase) -> void:
