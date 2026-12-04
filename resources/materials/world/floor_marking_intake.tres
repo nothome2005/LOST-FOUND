@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/world/floor_marking_intake.png" id="1_tex"]
+
+[resource]
+resource_name = "Floor Marking Intake"
+render_priority = 1
+transparency = 1
+albedo_texture = ExtResource("1_tex")
+roughness = 0.88

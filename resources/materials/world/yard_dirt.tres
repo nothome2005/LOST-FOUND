@@ -8,6 +8,7 @@
 resource_name = "Yard dirt patch"
 render_priority = 1
 transparency = 1
+albedo_color = Color(0.89, 0.86, 0.8, 0.56)
 albedo_texture = ExtResource("1_albedo")
 roughness_texture = ExtResource("2_orm")
 roughness_texture_channel = 1
