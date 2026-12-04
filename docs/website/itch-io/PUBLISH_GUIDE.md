@@ -21,7 +21,7 @@
 - **Text (основной текст):** `#F2E9D8`
 - **Link (ссылки и акценты):** `#D99B26`
 - **Button (кнопки Download/Buy):** `#D94E28`
-- **Banner (шапка):** загрузите `docs/website/assets/images/hero_hangar.webp` (или `hero_mriya.webp`)
+- **Banner (шапка):** загрузите `docs/website/itch-io/images/hero_hangar.png` (или `hero_mriya.png`) — itch.io принимает только **PNG / JPG / GIF** (не WebP)
 
 ### Шаг Б — Вставка описания и GIF (< 3 МБ)
 Все 4 гифки в `docs/website/assets/gifs/` уже оптимизированы строго **ниже лимита itch.io в 3 МБ**:
@@ -33,7 +33,7 @@
 1. В редактировании игры в поле **Description** нажмите кнопку `</>` (Edit HTML).
 2. Вставьте содержимое `docs/website/itch-io/itch_description.html`.
 3. Загрузите 4 GIF-файла кнопкой **Insert Image** в редакторе itch.io и подставьте полученные ссылки вместо `REPLACE_WITH_ITCH_UPLOAD_URL_*.gif`.
-4. В правую колонку **Screenshots** загрузите кадры из `docs/website/assets/images/`.
+4. В правую колонку **Screenshots** загрузите PNG-кадры из `docs/website/itch-io/images/` (все они < 1.4 МБ).
 
 ### Шаг В — Подключение Custom CSS (опционально)
 1. Напишите короткое письмо на `support@itch.io` с просьбой включить Custom CSS для вашей страницы игры (подтвердите, что стили не будут скрывать элементы itch.io и сохранят читаемость).

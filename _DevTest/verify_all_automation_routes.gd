@@ -196,6 +196,24 @@ func _run() -> void:
 		return
 	print("OK 3: anomaly -> ReviewQueue -> retrieve to workbench")
 
+	# 3B. Once exclusive item is discovered, another bag with the same item is handled automatically (not held for manual review)
+	directives.call("record_item_discovered", &"sealed_dispatch")
+	var seen_exclusive: Suitcase = _make_bag(&"sealed_dispatch")
+	var seen_exclusive_id: int = seen_exclusive.get_instance_id()
+	if seen_exclusive.requires_manual_review():
+		_fail("Already-discovered exclusive item must no longer require manual review.")
+		return
+	if not line.call("place_item", seen_exclusive):
+		_fail("Sorting line refused bag with already-discovered exclusive item.")
+		return
+	await create_timer(3.5).timeout
+	if is_instance_valid(seen_exclusive) or stored.count(seen_exclusive_id) != 1 or queue.pending_count() != 0:
+		_fail("Bag with already-discovered exclusive item was not archived automatically: valid=%s stored=%d pending=%d" % [
+			is_instance_valid(seen_exclusive), stored.count(seen_exclusive_id), queue.pending_count()
+		])
+		return
+	print("OK 3B: already-discovered exclusive item handled automatically without ManualReviewQueue")
+
 	# Clear bench by queuing empty bag on chute directly
 	var empty: Suitcase = _make_bag(&"")
 	var empty_id: int = empty.get_instance_id()
