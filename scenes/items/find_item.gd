@@ -218,6 +218,10 @@ func pick_up(anchor: Node3D) -> void:
 	_notify_removed_from_source_baggage()
 	play_pickup()
 	picked_up.emit()
+	if item_data != null and item_data.id != &"":
+		var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+		if economy != null:
+			economy.record_item_discovered(item_data.id)
 
 ## Cancels pickup tween if the player immediately inspects or rotates the item.
 func cancel_pickup_tween() -> void:

@@ -79,8 +79,8 @@ id = &"flipper"
 display_name = "Pneumatic Flipper"
 price = 550
 category = "Sorting Line"
-required_equipment = &"conveyor"
-description = "Sends cleared bags to the archive and security hits to the workbench."
+required_equipment = &"scanner"
+description = "Routes certified clean bags into the archive shaft and slides flagged cases to the review rack (or left-side Auto-Workbench when closed loop is complete)."
 
 [sub_resource type="Resource" id="Product_8"]
 script = ExtResource("1")
@@ -155,7 +155,8 @@ id = &"confiscator"
 display_name = "Magnetic Confiscator Arm"
 price = 500
 category = "Workbench"
-description = "Deposits prohibited finds from open bags in the intake bin."
+required_equipment = &"opener"
+description = "Extracts prohibited finds from open bags. With Conveyor, Analyzer, Flipper and Opener installed, completes the closed left-side Auto-Workbench loop."
 
 [sub_resource type="Resource" id="Product_17"]
 script = ExtResource("1")

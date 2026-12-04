@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://cgb8lmdq87jqc" path="res://assets/3d/automation/archive_receiver_workshop_press/archive_receiver_workshop_press.glb" id="5"]
 [ext_resource type="PackedScene" uid="uid://ihwn5if7war3" path="res://assets/3d/automation/archive_receiver_cap_main/archive_receiver_cap_main.glb" id="6"]
 [ext_resource type="PackedScene" uid="uid://cwp37xp7ik1pd" path="res://assets/3d/automation/archive_receiver_cap_workshop/archive_receiver_cap_workshop.glb" id="7"]
+[ext_resource type="PackedScene" uid="uid://b6rwrdp6vqde7" path="res://assets/3d/automation/archive_receiver_auto/archive_receiver_auto.glb" id="8"]
+[ext_resource type="PackedScene" uid="uid://dlur6k338ghns" path="res://assets/3d/automation/archive_receiver_cap_auto/archive_receiver_cap_auto.glb" id="9"]
+[ext_resource type="Material" uid="uid://vb5k0dbeftnp" path="res://resources/materials/world/hangar_concrete.tres" id="10"]
 
 [sub_resource type="BoxShape3D" id="Side"]
 size = Vector3(0.18, 1.72, 2.06)
@@ -14,44 +17,50 @@ size = Vector3(0.18, 1.72, 2.06)
 [sub_resource type="BoxShape3D" id="Header"]
 size = Vector3(1.54, 0.35, 2.13)
 
-[sub_resource type="BoxShape3D" id="MainDeck0"]
-size = Vector3(1.02, 0.85, 0.592)
+[sub_resource type="BoxShape3D" id="MainStraight"]
+size = Vector3(1.0, 0.85, 1.45)
 
-[sub_resource type="BoxShape3D" id="MainDeck1"]
-size = Vector3(1.02, 0.85, 0.591)
+[sub_resource type="BoxShape3D" id="WkLift"]
+size = Vector3(1.02, 3.6, 1.02)
 
-[sub_resource type="BoxShape3D" id="MainDeck2"]
-size = Vector3(1.02, 0.85, 0.583)
+[sub_resource type="BoxShape3D" id="WkBridge"]
+size = Vector3(5.25, 0.35, 1.02)
 
-[sub_resource type="BoxShape3D" id="MainDeck3"]
-size = Vector3(1.02, 0.85, 0.591)
-
-[sub_resource type="BoxShape3D" id="WkDeck0"]
-size = Vector3(1.02, 0.85, 0.906)
-
-[sub_resource type="BoxShape3D" id="WkDeck1"]
-size = Vector3(1.02, 0.85, 0.888)
-
-[sub_resource type="BoxShape3D" id="WkDeck2"]
-size = Vector3(1.02, 0.85, 0.91)
-
-[sub_resource type="BoxShape3D" id="WkDeck3"]
-size = Vector3(1.02, 0.85, 0.847)
-
-[sub_resource type="BoxShape3D" id="WkDeck4"]
-size = Vector3(1.02, 0.85, 0.913)
-
-[sub_resource type="BoxShape3D" id="WkDeck5"]
-size = Vector3(1.02, 0.85, 0.907)
-
-[sub_resource type="BoxShape3D" id="WkDeck6"]
-size = Vector3(1.02, 0.85, 0.886)
+[sub_resource type="BoxShape3D" id="WkDrop"]
+size = Vector3(1.02, 1.6, 1.02)
 
 [sub_resource type="BoxShape3D" id="WkBay"]
-size = Vector3(1.15, 0.85, 1.02)
+size = Vector3(1.02, 0.85, 1.02)
 
 [sub_resource type="BoxShape3D" id="Throat"]
 size = Vector3(1.24, 0.85, 1.35)
+
+[sub_resource type="BoxShape3D" id="AutoStraight"]
+size = Vector3(1.0, 0.85, 1.56)
+
+[sub_resource type="BoxShape3D" id="AutoTurn"]
+size = Vector3(1.07, 0.85, 0.96)
+
+[sub_resource type="BoxMesh" id="InfillSouthMesh"]
+material = ExtResource("10")
+size = Vector3(2.72, 0.174, 0.65)
+
+[sub_resource type="BoxMesh" id="InfillNorthMesh"]
+material = ExtResource("10")
+size = Vector3(2.72, 0.174, 0.15)
+
+[sub_resource type="BoxMesh" id="InfillSideMesh"]
+material = ExtResource("10")
+size = Vector3(0.74, 0.174, 1.84)
+
+[sub_resource type="BoxShape3D" id="InfillSouthCol"]
+size = Vector3(2.72, 0.174, 0.65)
+
+[sub_resource type="BoxShape3D" id="InfillNorthCol"]
+size = Vector3(2.72, 0.174, 0.15)
+
+[sub_resource type="BoxShape3D" id="InfillSideCol"]
+size = Vector3(0.74, 0.174, 1.84)
 
 [sub_resource type="Animation" id="Feed"]
 resource_name = "Feed"
@@ -102,6 +111,32 @@ visible = false
 unique_name_in_owner = true
 visible = false
 
+[node name="AutoBranch" parent="." unique_id=856931958 instance=ExtResource("8")]
+unique_name_in_owner = true
+visible = false
+
+[node name="CapAuto" parent="." unique_id=856931959 instance=ExtResource("9")]
+unique_name_in_owner = true
+visible = false
+
+[node name="FloorInfill" type="Node3D" parent="." unique_id=856931960]
+
+[node name="InfillSouth" type="MeshInstance3D" parent="FloorInfill" unique_id=856931961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.088, -1.205)
+mesh = SubResource("InfillSouthMesh")
+
+[node name="InfillNorth" type="MeshInstance3D" parent="FloorInfill" unique_id=856931962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.088, 1.035)
+mesh = SubResource("InfillNorthMesh")
+
+[node name="InfillEast" type="MeshInstance3D" parent="FloorInfill" unique_id=856931963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99, -0.088, 0.04)
+mesh = SubResource("InfillSideMesh")
+
+[node name="InfillWest" type="MeshInstance3D" parent="FloorInfill" unique_id=856931964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, -0.088, 0.04)
+mesh = SubResource("InfillSideMesh")
+
 [node name="LeftPanel" type="CollisionShape3D" parent="." unique_id=40796038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69, 0.91, 0.04)
 shape = SubResource("Side")
@@ -111,63 +146,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69, 0.91, 0.04)
 shape = SubResource("Side")
 
 [node name="Bonnet" type="CollisionShape3D" parent="." unique_id=766093567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59, 0.06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0.06)
 shape = SubResource("Header")
 
 [node name="MainDeckCol0" type="CollisionShape3D" parent="." unique_id=2008350747]
-transform = Transform3D(0.97944, 0, 0.20172, 0, 1, 0, -0.20172, 0, 0.97944, -0.826, 0.425, -2.128)
-shape = SubResource("MainDeck0")
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, -1.65)
+shape = SubResource("MainStraight")
 
-[node name="MainDeckCol1" type="CollisionShape3D" parent="." unique_id=2008350749]
-transform = Transform3D(0.69563, 0, 0.7184, 0, 1, 0, -0.7184, 0, 0.69563, -0.628, 0.425, -1.767)
-shape = SubResource("MainDeck1")
-
-[node name="MainDeckCol2" type="CollisionShape3D" parent="." unique_id=2008350750]
-transform = Transform3D(0.58182, 0, 0.81331, 0, 1, 0, -0.81331, 0, 0.58182, -0.301, 0.425, -1.494)
-shape = SubResource("MainDeck2")
-
-[node name="MainDeckCol3" type="CollisionShape3D" parent="." unique_id=2008350751]
-transform = Transform3D(0.95387, 0, 0.30022, 0, 1, 0, -0.30022, 0, 0.95387, -0.065, 0.425, -1.166)
-shape = SubResource("MainDeck3")
-
-[node name="WorkshopDeckCol0" type="CollisionShape3D" parent="." unique_id=2008350748]
-transform = Transform3D(0.0976, 0, 0.99523, 0, 1, 0, -0.99523, 0, 0.0976, -3.179, 0.425, -3.474)
-shape = SubResource("WkDeck0")
+[node name="WorkshopLiftCol" type="CollisionShape3D" parent="." unique_id=2008350748]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 1.8, -1.33)
+shape = SubResource("WkLift")
 disabled = true
 
-[node name="WorkshopDeckCol1" type="CollisionShape3D" parent="." unique_id=2008350752]
-transform = Transform3D(0.7565, 0, 0.654, 0, 1, 0, -0.654, 0, 0.7565, -2.57, 0.425, -3.162)
-shape = SubResource("WkDeck1")
+[node name="WorkshopBridgeCol" type="CollisionShape3D" parent="." unique_id=2008350752]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.575, 3.38, -1.33)
+shape = SubResource("WkBridge")
 disabled = true
 
-[node name="WorkshopDeckCol2" type="CollisionShape3D" parent="." unique_id=2008350753]
-transform = Transform3D(0.99795, 0, 0.06405, 0, 1, 0, -0.06405, 0, 0.99795, -2.308, 0.425, -2.512)
-shape = SubResource("WkDeck2")
-disabled = true
-
-[node name="WorkshopDeckCol3" type="CollisionShape3D" parent="." unique_id=2008350754]
-transform = Transform3D(0.73941, 0, 0.67325, 0, 1, 0, -0.67325, 0, 0.73941, -2.052, 0.425, -1.884)
-shape = SubResource("WkDeck3")
-disabled = true
-
-[node name="WorkshopDeckCol4" type="CollisionShape3D" parent="." unique_id=2008350755]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.445, 0.425, -1.63)
-shape = SubResource("WkDeck4")
-disabled = true
-
-[node name="WorkshopDeckCol5" type="CollisionShape3D" parent="." unique_id=2008350756]
-transform = Transform3D(0.02531, 0, 0.99968, 0, 1, 0, -0.99968, 0, 0.02531, -0.695, 0.425, -1.621)
-shape = SubResource("WkDeck5")
-disabled = true
-
-[node name="WorkshopDeckCol6" type="CollisionShape3D" parent="." unique_id=2008350757]
-transform = Transform3D(0.89632, 0, 0.4434, 0, 1, 0, -0.4434, 0, 0.89632, -0.161, 0.425, -1.286)
-shape = SubResource("WkDeck6")
+[node name="WorkshopDropCol" type="CollisionShape3D" parent="." unique_id=2008350753]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.58, -0.3)
+shape = SubResource("WkDrop")
 disabled = true
 
 [node name="WorkshopBayCollision" type="CollisionShape3D" parent="." unique_id=2008350758]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.11, 0.425, -3.51)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 0.425, -2.33)
 shape = SubResource("WkBay")
 disabled = true
 
@@ -175,21 +182,69 @@ disabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, -0.24)
 shape = SubResource("Throat")
 
+[node name="AutoDeckCol0" type="CollisionShape3D" parent="." unique_id=2008350759]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.28, 0.425, -1.56)
+shape = SubResource("AutoStraight")
+disabled = true
+
+[node name="AutoTurnCol" type="CollisionShape3D" parent="." unique_id=2008350760]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.225, 0.425, -0.3)
+shape = SubResource("AutoTurn")
+disabled = true
+
+[node name="FloorInfillSouthCol" type="CollisionShape3D" parent="." unique_id=2008350761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.088, -1.205)
+shape = SubResource("InfillSouthCol")
+
+[node name="FloorInfillNorthCol" type="CollisionShape3D" parent="." unique_id=2008350762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.088, 1.035)
+shape = SubResource("InfillNorthCol")
+
+[node name="FloorInfillEastCol" type="CollisionShape3D" parent="." unique_id=2008350763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99, -0.088, 0.04)
+shape = SubResource("InfillSideCol")
+
+[node name="FloorInfillWestCol" type="CollisionShape3D" parent="." unique_id=2008350764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, -0.088, 0.04)
+shape = SubResource("InfillSideCol")
+
+[node name="AutoEntry" type="Marker3D" parent="." unique_id=567664843]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.28, 0.77, -2.05)
+
+[node name="AutoCorner" type="Marker3D" parent="." unique_id=567664844]
+unique_name_in_owner = true
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.28, 0.77, -0.3)
+
+[node name="AutoWait" type="Marker3D" parent="." unique_id=567664845]
+unique_name_in_owner = true
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.78, 0.77, -0.3)
+
 [node name="BeltWait" type="Marker3D" parent="." unique_id=567664842]
 unique_name_in_owner = true
-transform = Transform3D(-0.848, 0, -0.53, 0, 1, 0, 0.53, 0, -0.848, -0.54, 0.77, -1.78)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.77, -1.55)
 
 [node name="WorkshopEntry" type="Marker3D" parent="." unique_id=1141156403]
 unique_name_in_owner = true
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.45, 0.77, -3.51)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.15, 0.77, -1.33)
 
 [node name="WorkshopBend" type="Marker3D" parent="." unique_id=692296930]
 unique_name_in_owner = true
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.07, 0.77, -2.55)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5.15, 3.35, -1.33)
+
+[node name="WorkshopBridgeCorner" type="Marker3D" parent="." unique_id=692296931]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 3.35, -1.33)
 
 [node name="WorkshopWait" type="Marker3D" parent="." unique_id=1258441005]
 unique_name_in_owner = true
-transform = Transform3D(-0.68, 0, -0.733, 0, 1, 0, 0.733, 0, -0.68, -1.04, 0.77, -1.44)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 3.35, -0.3)
+
+[node name="DropMid" type="Marker3D" parent="." unique_id=1258441006]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.75, -0.3)
 
 [node name="Merge" type="Marker3D" parent="." unique_id=385863111]
 unique_name_in_owner = true

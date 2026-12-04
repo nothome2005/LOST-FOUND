@@ -11,6 +11,8 @@ signal notification_posted(title: String, message: String, is_success: bool)
 signal equipment_purchased(id: StringName)
 signal equipment_availability_changed
 signal luggage_archived(total: int)
+signal bestiary_updated
+signal achievement_unlocked(achievement_id: StringName, title: String)
 
 const ContrabandEntry = preload("res://scripts/resources/contraband_entry.gd")
 const ContrabandDirectiveData = preload("res://scripts/resources/contraband_directive_data.gd")
@@ -18,11 +20,29 @@ const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd"
 const EQUIPMENT_CATALOG = preload("res://resources/economy/equipment_catalog.tres")
 const ARRIVAL_DIRECTIVES = preload("res://resources/economy/arrival_directives.tres")
 
+const ACHIEVEMENT_DEFS: Array[Dictionary] = [
+	{"id": &"first_bag", "title": "First Shift", "desc": "Archive your first piece of luggage.", "cond": "Archive 1 bag", "target": 1},
+	{"id": &"luggage_10", "title": "Cargo Handler", "desc": "Process 10 bags through the hangar.", "cond": "Archive 10 bags", "target": 10},
+	{"id": &"luggage_25", "title": "Hangar Veteran", "desc": "Process 25 bags through the hangar.", "cond": "Archive 25 bags", "target": 25},
+	{"id": &"first_confiscate", "title": "Contraband Hunter", "desc": "Seize your first prohibited item.", "cond": "Confiscate 1 item", "target": 1},
+	{"id": &"confiscate_10", "title": "Zero Tolerance", "desc": "Seize 10 prohibited items for security.", "cond": "Confiscate 10 items", "target": 10},
+	{"id": &"first_directive", "title": "By the Book", "desc": "Fulfill a complete AN-225 security circular.", "cond": "Complete 1 directive", "target": 1},
+	{"id": &"credits_500", "title": "High Roller", "desc": "Hold at least 500 CR in hangar funds.", "cond": "Reach 500 CR", "target": 500},
+	{"id": &"first_equip", "title": "Automation Begins", "desc": "Install your first piece of hangar equipment.", "cond": "Own 1 upgrade", "target": 1},
+	{"id": &"equip_5", "title": "Full Workshop", "desc": "Install 5 different equipment upgrades.", "cond": "Own 5 upgrades", "target": 5},
+	{"id": &"bestiary_10", "title": "Lost & Found Curator", "desc": "Catalog 10 unique items in the Bestiary.", "cond": "Discover 10 items", "target": 10},
+	{"id": &"bestiary_all", "title": "Master Archivist", "desc": "Catalog all 20 standard passenger items.", "cond": "Discover 20 standard items", "target": 20},
+	{"id": &"secret_item", "title": "Classified Anomaly", "desc": "Discover a classified crossover item.", "cond": "Discover 1 secret item", "target": 1},
+]
+
 var balance: int = 50
+var peak_balance: int = 50
 var active_directives: Array[ContrabandDirectiveData] = []
 var completed_directives: Array[ContrabandDirectiveData] = []
 var confiscation_log: Array[Dictionary] = []
 var owned_equipment: Dictionary[StringName, bool] = {}
+var discovered_items: Dictionary[StringName, bool] = {}
+var unlocked_achievements: Dictionary[StringName, bool] = {}
 var equipment_available: bool = false
 var archived_luggage: int = 0
 
@@ -81,6 +101,7 @@ func purchase_equipment(id: StringName) -> bool:
 	equipment_purchased.emit(id)
 	if id == &"vacuum":
 		notification_posted.emit("GROUND VACUUM INSTALLED", "Baggage Turtle dismantled for turbine parts.", false)
+	_evaluate_achievements()
 	return true
 
 
@@ -91,9 +112,11 @@ func record_archived_luggage(count: int, reward_per_bag: int) -> void:
 	var reward: int = count * reward_per_bag
 	archived_luggage += count
 	balance += reward
+	peak_balance = maxi(peak_balance, balance)
 	balance_changed.emit(balance)
 	luggage_archived.emit(archived_luggage)
 	notification_posted.emit("ARCHIVE INTAKE", "%d bag(s) · +%d CR" % [count, reward], true)
+	_evaluate_achievements()
 
 
 ## Dispatches a fresh circular when a later shipment arrives at an idle post.
@@ -212,6 +235,8 @@ func confiscate_item(item_id: StringName, item_display_name: String) -> Dictiona
 				entry.add_confiscated()
 				var reward: int = entry.reward_per_unit
 				balance += reward
+				peak_balance = maxi(peak_balance, balance)
+				record_item_discovered(item_id)
 
 				result["success"] = true
 				result["reward"] = reward
@@ -231,6 +256,7 @@ func confiscate_item(item_id: StringName, item_display_name: String) -> Dictiona
 				# Check directive completion
 				if dir.check_completion():
 					balance += dir.completion_bonus
+					peak_balance = maxi(peak_balance, balance)
 					result["directive_completed"] = true
 					result["bonus"] = dir.completion_bonus
 					active_directives.erase(dir)
@@ -249,6 +275,7 @@ func confiscate_item(item_id: StringName, item_display_name: String) -> Dictiona
 						true
 					)
 
+				_evaluate_achievements()
 				return result
 
 	return result
@@ -299,3 +326,83 @@ func record_sorting_error(item_id: StringName, item_display_name: String, penalt
 	)
 	notification_posted.emit(title, msg, false)
 	return applied_penalty
+
+
+## Records an item as discovered in the Bestiary when inspected or confiscated.
+func record_item_discovered(item_id: StringName) -> void:
+	if item_id == &"" or discovered_items.has(item_id):
+		return
+	discovered_items[item_id] = true
+	bestiary_updated.emit()
+	_evaluate_achievements()
+
+
+## Returns true if the given item ID has been cataloged in the Bestiary.
+func is_item_discovered(item_id: StringName) -> bool:
+	return discovered_items.get(item_id, false)
+
+
+## Returns achievement definitions enriched with live progress and unlock state.
+func get_achievement_entries() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for def: Dictionary in ACHIEVEMENT_DEFS:
+		var aid: StringName = def["id"]
+		var target: int = int(def["target"])
+		var prog: int = mini(target, _get_achievement_progress(aid))
+		var unlocked: bool = unlocked_achievements.get(aid, false) or prog >= target
+		out.append({
+			"id": aid,
+			"title": def["title"],
+			"desc": def["desc"],
+			"cond": def["cond"],
+			"progress": prog,
+			"target": target,
+			"unlocked": unlocked,
+		})
+	return out
+
+
+func _get_achievement_progress(aid: StringName) -> int:
+	match aid:
+		&"first_bag", &"luggage_10", &"luggage_25":
+			return archived_luggage
+		&"first_confiscate", &"confiscate_10":
+			var hits: int = 0
+			for entry: Dictionary in confiscation_log:
+				if int(entry.get("reward", 0)) >= 0:
+					hits += 1
+			return hits
+		&"first_directive":
+			return completed_directives.size()
+		&"credits_500":
+			return peak_balance
+		&"first_equip", &"equip_5":
+			return owned_equipment.size()
+		&"bestiary_10":
+			return discovered_items.size()
+		&"bestiary_all":
+			var std_count: int = 0
+			for item_id: StringName in FindItemRegistry.ALL_ITEM_IDS:
+				if discovered_items.has(item_id):
+					std_count += 1
+			return std_count
+		&"secret_item":
+			for item_id: StringName in FindItemRegistry.SECRET_ITEM_IDS:
+				if discovered_items.has(item_id):
+					return 1
+			return 0
+		_:
+			return 0
+
+
+func _evaluate_achievements() -> void:
+	for def: Dictionary in ACHIEVEMENT_DEFS:
+		var aid: StringName = def["id"]
+		if unlocked_achievements.has(aid):
+			continue
+		var target: int = int(def["target"])
+		if _get_achievement_progress(aid) >= target:
+			unlocked_achievements[aid] = true
+			var title: String = String(def["title"])
+			achievement_unlocked.emit(aid, title)
+			notification_posted.emit("ACHIEVEMENT UNLOCKED", title, true)

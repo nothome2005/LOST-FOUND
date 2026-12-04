@@ -4,13 +4,24 @@ extends StaticBody3D
 ## Emits when the case has passed the hood and descended out of sight into the shaft.
 signal case_stored(luggage: Suitcase)
 
-## Speed of the powered transfer rollers.
-@export_range(1.0, 10.0, 0.1, "suffix:m/s") var roller_speed: float = 6.6
+enum IntakeBranch {
+	MAIN = 0,
+	AUTO = 1,
+	CHUTE = 2,
+}
+
+## Speed of the powered transfer rollers and overhead return bridge.
+@export_range(1.0, 12.0, 0.1, "suffix:m/s") var roller_speed: float = 7.4
 
 @onready var _belt_wait: Marker3D = %BeltWait
+@onready var _auto_entry: Marker3D = %AutoEntry
+@onready var _auto_corner: Marker3D = %AutoCorner
+@onready var _auto_wait: Marker3D = %AutoWait
 @onready var _shop_entry: Marker3D = %WorkshopEntry
 @onready var _shop_bend: Marker3D = %WorkshopBend
+@onready var _shop_bridge_corner: Marker3D = %WorkshopBridgeCorner
 @onready var _shop_wait: Marker3D = %WorkshopWait
+@onready var _drop_mid: Marker3D = %DropMid
 @onready var _merge: Marker3D = %Merge
 @onready var _turn: Marker3D = %ShaftTurn
 @onready var _mouth: Marker3D = %ReceiverMouth
@@ -19,33 +30,51 @@ signal case_stored(luggage: Suitcase)
 @onready var _spacing: Timer = %CaseSpacing
 @onready var _rollers: AnimationPlayer = %RollerAnimation
 @onready var _main_branch: Node3D = %MainBranch
+@onready var _auto_branch: Node3D = %AutoBranch
 @onready var _workshop_full: Node3D = %WorkshopFull
 @onready var _workshop_press: Node3D = %WorkshopPress
 @onready var _cap_main: Node3D = %CapMain
 @onready var _cap_workshop: Node3D = %CapWorkshop
+@onready var _cap_auto: Node3D = %CapAuto
+@onready var _main_deck_col: CollisionShape3D = %MainDeckCol0
+@onready var _auto_deck_col: CollisionShape3D = %AutoDeckCol0
+@onready var _auto_turn_col: CollisionShape3D = %AutoTurnCol
+@onready var _workshop_lift_col: CollisionShape3D = %WorkshopLiftCol
+@onready var _workshop_bridge_col: CollisionShape3D = %WorkshopBridgeCol
+@onready var _workshop_drop_col: CollisionShape3D = %WorkshopDropCol
 @onready var _workshop_bay_col: CollisionShape3D = %WorkshopBayCollision
 
-var _waiting: Array[Suitcase] = []
+class QueuedCase:
+	var luggage: Suitcase
+	var branch: int
+
+var _waiting: Array[QueuedCase] = []
 var _moving: int = 0
 
 
 ## Shows only the physical roller branches matching the installed upstream equipment.
-func configure_branches(has_main: bool, has_workshop: bool, inline_press: bool) -> void:
+func configure_branches(has_main: bool, has_auto: bool, has_chute: bool) -> void:
 	_main_branch.visible = has_main
-	for i: int in range(4):
-		var col: CollisionShape3D = get_node_or_null("MainDeckCol%d" % i) as CollisionShape3D
-		if col != null:
-			col.disabled = not has_main
-	_workshop_full.visible = has_workshop and not inline_press
-	_workshop_press.visible = has_workshop and inline_press
-	for i: int in range(7):
-		var col: CollisionShape3D = get_node_or_null("WorkshopDeckCol%d" % i) as CollisionShape3D
-		if col != null:
-			col.disabled = not has_workshop
+	if _main_deck_col != null:
+		_main_deck_col.disabled = not has_main
+	_auto_branch.visible = has_auto
+	if _auto_deck_col != null:
+		_auto_deck_col.disabled = not has_auto
+	if _auto_turn_col != null:
+		_auto_turn_col.disabled = not has_auto
+	_workshop_full.visible = has_chute
+	_workshop_press.visible = false
+	if _workshop_lift_col != null:
+		_workshop_lift_col.disabled = not has_chute
+	if _workshop_bridge_col != null:
+		_workshop_bridge_col.disabled = not has_chute
+	if _workshop_drop_col != null:
+		_workshop_drop_col.disabled = not has_chute
 	if _workshop_bay_col != null:
-		_workshop_bay_col.disabled = not (has_workshop and not inline_press)
-	_cap_main.visible = has_main and not has_workshop
-	_cap_workshop.visible = has_workshop and not has_main
+		_workshop_bay_col.disabled = not has_chute
+	_cap_main.visible = not has_chute
+	_cap_workshop.visible = not has_main
+	_cap_auto.visible = not has_auto
 
 
 ## Switches the physical shaft intake on after the manual lift is clear.
@@ -61,8 +90,8 @@ func has_transfers() -> bool:
 	return _moving > 0 or not _waiting.is_empty()
 
 
-## Takes custody of a case approved by the belt, press or empty-bag chute.
-func enqueue(luggage: Suitcase, from_belt: bool) -> bool:
+## Takes custody of a case approved by the belt, left-side auto press, or right-side bench chute.
+func enqueue(luggage: Suitcase, branch: int = IntakeBranch.CHUTE) -> bool:
 	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion() or is_ancestor_of(luggage):
 		return false
 	luggage.set_meta(&"archive_in_transit", true)
@@ -71,27 +100,36 @@ func enqueue(luggage: Suitcase, from_belt: bool) -> bool:
 		luggage.opening.close_for_archive()
 	_moving += 1
 	var approach: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	if from_belt:
+	if branch == IntakeBranch.MAIN:
 		_roll_to(approach, luggage, luggage.global_position, _belt_wait)
+	elif branch == IntakeBranch.AUTO:
+		_roll_to(approach, luggage, luggage.global_position, _auto_entry)
+		_roll_to(approach, luggage, _auto_entry.global_position, _auto_corner)
+		_roll_to(approach, luggage, _auto_corner.global_position, _auto_wait)
 	else:
 		_roll_to(approach, luggage, luggage.global_position, _shop_entry)
 		_roll_to(approach, luggage, _shop_entry.global_position, _shop_bend)
-		_roll_to(approach, luggage, _shop_bend.global_position, _shop_wait)
-	approach.tween_callback(_stage_case.bind(luggage))
+		_roll_to(approach, luggage, _shop_bend.global_position, _shop_bridge_corner)
+		_roll_to(approach, luggage, _shop_bridge_corner.global_position, _shop_wait)
+	approach.tween_callback(_stage_case.bind(luggage, branch))
 	return true
 
 
-func _stage_case(luggage: Suitcase) -> void:
+func _stage_case(luggage: Suitcase, branch: int) -> void:
 	_moving -= 1
 	if is_instance_valid(luggage):
-		_waiting.append(luggage)
+		var entry: QueuedCase = QueuedCase.new()
+		entry.luggage = luggage
+		entry.branch = branch
+		_waiting.append(entry)
 	_dispatch()
 
 
 func _dispatch() -> void:
 	if not visible or not _spacing.is_stopped() or _waiting.is_empty():
 		return
-	var luggage: Suitcase = _waiting.pop_front()
+	var entry: QueuedCase = _waiting.pop_front()
+	var luggage: Suitcase = entry.luggage
 	if not is_instance_valid(luggage):
 		_dispatch.call_deferred()
 		return
@@ -100,11 +138,16 @@ func _dispatch() -> void:
 	if not _rollers.is_playing():
 		_rollers.play(&"Feed")
 	var run: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	# Both approaches reserve the merge for the same time, regardless of their length.
-	run.tween_property(luggage, "global_transform", _merge.global_transform, _spacing.wait_time)
-	_roll_to(run, luggage, _merge.global_position, _turn)
-	_roll_to(run, luggage, _turn.global_position, _mouth)
-	_roll_to(run, luggage, _mouth.global_position, _inside)
+	if entry.branch == IntakeBranch.MAIN:
+		run.tween_property(luggage, "global_transform", _merge.global_transform, _spacing.wait_time)
+		_roll_to(run, luggage, _merge.global_position, _turn)
+		_roll_to(run, luggage, _turn.global_position, _mouth)
+		_roll_to(run, luggage, _mouth.global_position, _inside)
+	elif entry.branch == IntakeBranch.AUTO:
+		_roll_to(run, luggage, luggage.global_position, _inside)
+	else:
+		_roll_to(run, luggage, luggage.global_position, _drop_mid)
+		_roll_to(run, luggage, _drop_mid.global_position, _inside)
 	run.tween_property(luggage, "global_position", _discharge.global_position, 0.14).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	run.tween_callback(_finish_case.bind(luggage))
 

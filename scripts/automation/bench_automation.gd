@@ -12,9 +12,13 @@ signal cleared(luggage: Suitcase)
 
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _gripper: Marker3D = %Gripper
+@onready var _auto_gripper: Marker3D = %AutoGripper
 @onready var _press_slot: Marker3D = %AutomaticPressSlot
 @onready var _inline_mount: Marker3D = %InlineOpenerMount
+@onready var _auto_confiscator_mount: Marker3D = %AutoConfiscatorMount
+@onready var _auto_red_tube: SortingTube = %AutoRedTube
 @onready var _manual_opener_pose: Transform3D = opener.global_transform
+@onready var _manual_confiscator_pose: Transform3D = confiscator.global_transform
 
 var workbench: StaticBody3D
 var _line_bag: Suitcase
@@ -47,6 +51,20 @@ func set_inline_layout(enabled: bool) -> void:
 		body_col.disabled = enabled
 	if inline_col != null:
 		inline_col.disabled = not enabled
+	confiscator.global_transform = _auto_confiscator_mount.global_transform if enabled else _manual_confiscator_pose
+	if is_instance_valid(_auto_red_tube):
+		_auto_red_tube.visible = enabled
+		_auto_red_tube.collision_layer = 1 if enabled else 0
+		_auto_red_tube.process_mode = Node.PROCESS_MODE_INHERIT if enabled else Node.PROCESS_MODE_DISABLED
+
+
+## Returns the landing target for the pneumatic flipper based on active press layout.
+func get_transfer_target(automatic: bool) -> Vector3:
+	if automatic:
+		return _press_slot.global_position + Vector3.UP * 0.08
+	if is_instance_valid(workbench):
+		return workbench.global_position + Vector3(-0.30, 0.95, 0.0)
+	return _press_slot.global_position
 
 
 func can_accept_automatic() -> bool:
@@ -138,12 +156,12 @@ func _on_work_timeout() -> void:
 	if luggage == null or not luggage.opening.is_ready_for_arm() or luggage.requires_manual_review():
 		return
 	var bin: FindItem = workbench.get("intake_bin") as FindItem
-	var red_tube: SortingTube = workbench.call("get_red_sorting_tube") as SortingTube if workbench.has_method("get_red_sorting_tube") else null
+	var red_tube: SortingTube = _auto_red_tube if automatic else (workbench.call("get_red_sorting_tube") as SortingTube if workbench.has_method("get_red_sorting_tube") else null)
 	if not is_instance_valid(bin) and not is_instance_valid(red_tube):
 		if automatic:
 			_reject_automatic(luggage, "Secured intake is unavailable")
 		return
-	if is_instance_valid(bin) and not automatic and bin.get_parent() != workbench.get("bin_dock"):
+	if not automatic and is_instance_valid(bin) and bin.get_parent() != workbench.get("bin_dock"):
 		return
 	var player_node: Node = get_tree().get_first_node_in_group(&"player")
 	var dragged_find: FindItem = _get_dragged_find_item(player_node)
@@ -183,13 +201,14 @@ func _get_dragged_find_item(player_node: Node) -> FindItem:
 
 func _take_find(find: FindItem, bin: FindItem, compartment: BaggageCompartment, automatic: bool) -> void:
 	_working = true
-	find.pick_up(_gripper)
+	var active_gripper: Marker3D = _auto_gripper if automatic else _gripper
+	find.pick_up(active_gripper)
 	find.cancel_pickup_tween()
 	confiscator.run_cycle()
 	var transit: Tween = create_tween()
-	transit.tween_property(find, "global_position", _gripper.global_position, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	transit.tween_property(find, "global_position", active_gripper.global_position, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	var dock: Marker3D = workbench.get("bin_dock") as Marker3D
-	var red_tube: SortingTube = workbench.call("get_red_sorting_tube") as SortingTube if workbench.has_method("get_red_sorting_tube") else null
+	var red_tube: SortingTube = _auto_red_tube if automatic else (workbench.call("get_red_sorting_tube") as SortingTube if workbench.has_method("get_red_sorting_tube") else null)
 	var destination: Vector3 = red_tube.global_position if is_instance_valid(red_tube) else (dock.global_position if automatic else bin.global_position)
 	transit.tween_property(find, "global_position", destination + Vector3.UP * 0.26, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await transit.finished
