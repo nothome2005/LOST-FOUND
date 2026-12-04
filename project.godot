@@ -420,10 +420,10 @@ jolt_physics_3d/limits/max_contact_constraints=65536
 [rendering]
 
 lights_and_shadows/contact_shadow/enabled=true
-lights_and_shadows/directional_shadow/size=8192
+lights_and_shadows/directional_shadow/size=4096
 lights_and_shadows/multi_bounce_occlusion/enabled=true
 limits/global_shader_variables/buffer_size=1048576
-lights_and_shadows/tighter_shadow_caster_culling=false
+lights_and_shadows/tighter_shadow_caster_culling=true
 anti_aliasing/quality/screen_space_aa=2
 occlusion_culling/use_occlusion_culling=true
 
