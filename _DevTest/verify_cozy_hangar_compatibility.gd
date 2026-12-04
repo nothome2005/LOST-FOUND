@@ -146,7 +146,7 @@ func _run() -> void:
 	var player: CharacterBody3D = game.get_node("%Player") as CharacterBody3D
 	var camera: Camera3D = player.get_node("%Camera3D") as Camera3D
 	var interaction: RayCast3D = player.get_node("%Interaction") as RayCast3D
-	camera.look_at_from_position(Vector3(-0.20, 0.65, -0.95), queue.global_position + Vector3.UP * 0.45)
+	camera.look_at_from_position(Vector3(0.45, 0.14, -4.45), queue.global_position + Vector3.UP * 0.08)
 	interaction.call("interact")
 	if not is_instance_valid(bench.get("item")) or queue.pending_count() != 0:
 		_fail("Player interaction could not retrieve anomaly from ManualReviewQueue.")
