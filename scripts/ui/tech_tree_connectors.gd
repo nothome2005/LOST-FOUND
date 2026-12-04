@@ -68,14 +68,24 @@ func _route_edge(from_id: StringName, to_id: StringName, start: Vector2, end_pt:
 			var lx2: float = end_pt.x - 16.0
 			return PackedVector2Array([start, Vector2(lx1, start.y), Vector2(lx1, gap_y), Vector2(lx2, gap_y), Vector2(lx2, end_pt.y), end_pt])
 	elif from_id == &"conveyor" and to_id == &"vacuum":
-		var flipper: TechTreeNode = _nodes_by_id.get(&"flipper") as TechTreeNode
+		var scanner: TechTreeNode = _nodes_by_id.get(&"scanner") as TechTreeNode
 		var motor: TechTreeNode = _nodes_by_id.get(&"fast_motor") as TechTreeNode
-		if flipper != null and motor != null:
-			var r1: Rect2 = stage_inv * flipper.get_global_rect()
+		if scanner != null and motor != null:
+			var r1: Rect2 = stage_inv * scanner.get_global_rect()
 			var r2: Rect2 = stage_inv * motor.get_global_rect()
 			var gap_y: float = (r1.end.y + r2.position.y) * 0.5
 			var lx1: float = start.x + 16.0
 			var lx2: float = end_pt.x - 10.0
+			return PackedVector2Array([start, Vector2(lx1, start.y), Vector2(lx1, gap_y), Vector2(lx2, gap_y), Vector2(lx2, end_pt.y), end_pt])
+	elif from_id == &"opener" and to_id == &"confiscator":
+		var laser: TechTreeNode = _nodes_by_id.get(&"laser_cutter") as TechTreeNode
+		var hyd: TechTreeNode = _nodes_by_id.get(&"hydraulic_cutters") as TechTreeNode
+		if laser != null and hyd != null:
+			var r1: Rect2 = stage_inv * laser.get_global_rect()
+			var r2: Rect2 = stage_inv * hyd.get_global_rect()
+			var gap_y: float = (r1.end.y + r2.position.y) * 0.5
+			var lx1: float = start.x + 16.0
+			var lx2: float = end_pt.x - 14.0
 			return PackedVector2Array([start, Vector2(lx1, start.y), Vector2(lx1, gap_y), Vector2(lx2, gap_y), Vector2(lx2, end_pt.y), end_pt])
 
 	var mid_x: float = start.x + (end_pt.x - start.x) * 0.48

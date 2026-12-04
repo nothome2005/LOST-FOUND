@@ -208,11 +208,11 @@ shadow_size = 10
 shadow_offset = Vector2(4, 6)
 
 [sub_resource type="StyleBoxFlat" id="InspectorBoxStyle"]
-content_margin_left = 9.0
-content_margin_top = 7.0
-content_margin_right = 9.0
-content_margin_bottom = 7.0
-bg_color = Color(1, 0.988, 0.96, 0.58)
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.99, 0.975, 0.94, 0.92)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -634,6 +634,24 @@ theme_override_styles/pressed = SubResource("TabUnselectedStyle")
 theme_override_styles/hover = SubResource("TabSelectedStyle")
 text = "[02] TOOLS & AMENITIES (8)"
 
+[node name="TabBestiaryButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("TabUnselectedStyle")
+theme_override_styles/pressed = SubResource("TabUnselectedStyle")
+theme_override_styles/hover = SubResource("TabSelectedStyle")
+text = "[03] BESTIARY (29)"
+
+[node name="TabAchievementsButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("TabUnselectedStyle")
+theme_override_styles/pressed = SubResource("TabUnselectedStyle")
+theme_override_styles/hover = SubResource("TabSelectedStyle")
+text = "[04] ACHIEVEMENTS (12)"
+
 [node name="TabBorderFill" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -673,6 +691,7 @@ theme_override_font_sizes/font_size = 13
 text = "[01] AUTOMATION TREE (15)"
 
 [node name="LegendWrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 28)
 layout_mode = 2
 
@@ -883,11 +902,6 @@ layout_mode = 2
 product_id = &"scanner"
 icon_texture = ExtResource("37_scanner")
 
-[node name="FlipperNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" instance=ExtResource("3_node")]
-layout_mode = 2
-product_id = &"flipper"
-icon_texture = ExtResource("38_flipper")
-
 [node name="MotorNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"fast_motor"
@@ -897,7 +911,7 @@ icon_texture = ExtResource("39_motor")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_constants/separation = 8
+theme_override_constants/separation = 7
 
 [node name="Cap3Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" instance=ExtResource("3_node")]
 layout_mode = 2
@@ -908,6 +922,11 @@ icon_texture = ExtResource("32_cap3")
 layout_mode = 2
 product_id = &"turtle_speed_3"
 icon_texture = ExtResource("34_spd3")
+
+[node name="FlipperNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" instance=ExtResource("3_node")]
+layout_mode = 2
+product_id = &"flipper"
+icon_texture = ExtResource("38_flipper")
 
 [node name="VacuumNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" instance=ExtResource("3_node")]
 custom_minimum_size = Vector2(226, 78)
@@ -939,7 +958,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("6_mono")
 theme_override_font_sizes/font_size = 10
-text = "Opener branch / standalone workbench modules"
+text = "Opener -> Confiscator + Cutters | Chute: personal bench return"
 horizontal_alignment = 2
 
 [node name="WorkbenchColumns" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox"]
@@ -1112,6 +1131,86 @@ layout_mode = 2
 product_id = &"desk_fan"
 icon_texture = ExtResource("52_fan")
 
+[node name="PanelBestiary" type="ScrollContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="BestiaryVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="BestiaryStandardHeader" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
+theme_override_fonts/font = ExtResource("7_mono_bold")
+theme_override_font_sizes/font_size = 13
+text = "STANDARD PASSENGER EFFECTS (0 / 20)"
+
+[node name="BestiaryStandardGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="BestiarySecretHeader" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.16, 0.12, 1)
+theme_override_fonts/font = ExtResource("7_mono_bold")
+theme_override_font_sizes/font_size = 13
+text = "CLASSIFIED ANOMALIES (0 / 9)"
+
+[node name="BestiarySecretGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="PanelAchievements" type="ScrollContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="AchievementsVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="AchievementsSummary" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements/AchievementsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
+theme_override_fonts/font = ExtResource("7_mono_bold")
+theme_override_font_sizes/font_size = 13
+text = "SERVICE COMMENDATIONS: 0 / 12 UNLOCKED"
+
+[node name="AchievementsGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements/AchievementsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 2
+
 [node name="InspectorStack" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(292, 0)
@@ -1172,10 +1271,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-rotation = 0.006
 theme_override_styles/panel = SubResource("InspectorSheetStyle")
 
 [node name="RuledBg" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet"]
+modulate = Color(1, 1, 1, 0.32)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("10_ruled")
@@ -1202,18 +1301,18 @@ theme_override_constants/separation = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.36, 0.3, 1)
+theme_override_colors/font_color = Color(0.26, 0.21, 0.16, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 12
 text = "LOGISTICS"
 
 [node name="InspTitle" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/HeaderBlock"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
+theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 18
 text = "Baggage Turtle"
 autowrap_mode = 3
 
@@ -1221,9 +1320,9 @@ autowrap_mode = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.16, 0.12, 1)
+theme_override_colors/font_color = Color(0.1, 0.08, 0.06, 1)
 theme_override_fonts/font = ExtResource("6_mono")
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 13
 text = "Collects one bag per trip at 1.1 m/s."
 autowrap_mode = 3
 
@@ -1236,57 +1335,67 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="OrderHead" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
+theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 12
 text = "REQUISITION SPECS"
 
 [node name="RowId" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
 layout_mode = 2
 
-[node name="K" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowId"]
+[node name="SpecKey0" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowId"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.16, 0.13, 0.1, 1)
+theme_override_font_sizes/font_size = 13
 text = "Module ID:"
 
 [node name="InspId" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowId"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.08, 0.06, 0.045, 1)
+theme_override_font_sizes/font_size = 13
 text = "&\"turtle\""
 
 [node name="RowPrice" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
 layout_mode = 2
 
-[node name="K" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowPrice"]
+[node name="SpecKey1" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowPrice"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.16, 0.13, 0.1, 1)
+theme_override_font_sizes/font_size = 13
 text = "Cost:"
 
 [node name="InspPrice" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowPrice"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 13
 text = "350 CR"
 
 [node name="RowStatus" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
 layout_mode = 2
 
-[node name="K" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowStatus"]
+[node name="SpecKey2" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowStatus"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.16, 0.13, 0.1, 1)
+theme_override_font_sizes/font_size = 13
 text = "Status:"
 
 [node name="InspStatus" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowStatus"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 13
 text = "AVAILABLE"
 
 [node name="ReqsBox" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
@@ -1298,9 +1407,11 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="ReqsHead" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap"]
+unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 12
 text = "PREREQUISITES"
 
 [node name="InspReqsList" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap"]
@@ -1312,7 +1423,7 @@ theme_override_constants/separation = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 13
 text = "Base module"
 autowrap_mode = 3
 
@@ -1321,7 +1432,7 @@ unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 
 [node name="InspIcon" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
@@ -1334,6 +1445,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="StampBtnWrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 42)
 layout_mode = 2
 
@@ -1354,9 +1466,9 @@ text = "INSTALL · 350 CR"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.16, 0.12, 1)
+theme_override_colors/font_color = Color(0.12, 0.095, 0.07, 1)
 theme_override_fonts/font = ExtResource("6_mono")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 12
 text = "> TERMINAL READY. SELECT MODULE."
 autowrap_mode = 3
 

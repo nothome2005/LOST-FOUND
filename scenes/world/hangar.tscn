@@ -30,9 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://csrwrt0ccj4j1" path="res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb" id="43_openbox"]
 [ext_resource type="PackedScene" uid="uid://bpbtock8123dq" path="res://assets/3d/props/wooden_pallet/wooden_pallet.glb" id="44_pallet"]
 [ext_resource type="PackedScene" uid="uid://dcuxnnr6do40m" path="res://assets/3d/props/steel_drum/steel_drum.glb" id="45_drum"]
-[ext_resource type="PackedScene" uid="uid://be4k4ykco2bh3" path="res://assets/3d/props/traffic_cone/traffic_cone.glb" id="46_cone"]
 [ext_resource type="PackedScene" uid="uid://cjyon31swko16" path="res://assets/3d/props/trash_bin/trash_bin.glb" id="47_bin"]
-[ext_resource type="PackedScene" uid="uid://b0hxv7m272uye" path="res://assets/3d/props/canvas_sack/canvas_sack.glb" id="48_sack"]
 [ext_resource type="PackedScene" uid="uid://cdvublf00j4rt" path="res://assets/3d/environment/fire_hose_reel/fire_hose_reel.glb" id="49_hose"]
 [ext_resource type="PackedScene" uid="uid://dyux1ccgt15dd" path="res://assets/3d/environment/wall_speaker/wall_speaker.glb" id="50_speaker"]
 [ext_resource type="PackedScene" uid="uid://pg3foqh5fxub" path="res://assets/3d/environment/security_camera/security_camera.glb" id="51_camera"]
@@ -43,6 +41,24 @@
 [ext_resource type="Script" uid="uid://bxjsj802ggnc2" path="res://scenes/world/claims_board.gd" id="56_claims"]
 [ext_resource type="PackedScene" uid="uid://b7v8dax0y102a" path="res://scenes/world/terminal_pc.tscn" id="57_pc"]
 [ext_resource type="PackedScene" uid="uid://3xfa2ybwk4uk" path="res://assets/3d/environment/ceiling_bay_lamp/ceiling_bay_lamp.glb" id="58_bay_lamp"]
+[ext_resource type="Material" path="res://resources/materials/world/floor_marking_chevrons.tres" id="59_mat_chevrons"]
+[ext_resource type="Material" path="res://resources/materials/world/floor_marking_intake.tres" id="60_mat_intake"]
+[ext_resource type="Material" path="res://resources/materials/world/floor_marking_workbench.tres" id="61_mat_workbench"]
+[ext_resource type="Material" path="res://resources/materials/world/sign_incoming_baggage.tres" id="62_mat_sign_incoming"]
+[ext_resource type="Material" path="res://resources/materials/world/sign_archive.tres" id="63_mat_sign_archive"]
+[ext_resource type="Material" path="res://resources/materials/world/sign_claims.tres" id="64_mat_sign_claims"]
+[ext_resource type="PackedScene" uid="uid://h55cxxy8wgfn" path="res://assets/3d/props/potted_plant/potted_plant.glb" id="65_plant"]
+[ext_resource type="PackedScene" uid="uid://cddc1lvw57ynq" path="res://assets/3d/props/desk_lamp/desk_lamp.glb" id="66_desk_lamp"]
+[ext_resource type="PackedScene" uid="uid://crsridrennaf8" path="res://assets/3d/props/workshop_stool/workshop_stool.glb" id="67_stool"]
+[ext_resource type="PackedScene" uid="uid://c1eqquw6kr6oi" path="res://assets/3d/props/pallet_jack/pallet_jack.glb" id="68_pallet_jack"]
+[ext_resource type="PackedScene" uid="uid://cjv7ekiydq3j1" path="res://assets/3d/props/wire_cage_cart/wire_cage_cart.glb" id="69_cage_cart"]
+[ext_resource type="PackedScene" uid="uid://c81ea3argcvnl" path="res://assets/3d/props/incoming_shelf_set/incoming_shelf_set.glb" id="70_incoming_shelf"]
+[ext_resource type="PackedScene" uid="uid://uoujwbycof07" path="res://assets/3d/props/archive_binders/archive_binders.glb" id="71_binders"]
+[ext_resource type="PackedScene" uid="uid://bjyro5pv2o5nd" path="res://assets/3d/props/under_bench_bins/under_bench_bins.glb" id="72_under_bins"]
+[ext_resource type="PackedScene" uid="uid://caf60vvtc4f2m" path="res://assets/3d/props/workbench_clutter/workbench_clutter.glb" id="73_bench_clutter"]
+[ext_resource type="PackedScene" uid="uid://brnusjnec0fmk" path="res://assets/3d/props/coffee_mug/coffee_mug.glb" id="74_mug"]
+[ext_resource type="PackedScene" uid="uid://bbabfjsit4cv2" path="res://assets/3d/props/yellow_luggage_cart/yellow_luggage_cart.glb" id="75_yellow_cart"]
+[ext_resource type="PackedScene" uid="uid://df5hmcdjqd1rs" path="res://assets/3d/props/wall_sign_frame/wall_sign_frame.glb" id="76_sign_frame"]
 [ext_resource type="PackedScene" path="res://scenes/items/sorting_tube.tscn" id="sorting_tube"]
 
 [sub_resource type="BoxShape3D" id="BoxShape_interior_zone"]
@@ -170,6 +186,10 @@ size = Vector3(1.35, 0.807, 0.21)
 [sub_resource type="BoxShape3D" id="Box_flight_board"]
 size = Vector3(2.2, 1.106, 0.32)
 
+[sub_resource type="QuadMesh" id="QuadMesh_sign_archive"]
+material = ExtResource("63_mat_sign_archive")
+size = Vector2(0.95, 0.45)
+
 [sub_resource type="BoxShape3D" id="Box_rack"]
 size = Vector3(2.16, 2.24, 0.62)
 
@@ -183,6 +203,50 @@ radius = 0.31
 [sub_resource type="CylinderShape3D" id="Cylinder_bin"]
 height = 0.7
 radius = 0.28
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_chevrons"]
+material = ExtResource("59_mat_chevrons")
+size = Vector2(0.56, 0.56)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_intake_zone"]
+material = ExtResource("60_mat_intake")
+size = Vector2(2.25, 2.75)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_workbench_zone"]
+material = ExtResource("61_mat_workbench")
+size = Vector2(2.2, 2.55)
+
+[sub_resource type="BoxShape3D" id="Box_incoming_shelf"]
+size = Vector3(1.9, 1.94, 0.52)
+
+[sub_resource type="QuadMesh" id="QuadMesh_sign_incoming"]
+material = ExtResource("62_mat_sign_incoming")
+size = Vector2(0.95, 0.45)
+
+[sub_resource type="BoxShape3D" id="Box_wire_cage"]
+size = Vector3(0.82, 1.52, 0.5)
+
+[sub_resource type="BoxShape3D" id="Box_yellow_cart"]
+size = Vector3(0.64, 0.94, 1.04)
+
+[sub_resource type="BoxShape3D" id="Box_pallet_jack"]
+size = Vector3(0.56, 1.18, 0.5)
+
+[sub_resource type="CylinderShape3D" id="Cylinder_stool"]
+height = 0.54
+radius = 0.22
+
+[sub_resource type="QuadMesh" id="QuadMesh_sign_claims"]
+material = ExtResource("64_mat_sign_claims")
+size = Vector2(0.56, 0.21)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood_bracket"]
+albedo_color = Color(0.42, 0.3, 0.2, 1)
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_bracket"]
+material = SubResource("Mat_wood_bracket")
+size = Vector3(0.32, 0.035, 0.34)
 
 [sub_resource type="Gradient" id="Gradient_dust_lifetime"]
 offsets = PackedFloat32Array(0, 0.18, 0.75, 1)
@@ -201,7 +265,7 @@ initial_velocity_max = 0.055
 gravity = Vector3(0, 0, 0)
 scale_min = 0.48
 scale_max = 1.32
-color = Color(1, 0.86, 0.66, 0.64)
+color = Color(1, 0.9, 0.72, 0.88)
 color_ramp = SubResource("GradientTexture1D_dust_lifetime")
 
 [sub_resource type="Gradient" id="Gradient_dust_sprite"]
@@ -613,7 +677,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0.43, -0.335)
 shape = SubResource("BenchLeg")
 
 [node name="IntakeTray" type="StaticBody3D" parent="Equipment" unique_id=1767037846 groups=["intake_tray"]]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 0.88, 0, 8.742278e-08, 0, -1, -1.63, 0, -2.86)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 0.88, 0, 8.742278e-08, 0, -1, -2.5, 0, -2.86)
 visible = false
 collision_layer = 0
 collision_mask = 0
@@ -637,7 +701,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.901, 0.327)
 shape = SubResource("Box_intake_back")
 
 [node name="ClaimsBoard" type="StaticBody3D" parent="Equipment" unique_id=1179564625]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4219811, 0, 5.5092216)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 5.52)
 collision_mask = 0
 script = ExtResource("56_claims")
 
@@ -667,7 +731,7 @@ shape = SubResource("Box_claims_board")
 transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.4, 0, 1.7)
 
 [node name="DisplayShelf" parent="Equipment" unique_id=370526225 instance=ExtResource("11_shelf")]
-transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.36, 0, -3.85)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.35, 0, -5.52)
 
 [node name="ArchiveLiftSystem" parent="Equipment" unique_id=824977874 node_paths=PackedStringArray("trigger_button") instance=ExtResource("54_lift")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, 0, -4.75)
@@ -698,7 +762,7 @@ script = ExtResource("56_claims")
 [node name="Model" parent="Equipment/NoticeBoard" unique_id=823211653 instance=ExtResource("26_notice")]
 
 [node name="BaggageCart" type="Node3D" parent="Equipment" unique_id=65027032]
-transform = Transform3D(0.877583, 0, 0.479426, 0, 1, 0, -0.479426, 0, 0.877583, -3.35, 0, 4.9)
+transform = Transform3D(0.996195, 0, -0.0871557, 0, 1, 0, 0.0871557, 0, 0.996195, -3.38, 0, 5.15)
 
 [node name="Model" parent="Equipment/BaggageCart" unique_id=1207297633 instance=ExtResource("29_cart")]
 
@@ -750,7 +814,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 3.35, 5.885)
 transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, -3.885, 3.6, 5.25)
 
 [node name="ShelvingRack" type="StaticBody3D" parent="SetDressing" unique_id=1457457781]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0, 5.52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 5.52)
 
 [node name="Model" parent="SetDressing/ShelvingRack" unique_id=207473790 instance=ExtResource("41_rack")]
 
@@ -764,23 +828,46 @@ transform = Transform3D(0.895504, 0, -0.08985, 0, 0.9, 0, 0.08985, 0, 0.895504, 
 transform = Transform3D(0.77513, 0, 0.197923, 0, 0.8, 0, -0.197923, 0, 0.77513, 0.65, 0.236, 0)
 
 [node name="RackOpenBox" parent="SetDressing/ShelvingRack" unique_id=1837345130 instance=ExtResource("43_openbox")]
-transform = Transform3D(0.992809, 0, -0.119712, 0, 1, 0, 0.119712, 0, 0.992809, -0.45, 0.816, -0.02)
+transform = Transform3D(0.992809, 0, -0.119712, 0, 1, 0, 0.119712, 0, 0.992809, -0.68, 0.816, -0.02)
 
 [node name="RackBoxD" parent="SetDressing/ShelvingRack" unique_id=122382115 instance=ExtResource("42_box")]
-transform = Transform3D(0.931064, 0, 0.188736, 0, 0.95, 0, -0.188736, 0, 0.931064, 0.5, 0.816, -0.04)
+transform = Transform3D(0.931064, 0, 0.188736, 0, 0.95, 0, -0.188736, 0, 0.931064, 0.68, 0.816, -0.04)
 
 [node name="RackBoxE" parent="SetDressing/ShelvingRack" unique_id=280159309 instance=ExtResource("42_box")]
-transform = Transform3D(0.798467, 0, 0.291463, 0, 0.85, 0, -0.291463, 0, 0.798467, -0.05, 1.396, -0.02)
+transform = Transform3D(0.798467, 0, 0.291463, 0, 0.85, 0, -0.291463, 0, 0.798467, -0.58, 1.396, -0.02)
 
 [node name="RackBoxF" parent="SetDressing/ShelvingRack" unique_id=1895100105 instance=ExtResource("42_box")]
 transform = Transform3D(0.697761, 0, 0.05594, 0, 0.7, 0, -0.05594, 0, 0.697761, -0.6, 1.976, 0)
+
+[node name="ArchiveBindersA" parent="SetDressing/ShelvingRack" unique_id=1553268414 instance=ExtResource("71_binders")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.816, 0)
+
+[node name="ArchiveBindersB" parent="SetDressing/ShelvingRack" unique_id=1829408921 instance=ExtResource("71_binders")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 1.396, 0)
+
+[node name="ArchiveBindersC" parent="SetDressing/ShelvingRack" unique_id=39160828 instance=ExtResource("71_binders")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 1.976, 0)
+
+[node name="ArchivePlantLeft" parent="SetDressing/ShelvingRack" unique_id=1718079818 instance=ExtResource("65_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 2.22, -0.18)
+
+[node name="ArchivePlantRight" parent="SetDressing/ShelvingRack" unique_id=1949807913 instance=ExtResource("65_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 2.22, -0.18)
+
+[node name="SignArchive" parent="SetDressing/ShelvingRack" unique_id=124175465 instance=ExtResource("76_sign_frame")]
+transform = Transform3D(1.1, 0, 0, 0, 0.55, 0, 0, 0, 1, 0, 2.12, -0.32)
+
+[node name="Face" type="MeshInstance3D" parent="SetDressing/ShelvingRack/SignArchive" unique_id=947795242]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -0.023)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sign_archive")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SetDressing/ShelvingRack" unique_id=617019100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
 shape = SubResource("Box_rack")
 
 [node name="PalletStack" type="StaticBody3D" parent="SetDressing" unique_id=1320403028]
-transform = Transform3D(0.992809, 0, 0.119712, 0, 1, 0, -0.119712, 0, 0.992809, 2.35, 0, -5.15)
+transform = Transform3D(0.992809, 0, 0.119712, 0, 1, 0, -0.119712, 0, 0.992809, 2.9, 0, -5.32)
 
 [node name="Model" parent="SetDressing/PalletStack" unique_id=602940760 instance=ExtResource("44_pallet")]
 
@@ -798,7 +885,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("Box_pallet_stack")
 
 [node name="SteelDrum" type="StaticBody3D" parent="SetDressing" unique_id=242715285]
-transform = Transform3D(0.921061, 0, 0.389418, 0, 1, 0, -0.389418, 0, 0.921061, 3.5, 0, -5.55)
+transform = Transform3D(0.921061, 0, 0.389418, 0, 1, 0, -0.389418, 0, 0.921061, 3.55, 0, -5.55)
 
 [node name="Model" parent="SetDressing/SteelDrum" unique_id=258980041 instance=ExtResource("45_drum")]
 
@@ -807,7 +894,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("Cylinder_drum")
 
 [node name="TrashBin" type="StaticBody3D" parent="SetDressing" unique_id=1934474351]
-transform = Transform3D(0.980067, 0, -0.198669, 0, 1, 0, 0.198669, 0, 0.980067, 3.45, 0, 2.68)
+transform = Transform3D(0.980067, 0, -0.198669, 0, 1, 0, 0.198669, 0, 0.980067, 3.52, 0, 3.16)
 
 [node name="Model" parent="SetDressing/TrashBin" unique_id=965461954 instance=ExtResource("47_bin")]
 
@@ -815,35 +902,128 @@ transform = Transform3D(0.980067, 0, -0.198669, 0, 1, 0, 0.198669, 0, 0.980067, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 shape = SubResource("Cylinder_bin")
 
-[node name="WorkbenchBox" parent="SetDressing" unique_id=669336578 instance=ExtResource("42_box")]
-transform = Transform3D(0.939373, 0, 0.342898, 0, 1, 0, -0.342898, 0, 0.939373, 3.55, 0, 0.7)
+[node name="FloorMarkings" type="Node3D" parent="SetDressing" unique_id=1755741466]
 
-[node name="LeftWallPallet" type="StaticBody3D" parent="SetDressing" unique_id=687443870]
-transform = Transform3D(0.169967, 0, 0.98545, 0, 1, 0, -0.98545, 0, 0.169967, -3.4, 0, 0.75)
+[node name="AisleChevronsRear" type="MeshInstance3D" parent="SetDressing/FloorMarkings" unique_id=528860439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -0.25)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("PlaneMesh_chevrons")
 
-[node name="Model" parent="SetDressing/LeftWallPallet" unique_id=1189491904 instance=ExtResource("44_pallet")]
+[node name="AisleChevronsFront" type="MeshInstance3D" parent="SetDressing/FloorMarkings" unique_id=286196102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 1.95)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("PlaneMesh_chevrons")
 
-[node name="PalletBoxL" parent="SetDressing/LeftWallPallet" unique_id=1537911733 instance=ExtResource("42_box")]
-transform = Transform3D(0.968912, 0, 0.247404, 0, 1, 0, -0.247404, 0, 0.968912, 0, 0.134, 0)
+[node name="IntakeZoneMarking" type="MeshInstance3D" parent="SetDressing/FloorMarkings" unique_id=1843462260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0.004, 3.75)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("PlaneMesh_intake_zone")
 
-[node name="PalletOpenBoxL" parent="SetDressing/LeftWallPallet" unique_id=1214364446 instance=ExtResource("43_openbox")]
-transform = Transform3D(0.992809, 0, -0.119712, 0, 1, 0, 0.119712, 0, 0.992809, 0, 0.474, 0)
+[node name="WorkbenchZoneMarking" type="MeshInstance3D" parent="SetDressing/FloorMarkings" unique_id=1615501913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.004, 0.12)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("PlaneMesh_workbench_zone")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SetDressing/LeftWallPallet" unique_id=193938484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("Box_pallet_stack")
+[node name="IncomingShelf" type="StaticBody3D" parent="SetDressing" unique_id=958364789]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, -3.56, 0, 3.55)
+collision_mask = 0
 
-[node name="ConeFront" parent="SetDressing" unique_id=1903218479 instance=ExtResource("46_cone")]
-transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, 0.35, 0, 2.5)
+[node name="Model" parent="SetDressing/IncomingShelf" unique_id=147617773 instance=ExtResource("70_incoming_shelf")]
 
-[node name="ConeBelt" parent="SetDressing" unique_id=730295476 instance=ExtResource("46_cone")]
-transform = Transform3D(0.921061, 0, -0.389418, 0, 1, 0, 0.389418, 0, 0.921061, -0.02, 0, -0.45)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SetDressing/IncomingShelf" unique_id=464876565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0)
+shape = SubResource("Box_incoming_shelf")
 
-[node name="SackA" parent="SetDressing" unique_id=1220015213 instance=ExtResource("48_sack")]
-transform = Transform3D(0.921061, 0, 0.389418, 0, 1, 0, -0.389418, 0, 0.921061, 1.35, 0, -5.5)
+[node name="IncomingShelfLamp" parent="SetDressing" unique_id=1597518577 instance=ExtResource("66_desk_lamp")]
+transform = Transform3D(0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, 0.258819, -3.46, 0.74, 4.12)
 
-[node name="SackB" parent="SetDressing" unique_id=1756191649 instance=ExtResource("48_sack")]
-transform = Transform3D(0.968912, 0, -0.247404, 0, 1, 0, 0.247404, 0, 0.968912, 1.25, 0, -5.05)
+[node name="IncomingShelfPlant" parent="SetDressing" unique_id=151227922 instance=ExtResource("65_plant")]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, -3.52, 1.95, 4.25)
+
+[node name="SignIncomingBaggage" parent="SetDressing" unique_id=1047091600 instance=ExtResource("76_sign_frame")]
+transform = Transform3D(0, 0, -1, 0, 1.25, 0, 1.5, 0, 0, -3.84, 2.55, 3.55)
+
+[node name="Face" type="MeshInstance3D" parent="SetDressing/SignIncomingBaggage" unique_id=613536330]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -0.023)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sign_incoming")
+
+[node name="WireCageCart" type="StaticBody3D" parent="SetDressing" unique_id=1057433010]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.52, 0, -4.95)
+collision_mask = 0
+
+[node name="Model" parent="SetDressing/WireCageCart" unique_id=188435576 instance=ExtResource("69_cage_cart")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SetDressing/WireCageCart" unique_id=769294875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
+shape = SubResource("Box_wire_cage")
+
+[node name="YellowLuggageCart" type="StaticBody3D" parent="SetDressing" unique_id=1203329456]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.55, 0, 5.42)
+collision_mask = 0
+
+[node name="Model" parent="SetDressing/YellowLuggageCart" unique_id=1922829318 instance=ExtResource("75_yellow_cart")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SetDressing/YellowLuggageCart" unique_id=1285821414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+shape = SubResource("Box_yellow_cart")
+
+[node name="PalletJack" type="StaticBody3D" parent="SetDressing" unique_id=391342440]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 2.25, 0, -5.25)
+collision_mask = 0
+
+[node name="Model" parent="SetDressing/PalletJack" unique_id=1122466599 instance=ExtResource("68_pallet_jack")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SetDressing/PalletJack" unique_id=2096550298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0.14)
+shape = SubResource("Box_pallet_jack")
+
+[node name="DisplayShelfPlant" parent="SetDressing" unique_id=1577125277 instance=ExtResource("65_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.78, 1.97, -5.52)
+
+[node name="DisplayShelfBinders" parent="SetDressing" unique_id=155616828 instance=ExtResource("71_binders")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.06, 1.97, -5.52)
+
+[node name="UnderBenchBins" parent="SetDressing" unique_id=1225208973 instance=ExtResource("72_under_bins")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 2.74, 0, 0.22)
+
+[node name="WorkbenchDeskLamp" parent="SetDressing" unique_id=1430164866 instance=ExtResource("66_desk_lamp")]
+transform = Transform3D(-0.573576, 0, 0.819152, 0, 1, 0, -0.819152, 0, -0.573576, 2.9, 0.908, 0.78)
+
+[node name="WorkbenchClutter" parent="SetDressing" unique_id=2125361264 instance=ExtResource("73_bench_clutter")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 2.46, 0.908, 0.78)
+
+[node name="WorkshopStool" type="StaticBody3D" parent="SetDressing" unique_id=1646077313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, 0, 1.08)
+collision_mask = 0
+
+[node name="Model" parent="SetDressing/WorkshopStool" unique_id=1167176930 instance=ExtResource("67_stool")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SetDressing/WorkshopStool" unique_id=574870176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+shape = SubResource("Cylinder_stool")
+
+[node name="TerminalMug" parent="SetDressing" unique_id=872145386 instance=ExtResource("74_mug")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 3.2, 0.77, 1.96)
+
+[node name="SignClaims" type="MeshInstance3D" parent="SetDressing" unique_id=1577002610]
+transform = Transform3D(-7.54979e-08, 0, -1, 0, 1, 0, 1, 0, -7.54979e-08, 3.83, 2.02, 1.44)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sign_claims")
+
+[node name="TrashWallBracket" type="MeshInstance3D" parent="SetDressing" unique_id=2095109086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.71, 1.86, 2.72)
+mesh = SubResource("BoxMesh_wall_bracket")
+
+[node name="TrashWallPlant" parent="SetDressing" unique_id=1200323813 instance=ExtResource("65_plant")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.68, 1.88, 2.72)
+
+[node name="DeskPendantLamp" parent="SetDressing" unique_id=832531530 instance=ExtResource("40_pendant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 4.28, 1.55)
 
 [node name="Lighting" type="Node3D" parent="." unique_id=1444874443]
 
@@ -883,10 +1063,10 @@ spot_angle_attenuation = 0.55
 
 [node name="Sun" type="DirectionalLight3D" parent="Lighting" unique_id=1028045526]
 transform = Transform3D(0.27712092, -0.45219386, 0.84777635, 0, 0.88233286, 0.4706259, -0.96083504, -0.13042028, 0.24451289, 0, 0, 0)
-light_color = Color(1, 0.86, 0.7, 1)
-light_energy = 2.6
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 2.85
 light_indirect_energy = 1.2
-light_volumetric_fog_energy = 2.0
+light_volumetric_fog_energy = 3.1
 light_angular_distance = 0.02
 shadow_enabled = true
 shadow_bias = 0.06
@@ -896,12 +1076,53 @@ directional_shadow_max_distance = 140.0
 
 [node name="WorkbenchTaskLight" type="SpotLight3D" parent="Lighting" unique_id=1482327683]
 transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, 3.35, 2.75, 0)
-light_color = Color(1, 0.95, 0.85, 1)
-light_energy = 2.4
+light_color = Color(1, 0.87, 0.64, 1)
+light_energy = 2.8
+light_volumetric_fog_energy = 0.15
 light_size = 0.24
-spot_range = 3.2
-spot_angle = 50.0
+spot_range = 4.0
+spot_angle = 58.0
 spot_angle_attenuation = 0.65
+
+[node name="DeskPendantLight" type="SpotLight3D" parent="Lighting" unique_id=1914894062]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, 3.25, 2.75, 1.55)
+light_color = Color(1, 0.84, 0.58, 1)
+light_energy = 2.2
+light_volumetric_fog_energy = 0.15
+light_size = 0.24
+light_bake_mode = 0
+spot_range = 3.8
+spot_angle = 62.0
+spot_angle_attenuation = 0.65
+
+[node name="WorkbenchDeskLampLight" type="SpotLight3D" parent="Lighting" unique_id=934832360]
+transform = Transform3D(0.866025, 0.353553, -0.353553, 0, 0.707107, 0.707107, 0.5, -0.612372, 0.612372, 2.74, 1.32, 0.62)
+light_color = Color(1, 0.78, 0.44, 1)
+light_energy = 1.6
+light_volumetric_fog_energy = 0.15
+light_size = 0.1
+light_bake_mode = 0
+spot_range = 2.1
+spot_angle = 56.0
+spot_angle_attenuation = 0.7
+
+[node name="IncomingShelfLampLight" type="OmniLight3D" parent="Lighting" unique_id=1463476623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.36, 1.12, 4.12)
+light_color = Color(1, 0.78, 0.44, 1)
+light_energy = 1.5
+light_volumetric_fog_energy = 0.15
+light_bake_mode = 0
+omni_range = 2.6
+omni_attenuation = 1.4
+
+[node name="RearWallWarmFill" type="OmniLight3D" parent="Lighting" unique_id=576830587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 3.35, -4.65)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 1.1
+light_volumetric_fog_energy = 0.15
+light_bake_mode = 0
+omni_range = 5.4
+omni_attenuation = 1.3
 
 [node name="SunbeamDust" type="Node3D" parent="Lighting" unique_id=1852130240]
 

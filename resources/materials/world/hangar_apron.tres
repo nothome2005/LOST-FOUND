@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dxv4qod1ywodq"]
 
-[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://kr4atuaiaun4" path="res://resources/materials/world/yard_concrete.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" uid="uid://dj25bopdwgswf" path="res://assets/textures/world/hangar_apron_albedo.png" id="2_albedo"]
 [ext_resource type="Texture2D" uid="uid://cvwauxhdeaudy" path="res://assets/textures/world/hangar_apron_orm.png" id="3_orm"]
 [ext_resource type="Texture2D" uid="uid://b24lr08vny50m" path="res://assets/textures/world/hangar_apron_normal.png" id="4_normal"]
@@ -12,14 +12,4 @@ shader = ExtResource("1_shader")
 shader_parameter/albedo_texture = ExtResource("2_albedo")
 shader_parameter/orm_texture = ExtResource("3_orm")
 shader_parameter/normal_texture = ExtResource("4_normal")
-shader_parameter/tint = Color(0.92, 0.97, 1.02, 1)
-shader_parameter/tile_scale = Vector2(0.2, 0.2)
-shader_parameter/macro_scale = Vector2(0.03, 0.03)
-shader_parameter/macro_strength = 0.22
-shader_parameter/macro_roughness = 0.07
-shader_parameter/normal_strength = 0.9
-shader_parameter/roughness_scale = 1.0
-shader_parameter/metallic_scale = 1.0
-shader_parameter/ao_strength = 0.9
-shader_parameter/triplanar_sharpness = 6.0
-shader_parameter/object_space = false
+shader_parameter/joint_spacing = Vector2(4.5, 4)

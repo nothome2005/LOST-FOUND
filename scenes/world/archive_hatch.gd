@@ -17,6 +17,8 @@ signal closed
 
 # 3. @onready node references
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
+@onready var _door_left_collision: AnimatableBody3D = %DoorLeftCollision
+@onready var _door_right_collision: AnimatableBody3D = %DoorRightCollision
 
 # 4. State variables
 var is_open: bool = false
@@ -30,6 +32,18 @@ func _ready() -> void:
 ## Returns current hatch state.
 func is_hatch_open() -> bool:
 	return is_open
+
+
+## Hides the floor hatch and disables its door leaves when AutomaticReceiver replaces the manual lift.
+func set_automatic_override(hidden: bool) -> void:
+	visible = not hidden
+	for body: AnimatableBody3D in [_door_left_collision, _door_right_collision]:
+		if body == null:
+			continue
+		body.collision_layer = 0 if hidden else 1
+		for child: Node in body.get_children():
+			if child is CollisionShape3D:
+				(child as CollisionShape3D).disabled = hidden
 
 
 ## Smoothly opens hatch doors.

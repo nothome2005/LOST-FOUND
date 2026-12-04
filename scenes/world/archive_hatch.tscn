@@ -187,6 +187,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.85, -0.245)
 shape = SubResource("BoxShape3D_pit_floor")
 
 [node name="DoorLeftCollision" type="AnimatableBody3D" parent="." unique_id=1823722425]
+unique_name_in_owner = true
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeftCollision" unique_id=1229907241]
@@ -194,6 +195,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.635, -0.04, -0.245)
 shape = SubResource("BoxShape3D_door_leaf_l")
 
 [node name="DoorRightCollision" type="AnimatableBody3D" parent="." unique_id=892930254]
+unique_name_in_owner = true
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorRightCollision" unique_id=2099632084]

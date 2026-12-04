@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ccot48eu2htlm" path="res://assets/3d/automation/archive_chute_press_bridge/archive_chute_press_bridge.glb" id="4"]
 
 [sub_resource type="BoxShape3D" id="BodyShape"]
-size = Vector3(0.95, 0.86, 0.95)
+size = Vector3(0.95, 0.86, 0.86)
 
 [sub_resource type="BoxShape3D" id="IntakeShape"]
 size = Vector3(0.86, 0.56, 0.84)
@@ -36,7 +36,7 @@ max_distance = 14.0
 bus = &"SFX"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=2169466]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
 shape = SubResource("BodyShape")
 
 [node name="Intake" type="Area3D" parent="." unique_id=1099852831]
@@ -50,6 +50,6 @@ shape = SubResource("IntakeShape")
 
 [node name="Rollers" type="Marker3D" parent="." unique_id=765476462]
 unique_name_in_owner = true
-transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -0.2, 0.77, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.77, -0.18)
 
 [connection signal="body_entered" from="Intake" to="." method="_on_intake_body_entered"]
