@@ -5,6 +5,10 @@ extends ColorRect
 
 signal closed
 
+const ENTRY_CARD_SCENE: PackedScene = preload("res://scenes/ui/dossier_entry_card.tscn")
+const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd")
+const FindItemData = preload("res://scripts/resources/find_item_data.gd")
+
 const TREE_EDGES: Array[Dictionary] = [
 	{"from": &"turtle", "to": &"turtle_capacity_2", "idx": 0},
 	{"from": &"turtle_capacity_2", "to": &"turtle_capacity_3", "idx": 0},
@@ -12,11 +16,12 @@ const TREE_EDGES: Array[Dictionary] = [
 	{"from": &"turtle_speed_2", "to": &"turtle_speed_3", "idx": 0},
 	{"from": &"turtle", "to": &"vacuum", "idx": 0},
 	{"from": &"conveyor", "to": &"scanner", "idx": 0},
-	{"from": &"conveyor", "to": &"flipper", "idx": 0},
+	{"from": &"scanner", "to": &"flipper", "idx": 0},
 	{"from": &"conveyor", "to": &"fast_motor", "idx": 0},
 	{"from": &"conveyor", "to": &"vacuum", "idx": 1},
 	{"from": &"opener", "to": &"laser_cutter", "idx": 0},
-	{"from": &"opener", "to": &"hydraulic_cutters", "idx": 0}
+	{"from": &"opener", "to": &"hydraulic_cutters", "idx": 0},
+	{"from": &"opener", "to": &"confiscator", "idx": 0}
 ]
 
 const CATALOG_EDGES: Array[Dictionary] = [
@@ -28,10 +33,21 @@ const CATALOG_EDGES: Array[Dictionary] = [
 @onready var _receipt_stack: Control = %ReceiptStack
 @onready var _tab_tree_btn: Button = %TabTreeButton
 @onready var _tab_catalog_btn: Button = %TabCatalogButton
+@onready var _tab_bestiary_btn: Button = %TabBestiaryButton
+@onready var _tab_achievements_btn: Button = %TabAchievementsButton
 @onready var _close_btn: Button = %CloseButton
 @onready var _board_heading: Label = %BoardHeading
+@onready var _legend_wrap: Control = %LegendWrap
 @onready var _panel_tree: Control = %PanelTree
 @onready var _panel_catalog: Control = %PanelCatalog
+@onready var _panel_bestiary: ScrollContainer = %PanelBestiary
+@onready var _panel_achievements: ScrollContainer = %PanelAchievements
+@onready var _bestiary_std_header: Label = %BestiaryStandardHeader
+@onready var _bestiary_std_grid: GridContainer = %BestiaryStandardGrid
+@onready var _bestiary_sec_header: Label = %BestiarySecretHeader
+@onready var _bestiary_sec_grid: GridContainer = %BestiarySecretGrid
+@onready var _achievements_summary: Label = %AchievementsSummary
+@onready var _achievements_grid: GridContainer = %AchievementsGrid
 @onready var _tree_connectors: TechTreeConnectors = %TreeConnectors
 @onready var _catalog_connectors: TechTreeConnectors = %CatalogConnectors
 @onready var _balance_stamp_label: Label = %BalanceStampLabel
@@ -39,12 +55,18 @@ const CATALOG_EDGES: Array[Dictionary] = [
 @onready var _insp_category: Label = %InspCategory
 @onready var _insp_title: Label = %InspTitle
 @onready var _insp_desc: Label = %InspDesc
+@onready var _order_head: Label = %OrderHead
+@onready var _spec_key_0: Label = %SpecKey0
+@onready var _spec_key_1: Label = %SpecKey1
+@onready var _spec_key_2: Label = %SpecKey2
 @onready var _insp_id: Label = %InspId
 @onready var _insp_price: Label = %InspPrice
 @onready var _insp_status: Label = %InspStatus
+@onready var _reqs_head: Label = %ReqsHead
 @onready var _req_label_0: Label = %ReqLabel0
 @onready var _req_label_1: Label = %ReqLabel1
 @onready var _insp_icon: TextureRect = %InspIcon
+@onready var _stamp_btn_wrap: Control = %StampBtnWrap
 @onready var _buy_btn: Button = %BuyButton
 @onready var _toast_log: Label = %ToastLog
 @onready var _economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
@@ -54,7 +76,11 @@ const CATALOG_EDGES: Array[Dictionary] = [
 @export var tab_unselected_style: StyleBox
 
 var _nodes_by_id: Dictionary[StringName, TechTreeNode] = {}
+var _bestiary_cards: Dictionary[StringName, DossierEntryCard] = {}
+var _achievement_cards: Dictionary[StringName, DossierEntryCard] = {}
 var _selected_id: StringName = &"turtle"
+var _selected_bestiary_id: StringName = &"alarm_clock"
+var _selected_achievement_id: StringName = &"first_bag"
 var _folder_tween: Tween
 var _tab_tween: Tween
 var _insp_tween: Tween
@@ -75,18 +101,26 @@ func _ready() -> void:
 
 	_tab_tree_btn.pressed.connect(func() -> void: _switch_tab(&"tree", true))
 	_tab_catalog_btn.pressed.connect(func() -> void: _switch_tab(&"catalog", true))
+	_tab_bestiary_btn.pressed.connect(func() -> void: _switch_tab(&"bestiary", true))
+	_tab_achievements_btn.pressed.connect(func() -> void: _switch_tab(&"achievements", true))
 	_close_btn.pressed.connect(close)
 	_buy_btn.pressed.connect(func() -> void: _attempt_purchase(_selected_id))
 
 	_attach_button_feedback(_close_btn)
 	_attach_button_feedback(_tab_tree_btn)
 	_attach_button_feedback(_tab_catalog_btn)
+	_attach_button_feedback(_tab_bestiary_btn)
+	_attach_button_feedback(_tab_achievements_btn)
 	_attach_button_feedback(_buy_btn)
+
+	_build_bestiary_and_achievement_cards()
 
 	if _economy != null:
 		_economy.balance_changed.connect(_on_economy_updated)
 		_economy.equipment_availability_changed.connect(_on_economy_updated)
 		_economy.equipment_purchased.connect(_on_equipment_purchased)
+		_economy.bestiary_updated.connect(_on_economy_updated)
+		_economy.achievement_unlocked.connect(_on_economy_updated)
 
 	_switch_tab(&"tree", false)
 	_refresh_all()
@@ -170,19 +204,44 @@ func _switch_tab(tab_key: StringName, animate: bool) -> void:
 		return
 	_active_tab = tab_key
 	var is_tree: bool = (tab_key == &"tree")
+	var is_catalog: bool = (tab_key == &"catalog")
+	var is_bestiary: bool = (tab_key == &"bestiary")
+	var is_achievements: bool = (tab_key == &"achievements")
+
 	_panel_tree.visible = is_tree
-	_panel_catalog.visible = not is_tree
-	_board_heading.text = "[01] AUTOMATION TREE (15)" if is_tree else "[02] TOOLS & AMENITIES (8)"
+	_panel_catalog.visible = is_catalog
+	_panel_bestiary.visible = is_bestiary
+	_panel_achievements.visible = is_achievements
+	_legend_wrap.visible = is_tree or is_catalog
+
+	match tab_key:
+		&"tree":
+			_board_heading.text = "[01] AUTOMATION TREE (15)"
+		&"catalog":
+			_board_heading.text = "[02] TOOLS & AMENITIES (8)"
+		&"bestiary":
+			_board_heading.text = "[03] ITEM BESTIARY (29)"
+		&"achievements":
+			_board_heading.text = "[04] ACHIEVEMENTS (12)"
+
 	_apply_tab_style(_tab_tree_btn, is_tree)
-	_apply_tab_style(_tab_catalog_btn, not is_tree)
+	_apply_tab_style(_tab_catalog_btn, is_catalog)
+	_apply_tab_style(_tab_bestiary_btn, is_bestiary)
+	_apply_tab_style(_tab_achievements_btn, is_achievements)
 	_queue_redraw_connectors()
+	_refresh_selection_and_inspector()
 
 	if animate:
 		if _tab_tween != null and _tab_tween.is_valid():
 			_tab_tween.kill()
-		var target_panel: Control = _panel_tree if is_tree else _panel_catalog
-		var slide_from: float = -18.0 if is_tree else 18.0
-		target_panel.position.x = slide_from
+		var target_panel: Control = _panel_tree
+		if is_catalog:
+			target_panel = _panel_catalog
+		elif is_bestiary:
+			target_panel = _panel_bestiary
+		elif is_achievements:
+			target_panel = _panel_achievements
+		target_panel.position.x = 16.0
 		target_panel.modulate.a = 0.0
 		_tab_tween = create_tween().set_parallel(true)
 		_tab_tween.tween_property(target_panel, "position:x", 0.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -287,11 +346,28 @@ func _refresh_all() -> void:
 		_balance_sub_label.text = "%d CR" % _economy.balance
 	for card: TechTreeNode in _nodes_by_id.values():
 		card.refresh_state()
+	_refresh_bestiary_cards()
+	_refresh_achievement_cards()
 	_refresh_selection_and_inspector()
 	_queue_redraw_connectors()
 
 
 func _refresh_selection_and_inspector() -> void:
+	if _active_tab == &"bestiary":
+		_refresh_bestiary_inspector()
+		return
+	if _active_tab == &"achievements":
+		_refresh_achievement_inspector()
+		return
+
+	_order_head.text = "REQUISITION SPECS"
+	_spec_key_0.text = "Module ID:"
+	_spec_key_1.text = "Cost:"
+	_spec_key_2.text = "Status:"
+	_reqs_head.text = "PREREQUISITES"
+	_stamp_btn_wrap.visible = true
+	_insp_icon.visible = true
+
 	for id: StringName in _nodes_by_id.keys():
 		_nodes_by_id[id].set_selected(id == _selected_id)
 
@@ -313,7 +389,7 @@ func _refresh_selection_and_inspector() -> void:
 	if reqs.is_empty():
 		_req_label_0.visible = true
 		_req_label_0.text = "Base module (no prerequisites)"
-		_req_label_0.add_theme_color_override(&"font_color", Color(0.28, 0.24, 0.19, 1.0))
+		_req_label_0.add_theme_color_override(&"font_color", Color(0.12, 0.095, 0.07, 1.0))
 		_req_label_1.visible = false
 	else:
 		var req_labels: Array[Label] = [_req_label_0, _req_label_1]
@@ -381,3 +457,172 @@ func _redraw_connectors_deferred() -> void:
 		_tree_connectors.queue_redraw()
 	if _catalog_connectors != null:
 		_catalog_connectors.queue_redraw()
+
+
+func _build_bestiary_and_achievement_cards() -> void:
+	for item_id: StringName in FindItemRegistry.ALL_ITEM_IDS:
+		var card: DossierEntryCard = ENTRY_CARD_SCENE.instantiate() as DossierEntryCard
+		_bestiary_std_grid.add_child(card)
+		card.entry_selected.connect(_on_bestiary_selected)
+		_bestiary_cards[item_id] = card
+
+	for item_id: StringName in FindItemRegistry.SECRET_ITEM_IDS:
+		var card: DossierEntryCard = ENTRY_CARD_SCENE.instantiate() as DossierEntryCard
+		_bestiary_sec_grid.add_child(card)
+		card.entry_selected.connect(_on_bestiary_selected)
+		_bestiary_cards[item_id] = card
+
+	for def: Dictionary in DirectiveEconomy.ACHIEVEMENT_DEFS:
+		var aid: StringName = def["id"]
+		var card: DossierEntryCard = ENTRY_CARD_SCENE.instantiate() as DossierEntryCard
+		_achievements_grid.add_child(card)
+		card.entry_selected.connect(_on_achievement_selected)
+		_achievement_cards[aid] = card
+
+
+func _on_bestiary_selected(item_id: StringName) -> void:
+	_selected_bestiary_id = item_id
+	_refresh_bestiary_inspector()
+
+
+func _on_achievement_selected(aid: StringName) -> void:
+	_selected_achievement_id = aid
+	_refresh_achievement_inspector()
+
+
+func _refresh_bestiary_cards() -> void:
+	var std_found: int = 0
+	for item_id: StringName in FindItemRegistry.ALL_ITEM_IDS:
+		var discovered: bool = _economy != null and _economy.is_item_discovered(item_id)
+		if discovered:
+			std_found += 1
+		var data: FindItemData = FindItemRegistry.get_item_data(item_id)
+		var card: DossierEntryCard = _bestiary_cards.get(item_id) as DossierEntryCard
+		if card != null:
+			card.configure(
+				item_id,
+				data.display_name if discovered else "???",
+				"%d CR" % data.base_value if discovered else "---",
+				data.category if discovered else "Uncataloged Effect",
+				"[ CATALOGED ]" if discovered else "[ UNDISCOVERED ]",
+				discovered
+			)
+	_bestiary_std_header.text = "STANDARD PASSENGER EFFECTS (%d / %d)" % [std_found, FindItemRegistry.ALL_ITEM_IDS.size()]
+
+	var sec_found: int = 0
+	for item_id: StringName in FindItemRegistry.SECRET_ITEM_IDS:
+		var discovered: bool = _economy != null and _economy.is_item_discovered(item_id)
+		if discovered:
+			sec_found += 1
+		var data: FindItemData = FindItemRegistry.get_item_data(item_id)
+		var card: DossierEntryCard = _bestiary_cards.get(item_id) as DossierEntryCard
+		if card != null:
+			card.configure(
+				item_id,
+				data.display_name if discovered else "CLASSIFIED",
+				"%d CR" % data.base_value if discovered else "???",
+				"Classified Anomaly" if not discovered else data.category,
+				"[ CATALOGED ]" if discovered else "[ CLASSIFIED ]",
+				discovered
+			)
+	_bestiary_sec_header.text = "CLASSIFIED ANOMALIES (%d / %d)" % [sec_found, FindItemRegistry.SECRET_ITEM_IDS.size()]
+
+
+func _refresh_achievement_cards() -> void:
+	var entries: Array[Dictionary] = _economy.get_achievement_entries() if _economy != null else []
+	var unlocked_count: int = 0
+	for entry: Dictionary in entries:
+		var aid: StringName = entry["id"]
+		var unlocked: bool = bool(entry["unlocked"])
+		if unlocked:
+			unlocked_count += 1
+		var card: DossierEntryCard = _achievement_cards.get(aid) as DossierEntryCard
+		if card != null:
+			card.configure(
+				aid,
+				String(entry["title"]),
+				"%d/%d" % [int(entry["progress"]), int(entry["target"])],
+				String(entry["cond"]),
+				"[ UNLOCKED ]" if unlocked else "[ IN PROGRESS ]",
+				unlocked
+			)
+	_achievements_summary.text = "SERVICE COMMENDATIONS: %d / %d UNLOCKED" % [unlocked_count, entries.size()]
+
+
+func _refresh_bestiary_inspector() -> void:
+	for item_id: StringName in _bestiary_cards.keys():
+		_bestiary_cards[item_id].set_selected(item_id == _selected_bestiary_id)
+
+	var data: FindItemData = FindItemRegistry.get_item_data(_selected_bestiary_id)
+	var discovered: bool = _economy != null and _economy.is_item_discovered(_selected_bestiary_id)
+	var is_secret: bool = FindItemRegistry.SECRET_ITEM_IDS.has(_selected_bestiary_id)
+
+	_order_head.text = "ARCHIVE RECORD"
+	_spec_key_0.text = "Item ID:"
+	_spec_key_1.text = "Base Value:"
+	_spec_key_2.text = "Rarity:"
+	_reqs_head.text = "HANDLING NOTES"
+	_stamp_btn_wrap.visible = false
+	_insp_icon.visible = false
+
+	_insp_category.text = "CLASSIFIED ANOMALY" if is_secret else data.category.to_upper()
+	_insp_title.text = data.display_name if discovered else ("Classified Item" if is_secret else "Undiscovered Item")
+	_insp_desc.text = data.description if (discovered and data.description != "") else "Inspect luggage in the hangar to discover and catalog this item."
+	_insp_id.text = String(data.id) if discovered else "???"
+	_insp_price.text = "%d CR" % data.base_value if discovered else "---"
+	_insp_status.text = _rarity_label(data.rarity) if discovered else "UNKNOWN"
+
+	_req_label_0.visible = true
+	_req_label_0.text = "Material: %s" % data.material_type.capitalize() if discovered else "Status: Not yet cataloged"
+	_req_label_0.add_theme_color_override(&"font_color", Color(0.12, 0.095, 0.07, 1.0))
+	_req_label_1.visible = discovered and data.protected_shipment
+	if _req_label_1.visible:
+		_req_label_1.text = "[!] Protected shipment (operator review)"
+		_req_label_1.add_theme_color_override(&"font_color", Color(0.65, 0.18, 0.15, 1.0))
+
+
+func _refresh_achievement_inspector() -> void:
+	for aid: StringName in _achievement_cards.keys():
+		_achievement_cards[aid].set_selected(aid == _selected_achievement_id)
+
+	var entries: Array[Dictionary] = _economy.get_achievement_entries() if _economy != null else []
+	var selected: Dictionary = {}
+	for entry: Dictionary in entries:
+		if entry["id"] == _selected_achievement_id:
+			selected = entry
+			break
+	if selected.is_empty() and not entries.is_empty():
+		selected = entries[0]
+
+	_order_head.text = "COMMENDATION RECORD"
+	_spec_key_0.text = "Award ID:"
+	_spec_key_1.text = "Progress:"
+	_spec_key_2.text = "Status:"
+	_reqs_head.text = "REQUIREMENT"
+	_stamp_btn_wrap.visible = false
+	_insp_icon.visible = false
+
+	var unlocked: bool = bool(selected.get("unlocked", false))
+	_insp_category.text = "SERVICE COMMENDATION"
+	_insp_title.text = String(selected.get("title", "Achievement"))
+	_insp_desc.text = String(selected.get("desc", ""))
+	_insp_id.text = String(selected.get("id", ""))
+	_insp_price.text = "%d / %d" % [int(selected.get("progress", 0)), int(selected.get("target", 1))]
+	_insp_status.text = "UNLOCKED" if unlocked else "LOCKED"
+
+	_req_label_0.visible = true
+	_req_label_0.text = "%s  %s" % ["[✓]" if unlocked else "[ ]", String(selected.get("cond", ""))]
+	_req_label_0.add_theme_color_override(&"font_color", Color(0.11, 0.41, 0.22, 1.0) if unlocked else Color(0.12, 0.095, 0.07, 1.0))
+	_req_label_1.visible = false
+
+
+func _rarity_label(rarity: int) -> String:
+	match rarity:
+		1:
+			return "TYPICAL"
+		2:
+			return "UNCOMMON"
+		3:
+			return "RARE"
+		_:
+			return "ITEM"

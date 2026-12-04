@@ -311,22 +311,28 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="ContextPanel" type="PanelContainer" parent="Layout/Rows/BodyArea" unique_id=1511144487]
+[node name="ContextDock" type="VBoxContainer" parent="Layout/Rows/BodyArea" unique_id=2002400101]
 unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="ContextPanel" type="PanelContainer" parent="Layout/Rows/BodyArea/ContextDock" unique_id=1511144487]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("DossierPanelStyle")
 
-[node name="Context" type="VBoxContainer" parent="Layout/Rows/BodyArea/ContextPanel" unique_id=1673873686]
+[node name="Context" type="VBoxContainer" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel" unique_id=1673873686]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="ItemBadge" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context" unique_id=1336546145]
+[node name="ItemBadge" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/Context" unique_id=1336546145]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -334,14 +340,14 @@ theme_override_colors/font_color = Color(0.88, 0.75, 0.48, 1)
 theme_override_font_sizes/font_size = 11
 text = "[ CATEGORY ]"
 
-[node name="ItemName" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context" unique_id=1966917191]
+[node name="ItemName" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/Context" unique_id=1966917191]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.95, 0.93, 1)
 theme_override_font_sizes/font_size = 16
 text = "Luggage"
 
-[node name="ItemDescription" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context" unique_id=937523700]
+[node name="ItemDescription" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/Context" unique_id=937523700]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(248, 0)
@@ -351,12 +357,19 @@ theme_override_font_sizes/font_size = 12
 text = "Description"
 autowrap_mode = 3
 
-[node name="Action" type="Label" parent="Layout/Rows/BodyArea/ContextPanel/Context" unique_id=1311356455]
+[node name="Action" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/Context" unique_id=1311356455]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
 theme_override_font_sizes/font_size = 13
 text = "E  ·  Take"
+
+[node name="ContextClearance" type="Control" parent="Layout/Rows/BodyArea/ContextDock" unique_id=2002400102]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_filter = 2
 
 [node name="Footer" type="HBoxContainer" parent="Layout/Rows" unique_id=127903476]
 layout_mode = 2

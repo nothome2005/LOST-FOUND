@@ -1,6 +1,6 @@
 [gd_resource type="SystemFont" format=3 uid="uid://dxxt610tu27sf"]
 
 [resource]
-font_names = PackedStringArray("Courier New", "Consolas", "monospace")
+font_names = PackedStringArray("Consolas", "Courier New", "monospace")
 font_weight = 700
 subpixel_positioning = 0

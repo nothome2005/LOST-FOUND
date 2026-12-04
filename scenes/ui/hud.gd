@@ -15,6 +15,8 @@ signal tool_slot_pressed(tool_id: StringName)
 @export var tool_slot_uv_on_style: StyleBox
 
 @onready var context_panel: PanelContainer = %ContextPanel
+@onready var _context_dock: VBoxContainer = %ContextDock
+@onready var _context_clearance: Control = %ContextClearance
 @onready var item_badge_label: Label = %ItemBadge
 @onready var item_name_label: Label = %ItemName
 @onready var item_description_label: Label = %ItemDescription
@@ -93,6 +95,7 @@ func _ready() -> void:
 		d_mgr2.equipment_purchased.connect(func(_id: StringName) -> void: _refresh_tech_tree_badge())
 	_refresh_tool_hotbar()
 	_refresh_tech_tree_badge()
+	_refresh_context_dock()
 
 func _on_directives_balance_changed(new_balance: int) -> void:
 	if hud_balance_label != null:
@@ -180,10 +183,10 @@ func show_focus_target(target: Node3D) -> void:
 	_focus_target = target
 	_focus_height = _visual_height(target)
 
-## Keeps the floating prompt on the aimed item and hides the bottom panel duplicate.
+## Shows the lower prompt when a held tool needs a clear view of the target.
 func _process(_delta: float) -> void:
 	var camera: Camera3D = get_viewport().get_camera_3d()
-	var tagged: bool = _context_active and is_instance_valid(_focus_target) and camera != null
+	var tagged: bool = not _has_tool_in_hand() and _context_active and is_instance_valid(_focus_target) and camera != null
 	if tagged:
 		var anchor: Vector3 = _focus_target.global_position + Vector3.UP * _focus_height * 0.45
 		tagged = not camera.is_position_behind(anchor)
@@ -414,6 +417,19 @@ func show_tools_state(equipped_id: StringName, uv_active: bool, carrying: bool) 
 	_uv_active = uv_active
 	_carrying_item = carrying
 	_refresh_tool_hotbar()
+	_refresh_context_dock()
+
+
+func _has_tool_in_hand() -> bool:
+	return _equipped_tool != &"" and not _carrying_item
+
+
+func _refresh_context_dock() -> void:
+	if _context_dock == null:
+		return
+	var tool_in_hand: bool = _has_tool_in_hand()
+	_context_dock.size_flags_vertical = Control.SIZE_SHRINK_END if tool_in_hand else Control.SIZE_SHRINK_CENTER
+	_context_clearance.visible = tool_in_hand
 
 
 func _on_equipment_purchased_for_hotbar(_id: StringName) -> void:
