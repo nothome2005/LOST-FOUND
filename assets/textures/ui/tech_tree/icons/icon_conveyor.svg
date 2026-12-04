@@ -1,15 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="40" cy="44" rx="29" ry="3" fill="#2d2012" fill-opacity="0.14" stroke="none"/>
-      <path d="M16 31 V40 M38 38 V44 M64 27 V37" stroke-width="1.25"/>
-      <path d="M10 26 L44 13 L70 21 L36 34 Z" fill="#ebdcc0" stroke-width="1.2"/>
-      <path d="M10 26 V30 L36 38 L70 25 V21" fill="#a88e66" fill-opacity="0.48" stroke-width="1.2"/>
-      <path d="M15 26 L44 15 L65 21.5 L36 32.5 Z" fill="#3c3024" fill-opacity="0.22" stroke-width="0.95"/>
-      <circle cx="15" cy="30" r="1.4" fill="#1c1611" stroke="none"/>
-      <circle cx="25" cy="33" r="1.4" fill="#1c1611" stroke="none"/>
-      <circle cx="35" cy="36" r="1.4" fill="#1c1611" stroke="none"/>
-      <circle cx="52" cy="29.5" r="1.4" fill="#1c1611" stroke="none"/>
-      <circle cx="64" cy="25" r="1.4" fill="#1c1611" stroke="none"/>
-      <path d="M29 21 V13 L40 9 L48 12 V20 L37 24 Z" fill="#f5efe2" stroke-width="1.2"/>
-      <path d="M29 13 L37 16 L48 12 M37 16 V24" stroke-width="1"/>
-      <path d="M36 11 V8.5 L41 7.5 V10" stroke-width="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="81" cy="87" rx="62" ry="7.5" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
+      <!-- Sturdy A-frame steel legs & cross-bracing -->
+      <path d="M32 62 V83 M76 76 V92 M128 56 V77" stroke-width="2.6"/>
+      <path d="M32 76 L76 88 M76 86 L128 69" stroke-width="1.6"/>
+      <path d="M27 83 H37 M71 92 H81 M123 77 H133" stroke-width="2.2"/>
+      <!-- Conveyor bed frame -->
+      <path d="M16 53 L92 25 L144 41 L68 69 Z" fill="#e7d8bc" stroke-width="2.6"/>
+      <path d="M16 53 V62 L68 78 L144 50 V41 L68 69 Z" fill="#c4ad86" stroke-width="2.5"/>
+      <!-- Side ochre guide rails -->
+      <path d="M16 53 L68 69 V64 L16 48 Z" fill="#d9902b" stroke-width="1.7"/>
+      <path d="M92 25 L144 41 V37 L92 21 Z" fill="#efb44c" stroke-width="1.6"/>
+      <!-- Dark slatted rubber conveyor belt -->
+      <path d="M24 52 L92 27.5 L136 41 L68 65.5 Z" fill="#3f352c" stroke-width="1.7"/>
+      <!-- Crisp parallel belt slat lines -->
+      <path d="M35 48 L79 61.5 M46 44 L90 57.5 M57 40 L101 53.5 M68 36 L112 49.5 M79 32 L123 45.5" stroke="#f8f2e4" stroke-width="1.0" stroke-opacity="0.55"/>
+      <!-- Exposed roller axle rivets along side frame -->
+      <circle cx="26" cy="60.5" r="2.2" fill="#3f352c" stroke="none"/>
+      <circle cx="42" cy="65.5" r="2.2" fill="#3f352c" stroke="none"/>
+      <circle cx="58" cy="70.5" r="2.2" fill="#3f352c" stroke="none"/>
+      <circle cx="84" cy="68" r="2.2" fill="#3f352c" stroke="none"/>
+      <circle cx="104" cy="60.5" r="2.2" fill="#3f352c" stroke="none"/>
+      <circle cx="124" cy="53" r="2.2" fill="#3f352c" stroke="none"/>
+      <!-- Directional flow chevron on belt -->
+      <path d="M98 44 L108 41 L103 49" stroke="#efb44c" stroke-width="2.0"/>
+      <!-- Detailed ribbed suitcase gliding on the belt -->
+      <path d="M52 44 V24 L78 14 L98 21 V41 L72 51 Z" fill="#f8f2e4" stroke-width="2.5"/>
+      <path d="M52 24 L72 31 V51 L52 44 Z" fill="#e7d8bc" stroke-width="1.6"/>
+      <path d="M72 31 L98 21 V41 L72 51 Z" fill="#c4ad86" stroke-width="1.6"/>
+      <path d="M77 34 L94 27.5 M77 39 L94 32.5 M77 44 L94 37.5" stroke="#2b2118" stroke-width="0.95" stroke-opacity="0.55"/>
+      <path d="M57 32 L68 36 M57 38 L68 42" stroke="#2b2118" stroke-width="1.1"/>
+      <path d="M68 17.5 V13 L79 9 V13.5" stroke-width="2.0"/>
     </svg>

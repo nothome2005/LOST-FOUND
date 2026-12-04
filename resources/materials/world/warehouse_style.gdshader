@@ -12,6 +12,7 @@ uniform float style_mix : hint_range(0.0, 1.0, 0.01) = 1.0;
 group_uniforms Outline;
 uniform bool outline_enabled = true;
 uniform vec4 outline_color : source_color = vec4(0.14, 0.09, 0.06, 1.0);
+uniform float outline_tint_mix : hint_range(0.0, 1.0, 0.01) = 0.55;
 uniform int outline_width : hint_range(1, 4, 1) = 1;
 uniform float outline_strength : hint_range(0.0, 1.0, 0.01) = 0.75;
 uniform float depth_threshold : hint_range(0.001, 0.15, 0.001) = 0.016;
@@ -52,9 +53,12 @@ void vertex() {
 
 float view_depth(vec2 uv, mat4 inverse_projection) {
 	// In Godot's reversed-Z Forward+ buffer, zero is the far plane.
+	// Rows 2 and 3 of inverse_projection have zero X/Y terms for both
+	// perspective (including frustum-shifted) and orthographic cameras.
 	float depth = textureLod(scene_depth, uv, 0.0).r;
-	vec4 view_position = inverse_projection * vec4(uv * 2.0 - 1.0, depth, 1.0);
-	return -view_position.z / max(view_position.w, 0.000001);
+	float view_z = inverse_projection[2][2] * depth + inverse_projection[3][2];
+	float view_w = inverse_projection[2][3] * depth + inverse_projection[3][3];
+	return -view_z / max(view_w, 0.000001);
 }
 
 float depth_break(float center, float first, float second) {
@@ -144,7 +148,9 @@ void fragment() {
 	if (outline_enabled && outline_strength > 0.0) {
 		vec2 pixel = float(outline_width) / VIEWPORT_SIZE;
 		float ink = outline_mask(SCREEN_UV, pixel, INV_PROJECTION_MATRIX);
-		vec3 ink_color = outline_color.rgb * smoothstep(0.0, 0.08, dot(styled, LUMINANCE));
+		vec3 surface_ink = clamp(styled, vec3(0.0), vec3(1.0)) * 0.10;
+		vec3 base_ink = mix(outline_color.rgb, surface_ink, outline_tint_mix);
+		vec3 ink_color = base_ink * smoothstep(0.0, 0.08, dot(styled, LUMINANCE));
 		styled = mix(styled, ink_color, ink * outline_strength * outline_color.a);
 	}
 	if (vignette_enabled && vignette_strength > 0.0) {

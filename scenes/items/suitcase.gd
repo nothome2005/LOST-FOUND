@@ -160,6 +160,11 @@ func _init_compartment() -> void:
 func _on_opening_opened() -> void:
 	if compartment != null:
 		compartment.on_lid_first_opened()
+	if inspection_view != null:
+		var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+		if economy != null:
+			for record: BaggageSlotRecord in get_manifest().get_active_records():
+				economy.record_item_discovered(record.item_id)
 
 
 func get_compartment() -> BaggageCompartment:
@@ -179,13 +184,15 @@ func get_manifest() -> BaggageContentsData:
 	return contents_data
 
 
-## Protected shipments are diverted to manual inspection.
+## Undiscovered protected shipments are diverted to manual inspection; once seen, automation handles them.
 func requires_manual_review() -> bool:
 	if puzzle != null and puzzle.requires_review:
 		return true
+	var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	for record: BaggageSlotRecord in get_manifest().get_active_records():
 		if FindItemRegistry.get_item_data(record.item_id).protected_shipment:
-			return true
+			if economy == null or not economy.is_item_discovered(record.item_id):
+				return true
 	return false
 
 

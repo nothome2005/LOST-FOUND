@@ -20,20 +20,29 @@ void vertex() {
 	projection_normal = world_projection ? MODEL_NORMAL_MATRIX * NORMAL : NORMAL;
 }
 
-float triplanar_wear(vec3 pos, vec3 weights, vec2 frequency) {
-	vec3 samples = vec3(
-		texture(wear_noise, pos.zy * frequency).r,
-		texture(wear_noise, pos.xz * frequency).r,
-		texture(wear_noise, pos.xy * frequency).r
-	);
-	return dot(samples, weights);
+float triplanar_wear(vec3 pos, vec3 ddx_pos, vec3 ddy_pos, vec3 weights, vec2 frequency) {
+	float total = 0.0;
+	if (weights.x > 0.0) {
+		total += textureGrad(wear_noise, pos.zy * frequency, ddx_pos.zy * frequency, ddy_pos.zy * frequency).r * weights.x;
+	}
+	if (weights.y > 0.0) {
+		total += textureGrad(wear_noise, pos.xz * frequency, ddx_pos.xz * frequency, ddy_pos.xz * frequency).r * weights.y;
+	}
+	if (weights.z > 0.0) {
+		total += textureGrad(wear_noise, pos.xy * frequency, ddx_pos.xy * frequency, ddy_pos.xy * frequency).r * weights.z;
+	}
+	return total;
 }
 
 void fragment() {
 	vec3 weights = pow(abs(normalize(projection_normal)), vec3(6.0));
 	weights /= weights.x + weights.y + weights.z;
-	float patches = triplanar_wear(surface_position, weights, patch_scale);
-	float grain = triplanar_wear(surface_position + vec3(1.7, 0.4, 2.1), weights, grain_scale);
+	weights *= step(vec3(0.01), weights);
+	weights /= max(weights.x + weights.y + weights.z, 0.0001);
+	vec3 ddx_pos = dFdx(surface_position);
+	vec3 ddy_pos = dFdy(surface_position);
+	float patches = triplanar_wear(surface_position, ddx_pos, ddy_pos, weights, patch_scale);
+	float grain = triplanar_wear(surface_position + vec3(1.7, 0.4, 2.1), ddx_pos, ddy_pos, weights, grain_scale);
 	float wear = smoothstep(0.42, 0.73, patches * 0.7 + grain * 0.3);
 	ALBEDO = mix(surface_color.rgb, worn_color.rgb, wear) * mix(0.91, 1.07, grain);
 	ROUGHNESS = mix(roughness, worn_roughness, wear);

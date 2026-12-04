@@ -1,8 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M14 19 L38 11 L52 16 V32 L28 40 L14 35 Z" fill="#ebdcc0" stroke-width="1.2"/>
-      <path d="M14 19 L28 24 L52 16 M28 24 V40" stroke-width="1"/>
-      <path d="M32 25 L48 19 M32 29 L48 23 M32 33 L48 27" stroke-width="0.85"/>
-      <circle cx="58" cy="26" r="6.5" fill="#f5efe2" stroke-width="1.15"/>
-      <circle cx="58" cy="26" r="2.2" fill="#1c1611"/>
-      <path d="M48 4 L40 15 H46 L43 24 L53 13 H47 Z" fill="#efe09a" stroke-width="1.05"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="78" cy="87" rx="54" ry="7" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
+      <!-- Mounting base feet -->
+      <path d="M22 73 L34 69 L68 80 L56 85 Z" fill="#5d5043" stroke-width="2.0"/>
+      <path d="M68 80 L102 68 L112 72 L78 84 Z" fill="#5d5043" stroke-width="2.0"/>
+      <!-- Isometric diesel-electric servo motor housing -->
+      <path d="M24 38 L72 20 L106 31 V65 L58 83 L24 72 Z" fill="#e7d8bc" stroke-width="2.6"/>
+      <!-- Top lit plane -->
+      <path d="M24 38 L72 20 L106 31 L58 49 Z" fill="#f8f2e4" stroke-width="1.7"/>
+      <!-- Shaded right plane with dense cooling fins -->
+      <path d="M58 49 L106 31 V65 L58 83 Z" fill="#c4ad86" stroke-width="1.7"/>
+      <path d="M64 52 L100 38.5 M64 58 L100 44.5 M64 64 L100 50.5 M64 70 L100 56.5 M64 76 L100 62.5" stroke="#1a140f" stroke-width="1.5"/>
+      <!-- Front face with exhaust louvers -->
+      <path d="M24 38 L58 49 V83 L24 72 Z" fill="#e7d8bc" stroke-width="1.7"/>
+      <path d="M31 48 L51 54.5 M31 54 L51 60.5 M31 60 L51 66.5 M31 66 L51 72.5" stroke="#2b2118" stroke-width="1.3"/>
+      <!-- Top terminal junction box -->
+      <path d="M44 28 L66 20 L80 24.5 V31 L58 39 L44 34.5 Z" fill="#d9902b" stroke-width="2.0"/>
+      <path d="M44 28 L58 32.5 L80 24.5 M58 32.5 V39" stroke-width="1.4"/>
+      <!-- Exposed toothed drive pulley & belt on right -->
+      <path d="M106 49 H120" stroke="#3f352c" stroke-width="4.5"/>
+      <path d="M106 49 H120" stroke="#f8f2e4" stroke-width="1.3"/>
+      <circle cx="129" cy="54" r="15" fill="#e7d8bc" stroke-width="2.5"/>
+      <circle cx="129" cy="54" r="9.5" fill="#f8f2e4" stroke-width="1.5"/>
+      <circle cx="129" cy="54" r="4" fill="#3f352c" stroke-width="1.5"/>
+      <path d="M129 39 V44 M129 64 V69 M114 54 H119 M139 54 H144 M118.5 43.5 L122 47 M136 61 L139.5 64.5 M139.5 43.5 L136 47 M122 61 L118.5 64.5" stroke-width="1.4"/>
+      <!-- High-voltage amber lightning bolt emblem -->
+      <path d="M109 8 L90 32 H103 L96 51 L119 26 H106 Z" fill="#efb44c" stroke="#1a140f" stroke-width="2.3"/>
+      <!-- Velocity streaks -->
+      <path d="M9 46 H20 M12 56 H20 M8 65 H19" stroke="#1a140f" stroke-width="2.0"/>
     </svg>

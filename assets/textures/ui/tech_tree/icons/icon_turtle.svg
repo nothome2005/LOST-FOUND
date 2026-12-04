@@ -1,18 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 80 50" fill="none" stroke="#1c1611" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="42" cy="43" rx="28" ry="3.2" fill="#2d2012" fill-opacity="0.14" stroke="none"/>
-      <ellipse cx="22" cy="36" rx="4.2" ry="4.5" fill="#e5d7be" stroke-width="1.2"/>
-      <ellipse cx="22" cy="36" rx="1.6" ry="1.8" fill="#1c1611" stroke="none"/>
-      <ellipse cx="56" cy="32" rx="4.2" ry="4.5" fill="#e5d7be" stroke-width="1.2"/>
-      <ellipse cx="56" cy="32" rx="1.6" ry="1.8" fill="#1c1611" stroke="none"/>
-      <path d="M12 28 L42 17 L66 24 L36 35 Z" fill="#fff8eb" fill-opacity="0.7" stroke-width="1.2"/>
-      <path d="M12 28 V32 L36 39 L66 28 V24" fill="#a88e66" fill-opacity="0.45" stroke-width="1.2"/>
-      <path d="M36 35 V39 M16 30 V33 M21 31.5 V34.5 M26 33 V36 M31 34.5 V37.5" stroke-width="0.9"/>
-      <ellipse cx="38" cy="39" rx="4.4" ry="4.6" fill="#e5d7be" stroke-width="1.2"/>
-      <ellipse cx="38" cy="39" rx="1.7" ry="1.8" fill="#1c1611" stroke="none"/>
-      <path d="M44 24 V16 L53 12 L62 15 V23 L53 26 Z" fill="#ebdcc0" fill-opacity="0.85" stroke-width="1.2"/>
-      <path d="M44 16 L53 19 L62 15 M53 19 V26" stroke-width="1"/>
-      <path d="M47 15 L53 12.8 L59 14.8 L53 17 Z" fill="#f5efe2" stroke-width="0.85"/>
-      <path d="M18 25 V17 L30 12 L40 15 V23 L28 28 Z" fill="#f5efe2" stroke-width="1.2"/>
-      <path d="M18 17 L28 20 L40 15 M28 20 V28" stroke-width="1"/>
-      <path d="M23 15 L33 18 M25 14 V12 L30 10.5 V12.5" stroke-width="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="82" cy="86" rx="58" ry="8" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
+      <!-- Far crawler track -->
+      <path d="M26 59 L74 42 C78 40.5 84 42 86 46 L86 52 C86 56 82 58 78 59.5 L30 76.5 C24 78.5 20 75 20 70 V65 C20 62 22 60.5 26 59 Z" fill="#3f352c" stroke-width="2.2"/>
+      <!-- Chassis lower hull -->
+      <path d="M28 60 L82 40 L132 56 L78 76 Z" fill="#e7d8bc" stroke-width="2.2"/>
+      <path d="M28 60 V68 L78 84 L132 64 V56 L78 76 Z" fill="#c4ad86" stroke-width="2.2"/>
+      <!-- Front articulated steel scoop/bumper bar -->
+      <path d="M126 62 L143 68 L139 73 L118 66 Z" fill="#e7d8bc" stroke-width="2.2"/>
+      <path d="M132 58 L142 66 M124 61 L134 69" stroke-width="1.5"/>
+      <!-- Near crawler track -->
+      <path d="M62 73 L122 52 C128 50 134 53 134 59 V64 C134 69 130 72 125 74 L68 92 C61 94 55 90 55 84 V80 C55 76 58 74.5 62 73 Z" fill="#3f352c" stroke-width="2.6"/>
+      <!-- Track inner bogie recess & sprockets -->
+      <path d="M66 76 L122 56 C126 55 129 57 129 61 C129 64 127 66 123 68 L69 87 C64 88.5 60 86 60 82 C60 79 62 77 66 76 Z" fill="#5d5043" stroke-width="1.4"/>
+      <circle cx="67" cy="82" r="4.8" fill="#e7d8bc" stroke-width="1.5"/>
+      <circle cx="67" cy="82" r="1.7" fill="#1a140f" stroke="none"/>
+      <circle cx="95" cy="72" r="4.2" fill="#e7d8bc" stroke-width="1.4"/>
+      <circle cx="95" cy="72" r="1.5" fill="#1a140f" stroke="none"/>
+      <circle cx="122" cy="62" r="4.8" fill="#e7d8bc" stroke-width="1.5"/>
+      <circle cx="122" cy="62" r="1.7" fill="#1a140f" stroke="none"/>
+      <!-- Tread grouser ribs -->
+      <path d="M76 89 L76 85 M86 85.5 L86 81.5 M96 82 L96 78 M106 78.5 L106 74.5 M116 75 L116 71" stroke="#f8f2e4" stroke-width="1.1" stroke-opacity="0.7"/>
+      <!-- Ridged flatbed roller deck + ochre side guard rails -->
+      <path d="M32 54 L82 36 L126 50 L76 68 Z" fill="#f8f2e4" stroke-width="2.5"/>
+      <path d="M44 58 L94 40 M54 61 L104 43 M64 64 L114 46" stroke="#2b2118" stroke-width="1.05" stroke-opacity="0.65"/>
+      <!-- Ochre guard rails -->
+      <path d="M32 54 L76 68 V72 L32 58 Z" fill="#d9902b" stroke-width="1.7"/>
+      <path d="M76 68 L126 50 V54 L76 72 Z" fill="#c4ad86" stroke-width="1.7"/>
+      <path d="M82 36 L126 50 V46 L82 32 Z" fill="#efb44c" stroke-width="1.5"/>
+      <!-- Rear amber rotating beacon dome -->
+      <ellipse cx="42" cy="48" rx="5.5" ry="2.8" fill="#5d5043" stroke-width="1.5"/>
+      <path d="M37.5 47.5 V41.5 C37.5 38 46.5 38 46.5 41.5 V47.5 Z" fill="#efb44c" stroke-width="1.8"/>
+      <path d="M40 41.5 C40 40 43.5 40 44 41.5" stroke="#f8f2e4" stroke-width="1.1"/>
+      <!-- Beacon light-ray ticks -->
+      <path d="M42 35 V31.5 M34 38 L31 36 M50 38 L53 36" stroke="#d9902b" stroke-width="1.3"/>
+      <!-- Strapped suitcase riding on the deck -->
+      <path d="M58 49 V31 L84 21 L104 28 V46 L78 56 Z" fill="#f8f2e4" stroke-width="2.5"/>
+      <path d="M58 31 L78 38 L104 28" stroke-width="1.7"/>
+      <path d="M78 38 V56" stroke-width="1.7"/>
+      <!-- Suitcase shaded right face + pen hatching -->
+      <path d="M78 38 L104 28 V46 L78 56 Z" fill="#c4ad86" stroke-width="1.7"/>
+      <path d="M83 41 L100 34.5 M83 45.5 L100 39 M83 50 L100 43.5" stroke="#2b2118" stroke-width="0.95" stroke-opacity="0.55"/>
+      <!-- Suitcase front left mid-tone -->
+      <path d="M58 31 L78 38 V56 L58 49 Z" fill="#e7d8bc" stroke-width="1.7"/>
+      <!-- Suitcase belt straps & handle -->
+      <path d="M64 33 L90 23 M72 36 L98 26" stroke="#5d5043" stroke-width="1.5"/>
+      <path d="M64 33 V51 M72 36 V54" stroke="#5d5043" stroke-width="1.4"/>
+      <path d="M74 24.5 V20 C74 18.5 82 15.5 84 17 V21.5" stroke-width="2.0"/>
     </svg>

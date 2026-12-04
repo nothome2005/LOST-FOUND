@@ -19,6 +19,7 @@ const ContrabandDirectiveData = preload("res://scripts/resources/contraband_dire
 const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd")
 const EQUIPMENT_CATALOG = preload("res://resources/economy/equipment_catalog.tres")
 const ARRIVAL_DIRECTIVES = preload("res://resources/economy/arrival_directives.tres")
+const MAX_LOOSE_FINDS: int = 12
 
 const ACHIEVEMENT_DEFS: Array[Dictionary] = [
 	{"id": &"first_bag", "title": "First Shift", "desc": "Archive your first piece of luggage.", "cond": "Archive 1 bag", "target": 1},
@@ -45,6 +46,7 @@ var discovered_items: Dictionary[StringName, bool] = {}
 var unlocked_achievements: Dictionary[StringName, bool] = {}
 var equipment_available: bool = false
 var archived_luggage: int = 0
+var _loose_finds_fifo: Array[Node] = []
 
 func _init() -> void:
 	if active_directives.is_empty():
@@ -340,6 +342,53 @@ func record_item_discovered(item_id: StringName) -> void:
 ## Returns true if the given item ID has been cataloged in the Bestiary.
 func is_item_discovered(item_id: StringName) -> bool:
 	return discovered_items.get(item_id, false)
+
+
+## Tracks loose extracted FindItems in FIFO order and evicts the oldest beyond MAX_LOOSE_FINDS.
+func register_extracted_find(find: Node) -> void:
+	if find == null or not is_instance_valid(find) or find.is_queued_for_deletion():
+		return
+	if find.is_in_group(&"intake_bin"):
+		return
+	if not _loose_finds_fifo.has(find):
+		_loose_finds_fifo.append(find)
+	enforce_loose_find_limit()
+
+
+## Removes a FindItem from the loose FIFO pool (e.g. when placed into DisplayShelf).
+func unregister_extracted_find(find: Node) -> void:
+	_loose_finds_fifo.erase(find)
+
+
+## Evicts the oldest loose FindItems beyond MAX_LOOSE_FINDS, skipping items in DisplayShelf or carried.
+func enforce_loose_find_limit() -> void:
+	var valid_pool: Array[Node] = []
+	for item: Node in _loose_finds_fifo:
+		if not is_instance_valid(item) or item.is_queued_for_deletion():
+			continue
+		if _is_protected_find(item):
+			continue
+		valid_pool.append(item)
+	_loose_finds_fifo = valid_pool
+
+	var idx: int = 0
+	while _loose_finds_fifo.size() > MAX_LOOSE_FINDS and idx < _loose_finds_fifo.size():
+		var candidate: Node = _loose_finds_fifo[idx]
+		var body: RigidBody3D = candidate as RigidBody3D
+		if body != null and body.collision_layer == 0:
+			idx += 1
+			continue
+		_loose_finds_fifo.remove_at(idx)
+		candidate.queue_free()
+
+
+func _is_protected_find(item: Node) -> bool:
+	var p: Node = item.get_parent()
+	while p != null:
+		if p.is_in_group(&"display_shelf"):
+			return true
+		p = p.get_parent()
+	return false
 
 
 ## Returns achievement definitions enriched with live progress and unlock state.
