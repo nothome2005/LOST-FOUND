@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://dvran0uiyqpks" path="res://assets/3d/automation/vacuum_outlet/vacuum_outlet.glb" id="outlet"]
 [ext_resource type="AudioStream" uid="uid://pbtulupnxicj" path="res://assets/audio/automation/quality_alarm.wav" id="quality_alarm"]
 [ext_resource type="Script" uid="uid://nt4k8fybpdyq" path="res://scripts/automation/manual_review_queue.gd" id="review_queue"]
-[ext_resource type="PackedScene" uid="uid://capd3qkainqqv" path="res://assets/3d/automation/review_rack/review_rack.glb" id="review_tray"]
+[ext_resource type="PackedScene" uid="uid://bpbtock8123dq" path="res://assets/3d/props/wooden_pallet/wooden_pallet.glb" id="review_pallet"]
 [ext_resource type="AudioStream" uid="uid://o6k2mkmt8qt8" path="res://assets/audio/automation/scanner_hold.wav" id="scanner_hold"]
 [ext_resource type="PackedScene" uid="uid://bfcsksugb3v4d" path="res://scenes/automation/tape_deck.tscn" id="TapeDeck"]
 [ext_resource type="PackedScene" uid="uid://dpff04maguwql" path="res://scenes/automation/baggage_turtle.tscn" id="turtle"]
@@ -34,7 +34,7 @@ vertices = PackedVector3Array(0.15, 0, -3.35, 1.8, 0, -3.35, -1.6, 0, 3.92, 1.8,
 polygons = [PackedInt32Array(0, 2, 3, 1), PackedInt32Array(2, 6, 7, 3), PackedInt32Array(3, 7, 8, 4), PackedInt32Array(4, 8, 9, 5), PackedInt32Array(6, 10, 11, 7), PackedInt32Array(7, 11, 8), PackedInt32Array(8, 12, 13, 9), PackedInt32Array(5, 9, 15, 14), PackedInt32Array(14, 15, 17, 16), PackedInt32Array(16, 17, 19, 18), PackedInt32Array(18, 19, 21, 20), PackedInt32Array(20, 21, 23, 22), PackedInt32Array(22, 23, 25, 24), PackedInt32Array(24, 25, 27, 26)]
 
 [sub_resource type="BoxShape3D" id="ReviewTrayShape"]
-size = Vector3(0.74, 0.8, 0.78)
+size = Vector3(1.2, 0.16, 1.2)
 
 [node name="SortingOperation" type="Node3D" unique_id=1795670373 groups=["sorting_operation"]]
 script = ExtResource("operation")
@@ -74,25 +74,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0.92, -0.45)
 
 [node name="ManualReviewQueue" type="StaticBody3D" parent="." unique_id=289016016 groups=["door", "door_leaf"]]
 unique_name_in_owner = true
-transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -1.22, 0, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0, -4.45)
 visible = false
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("review_queue")
 
-[node name="Tray" parent="ManualReviewQueue" unique_id=485707724 instance=ExtResource("review_tray")]
+[node name="Tray" parent="ManualReviewQueue" unique_id=485707724 instance=ExtResource("review_pallet")]
 
 [node name="HitBox" type="CollisionShape3D" parent="ManualReviewQueue" unique_id=1113923394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("ReviewTrayShape")
 
 [node name="RackSlot" type="Marker3D" parent="ManualReviewQueue" unique_id=1113923395]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
-
-[node name="DiverterReviewMount" type="Marker3D" parent="." unique_id=289016017]
-unique_name_in_owner = true
-transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -1.22, 0, -1.91)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
 
 [node name="AutoRedTube" parent="." unique_id=289016018 instance=ExtResource("sorting_tube")]
 unique_name_in_owner = true

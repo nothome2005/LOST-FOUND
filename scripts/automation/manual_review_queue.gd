@@ -12,26 +12,28 @@ class Shipment:
 	var tag: int
 	var tag_mount: int
 
+const MAX_STACK_BAGS: int = 12
+
 @onready var _rack_slot: Marker3D = %RackSlot
 
 var workbench: StaticBody3D
-var _display_bag: Suitcase
+var _stacked_bags: Array[Suitcase] = []
 var _pending: Array[Shipment] = []
 
 
-## Returns world position of the physical display slot on top of the review rack.
+## Returns world position of the next available slot on the exclusive hold pallet.
 func get_slot_position() -> Vector3:
-	return _rack_slot.global_position if is_instance_valid(_rack_slot) else global_position + Vector3(0.0, 0.83, 0.0)
+	return _slot_transform(_stacked_bags.size()).origin
 
 
-## Places the first suitcase visibly on the review rack and queues any overflow without deleting it.
+## Stacks exclusive/protected suitcases visibly on the pallet (2x2x3) and queues overflow.
 func enqueue(luggage: Suitcase) -> bool:
 	if luggage == null or not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
 		return false
 	visible = true
 	collision_layer = 1
-	if not is_instance_valid(_display_bag):
-		_seat_display_bag(luggage)
+	if _stacked_bags.size() < MAX_STACK_BAGS:
+		_seat_stack_bag(luggage)
 		return true
 	if luggage.scene_file_path.is_empty():
 		return false
@@ -53,11 +55,15 @@ func enqueue(luggage: Suitcase) -> bool:
 
 
 func pending_count() -> int:
-	return (1 if is_instance_valid(_display_bag) else 0) + _pending.size()
+	var live_count: int = 0
+	for bag: Suitcase in _stacked_bags:
+		if is_instance_valid(bag):
+			live_count += 1
+	return live_count + _pending.size()
 
 
 func get_door_name() -> String:
-	return "Manual Review Queue  ·  %d waiting" % pending_count()
+	return "Exclusive Hold Pallet  ·  %d waiting" % pending_count()
 
 
 func get_door_prompt() -> String:
@@ -68,48 +74,62 @@ func get_door_prompt() -> String:
 	return "Workbench occupied" if is_instance_valid(workbench.get("item")) else "E  ·  Send next case to the workbench"
 
 
-## Sends the case currently sitting on the rack to the workbench and promotes the next queued case.
+## Sends the top case from the stack to the workbench and promotes any queued overflow.
 func toggle_door() -> void:
+	_prune_invalid_stack()
 	if pending_count() == 0 or not is_instance_valid(workbench) or is_instance_valid(workbench.get("item")):
 		return
-	if is_instance_valid(_display_bag):
-		var bag: Suitcase = _display_bag
-		_clear_display_bag()
+	if not _stacked_bags.is_empty():
+		var bag: Suitcase = _stacked_bags.pop_back()
+		if bag.picked_up.is_connected(_on_stack_bag_picked_up):
+			bag.picked_up.disconnect(_on_stack_bag_picked_up)
 		if workbench.call("place_item", bag):
 			_promote_next_pending()
 		else:
-			_seat_display_bag(bag)
+			_seat_stack_bag(bag)
 		return
 	_promote_next_pending()
 
 
-func _seat_display_bag(luggage: Suitcase) -> void:
-	_display_bag = luggage
-	var slot_xf: Transform3D = _rack_slot.global_transform if is_instance_valid(_rack_slot) else global_transform.translated(Vector3(0.0, 0.83, 0.0))
+func _slot_transform(index: int) -> Transform3D:
+	var slot_idx: int = index % MAX_STACK_BAGS
+	var pile_slot: int = slot_idx % 4
+	var col: int = pile_slot % 2
+	var row: int = pile_slot / 2
+	var tier: int = slot_idx / 4
+	var base: Transform3D = _rack_slot.global_transform if is_instance_valid(_rack_slot) else global_transform.translated(Vector3(0.0, 0.16, 0.0))
+	base.origin += Vector3((float(col) - 0.5) * 0.56, 0.04 + float(tier) * 0.36, (float(row) - 0.5) * 0.56)
+	return base
+
+
+func _seat_stack_bag(luggage: Suitcase) -> void:
+	_prune_invalid_stack()
+	var slot_xf: Transform3D = _slot_transform(_stacked_bags.size())
+	_stacked_bags.append(luggage)
 	luggage.begin_automatic_transfer(_rack_slot if is_instance_valid(_rack_slot) else self)
 	luggage.global_transform = slot_xf
 	luggage.inspection_view = null
 	luggage.collision_layer = 2
 	luggage.collision_mask = 7
 	luggage.set_meta(&"automation_handled", true)
-	if not luggage.picked_up.is_connected(_on_display_bag_picked_up):
-		luggage.picked_up.connect(_on_display_bag_picked_up.bind(luggage), CONNECT_ONE_SHOT)
+	if not luggage.picked_up.is_connected(_on_stack_bag_picked_up):
+		luggage.picked_up.connect(_on_stack_bag_picked_up.bind(luggage), CONNECT_ONE_SHOT)
 
 
-func _clear_display_bag() -> void:
-	if is_instance_valid(_display_bag) and _display_bag.picked_up.is_connected(_on_display_bag_picked_up):
-		_display_bag.picked_up.disconnect(_on_display_bag_picked_up)
-	_display_bag = null
+func _on_stack_bag_picked_up(luggage: Suitcase) -> void:
+	_stacked_bags.erase(luggage)
+	_promote_next_pending.call_deferred()
 
 
-func _on_display_bag_picked_up(luggage: Suitcase) -> void:
-	if _display_bag == luggage:
-		_display_bag = null
-		_promote_next_pending.call_deferred()
+func _prune_invalid_stack() -> void:
+	for i: int in range(_stacked_bags.size() - 1, -1, -1):
+		if not is_instance_valid(_stacked_bags[i]):
+			_stacked_bags.remove_at(i)
 
 
 func _promote_next_pending() -> void:
-	if is_instance_valid(_display_bag) or _pending.is_empty():
+	_prune_invalid_stack()
+	if _stacked_bags.size() >= MAX_STACK_BAGS or _pending.is_empty():
 		return
 	var shipment: Shipment = _pending.pop_front() as Shipment
 	var luggage: Suitcase = shipment.scene.instantiate() as Suitcase
@@ -120,4 +140,4 @@ func _promote_next_pending() -> void:
 	luggage.set_tag(shipment.tag, shipment.tag_mount)
 	luggage.display_name = shipment.display_name
 	add_child(luggage)
-	_seat_display_bag(luggage)
+	_seat_stack_bag(luggage)
