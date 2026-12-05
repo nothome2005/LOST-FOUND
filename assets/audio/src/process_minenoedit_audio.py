@@ -219,11 +219,12 @@ def process_coffee() -> None:
         seg = _fade_in(_fade_out(seg, fo), fi)
         _write_wav(f"coffee_pour_{idx}.wav", _normalize_rms(seg, -21.0, 0.78))
 
-    # Separate the high-frequency carbonation fizz into its own clean clip.
-    fizz = sig[int(6.65 * RATE):int(8.25 * RATE)].copy()
-    fizz = _biquad_highpass(fizz, 1800.0)
-    fizz = _fade_in(_fade_out(fizz, 0.35), 0.03)
-    _write_wav("soda_fizz.wav", _normalize_rms(fizz, -22.0, 0.70))
+    # Extract clean steady carbonation fizz (25.0s-31.0s) from Guardian2433 soda recording.
+    fizz_sig = _decode_mono("268892__guardian2433__pouring-20-oz-soda-into-big-root-beer-mug.wav")
+    fizz = fizz_sig[int(25.00 * RATE):int(31.00 * RATE)].copy()
+    fizz = _biquad_highpass(fizz, 100.0)
+    fizz = _loop_wrap(fizz, 0.40)
+    _write_wav("soda_fizz.wav", _normalize_rms(fizz, -28.0, 0.45))
 
 
 def process_motors() -> None:
