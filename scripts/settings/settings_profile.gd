@@ -21,4 +21,4 @@ extends Resource
 ## Vertical sync state applied on first launch.
 @export var default_vsync: bool = true
 ## Window mode applied on first launch.
-@export var default_fullscreen: bool = false
+@export var default_fullscreen: bool = true

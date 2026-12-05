@@ -12,6 +12,12 @@ signal item_removed(item: RigidBody3D, slot: Marker3D)
 ## Container where placed items are parented.
 @export var placed_items_container: Node3D
 
+@export_group("Exhibition")
+## Target scale multiplier for items exhibited on the shelf.
+@export_range(1.0, 3.0, 0.05) var exhibit_scale: float = 1.85
+## Maximum exhibit footprint (width, height, depth) per shelf slot in meters.
+@export var max_slot_fit: Vector3 = Vector3(0.36, 0.42, 0.34)
+
 @onready var _slots_root: Node3D = %Slots if has_node("%Slots") else slots_container
 @onready var _items_root: Node3D = %PlacedItems if has_node("%PlacedItems") else placed_items_container
 
@@ -73,6 +79,21 @@ func get_placement_for(candidate: RigidBody3D, hit_point: Vector3) -> Transform3
 	return Transform3D(global_transform.basis, hit_point)
 
 
+func _get_exhibit_scale(candidate: RigidBody3D, local_basis: Basis) -> float:
+	if not (candidate is FindItem):
+		return 1.0
+	var item: FindItem = candidate as FindItem
+	var full_size: Vector3 = item.get_half_extents_in_basis(local_basis) * 2.0
+	var scale_factor: float = exhibit_scale
+	if full_size.x > 0.001:
+		scale_factor = minf(scale_factor, max_slot_fit.x / full_size.x)
+	if full_size.y > 0.001:
+		scale_factor = minf(scale_factor, max_slot_fit.y / full_size.y)
+	if full_size.z > 0.001:
+		scale_factor = minf(scale_factor, max_slot_fit.z / full_size.z)
+	return maxf(1.0, scale_factor)
+
+
 func _compute_slot_pose(candidate: RigidBody3D, slot: Marker3D) -> Transform3D:
 	var target_basis: Basis = slot.global_transform.basis
 	if candidate is FindItem:
@@ -81,9 +102,10 @@ func _compute_slot_pose(candidate: RigidBody3D, slot: Marker3D) -> Transform3D:
 			var r: Vector3 = item.item_data.shelf_rotation_deg
 			target_basis = target_basis * Basis.from_euler(Vector3(deg_to_rad(r.x), deg_to_rad(r.y), deg_to_rad(r.z)))
 		var local_basis: Basis = slot.global_transform.basis.inverse() * target_basis
+		var item_scale: float = _get_exhibit_scale(candidate, local_basis)
 		var bottom_extents: float = item.get_bottom_offset_in_basis(local_basis)
 		var local_pivot: Vector3 = local_basis * item.get_carry_pivot_offset()
-		var y_offset: float = bottom_extents - local_pivot.y
+		var y_offset: float = (bottom_extents - local_pivot.y) * item_scale
 		return Transform3D(target_basis, slot.global_position + slot.global_transform.basis.y * y_offset)
 	return slot.global_transform
 
@@ -124,12 +146,16 @@ func place_item(candidate: RigidBody3D, at: Transform3D = Transform3D.IDENTITY) 
 		candidate.picked_up.connect(_on_occupant_picked_up.bind(slot, candidate), CONNECT_ONE_SHOT)
 	
 	# Place the item using its native placement method
-	candidate.place(_compute_slot_pose(candidate, slot))
+	var slot_pose: Transform3D = _compute_slot_pose(candidate, slot)
+	var local_basis: Basis = slot.global_transform.basis.inverse() * slot_pose.basis
+	var item_scale: float = _get_exhibit_scale(candidate, local_basis)
+	candidate.place(slot_pose)
 	
 	# Reparent to PlacedItems container to keep hierarchy clean
 	var target_parent: Node = _items_root if is_instance_valid(_items_root) else self
 	if candidate.get_parent() != target_parent:
 		candidate.reparent(target_parent)
+	candidate.scale = Vector3.ONE * item_scale
 	var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	if economy != null:
 		economy.unregister_extracted_find(candidate)
@@ -139,6 +165,8 @@ func place_item(candidate: RigidBody3D, at: Transform3D = Transform3D.IDENTITY) 
 
 
 func _on_occupant_picked_up(slot: Marker3D, candidate: RigidBody3D) -> void:
+	if is_instance_valid(candidate):
+		candidate.scale = Vector3.ONE
 	if _occupants.get(slot) == candidate:
 		_occupants[slot] = null
 		item_removed.emit(candidate, slot)

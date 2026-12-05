@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" uid="uid://dt8d27tlj6i03" path="res://assets/audio/padlock_rattle_1.wav" id="1_first"]
+[ext_resource type="AudioStream" uid="uid://bj0bq0hd4dysl" path="res://assets/audio/padlock_rattle_2.wav" id="2_second"]
+[ext_resource type="AudioStream" uid="uid://dpfmxuxk8fpoo" path="res://assets/audio/padlock_rattle_3.wav" id="3_third"]
+
+[resource]
+playback_mode = 2
+random_pitch = 1.08
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_first")
+stream_1/stream = ExtResource("2_second")
+stream_2/stream = ExtResource("3_third")

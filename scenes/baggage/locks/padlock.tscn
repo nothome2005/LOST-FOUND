@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="1_lock"]
 [ext_resource type="PackedScene" uid="uid://dafgwr77aqmfw" path="res://assets/3d/automation/padlock/padlock.glb" id="2_model"]
-[ext_resource type="AudioStream" uid="uid://hrttjrgyfp07" path="res://resources/audio/lock_unlocks.tres" id="3_audio"]
+[ext_resource type="AudioStream" path="res://resources/audio/padlock_unlocks.tres" id="3_audio"]
+[ext_resource type="AudioStream" path="res://resources/audio/padlock_rattles.tres" id="4_rattle"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_padlock"]
 size = Vector3(0.056, 0.068, 0.042)
 
-[node name="Padlock" type="Node3D" node_paths=PackedStringArray("targets", "release_animation", "attachment_model", "unlock_audio")]
+[node name="Padlock" type="Node3D" node_paths=PackedStringArray("targets", "release_animation", "attachment_model", "dial_audio", "unlock_audio")]
 script = ExtResource("1_lock")
 display_name = "Padlock"
 targets = [NodePath("Target")]
@@ -15,6 +16,7 @@ interaction_layer = 8
 release_animation = NodePath("Model/AnimationPlayer")
 attachment = 1
 attachment_model = NodePath("Model")
+dial_audio = NodePath("RattleAudio")
 unlock_audio = NodePath("ReleaseAudio")
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
@@ -31,4 +33,8 @@ shape = SubResource("BoxShape3D_padlock")
 
 [node name="ReleaseAudio" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("3_audio")
+bus = &"SFX"
+
+[node name="RattleAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_rattle")
 bus = &"SFX"

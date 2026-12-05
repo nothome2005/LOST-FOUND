@@ -9,6 +9,7 @@ signal operated(product_id: StringName)
 @export var required_equipment: StringName
 @export var hold_sound: AudioStream
 @export var active_effect: GPUParticles3D
+@export var loop_audio_when_installed: bool = false
 
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _animation: AnimationPlayer = %MachineAnimation
@@ -37,6 +38,12 @@ func _refresh_installation() -> void:
 	collision_layer = 1 if installed else 0
 	if installed and _animation.has_animation(&"Idle") and not _animation.is_playing():
 		_animation.play(&"Idle")
+	if loop_audio_when_installed and _audio != null and _audio.stream != null:
+		if installed and not _audio.playing:
+			_audio.pitch_scale = randf_range(0.95, 1.05)
+			_audio.play(randf_range(0.0, 2.0))
+		elif not installed and _audio.playing:
+			_audio.stop()
 
 
 ## Integrates with the established scenery interaction and HUD prompts.

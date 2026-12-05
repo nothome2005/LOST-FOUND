@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dgd1f33uigim5" path="res://assets/3d/automation/desk_fan/desk_fan.glb" id="2"]
+[ext_resource type="AudioStream" uid="uid://cqo1031oob6ms" path="res://assets/audio/desk_fan_loop.wav" id="3_fan"]
 
 [sub_resource type="Animation" id="Idle"]
 resource_name = "Idle"
@@ -34,6 +35,7 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1")
 product_id = &"desk_fan"
+loop_audio_when_installed = true
 
 [node name="Model" parent="." unique_id=1756790420 instance=ExtResource("2")]
 
@@ -43,8 +45,9 @@ libraries/ = SubResource("Library")
 
 [node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=257876106]
 unique_name_in_owner = true
-volume_db = -6.0
-max_distance = 14.0
+stream = ExtResource("3_fan")
+volume_db = -14.0
+max_distance = 10.0
 bus = &"SFX"
 
 [node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1821236404]

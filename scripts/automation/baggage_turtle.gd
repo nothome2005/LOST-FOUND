@@ -18,6 +18,7 @@ enum State { IDLE, GO_TO_PILE, LOAD_BAGS, GO_TO_DROP, UNLOAD, GO_TO_DOCK }
 @onready var _cargo: Marker3D = %Stack
 @onready var _scoop_animation: AnimationPlayer = %ScoopAnimation
 @onready var _track_animation: AnimationPlayer = %TrackAnimation
+@onready var _motor_audio: AudioStreamPlayer3D = %MotorAudio
 
 var state: State = State.IDLE
 var cargo: Array[BaggageBase] = []
@@ -39,6 +40,7 @@ func set_installed(value: bool) -> void:
 	set_physics_process(value)
 	if not value:
 		_track_animation.pause()
+		_motor_audio.stop()
 		_release_cargo_on_dismantle()
 		state = State.IDLE
 
@@ -151,6 +153,7 @@ func _physics_process(delta: float) -> void:
 	var waypoint: Vector3 = _agent.get_next_path_position()
 	if _agent.is_navigation_finished():
 		_track_animation.pause()
+		_motor_audio.stop()
 		velocity = Vector3.ZERO
 		if state == State.GO_TO_PILE:
 			state = State.LOAD_BAGS
@@ -182,8 +185,12 @@ func _physics_process(delta: float) -> void:
 	if ground_speed > 0.05:
 		if not _track_animation.is_playing():
 			_track_animation.play(&"Drive")
+		_motor_audio.pitch_scale = clampf(0.85 + 0.18 * (ground_speed / base_speed), 0.85, 1.35)
+		if not _motor_audio.playing:
+			_motor_audio.play(randf_range(0.0, 2.5))
 	else:
 		_track_animation.pause()
+		_motor_audio.stop()
 	if Vector2(global_position.x - _last_position.x, global_position.z - _last_position.z).length() > 0.12:
 		_last_position = global_position
 		_stall_timer = 0.0
@@ -201,6 +208,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				var failed_pickup: bool = state == State.GO_TO_PILE
 				_track_animation.pause()
+				_motor_audio.stop()
 				velocity = Vector3.ZERO
 				state = State.IDLE
 				if failed_pickup:

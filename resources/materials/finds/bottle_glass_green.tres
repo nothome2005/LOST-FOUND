@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://resources/materials/finds/bottle_glass.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 2
+shader = ExtResource("1_shader")
+shader_parameter/glass_tint = Color(0.24, 0.78, 0.44, 1)
+shader_parameter/edge_tint = Color(0.1, 0.62, 0.3, 1)
+shader_parameter/center_alpha = 0.16
+shader_parameter/edge_alpha = 0.76
+shader_parameter/fresnel_power = 2.4
+shader_parameter/roughness_val = 0.05

@@ -641,7 +641,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("TabUnselectedStyle")
 theme_override_styles/pressed = SubResource("TabUnselectedStyle")
 theme_override_styles/hover = SubResource("TabSelectedStyle")
-text = "[03] BESTIARY (29)"
+text = "[03] BESTIARY (32)"
 
 [node name="TabAchievementsButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
 unique_name_in_owner = true
@@ -1153,7 +1153,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 13
-text = "STANDARD PASSENGER EFFECTS (0 / 20)"
+text = "STANDARD PASSENGER EFFECTS (0 / 23)"
 
 [node name="BestiaryStandardGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
 unique_name_in_owner = true

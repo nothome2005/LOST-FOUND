@@ -32,7 +32,7 @@ const ACHIEVEMENT_DEFS: Array[Dictionary] = [
 	{"id": &"first_equip", "title": "Automation Begins", "desc": "Install your first piece of hangar equipment.", "cond": "Own 1 upgrade", "target": 1},
 	{"id": &"equip_5", "title": "Full Workshop", "desc": "Install 5 different equipment upgrades.", "cond": "Own 5 upgrades", "target": 5},
 	{"id": &"bestiary_10", "title": "Lost & Found Curator", "desc": "Catalog 10 unique items in the Bestiary.", "cond": "Discover 10 items", "target": 10},
-	{"id": &"bestiary_all", "title": "Master Archivist", "desc": "Catalog all 20 standard passenger items.", "cond": "Discover 20 standard items", "target": 20},
+	{"id": &"bestiary_all", "title": "Master Archivist", "desc": "Catalog all 23 standard passenger items.", "cond": "Discover 23 standard items", "target": 23},
 	{"id": &"secret_item", "title": "Classified Anomaly", "desc": "Discover a classified crossover item.", "cond": "Discover 1 secret item", "target": 1},
 ]
 
