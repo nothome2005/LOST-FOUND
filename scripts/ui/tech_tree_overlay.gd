@@ -117,6 +117,7 @@ func _ready() -> void:
 	_attach_button_feedback(_tab_achievements_btn)
 	_attach_button_feedback(_buy_btn)
 
+	_tab_bestiary_btn.text = "[03] BESTIARY (%d)" % (FindItemRegistry.ALL_ITEM_IDS.size() + FindItemRegistry.SECRET_ITEM_IDS.size())
 	_build_bestiary_and_achievement_cards()
 
 	if _economy != null:
@@ -224,7 +225,7 @@ func _switch_tab(tab_key: StringName, animate: bool) -> void:
 		&"catalog":
 			_board_heading.text = "[02] TOOLS & AMENITIES (8)"
 		&"bestiary":
-			_board_heading.text = "[03] ITEM BESTIARY (29)"
+			_board_heading.text = "[03] ITEM BESTIARY (%d)" % (FindItemRegistry.ALL_ITEM_IDS.size() + FindItemRegistry.SECRET_ITEM_IDS.size())
 		&"achievements":
 			_board_heading.text = "[04] ACHIEVEMENTS (12)"
 

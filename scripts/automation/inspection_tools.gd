@@ -116,21 +116,12 @@ func cycle_tool() -> void:
 	_economy.notification_posted.emit("INSPECTION TOOLS", "Tools stowed" if product == null else product.display_name, true)
 
 
-## Directly selects or toggles a tool slot by its product ID or 0-based tool index.
+## Directly selects or toggles a tool slot by its product ID.
 func select_tool(id: StringName) -> void:
 	if id == &"":
 		_select(&"")
 		return
 	if not _economy.is_equipment_active(id):
-		return
-	if id == &"uv_light":
-		if equipped != &"uv_light":
-			_select(&"uv_light")
-			_uv_on = true
-			_update_beam_visibility()
-			tools_state_changed.emit(equipped, _uv_on, _carrying)
-		else:
-			toggle_uv()
 		return
 	_select(&"" if equipped == id else id)
 
@@ -146,15 +137,11 @@ func select_slot(slot_index: int) -> bool:
 	return true
 
 
-## Clicking the UV lamp or using the keyboard switches the beam.
+## Toggles the UV lamp between equipped-and-lit and stowed-and-off.
 func toggle_uv() -> bool:
 	if not _economy.is_equipment_active(&"uv_light"):
 		return false
-	if equipped != &"uv_light":
-		_select(&"uv_light")
-	_uv_on = not _uv_on
-	_update_beam_visibility()
-	tools_state_changed.emit(equipped, _uv_on, _carrying)
+	_select(&"" if equipped == &"uv_light" else &"uv_light")
 	return true
 
 
@@ -188,7 +175,7 @@ func reset_uv_aim() -> void:
 
 func _select(id: StringName) -> void:
 	equipped = id
-	_uv_on = false
+	_uv_on = (id == &"uv_light")
 	_update_beam_visibility()
 	for model: Node3D in _grip.get_children():
 		model.visible = model.get_meta(&"product_id") == id

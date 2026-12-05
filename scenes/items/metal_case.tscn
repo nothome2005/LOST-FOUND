@@ -45,6 +45,11 @@ clue_jitter = Vector2(0.055, 0.004)
 
 [node name="BaggageCompartment" type="Node3D" parent="." unique_id=723842583]
 script = ExtResource("inspection_compartment")
+bag_kind = "metal_case"
+compartment_size = Vector3(0.324, 0.098, 0.268)
+compartment_offset = Vector3(0, 0.041, 0)
+corner_radius = 0.018
+use_scene_bounds = true
 
 [node name="Model" parent="." unique_id=884433203 instance=ExtResource("2_model")]
 

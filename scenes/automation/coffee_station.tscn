@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpo33pomau24j" path="res://scripts/automation/automation_station.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bb1tbxq6dtmeh" path="res://assets/3d/automation/coffee_maker/coffee_maker.glb" id="2"]
-[ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="3"]
+[ext_resource type="AudioStream" path="res://resources/audio/coffee_pours.tres" id="3"]
 
 [sub_resource type="BoxShape3D" id="BodyShape"]
 size = Vector3(0.54, 1.24, 0.44)
@@ -23,7 +23,7 @@ unique_name_in_owner = true
 [node name="MachineAudio" type="AudioStreamPlayer3D" parent="." unique_id=1238851301]
 unique_name_in_owner = true
 stream = ExtResource("3")
-volume_db = -6.0
+volume_db = -3.0
 max_distance = 14.0
 bus = &"SFX"
 

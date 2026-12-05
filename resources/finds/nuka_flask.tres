@@ -1,6 +1,57 @@
 [gd_resource type="Resource" script_class="FindItemData" format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/find_item_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/resources/baggage_item_placement.gd" id="placement_script"]
+
+[sub_resource type="Resource" id="Placement_duck_bag"]
+script = ExtResource("placement_script")
+bag_kind = "duck_bag"
+rotation_deg = Vector3(0, 90, 0)
+yaw_jitter_deg = 2
+wall_alignment = "along_long_wall"
+wall_margin = Vector2(0.01, 0.01)
+floor_offset_y = 0
+position_offset_xz = Vector2(0, 0)
+
+[sub_resource type="Resource" id="Placement_travel_duffel"]
+script = ExtResource("placement_script")
+bag_kind = "travel_duffel"
+rotation_deg = Vector3(0, 90, 0)
+yaw_jitter_deg = 2
+wall_alignment = "along_long_wall"
+wall_margin = Vector2(0.008, 0.008)
+floor_offset_y = 0
+position_offset_xz = Vector2(0, 0)
+
+[sub_resource type="Resource" id="Placement_metal_case"]
+script = ExtResource("placement_script")
+bag_kind = "metal_case"
+rotation_deg = Vector3(0, 90, 0)
+yaw_jitter_deg = 2
+wall_alignment = "along_long_wall"
+wall_margin = Vector2(0.008, 0.008)
+floor_offset_y = 0
+position_offset_xz = Vector2(0, 0)
+
+[sub_resource type="Resource" id="Placement_leather_trunk"]
+script = ExtResource("placement_script")
+bag_kind = "leather_trunk"
+rotation_deg = Vector3(0, 90, 0)
+yaw_jitter_deg = 2
+wall_alignment = "along_long_wall"
+wall_margin = Vector2(0.01, 0.01)
+floor_offset_y = 0
+position_offset_xz = Vector2(0, 0)
+
+[sub_resource type="Resource" id="Placement_spinner_suitcase"]
+script = ExtResource("placement_script")
+bag_kind = "spinner_suitcase"
+rotation_deg = Vector3(0, 0, 0)
+yaw_jitter_deg = 2
+wall_alignment = "along_long_wall"
+wall_margin = Vector2(0.01, 0.01)
+floor_offset_y = 0
+position_offset_xz = Vector2(0, 0)
 
 [resource]
 script = ExtResource("1_script")
@@ -11,6 +62,7 @@ description = "Glowing blue 2077-vintage soda. Exceeds 100ml liquid limit — do
 rarity = 2
 base_value = 95
 model_path = "res://assets/3d/finds/nuka_flask/nuka_flask.glb"
-collision_size = Vector3(0.062, 0.058, 0.152)
-collision_center = Vector3(0, 0.029, 0)
+collision_size = Vector3(0.0564, 0.0564, 0.1493)
+collision_center = Vector3(0.0, 0.028, -0.0027)
 material_type = "ceramic"
+baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])

@@ -34,3 +34,24 @@ extends Resource
 @export var shelf_rotation_deg: Vector3 = Vector3.ZERO
 ## Material type for tactile audio response: "metal", "ceramic", "cloth", "paper", "plastic", "general".
 @export var material_type: String = "general"
+## Optional custom liquid ShaderMaterial applied to any BottleLiquid mesh inside the model.
+@export var liquid_material: Material
+## Optional custom glass ShaderMaterial applied to any BottleGlass mesh inside the model.
+@export var glass_material: Material
+
+@export_group("Baggage Packing")
+## Individual resting orientation, wall alignment, and offsets per baggage type.
+@export var baggage_placements: Array[BaggageItemPlacement] = []
+
+
+## Returns the individual placement override for bag_kind, falling back to "default" if configured.
+func get_baggage_placement(bag_kind: String) -> BaggageItemPlacement:
+	var fallback: BaggageItemPlacement = null
+	for entry: BaggageItemPlacement in baggage_placements:
+		if entry == null:
+			continue
+		if entry.bag_kind == bag_kind:
+			return entry
+		if entry.bag_kind == "default" or entry.bag_kind.is_empty():
+			fallback = entry
+	return fallback

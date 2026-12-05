@@ -40,6 +40,8 @@ var _sway_offset: Vector2 = Vector2.ZERO
 var _bob_offset: Vector3 = Vector3.ZERO
 var _bob_phase: float = 0.0
 var _carry_origin: Vector3
+var _default_clearance_shape: Shape3D
+var _find_clearance_shape: SphereShape3D
 var _last_handling_sound_time: int = 0
 
 
@@ -48,6 +50,7 @@ func setup(anchor: Marker3D, clearance: ShapeCast3D) -> void:
 	carry_clearance = clearance
 	if carry_clearance != null:
 		_carry_origin = carry_clearance.position
+		_default_clearance_shape = carry_clearance.shape
 
 
 func physics_update(delta: float, carrier: CharacterBody3D) -> void:
@@ -104,39 +107,68 @@ func physics_update(delta: float, carrier: CharacterBody3D) -> void:
 			_bob_offset = Vector3.ZERO
 
 
+func _configure_clearance_for_held_item() -> bool:
+	if held_item is FindItem:
+		if _find_clearance_shape == null:
+			_find_clearance_shape = SphereShape3D.new()
+		var item: FindItem = held_item as FindItem
+		var half_extents: Vector3 = item.get_half_extents_in_basis(item.transform.basis)
+		_find_clearance_shape.radius = clampf(half_extents.length() + 0.02, 0.06, 0.16)
+		carry_clearance.shape = _find_clearance_shape
+		carry_clearance.position = Vector3.ZERO
+		return true
+	if _default_clearance_shape != null:
+		carry_clearance.shape = _default_clearance_shape
+	carry_clearance.position = _carry_origin
+	return false
+
+
 func update_carry_position() -> void:
 	if held_item == null or carry_clearance == null or carry_anchor == null:
 		return
-	carry_clearance.position = _carry_origin
-	var rest_target: Vector3 = FIND_REST_TARGET if (held_item is FindItem) else CARRY_REST_TARGET
-	var inspect_target: Vector3 = FIND_INSPECT_TARGET if (held_item is FindItem) else CARRY_INSPECT_TARGET
-	var far_target: Vector3 = FIND_FAR_TARGET if (held_item is FindItem) else CARRY_FAR_TARGET
+	var is_find: bool = _configure_clearance_for_held_item()
+	var rest_target: Vector3 = FIND_REST_TARGET if is_find else CARRY_REST_TARGET
+	var inspect_target: Vector3 = FIND_INSPECT_TARGET if is_find else CARRY_INSPECT_TARGET
+	var far_target: Vector3 = FIND_FAR_TARGET if is_find else CARRY_FAR_TARGET
 
 	var desired_target: Vector3
 	if _carry_zoom_current >= 0.0:
 		desired_target = rest_target.lerp(inspect_target, _carry_zoom_current)
 	else:
 		desired_target = rest_target.lerp(far_target, -_carry_zoom_current)
-	carry_clearance.target_position = Vector3.ZERO
-	var sphere: SphereShape3D = carry_clearance.shape as SphereShape3D
 
-	for attempt: int in range(3):
+	var anchor: Vector3
+	var fraction: float = 1.0
+	if is_find:
+		carry_clearance.target_position = desired_target
 		carry_clearance.force_shapecast_update()
-		if not carry_clearance.is_colliding():
-			break
-		for index: int in range(carry_clearance.get_collision_count()):
-			var normal: Vector3 = carry_clearance.get_collision_normal(index)
-			var point: Vector3 = carry_clearance.get_collision_point(index)
-			var distance: float = (carry_clearance.global_position - point).dot(normal)
-			carry_clearance.global_position += normal * maxf(0.0, sphere.radius + 0.03 - distance)
+		fraction = carry_clearance.get_closest_collision_safe_fraction()
+		anchor = desired_target * fraction
+		if fraction >= 0.999:
+			anchor.z = minf(anchor.z, -min_carry_reach())
+		else:
+			anchor.z = minf(anchor.z, -0.08)
+	else:
+		carry_clearance.target_position = Vector3.ZERO
+		var sphere: SphereShape3D = carry_clearance.shape as SphereShape3D
 
-	carry_clearance.target_position = desired_target
-	carry_clearance.force_shapecast_update()
-	var fraction: float = carry_clearance.get_closest_collision_safe_fraction()
-	var anchor: Vector3 = carry_clearance.position - _carry_origin + carry_clearance.target_position * fraction
-	anchor.z = minf(anchor.z, -min_carry_reach())
+		for attempt: int in range(3):
+			carry_clearance.force_shapecast_update()
+			if not carry_clearance.is_colliding():
+				break
+			for index: int in range(carry_clearance.get_collision_count()):
+				var normal: Vector3 = carry_clearance.get_collision_normal(index)
+				var point: Vector3 = carry_clearance.get_collision_point(index)
+				var distance: float = (carry_clearance.global_position - point).dot(normal)
+				carry_clearance.global_position += normal * maxf(0.0, sphere.radius + 0.03 - distance)
 
-	var dynamic_offset: Vector3 = Vector3(_sway_offset.x, _sway_offset.y, 0.0) + _bob_offset
+		carry_clearance.target_position = desired_target
+		carry_clearance.force_shapecast_update()
+		fraction = carry_clearance.get_closest_collision_safe_fraction()
+		anchor = carry_clearance.position - _carry_origin + carry_clearance.target_position * fraction
+		anchor.z = minf(anchor.z, -min_carry_reach())
+
+	var dynamic_offset: Vector3 = (Vector3(_sway_offset.x, _sway_offset.y, 0.0) + _bob_offset) * fraction
 	carry_anchor.position = anchor + dynamic_offset
 
 	var inspect_pitch: float = deg_to_rad(8.5) * clampf(_carry_zoom_current, 0.0, 1.0)
@@ -256,8 +288,12 @@ func pick_up(pickup_item: RigidBody3D, carrier: CharacterBody3D) -> void:
 
 func release_held_item() -> RigidBody3D:
 	var item: RigidBody3D = held_item
-	if item != null and carry_clearance != null:
-		carry_clearance.remove_exception(item)
+	if carry_clearance != null:
+		if item != null:
+			carry_clearance.remove_exception(item)
+		if _default_clearance_shape != null:
+			carry_clearance.shape = _default_clearance_shape
+		carry_clearance.position = _carry_origin
 	held_item = null
 	carry_zoom_target = 0.0
 	_carry_zoom_current = 0.0

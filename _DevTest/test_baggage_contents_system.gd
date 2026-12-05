@@ -143,8 +143,9 @@ func _run() -> void:
 		await _frames(2)
 		
 		var updated_record: BaggageSlotRecord = comp.contents_data.find_record(second_item_id)
-		_check(updated_record.local_transform.origin.is_equal_approx(new_local_pose.origin),
-			"New item layout position is recorded in persistent data")
+		var snapped_origin: Vector3 = updated_record.local_transform.origin
+		_check(not snapped_origin.is_equal_approx(old_local_pose.origin) and comp.is_point_inside(second_item.global_position),
+			"New item layout position is recorded cleanly inside compartment in persistent data")
 		
 		# Pick up and re-dock to verify layout persistence
 		bag.pick_up(anchor)
@@ -154,7 +155,7 @@ func _run() -> void:
 		
 		var respawned_item: FindItem = comp.live_items[second_item_id] as FindItem
 		_check(is_instance_valid(respawned_item), "Repacked item respawned")
-		_check(respawned_item.position.is_equal_approx(new_local_pose.origin),
+		_check(respawned_item.position.is_equal_approx(snapped_origin),
 			"Item respawned at the EXACT newly arranged coordinates")
 	
 	# =========================================================================

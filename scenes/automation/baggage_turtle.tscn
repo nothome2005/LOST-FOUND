@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhyprui20ojm2" path="res://scripts/automation/baggage_turtle.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://gblgbdeel2rq" path="res://assets/3d/automation/baggage_turtle/baggage_turtle.glb" id="2"]
+[ext_resource type="AudioStream" uid="uid://cw3aydmh1etc4" path="res://assets/audio/turtle_motor_loop.wav" id="3_motor"]
 
 [sub_resource type="SphereShape3D" id="TurtleBody"]
 radius = 0.42
@@ -123,3 +124,10 @@ libraries/ = SubResource("ScoopLibrary")
 [node name="TrackAnimation" type="AnimationPlayer" parent="." unique_id=1520427206]
 unique_name_in_owner = true
 libraries/ = SubResource("TrackLibrary")
+
+[node name="MotorAudio" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_motor")
+volume_db = -12.0
+max_distance = 16.0
+bus = &"SFX"

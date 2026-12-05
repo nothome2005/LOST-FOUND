@@ -44,7 +44,7 @@ custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="DialCanvas" type="Control" parent="Center/DialPanel"]
+[node name="DialContent" type="Control" parent="Center/DialPanel"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -54,7 +54,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PromptCenter" type="CenterContainer" parent="Center/DialPanel"]
+[node name="DialCanvas" type="Control" parent="Center/DialPanel/DialContent"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,13 +64,22 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBox" type="VBoxContainer" parent="Center/DialPanel/PromptCenter"]
+[node name="PromptCenter" type="CenterContainer" parent="Center/DialPanel/DialContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/DialPanel/DialContent/PromptCenter"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="Center/DialPanel/PromptCenter/VBox"]
+[node name="TitleLabel" type="Label" parent="Center/DialPanel/DialContent/PromptCenter/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.92, 0.94, 0.9)
@@ -78,13 +88,13 @@ theme_override_font_sizes/font_size = 11
 text = "PICK LOCK"
 horizontal_alignment = 1
 
-[node name="KeyBadge" type="PanelContainer" parent="Center/DialPanel/PromptCenter/VBox"]
+[node name="KeyBadge" type="PanelContainer" parent="Center/DialPanel/DialContent/PromptCenter/VBox"]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("KeyBadgeStyle")
 
-[node name="PromptLabel" type="Label" parent="Center/DialPanel/PromptCenter/VBox/KeyBadge"]
+[node name="PromptLabel" type="Label" parent="Center/DialPanel/DialContent/PromptCenter/VBox/KeyBadge"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)

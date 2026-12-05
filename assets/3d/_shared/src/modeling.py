@@ -14,21 +14,28 @@ def _linear(value):
     return ((channel + 0.055) / 1.055) ** 2.4
 
 
-def material(name, hex_color, roughness=0.65, metallic=0.0, emission=0.0):
+def material(name, hex_color, roughness=0.65, metallic=0.0, emission=0.0, alpha=1.0, coat=0.0):
     existing = bpy.data.materials.get(name)
     if existing is not None:
         return existing
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
-    rgba = tuple(_linear(int(hex_color[i:i + 2], 16)) for i in (0, 2, 4)) + (1.0,)
+    rgba = tuple(_linear(int(hex_color[i:i + 2], 16)) for i in (0, 2, 4)) + (alpha,)
     mat.diffuse_color = rgba
     shader = mat.node_tree.nodes.get("Principled BSDF")
-    shader.inputs["Base Color"].default_value = rgba
+    shader.inputs["Base Color"].default_value = rgba[:3] + (1.0,)
     shader.inputs["Roughness"].default_value = roughness
     shader.inputs["Metallic"].default_value = metallic
     if emission:
-        shader.inputs["Emission Color"].default_value = rgba
+        shader.inputs["Emission Color"].default_value = rgba[:3] + (1.0,)
         shader.inputs["Emission Strength"].default_value = emission
+    if alpha < 0.999:
+        if "Alpha" in shader.inputs:
+            shader.inputs["Alpha"].default_value = alpha
+        if hasattr(mat, "blend_method"):
+            mat.blend_method = "BLEND"
+    if coat > 0.0 and "Coat Weight" in shader.inputs:
+        shader.inputs["Coat Weight"].default_value = coat
     return mat
 
 
@@ -188,7 +195,7 @@ def _merge_export_meshes(scene):
     depsgraph = bpy.context.evaluated_depsgraph_get()
     batches = []
     for (parent, merge_name), pieces in groups.items():
-        vertices, faces, face_materials, materials = [], [], [], []
+        vertices, faces, face_materials, face_smooth, materials = [], [], [], [], []
         for piece in pieces:
             evaluated = piece.evaluated_get(depsgraph)
             baked = evaluated.to_mesh()
@@ -200,18 +207,20 @@ def _merge_export_meshes(scene):
                 if mat not in materials:
                     materials.append(mat)
                 face_materials.append(materials.index(mat))
+                face_smooth.append(bool(polygon.use_smooth))
             evaluated.to_mesh_clear()
-        batches.append((parent, merge_name, pieces, vertices, faces, face_materials, materials))
+        batches.append((parent, merge_name, pieces, vertices, faces, face_materials, face_smooth, materials))
 
-    for parent, merge_name, pieces, vertices, faces, face_materials, materials in batches:
+    for parent, merge_name, pieces, vertices, faces, face_materials, face_smooth, materials in batches:
         name = merge_name or (pieces[0].name if len(pieces) == 1 else parent.name + "Mesh")
         for piece in pieces:
             bpy.data.objects.remove(piece, do_unlink=True)
         combined = mesh(name, vertices, faces, materials[0], (0, 0, 0), parent)
         for mat in materials[1:]:
             combined.data.materials.append(mat)
-        for polygon, index in zip(combined.data.polygons, face_materials):
+        for polygon, index, is_smooth in zip(combined.data.polygons, face_materials, face_smooth):
             polygon.material_index = index
+            polygon.use_smooth = is_smooth
         if not combined.data.uv_layers:
             bpy.context.view_layer.objects.active = combined
             combined.select_set(True)

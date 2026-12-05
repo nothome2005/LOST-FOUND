@@ -1,0 +1,16 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" uid="uid://dpbdnsgl2j0v7" path="res://assets/audio/padlock_unlock_1.wav" id="1_first"]
+[ext_resource type="AudioStream" uid="uid://b2scjmgojw1md" path="res://assets/audio/padlock_unlock_2.wav" id="2_second"]
+[ext_resource type="AudioStream" uid="uid://chnv0lxiken62" path="res://assets/audio/padlock_unlock_3.wav" id="3_third"]
+[ext_resource type="AudioStream" uid="uid://bhw07p0ypqhh8" path="res://assets/audio/padlock_unlock_4.wav" id="4_fourth"]
+
+[resource]
+playback_mode = 2
+random_pitch = 1.07
+random_volume_offset_db = 1.2
+streams_count = 4
+stream_0/stream = ExtResource("1_first")
+stream_1/stream = ExtResource("2_second")
+stream_2/stream = ExtResource("3_third")
+stream_3/stream = ExtResource("4_fourth")

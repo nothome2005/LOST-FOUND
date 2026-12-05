@@ -17,6 +17,7 @@ signal dropped
 @onready var model_container: Node3D = %ModelContainer
 @onready var drop_audio: AudioStreamPlayer3D = %DropAudio
 @onready var pickup_audio: AudioStreamPlayer3D = %PickupAudio
+@onready var liquid_slosh: LiquidSloshComponent = %LiquidSloshComponent
 
 var item_id: StringName = &""
 var display_name: String = "Item"
@@ -59,6 +60,8 @@ func setup_item(data: FindItemData) -> void:
 		pickup_audio = get_node_or_null("%PickupAudio") as AudioStreamPlayer3D
 	if drop_audio == null:
 		drop_audio = get_node_or_null("%DropAudio") as AudioStreamPlayer3D
+	if liquid_slosh == null:
+		liquid_slosh = get_node_or_null("%LiquidSloshComponent") as LiquidSloshComponent
 
 	# Clear previous model instances if any
 	if model_container != null:
@@ -71,6 +74,8 @@ func setup_item(data: FindItemData) -> void:
 			var model: Node3D = scene.instantiate() as Node3D
 			if model != null:
 				model_container.add_child(model)
+				if liquid_slosh != null:
+					liquid_slosh.bind_model(model, data)
 
 	# Configure collision shapes matching the item's dimensions
 	var box: BoxShape3D = BoxShape3D.new()
@@ -204,6 +209,7 @@ func pick_up(anchor: Node3D) -> void:
 		if not (p is BaggageCompartment) and not p.is_in_group("intake_bin_contents"):
 			_home = p
 	freeze = true
+	scale = Vector3.ONE
 	collision_layer = 0
 	collision_mask = 0
 	linear_velocity = Vector3.ZERO
@@ -285,6 +291,7 @@ func place(at: Transform3D) -> void:
 	if world_parent != null and get_parent() != world_parent:
 		reparent(world_parent)
 	global_transform = at
+	scale = Vector3.ONE
 	freeze = true
 	collision_layer = 2
 	collision_mask = 7
@@ -302,6 +309,7 @@ func throw(velocity: Vector3, spin: Vector3) -> void:
 	var world_parent: Node = _get_world_parent()
 	if world_parent != null and get_parent() != world_parent:
 		reparent(world_parent)
+	scale = Vector3.ONE
 	freeze = false
 	collision_layer = 2
 	collision_mask = 7

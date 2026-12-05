@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://resources/materials/finds/bottle_liquid.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_shader")
+shader_parameter/liquid_color = Color(0.075, 0.016, 0.006, 1)
+shader_parameter/rim_color = Color(0.56, 0.14, 0.025, 1)
+shader_parameter/surface_color = Color(0.32, 0.11, 0.03, 1)
+shader_parameter/foam_color = Color(0.88, 0.68, 0.42, 1)
+shader_parameter/center_y_local = 0.092
+shader_parameter/fill_offset = 0.014
+shader_parameter/wobble = Vector2(0, 0)
+shader_parameter/idle_ripple = 0.0018
+shader_parameter/bubble_density = 1.05
+shader_parameter/bubble_speed = 1.0
+shader_parameter/clarity = 0.03
+shader_parameter/roughness_val = 0.06

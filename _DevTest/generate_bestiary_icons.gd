@@ -75,6 +75,14 @@ func _run() -> void:
 		var inst: Node3D = packed.instantiate() as Node3D
 		if inst == null:
 			continue
+		if data.glass_material != null:
+			var glass_mesh: MeshInstance3D = inst.find_child("BottleGlass", true, false) as MeshInstance3D
+			if glass_mesh != null:
+				glass_mesh.material_override = data.glass_material
+		if data.liquid_material != null:
+			var liquid_mesh: MeshInstance3D = inst.find_child("BottleLiquid", true, false) as MeshInstance3D
+			if liquid_mesh != null:
+				liquid_mesh.material_override = data.liquid_material.duplicate() as Material
 		if data.shelf_rotation_deg != Vector3.ZERO:
 			inst.rotation_degrees = data.shelf_rotation_deg
 		elif data.natural_rotation_deg != Vector3.ZERO:

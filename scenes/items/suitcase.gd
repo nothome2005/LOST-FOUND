@@ -150,7 +150,8 @@ func _init_compartment() -> void:
 		kind = "metal_case"
 	elif "leather" in lower_name or "trunk" in lower_name:
 		kind = "leather_trunk"
-	compartment.set_bag_kind(kind)
+	if not compartment.use_scene_bounds or compartment.bag_kind != kind:
+		compartment.set_bag_kind(kind)
 	if contents_data != null:
 		compartment.contents_data = contents_data
 	if opening != null and not opening.opened.is_connected(_on_opening_opened):
