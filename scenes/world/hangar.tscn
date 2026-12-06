@@ -296,7 +296,7 @@ size = Vector2(0.016, 0.016)
 [node name="Hangar" type="Node3D" unique_id=591060251]
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1878055460]
-quality = 3
+visible = false
 supersampling = true
 directional = true
 interior = true
@@ -1052,11 +1052,12 @@ transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, 0, 3.95,
 light_color = Color(1, 0.94, 0.84, 1)
 light_energy = 3.0
 light_indirect_energy = 1.4
-light_size = 0.6
+light_size = 0.25
 light_specular = 0.4
 shadow_enabled = true
 shadow_bias = 0.045
-shadow_blur = 1.5
+shadow_normal_bias = 1.2
+shadow_blur = 1.2
 spot_range = 8.5
 spot_attenuation = 0.72
 spot_angle = 78.0

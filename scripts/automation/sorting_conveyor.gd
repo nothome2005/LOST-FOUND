@@ -27,6 +27,8 @@ class Position:
 	var distance: float
 	var scanned: bool
 	var infeed_offset: Vector3
+	var shadow_suppressed: bool
+	var base_scale: Vector3 = Vector3.ONE
 
 var bag: Suitcase:
 	get:
@@ -102,11 +104,16 @@ func place_item(candidate: RigidBody3D, nozzle: Marker3D = null) -> bool:
 		return false
 	var slot: Position = Position.new()
 	slot.luggage = luggage
+	slot.base_scale = luggage.scale
 	if nozzle != null:
 		slot.infeed_offset = nozzle.global_position - _entry.global_position
+		slot.shadow_suppressed = true
+		_set_luggage_cast_shadow(luggage, false)
 	luggage.begin_automatic_transfer(_entry)
 	luggage.global_transform = _entry.global_transform
 	luggage.global_position += slot.infeed_offset
+	if nozzle != null:
+		luggage.scale = slot.base_scale * 0.25
 	luggage.show()
 	_positions.append(slot)
 	return true
@@ -126,7 +133,13 @@ func _physics_process(delta: float) -> void:
 			continue
 		if slot.distance < limit:
 			slot.distance = minf(slot.distance + travel, limit)
-			var infeed: Vector3 = slot.infeed_offset * (1.0 - smoothstep(0.0, bag_spacing * 0.5, slot.distance))
+			var infeed_t: float = 1.0 - smoothstep(0.0, bag_spacing * 0.5, slot.distance)
+			var infeed: Vector3 = slot.infeed_offset * infeed_t
+			if slot.shadow_suppressed and slot.distance >= 1.05:
+				slot.shadow_suppressed = false
+				_set_luggage_cast_shadow(slot.luggage, true)
+			if slot.infeed_offset != Vector3.ZERO:
+				slot.luggage.scale = slot.base_scale * lerpf(1.0, 0.25, infeed_t)
 			slot.luggage.global_position = _entry.global_position + _travel_direction * slot.distance + infeed
 		limit = slot.distance - bag_spacing
 		if not slot.scanned and slot.distance >= _analysis_distance:
@@ -142,9 +155,19 @@ func _physics_process(delta: float) -> void:
 ## Releases the exit slot after a successful downstream handoff.
 func release() -> void:
 	waiting_at_exit = false
-	_positions.pop_front()
+	var popped: Position = _positions.pop_front()
+	if popped != null and is_instance_valid(popped.luggage):
+		popped.luggage.scale = popped.base_scale
+		if popped.shadow_suppressed:
+			_set_luggage_cast_shadow(popped.luggage, true)
 	if _entry_is_clear():
 		entry_available.emit()
+
+
+func _set_luggage_cast_shadow(root_node: Node, enabled: bool) -> void:
+	var mode: GeometryInstance3D.ShadowCastingSetting = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if enabled else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for child: Node in root_node.find_children("*", "GeometryInstance3D", true, false):
+		(child as GeometryInstance3D).cast_shadow = mode
 
 
 ## Drops the current bag into the manual collection area.
