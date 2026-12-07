@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/style_presets/materials/realistic_luggage_outline.tres" id="2_mat"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"realistic_luggage_outline"
+display_name = "Realistic (Luggage Ink)"
+description = "Realistic Cinematic PBR paired with the original ink outline applied strictly to luggage items."
+material = ExtResource("2_mat")
+requires_luggage_stencil = true

@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3 uid="uid://ddp5sfmussqan"]
 
-[ext_resource type="Script" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
-[ext_resource type="Material" path="res://resources/style_presets/materials/anime_cel.tres" id="2_mat"]
+[ext_resource type="Script" uid="uid://cjr6uvwoey6lk" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" uid="uid://b556h4bfki6qs" path="res://resources/style_presets/materials/anime_cel.tres" id="2_mat"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"anime_cel"
-display_name = "Anime (Cel-Shaded)"
-description = "Clean flattened anime surfaces, crisp 4-band cel shading with cool indigo shadows, stepped rim light, and fine anime lineart."
+display_name = "Anime (Clean Cel)"
+description = "Frequency-separated clean anime planes, smooth 4-band cel shading with cool indigo shadows, crisp lineart, and subtle rim highlight."
 material = ExtResource("2_mat")
