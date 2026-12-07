@@ -1272,6 +1272,78 @@ MODELS = {
 }
 
 
+def _prepare_mesh_for_join(obj):
+    """Convert CURVE/TEXT to MESH, bake modifiers, and normalize UV layer name."""
+    if obj.type not in ("MESH", "CURVE", "FONT", "SURFACE"):
+        return None
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    if obj.type != "MESH" or len(obj.modifiers) > 0:
+        bpy.ops.object.convert(target="MESH")
+        obj = bpy.context.view_layer.objects.active
+    mesh = obj.data
+    if mesh is not None:
+        if len(mesh.uv_layers) == 0:
+            mesh.uv_layers.new(name="UVMap")
+        else:
+            mesh.uv_layers[0].name = "UVMap"
+    return obj
+
+
+def _join_mesh_group(meshes, target_name, parent=None):
+    """Join a list of MESH objects into a single multi-material mesh."""
+    meshes = [m for m in meshes if m is not None and m.name in bpy.data.objects and m.type == "MESH"]
+    if not meshes:
+        return None
+    if len(meshes) == 1:
+        only = meshes[0]
+        only.name = target_name
+        return only
+    bpy.ops.object.select_all(action="DESELECT")
+    for m in meshes:
+        m.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    bpy.ops.object.join()
+    joined = bpy.context.view_layer.objects.active
+    joined.name = target_name
+    if parent is not None and joined.parent != parent:
+        pose = joined.matrix_world.copy()
+        joined.parent = parent
+        joined.matrix_world = pose
+    return joined
+
+
+def join_scene_meshes(preserve_names=()):
+    """Join static meshes into a single Body mesh and merge direct children per pivot."""
+    preserve = set(preserve_names)
+    # 1. Convert all curves/text and bake modifiers while preserving hierarchy.
+    all_objs = list(bpy.context.scene.objects)
+    for obj in all_objs:
+        if obj.name in bpy.data.objects and obj.type in ("MESH", "CURVE", "FONT", "SURFACE"):
+            _prepare_mesh_for_join(obj)
+
+    bpy.context.view_layer.update()
+
+    # 2. For each EMPTY pivot, merge ONLY its direct child MESH objects (not nested pivots).
+    empties = [o for o in bpy.context.scene.objects if o.type == "EMPTY"]
+    for empty in empties:
+        direct_meshes = [
+            c for c in list(empty.children)
+            if c.type == "MESH" and c.name not in preserve
+        ]
+        if len(direct_meshes) > 1:
+            _join_mesh_group(direct_meshes, f"{empty.name}Mesh", parent=empty)
+
+    # 3. Merge all unparented MESH objects outside preserve_names into a single Body mesh.
+    root_meshes = [
+        o for o in list(bpy.context.scene.objects)
+        if o.type == "MESH" and o.parent is None and o.name not in preserve
+    ]
+    if len(root_meshes) > 1:
+        _join_mesh_group(root_meshes, "Body", parent=None)
+
+
 def export(name, destination):
     dest = Path(destination)
     (dest / "src").mkdir(parents=True, exist_ok=True)
@@ -1289,6 +1361,8 @@ def export(name, destination):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     materials()
     MODELS[name]()
+    preserve = ("PassIndicator", "HoldIndicator") if name == "conveyor_analyzer" else ()
+    join_scene_meshes(preserve_names=preserve)
     bpy.context.scene.unit_settings.system = "METRIC"
     bpy.context.preferences.filepaths.save_version = 0
     for image in bpy.data.images:

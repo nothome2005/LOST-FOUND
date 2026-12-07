@@ -56,12 +56,14 @@ func _ready() -> void:
 		luggage_detector.body_exited.connect(_on_luggage_detector_body_changed)
 	_set_shaft_barrier(false)
 	_update_player_in_cage()
+	set_physics_process(false)
 
 
 func _physics_process(_delta: float) -> void:
 	if not is_active:
-		_update_player_in_cage()
 		_refresh_receiver()
+		if _receiver.visible == _receiver_requested:
+			set_physics_process(false)
 
 
 ## Starts full automatic descent, archival, and ascent cycle.
@@ -139,6 +141,7 @@ func set_automatic_intake(enabled: bool, has_main: bool = true, has_auto: bool =
 	_receiver_requested = enabled
 	_receiver.configure_branches(has_main, has_auto, has_chute)
 	_refresh_receiver()
+	set_physics_process(_receiver.visible != _receiver_requested)
 
 
 func _refresh_receiver() -> void:
@@ -247,6 +250,8 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		if trigger_button != null:
 			trigger_button.set_busy(false)
 		_update_player_in_cage()
+		_refresh_receiver()
+		set_physics_process(_receiver.visible != _receiver_requested)
 		cycle_completed.emit()
 
 

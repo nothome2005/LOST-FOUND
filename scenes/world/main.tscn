@@ -17,6 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://d4bfwjcc6amsk" path="res://assets/audio/landing_thud.wav" id="19_thud"]
 [ext_resource type="PackedScene" uid="uid://cctfi36bvbewt" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
 [ext_resource type="PackedScene" uid="uid://fl57br5m8y" path="res://scenes/automation/sorting_operation.tscn" id="21_sorting"]
+[ext_resource type="Script" path="res://scripts/world/visual_style_applier.gd" id="22_style_applier"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -29,10 +30,10 @@ script = ExtResource("1_main")
 process_mode = 1
 
 [node name="Sun" parent="Hangar/Lighting" parent_id_path=PackedInt32Array(1241147942, 1444874443) index="3" unique_id=1028045526]
-directional_shadow_split_1 = 0.054
-directional_shadow_split_2 = 0.15
-directional_shadow_split_3 = 0.44
-directional_shadow_max_distance = 120.0
+directional_shadow_split_1 = 0.06
+directional_shadow_split_2 = 0.18
+directional_shadow_split_3 = 0.46
+directional_shadow_max_distance = 110.0
 [node name="Yard" parent="." unique_id=1452443455 instance=ExtResource("2_yard")]
 process_mode = 1
 
@@ -45,12 +46,14 @@ visible = false
 
 [node name="WarehouseStyle" type="MeshInstance3D" parent="." unique_id=2002705593]
 unique_name_in_owner = true
+process_mode = 3
 material_override = ExtResource("15_style")
 cast_shadow = 0
 extra_cull_margin = 16384.0
 ignore_occlusion_culling = true
 gi_mode = 0
 mesh = SubResource("QuadMesh_warehouse_style")
+script = ExtResource("22_style_applier")
 
 [node name="Player" parent="." unique_id=90095316 instance=ExtResource("3_player")]
 unique_name_in_owner = true

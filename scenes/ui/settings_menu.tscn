@@ -183,35 +183,49 @@ metadata/_tab_index = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 10
 
 [node name="VideoGrid" type="GridContainer" parent="Tabs/VideoTab/VideoContent" unique_id=2035570270]
 layout_mode = 2
 theme_override_constants/h_separation = 24
-theme_override_constants/v_separation = 16
+theme_override_constants/v_separation = 10
 columns = 2
 
 [node name="FrameRateLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=2073602068]
-custom_minimum_size = Vector2(260, 48)
+custom_minimum_size = Vector2(260, 40)
 layout_mode = 2
 text = "Frame Rate Limit"
 vertical_alignment = 1
 
 [node name="FrameRateOption" type="OptionButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1759960242]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 48)
+custom_minimum_size = Vector2(320, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VisualStyleLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=2073602069]
+custom_minimum_size = Vector2(260, 40)
+layout_mode = 2
+text = "Visual Style"
+vertical_alignment = 1
+
+[node name="VisualStyleOption" type="OptionButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1759960243]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
 [node name="VSyncLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=919271049]
-custom_minimum_size = Vector2(260, 48)
+custom_minimum_size = Vector2(260, 40)
 layout_mode = 2
 text = "V-Sync"
 vertical_alignment = 1
 
 [node name="VSyncCheck" type="CheckButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1938231730]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(44, 48)
+custom_minimum_size = Vector2(44, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -234,14 +248,14 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="FullscreenLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=523743316]
-custom_minimum_size = Vector2(260, 48)
+custom_minimum_size = Vector2(260, 40)
 layout_mode = 2
 text = "Fullscreen"
 vertical_alignment = 1
 
 [node name="FullscreenCheck" type="CheckButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1767803038]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(44, 48)
+custom_minimum_size = Vector2(44, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -264,7 +278,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="FpsLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1753394253]
-custom_minimum_size = Vector2(260, 48)
+custom_minimum_size = Vector2(260, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.6, 0.45, 1)
 theme_override_font_sizes/font_size = 15
@@ -273,13 +287,20 @@ vertical_alignment = 1
 
 [node name="FpsValue" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1259037156]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_colors/font_color = Color(0.85, 0.55, 0.16, 1)
 theme_override_font_sizes/font_size = 15
 text = "0 FPS"
 vertical_alignment = 1
+
+[node name="StyleHotkeyHint" type="Label" parent="Tabs/VideoTab/VideoContent" unique_id=1259037157]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.58, 0.44, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "Hotkeys: [ / ] or F6 / F7 to switch in-game  ·  \\ or F8 to reset to Original"
+horizontal_alignment = 1
 
 [node name="CloseButton" type="Button" parent="." unique_id=1526139450]
 unique_name_in_owner = true
@@ -302,6 +323,7 @@ autostart = true
 [connection signal="value_changed" from="Tabs/AudioTab/AudioContent/AudioGrid/EffectsRow/EffectsSlider" to="." method="_on_effects_slider_value_changed"]
 [connection signal="value_changed" from="Tabs/AudioTab/AudioContent/AudioGrid/AmbienceRow/AmbienceSlider" to="." method="_on_ambience_slider_value_changed"]
 [connection signal="item_selected" from="Tabs/VideoTab/VideoContent/VideoGrid/FrameRateOption" to="." method="_on_frame_rate_selected"]
+[connection signal="item_selected" from="Tabs/VideoTab/VideoContent/VideoGrid/VisualStyleOption" to="." method="_on_visual_style_selected"]
 [connection signal="toggled" from="Tabs/VideoTab/VideoContent/VideoGrid/VSyncCheck" to="." method="_on_vsync_toggled"]
 [connection signal="toggled" from="Tabs/VideoTab/VideoContent/VideoGrid/FullscreenCheck" to="." method="_on_fullscreen_toggled"]
 [connection signal="pressed" from="CloseButton" to="." method="_on_close_pressed"]

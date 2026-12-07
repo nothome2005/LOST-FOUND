@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://dupvbad0svh64" path="res://assets/3d/baggage/leather_trunk/leather_trunk.glb" id="prop_trunk"]
 [ext_resource type="PackedScene" uid="uid://vmswj45cspd0" path="res://assets/3d/ui/unlock_secrets_button/unlock_secrets_button.glb" id="prop_unlock_secrets"]
 [ext_resource type="PackedScene" uid="uid://eoerf75nsyuw" path="res://assets/3d/environment/wall_clock/wall_clock.glb" id="prop_wall_clock"]
+[ext_resource type="Script" path="res://scripts/world/visual_style_applier.gd" id="17_style_applier"]
 
 [sub_resource type="Environment" id="Environment_menu"]
 background_mode = 1
@@ -84,12 +85,14 @@ environment = SubResource("Environment_menu")
 
 [node name="WarehouseStyle" type="MeshInstance3D" parent="." unique_id=2135789997]
 unique_name_in_owner = true
+process_mode = 3
 material_override = ExtResource("3_warehouse_style")
 cast_shadow = 0
 extra_cull_margin = 64.0
 ignore_occlusion_culling = true
 gi_mode = 0
 mesh = SubResource("QuadMesh_warehouse_style")
+script = ExtResource("17_style_applier")
 
 [node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=1619734144]
 transform = Transform3D(0.819152, 0, 0.573576, 0.269278, 0.882948, -0.384569, -0.506438, 0.469472, 0.723268, 0, 0, 0)

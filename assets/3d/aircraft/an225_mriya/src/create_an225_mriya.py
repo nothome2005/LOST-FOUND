@@ -1135,6 +1135,58 @@ for screen in bpy.data.screens:
             area.spaces.active.region_3d.view_location = Vector((0, 0, 7))
             area.spaces.active.clip_end = 2000
             area.spaces.active.shading.type = "MATERIAL"
+def _merge_aircraft_meshes():
+    ramp_hinge = bpy.data.objects.get("RearCargoRampHinge")
+
+    def is_under_ramp(obj):
+        p = obj.parent
+        while p is not None:
+            if p == ramp_hinge:
+                return True
+            p = p.parent
+        return False
+
+    # Bake all modifiers and convert any non-mesh geometry in model_collection
+    for obj in list(model_collection.objects):
+        if obj.type in ("MESH", "CURVE", "FONT", "SURFACE"):
+            bpy.ops.object.select_all(action="DESELECT")
+            obj.select_set(True)
+            bpy.context.view_layer.objects.active = obj
+            if obj.type != "MESH" or len(obj.modifiers) > 0:
+                bpy.ops.object.convert(target="MESH")
+
+    bpy.context.view_layer.update()
+
+    ramp_meshes = [o for o in model_collection.objects if o.type == "MESH" and is_under_ramp(o)]
+    airframe_meshes = [o for o in model_collection.objects if o.type == "MESH" and not is_under_ramp(o)]
+
+    def _join_into(meshes, name, parent):
+        if not meshes:
+            return None
+        bpy.ops.object.select_all(action="DESELECT")
+        for m in meshes:
+            m.select_set(True)
+        bpy.context.view_layer.objects.active = meshes[0]
+        if len(meshes) > 1:
+            bpy.ops.object.join()
+        joined = bpy.context.view_layer.objects.active
+        joined.name = name
+        pose = joined.matrix_world.copy()
+        joined.parent = parent
+        joined.matrix_world = pose
+        return joined
+
+    _join_into(ramp_meshes, "RampMesh", ramp_hinge)
+    _join_into(airframe_meshes, "AirframeMesh", root)
+
+    # Remove now-empty intermediate group Empties (keep root and RearCargoRampHinge)
+    keep = {root, ramp_hinge}
+    for obj in list(model_collection.objects):
+        if obj.type == "EMPTY" and obj not in keep and len(obj.children) == 0:
+            bpy.data.objects.remove(obj, do_unlink=True)
+
+
+_merge_aircraft_meshes()
 bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
 
 EXPORT.parent.mkdir(parents=True, exist_ok=True)

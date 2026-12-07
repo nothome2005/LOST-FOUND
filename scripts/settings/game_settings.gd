@@ -8,11 +8,13 @@ signal bus_volume_changed(bus_name: StringName, volume: float)
 signal frame_rate_changed(max_fps: int)
 signal vsync_changed(enabled: bool)
 signal fullscreen_changed(enabled: bool)
+signal visual_style_changed(style_id: StringName)
 signal secrets_changed
 
 const CONFIG_PATH: String = "user://settings.cfg"
 const AUDIO_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX", &"Ambience"]
 const PROFILE: SettingsProfile = preload("res://resources/settings/settings_profile.tres")
+const STYLE_CATALOG: VisualStyleCatalog = preload("res://resources/style_presets/visual_style_catalog.tres")
 
 const SECRET_EVENT_DEFS: Array[Dictionary] = [
 	{
@@ -55,6 +57,8 @@ var frame_rate: int = 0
 var vsync_enabled: bool = true
 ## Whether the main window occupies the whole screen.
 var fullscreen_enabled: bool = false
+## Active post-processing visual style preset ID.
+var visual_style_id: StringName = &"original"
 ## Master toggle for Easter-egg secret events during shifts.
 var secrets_enabled: bool = true
 ## Per-event spawn probability (0.0 .. 1.0).
@@ -118,6 +122,56 @@ func set_fullscreen(enabled: bool) -> void:
 	fullscreen_changed.emit(fullscreen_enabled)
 
 
+## Returns all selectable visual style presets in catalog order.
+func get_visual_style_presets() -> Array[VisualStylePreset]:
+	return STYLE_CATALOG.presets
+
+
+## Returns the VisualStylePreset matching the given ID (or the active preset when empty).
+func get_visual_style_preset(style_id: StringName = &"") -> VisualStylePreset:
+	var lookup: StringName = visual_style_id if style_id == &"" else style_id
+	return STYLE_CATALOG.get_preset(lookup)
+
+
+## Returns the active VisualStylePreset resource.
+func get_active_visual_style_preset() -> VisualStylePreset:
+	return STYLE_CATALOG.get_preset(visual_style_id)
+
+
+## Returns the 0-based index of the active visual style preset.
+func get_active_visual_style_index() -> int:
+	return STYLE_CATALOG.get_index_by_id(visual_style_id)
+
+
+## Switches to the given visual style preset ID and notifies listeners.
+func set_visual_style(style_id: StringName) -> void:
+	var resolved: VisualStylePreset = STYLE_CATALOG.get_preset(style_id)
+	var target_id: StringName = resolved.id if resolved != null else &"original"
+	if visual_style_id == target_id:
+		return
+	visual_style_id = target_id
+	visual_style_changed.emit(visual_style_id)
+
+
+## Advances the active visual style preset by step (wraps around) and returns it.
+func cycle_visual_style(step: int) -> VisualStylePreset:
+	var presets: Array[VisualStylePreset] = STYLE_CATALOG.presets
+	if presets.is_empty():
+		return null
+	var count: int = presets.size()
+	var current: int = STYLE_CATALOG.get_index_by_id(visual_style_id)
+	var next_index: int = posmod(current + step, count)
+	var next_preset: VisualStylePreset = presets[next_index]
+	if next_preset != null:
+		set_visual_style(next_preset.id)
+	return next_preset
+
+
+## Restores the untouched default visual style immediately.
+func reset_visual_style() -> void:
+	set_visual_style(PROFILE.default_visual_style)
+
+
 ## Writes the current values so the next launch restores them.
 func save_settings() -> void:
 	var config: ConfigFile = ConfigFile.new()
@@ -126,6 +180,7 @@ func save_settings() -> void:
 	config.set_value("video", "frame_rate", frame_rate)
 	config.set_value("video", "vsync", vsync_enabled)
 	config.set_value("video", "fullscreen", fullscreen_enabled)
+	config.set_value("video", "visual_style", String(visual_style_id))
 	config.set_value("secrets", "enabled", secrets_enabled)
 	for def: Dictionary in SECRET_EVENT_DEFS:
 		var ev_id: StringName = def["id"] as StringName
@@ -139,6 +194,7 @@ func _load_settings() -> void:
 	frame_rate = PROFILE.default_frame_rate
 	vsync_enabled = PROFILE.default_vsync
 	fullscreen_enabled = PROFILE.default_fullscreen
+	visual_style_id = PROFILE.default_visual_style
 	for bus_name: StringName in AUDIO_BUSES:
 		bus_volumes[bus_name] = _default_volume(bus_name)
 	secrets_enabled = true
@@ -156,6 +212,9 @@ func _load_settings() -> void:
 	frame_rate = stored_rate if PROFILE.frame_rate_options.has(stored_rate) else PROFILE.default_frame_rate
 	vsync_enabled = bool(config.get_value("video", "vsync", PROFILE.default_vsync))
 	fullscreen_enabled = bool(config.get_value("video", "fullscreen", PROFILE.default_fullscreen))
+	var stored_style: StringName = StringName(String(config.get_value("video", "visual_style", String(PROFILE.default_visual_style))))
+	var resolved_style: VisualStylePreset = STYLE_CATALOG.get_preset(stored_style)
+	visual_style_id = resolved_style.id if resolved_style != null else PROFILE.default_visual_style
 	secrets_enabled = bool(config.get_value("secrets", "enabled", true))
 	for def: Dictionary in SECRET_EVENT_DEFS:
 		var ev_id: StringName = def["id"] as StringName

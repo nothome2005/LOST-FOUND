@@ -1,0 +1,65 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://rjh32eej0cfq"]
+
+[ext_resource type="Shader" uid="uid://dgv31xj5psf6b" path="res://resources/style_presets/visual_style_post.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "Style Anime Cel"
+render_priority = -128
+shader = ExtResource("1_shader")
+shader_parameter/style_mix = 1.0
+shader_parameter/smooth_enabled = true
+shader_parameter/smooth_strength = 0.92
+shader_parameter/smooth_radius = 2.5
+shader_parameter/smooth_color_sigma = 0.2
+shader_parameter/smooth_fade_start = 16.0
+shader_parameter/smooth_fade_length = 22.0
+shader_parameter/sharpen_enabled = false
+shader_parameter/sharpen_strength = 0.0
+shader_parameter/sharpen_clamp = 0.12
+shader_parameter/toon_enabled = true
+shader_parameter/toon_steps = 4
+shader_parameter/toon_strength = 0.9
+shader_parameter/toon_softness = 0.09
+shader_parameter/toon_dark_ev = -5.4
+shader_parameter/toon_bright_ev = 0.65
+shader_parameter/cel_shadow_tint = Color(0.54, 0.6, 0.98, 1)
+shader_parameter/cel_shadow_tint_strength = 0.55
+shader_parameter/cel_shadow_chroma_boost = 0.32
+shader_parameter/cel_highlight_pop = 0.14
+shader_parameter/sky_toon_factor = 0.1
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(0.95, 0.97, 1, 1)
+shader_parameter/rim_strength = 0.42
+shader_parameter/rim_power = 3.4
+shader_parameter/rim_step_threshold = 0.42
+shader_parameter/rim_fade_start = 10.0
+shader_parameter/rim_fade_length = 14.0
+shader_parameter/hatch_enabled = false
+shader_parameter/hatch_strength = 0.0
+shader_parameter/hatch_density = 5.0
+shader_parameter/hatch_threshold = 0.12
+shader_parameter/hatch_color = Color(0.1, 0.07, 0.08, 1)
+shader_parameter/outline_enabled = true
+shader_parameter/outline_color = Color(0.08, 0.06, 0.14, 1)
+shader_parameter/outline_tint_mix = 0.52
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_strength = 0.86
+shader_parameter/depth_threshold = 0.015
+shader_parameter/normal_threshold = 0.24
+shader_parameter/crease_strength = 0.36
+shader_parameter/outline_fade_start = 12.0
+shader_parameter/outline_fade_length = 18.0
+shader_parameter/grade_enabled = true
+shader_parameter/grade_exposure = 0.28
+shader_parameter/grade_contrast = 1.04
+shader_parameter/grade_saturation = 1.18
+shader_parameter/grade_vibrance = 0.28
+shader_parameter/black_lift = 0.012
+shader_parameter/shadow_tint = Color(0.72, 0.78, 1, 1)
+shader_parameter/highlight_tint = Color(1, 0.98, 0.9, 1)
+shader_parameter/tint_strength = 0.28
+shader_parameter/vignette_enabled = true
+shader_parameter/vignette_strength = 0.08
+shader_parameter/vignette_radius = 0.62
+shader_parameter/vignette_feather = 0.72
+shader_parameter/grain_strength = 0.0

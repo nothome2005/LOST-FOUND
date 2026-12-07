@@ -100,9 +100,34 @@ func _ready() -> void:
 		d_mgr2.balance_changed.connect(func(_b: int) -> void: _refresh_tech_tree_badge())
 		d_mgr2.equipment_availability_changed.connect(_refresh_tech_tree_badge)
 		d_mgr2.equipment_purchased.connect(func(_id: StringName) -> void: _refresh_tech_tree_badge())
+	if get_node_or_null("/root/Settings") != null:
+		var s_mgr: GameSettings = get_node("/root/Settings") as GameSettings
+		if s_mgr != null and not s_mgr.visual_style_changed.is_connected(_on_visual_style_changed):
+			s_mgr.visual_style_changed.connect(_on_visual_style_changed)
 	_refresh_tool_hotbar()
 	_refresh_tech_tree_badge()
 	_refresh_context_dock()
+
+
+func _on_visual_style_changed(style_id: StringName) -> void:
+	if hud_toast_label == null:
+		return
+	var s_mgr: GameSettings = get_node_or_null("/root/Settings") as GameSettings
+	if s_mgr == null:
+		return
+	var preset: VisualStylePreset = s_mgr.get_visual_style_preset(style_id)
+	var style_name: String = preset.display_name if preset != null else String(style_id)
+	var idx: int = s_mgr.get_active_visual_style_index() + 1
+	var total: int = s_mgr.get_visual_style_presets().size()
+	hud_toast_label.text = "[ STYLE %d/%d: %s  ·  [ / ] switch · \\ reset ]" % [idx, total, style_name]
+	hud_toast_label.visible = true
+	hud_toast_label.modulate = Color.WHITE
+	if _toast_tween != null and _toast_tween.is_running():
+		_toast_tween.kill()
+	_toast_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_toast_tween.tween_interval(2.5)
+	_toast_tween.tween_property(hud_toast_label, "modulate:a", 0.0, 0.5)
+	_toast_tween.tween_callback(func() -> void: hud_toast_label.visible = false)
 
 func _on_directives_balance_changed(new_balance: int) -> void:
 	if hud_balance_label != null:
@@ -563,6 +588,9 @@ func show_inspection_cursor(cursor: StringName) -> void:
 func _exit_tree() -> void:
 	if _inspection_cursor_active:
 		Input.set_custom_mouse_cursor(null)
+	var s_mgr: GameSettings = get_node_or_null("/root/Settings") as GameSettings
+	if s_mgr != null and s_mgr.visual_style_changed.is_connected(_on_visual_style_changed):
+		s_mgr.visual_style_changed.disconnect(_on_visual_style_changed)
 
 func _on_resume_pressed() -> void:
 	resume_requested.emit()

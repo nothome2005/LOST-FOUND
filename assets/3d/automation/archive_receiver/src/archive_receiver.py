@@ -18,6 +18,7 @@ from equipment_models import (
     drum,
     gauge_dial,
     hazard_strip,
+    join_scene_meshes,
     label,
     materials,
     pivot,
@@ -353,6 +354,7 @@ def export_part(part_name, dest_dir):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     materials()
     RECEIVER_PARTS[part_name]()
+    join_scene_meshes()
     bpy.context.scene.unit_settings.system = "METRIC"
     bpy.context.preferences.filepaths.save_version = 0
     dest = Path(dest_dir)
