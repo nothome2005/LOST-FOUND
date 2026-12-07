@@ -33,9 +33,9 @@ func _ready() -> void:
 	tabs.set_tab_title(0, "AUDIO")
 	tabs.set_tab_title(1, "GRAPHICS")
 	tabs.tab_changed.connect(_on_tab_changed)
-	_attach_button_feedback(close_button)
-	_attach_button_feedback(frame_rate_option)
-	_attach_button_feedback(visual_style_option)
+	UiFeedback.attach_button(close_button)
+	UiFeedback.attach_button(frame_rate_option)
+	UiFeedback.attach_button(visual_style_option)
 	_attach_switch_feedback(vsync_check)
 	_attach_switch_feedback(fullscreen_check)
 	_attach_slider_feedback(master_slider, master_value)
@@ -65,22 +65,6 @@ func _on_tab_changed(tab_idx: int) -> void:
 		var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
 		tween.tween_property(page, "position:x", 0.0, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		tween.tween_property(page, "modulate:a", 1.0, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-
-
-func _attach_button_feedback(button: Button) -> void:
-	if button == null:
-		return
-	button.pivot_offset = button.custom_minimum_size * 0.5
-	button.mouse_entered.connect(func() -> void: _tween_button_scale(button, Vector2(1.025, 1.025)))
-	button.mouse_exited.connect(func() -> void: _tween_button_scale(button, Vector2.ONE))
-	button.focus_entered.connect(func() -> void: _tween_button_scale(button, Vector2(1.025, 1.025)))
-	button.focus_exited.connect(func() -> void: _tween_button_scale(button, Vector2.ONE))
-
-
-func _tween_button_scale(button: Button, target_scale: Vector2) -> void:
-	button.pivot_offset = button.size * 0.5
-	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property(button, "scale", target_scale, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _attach_switch_feedback(switch: CheckButton) -> void:
@@ -274,7 +258,7 @@ func _on_frame_rate_selected(index: int) -> void:
 	if _syncing:
 		return
 	Settings.set_frame_rate(int(frame_rate_option.get_item_metadata(index)))
-	_tween_button_scale(frame_rate_option, Vector2(1.04, 1.04))
+	UiFeedback.tween_scale(frame_rate_option, Vector2(1.04, 1.04))
 	_update_fps_label()
 	_queue_save()
 
@@ -284,7 +268,7 @@ func _on_visual_style_selected(index: int) -> void:
 		return
 	var style_id: StringName = StringName(visual_style_option.get_item_metadata(index))
 	Settings.set_visual_style(style_id)
-	_tween_button_scale(visual_style_option, Vector2(1.04, 1.04))
+	UiFeedback.tween_scale(visual_style_option, Vector2(1.04, 1.04))
 	_queue_save()
 
 
