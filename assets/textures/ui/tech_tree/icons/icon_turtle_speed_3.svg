@@ -1,30 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="78" cy="87" rx="54" ry="7" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
-      <!-- Mounting base feet -->
-      <path d="M22 73 L34 69 L68 80 L56 85 Z" fill="#5d5043" stroke-width="2.0"/>
-      <path d="M68 80 L102 68 L112 72 L78 84 Z" fill="#5d5043" stroke-width="2.0"/>
-      <!-- Isometric diesel-electric servo motor housing -->
-      <path d="M24 38 L72 20 L106 31 V65 L58 83 L24 72 Z" fill="#e7d8bc" stroke-width="2.6"/>
-      <!-- Top lit plane -->
-      <path d="M24 38 L72 20 L106 31 L58 49 Z" fill="#f8f2e4" stroke-width="1.7"/>
-      <!-- Shaded right plane with dense cooling fins -->
-      <path d="M58 49 L106 31 V65 L58 83 Z" fill="#c4ad86" stroke-width="1.7"/>
-      <path d="M64 52 L100 38.5 M64 58 L100 44.5 M64 64 L100 50.5 M64 70 L100 56.5 M64 76 L100 62.5" stroke="#1a140f" stroke-width="1.5"/>
-      <!-- Front face with exhaust louvers -->
-      <path d="M24 38 L58 49 V83 L24 72 Z" fill="#e7d8bc" stroke-width="1.7"/>
-      <path d="M31 48 L51 54.5 M31 54 L51 60.5 M31 60 L51 66.5 M31 66 L51 72.5" stroke="#2b2118" stroke-width="1.3"/>
-      <!-- Top terminal junction box -->
-      <path d="M44 28 L66 20 L80 24.5 V31 L58 39 L44 34.5 Z" fill="#d9902b" stroke-width="2.0"/>
-      <path d="M44 28 L58 32.5 L80 24.5 M58 32.5 V39" stroke-width="1.4"/>
-      <!-- Exposed toothed drive pulley & belt on right -->
-      <path d="M106 49 H120" stroke="#3f352c" stroke-width="4.5"/>
-      <path d="M106 49 H120" stroke="#f8f2e4" stroke-width="1.3"/>
-      <circle cx="129" cy="54" r="15" fill="#e7d8bc" stroke-width="2.5"/>
-      <circle cx="129" cy="54" r="9.5" fill="#f8f2e4" stroke-width="1.5"/>
-      <circle cx="129" cy="54" r="4" fill="#3f352c" stroke-width="1.5"/>
-      <path d="M129 39 V44 M129 64 V69 M114 54 H119 M139 54 H144 M118.5 43.5 L122 47 M136 61 L139.5 64.5 M139.5 43.5 L136 47 M122 61 L118.5 64.5" stroke-width="1.4"/>
-      <!-- High-voltage amber lightning bolt emblem -->
-      <path d="M109 8 L90 32 H103 L96 51 L119 26 H106 Z" fill="#efb44c" stroke="#1a140f" stroke-width="2.3"/>
-      <!-- Velocity streaks -->
-      <path d="M9 46 H20 M12 56 H20 M8 65 H19" stroke="#1a140f" stroke-width="2.0"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="88.0" cy="86.0" rx="54.0" ry="7.0" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <path d="M14.00 35.00 L36.00 35.00" stroke-width="3.00"/>
+  <path d="M7.00 45.00 L36.00 45.00" stroke-width="3.00"/>
+  <path d="M11.00 55.00 L36.00 55.00" stroke-width="3.00"/>
+  <path d="M20.00 65.00 L36.00 65.00" stroke-width="3.00"/>
+  <path d="M146.50 55.18 L152.21 57.97 L149.93 63.48 L143.91 61.42 L139.42 65.91 L141.48 71.93 L135.97 74.21 L133.18 68.50 L126.82 68.50 L124.03 74.21 L118.52 71.93 L120.58 65.91 L116.09 61.42 L110.07 63.48 L107.79 57.97 L113.50 55.18 L113.50 48.82 L107.79 46.03 L110.07 40.52 L116.09 42.58 L120.58 38.09 L118.52 32.07 L124.03 29.79 L126.82 35.50 L133.18 35.50 L135.97 29.79 L141.48 32.07 L139.42 38.09 L143.91 42.58 L149.93 40.52 L152.21 46.03 L146.50 48.82 Z" fill="#9da39f" stroke-width="3.2"/>
+  <circle cx="130.0" cy="52.0" r="11.5" fill="#c9ceca" stroke-width="2.2"/>
+  <circle cx="130.0" cy="52.0" r="4.8" fill="#3b332c" stroke-width="1.9"/>
+  <path d="M57.0 17.0 L77.0 17.0 A25.0 33.0 0 0 1 77.0 83.0 L57.0 83.0 A25.0 33.0 0 0 1 57.0 17.0 Z" fill="#2b241f" stroke-width="3.4"/>
+  <path d="M49.43 20.09 L63.43 20.09" stroke="#5f554c" stroke-width="2.40"/>
+  <path d="M39.52 31.07 L53.52 31.07" stroke="#5f554c" stroke-width="2.40"/>
+  <path d="M35.00 50.00 L49.00 50.00" stroke="#5f554c" stroke-width="2.40"/>
+  <path d="M39.52 68.93 L53.52 68.93" stroke="#5f554c" stroke-width="2.40"/>
+  <path d="M49.43 79.91 L63.43 79.91" stroke="#5f554c" stroke-width="2.40"/>
+  <ellipse cx="77.0" cy="50.0" rx="25.0" ry="33.0" fill="#3b332c" stroke-width="3.0"/>
+  <ellipse cx="77.0" cy="50.0" rx="15.0" ry="20.0" fill="#c9ceca" stroke-width="2.8"/>
+  <ellipse cx="77.0" cy="50.0" rx="10.0" ry="13.5" fill="#9da39f" stroke-width="1.8"/>
+  <ellipse cx="77.0" cy="50.0" rx="5.0" ry="6.8" fill="#3b332c" stroke-width="2.0"/>
+  <circle cx="89.20" cy="50.00" r="1.4" fill="#1d150f" stroke="none"/>
+  <circle cx="80.77" cy="65.69" r="1.4" fill="#1d150f" stroke="none"/>
+  <circle cx="67.13" cy="59.70" r="1.4" fill="#1d150f" stroke="none"/>
+  <circle cx="67.13" cy="40.30" r="1.4" fill="#1d150f" stroke="none"/>
+  <circle cx="80.77" cy="34.31" r="1.4" fill="#1d150f" stroke="none"/>
+</svg>

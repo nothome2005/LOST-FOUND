@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://resources/style_presets/luggage_stencil_write.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "Luggage Stencil Write"
+render_priority = -127
+shader = ExtResource("1_shader")

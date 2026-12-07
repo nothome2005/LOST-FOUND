@@ -83,7 +83,7 @@ far = 48.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=430306711]
 environment = SubResource("Environment_menu")
 
-[node name="WarehouseStyle" type="MeshInstance3D" parent="." unique_id=2135789997]
+[node name="WarehouseStyle" type="MeshInstance3D" parent="." unique_id=2135789997 node_paths=PackedStringArray("extra_luggage_roots")]
 unique_name_in_owner = true
 process_mode = 3
 material_override = ExtResource("3_warehouse_style")
@@ -93,6 +93,7 @@ ignore_occlusion_culling = true
 gi_mode = 0
 mesh = SubResource("QuadMesh_warehouse_style")
 script = ExtResource("17_style_applier")
+extra_luggage_roots = [NodePath("../VortexRoot/VortexItems/SpinnerSuitcase"), NodePath("../VortexRoot/VortexItems/LeatherTrunk"), NodePath("../VortexRoot/VortexItems/MetalCase")]
 
 [node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=1619734144]
 transform = Transform3D(0.819152, 0, 0.573576, 0.269278, 0.882948, -0.384569, -0.506438, 0.469472, 0.723268, 0, 0, 0)

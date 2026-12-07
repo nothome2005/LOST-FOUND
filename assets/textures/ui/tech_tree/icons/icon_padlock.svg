@@ -1,26 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 100 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="50" cy="91" rx="28" ry="4.5" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
-      <!-- Thick hardened-steel U-shackle -->
-      <path d="M31 44 V30 A19 19 0 0 1 69 30 V44" stroke="#1a140f" stroke-width="11"/>
-      <path d="M31 44 V30 A19 19 0 0 1 69 30 V44" stroke="#e7d8bc" stroke-width="5.5"/>
-      <path d="M35 28 A15.5 15.5 0 0 1 56 15" stroke="#f8f2e4" stroke-width="1.8"/>
-      <!-- Locking collar sleeves -->
-      <rect x="25" y="40" width="12" height="6" rx="1" fill="#c4ad86" stroke-width="1.8"/>
-      <rect x="63" y="40" width="12" height="6" rx="1" fill="#c4ad86" stroke-width="1.8"/>
-      <!-- Heavy chamfered steel/brass body -->
-      <rect x="20" y="44" width="60" height="44" rx="6" fill="#e7d8bc" stroke-width="3.0"/>
-      <!-- Shaded right bevel with crisp diagonal ink hatching -->
-      <path d="M68 44 H74 C77.3 44 80 46.7 80 50 V82 C80 85.3 77.3 88 74 88 H68 Z" fill="#c4ad86" stroke="none"/>
-      <path d="M70 50 L78 46 M70 58 L78 54 M70 66 L78 62 M70 74 L78 70 M70 82 L78 78" stroke="#2b2118" stroke-width="1.05" stroke-opacity="0.55"/>
-      <!-- Re-stroke clean outer border over bevel -->
-      <rect x="20" y="44" width="60" height="44" rx="6" stroke-width="3.0"/>
-      <!-- Recessed inner face plate + 4 corner rivets -->
-      <rect x="28" y="51" width="44" height="30" rx="3" fill="#f8f2e4" stroke-width="1.7"/>
-      <circle cx="25" cy="49" r="1.8" fill="#1a140f" stroke="none"/>
-      <circle cx="75" cy="49" r="1.8" fill="#1a140f" stroke="none"/>
-      <circle cx="25" cy="83" r="1.8" fill="#1a140f" stroke="none"/>
-      <circle cx="75" cy="83" r="1.8" fill="#1a140f" stroke="none"/>
-      <!-- Escutcheon keyhole plate -->
-      <circle cx="50" cy="63" r="5.8" fill="#3f352c" stroke-width="1.8"/>
-      <path d="M47 67.5 L45.5 76.5 H54.5 L53 67.5 Z" fill="#3f352c" stroke-width="1.8"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 100 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="50.0" cy="91.0" rx="28.0" ry="4.5" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <path d="M31 44 V30 A19 19 0 0 1 69 30 V44" stroke="#1d150f" stroke-width="12.0"/>
+  <path d="M31 44 V30 A19 19 0 0 1 69 30 V44" stroke="#c9ceca" stroke-width="5.6"/>
+  <path d="M35 28 A15.5 15.5 0 0 1 56 15" stroke="#ede4cf" stroke-width="2.0"/>
+  <rect x="23.5" y="39.5" width="15" height="6" rx="1.5" fill="#7a807d" stroke-width="2.2"/>
+  <rect x="61.5" y="39.5" width="15" height="6" rx="1.5" fill="#7a807d" stroke-width="2.2"/>
+  <rect x="20" y="44" width="60" height="44" rx="6" fill="#7a7369" stroke-width="3.4"/>
+  <path d="M68 44 H74 C77.3 44 80 46.7 80 50 V82 C80 85.3 77.3 88 74 88 H68 Z" fill="#5c564e" stroke="none"/>
+  <rect x="20" y="44" width="60" height="44" rx="6" stroke-width="3.4"/>
+  <rect x="28" y="51" width="44" height="30" rx="3" fill="#918a80" stroke-width="2.0"/>
+  <circle cx="25" cy="49" r="1.9" fill="#1d150f" stroke="none"/>
+  <circle cx="75" cy="49" r="1.9" fill="#1d150f" stroke="none"/>
+  <circle cx="25" cy="83" r="1.9" fill="#1d150f" stroke="none"/>
+  <circle cx="75" cy="83" r="1.9" fill="#1d150f" stroke="none"/>
+  <circle cx="50" cy="63" r="5.8" fill="#1d150f" stroke="none"/>
+  <path d="M47 67.5 L45.5 76.5 H54.5 L53 67.5 Z" fill="#1d150f" stroke="none"/>
+</svg>

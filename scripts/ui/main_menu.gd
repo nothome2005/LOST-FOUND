@@ -54,12 +54,12 @@ func _ready() -> void:
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-	_attach_button_feedback(start_button, 1.04)
-	_attach_button_feedback(settings_button, 1.03)
-	_attach_button_feedback(quit_button, 1.03)
-	_attach_button_feedback(about_button, 1.05)
-	_attach_button_feedback(about_close_button, 1.04)
-	_attach_button_feedback(secrets_close_button, 1.04)
+	UiFeedback.attach_button(start_button, 1.04, 0.95, 0.12)
+	UiFeedback.attach_button(settings_button, 1.03, 0.95, 0.12)
+	UiFeedback.attach_button(quit_button, 1.03, 0.95, 0.12)
+	UiFeedback.attach_button(about_button, 1.05, 0.95, 0.12)
+	UiFeedback.attach_button(about_close_button, 1.04, 0.95, 0.12)
+	UiFeedback.attach_button(secrets_close_button, 1.04, 0.95, 0.12)
 	if secrets_close_button != null:
 		secrets_close_button.pressed.connect(_on_secrets_closed)
 	if secrets_enabled_check != null:
@@ -150,7 +150,7 @@ func _on_start_shift() -> void:
 	transition_sfx.pitch_scale = randf_range(0.9, 1.1)
 	transition_sfx.play()
 
-	_tween_button_scale(start_button, Vector2(0.92, 0.92))
+	UiFeedback.tween_scale(start_button, Vector2(0.92, 0.92), 0.12)
 
 	var tween: Tween = create_tween().set_parallel(true)
 	tween.tween_property(front_menu, "modulate:a", 0.0, 0.25)
@@ -276,31 +276,10 @@ func _on_about_closed() -> void:
 		_layer_tween.tween_property(button_anchor, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-func _attach_button_feedback(button: Button, scale_factor: float = 1.03) -> void:
-	if button == null:
-		return
-	button.pivot_offset = button.custom_minimum_size * 0.5
-	button.mouse_entered.connect(func() -> void: _tween_button_scale(button, Vector2(scale_factor, scale_factor)))
-	button.mouse_exited.connect(func() -> void: _tween_button_scale(button, Vector2.ONE))
-	button.focus_entered.connect(func() -> void: _tween_button_scale(button, Vector2(scale_factor, scale_factor)))
-	button.focus_exited.connect(func() -> void: _tween_button_scale(button, Vector2.ONE))
-	button.button_down.connect(func() -> void: _tween_button_scale(button, Vector2(0.95, 0.95)))
-	button.button_up.connect(func() -> void:
-		var target: Vector2 = Vector2(scale_factor, scale_factor) if button.has_focus() or button.is_hovered() else Vector2.ONE
-		_tween_button_scale(button, target)
-	)
-
-
-func _tween_button_scale(button: Button, target_scale: Vector2) -> void:
-	button.pivot_offset = button.size * 0.5
-	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property(button, "scale", target_scale, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-
-
 func _on_quit() -> void:
 	if not _is_transitioning:
 		if quit_button != null:
-			_tween_button_scale(quit_button, Vector2(0.92, 0.92))
+			UiFeedback.tween_scale(quit_button, Vector2(0.92, 0.92), 0.12)
 		get_tree().quit()
 
 

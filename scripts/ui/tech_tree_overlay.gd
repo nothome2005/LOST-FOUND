@@ -110,12 +110,12 @@ func _ready() -> void:
 	_close_btn.pressed.connect(close)
 	_buy_btn.pressed.connect(func() -> void: _attempt_purchase(_selected_id))
 
-	_attach_button_feedback(_close_btn)
-	_attach_button_feedback(_tab_tree_btn)
-	_attach_button_feedback(_tab_catalog_btn)
-	_attach_button_feedback(_tab_bestiary_btn)
-	_attach_button_feedback(_tab_achievements_btn)
-	_attach_button_feedback(_buy_btn)
+	UiFeedback.attach_button(_close_btn, 1.03, 0.97, 0.10, true)
+	UiFeedback.attach_button(_tab_tree_btn, 1.03, 0.97, 0.10, true)
+	UiFeedback.attach_button(_tab_catalog_btn, 1.03, 0.97, 0.10, true)
+	UiFeedback.attach_button(_tab_bestiary_btn, 1.03, 0.97, 0.10, true)
+	UiFeedback.attach_button(_tab_achievements_btn, 1.03, 0.97, 0.10, true)
+	UiFeedback.attach_button(_buy_btn, 1.03, 0.97, 0.10, true)
 
 	_tab_bestiary_btn.text = "[03] BESTIARY (%d)" % (FindItemRegistry.ALL_ITEM_IDS.size() + FindItemRegistry.SECRET_ITEM_IDS.size())
 	_build_bestiary_and_achievement_cards()
@@ -317,24 +317,6 @@ func _animate_purchase_pop() -> void:
 	_buy_btn.scale = Vector2(1.1, 1.1)
 	var bt: Tween = create_tween()
 	bt.tween_property(_buy_btn, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-
-func _attach_button_feedback(btn: Button) -> void:
-	if btn == null:
-		return
-	btn.mouse_entered.connect(func() -> void: _tween_btn(btn, Vector2(1.03, 1.03), 0.10))
-	btn.mouse_exited.connect(func() -> void: _tween_btn(btn, Vector2.ONE, 0.12))
-	btn.button_down.connect(func() -> void: _tween_btn(btn, Vector2(0.97, 0.97), 0.05))
-	btn.button_up.connect(func() -> void: _tween_btn(btn, Vector2(1.03, 1.03) if btn.is_hovered() else Vector2.ONE, 0.10))
-
-
-func _tween_btn(btn: Button, target: Vector2, duration: float) -> void:
-	if btn.disabled:
-		btn.scale = Vector2.ONE
-		return
-	btn.pivot_offset = btn.size * 0.5
-	var t: Tween = create_tween()
-	t.tween_property(btn, "scale", target, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _on_economy_updated(_arg: Variant = null) -> void:

@@ -73,16 +73,19 @@ var _folder_tween: Tween
 var _page_tween: Tween
 
 func _ready() -> void:
-	_attach_button_feedback(resume_button)
-	_attach_button_feedback(settings_button)
-	_attach_button_feedback(quit_button)
-	if get_node_or_null("/root/Directives") != null:
-		var d_mgr = get_node("/root/Directives")
+	UiFeedback.attach_button(resume_button)
+	UiFeedback.attach_button(settings_button)
+	UiFeedback.attach_button(quit_button)
+	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+	if d_mgr != null:
 		d_mgr.balance_changed.connect(_on_directives_balance_changed)
 		d_mgr.notification_posted.connect(_on_directives_notification)
 		d_mgr.equipment_availability_changed.connect(_refresh_tool_hotbar)
 		d_mgr.equipment_purchased.connect(_on_equipment_purchased_for_hotbar)
 		d_mgr.achievement_unlocked.connect(_on_achievement_unlocked)
+		d_mgr.balance_changed.connect(func(_b: int) -> void: _refresh_tech_tree_badge())
+		d_mgr.equipment_availability_changed.connect(_refresh_tech_tree_badge)
+		d_mgr.equipment_purchased.connect(func(_id: StringName) -> void: _refresh_tech_tree_badge())
 		_on_directives_balance_changed(d_mgr.balance)
 	if _tool_slots != null:
 		for child: Node in _tool_slots.get_children():
@@ -94,12 +97,7 @@ func _ready() -> void:
 		tech_tree_overlay.closed.connect(_on_tech_tree_closed)
 	if _tech_tree_hud_btn != null:
 		_tech_tree_hud_btn.pressed.connect(toggle_tech_tree)
-		_attach_button_feedback(_tech_tree_hud_btn)
-	if get_node_or_null("/root/Directives") != null:
-		var d_mgr2: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
-		d_mgr2.balance_changed.connect(func(_b: int) -> void: _refresh_tech_tree_badge())
-		d_mgr2.equipment_availability_changed.connect(_refresh_tech_tree_badge)
-		d_mgr2.equipment_purchased.connect(func(_id: StringName) -> void: _refresh_tech_tree_badge())
+		UiFeedback.attach_button(_tech_tree_hud_btn)
 	if get_node_or_null("/root/Settings") != null:
 		var s_mgr: GameSettings = get_node("/root/Settings") as GameSettings
 		if s_mgr != null and not s_mgr.visual_style_changed.is_connected(_on_visual_style_changed):
@@ -110,8 +108,6 @@ func _ready() -> void:
 
 
 func _on_visual_style_changed(style_id: StringName) -> void:
-	if hud_toast_label == null:
-		return
 	var s_mgr: GameSettings = get_node_or_null("/root/Settings") as GameSettings
 	if s_mgr == null:
 		return
@@ -119,15 +115,7 @@ func _on_visual_style_changed(style_id: StringName) -> void:
 	var style_name: String = preset.display_name if preset != null else String(style_id)
 	var idx: int = s_mgr.get_active_visual_style_index() + 1
 	var total: int = s_mgr.get_visual_style_presets().size()
-	hud_toast_label.text = "[ STYLE %d/%d: %s  ·  [ / ] switch · \\ reset ]" % [idx, total, style_name]
-	hud_toast_label.visible = true
-	hud_toast_label.modulate = Color.WHITE
-	if _toast_tween != null and _toast_tween.is_running():
-		_toast_tween.kill()
-	_toast_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	_toast_tween.tween_interval(2.5)
-	_toast_tween.tween_property(hud_toast_label, "modulate:a", 0.0, 0.5)
-	_toast_tween.tween_callback(func() -> void: hud_toast_label.visible = false)
+	_show_toast("[ STYLE %d/%d: %s  ·  [ / ] switch · \\ reset ]" % [idx, total, style_name], true)
 
 func _on_directives_balance_changed(new_balance: int) -> void:
 	if hud_balance_label != null:
@@ -136,17 +124,22 @@ func _on_directives_balance_changed(new_balance: int) -> void:
 func _on_directives_notification(title: String, message: String, _is_success: bool) -> void:
 	if title == "ACHIEVEMENT UNLOCKED":
 		return
+	_show_toast("[ %s: %s ]" % [title, message], false)
+
+func _show_toast(message: String, pause_safe: bool) -> void:
 	if hud_toast_label == null:
 		return
-	hud_toast_label.text = "[ %s: %s ]" % [title, message]
+	hud_toast_label.text = message
 	hud_toast_label.visible = true
 	hud_toast_label.modulate = Color.WHITE
 	if _toast_tween != null and _toast_tween.is_running():
 		_toast_tween.kill()
 	_toast_tween = create_tween()
+	if pause_safe:
+		_toast_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_toast_tween.tween_interval(2.5)
 	_toast_tween.tween_property(hud_toast_label, "modulate:a", 0.0, 0.5)
-	_toast_tween.tween_callback(func(): hud_toast_label.visible = false)
+	_toast_tween.tween_callback(func() -> void: hud_toast_label.visible = false)
 
 
 func _on_achievement_unlocked(achievement_id: StringName, title: String) -> void:
@@ -197,30 +190,7 @@ func _show_next_achievement_toast() -> void:
 		_show_next_achievement_toast()
 	)
 
-func _ensure_nodes() -> void:
-	if context_panel == null and has_node("%ContextPanel"):
-		context_panel = %ContextPanel
-	if item_badge_label == null and has_node("%ItemBadge"):
-		item_badge_label = %ItemBadge
-	if item_name_label == null and has_node("%ItemName"):
-		item_name_label = %ItemName
-	if item_description_label == null and has_node("%ItemDescription"):
-		item_description_label = %ItemDescription
-	if action_label == null and has_node("%Action"):
-		action_label = %Action
-	if carry_status == null and has_node("%CarryStatus"):
-		carry_status = %CarryStatus
-	if crosshair == null and has_node("%Crosshair"):
-		crosshair = %Crosshair
-	if focus_tag == null and has_node("%FocusTag"):
-		focus_tag = %FocusTag
-	if focus_name_label == null and has_node("%FocusName"):
-		focus_name_label = %FocusName
-	if focus_action_label == null and has_node("%FocusAction"):
-		focus_action_label = %FocusAction
-
 func show_context(item_name: String, action: String, carrying: bool) -> void:
-	_ensure_nodes()
 	_context_active = not item_name.is_empty()
 	if context_panel != null:
 		context_panel.visible = _context_active
@@ -473,21 +443,6 @@ func _on_settings_closed() -> void:
 	_page_tween.tween_property(pause_page, "position:x", 0.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_page_tween.tween_property(pause_page, "modulate:a", 1.0, 0.18)
 	settings_button.grab_focus()
-
-## Adds a smooth tactile scale micro-tween on button hover and focus.
-func _attach_button_feedback(button: Button) -> void:
-	if button == null:
-		return
-	button.pivot_offset = button.custom_minimum_size * 0.5
-	button.mouse_entered.connect(func() -> void: _tween_button_scale(button, Vector2(1.025, 1.025)))
-	button.mouse_exited.connect(func() -> void: _tween_button_scale(button, Vector2.ONE))
-	button.focus_entered.connect(func() -> void: _tween_button_scale(button, Vector2(1.025, 1.025)))
-	button.focus_exited.connect(func() -> void: _tween_button_scale(button, Vector2.ONE))
-
-func _tween_button_scale(button: Button, target_scale: Vector2) -> void:
-	button.pivot_offset = button.size * 0.5
-	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property(button, "scale", target_scale, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 ## Hides the walking reticle while the player uses the pointer at the workbench.
 func show_inspection(active: bool) -> void:

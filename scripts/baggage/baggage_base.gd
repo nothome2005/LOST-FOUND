@@ -85,6 +85,8 @@ func _ready() -> void:
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 	_setup_audio_nodes()
+	var opening_node: Node = get("opening") as Node
+	VisualStyleApplier.register_luggage_visual(opening_node if opening_node != null else self)
 
 
 func _setup_audio_nodes() -> void:

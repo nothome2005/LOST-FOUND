@@ -1,36 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <g transform="translate(0 -4)">
-        <ellipse cx="64" cy="88" rx="48" ry="7" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
-        <!-- Bolted cylindrical pedestal base column -->
-        <ellipse cx="42" cy="84" rx="18" ry="6" fill="#5d5043" stroke-width="2.3"/>
-        <path d="M30 82 V50 H54 V82 C54 85 30 85 30 82 Z" fill="#c4ad86" stroke-width="2.5"/>
-        <path d="M34 52 V81 M40 53 V82" stroke="#f8f2e4" stroke-width="1.4" stroke-opacity="0.6"/>
-        <!-- Swivel shoulder turret -->
-        <ellipse cx="42" cy="50" rx="13" ry="4.5" fill="#e7d8bc" stroke-width="2.0"/>
-        <circle cx="42" cy="44" r="9.5" fill="#e7d8bc" stroke-width="2.4"/>
-        <circle cx="42" cy="44" r="3.6" fill="#3f352c" stroke-width="1.4"/>
-        <!-- Articulated ochre upper arm -->
-        <path d="M38 38 L70 15 L79 24 L47 47 Z" fill="#efb44c" stroke-width="2.5"/>
-        <path d="M44 40 L72 20" stroke="#2b2118" stroke-width="1.15" stroke-opacity="0.65"/>
-        <!-- Hydraulic elbow joint -->
-        <circle cx="76" cy="20" r="8.5" fill="#e7d8bc" stroke-width="2.4"/>
-        <circle cx="76" cy="20" r="3.2" fill="#3f352c" stroke-width="1.4"/>
-        <!-- Articulated forearm link -->
-        <path d="M82 17 L114 33 L109 42 L77 26 Z" fill="#e7d8bc" stroke-width="2.4"/>
-        <!-- Wrist joint & electromagnet stem -->
-        <circle cx="112" cy="39" r="5.5" fill="#c4ad86" stroke-width="2.1"/>
-        <path d="M112 44.5 V53" stroke="#1a140f" stroke-width="3.4"/>
-        <!-- Horseshoe electromagnet gripper with crimson pole tips -->
-        <path d="M97 54 V66 A15 15 0 0 0 127 66 V54" stroke="#1a140f" stroke-width="9.5"/>
-        <path d="M97 54 V66 A15 15 0 0 0 127 66 V54" stroke="#b53226" stroke-width="5.2"/>
-        <!-- Silver/cream pole shoes -->
-        <rect x="92.5" y="52" width="9" height="6" rx="1" fill="#f8f2e4" stroke="#1a140f" stroke-width="1.7"/>
-        <rect x="122.5" y="52" width="9" height="6" rx="1" fill="#f8f2e4" stroke="#1a140f" stroke-width="1.7"/>
-        <!-- Magnetic field arcs lifting a contraband item -->
-        <path d="M103 79 C108 75 116 75 121 79" stroke="#b53226" stroke-width="1.6" stroke-dasharray="3 2.5"/>
-        <path d="M105 84 C109 81 115 81 119 84" stroke="#b53226" stroke-width="1.3"/>
-        <!-- Lifted contraband box/artifact -->
-        <path d="M101 87 L112 83 L123 87 V93 L112 97 L101 93 Z" fill="#f8f2e4" stroke-width="2.0"/>
-        <path d="M101 87 L112 91 L123 87 M112 91 V97" stroke-width="1.3"/>
-      </g>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="76.0" cy="87.0" rx="56.0" ry="7.0" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <ellipse cx="40" cy="84" rx="19" ry="6" fill="#4d443c" stroke-width="3.0"/>
+  <path d="M28 82 V49 H52 V82 C52 85 28 85 28 82 Z" fill="#9da39f" stroke-width="3.2"/>
+  <path d="M32.00 52.00 L32.00 80.00" stroke="#c9ceca" stroke-width="2.20" stroke-opacity="0.7"/>
+  <ellipse cx="40" cy="49" rx="13.5" ry="4.6" fill="#c9ceca" stroke-width="2.4"/>
+  <circle cx="40" cy="42" r="10" fill="#c9ceca" stroke-width="3.0"/>
+  <circle cx="40" cy="42" r="3.8" fill="#3b332c" stroke-width="1.8"/>
+  <path d="M35.00 36.00 L75.00 11.00 L84.00 21.00 L45.00 46.00 Z" fill="#eaab42" stroke-width="3.20"/>
+  <path d="M43.00 39.00 L78.00 16.00" stroke="#ad6419" stroke-width="2.00"/>
+  <circle cx="80" cy="17" r="9.2" fill="#c9ceca" stroke-width="3.0"/>
+  <circle cx="80" cy="17" r="3.5" fill="#3b332c" stroke-width="1.8"/>
+  <path d="M86.00 13.00 L121.00 30.00 L116.00 40.00 L81.00 23.00 Z" fill="#9da39f" stroke-width="3.20"/>
+  <circle cx="118" cy="36" r="6.2" fill="#c9ceca" stroke-width="2.6"/>
+  <path d="M118.00 42.00 L118.00 52.00" stroke-width="6.40"/>
+  <path d="M118.00 42.00 L118.00 52.00" stroke="#c9ceca" stroke-width="2.80"/>
+  <path d="M102 79 V66 A16 16 0 0 1 134 66 V79" stroke="#1d150f" stroke-width="12.0"/>
+  <path d="M102 79 V66 A16 16 0 0 1 134 66 V79" stroke="#ba3d2e" stroke-width="6.6"/>
+  <rect x="109" y="45" width="18" height="9" rx="2" fill="#c9ceca" stroke-width="2.6"/>
+  <circle cx="113.5" cy="49.5" r="1.2" fill="#1d150f" stroke="none"/>
+  <circle cx="122.5" cy="49.5" r="1.2" fill="#1d150f" stroke="none"/>
+  <rect x="96" y="75" width="12" height="7" rx="1.5" fill="#c9ceca" stroke-width="2.4"/>
+  <rect x="128" y="75" width="12" height="7" rx="1.5" fill="#c9ceca" stroke-width="2.4"/>
+  <path d="M104 88 C111 93 125 93 132 88" stroke="#ba3d2e" stroke-width="2.2"/>
+  <path d="M109 93 C114 96 122 96 127 93" stroke="#ba3d2e" stroke-width="1.8"/>
+</svg>

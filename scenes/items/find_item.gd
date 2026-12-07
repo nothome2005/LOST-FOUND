@@ -9,6 +9,19 @@ const BaggageCompartment = preload("res://scripts/baggage/baggage_compartment.gd
 signal picked_up
 signal dropped
 
+const MATERIAL_AUDIO: Dictionary = {
+	"metal": ["res://resources/audio/latch_clicks.tres", 1.0, "res://resources/audio/bag_drops.tres", 1.35],
+	"ceramic": ["res://resources/audio/latch_clicks.tres", 1.2, "res://resources/audio/bag_drops.tres", 1.15],
+	"cloth": ["res://resources/audio/cloth_rustles.tres", 1.0, "res://resources/audio/cloth_swishes.tres", 1.0],
+	"paper": ["res://resources/audio/cloth_rustles.tres", 1.4, "res://resources/audio/cloth_swishes.tres", 1.3],
+	"plastic": ["res://resources/audio/cloth_swishes.tres", 1.0, "res://resources/audio/bag_drops.tres", 0.95],
+}
+const RARITY_LABELS: Dictionary[int, String] = {
+	1: "✦ COMMON",
+	2: "✦✦ UNCOMMON",
+	3: "✦✦✦ RARE",
+}
+
 @export var item_data: FindItemData
 
 @onready var collision_shape: CollisionShape3D = %CollisionShape3D
@@ -95,38 +108,15 @@ func setup_item(data: FindItemData) -> void:
 	_configure_material_audio(data.material_type)
 
 func _configure_material_audio(mat: String) -> void:
-	match mat:
-		"metal":
-			if ResourceLoader.exists("res://resources/audio/latch_clicks.tres"):
-				pickup_audio.stream = load("res://resources/audio/latch_clicks.tres") as AudioStream
-			if ResourceLoader.exists("res://resources/audio/bag_drops.tres"):
-				drop_audio.stream = load("res://resources/audio/bag_drops.tres") as AudioStream
-				drop_audio.pitch_scale = 1.35
-		"ceramic":
-			if ResourceLoader.exists("res://resources/audio/latch_clicks.tres"):
-				pickup_audio.stream = load("res://resources/audio/latch_clicks.tres") as AudioStream
-				pickup_audio.pitch_scale = 1.2
-			if ResourceLoader.exists("res://resources/audio/bag_drops.tres"):
-				drop_audio.stream = load("res://resources/audio/bag_drops.tres") as AudioStream
-				drop_audio.pitch_scale = 1.15
-		"cloth":
-			if ResourceLoader.exists("res://resources/audio/cloth_rustles.tres"):
-				pickup_audio.stream = load("res://resources/audio/cloth_rustles.tres") as AudioStream
-			if ResourceLoader.exists("res://resources/audio/cloth_swishes.tres"):
-				drop_audio.stream = load("res://resources/audio/cloth_swishes.tres") as AudioStream
-		"paper":
-			if ResourceLoader.exists("res://resources/audio/cloth_rustles.tres"):
-				pickup_audio.stream = load("res://resources/audio/cloth_rustles.tres") as AudioStream
-				pickup_audio.pitch_scale = 1.4
-			if ResourceLoader.exists("res://resources/audio/cloth_swishes.tres"):
-				drop_audio.stream = load("res://resources/audio/cloth_swishes.tres") as AudioStream
-				drop_audio.pitch_scale = 1.3
-		"plastic":
-			if ResourceLoader.exists("res://resources/audio/cloth_swishes.tres"):
-				pickup_audio.stream = load("res://resources/audio/cloth_swishes.tres") as AudioStream
-			if ResourceLoader.exists("res://resources/audio/bag_drops.tres"):
-				drop_audio.stream = load("res://resources/audio/bag_drops.tres") as AudioStream
-				drop_audio.pitch_scale = 0.95
+	var cfg: Array = MATERIAL_AUDIO.get(mat, [])
+	if cfg.is_empty():
+		return
+	if ResourceLoader.exists(cfg[0]):
+		pickup_audio.stream = load(cfg[0]) as AudioStream
+		pickup_audio.pitch_scale = cfg[1]
+	if ResourceLoader.exists(cfg[2]):
+		drop_audio.stream = load(cfg[2]) as AudioStream
+		drop_audio.pitch_scale = cfg[3]
 
 ## Item category (e.g. "Electronics", "Clothing & Accessories", "Souvenirs").
 func get_category() -> String:
@@ -146,22 +136,8 @@ func get_base_value() -> int:
 
 ## Formats an inspection header badge with category, rarity stars, and estimated value.
 func get_header_badge() -> String:
-	var rarity_stars: String = ""
-	var rarity_label: String = ""
-	match get_rarity():
-		1:
-			rarity_stars = "✦"
-			rarity_label = "COMMON"
-		2:
-			rarity_stars = "✦✦"
-			rarity_label = "UNCOMMON"
-		3:
-			rarity_stars = "✦✦✦"
-			rarity_label = "RARE"
-		_:
-			rarity_stars = "✦"
-			rarity_label = "ITEM"
-	return "[ %s  ·  %s %s  ·  %d CR ]" % [get_category().to_upper(), rarity_stars, rarity_label, get_base_value()]
+	var rarity_tag: String = RARITY_LABELS.get(get_rarity(), "✦ ITEM")
+	return "[ %s  ·  %s  ·  %d CR ]" % [get_category().to_upper(), rarity_tag, get_base_value()]
 
 ## Rotates the item around the vertical Y axis on its resting surface with tactile audio feedback.
 func rotate_on_surface(angle_rad: float) -> void:

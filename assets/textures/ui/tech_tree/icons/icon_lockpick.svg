@@ -1,29 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="114" cy="88" rx="28" ry="5" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
-      <!-- Chunky industrial padlock on right -->
-      <path d="M98 42 V28 A16 16 0 0 1 130 28 V42" stroke="#1a140f" stroke-width="8.5"/>
-      <path d="M98 42 V28 A16 16 0 0 1 130 28 V42" stroke="#e7d8bc" stroke-width="4.2"/>
-      <!-- Padlock body with inset bevel & rivets -->
-      <rect x="88" y="42" width="52" height="42" rx="5" fill="#e7d8bc" stroke-width="2.6"/>
-      <path d="M130 42 H135 C138 42 140 44 140 47 V79 C140 82 138 84 135 84 H130 Z" fill="#c4ad86" stroke="none"/>
-      <rect x="94" y="48" width="40" height="30" rx="2.5" fill="#f8f2e4" stroke-width="1.4"/>
-      <circle cx="93" cy="47" r="1.4" fill="#1a140f" stroke="none"/>
-      <circle cx="135" cy="47" r="1.4" fill="#1a140f" stroke="none"/>
-      <circle cx="93" cy="79" r="1.4" fill="#1a140f" stroke="none"/>
-      <circle cx="135" cy="79" r="1.4" fill="#1a140f" stroke="none"/>
-      <!-- Keyhole escutcheon -->
-      <circle cx="114" cy="60" r="5" fill="#3f352c" stroke-width="1.6"/>
-      <path d="M111.5 64 L110.5 73 H117.5 L116.5 64 Z" fill="#3f352c" stroke-width="1.5"/>
-      <!-- Unlock click-ticks near shackle -->
-      <path d="M136 22 L144 17 M138 29 L147 28" stroke="#d9902b" stroke-width="2.0"/>
-      <!-- Knurled-handle hook pick entering from left -->
-      <rect x="14" y="37" width="38" height="12" rx="3" fill="#3f352c" stroke-width="2.4"/>
-      <path d="M22 39 V47 M29 39 V47 M36 39 V47 M43 39 V47" stroke="#e7d8bc" stroke-width="1.15" stroke-opacity="0.65"/>
-      <path d="M52 43 H96 L104 37 L107 40" stroke="#1a140f" stroke-width="2.6"/>
-      <!-- L-shaped steel tension wrench below -->
-      <path d="M18 71 H96 L104 63" stroke="#1a140f" stroke-width="4.2"/>
-      <path d="M18 71 H96 L104 63" stroke="#e7d8bc" stroke-width="1.7"/>
-      <!-- Rotational torque arc -->
-      <path d="M74 53 A12 12 0 0 1 74 67" stroke="#b53226" stroke-width="1.8"/>
-      <path d="M70 64 L74 68 L78 64" stroke="#b53226" stroke-width="1.6"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="114.0" cy="89.0" rx="28.0" ry="5.0" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <path d="M100 42 V28 A15 15 0 0 1 130 28 V42" stroke="#1d150f" stroke-width="11.0"/>
+  <path d="M100 42 V28 A15 15 0 0 1 130 28 V42" stroke="#c9ceca" stroke-width="5.2"/>
+  <rect x="88" y="42" width="54" height="44" rx="5" fill="#7a7369" stroke-width="3.2"/>
+  <path d="M130 42 H137 C140 42 142 44 142 47 V81 C142 84 140 86 137 86 H130 Z" fill="#5c564e" stroke="none"/>
+  <rect x="88" y="42" width="54" height="44" rx="5" stroke-width="3.2"/>
+  <circle cx="115" cy="61" r="13.5" fill="#918a80" stroke-width="2.2"/>
+  <path d="M111.5 52 H118.5 V70 H111.5 Z" fill="#1d150f" stroke="none"/>
+  <circle cx="115" cy="55.5" r="4.0" fill="#1d150f" stroke="none"/>
+  <rect x="12" y="47" width="38" height="13" rx="3.5" fill="#3b332c" stroke-width="3.0"/>
+  <path d="M20.00 50.00 L20.00 57.00" stroke="#9da39f" stroke-width="1.50"/>
+  <path d="M27.00 50.00 L27.00 57.00" stroke="#9da39f" stroke-width="1.50"/>
+  <path d="M34.00 50.00 L34.00 57.00" stroke="#9da39f" stroke-width="1.50"/>
+  <path d="M41.00 50.00 L41.00 57.00" stroke="#9da39f" stroke-width="1.50"/>
+  <path d="M50.00 54.00 L112.00 54.00 L116.50 50.00 L118.50 52.80" stroke-width="5.20"/>
+  <path d="M50.00 54.00 L112.00 54.00 L116.50 50.00 L118.50 52.80" stroke="#c9ceca" stroke-width="2.00"/>
+  <path d="M20.00 79.00 L115.00 79.00 L115.00 68.00" stroke-width="5.60"/>
+  <path d="M20.00 79.00 L115.00 79.00 L115.00 68.00" stroke="#9da39f" stroke-width="2.20"/>
+</svg>

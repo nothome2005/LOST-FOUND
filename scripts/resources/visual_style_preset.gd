@@ -14,3 +14,5 @@ extends Resource
 @export_group("Rendering")
 ## Post-process ShaderMaterial applied to WarehouseStyle. Leave null to disable the style pass (Raw PBR).
 @export var material: Material
+## Enables the stencil mask overlay on luggage meshes for luggage-only outline presets.
+@export var requires_luggage_stencil: bool = false

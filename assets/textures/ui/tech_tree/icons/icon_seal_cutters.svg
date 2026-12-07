@@ -1,24 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Green security zip-tie seal being snipped -->
-      <path d="M126 12 V88" stroke="#2c8249" stroke-width="3.6"/>
-      <rect x="120.5" y="16" width="11" height="9" rx="1.5" fill="#62c983" stroke="#1a140f" stroke-width="1.8"/>
-      <path d="M123 32 H129 M123 38 H129 M123 64 H129 M123 70 H129" stroke="#1a140f" stroke-width="1.1"/>
-      <!-- Internal return leaf-spring between handles -->
-      <path d="M44 42 C56 47 56 53 44 58" stroke="#5d5043" stroke-width="1.8"/>
-      <!-- Upper ergonomic crimson-dipped insulated handle -->
-      <path d="M18 22 C36 24 58 31 78 44 L73 51 C54 41 34 36 17 34 C13 33 13 22 18 22 Z" fill="#b53226" stroke-width="2.6"/>
-      <path d="M25 27 C38 29 52 34 65 41" stroke="#f8f2e4" stroke-width="1.2" stroke-opacity="0.5"/>
-      <!-- Lower ergonomic crimson-dipped insulated handle -->
-      <path d="M18 78 C36 76 58 69 78 56 L73 49 C54 59 34 64 17 66 C13 67 13 78 18 78 Z" fill="#b53226" stroke-width="2.6"/>
-      <path d="M25 73 C38 71 52 66 65 59" stroke="#f8f2e4" stroke-width="1.2" stroke-opacity="0.5"/>
-      <!-- Forged hardened-steel cutting jaws -->
-      <path d="M76 44 L123 28 L127 33 L106 50 L78 52 Z" fill="#f8f2e4" stroke-width="2.5"/>
-      <path d="M76 56 L123 72 L127 67 L106 50 L78 48 Z" fill="#e7d8bc" stroke-width="2.5"/>
-      <!-- Beveled cutting edge highlights -->
-      <path d="M96 47 L122 33 M96 53 L122 67" stroke="#5d5043" stroke-width="1.3"/>
-      <!-- Heavy riveted circular box-joint pivot -->
-      <circle cx="80" cy="50" r="10.5" fill="#c4ad86" stroke-width="2.5"/>
-      <circle cx="80" cy="50" r="4.5" fill="#3f352c" stroke-width="1.6"/>
-      <!-- Crisp snap-spark ticks at cut point -->
-      <path d="M132 45 L141 41 M133 50 H143 M132 55 L141 59" stroke="#d9902b" stroke-width="2.1"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="80.0" cy="86.0" rx="52.0" ry="6.0" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <path d="M35 30 C52 44 52 56 35 70" stroke="#4d443c" stroke-width="2.6"/>
+  <path d="M18 22 C38 24 58 32 76 44 L71 51 C52 41 34 36 16 34 C12 33 12 21 18 22 Z" fill="#ba3d2e" stroke-width="3.2"/>
+  <path d="M25 27 C39 29 52 34 64 41" stroke="#d85945" stroke-width="1.8"/>
+  <path d="M18 78 C38 76 58 68 76 56 L71 49 C52 59 34 64 16 66 C12 67 12 79 18 78 Z" fill="#ba3d2e" stroke-width="3.2"/>
+  <path d="M25 73 C39 71 52 66 64 59" stroke="#8c281d" stroke-width="1.8"/>
+  <path d="M75.00 44.00 L130.00 31.00 L133.00 36.00 L104.00 50.00 L77.00 52.00 Z" fill="#c9ceca" stroke-width="3.20"/>
+  <path d="M75.00 56.00 L130.00 69.00 L133.00 64.00 L104.00 50.00 L77.00 48.00 Z" fill="#9da39f" stroke-width="3.20"/>
+  <path d="M96.00 46.00 L128.00 36.00" stroke="#4d443c" stroke-width="1.80"/>
+  <path d="M96.00 54.00 L128.00 64.00" stroke="#4d443c" stroke-width="1.80"/>
+  <circle cx="79" cy="50" r="11.5" fill="#9da39f" stroke-width="3.2"/>
+  <circle cx="79" cy="50" r="4.6" fill="#d68828" stroke-width="2.0"/>
+</svg>

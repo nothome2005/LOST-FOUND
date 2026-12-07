@@ -27,6 +27,7 @@ func setup(meshes: Array[Mesh]) -> void:
 			mm.mesh = pile_meshes[i]
 			mmi.multimesh = mm
 			_multimesh_container.add_child(mmi)
+			VisualStyleApplier.register_luggage_visual(mmi)
 			_multimesh_instances.append(mmi)
 
 

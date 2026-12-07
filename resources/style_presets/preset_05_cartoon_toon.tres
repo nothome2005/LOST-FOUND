@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3 uid="uid://c08eb6ynrwx5p"]
 
-[ext_resource type="Script" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
-[ext_resource type="Material" path="res://resources/style_presets/materials/cartoon_toon.tres" id="2_mat"]
+[ext_resource type="Script" uid="uid://cjr6uvwoey6lk" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" uid="uid://b4782i8n1e5bu" path="res://resources/style_presets/materials/cartoon_toon.tres" id="2_mat"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"cartoon_toon"
-display_name = "Cartoon (Bold Toon)"
-description = "Bold graphic 3-step toon shading, thick comic ink outlines, deep-shadow pen hatching, and punchy saturated colors."
+display_name = "Graphic Novel (Toon)"
+description = "Ligne Claire comic-book look with flat graphic planes, 3-band split-tone shading, and crisp architectural ink lines."
 material = ExtResource("2_mat")

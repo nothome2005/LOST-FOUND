@@ -301,52 +301,39 @@ func interact() -> void:
 	_update_context()
 
 
-func _aimed_door(collider: Object) -> Node3D:
-	var node: Node = collider as Node
-	if node == null or not node.is_in_group("door_leaf"):
-		return null
+func _find_ancestor(start: Node, predicate: Callable, stop_at_luggage: bool = false) -> Node:
+	var node: Node = start
 	while node != null:
-		if node.is_in_group("door") and node.has_method("toggle_door"):
-			return node as Node3D
-		node = node.get_parent()
-	return null
-
-
-func _aimed_shelf(collider: Object) -> Node:
-	var node: Node = collider as Node
-	while node != null:
-		if node.is_in_group("display_shelf") or node.has_method("can_accept_item"):
+		if stop_at_luggage and node.is_in_group("luggage"):
+			break
+		if predicate.call(node):
 			return node
 		node = node.get_parent()
 	return null
 
 
+func _aimed_door(collider: Object) -> Node3D:
+	var node: Node = collider as Node
+	if node == null or not node.is_in_group("door_leaf"):
+		return null
+	return _find_ancestor(node, func(n: Node) -> bool: return n.is_in_group("door") and n.has_method("toggle_door")) as Node3D
+
+
+func _aimed_shelf(collider: Object) -> Node:
+	return _find_ancestor(collider as Node, func(n: Node) -> bool: return n.is_in_group("display_shelf") or n.has_method("can_accept_item"))
+
+
 func _docked_ancestor(area: Area3D) -> RigidBody3D:
-	var node: Node = area
-	while node != null:
-		if node.is_in_group("luggage") and is_instance_valid(node.get("inspection_view")):
-			return node as RigidBody3D
-		node = node.get_parent()
-	return null
+	return _find_ancestor(area, func(n: Node) -> bool: return n.is_in_group("luggage") and is_instance_valid(n.get("inspection_view"))) as RigidBody3D
 
 
 func _aimed_find_item() -> FindItem:
+	var is_find := func(n: Node) -> bool: return n is FindItem
 	if lock_ray != null:
-		var area: Area3D = lock_ray.get_collider() as Area3D
-		if area != null:
-			var node: Node = area
-			while node != null:
-				if node is FindItem:
-					return node as FindItem
-				node = node.get_parent()
-	var body: Object = get_collider()
-	if body != null:
-		var node: Node = body as Node
-		while node != null:
-			if node is FindItem:
-				return node as FindItem
-			node = node.get_parent()
-	return null
+		var found: FindItem = _find_ancestor(lock_ray.get_collider() as Area3D, is_find) as FindItem
+		if found != null:
+			return found
+	return _find_ancestor(get_collider() as Node, is_find) as FindItem
 
 
 func get_aimed_find_item() -> FindItem:
@@ -369,12 +356,7 @@ func _resolve_lock(area: Area3D) -> BaggageLock:
 		return null
 	if area.owner is BaggageLock:
 		return area.owner as BaggageLock
-	var node: Node = area.get_parent()
-	while node != null and not node.is_in_group("luggage"):
-		if node is BaggageLock:
-			return node as BaggageLock
-		node = node.get_parent()
-	return null
+	return _find_ancestor(area.get_parent(), func(n: Node) -> bool: return n is BaggageLock, true) as BaggageLock
 
 
 func _resolve_opening(area: Area3D) -> BaggageOpening:
@@ -382,12 +364,7 @@ func _resolve_opening(area: Area3D) -> BaggageOpening:
 		return null
 	if area.owner is BaggageOpening:
 		return area.owner as BaggageOpening
-	var node: Node = area.get_parent()
-	while node != null and not node.is_in_group("luggage"):
-		if node is BaggageOpening:
-			return node as BaggageOpening
-		node = node.get_parent()
-	return null
+	return _find_ancestor(area.get_parent(), func(n: Node) -> bool: return n is BaggageOpening, true) as BaggageOpening
 
 
 func _aimed_baggage_area() -> Area3D:
@@ -419,16 +396,22 @@ func _is_frozen_luggage(body: Object) -> bool:
 	return true
 
 
+func _format_find_title(find_item: FindItem) -> String:
+	return find_item.get_header_badge() + "\n" + find_item.display_name
+
+
+func _format_find_action(find_item: FindItem, prompt: String) -> String:
+	var desc: String = find_item.get_description()
+	return (desc + "\n\n" if not desc.is_empty() else "") + prompt
+
+
 # --- Context Prompt Generation ---
 
 func _update_context() -> void:
 	var collider: Object = get_collider() if is_colliding() else null
 	_target = collider as RigidBody3D if collider is Node and collider.is_in_group("luggage") else null
-	var item_name: String = ""
-	var action: String = ""
 	var inspecting_item: RigidBody3D = inspector_component.get_inspection_item() if inspector_component != null else null
 	var inspecting: bool = is_instance_valid(inspecting_item)
-	var cursor: StringName = &"pointer"
 	var aimed_find: FindItem = _aimed_find_item() if held_item == null else null
 	_workbench = null
 	_bin_workbench = null
@@ -437,180 +420,11 @@ func _update_context() -> void:
 	_sorting_tube = null
 	_door = null
 
-	if held_item != null:
-		if carry_component != null:
-			carry_component.update_carry_position()
-		item_name = held_item.display_name
-		_can_place = false
-		if is_colliding() and not _is_frozen_luggage(collider):
-			if held_item is FindItem:
-				var is_bin: bool = held_item.is_in_group("intake_bin")
-				var comp: BaggageCompartment = null if is_bin else _find_compartment_at(get_collision_point())
-				var shelf: Node = null if is_bin else _aimed_shelf(collider)
-				var surface: Node = collider as Node
-				if is_bin and surface != null and surface.has_method("can_dock_bin") \
-						and surface.call("can_dock_bin", held_item, get_collision_point()):
-					_bin_workbench = surface as StaticBody3D
-					_can_place = true
-					action = "E  ·  Return Container"
-				elif comp != null:
-					_can_place = true
-					action = "E  ·  Place in Baggage"
-				elif shelf != null and shelf.has_method("can_accept_item") and shelf.call("can_accept_item", held_item):
-					_shelf = shelf
-					_placement = shelf.call("get_placement_for", held_item, get_collision_point())
-					_can_place = true
-					action = "E  ·  Place on Shelf"
-				elif shelf != null and shelf.has_method("has_free_slot") and not shelf.call("has_free_slot"):
-					_shelf = shelf
-					_can_place = false
-					action = "Shelf is full"
-				elif not is_bin and surface != null and surface.is_in_group("sorting_tube"):
-					_sorting_tube = surface
-					_can_place = true
-					action = surface.call("get_deposit_prompt")
-				elif not is_bin and surface != null and surface.has_method("get_sorting_tube_at") \
-						and surface.call("get_sorting_tube_at", get_collision_point()) != null:
-					_sorting_tube = surface.call("get_sorting_tube_at", get_collision_point())
-					_can_place = true
-					action = _sorting_tube.call("get_deposit_prompt")
-				elif not is_bin and surface != null and surface.has_method("get_find_drop"):
-					var drop_point: Vector3 = get_collision_point()
-					var points_down: bool = get_collision_normal().dot(Vector3.UP) > 0.7
-					var is_over_bin_opening: bool = false
-					if surface.is_in_group("intake_bin"):
-						var height: float = (surface as Node3D).global_position.y + float(surface.get("floor_height"))
-						var floor: Plane = Plane(Vector3.UP, height)
-						var direction: Vector3 = to_global(target_position) - global_position
-						var projected_point: Variant = floor.intersects_ray(global_position, direction) if direction.y < 0.0 else null
-						if projected_point != null:
-							drop_point = projected_point
-							points_down = true
-						is_over_bin_opening = true
-					elif surface.has_method("can_dock_bin"):
-						var dock_bin: Node = surface.get("intake_bin")
-						if dock_bin != null and dock_bin.has_method("is_over_bin") and dock_bin.call("is_over_bin", drop_point):
-							is_over_bin_opening = true
-					if points_down:
-						var basis: Basis = Basis(Vector3.UP, carry_anchor.global_rotation.y) if carry_anchor != null else Basis.IDENTITY
-						var landing: Dictionary = surface.call("get_find_drop", held_item, drop_point, basis)
-						if not landing.is_empty():
-							_find_drop_parent = landing["parent"]
-							_placement = landing["pose"]
-							_can_place = true
-							_drop_gravity = false
-							action = "E  ·  Place in Container" if _find_drop_parent.is_in_group("intake_bin_contents") else "E  ·  Place Down"
-						elif is_over_bin_opening:
-							var target_bin: Node = surface if surface.is_in_group("intake_bin") else surface.get("intake_bin")
-							_find_drop_parent = target_bin.get("contents") if target_bin != null and target_bin.get("contents") != null else target_bin
-							var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
-							_placement = Transform3D(Basis(Vector3.UP, yaw), drop_point + Vector3.UP * 0.10)
-							_can_place = true
-							_drop_gravity = true
-							action = "E  ·  Drop into Container"
-				elif get_collision_normal().dot(Vector3.UP) > 0.7:
-					var find_item: FindItem = held_item as FindItem
-					var bottom_y: float = 0.02
-					if find_item.item_data != null:
-						bottom_y = find_item.item_data.collision_size.y * 0.5 - find_item.item_data.collision_center.y
-					var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
-					_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * maxf(0.005, bottom_y))
-					_can_place = true
-					_drop_gravity = false
-					action = "E  ·  Place Down"
-			elif (collider is StaticBody3D and collider.has_method("get_placement_prompt")) or get_collision_normal().dot(Vector3.UP) > 0.7:
-				if collider is StaticBody3D and collider.has_method("can_accept"):
-					_workbench = collider as StaticBody3D
-					_can_place = _workbench.can_accept(held_item)
-				elif get_collision_normal().dot(Vector3.UP) > 0.7:
-					var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
-					_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
-					_can_place = held_item.can_place(_placement)
-				_drop_gravity = false
-		if held_item is FindItem:
-			var find_held: FindItem = held_item as FindItem
-			item_name = find_held.get_header_badge() + "\n" + find_held.display_name
-			var desc: String = find_held.get_description()
-			var prompt: String = ""
-			var is_bin_targeted: bool = not held_item.is_in_group("intake_bin") and (
-				(_find_drop_parent != null and _find_drop_parent.is_in_group("intake_bin_contents")) \
-				or (collider != null and collider != held_item and collider.is_in_group("intake_bin"))
-			)
-			var drop_label: String = "RMB  ·  Drop into Container" if is_bin_targeted else ("RMB  ·  Drop Container" if held_item.is_in_group("intake_bin") else "RMB  ·  Drop")
-			if _can_place:
-				prompt = action + "   " + drop_label + "   LMB  ·  Inspect"
-			else:
-				if _shelf != null:
-					prompt = action + "   " + drop_label
-				else:
-					prompt = drop_label + "   LMB  ·  Inspect"
-			action = (desc + "\n\n" if not desc.is_empty() else "") + prompt
-		else:
-			if _workbench != null:
-				if _workbench.has_method("get_placement_prompt"):
-					action = _workbench.call("get_placement_prompt", held_item) + "   RMB  ·  Drop"
-				else:
-					action = ("E  ·  To Workbench" if _can_place else "Workbench occupied") + "   RMB  ·  Drop"
-			else:
-				action = ("E  ·  Place Down" if _can_place else "RMB  ·  Drop   LMB  ·  Inspect")
-	elif inspector_component != null and inspector_component.is_dragging_zipper():
-		var lock: BaggageLock = inspector_component.get_grabbed_lock()
-		item_name = lock.display_name if lock != null else ""
-		action = lock.get_drag_prompt(inspector_component.get_drag_view()) if lock != null else ""
-		cursor = &"zipper_held"
-	elif inspector_component != null and is_instance_valid(inspector_component.get_grabbed_lid()):
-		item_name = "Holding Lid"
-		cursor = &"lid_held"
-	elif inspector_component != null and inspector_component.is_dragging_find_item():
-		var find_drag: FindItem = inspector_component.get_grabbed_find_item()
-		item_name = find_drag.get_header_badge() + "\n" + find_drag.display_name
-		var desc: String = find_drag.get_description()
-		var prompt: String = "RMB / Scroll  ·  Rotate   LMB  ·  Place"
-		action = (desc + "\n\n" if not desc.is_empty() else "") + prompt
-		cursor = &"lid_held"
-	else:
-		var area: Area3D = _aimed_baggage_area()
-		var lock: BaggageLock = _resolve_lock(area)
-		var opening: BaggageOpening = _resolve_opening(area)
-		if inspecting and lock != null:
-			item_name = lock.display_name
-			action = lock.get_prompt(area)
-			if lock.drag_path != null:
-				cursor = &"zipper"
-			else:
-				cursor = &"latch" if lock.dials.is_empty() else &"dial"
-		elif inspecting and opening != null:
-			item_name = "Lid"
-			action = opening.get_grip_prompt()
-			cursor = &"lid"
-		elif inspecting and aimed_find != null:
-			item_name = aimed_find.get_header_badge() + "\n" + aimed_find.display_name
-			var desc: String = aimed_find.get_description()
-			var prompt: String = "E  ·  Retrieve" if aimed_find.is_in_group("intake_bin") else "LMB  ·  Move   RMB  ·  Rotate   E  ·  Take"
-			action = (desc + "\n\n" if not desc.is_empty() else "") + prompt
-			cursor = &"lid"
-		elif inspecting and inspecting_item != null:
-			item_name = inspecting_item.display_name
-			action = inspecting_item.get_opening_prompt()
-		else:
-			if _target == null and _aim_assist != null:
-				_target = _aim_assist.probe(_body_ray_target.length())
-			if _target != null and is_instance_valid(_target.get("inspection_view")):
-				item_name = _target.display_name
-				action = "F  ·  Inspect   E  ·  Take" if _target.can_pick_up() else "F  ·  Inspect"
-			elif _target != null:
-				item_name = _target.display_name
-				action = _target.get_opening_prompt()
-			elif aimed_find != null:
-				item_name = aimed_find.get_header_badge() + "\n" + aimed_find.display_name
-				var desc: String = aimed_find.get_description()
-				var prompt: String = "E  ·  Take Container" if aimed_find.is_in_group("intake_bin") else "E  ·  Take"
-				action = (desc + "\n\n" if not desc.is_empty() else "") + prompt
-			else:
-				_door = _aimed_door(collider)
-				if _door != null:
-					item_name = _door.call("get_door_name")
-					action = _door.call("get_door_prompt")
+	var result: Dictionary = _build_held_context(collider) if held_item != null \
+		else _build_idle_context(collider, inspecting, inspecting_item, aimed_find)
+	var item_name: String = result["item_name"]
+	var action: String = result["action"]
+	var cursor: StringName = result["cursor"]
 
 	if inspecting:
 		action += "   Esc  ·  Exit"
@@ -632,12 +446,185 @@ func _update_context() -> void:
 		_last_context = context
 		context_changed.emit(item_name, action, held_item != null)
 
+	_emit_focus_target(collider, inspecting, aimed_find)
+
+
+func _build_held_context(collider: Object) -> Dictionary:
+	if carry_component != null:
+		carry_component.update_carry_position()
+	var item_name: String = held_item.display_name
+	var action: String = ""
+	_can_place = false
+	if is_colliding() and not _is_frozen_luggage(collider):
+		if held_item is FindItem:
+			action = _evaluate_find_placement(collider)
+		elif (collider is StaticBody3D and collider.has_method("get_placement_prompt")) or get_collision_normal().dot(Vector3.UP) > 0.7:
+			if collider is StaticBody3D and collider.has_method("can_accept"):
+				_workbench = collider as StaticBody3D
+				_can_place = _workbench.can_accept(held_item)
+			elif get_collision_normal().dot(Vector3.UP) > 0.7:
+				var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
+				_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
+				_can_place = held_item.can_place(_placement)
+			_drop_gravity = false
+	if held_item is FindItem:
+		var find_held: FindItem = held_item as FindItem
+		item_name = _format_find_title(find_held)
+		var is_bin_targeted: bool = not held_item.is_in_group("intake_bin") and (
+			(_find_drop_parent != null and _find_drop_parent.is_in_group("intake_bin_contents")) \
+			or (collider != null and collider != held_item and collider.is_in_group("intake_bin"))
+		)
+		var drop_label: String = "RMB  ·  Drop into Container" if is_bin_targeted else ("RMB  ·  Drop Container" if held_item.is_in_group("intake_bin") else "RMB  ·  Drop")
+		var prompt: String = (action + "   " + drop_label + "   LMB  ·  Inspect") if _can_place \
+			else ((action + "   " + drop_label) if _shelf != null else (drop_label + "   LMB  ·  Inspect"))
+		action = _format_find_action(find_held, prompt)
+	elif _workbench != null:
+		if _workbench.has_method("get_placement_prompt"):
+			action = _workbench.call("get_placement_prompt", held_item) + "   RMB  ·  Drop"
+		else:
+			action = ("E  ·  To Workbench" if _can_place else "Workbench occupied") + "   RMB  ·  Drop"
+	else:
+		action = "E  ·  Place Down" if _can_place else "RMB  ·  Drop   LMB  ·  Inspect"
+	return {"item_name": item_name, "action": action, "cursor": &"pointer"}
+
+
+func _evaluate_find_placement(collider: Object) -> String:
+	var is_bin: bool = held_item.is_in_group("intake_bin")
+	var comp: BaggageCompartment = null if is_bin else _find_compartment_at(get_collision_point())
+	var shelf: Node = null if is_bin else _aimed_shelf(collider)
+	var surface: Node = collider as Node
+	if is_bin and surface != null and surface.has_method("can_dock_bin") \
+			and surface.call("can_dock_bin", held_item, get_collision_point()):
+		_bin_workbench = surface as StaticBody3D
+		_can_place = true
+		return "E  ·  Return Container"
+	if comp != null:
+		_can_place = true
+		return "E  ·  Place in Baggage"
+	if shelf != null and shelf.has_method("can_accept_item") and shelf.call("can_accept_item", held_item):
+		_shelf = shelf
+		_placement = shelf.call("get_placement_for", held_item, get_collision_point())
+		_can_place = true
+		return "E  ·  Place on Shelf"
+	if shelf != null and shelf.has_method("has_free_slot") and not shelf.call("has_free_slot"):
+		_shelf = shelf
+		_can_place = false
+		return "Shelf is full"
+	if not is_bin and surface != null and surface.is_in_group("sorting_tube"):
+		_sorting_tube = surface
+		_can_place = true
+		return surface.call("get_deposit_prompt")
+	if not is_bin and surface != null and surface.has_method("get_sorting_tube_at") \
+			and surface.call("get_sorting_tube_at", get_collision_point()) != null:
+		_sorting_tube = surface.call("get_sorting_tube_at", get_collision_point())
+		_can_place = true
+		return _sorting_tube.call("get_deposit_prompt")
+	if not is_bin and surface != null and surface.has_method("get_find_drop"):
+		var drop_point: Vector3 = get_collision_point()
+		var points_down: bool = get_collision_normal().dot(Vector3.UP) > 0.7
+		var is_over_bin_opening: bool = false
+		if surface.is_in_group("intake_bin"):
+			var height: float = (surface as Node3D).global_position.y + float(surface.get("floor_height"))
+			var direction: Vector3 = to_global(target_position) - global_position
+			var projected_point: Variant = Plane(Vector3.UP, height).intersects_ray(global_position, direction) if direction.y < 0.0 else null
+			if projected_point != null:
+				drop_point = projected_point
+				points_down = true
+			is_over_bin_opening = true
+		elif surface.has_method("can_dock_bin"):
+			var dock_bin: Node = surface.get("intake_bin")
+			if dock_bin != null and dock_bin.has_method("is_over_bin") and dock_bin.call("is_over_bin", drop_point):
+				is_over_bin_opening = true
+		if points_down:
+			var basis: Basis = Basis(Vector3.UP, carry_anchor.global_rotation.y) if carry_anchor != null else Basis.IDENTITY
+			var landing: Dictionary = surface.call("get_find_drop", held_item, drop_point, basis)
+			if not landing.is_empty():
+				_find_drop_parent = landing["parent"]
+				_placement = landing["pose"]
+				_can_place = true
+				_drop_gravity = false
+				return "E  ·  Place in Container" if _find_drop_parent.is_in_group("intake_bin_contents") else "E  ·  Place Down"
+			if is_over_bin_opening:
+				var target_bin: Node = surface if surface.is_in_group("intake_bin") else surface.get("intake_bin")
+				_find_drop_parent = target_bin.get("contents") if target_bin != null and target_bin.get("contents") != null else target_bin
+				var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
+				_placement = Transform3D(Basis(Vector3.UP, yaw), drop_point + Vector3.UP * 0.10)
+				_can_place = true
+				_drop_gravity = true
+				return "E  ·  Drop into Container"
+	if get_collision_normal().dot(Vector3.UP) > 0.7:
+		var find_item: FindItem = held_item as FindItem
+		var bottom_y: float = (find_item.item_data.collision_size.y * 0.5 - find_item.item_data.collision_center.y) if find_item.item_data != null else 0.02
+		var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
+		_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * maxf(0.005, bottom_y))
+		_can_place = true
+		_drop_gravity = false
+		return "E  ·  Place Down"
+	return ""
+
+
+func _build_idle_context(collider: Object, inspecting: bool, inspecting_item: RigidBody3D, aimed_find: FindItem) -> Dictionary:
+	var item_name: String = ""
+	var action: String = ""
+	var cursor: StringName = &"pointer"
+	if inspector_component != null and inspector_component.is_dragging_zipper():
+		var lock: BaggageLock = inspector_component.get_grabbed_lock()
+		item_name = lock.display_name if lock != null else ""
+		action = lock.get_drag_prompt(inspector_component.get_drag_view()) if lock != null else ""
+		cursor = &"zipper_held"
+	elif inspector_component != null and is_instance_valid(inspector_component.get_grabbed_lid()):
+		item_name = "Holding Lid"
+		cursor = &"lid_held"
+	elif inspector_component != null and inspector_component.is_dragging_find_item():
+		var find_drag: FindItem = inspector_component.get_grabbed_find_item()
+		item_name = _format_find_title(find_drag)
+		action = _format_find_action(find_drag, "RMB / Scroll  ·  Rotate   LMB  ·  Place")
+		cursor = &"lid_held"
+	else:
+		var area: Area3D = _aimed_baggage_area()
+		var lock: BaggageLock = _resolve_lock(area)
+		var opening: BaggageOpening = _resolve_opening(area)
+		if inspecting and lock != null:
+			item_name = lock.display_name
+			action = lock.get_prompt(area)
+			cursor = &"zipper" if lock.drag_path != null else (&"latch" if lock.dials.is_empty() else &"dial")
+		elif inspecting and opening != null:
+			item_name = "Lid"
+			action = opening.get_grip_prompt()
+			cursor = &"lid"
+		elif inspecting and aimed_find != null:
+			item_name = _format_find_title(aimed_find)
+			action = _format_find_action(aimed_find, "E  ·  Retrieve" if aimed_find.is_in_group("intake_bin") else "LMB  ·  Move   RMB  ·  Rotate   E  ·  Take")
+			cursor = &"lid"
+		elif inspecting and inspecting_item != null:
+			item_name = inspecting_item.display_name
+			action = inspecting_item.get_opening_prompt()
+		else:
+			if _target == null and _aim_assist != null:
+				_target = _aim_assist.probe(_body_ray_target.length())
+			if _target != null:
+				item_name = _target.display_name
+				if is_instance_valid(_target.get("inspection_view")):
+					action = "F  ·  Inspect   E  ·  Take" if _target.can_pick_up() else "F  ·  Inspect"
+				else:
+					action = _target.get_opening_prompt()
+			elif aimed_find != null:
+				item_name = _format_find_title(aimed_find)
+				action = _format_find_action(aimed_find, "E  ·  Take Container" if aimed_find.is_in_group("intake_bin") else "E  ·  Take")
+			else:
+				_door = _aimed_door(collider)
+				if _door != null:
+					item_name = _door.call("get_door_name")
+					action = _door.call("get_door_prompt")
+	return {"item_name": item_name, "action": action, "cursor": cursor}
+
+
+func _emit_focus_target(collider: Object, inspecting: bool, aimed_find: FindItem) -> void:
 	var focus_target: RigidBody3D = null
 	if not inspecting:
 		if held_item == null:
-			if _target != null:
-				if not is_instance_valid(_target.get("inspection_view")):
-					focus_target = _target
+			if _target != null and not is_instance_valid(_target.get("inspection_view")):
+				focus_target = _target
 			elif aimed_find != null:
 				focus_target = aimed_find
 		elif held_item is FindItem and not held_item.is_in_group("intake_bin"):

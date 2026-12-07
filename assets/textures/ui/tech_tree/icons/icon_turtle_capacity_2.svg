@@ -1,36 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="79" cy="88" rx="60" ry="7.5" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
-      <!-- Crawler tracks -->
-      <path d="M22 69 L82 48 C87 46 92 49 92 54 V58 L30 81 C24 83 19 80 19 75 C19 72 20 70 22 69 Z" fill="#3f352c" stroke-width="2.2"/>
-      <path d="M60 76 L128 53 C134 51 139 54 139 60 V64 C139 69 135 72 130 74 L66 93 C60 95 54 91 54 86 V82 C54 79 56 77.5 60 76 Z" fill="#3f352c" stroke-width="2.6"/>
-      <circle cx="65" cy="84" r="4.2" fill="#e7d8bc" stroke-width="1.4"/>
-      <circle cx="96" cy="73.5" r="3.8" fill="#e7d8bc" stroke-width="1.3"/>
-      <circle cx="127" cy="63" r="4.2" fill="#e7d8bc" stroke-width="1.4"/>
-      <!-- Extended flatbed & ochre stanchion rails -->
-      <path d="M24 62 L84 41 L136 56 L76 77 Z" fill="#e7d8bc" stroke-width="2.4"/>
-      <path d="M24 62 V69 L76 84 L136 63 V56 L76 77 Z" fill="#c4ad86" stroke-width="2.2"/>
-      <path d="M24 62 L76 77 V73 L24 58 Z" fill="#d9902b" stroke-width="1.5"/>
-      <!-- Back trunk (classic strapped travel trunk) -->
-      <path d="M72 52 V24 L102 13 L125 21 V49 L95 60 Z" fill="#f8f2e4" stroke-width="2.5"/>
-      <path d="M72 24 L95 32 V60 L72 52 Z" fill="#e7d8bc" stroke-width="1.6"/>
-      <path d="M95 32 L125 21 V49 L95 60 Z" fill="#c4ad86" stroke-width="1.6"/>
-      <path d="M100 34 L120 26.5 M100 40 L120 32.5 M100 46 L120 38.5 M100 52 L120 44.5" stroke="#2b2118" stroke-width="0.95" stroke-opacity="0.55"/>
-      <path d="M81 27 L111 16 M81 27 V55 M89 30 L119 19 M89 30 V58" stroke="#5d5043" stroke-width="1.4"/>
-      <path d="M94 16 V11.5 L104 8.5 V13" stroke-width="1.8"/>
-      <!-- Front hardshell ribbed suitcase -->
-      <path d="M34 57 V31 L62 21 L84 28 V54 L56 64 Z" fill="#f8f2e4" stroke-width="2.5"/>
-      <path d="M34 31 L56 38 V64 L34 57 Z" fill="#e7d8bc" stroke-width="1.6"/>
-      <path d="M56 38 L84 28 V54 L56 64 Z" fill="#c4ad86" stroke-width="1.6"/>
-      <!-- Hardshell ribs -->
-      <path d="M39 39 L52 43.5 M39 45 L52 49.5 M39 51 L52 55.5" stroke="#2b2118" stroke-width="1.05" stroke-opacity="0.7"/>
-      <path d="M62 40 L79 34 M62 46 L79 40 M62 52 L79 46" stroke="#2b2118" stroke-width="0.95" stroke-opacity="0.55"/>
-      <path d="M53 24 V19.5 L64 16 V20.5" stroke-width="1.8"/>
-      <!-- Ochre luggage tag hanging on front case -->
-      <path d="M50 36 L47 42 L51 44 L54 38 Z" fill="#efb44c" stroke-width="1.1"/>
-      <!-- Side stanchion uprights -->
-      <path d="M26 59 V47 M51 67 V55 M76 75 V63" stroke="#1a140f" stroke-width="1.8"/>
-      <path d="M26 49 L76 65" stroke="#d9902b" stroke-width="1.9"/>
-      <!-- Clean geometric II tier pill badge (pure vector bars) -->
-      <rect x="14" y="10" width="24" height="16" rx="3" fill="#f8f2e4" stroke="#1a140f" stroke-width="2.0"/>
-      <path d="M21 14 H31 M21 22 H31 M23.5 14 V22 M28.5 14 V22" stroke="#d9902b" stroke-width="2.0"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="80.0" cy="81.0" rx="56.0" ry="8.0" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <path d="M42.07 57.95 L40.57 58.69 L39.17 59.83 L37.97 61.29 L37.05 62.98 L36.47 64.77 L36.27 66.55 L36.47 68.20 L37.05 69.59 L37.97 70.65 L39.17 71.29 L40.57 71.47 L42.07 71.18 L88.47 55.29 L89.97 54.55 L91.37 53.41 L92.57 51.95 L93.50 50.26 L94.07 48.47 L94.27 46.69 L94.07 45.04 L93.50 43.65 L92.57 42.59 L91.37 41.95 L89.97 41.77 L88.47 42.06 Z" fill="#3b332c" stroke-width="2.80"/>
+  <path d="M41.76 59.08 L68.94 74.34 L118.24 57.45 L91.06 42.20 Z" fill="#d4c3a3" stroke-width="2.60"/>
+  <path d="M41.76 69.01 L68.94 84.26 L68.94 74.34 L41.76 59.08 Z" fill="#d4c3a3" stroke-width="2.60"/>
+  <path d="M68.94 84.26 L118.24 67.38 L118.24 57.45 L68.94 74.34 Z" fill="#ae9875" stroke-width="2.60"/>
+  <path d="M38.61 53.67 L69.19 70.83 L121.39 52.95 L90.81 35.79 Z" fill="#ede4cf" stroke-width="3.00"/>
+  <path d="M38.61 58.63 L69.19 75.79 L69.19 70.83 L38.61 53.67 Z" fill="#d68828" stroke-width="3.00"/>
+  <path d="M69.19 75.79 L121.39 57.91 L121.39 52.95 L69.19 70.83 Z" fill="#ad6419" stroke-width="3.00"/>
+  <path d="M71.98 25.34 L92.37 36.78 L111.94 30.08 L91.55 18.64 Z" fill="#eaab42" stroke-width="2.80"/>
+  <path d="M71.98 46.84 L92.37 58.28 L92.37 36.78 L71.98 25.34 Z" fill="#d68828" stroke-width="2.80"/>
+  <path d="M92.37 58.28 L111.94 51.58 L111.94 30.08 L92.37 36.78 Z" fill="#ad6419" stroke-width="2.80"/>
+  <path d="M77.46 23.47 L97.85 34.91 L97.85 56.41" stroke="#3b332c" stroke-width="1.90"/>
+  <path d="M86.07 20.52 L106.46 31.96 L106.46 53.46" stroke="#3b332c" stroke-width="1.90"/>
+  <path d="M88.44 28.92 L88.44 24.37 L95.49 21.96 L95.49 26.50" stroke-width="2.40"/>
+  <path d="M47.33 36.27 L67.72 47.71 L88.75 40.51 L68.35 29.07 Z" fill="#d85945" stroke-width="2.80"/>
+  <path d="M47.33 55.28 L67.72 66.73 L67.72 47.71 L47.33 36.27 Z" fill="#ba3d2e" stroke-width="2.80"/>
+  <path d="M67.72 66.73 L88.75 59.52 L88.75 40.51 L67.72 47.71 Z" fill="#8c281d" stroke-width="2.80"/>
+  <path d="M53.22 34.25 L73.61 45.69 L73.61 64.71" stroke="#ede4cf" stroke-width="1.90"/>
+  <path d="M62.47 31.08 L82.86 42.52 L82.86 61.54" stroke="#ede4cf" stroke-width="1.90"/>
+  <path d="M64.25 39.68 L64.25 35.13 L71.82 32.54 L71.82 37.09" stroke-width="2.40"/>
+  <path d="M69.55 74.19 L67.95 74.98 L66.46 76.19 L65.19 77.74 L64.21 79.53 L63.59 81.44 L63.38 83.33 L63.59 85.08 L64.21 86.56 L65.19 87.68 L66.46 88.36 L67.95 88.56 L69.55 88.25 L115.94 72.36 L117.54 71.57 L119.02 70.36 L120.30 68.81 L121.28 67.02 L121.90 65.11 L122.11 63.22 L121.90 61.47 L121.28 59.99 L120.30 58.87 L119.02 58.19 L117.54 57.99 L115.94 58.30 Z" fill="#2b241f" stroke-width="3.20"/>
+  <path d="M72.09 75.62 L70.50 76.41 L69.01 77.62 L67.74 79.17 L66.76 80.96 L66.14 82.87 L65.93 84.76 L66.14 86.51 L66.76 87.99 L67.74 89.11 L69.01 89.79 L70.50 89.99 L72.09 89.68 L118.49 73.79 L120.09 73.00 L121.57 71.79 L122.85 70.24 L123.83 68.45 L124.44 66.54 L124.65 64.65 L124.44 62.90 L123.83 61.42 L122.85 60.30 L121.57 59.62 L120.09 59.42 L118.49 59.73 Z" fill="#3b332c" stroke-width="3.20"/>
+  <path d="M72.09 78.01 L71.04 78.53 L70.06 79.33 L69.22 80.36 L68.57 81.54 L68.17 82.80 L68.03 84.04 L68.17 85.20 L68.57 86.18 L69.22 86.92 L70.06 87.36 L71.04 87.49 L72.09 87.29 L118.49 71.40 L119.54 70.88 L120.53 70.08 L121.37 69.05 L122.01 67.87 L122.42 66.61 L122.56 65.37 L122.42 64.21 L122.01 63.23 L121.37 62.49 L120.53 62.05 L119.54 61.92 L118.49 62.12 Z" fill="#4d443c" stroke-width="1.50"/>
+  <circle cx="72.09" cy="82.65" r="4.42" fill="#ede4cf" stroke="#1d150f" stroke-width="1.9"/>
+  <circle cx="72.09" cy="82.65" r="1.68" fill="#1d150f" stroke="none"/>
+  <circle cx="95.29" cy="74.71" r="4.42" fill="#ede4cf" stroke="#1d150f" stroke-width="1.9"/>
+  <circle cx="95.29" cy="74.71" r="1.68" fill="#1d150f" stroke="none"/>
+  <circle cx="118.49" cy="66.76" r="4.42" fill="#ede4cf" stroke="#1d150f" stroke-width="1.9"/>
+  <circle cx="118.49" cy="66.76" r="1.68" fill="#1d150f" stroke="none"/>
+  <path d="M79.83 87.03 L79.83 84.38" stroke="#ede4cf" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M87.56 84.38 L87.56 81.74" stroke="#ede4cf" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M95.29 81.73 L95.29 79.09" stroke="#ede4cf" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M103.03 79.09 L103.03 76.44" stroke="#ede4cf" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M110.76 76.44 L110.76 73.79" stroke="#ede4cf" stroke-width="1.40" stroke-opacity="0.7"/>
+</svg>

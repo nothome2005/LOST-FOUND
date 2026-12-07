@@ -22,5 +22,5 @@ func set_focus(target: Node3D) -> void:
 func _clear() -> void:
 	for mesh: MeshInstance3D in _meshes:
 		if is_instance_valid(mesh):
-			mesh.material_overlay = null
+			mesh.material_overlay = VisualStyleApplier.get_idle_luggage_overlay(mesh)
 	_meshes.clear()
