@@ -1,9 +1,11 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dp1u1b1eh2moh"]
 
 [ext_resource type="Shader" uid="uid://c58sl04ho1mf5" path="res://resources/materials/baggage/interaction_outline.gdshader" id="1_outline"]
+[ext_resource type="Material" path="res://resources/style_presets/materials/luggage_stencil_write.tres" id="2_stencil"]
 
 [resource]
 render_priority = 0
+next_pass = ExtResource("2_stencil")
 shader = ExtResource("1_outline")
 shader_parameter/outline_color = Color(0.72, 0.98, 0.38, 1)
 shader_parameter/outline_width = 0.014
