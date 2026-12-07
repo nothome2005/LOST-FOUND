@@ -1,10 +1,10 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://c3j7r5wk0r6wi"]
+[gd_resource type="ShaderMaterial" format=3]
 
 [ext_resource type="Shader" uid="uid://cdvvb7rjbaj7" path="res://resources/materials/world/flag_wind.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" uid="uid://ycssn25pfcut" path="res://assets/textures/world/canada_flag.svg" id="2_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/world/japan_flag.svg" id="2_albedo"]
 
 [resource]
-resource_name = "Canada flag cloth"
+resource_name = "Japan flag cloth"
 render_priority = 0
 shader = ExtResource("1_shader")
 shader_parameter/albedo_texture = ExtResource("2_albedo")

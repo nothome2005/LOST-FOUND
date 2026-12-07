@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" uid="uid://bvfa233r1xves" path="res://resources/materials/world/warehouse_style.tres" id="2_mat"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"original"
+display_name = "Original (Default)"
+description = "Current untouched game look using warehouse_style.tres."
+material = ExtResource("2_mat")

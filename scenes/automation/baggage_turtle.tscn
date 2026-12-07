@@ -111,11 +111,12 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.46, 0.33)
 light_color = Color(1, 0.54, 0.09, 1)
 light_energy = 0.6
+light_volumetric_fog_energy = 0.0
 omni_range = 1.7
 
 [node name="BeaconAnimation" type="AnimationPlayer" parent="." unique_id=91444030]
+unique_name_in_owner = true
 libraries/ = SubResource("Library")
-autoplay = &"Idle"
 
 [node name="ScoopAnimation" type="AnimationPlayer" parent="." unique_id=1013235689]
 unique_name_in_owner = true

@@ -22,3 +22,7 @@ extends Resource
 @export var default_vsync: bool = true
 ## Window mode applied on first launch.
 @export var default_fullscreen: bool = true
+
+@export_group("Visual Style")
+## Default post-process visual style preset ID applied on first launch.
+@export var default_visual_style: StringName = &"original"

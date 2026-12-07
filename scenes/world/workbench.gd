@@ -18,6 +18,17 @@ extends StaticBody3D
 ## Current occupant. Its pickup signal frees the slot.
 var item: RigidBody3D
 
+func _ready() -> void:
+	var valid_tubes: Array[SortingTube] = []
+	for tube: SortingTube in sorting_tubes:
+		if is_instance_valid(tube):
+			valid_tubes.append(tube)
+	if valid_tubes.is_empty():
+		for child: Node in get_children():
+			if child is SortingTube:
+				valid_tubes.append(child as SortingTube)
+	sorting_tubes = valid_tubes
+
 ## Returns whether the workbench can dock the candidate.
 func can_accept(candidate: RigidBody3D) -> bool:
 	return not is_instance_valid(item) and candidate.can_place(slot.global_transform)

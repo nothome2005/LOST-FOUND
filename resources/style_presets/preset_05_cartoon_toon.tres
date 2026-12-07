@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/style_presets/materials/cartoon_toon.tres" id="2_mat"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"cartoon_toon"
+display_name = "Cartoon (Bold Toon)"
+description = "Bold graphic 3-step toon shading, thick comic ink outlines, deep-shadow pen hatching, and punchy saturated colors."
+material = ExtResource("2_mat")

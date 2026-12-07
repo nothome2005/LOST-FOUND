@@ -58,7 +58,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, -0.24)
 visible = false
 light_color = Color(0.32, 0.95, 0.52, 1)
 light_energy = 0.22
+light_volumetric_fog_energy = 0.0
 light_specular = 0.0
+light_bake_mode = 0
 omni_range = 0.85
 omni_attenuation = 1.6
 

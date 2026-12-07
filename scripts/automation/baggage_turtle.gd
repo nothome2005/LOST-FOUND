@@ -16,6 +16,7 @@ enum State { IDLE, GO_TO_PILE, LOAD_BAGS, GO_TO_DROP, UNLOAD, GO_TO_DOCK }
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _agent: NavigationAgent3D = %NavigationAgent
 @onready var _cargo: Marker3D = %Stack
+@onready var _beacon_animation: AnimationPlayer = %BeaconAnimation
 @onready var _scoop_animation: AnimationPlayer = %ScoopAnimation
 @onready var _track_animation: AnimationPlayer = %TrackAnimation
 @onready var _motor_audio: AudioStreamPlayer3D = %MotorAudio
@@ -38,7 +39,11 @@ func set_installed(value: bool) -> void:
 	visible = value
 	collision_layer = 1 if value else 0
 	set_physics_process(value)
-	if not value:
+	if value:
+		if not _beacon_animation.is_playing():
+			_beacon_animation.play(&"Idle")
+	else:
+		_beacon_animation.stop()
 		_track_animation.pause()
 		_motor_audio.stop()
 		_release_cargo_on_dismantle()

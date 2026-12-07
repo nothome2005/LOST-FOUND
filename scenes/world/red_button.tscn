@@ -47,6 +47,8 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.069, -0.13084294)
 light_color = Color(0.2, 0.95, 0.3, 1)
 light_energy = 0.5
+light_volumetric_fog_energy = 0.0
+light_bake_mode = 0
 omni_range = 0.03373135
 
 [node name="ClickAudio" type="AudioStreamPlayer3D" parent="." unique_id=335851740]

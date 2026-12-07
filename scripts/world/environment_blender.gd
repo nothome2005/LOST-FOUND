@@ -13,6 +13,18 @@ signal interior_changed(inside: bool)
 ## Fade time between the exterior and interior environments.
 @export_range(0.1, 5.0, 0.1, "suffix:s") var transition_duration: float = 1.2
 
+@export_group("Sun Shadows")
+## Primary directional sun light whose shadow cascades adapt between interior and airfield.
+@export var sun_light: DirectionalLight3D
+## Tight shadow range inside the hangar for higher texel density and fewer outdoor shadow casters.
+@export_range(10.0, 60.0, 1.0, "suffix:m") var interior_shadow_distance: float = 28.0
+## Cascade split fractions inside the hangar.
+@export var interior_shadow_splits: Vector3 = Vector3(0.28, 0.55, 0.80)
+## Full shadow range outdoors on the airfield.
+@export_range(40.0, 200.0, 1.0, "suffix:m") var exterior_shadow_distance: float = 110.0
+## Cascade split fractions outdoors on the airfield.
+@export var exterior_shadow_splits: Vector3 = Vector3(0.06, 0.18, 0.46)
+
 const BLENDED_PROPERTIES: Array[StringName] = [
 	&"ambient_light_color", &"ambient_light_energy", &"ambient_light_sky_contribution",
 	&"tonemap_exposure", &"tonemap_agx_white", &"tonemap_agx_contrast",
@@ -93,3 +105,8 @@ func _apply(blend: float) -> void:
 			environment.set(property, (from_value as Color).lerp(to_value as Color, blend))
 		else:
 			environment.set(property, lerpf(float(from_value), float(to_value), blend))
+	if sun_light != null:
+		sun_light.directional_shadow_max_distance = lerpf(exterior_shadow_distance, interior_shadow_distance, blend)
+		sun_light.directional_shadow_split_1 = lerpf(exterior_shadow_splits.x, interior_shadow_splits.x, blend)
+		sun_light.directional_shadow_split_2 = lerpf(exterior_shadow_splits.y, interior_shadow_splits.y, blend)
+		sun_light.directional_shadow_split_3 = lerpf(exterior_shadow_splits.z, interior_shadow_splits.z, blend)

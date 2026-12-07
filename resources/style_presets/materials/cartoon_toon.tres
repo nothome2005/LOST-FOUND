@@ -1,0 +1,65 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c4y3focwgl2dn"]
+
+[ext_resource type="Shader" uid="uid://dgv31xj5psf6b" path="res://resources/style_presets/visual_style_post.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "Style Cartoon Bold Toon"
+render_priority = -128
+shader = ExtResource("1_shader")
+shader_parameter/style_mix = 1.0
+shader_parameter/smooth_enabled = true
+shader_parameter/smooth_strength = 1.0
+shader_parameter/smooth_radius = 3.0
+shader_parameter/smooth_color_sigma = 0.26
+shader_parameter/smooth_fade_start = 16.0
+shader_parameter/smooth_fade_length = 22.0
+shader_parameter/sharpen_enabled = false
+shader_parameter/sharpen_strength = 0.0
+shader_parameter/sharpen_clamp = 0.12
+shader_parameter/toon_enabled = true
+shader_parameter/toon_steps = 3
+shader_parameter/toon_strength = 0.96
+shader_parameter/toon_softness = 0.05
+shader_parameter/toon_dark_ev = -5.2
+shader_parameter/toon_bright_ev = 0.5
+shader_parameter/cel_shadow_tint = Color(0.58, 0.52, 0.86, 1)
+shader_parameter/cel_shadow_tint_strength = 0.42
+shader_parameter/cel_shadow_chroma_boost = 0.25
+shader_parameter/cel_highlight_pop = 0.14
+shader_parameter/sky_toon_factor = 0.25
+shader_parameter/rim_enabled = true
+shader_parameter/rim_color = Color(1, 0.94, 0.74, 1)
+shader_parameter/rim_strength = 0.52
+shader_parameter/rim_power = 3.2
+shader_parameter/rim_step_threshold = 0.52
+shader_parameter/rim_fade_start = 10.0
+shader_parameter/rim_fade_length = 14.0
+shader_parameter/hatch_enabled = true
+shader_parameter/hatch_strength = 0.38
+shader_parameter/hatch_density = 5.0
+shader_parameter/hatch_threshold = 0.085
+shader_parameter/hatch_color = Color(0.08, 0.06, 0.08, 1)
+shader_parameter/outline_enabled = true
+shader_parameter/outline_color = Color(0.05, 0.04, 0.05, 1)
+shader_parameter/outline_tint_mix = 0.18
+shader_parameter/outline_width = 2.0
+shader_parameter/outline_strength = 0.96
+shader_parameter/depth_threshold = 0.014
+shader_parameter/normal_threshold = 0.16
+shader_parameter/crease_strength = 0.72
+shader_parameter/outline_fade_start = 13.0
+shader_parameter/outline_fade_length = 18.0
+shader_parameter/grade_enabled = true
+shader_parameter/grade_exposure = 0.2
+shader_parameter/grade_contrast = 1.12
+shader_parameter/grade_saturation = 1.3
+shader_parameter/grade_vibrance = 0.25
+shader_parameter/black_lift = 0.004
+shader_parameter/shadow_tint = Color(0.86, 0.84, 1, 1)
+shader_parameter/highlight_tint = Color(1, 0.97, 0.86, 1)
+shader_parameter/tint_strength = 0.22
+shader_parameter/vignette_enabled = true
+shader_parameter/vignette_strength = 0.22
+shader_parameter/vignette_radius = 0.54
+shader_parameter/vignette_feather = 0.7
+shader_parameter/grain_strength = 0.0

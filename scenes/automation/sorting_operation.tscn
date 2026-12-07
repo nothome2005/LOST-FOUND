@@ -173,6 +173,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.78, 1.72, 0.22)
 visible = false
 light_color = Color(0.12, 1, 0.26, 1)
 light_energy = 2.4
+light_volumetric_fog_energy = 0.0
 omni_range = 1.45
 
 [node name="HoldLamp" type="OmniLight3D" parent="." unique_id=1533511029]
@@ -181,6 +182,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.22, 1.72, 0.22)
 visible = false
 light_color = Color(1, 0.08, 0.02, 1)
 light_energy = 2.4
+light_volumetric_fog_energy = 0.0
 omni_range = 1.45
 
 [node name="BenchAutomation" type="Node" parent="." unique_id=868799770 node_paths=PackedStringArray("opener", "confiscator")]
