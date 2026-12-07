@@ -4,8 +4,9 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 SURFACES = {}
 ROOT = Path(__file__).resolve().parents[4]
@@ -54,6 +55,11 @@ def materials():
         ("brass", (0.72, 0.54, 0.24), 0.36, 0.85),
         ("wood_warm", (0.44, 0.29, 0.17), 0.68, 0.0),
         ("glass_dark", (0.06, 0.09, 0.11), 0.08, 0.20),
+        ("terracotta", (0.44, 0.048, 0.032), 0.48, 0.12),
+        ("cream_paint", (0.76, 0.69, 0.54), 0.54, 0.04),
+        ("carafe_brew", (0.14, 0.045, 0.015), 0.10, 0.06),
+        ("duck_yellow", (0.82, 0.54, 0.07), 0.44, 0.0),
+        ("slate_trim", (0.20, 0.32, 0.38), 0.50, 0.10),
     ):
         mat = bpy.data.materials.new(finish_name)
         mat.diffuse_color = (*rgb, 1.0)
@@ -64,12 +70,14 @@ def materials():
         shader.inputs["Metallic"].default_value = metal
         SURFACES[finish_name] = mat
 
-    for finish_name, rgb in (
-        ("amber", (1.0, 0.36, 0.03)),
-        ("red", (0.82, 0.03, 0.02)),
-        ("green", (0.06, 0.84, 0.24)),
-        ("violet", (0.42, 0.12, 0.96)),
-        ("mark", (0.82, 0.77, 0.60)),
+    for finish_name, rgb, strength in (
+        ("amber", (1.0, 0.36, 0.03), 1.4),
+        ("red", (0.82, 0.03, 0.02), 1.4),
+        ("green", (0.06, 0.84, 0.24), 1.4),
+        ("violet", (0.46, 0.14, 0.98), 1.5),
+        ("lens_green_idle", (0.05, 0.38, 0.13), 0.25),
+        ("lens_red_idle", (0.42, 0.04, 0.03), 0.25),
+        ("mark", (0.82, 0.77, 0.60), 0.05),
     ):
         mat = bpy.data.materials.new(finish_name)
         mat.diffuse_color = (*rgb, 1.0)
@@ -77,7 +85,7 @@ def materials():
         shader = mat.node_tree.nodes.get("Principled BSDF")
         shader.inputs["Base Color"].default_value = mat.diffuse_color
         shader.inputs["Emission Color"].default_value = mat.diffuse_color
-        shader.inputs["Emission Strength"].default_value = 0.05 if finish_name == "mark" else 1.4
+        shader.inputs["Emission Strength"].default_value = strength
         SURFACES[finish_name] = mat
 
 
@@ -129,6 +137,44 @@ def rod(name, start, end, radius, material="steel", vertices=14):
     result = drum(name, (a + b) * 0.5, radius, delta.length, material, vertices=vertices, bevel=0.002)
     result.rotation_euler = delta.to_track_quat("Z", "Y").to_euler()
     return result
+
+
+def sculpt_poly(name, profile_pts, thickness, axis="Y", at=(0, 0, 0), material="steel", bevel=0.003):
+    """Builds a solid beveled 3D extrusion from a 2D polygon loop (e.g. curved blades, yokes)."""
+    bm = bmesh.new()
+    half = thickness * 0.5
+    verts_a = []
+    verts_b = []
+    for u, v in profile_pts:
+        if axis == "Y":
+            verts_a.append(bm.verts.new((u, -half, v)))
+            verts_b.append(bm.verts.new((u, half, v)))
+        elif axis == "X":
+            verts_a.append(bm.verts.new((-half, u, v)))
+            verts_b.append(bm.verts.new((half, u, v)))
+        else:
+            verts_a.append(bm.verts.new((u, v, -half)))
+            verts_b.append(bm.verts.new((u, v, half)))
+    bm.faces.new(verts_a[::-1])
+    bm.faces.new(verts_b)
+    n = len(profile_pts)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((verts_a[i], verts_a[j], verts_b[j], verts_b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = at
+    bpy.context.collection.objects.link(obj)
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.uv.smart_project()
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return apply_finish(obj, name, material, bevel, 1)
 
 
 def elbow_pipe(name, points, radius, material="steel", bevel_res=3, res_u=12):
@@ -278,10 +324,10 @@ def stadium_track_shell(name, x, half_len, z_mid, radius, width, mat="rubber"):
 # ---------------------------------------------------------------------------
 
 def turtle():
-    # Chamfered lower belly pan + armored ochre main hull (scaled 0.69 in scene)
+    # Chamfered lower belly pan + armored ochre & slate main hull (matching icon_turtle.svg!)
     box("BellySkid", (0, 0, 0.075), (0.82, 1.04, 0.055), "cast_iron", 0.006)
-    box("MainHull", (0, -0.02, 0.20), (0.90, 1.12, 0.22), "ochre", 0.018, segments=2)
-    box("HullMidBelt", (0, -0.02, 0.20), (0.94, 1.15, 0.045), "cast_iron", 0.004)
+    box("MainHull", (0, -0.02, 0.20), (0.90, 1.12, 0.22), "cream_paint", 0.018, segments=2)
+    box("HullMidBelt", (0, -0.02, 0.20), (0.94, 1.15, 0.048), "ochre", 0.004)
     box("DeckFrame", (0, -0.03, 0.355), (0.96, 1.08, 0.095), "enamel", 0.010, segments=2)
 
     # Rubber wrap-around corner bumpers + rear tow bumper
@@ -307,33 +353,35 @@ def turtle():
     for i in range(5):
         box("VentSlot", ((i - 2) * 0.068, -0.592, 0.335), (0.026, 0.012, 0.036), "cast_iron", 0.002)
 
-    # Authentic oval/stadium caterpillar track assemblies with sprockets & bogie rockers
+    # Authentic oval caterpillar tracks with high-contrast cream/steel bogie hubs (matching icon_turtle.svg!)
     top_treads = []
     bottom_treads = []
     for x in (-0.54, 0.54):
         side = -1 if x < 0 else 1
-        stadium_track_shell("TrackLoop", x, 0.49, 0.168, 0.132, 0.20, "rubber")
-        box("TrackSideFrame", (x + side * 0.02, 0, 0.168), (0.12, 0.96, 0.11), "cast_iron", 0.005)
-        box("TrackGuardTop", (x, 0, 0.326), (0.24, 1.06, 0.026), "enamel", 0.004)
+        stadium_track_shell("TrackLoop", x, 0.49, 0.168, 0.138, 0.20, "rubber")
+        box("TrackSideFrame", (x + side * 0.02, 0, 0.168), (0.12, 0.96, 0.105), "cast_iron", 0.005)
+        box("TrackGuardTop", (x, 0, 0.332), (0.24, 1.08, 0.028), "enamel", 0.004)
         for y in (-0.49, 0.49):
-            drum("DriveSprocket", (x + side * 0.088, y, 0.168), 0.115, 0.055, "steel", "X", 18)
-            drum("SprocketHub", (x + side * 0.118, y, 0.168), 0.052, 0.026, "ochre", "X", 12)
-            drum("SprocketNut", (x + side * 0.132, y, 0.168), 0.020, 0.014, "brass", "X", 6)
+            drum("DriveSprocket", (x + side * 0.088, y, 0.168), 0.124, 0.055, "cast_iron", "X", 18)
+            drum("SprocketHub", (x + side * 0.116, y, 0.168), 0.082, 0.024, "cream_paint", "X", 16)
+            drum("SprocketNut", (x + side * 0.132, y, 0.168), 0.030, 0.018, "cast_iron", "X", 10)
         for y in (-0.25, 0.0, 0.25):
-            drum("RoadWheel", (x + side * 0.085, y, 0.145), 0.088, 0.048, "cast_iron", "X", 16)
-            drum("WheelCap", (x + side * 0.110, y, 0.145), 0.040, 0.020, "steel", "X", 12)
+            drum("RoadWheel", (x + side * 0.085, y, 0.148), 0.102, 0.048, "cast_iron", "X", 16)
+            drum("WheelCap", (x + side * 0.112, y, 0.148), 0.068, 0.022, "cream_paint", "X", 16)
+            drum("WheelAxle", (x + side * 0.126, y, 0.148), 0.024, 0.016, "cast_iron", "X", 10)
         for i in range(13):
             y = (i - 6) * 0.079
-            top_treads.append(box("TreadCleatTop", (x, y, 0.304), (0.216, 0.026, 0.016), "cast_iron", 0.003))
-            bottom_treads.append(box("TreadCleatBot", (x, y, 0.032), (0.216, 0.026, 0.016), "cast_iron", 0.003))
+            top_treads.append(box("TreadCleatTop", (x, y, 0.310), (0.216, 0.028, 0.018), "cast_iron", 0.003))
+            bottom_treads.append(box("TreadCleatBot", (x, y, 0.026), (0.216, 0.028, 0.018), "cast_iron", 0.003))
     pivot("UpperTreads", (0, 0, 0), top_treads)
     pivot("LowerTreads", (0, 0, 0), bottom_treads)
 
-    # Stainless roller-bed cargo deck + angled corner retention rails (deck top Z = 0.55)
-    box("CargoDeck", (0, -0.04, 0.455), (0.88, 1.00, 0.13), "enamel", 0.008)
+    # Cream/steel roller-bed cargo deck + bold ochre retention rails + raised beacon pedestal
+    box("CargoDeck", (0, -0.04, 0.455), (0.90, 1.02, 0.13), "cream_paint", 0.008)
+    box("CargoDeckTrim", (0, -0.04, 0.415), (0.94, 1.05, 0.042), "ochre", 0.005)
     for i in range(7):
         y = -0.39 + i * 0.13
-        drum("DeckRoller", (0, y, 0.525), 0.022, 0.74, "steel", "X", 14, 0.002)
+        drum("DeckRoller", (0, y, 0.525), 0.024, 0.74, "steel", "X", 14, 0.002)
     for x in (-0.43, 0.43):
         box("CargoSideRail", (x, -0.04, 0.568), (0.048, 0.96, 0.082), "ochre", 0.005)
         box("RailRubberTrim", (x * 0.94, -0.04, 0.580), (0.018, 0.92, 0.040), "rubber", 0.003)
@@ -342,15 +390,18 @@ def turtle():
     # Articulated hydraulic front scoop forks (preserve exact pivot name "Scoop")
     scoop = []
     for x in (-0.34, 0.34):
-        scoop.append(box("ScoopArm", (x, 0.56, 0.22), (0.058, 0.46, 0.058), "steel", 0.005, (-0.52, 0, 0)))
-        scoop.append(drum("ScoopPivotPin", (x, 0.40, 0.35), 0.032, 0.075, "brass", "X", 12))
-        scoop.append(rod("ScoopRam", (x * 0.85, 0.46, 0.34), (x * 0.85, 0.68, 0.14), 0.016, "steel", 10))
-    scoop.append(box("ScoopBlade", (0, 0.74, 0.085), (0.78, 0.19, 0.036), "steel", 0.004))
-    scoop.append(box("ScoopRubberEdge", (0, 0.84, 0.078), (0.78, 0.030, 0.024), "rubber", 0.003))
+        scoop.append(box("ScoopArm", (x, 0.56, 0.22), (0.072, 0.46, 0.072), "steel", 0.005, (-0.52, 0, 0)))
+        scoop.append(drum("ScoopPivotPin", (x, 0.40, 0.35), 0.036, 0.082, "brass", "X", 12))
+        scoop.append(rod("ScoopRam", (x * 0.85, 0.46, 0.34), (x * 0.85, 0.68, 0.14), 0.019, "cast_iron", 10))
+    scoop.append(box("ScoopBlade", (0, 0.74, 0.088), (0.82, 0.22, 0.046), "steel", 0.005))
+    scoop.append(box("ScoopSideCheek", (-0.40, 0.74, 0.115), (0.030, 0.20, 0.080), "steel", 0.004))
+    scoop.append(box("ScoopSideCheek", (0.40, 0.74, 0.115), (0.030, 0.20, 0.080), "steel", 0.004))
+    scoop.append(box("ScoopRubberEdge", (0, 0.855, 0.078), (0.82, 0.034, 0.028), "rubber", 0.003))
     pivot("Scoop", (0, 0.39, 0.36), scoop)
 
-    # Caged amber strobe beacon & brass ID tag
-    caged_beacon((0.28, -0.44, 0.545), "amber", 1.0)
+    # Raised rear-corner amber strobe pedestal cleanly visible over cargo rail!
+    box("BeaconPedestal", (0.35, -0.46, 0.575), (0.15, 0.15, 0.085), "cast_iron", 0.005)
+    caged_beacon((0.35, -0.46, 0.620), "amber", 1.15)
     box("TagPlate", (-0.22, -0.34, 0.535), (0.24, 0.12, 0.008), "cast_iron", 0.002)
     label("T-01", (-0.22, -0.36, 0.542), 0.072)
 
@@ -490,30 +541,50 @@ def conveyor_tray_bridge():
 # ---------------------------------------------------------------------------
 
 def motor():
-    a_frame_leg((-0.78, 0.0), 0.42, +1.0, 0.070, 0.24, "cast_iron")
-    box("MotorBaseSkid", (-0.75, 0.0, 0.44), (0.38, 0.44, 0.044), "cast_iron", 0.005)
-    box("ConveyorBracket", (-0.56, 0.0, 0.65), (0.16, 0.28, 0.085), "cast_iron", 0.004)
+    # Vibrant terracotta-red TEFC industrial drive motor matching icon_fast_motor.svg!
+    a_frame_leg((-0.78, 0.0), 0.44, +1.0, 0.072, 0.24, "cast_iron")
+    box("MotorBaseSkid", (-0.78, 0.0, 0.45), (0.42, 0.48, 0.048), "cast_iron", 0.005)
+    box("ConveyorBracket", (-0.56, 0.0, 0.66), (0.18, 0.30, 0.092), "cast_iron", 0.004)
+    for dy in (-0.15, 0.15):
+        box("MotorFootShoe", (-0.78, dy, 0.49), (0.34, 0.085, 0.065), "cast_iron", 0.004)
 
-    # Heavy finned TEFC industrial motor body + top lifting eye
-    drum("MotorStator", (-0.76, 0.0, 0.59), 0.135, 0.34, "ochre", "Y", 22)
-    for i in range(10):
-        drum("CoolingFin", (-0.76, (i - 4.5) * 0.032, 0.59), 0.152, 0.011, "cast_iron", "Y", 22, 0.002)
-    drum("FanShroud", (-0.76, -0.20, 0.59), 0.140, 0.09, "enamel", "Y", 22)
-    drum("FanGrilleCap", (-0.76, -0.248, 0.59), 0.105, 0.016, "cast_iron", "Y", 16)
-    bpy.ops.mesh.primitive_torus_add(location=(-0.76, 0.0, 0.758), rotation=(0, math.pi / 2, 0), major_radius=0.026, minor_radius=0.007)
-    apply_finish(bpy.context.object, "LiftingEye", "steel", 0.0, 1)
+    # Vibrant terracotta-red cylindrical stator + slim dark cooling fins (lets terracotta shine through!)
+    drum("MotorStator", (-0.80, 0.0, 0.64), 0.155, 0.38, "terracotta", "Y", 24)
+    for i in range(7):
+        drum("CoolingFin", (-0.80, (i - 3.0) * 0.048, 0.64), 0.165, 0.005, "cast_iron", "Y", 24, 0.001)
+    # Slim axial cooling ribs framing the bold terracotta cylindrical shell (icon_fast_motor silhouette!)
+    for ang_deg in (135, 165, 195, 225):
+        ang = math.radians(ang_deg)
+        box("AxialRib", (-0.80 + 0.160 * math.cos(ang), 0.0, 0.64 + 0.160 * math.sin(ang)), (0.009, 0.36, 0.009), "cast_iron", 0.002)
 
-    # Side junction box + brass cable gland + armored conduit + tach gauge
-    box("JunctionBox", (-0.91, 0.04, 0.65), (0.095, 0.15, 0.13), "bakelite", 0.005)
-    drum("CableGland", (-0.91, 0.04, 0.56), 0.018, 0.032, "brass", "Z", 12)
-    ribbed_hose("MotorConduit", [(-0.91, 0.04, 0.55), (-0.94, -0.06, 0.36), (-0.86, -0.08, 0.12)], 0.015, "rubber", "cast_iron", 2)
-    gauge_dial((-0.96, 0.04, 0.65), 0.030, "X", sign=-1.0)
+    # Brushed steel domed fan shroud (-Y) with radial cooling louvers
+    drum("FanShroudMain", (-0.80, -0.23, 0.64), 0.158, 0.11, "steel", "Y", 24)
+    drum("FanShroudDome", (-0.80, -0.30, 0.64), 0.128, 0.045, "steel", "Y", 22)
+    for z_l in (-0.065, -0.022, 0.022, 0.065):
+        box("FanLouverBar", (-0.80, -0.326, 0.64 + z_l), (0.16, 0.008, 0.014), "cast_iron", 0.001)
 
-    # Bolted twin V-belt drive guard coupling into Conveyor shaft
-    box("BeltGuardHousing", (-0.61, 0.18, 0.64), (0.34, 0.095, 0.21), "enamel", 0.008)
-    drum("DrivePulleyGuard", (-0.76, 0.18, 0.59), 0.098, 0.105, "ochre", "Y", 18)
-    drum("DrivenPulleyGuard", (-0.49, 0.18, 0.69), 0.080, 0.105, "ochre", "Y", 18)
-    drum("CouplingShaft", (-0.46, 0.18, 0.69), 0.036, 0.10, "steel", "X", 14)
+    # Iconic TOP steel terminal junction box + brass cable gland + armored conduit + tach dial (matching icon_fast_motor.svg!)
+    box("JunctionNeck", (-0.80, 0.0, 0.79), (0.12, 0.15, 0.04), "cast_iron", 0.003)
+    box("JunctionBox", (-0.80, 0.0, 0.855), (0.17, 0.21, 0.095), "steel", 0.006, segments=2)
+    box("JunctionLid", (-0.80, 0.0, 0.908), (0.18, 0.22, 0.018), "cast_iron", 0.003)
+    drum("CableGland", (-0.895, 0.0, 0.855), 0.018, 0.032, "brass", "X", 12)
+    ribbed_hose("MotorConduit", [(-0.91, 0.0, 0.855), (-0.99, -0.05, 0.62), (-0.96, -0.08, 0.32), (-0.86, -0.08, 0.12)], 0.015, "rubber", "cast_iron", 3)
+    gauge_dial((-0.96, 0.02, 0.64), 0.034, "X", sign=-1.0)
+
+    # Exposed open-cage V-belt drive showing grooved flywheel pulleys & twin drive belts (+Y aisle side!)
+    box("BeltBackPlate", (-0.64, 0.20, 0.66), (0.36, 0.022, 0.22), "cast_iron", 0.004)
+    # Motor drive pulley (+Y) with recessed groove
+    drum("DrivePulleyRear", (-0.80, 0.24, 0.64), 0.118, 0.028, "steel", "Y", 22)
+    drum("DrivePulleyGroove", (-0.80, 0.265, 0.64), 0.092, 0.026, "rubber", "Y", 20)
+    drum("DrivePulleyFront", (-0.80, 0.29, 0.64), 0.118, 0.028, "steel", "Y", 22)
+    drum("DriveHubCap", (-0.80, 0.308, 0.64), 0.044, 0.014, "cast_iron", "Y", 14)
+    # Driven conveyor pulley (+Y)
+    drum("DrivenPulley", (-0.49, 0.265, 0.69), 0.074, 0.058, "steel", "Y", 18)
+    drum("DrivenHubCap", (-0.49, 0.298, 0.69), 0.032, 0.014, "ochre", "Y", 12)
+    # Visible dark rubber drive belt runs bridging top & bottom between pulleys
+    rod("BeltRunTop", (-0.80, 0.265, 0.742), (-0.49, 0.265, 0.752), 0.013, "rubber", 10)
+    rod("BeltRunBot", (-0.80, 0.265, 0.538), (-0.49, 0.265, 0.628), 0.013, "rubber", 10)
+    drum("CouplingShaft", (-0.46, 0.22, 0.69), 0.036, 0.12, "steel", "X", 14)
 
 
 # ---------------------------------------------------------------------------
@@ -521,62 +592,79 @@ def motor():
 # ---------------------------------------------------------------------------
 
 def scanner():
-    # Deep tapered leaded-steel inspection tunnel (Y in [-0.36, +0.36])
+    # Deep leaded-steel X-ray inspection arch matching icon_scanner.svg (open glow tunnel, ECG CRT & Pass/Hold jewels!)
     for x in (-0.56, 0.56):
         side = -1 if x < 0 else 1
         a_frame_leg((side * 0.64, -0.22), 0.68, -side, 0.066, 0.16, "cast_iron")
         a_frame_leg((side * 0.64, 0.22), 0.68, -side, 0.066, 0.16, "cast_iron")
         box("GirderClamp", (side * 0.54, 0, 0.67), (0.12, 0.58, 0.14), "cast_iron", 0.004)
-        box("ScannerPillar", (x, 0, 1.15), (0.17, 0.72, 0.94), "enamel", 0.010, segments=2)
-        box("PillarTrim", (side * 0.650, 0, 1.14), (0.020, 0.56, 0.74), "ochre", 0.004)
-        box("TunnelInnerLiner", (side * 0.472, 0, 1.12), (0.020, 0.68, 0.76), "cast_iron", 0.003)
+        box("ScannerPillar", (x, 0, 1.15), (0.17, 0.72, 0.94), "enamel", 0.012, segments=2)
+        box("PillarTrim", (side * 0.650, 0, 1.14), (0.022, 0.56, 0.74), "ochre", 0.004)
+        box("TunnelInnerLiner", (side * 0.472, 0, 1.12), (0.024, 0.68, 0.76), "cast_iron", 0.003)
+        # Inner tunnel luminous violet X-ray vertical scan emitter strips (icon_scanner open violet portal!)
+        box("TunnelScanHousing", (side * 0.456, 0, 1.16), (0.022, 0.12, 0.68), "cast_iron", 0.003)
+        box("TunnelScanGlow", (side * 0.443, 0, 1.16), (0.012, 0.068, 0.62), "violet", 0.002)
         for z in (0.80, 0.87, 0.94, 1.01):
-            box("SideLouver", (side * 0.658, 0, z), (0.016, 0.36, 0.022), "cast_iron", 0.002)
+            box("SideLouver", (side * 0.662, 0, z), (0.016, 0.36, 0.022), "cast_iron", 0.002)
         hazard_strip("PillarHazard", (side * 0.56, -0.366, 0.86), 0.14, 0.050, 0.012, "X", 3)
 
-    # Tapered chamfered roof hood + cooling radiator fins
-    box("TunnelArch", (0, 0, 1.66), (1.32, 0.76, 0.24), "enamel", 0.014, segments=2)
-    box("TunnelCrown", (0, 0, 1.81), (1.16, 0.64, 0.085), "ochre", 0.010, segments=2)
-    for i in range(7):
-        box("RoofRadiatorFin", ((i - 3) * 0.13, 0, 1.872), (0.026, 0.48, 0.042), "cast_iron", 0.002)
+    # Chamfered roof hood with sleek ochre crown plate & inset dark radiator bay
+    box("TunnelArch", (0, 0, 1.66), (1.32, 0.76, 0.24), "enamel", 0.016, segments=2)
+    box("TunnelCrown", (0, 0, 1.795), (1.18, 0.64, 0.062), "ochre", 0.010, segments=2)
+    box("RoofVentRecess", (0, 0, 1.825), (0.76, 0.40, 0.022), "cast_iron", 0.004)
+    for i in range(6):
+        box("RoofRadiatorFin", ((i - 2.5) * 0.115, 0, 1.842), (0.022, 0.34, 0.018), "steel", 0.002)
     box("TunnelSoffit", (0, 0, 1.535), (0.94, 0.70, 0.030), "steel", 0.003)
-    # Subtle recessed interior inspection light bar (replaces harsh purple wall slab)
-    box("InteriorScanBar", (0, 0, 1.515), (0.76, 0.06, 0.014), "violet", 0.002)
+    # Overhead luminous violet X-ray emitter bar inside tunnel arch
+    box("InteriorScanHousing", (0, 0, 1.515), (0.84, 0.10, 0.024), "cast_iron", 0.003)
+    box("InteriorScanBar", (0, 0, 1.500), (0.80, 0.058, 0.018), "violet", 0.002)
 
-    # Bolted header bars + dark leaded-vinyl strip curtains at both tunnel mouths
+    # Compact leaded-vinyl strip curtains leaving bottom tunnel clearly open & backlit by scanlight
     for y in (-0.34, 0.34):
         box("CurtainHeader", (0, y, 1.505), (0.92, 0.038, 0.032), "cast_iron", 0.003)
         for i in range(7):
             cx = (i - 3) * 0.124
-            h = 0.26 if i in (0, 6) else 0.16
-            box("LeadCurtain", (cx, y, 1.49 - h * 0.5), (0.112, 0.016, h), "rubber", 0.002)
+            h = 0.20 if i in (0, 6) else 0.12
+            box("LeadCurtain", (cx, y, 1.49 - h * 0.5), (0.104, 0.016, h), "rubber", 0.002)
 
-    # Front & rear hooded diagnostic marquee + Pass/Hold beacons (preserve exact mesh names!)
+    # Front & rear hooded diagnostic marquee + Pass/Hold resting-tinted jewel beacons (preserve exact node names!)
     for y_face, rot_z in ((-0.388, 0.0), (0.388, math.pi)):
         s = -1 if y_face < 0 else 1
-        box("ReadoutPanel", (0, y_face, 1.66), (0.82, 0.036, 0.155), "cast_iron", 0.005)
-        box("ReadoutVisor", (0, y_face + s * 0.032, 1.732), (0.84, 0.072, 0.016), "ochre", 0.003)
-        label("X-RAY / SCAN-04", (0, y_face + s * 0.020, 1.645), 0.038, True, rot_z)
+        box("ReadoutPanel", (0, y_face, 1.66), (0.86, 0.042, 0.165), "cast_iron", 0.005)
+        box("ReadoutVisor", (0, y_face + s * 0.032, 1.740), (0.88, 0.072, 0.018), "ochre", 0.003)
+        label("X-RAY / SCAN-04", (0, y_face + s * 0.023, 1.645), 0.038, True, rot_z)
 
-    for x, node_name in ((-0.28, "PassIndicator"), (0.28, "HoldIndicator")):
-        drum("SignalHood", (x, -0.405, 1.66), 0.056, 0.060, "cast_iron", "Y", 18, 0.003)
-        drum("SignalRim", (x, -0.422, 1.66), 0.050, 0.014, "brass", "Y", 18, 0.002)
-        drum(node_name, (x, -0.428, 1.66), 0.038, 0.022, "rubber", "Y", 18, 0.002)
+    for x, node_name, idle_mat in ((-0.31, "PassIndicator", "lens_green_idle"), (0.31, "HoldIndicator", "lens_red_idle")):
+        drum("SignalHood", (x, -0.405, 1.66), 0.062, 0.062, "cast_iron", "Y", 18, 0.003)
+        drum("SignalRim", (x, -0.424, 1.66), 0.054, 0.016, "brass", "Y", 18, 0.002)
+        drum(node_name, (x, -0.432, 1.66), 0.042, 0.024, idle_mat, "Y", 18, 0.003)
 
-    # Aisle-side (+X) angled retro CRT Diagnostic Monitor & Control Console
-    box("ConsoleMountArm", (0.69, 0.04, 1.18), (0.10, 0.24, 0.10), "cast_iron", 0.004)
-    box("ConsoleBody", (0.78, 0.04, 1.24), (0.16, 0.36, 0.34), "enamel", 0.008)
-    box("CrtHood", (0.865, 0.04, 1.30), (0.05, 0.26, 0.17), "cast_iron", 0.004)
-    box("CrtScreen", (0.868, 0.04, 1.30), (0.014, 0.22, 0.13), "glass_dark", 0.002)
-    box("CrtScanLine", (0.876, 0.04, 1.30), (0.004, 0.19, 0.006), "green", 0.001)
-    # Control deck switches, kV dial, and E-stop mushroom
-    box("SwitchPanel", (0.855, 0.04, 1.14), (0.04, 0.30, 0.095), "steel", 0.003)
-    for dy in (-0.09, -0.04, 0.01):
-        drum("ToggleSwitch", (0.880, 0.04 + dy, 1.15), 0.008, 0.022, "brass", "X", 10)
-    drum("EStopBase", (0.878, 0.13, 1.14), 0.024, 0.016, "ochre", "X", 14)
-    drum("EStopButton", (0.892, 0.13, 1.14), 0.020, 0.018, "red", "X", 14)
-    gauge_dial((0.865, -0.08, 1.29), 0.026, "X", sign=+1.0)
-    ribbed_hose("ScannerConduit", [(0.78, 0.18, 1.41), (0.76, 0.22, 1.66), (0.58, 0.20, 1.74)], 0.018, "rubber", "cast_iron", 2)
+    # Aisle-side (+X) CRT Diagnostic Console with vivid glowing green ECG waveform (icon_scanner.svg!)
+    box("ConsoleMountArm", (0.69, 0.04, 1.18), (0.12, 0.26, 0.12), "cast_iron", 0.004)
+    box("ConsoleBody", (0.79, 0.04, 1.24), (0.18, 0.40, 0.38), "enamel", 0.010, segments=2)
+    box("ConsoleFaceplate", (0.878, 0.04, 1.24), (0.018, 0.36, 0.34), "cast_iron", 0.004)
+    box("CrtHood", (0.888, 0.04, 1.31), (0.036, 0.28, 0.19), "cast_iron", 0.004)
+    box("CrtScreen", (0.906, 0.04, 1.31), (0.014, 0.24, 0.15), "glass_dark", 0.002)
+    # Bold 3D jagged glowing green oscilloscope waveform mounted proud of CrtScreen (visible across hangar!)
+    wave_pts = [
+        (0.916, -0.055, 1.305),
+        (0.916, -0.025, 1.305),
+        (0.916, -0.002, 1.352),
+        (0.916, 0.022, 1.268),
+        (0.916, 0.048, 1.338),
+        (0.916, 0.072, 1.305),
+        (0.916, 0.105, 1.305),
+    ]
+    for p_a, p_b in zip(wave_pts, wave_pts[1:]):
+        rod("CrtScanLine", p_a, p_b, 0.0075, "green", 8)
+    # Control deck switches & high-contrast red E-stop mushroom + ochre collar
+    box("SwitchPanel", (0.885, 0.04, 1.13), (0.036, 0.32, 0.105), "steel", 0.003)
+    for dy, s_mat in ((-0.095, "cream_paint"), (-0.045, "ochre"), (0.005, "brass")):
+        drum("ToggleSwitch", (0.906, 0.04 + dy, 1.13), 0.011, 0.024, s_mat, "X", 10)
+    drum("EStopBase", (0.904, 0.13, 1.13), 0.028, 0.018, "ochre", "X", 14)
+    drum("EStopButton", (0.918, 0.13, 1.13), 0.022, 0.020, "terracotta", "X", 14)
+    gauge_dial((0.888, -0.09, 1.14), 0.028, "X", sign=+1.0)
+    ribbed_hose("ScannerConduit", [(0.79, 0.20, 1.43), (0.77, 0.24, 1.66), (0.58, 0.22, 1.74)], 0.018, "rubber", "cast_iron", 2)
 
 
 # ---------------------------------------------------------------------------
@@ -584,42 +672,54 @@ def scanner():
 # ---------------------------------------------------------------------------
 
 def flipper():
-    for y in (-0.22, 0.22):
-        a_frame_leg((-0.78, y), 0.64, +1.0, 0.068, 0.17, "cast_iron")
-    box("FlipperDeck", (-0.74, 0, 0.68), (0.40, 0.58, 0.12), "enamel", 0.006)
-    box("ConveyorClampBracket", (-0.51, 0, 0.67), (0.14, 0.52, 0.12), "cast_iron", 0.004)
+    # Pulled back onto clear [-1.06..-0.50] cantilevered deck so chrome piston & steel cylinder are proudly visible!
+    for y in (-0.26, 0.26):
+        a_frame_leg((-0.90, y), 0.64, +1.0, 0.068, 0.17, "cast_iron")
+        box("FlipperTieBar", (-0.70, y, 0.24), (0.36, 0.045, 0.045), "cast_iron", 0.003)
+    box("FlipperDeck", (-0.78, 0, 0.68), (0.58, 0.62, 0.12), "enamel", 0.006)
+    box("FlipperDeckEdge", (-0.78, 0, 0.745), (0.60, 0.64, 0.022), "cast_iron", 0.003)
+    box("ConveyorClampBracket", (-0.51, 0, 0.67), (0.14, 0.54, 0.12), "cast_iron", 0.004)
 
-    # Twin cylindrical ochre compressed-air accumulator tanks + brass valves & gauge
-    for z_t in (0.34, 0.50):
-        drum("AirTank", (-0.82, 0, z_t), 0.072, 0.44, "ochre", "Y", 20)
-        for y_cap in (-0.22, 0.22):
-            drum("TankEndCap", (-0.82, y_cap, z_t), 0.074, 0.024, "cast_iron", "Y", 18)
-    gauge_dial((-0.90, -0.10, 0.50), 0.028, "X", sign=-1.0)
-    box("SolenoidManifold", (-0.78, 0.18, 0.80), (0.22, 0.16, 0.11), "cast_iron", 0.004)
-    drum("SolenoidLED", (-0.892, 0.18, 0.82), 0.014, 0.012, "amber", "X", 12)
-    ribbed_hose("AirFeedLine", [(-0.82, 0.16, 0.57), (-0.86, 0.22, 0.68), (-0.80, 0.18, 0.78)], 0.014, "rubber", "brass", 2)
+    # Prominent cylindrical ochre compressed-air accumulator tank firmly slung beneath FlipperDeck
+    drum("AirTank", (-0.86, 0, 0.48), 0.092, 0.42, "ochre", "Y", 22)
+    for y_cap in (-0.21, 0.21):
+        drum("TankEndCap", (-0.86, y_cap, 0.48), 0.096, 0.026, "cast_iron", "Y", 20)
+    for y_band in (-0.10, 0.10):
+        drum("TankStrap", (-0.86, y_band, 0.48), 0.096, 0.018, "cast_iron", "Y", 20)
+        box("TankHangerStrut", (-0.86, y_band, 0.59), (0.075, 0.024, 0.11), "cast_iron", 0.003)
 
-    # Heavy 4-tie-rod pneumatic cylinder
-    drum("CylinderBarrel", (-0.70, 0, 0.87), 0.084, 0.42, "steel", "X", 22)
-    for x in (-0.91, -0.49):
-        box("CylinderEndBlock", (x, 0, 0.87), (0.044, 0.19, 0.19), "ochre", 0.005)
-    for dy in (-0.072, 0.072):
-        for dz in (-0.072, 0.072):
-            rod("CylinderTieRod", (-0.93, dy, 0.87 + dz), (-0.47, dy, 0.87 + dz), 0.010, "cast_iron", 8)
-    for y in (-0.15, 0.15):
-        rod("GuideRod", (-0.92, y, 0.79), (-0.46, y, 0.79), 0.018, "steel")
+    # Heavy pneumatic valve manifold, dial & coiled air feed loop on top rear
+    box("SolenoidManifold", (-0.98, 0.19, 0.80), (0.20, 0.18, 0.12), "cast_iron", 0.004)
+    caged_beacon((-0.98, 0.22, 0.865), "amber", 0.62)
+    gauge_dial((-1.08, 0.0, 0.90), 0.034, "X", sign=-1.0)
+    ribbed_hose("AirFeedLine", [(-0.86, 0.20, 0.57), (-1.04, 0.24, 0.70), (-0.98, 0.20, 0.80)], 0.016, "rubber", "brass", 3)
 
-    # Moving diverter paddle (keep exact node name "Mechanism")
+    # Heavy 4-tie-rod pneumatic cylinder shifted cleanly left (-1.02..-0.68) so 18cm of chrome ram is exposed!
+    drum("CylinderBarrel", (-0.85, 0, 0.90), 0.098, 0.34, "steel", "X", 24)
+    for x in (-1.02, -0.68):
+        box("CylinderEndBlock", (x, 0, 0.90), (0.056, 0.23, 0.23), "ochre", 0.006, segments=2)
+    for dy in (-0.088, 0.088):
+        for dz in (-0.088, 0.088):
+            rod("CylinderTieRod", (-1.05, dy, 0.90 + dz), (-0.65, dy, 0.90 + dz), 0.012, "cast_iron", 8)
+    drum("RodSealCollar", (-0.650, 0, 0.90), 0.052, 0.028, "cast_iron", "X", 16)
+    for y in (-0.17, 0.17):
+        drum("GuideBushing", (-0.650, y, 0.81), 0.028, 0.030, "brass", "X", 12)
+
+    # Moving diverter paddle & exposed chrome PistonRam/GuideRods (keep exact node name "Mechanism" & resting X <= -0.49!)
     moving = [
-        drum("PistonRam", (-0.61, 0, 0.87), 0.032, 0.28, "steel", "X", 16),
-        box("PusherPaddle", (-0.495, 0, 0.865), (0.050, 0.54, 0.20), "ochre", 0.006),
-        box("PusherRibTop", (-0.520, 0, 0.935), (0.022, 0.50, 0.022), "cast_iron", 0.003),
-        box("PusherRibBot", (-0.520, 0, 0.795), (0.022, 0.50, 0.022), "cast_iron", 0.003),
-        box("PusherPad", (-0.460, 0, 0.865), (0.024, 0.50, 0.165), "rubber", 0.004),
+        rod("PistonRam", (-0.68, 0, 0.90), (-0.505, 0, 0.90), 0.032, "steel", 16),
+        rod("GuideRod", (-0.68, -0.17, 0.81), (-0.505, -0.17, 0.81), 0.018, "steel", 12),
+        rod("GuideRod", (-0.68, 0.17, 0.81), (-0.505, 0.17, 0.81), 0.018, "steel", 12),
+        box("PusherClevis", (-0.530, 0, 0.88), (0.050, 0.18, 0.14), "cast_iron", 0.004),
+        box("PusherPaddle", (-0.495, 0, 0.895), (0.054, 0.56, 0.24), "ochre", 0.006, segments=2),
+        box("PusherTopCap", (-0.495, 0, 1.015), (0.048, 0.54, 0.022), "cast_iron", 0.003),
+        box("PusherRibTop", (-0.525, 0, 0.965), (0.024, 0.52, 0.024), "steel", 0.003),
+        box("PusherRibBot", (-0.525, 0, 0.805), (0.024, 0.52, 0.024), "steel", 0.003),
+        box("PusherPad", (-0.460, 0, 0.875), (0.022, 0.46, 0.082), "rubber", 0.004),
     ]
     pivot("Mechanism", (0, 0, 0), moving)
-    box("PlacardPlate", (-0.942, 0, 0.68), (0.014, 0.26, 0.080), "cast_iron", 0.002)
-    label("DIV-09", (-0.951, 0, 0.665), 0.040, True, rot_z=-math.pi / 2)
+    box("PlacardPlate", (-1.075, 0, 0.68), (0.016, 0.28, 0.085), "cast_iron", 0.002)
+    label("DIV-09", (-1.086, 0, 0.665), 0.040, True, rot_z=-math.pi / 2)
 
 
 # ---------------------------------------------------------------------------
@@ -682,14 +782,22 @@ def vacuum():
     gauge_dial((0.24, -0.632, 0.24), 0.032, "Y", sign=-1.0)
     caged_beacon((-0.56, -0.48, 0.405), "amber", 0.9)
 
-    # Side-mounted turbine blower drum
-    drum("TurbineDrum", (-0.82, 0.10, 0.36), 0.24, 0.34, "cast_iron", "X", 20)
-    for i in range(5):
-        drum("TurbineFin", (-0.82 + (i - 2) * 0.065, 0.10, 0.36), 0.26, 0.014, "ochre", "X", 20, 0.002)
+    # Side-mounted detailed volute cyclone turbine fan housing (-X: x=-0.82)
+    drum("TurbineDrum", (-0.82, 0.10, 0.36), 0.24, 0.30, "cast_iron", "X", 22)
+    box("TurbineBracket", (-0.69, 0.10, 0.30), (0.08, 0.30, 0.18), "steel", 0.004)
+    for i in range(4):
+        drum("TurbineFin", (-0.84 + i * 0.065, 0.10, 0.36), 0.265, 0.016, "ochre", "X", 22, 0.002)
+    # Open slotted blower intake screen & brass hub on outer face (-0.97)
+    drum("TurbineIntakeRing", (-0.975, 0.10, 0.36), 0.23, 0.022, "steel", "X", 22, 0.003)
+    drum("TurbineIntakeWell", (-0.980, 0.10, 0.36), 0.185, 0.014, "rubber", "X", 20, 0.002)
+    for ang_deg in (0, 60, 120):
+        ang = math.radians(ang_deg)
+        box("TurbineGrille", (-0.990, 0.10, 0.36), (0.012, 0.35, 0.018), "steel", 0.002, (ang, 0, 0))
+    drum("TurbineCenterHub", (-0.994, 0.10, 0.36), 0.048, 0.024, "brass", "X", 14)
 
-    # Flared folded sheet-metal intake hopper with external structural ribs
-    rings = [(0.36, 0.34, 0.40), (0.62, 0.54, 0.78), (0.62, 0.54, 0.82),
-             (0.57, 0.49, 0.82), (0.57, 0.49, 0.785), (0.30, 0.28, 0.42)]
+    # Flared folded sheet-metal intake hopper with dark inner throat & visible upper steel grate (icon_vacuum.svg!)
+    rings = [(0.36, 0.34, 0.40), (0.62, 0.54, 0.78), (0.62, 0.54, 0.83),
+             (0.56, 0.48, 0.83), (0.56, 0.48, 0.78), (0.30, 0.28, 0.42)]
     segs = 8
     verts = []
     for w, d, z in rings:
@@ -712,16 +820,20 @@ def vacuum():
     bpy.ops.object.mode_set(mode="OBJECT")
     apply_finish(obj, "HopperMouth", "ochre", 0.004, 1)
     mesh.materials.append(SURFACES["steel"])
+    mesh.materials.append(SURFACES["cast_iron"])
     for poly in mesh.polygons:
-        poly.material_index = int(poly.index >= segs)
+        row = poly.index // segs
+        poly.material_index = 2 if row >= 3 else (1 if row >= 1 else 0)
 
     for sx in (-1, 1):
-        rod("HopperCornerRib", (sx * 0.36, -0.34, 0.40), (sx * 0.61, -0.53, 0.80), 0.018, "cast_iron", 8)
-        rod("HopperCornerRib", (sx * 0.36, 0.34, 0.40), (sx * 0.61, 0.53, 0.80), 0.018, "cast_iron", 8)
+        rod("HopperCornerRib", (sx * 0.36, -0.34, 0.40), (sx * 0.61, -0.53, 0.79), 0.018, "cast_iron", 8)
+        rod("HopperCornerRib", (sx * 0.36, 0.34, 0.40), (sx * 0.61, 0.53, 0.79), 0.018, "cast_iron", 8)
 
     box("IntakeThroat", (0, 0, 0.415), (0.58, 0.54, 0.045), "rubber", 0.004)
-    for x in (-0.22, -0.11, 0, 0.11, 0.22):
-        box("SafetyGrateBar", (x, 0, 0.45), (0.022, 0.52, 0.020), "steel", 0.002)
+    # Elevated visible steel safety grate bars suspended clearly inside hopper throat (z=0.64)
+    for x in (-0.28, -0.14, 0.0, 0.14, 0.28):
+        rod("SafetyGrateBar", (x, -0.39, 0.64), (x, 0.39, 0.64), 0.015, "steel", 10)
+    rod("SafetyGrateCross", (-0.42, 0.0, 0.625), (0.42, 0.0, 0.625), 0.014, "cast_iron", 10)
 
     flange_collar("CabinetOutletFlange", (0.68, 0.36, 0.24), 0.20, 0.06, "X", "steel", 8)
     ribbed_hose("ApronDuct", [(0.70, 0.36, 0.24), (1.35, 0.52, 0.22), (1.92, 0.68, 0.18), (2.06, 0.74, 0.02)], 0.155, "rubber", "cast_iron", 3)
@@ -758,11 +870,14 @@ def _opener_bridge_and_head():
     pivot("Mechanism", (0, 0, 0), moving)
 
     # Front control fascia facing player (-Y Blender = +Z Godot = -X World)
-    box("ControlBox", (0, -0.155, 0.675), (0.40, 0.038, 0.118), "cast_iron", 0.005)
-    label("BENCH PRESS", (0, -0.177, 0.658), 0.038, True)
-    gauge_dial((0.31, -0.152, 0.675), 0.034, "Y", sign=-1.0)
-    drum("StartBezel", (-0.31, -0.152, 0.675), 0.030, 0.020, "brass", "Y", 14)
-    drum("StartPilot", (-0.31, -0.162, 0.675), 0.020, 0.018, "amber", "Y", 14)
+    box("ControlBox", (0, -0.155, 0.675), (0.42, 0.040, 0.125), "cast_iron", 0.005)
+    box("ControlStripSlot", (0, -0.175, 0.708), (0.34, 0.012, 0.028), "rubber", 0.002)
+    for ix, p_mat in ((-0.11, "green"), (-0.038, "amber"), (0.038, "cream_paint"), (0.11, "cream_paint")):
+        box("TelemetryPip", (ix, -0.181, 0.708), (0.050, 0.008, 0.014), p_mat, 0.001)
+    label("BENCH PRESS", (0, -0.178, 0.652), 0.038, True)
+    gauge_dial((0.31, -0.152, 0.675), 0.042, "Y", sign=-1.0)
+    drum("StartBezel", (-0.31, -0.152, 0.675), 0.036, 0.022, "brass", "Y", 14)
+    drum("StartPilot", (-0.31, -0.164, 0.675), 0.024, 0.020, "amber", "Y", 14)
 
 
 def opener():
@@ -831,7 +946,8 @@ def opener_inline():
     box("EastGuideCap", (0, 0.475, 0.038), (0.98, 0.056, 0.022), "ochre", 0.004)
     for x in (-0.42, 0.42):
         box("WestEntryCorner", (x, -0.475, -0.008), (0.14, 0.052, 0.074), "ochre", 0.004)
-    box("WestEntrySill", (0, -0.495, -0.042), (0.72, 0.088, 0.026), "steel", 0.003)
+        box("WestCornerBracket", (x, -0.475, -0.068), (0.15, 0.062, 0.056), "cast_iron", 0.003)
+    box("WestEntrySill", (0, -0.485, -0.042), (0.76, 0.092, 0.032), "steel", 0.003)
     hazard_strip("WestEntryHazard", (0, -0.515, -0.130), 0.72, 0.052, 0.012, "X", 6)
 
     # Bolted end coupling flanges at X = ±0.50 (South -> Chute, North -> LiftTower)
@@ -863,29 +979,69 @@ def opener_inline():
 
 
 def laser():
-    # Industrial CO2 Laser Cutter head mounted on Opener's LaserDockPad
+    # Optical CO2 Laser Turret matching icon_laser_cutter.svg (stepped steel & crimson head + downward coaxial nozzle!)
     box("MountPlate", (0, 0, 0.112), (0.22, 0.18, 0.024), "cast_iron", 0.003)
-    drum("LaserResonator", (0, 0.01, 0.205), 0.068, 0.20, "enamel", "Y", 20)
-    for i in range(5):
-        drum("LaserCoolFin", (0, -0.05 + i * 0.028, 0.205), 0.078, 0.009, "cast_iron", "Y", 20, 0.001)
-    box("MirrorTurret", (0, -0.11, 0.205), (0.11, 0.08, 0.11), "brass", 0.005)
-    cone("FocusNozzle", (0, -0.11, 0.115), 0.036, 0.016, 0.075, "steel", "Z", 16)
-    drum("LaserAperture", (0, -0.11, 0.072), 0.015, 0.014, "red", "Z", 14)
-    caged_beacon((0.06, 0.06, 0.270), "red", 0.42)
-    ribbed_hose("LaserFiber", [(-0.06, 0.09, 0.20), (-0.10, 0.16, 0.16), (-0.08, 0.18, 0.06)], 0.012, "rubber", "brass", 2)
+    bolts(0.128, [(-0.082, -0.066), (0.082, -0.066), (-0.082, 0.066), (0.082, 0.066)], 0.010, mat="brass")
+    # Forward-cantilevered optical turret carriage so nozzle aims straight down ahead of press lip!
+    box("TurretCradle", (0, -0.04, 0.142), (0.16, 0.24, 0.045), "cast_iron", 0.004)
+    box("TurretCollarRed", (0, -0.065, 0.180), (0.228, 0.218, 0.046), "terracotta", 0.005, segments=2)
+    box("TurretUpperShell", (0, -0.065, 0.248), (0.224, 0.214, 0.095), "steel", 0.008, segments=2)
+    # Centered spindle hub & corner deck bolts on top (icon_laser_cutter.svg!)
+    box("SpindleMountHub", (0, -0.065, 0.312), (0.115, 0.115, 0.038), "cast_iron", 0.004)
+    box("SpindleHubCap", (0, -0.065, 0.334), (0.088, 0.088, 0.014), "steel", 0.003)
+    # Cooling vent louvers on both sides (±X)
+    for sx in (-1, 1):
+        for zv in (0.228, 0.262):
+            box("TurretVentBar", (sx * 0.114, -0.065, zv), (0.010, 0.14, 0.016), "cast_iron", 0.002)
+    # Front warning optic lens bezel & crimson core
+    drum("OpticBezel", (0, -0.175, 0.245), 0.038, 0.022, "cast_iron", "Y", 18, 0.003)
+    drum("OpticWarningJewel", (0, -0.186, 0.245), 0.024, 0.016, "red", "Y", 16, 0.002)
+    # Coaxial tapered downward focusing nozzle peeking cleanly beneath a solid collar boss (y=-0.125)
+    drum("NozzleBossCollar", (0, -0.125, 0.152), 0.052, 0.022, "cast_iron", "Z", 18, 0.002)
+    cone("FocusNozzleUpper", (0, -0.125, 0.115), 0.028, 0.048, 0.075, "steel", "Z", 18)
+    cone("FocusNozzleTip", (0, -0.125, 0.056), 0.014, 0.026, 0.048, "cast_iron", "Z", 16)
+    drum("LaserAperture", (0, -0.125, 0.028), 0.013, 0.014, "red", "Z", 14)
+    ribbed_hose("LaserFiber", [(0, 0.04, 0.24), (-0.06, 0.13, 0.20), (-0.06, 0.14, 0.05)], 0.012, "rubber", "brass", 2)
 
 
 def hydraulic():
-    # Twin-piston Hydraulic Cutter attachment mounted on Opener's HydraulicDockPad
+    # Sculpted Forged-Steel Pincer Shears + Central Hydraulic Actuator matching icon_hydraulic_cutters.svg!
     box("MountPlate", (0, 0, 0.112), (0.22, 0.18, 0.024), "cast_iron", 0.003)
-    box("PumpHousing", (0, 0.01, 0.190), (0.20, 0.16, 0.135), "ochre", 0.006)
-    drum("FluidReservoir", (-0.055, -0.065, 0.20), 0.032, 0.095, "glass_dark", "Z", 14)
-    gauge_dial((0.055, -0.082, 0.20), 0.024, "Y", sign=-1.0)
-    drum("ManifoldBlock", (0, 0, 0.275), 0.062, 0.055, "cast_iron", "Z", 14)
-    drum("ShearPivotPin", (0, 0.02, 0.305), 0.018, 0.065, "brass", "Y", 12)
-    for x in (-0.044, 0.044):
-        rod("ShearBlade", (x, 0.02, 0.295), (x * 0.35, 0.09, 0.43), 0.019, "steel", 12)
-    ribbed_hose("HydraulicLine", [(-0.07, 0.08, 0.18), (-0.11, 0.19, 0.16), (-0.08, 0.24, 0.05)], 0.015, "rubber", "brass", 2)
+    box("PumpHousing", (0, 0.01, 0.178), (0.23, 0.16, 0.110), "ochre", 0.007, segments=2)
+    # Twin front mounting bolts on ochre manifold (icon_hydraulic_cutters.svg!)
+    for bx in (-0.070, 0.070):
+        drum("ManifoldBolt", (bx, -0.072, 0.195), 0.016, 0.016, "cast_iron", "Y", 12, 0.002)
+    drum("FluidReservoir", (-0.088, -0.055, 0.180), 0.024, 0.085, "glass_dark", "Z", 14)
+    gauge_dial((0.0, -0.075, 0.172), 0.026, "Y", sign=-1.0)
+
+    # Angled shear head turret pitched proudly forward-upward so pincer silhouette reads from front & 3/4 view!
+    tilt = 0.26
+    box("ShearHeadClevis", (0, 0.0, 0.248), (0.17, 0.10, 0.042), "cast_iron", 0.004)
+    # Center chrome hydraulic actuator cylinder + clevis hub
+    rod("ActuatorRam", (0, -0.005, 0.235), (0, -0.032, 0.345), 0.019, "steel", 14)
+    drum("ClevisCenterPin", (0, -0.032, 0.345), 0.022, 0.058, "steel", "Y", 14)
+
+    # Sculpted sweeping curved forged-steel pincer jaws (2.5D bmesh extrusion, aligned flush at same pivot!)
+    jaw_l = [(-0.082, 0.0), (-0.044, 0.005), (-0.006, 0.175), (-0.042, 0.148), (-0.095, 0.068)]
+    jaw_r = [(0.082, 0.0), (0.044, 0.005), (0.006, 0.175), (0.042, 0.148), (0.095, 0.068)]
+    edge_l = [(-0.048, 0.022), (-0.036, 0.016), (-0.006, 0.175), (-0.026, 0.156)]
+    edge_r = [(0.048, 0.022), (0.036, 0.016), (0.006, 0.175), (0.026, 0.156)]
+    for pts, mat, name in (
+        (jaw_l, "steel", "ShearJawLeft"),
+        (jaw_r, "steel", "ShearJawRight"),
+        (edge_l, "cream_paint", "ShearBevelLeft"),
+        (edge_r, "cream_paint", "ShearBevelRight"),
+    ):
+        j_obj = sculpt_poly(name, pts, 0.024 if "Jaw" in name else 0.027, axis="Y", at=(0, -0.018, 0.275), material=mat, bevel=0.003)
+        j_obj.rotation_euler.x = tilt
+
+    # Heavy fixed side clevis brackets + chrome link arms + brass pivot hubs
+    for sx in (-1, 1):
+        rod("ClevisSupport", (sx * 0.066, 0.015, 0.235), (sx * 0.068, -0.012, 0.282), 0.018, "cast_iron", 10)
+        rod("ClevisToggle", (0, -0.032, 0.345), (sx * 0.062, -0.016, 0.305), 0.013, "cast_iron", 10)
+        drum("JawPivotHub", (sx * 0.068, -0.014, 0.285), 0.025, 0.044, "steel", "Y", 14)
+        drum("JawPivotPin", (sx * 0.068, -0.014, 0.285), 0.011, 0.052, "brass", "Y", 10)
+    ribbed_hose("HydraulicLine", [(-0.07, 0.08, 0.18), (-0.11, 0.18, 0.15), (-0.08, 0.22, 0.05)], 0.015, "rubber", "brass", 2)
 
 
 # ---------------------------------------------------------------------------
@@ -921,28 +1077,43 @@ def arm():
     drum("ShoulderServo", (0.0, -0.11, 1.22), 0.072, 0.085, "cast_iron", "Y", 18)
 
     # Twin-spar lower boom + hydraulic assist piston
-    for dy in (-0.045, 0.045):
-        rod("LowerBoomSpar", (j0[0], j0[1] + dy, j0[2]), (j1[0], j1[1] + dy, j1[2]), 0.026, "ochre", 14)
-    rod("AssistCylinder", (-0.06, 0.0, 1.26), (0.03, 0.02, 1.48), 0.022, "steel", 12)
+    for dy in (-0.048, 0.048):
+        rod("LowerBoomSpar", (j0[0], j0[1] + dy, j0[2]), (j1[0], j1[1] + dy, j1[2]), 0.030, "ochre", 14)
+    rod("AssistCylinder", (-0.06, 0.0, 1.26), (0.04, 0.02, 1.49), 0.026, "steel", 12)
 
-    # Upper forearm + ribbed cable drag-chain arcing over elbow
-    for a, b in ((j1, j2), (j2, j3)):
-        rod("ArmSegment", a, b, 0.044, "ochre", 16)
-        drum("JointHousing", b, 0.068, 0.095, "cast_iron", "Y", 18)
-        drum("ServoCap", (b[0], b[1] - 0.054, b[2]), 0.048, 0.024, "brass", "Y", 16)
-    drum("JointHousing", j1, 0.074, 0.115, "cast_iron", "Y", 18)
-    drum("ServoCap", (j1[0], j1[1] - 0.062, j1[2]), 0.052, 0.024, "brass", "Y", 16)
+    # Upper forearm (brushed steel matching icon_confiscator!) + ribbed cable loom over elbow
+    rod("UpperBoom", j1, j2, 0.048, "ochre", 16)
+    rod("ForearmBoom", j2, j3, 0.042, "steel", 16)
+    for j in (j2, j3):
+        drum("JointHousing", j, 0.072, 0.105, "cast_iron", "Y", 18)
+        drum("ServoCap", (j[0], j[1] - 0.058, j[2]), 0.050, 0.024, "brass", "Y", 16)
+    drum("JointHousing", j1, 0.080, 0.122, "cast_iron", "Y", 18)
+    drum("ServoCap", (j1[0], j1[1] - 0.066, j1[2]), 0.055, 0.024, "brass", "Y", 16)
     ribbed_hose("ArmCableLoom", [(-0.04, 0.08, 1.22), (0.06, 0.10, 1.62), (0.44, 0.11, 1.70), (0.60, 0.05, 1.44)], 0.016, "rubber", "cast_iron", 3)
 
-    # Electromagnetic + dual-claw parallel gripper head
-    drum("WristGimbal", (0.62, -0.02, 1.38), 0.056, 0.052, "steel", "Z", 18)
-    drum("MagnetCoil", (0.62, -0.02, 1.34), 0.076, 0.052, "cast_iron", "Z", 18)
-    drum("CoilRing", (0.62, -0.02, 1.34), 0.079, 0.016, "brass", "Z", 18)
+    # Iconic Terracotta Horseshoe / U-Yoke Electromagnet Gripper Head (matching icon_confiscator.svg!)
+    # Top riveted steel yoke clamp collar bolted straight onto wrist gimbal
+    box("MagnetYokeBracket", (0.62, -0.02, 1.388), (0.095, 0.092, 0.048), "steel", 0.004)
+    drum("MagnetYokePin", (0.62, -0.068, 1.388), 0.016, 0.012, "cast_iron", "Y", 12)
+    u_pts = []
+    for i in range(13):
+        a = math.radians(180 - i * 15)
+        u_pts.append((0.082 * math.cos(a), 0.082 * math.sin(a)))
+    for i in range(12, -1, -1):
+        a = math.radians(180 - i * 15)
+        u_pts.append((0.044 * math.cos(a), 0.044 * math.sin(a)))
+    sculpt_poly("MagnetYoke", u_pts, 0.082, axis="Y", at=(0.62, -0.02, 1.315), material="terracotta", bevel=0.004)
+    # Left & Right pole legs descending to chamfered silver Pole Shoes at z = 1.25..1.32
+    for px in (0.558, 0.682):
+        box("MagnetPoleLeg", (px, -0.02, 1.298), (0.042, 0.082, 0.042), "terracotta", 0.003)
+        box("MagnetPoleShoe", (px, -0.02, 1.264), (0.052, 0.088, 0.028), "steel", 0.004)
+    drum("MagnetCoilLED", (0.62, -0.070, 1.372), 0.012, 0.012, "red", "Y", 10)
     moving = list(set(bpy.context.scene.objects) - fixed)
+    # Preserve exact animated pivot names "ClawJawLeft" & "ClawJawRight" nested cleanly beneath the pole shoes!
     for jaw_name, x in (("ClawJawLeft", 0.56), ("ClawJawRight", 0.68)):
-        finger = box("JawFinger", (x, -0.02, 1.295), (0.026, 0.048, 0.082), "steel", 0.003)
-        pad = box("JawPad", (x, -0.02, 1.255), (0.024, 0.044, 0.020), "rubber", 0.002)
-        moving.append(pivot(jaw_name, (x, -0.02, 1.34), [finger, pad]))
+        finger = box("JawFinger", (x, -0.02, 1.238), (0.024, 0.048, 0.052), "steel", 0.003)
+        pad = box("JawPad", (x, -0.02, 1.208), (0.022, 0.044, 0.016), "rubber", 0.002)
+        moving.append(pivot(jaw_name, (x, -0.02, 1.26), [finger, pad]))
     pivot("Mechanism", (0, 0, 0), moving)
 
 
@@ -975,9 +1146,13 @@ def chute():
         y = (i - 3.5) * 0.104
         drum("ChuteRoller", (0.0, y, 0.742), 0.028, 0.84, "steel", "X", 16, 0.002)
 
-    # Under-deck chain-drive gearbox + perforated guard
+    # Under-deck visible chain-drive gearbox, exposed side sprocket & steel roller drive accents
     box("DriveGearbox", (0.22, 0.0, 0.54), (0.24, 0.30, 0.16), "cast_iron", 0.005)
-    drum("DriveMotor", (-0.04, 0.0, 0.54), 0.075, 0.24, "ochre", "X", 16)
+    drum("DriveMotor", (-0.06, 0.0, 0.54), 0.078, 0.24, "ochre", "X", 18)
+    for i in range(4):
+        box("ChuteBoltBoss", (-0.515, -0.32 + i * 0.21, 0.68), (0.014, 0.022, 0.022), "brass", 0.002)
+    for y_r in (-0.34, 0.34):
+        drum("RollerAxleCap", (-0.516, y_r, 0.742), 0.018, 0.016, "ochre", "X", 12)
 
     # South (-Y) flared stainless loading lip flush with Workbench north edge
     box("WorkbenchIntakeLip", (0.0, -0.46, 0.785), (0.86, 0.12, 0.028), "steel", 0.004, (-0.18, 0, 0))
@@ -1070,15 +1245,26 @@ def coffee_maker():
     # Brushed stainless cylindrical water boiler column
     drum("BoilerColumn", (bx, 0.085, z0 + 0.21), 0.086, 0.30, "steel", "Z", 22)
     drum("BoilerBandTop", (bx, 0.085, z0 + 0.32), 0.090, 0.018, "brass", "Z", 22)
-    # Overhanging brew head + funnel basket + power rocker + warmer pilot
-    box("BrewHead", (bx, -0.01, z0 + 0.37), (0.26, 0.27, 0.082), "bakelite", 0.007, segments=2)
-    box("BrewHeadTopCap", (bx, -0.01, z0 + 0.415), (0.24, 0.25, 0.014), "steel", 0.003)
-    cone("FilterFunnel", (bx, -0.045, z0 + 0.305), 0.024, 0.068, 0.058, "cast_iron", "Z", 18)
-    box("PowerToggle", (bx + 0.075, -0.148, z0 + 0.372), (0.022, 0.016, 0.032), "brass", 0.002)
-    drum("WarmerPilot", (bx - 0.075, -0.148, z0 + 0.372), 0.014, 0.014, "amber", "Y", 12)
-    # Glossy dark glass carafe with handle & pouring collar
-    cone("CarafeBody", (bx, -0.045, z0 + 0.142), 0.074, 0.054, 0.135, "glass_dark", "Z", 20)
-    drum("CarafeCollar", (bx, -0.045, z0 + 0.215), 0.058, 0.026, "bakelite", "Z", 18)
+    # Overhanging brew head with steel cap, bright indicator, crimson power switch & water sight gauge (icon_coffee_maker!)
+    box("BrewHead", (bx, -0.01, z0 + 0.37), (0.27, 0.28, 0.088), "bakelite", 0.007, segments=2)
+    box("BrewHeadTopCap", (bx, -0.01, z0 + 0.420), (0.26, 0.27, 0.020), "steel", 0.004)
+    box("BrewFrontFascia", (bx, -0.152, z0 + 0.370), (0.23, 0.012, 0.056), "steel", 0.003)
+    cone("FilterFunnel", (bx, -0.045, z0 + 0.302), 0.024, 0.068, 0.058, "cast_iron", "Z", 18)
+    box("PowerToggle", (bx + 0.065, -0.160, z0 + 0.370), (0.028, 0.018, 0.036), "terracotta", 0.002)
+    drum("WarmerPilotBezel", (bx - 0.065, -0.158, z0 + 0.370), 0.022, 0.014, "cast_iron", "Y", 14)
+    drum("WarmerPilot", (bx - 0.065, -0.164, z0 + 0.370), 0.015, 0.014, "amber", "Y", 12)
+    # Vertical sight-glass housing anchored firmly into BoilerColumn, BrewerBase & BrewHead (icon_coffee_maker!)
+    box("WaterSightHousing", (bx - 0.082, 0.020, z0 + 0.21), (0.044, 0.130, 0.29), "cast_iron", 0.004)
+    box("WaterSightRecess", (bx - 0.082, -0.044, z0 + 0.21), (0.032, 0.008, 0.175), "rubber", 0.002)
+    for cap_z in (z0 + 0.120, z0 + 0.300):
+        box("SightFerrule", (bx - 0.082, -0.045, cap_z), (0.036, 0.014, 0.012), "brass", 0.002)
+    for iz in range(3):
+        box("WaterGaugeBar", (bx - 0.082, -0.048, z0 + 0.165 + iz * 0.042), (0.028, 0.010, 0.024), "cream_paint", 0.002)
+    # Expressive brewed coffee-filled glass carafe + cream lid collar + ochre hotplate glow rim
+    drum("HotplateGlowRim", (bx, -0.045, z0 + 0.068), 0.094, 0.010, "ochre", "Z", 22)
+    cone("CarafeCoffeeFill", (bx, -0.045, z0 + 0.118), 0.074, 0.064, 0.088, "carafe_brew", "Z", 20)
+    cone("CarafeBodyUpper", (bx, -0.045, z0 + 0.178), 0.064, 0.054, 0.048, "glass_dark", "Z", 20)
+    drum("CarafeCollar", (bx, -0.045, z0 + 0.214), 0.058, 0.024, "cream_paint", "Z", 18)
     elbow_pipe("CarafeHandle", [(bx + 0.056, -0.045, z0 + 0.215), (bx + 0.115, -0.045, z0 + 0.18), (bx + 0.105, -0.045, z0 + 0.11), (bx + 0.070, -0.045, z0 + 0.095)], 0.011, "bakelite", 3, 10)
     # Ready ceramic mug + sugar jar beside brewer
     drum("ServingMug", (0.16, -0.05, z0 + 0.048), 0.044, 0.094, "ceramic", "Z", 18)
@@ -1165,18 +1351,36 @@ def tape_deck():
 
 
 def cassette_set():
-    # Neat wooden desktop cassette rack holding 3 angled retro tapes
-    box("CaddyBase", (0, 0, 0.008), (0.132, 0.098, 0.016), "wood_warm", 0.003)
-    for x in (-0.062, 0.062):
-        box("CaddySide", (x, 0.004, 0.044), (0.010, 0.088, 0.068), "wood_warm", 0.002)
-    for i, mat in enumerate(("bakelite", "enamel", "ochre")):
-        y = -0.028 + i * 0.026
-        box("CassetteCase", (0, y, 0.048), (0.110, 0.018, 0.070), mat, 0.002, (-0.18, 0, 0))
-        box("SpineLabel", (0, y - 0.002, 0.082), (0.092, 0.014, 0.006), "ceramic", 0.001, (-0.18, 0, 0))
+    # Iconic retro 1980s cassettes fanned cleanly in walnut desk rack with cream labels & dual reels (icon_cassette_set!)
+    box("CaddyBase", (0, 0, 0.007), (0.146, 0.106, 0.014), "wood_warm", 0.003)
+    for x in (-0.069, 0.069):
+        box("CaddySide", (x, 0.004, 0.038), (0.010, 0.094, 0.056), "wood_warm", 0.002)
+    for idx, (y_off, z_off, yaw, shell_mat, stripe_mat) in enumerate((
+        (-0.024, 0.050, 0.09, "bakelite", "terracotta"),
+        (0.006, 0.060, -0.06, "terracotta", "ochre"),
+        (0.036, 0.070, 0.04, "enamel", "cream_paint"),
+    )):
+        rot = (-0.24, 0.0, yaw)
+        rot_m = Euler(rot).to_matrix()
+        origin = Vector((0.0, y_off, z_off))
+
+        def place_sub(local_vec):
+            return tuple(origin + rot_m @ Vector(local_vec))
+
+        box("CassetteBody", tuple(origin), (0.112, 0.016, 0.072), shell_mat, 0.002, rot)
+        box("CassetteBridge", place_sub((0.0, -0.0085, -0.025)), (0.074, 0.004, 0.018), shell_mat, 0.001, rot)
+        box("CassetteLabel", place_sub((0.0, -0.0085, 0.004)), (0.094, 0.003, 0.042), "cream_paint", 0.0008, rot)
+        box("CassetteStripe", place_sub((0.0, -0.010, 0.018)), (0.090, 0.002, 0.007), stripe_mat, 0.0005, rot)
+        box("TapeWindow", place_sub((0.0, -0.010, 0.002)), (0.054, 0.0025, 0.016), "rubber", 0.0005, rot)
+        for sx in (-0.020, 0.020):
+            r_spool = drum("CassetteReel", place_sub((sx, -0.011, 0.002)), 0.0085, 0.004, "cream_paint", "Y", 12, 0.0005)
+            r_spool.rotation_euler = (rot[0] + math.pi / 2, rot[1], rot[2])
+            r_hub = drum("CassetteCore", place_sub((sx, -0.0125, 0.002)), 0.0038, 0.005, "cast_iron", "Y", 8, 0.0003)
+            r_hub.rotation_euler = (rot[0] + math.pi / 2, rot[1], rot[2])
 
 
 def fan():
-    # Vintage cast-iron teardrop desk fan with domed front+rear wire cage & brass accents
+    # Vintage cast-iron teardrop desk fan + Rubber Duck & Retro Camera souvenirs (icon_desk_fan.svg!)
     drum("FanBaseFoot", (0, 0.01, 0.016), 0.115, 0.032, "cast_iron", "Z", 22, 0.005)
     drum("FanBaseCollar", (0, 0.015, 0.038), 0.085, 0.024, "enamel", "Z", 20, 0.004)
     for i, mat in enumerate(("ceramic", "ochre", "brass")):
@@ -1208,6 +1412,27 @@ def fan():
         b.rotation_euler.y = -ang + 0.40
         blades.append(b)
     pivot("Rotor", (0, -0.075, 0.31), blades)
+
+    # Compact flanking Souvenirs neatly nested inside desk clearance (±0.108m, slightly ahead of round base):
+    # 1. Left souvenir: Miniature Rubber Ducky on slate desk coaster
+    dx, dy = -0.106, -0.092
+    box("DuckPad", (dx, dy, 0.005), (0.062, 0.054, 0.010), "slate_trim", 0.002)
+    duck_prof = [(-0.024, 0.006), (0.022, 0.006), (0.018, 0.034), (0.004, 0.028), (-0.014, 0.028), (-0.026, 0.040)]
+    sculpt_poly("DuckBody", duck_prof, 0.034, axis="Y", at=(dx, dy, 0.008), material="duck_yellow", bevel=0.004)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=10, radius=0.017, location=(dx + 0.012, dy, 0.046))
+    apply_finish(bpy.context.object, "DuckHead", "duck_yellow", 0.0, 1)
+    box("DuckBeak", (dx + 0.028, dy, 0.044), (0.016, 0.016, 0.008), "terracotta", 0.002)
+    drum("DuckEye", (dx + 0.019, dy - 0.014, 0.050), 0.003, 0.004, "cast_iron", "Y", 8)
+
+    # 2. Right souvenir: Miniature Retro Film Camera on matching desk pad
+    cx, cy = 0.110, -0.092
+    box("CamPad", (cx, cy, 0.005), (0.068, 0.052, 0.010), "slate_trim", 0.002)
+    box("CamBody", (cx, cy, 0.032), (0.062, 0.034, 0.042), "steel", 0.003)
+    box("CamTopPlate", (cx, cy, 0.047), (0.063, 0.035, 0.014), "cast_iron", 0.002)
+    box("CamViewfinder", (cx - 0.018, cy - 0.018, 0.047), (0.014, 0.004, 0.009), "cream_paint", 0.001)
+    box("CamFlashBump", (cx + 0.016, cy, 0.058), (0.014, 0.018, 0.010), "ochre", 0.002)
+    drum("CamLensRing", (cx, cy - 0.020, 0.028), 0.015, 0.016, "cast_iron", "Y", 16, 0.002)
+    drum("CamLensGlass", (cx, cy - 0.028, 0.028), 0.009, 0.006, "glass_dark", "Y", 14, 0.001)
 
 
 # ---------------------------------------------------------------------------

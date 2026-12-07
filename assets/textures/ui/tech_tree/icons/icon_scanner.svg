@@ -1,26 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="80" cy="89" rx="60" ry="7" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
-      <!-- Conveyor belt passing through arch -->
-      <path d="M14 68 L80 45 L146 66 L80 89 Z" fill="#e7d8bc" stroke-width="2.3"/>
-      <path d="M22 68 L80 48 L138 66 L80 86 Z" fill="#3f352c" stroke-width="1.4"/>
-      <path d="M36 63 L94 81 M52 57.5 L110 75.5 M68 52 L126 70" stroke="#f8f2e4" stroke-width="0.95" stroke-opacity="0.5"/>
-      <!-- Tall industrial X-ray gantry arch -->
-      <path d="M40 67 V24 L80 10 L120 23 V66 L80 80 Z" fill="#f8f2e4" stroke-width="2.6"/>
-      <path d="M40 24 L80 37 V80 L40 67 Z" fill="#e7d8bc" stroke-width="1.8"/>
-      <path d="M80 37 L120 23 V66 L80 80 Z" fill="#c4ad86" stroke-width="1.8"/>
-      <!-- Ochre accent trim band around top of gantry -->
-      <path d="M40 24 L80 37 L120 23 V29 L80 43 L40 30 Z" fill="#d9902b" stroke-width="1.6"/>
-      <!-- Tunnel entrance mouth with hanging lead-curtain strips -->
-      <path d="M48 69 V42 L72 50 V77 Z" fill="#3f352c" stroke-width="1.8"/>
-      <path d="M54 44 V71 M60 46 V73 M66 48 V75" stroke="#c4ad86" stroke-width="1.2" stroke-opacity="0.7"/>
-      <!-- Recessed dark CRT monitor on right side cabinet -->
-      <path d="M87 43 L113 34 V52 L87 61 Z" fill="#3f352c" stroke-width="1.7"/>
-      <!-- Phosphor-green scan waveform / directive pulse inside CRT -->
-      <path d="M90 52 L95 50 L98 44 L102 52 L106 46 L110 45" stroke="#62c983" stroke-width="1.9"/>
-      <!-- Cooling louver vents below CRT -->
-      <path d="M89 65 L111 57.5 M89 69.5 L111 62 M89 74 L111 66.5" stroke="#2b2118" stroke-width="1.15"/>
-      <!-- Top dual status beacon (green + crimson indicator lamps) -->
-      <path d="M68 14 L80 10 L92 14 V18 L80 22 L68 18 Z" fill="#5d5043" stroke-width="1.6"/>
-      <circle cx="75" cy="11.5" r="3.4" fill="#62c983" stroke="#1a140f" stroke-width="1.6"/>
-      <circle cx="85" cy="11.5" r="3.4" fill="#b53226" stroke="#1a140f" stroke-width="1.6"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="79.0" cy="84.0" rx="60.0" ry="8.5" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <path d="M82.26 57.46 L86.27 58.51 L86.27 48.52 L82.26 47.47 Z" fill="#4d443c" stroke-width="2.40"/>
+  <path d="M86.27 58.51 L89.08 57.01 L89.08 47.02 L86.27 48.52 Z" fill="#2b241f" stroke-width="2.40"/>
+  <path d="M79.93 56.84 L86.35 58.52 L91.41 55.82 L84.99 54.13 Z" fill="#4d443c" stroke-width="2.00"/>
+  <path d="M79.93 59.56 L86.35 61.25 L86.35 58.52 L79.93 56.84 Z" fill="#3b332c" stroke-width="2.00"/>
+  <path d="M86.35 61.25 L91.41 58.54 L91.41 55.82 L86.35 58.52 Z" fill="#2b241f" stroke-width="2.00"/>
+  <path d="M107.95 64.20 L111.96 65.25 L111.96 55.26 L107.95 54.20 Z" fill="#4d443c" stroke-width="2.40"/>
+  <path d="M111.96 65.25 L114.77 63.75 L114.77 53.75 L111.96 55.26 Z" fill="#2b241f" stroke-width="2.40"/>
+  <path d="M105.62 63.58 L112.04 65.26 L117.10 62.55 L110.68 60.87 Z" fill="#4d443c" stroke-width="2.00"/>
+  <path d="M105.62 66.30 L112.04 67.99 L112.04 65.26 L105.62 63.58 Z" fill="#3b332c" stroke-width="2.00"/>
+  <path d="M112.04 67.99 L117.10 65.28 L117.10 62.55 L112.04 65.26 Z" fill="#2b241f" stroke-width="2.00"/>
+  <path d="M61.62 51.83 L92.13 59.83 L122.48 43.59 L91.98 35.59 Z" fill="#9da39f" stroke-width="2.80"/>
+  <path d="M61.62 58.19 L92.13 66.19 L92.13 59.83 L61.62 51.83 Z" fill="#9da39f" stroke-width="2.80"/>
+  <path d="M92.13 66.19 L122.48 49.95 L122.48 43.59 L92.13 59.83 Z" fill="#7a807d" stroke-width="2.80"/>
+  <path d="M64.03 52.46 L89.72 59.20 L118.95 43.56 L93.26 36.82 Z" fill="#3b332c" stroke-width="1.80"/>
+  <path d="M70.46 49.66 L94.54 55.98" stroke="#9da39f" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M77.20 46.05 L101.28 52.37" stroke="#9da39f" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M83.95 42.44 L108.03 48.76" stroke="#9da39f" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M90.13 39.14 L114.21 45.45" stroke="#9da39f" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M48.70 32.45 L54.32 33.93 L71.18 24.91 L65.56 23.43 Z" fill="#c9ceca" stroke-width="2.80"/>
+  <path d="M48.70 61.53 L54.32 63.01 L54.32 33.93 L48.70 32.45 Z" fill="#9da39f" stroke-width="2.80"/>
+  <path d="M54.32 63.01 L71.18 53.98 L71.18 24.91 L54.32 33.93 Z" fill="#2b241f" stroke-width="2.80"/>
+  <polygon points="62.19,51.53 92.69,59.53 92.69,38.63 62.19,30.63" fill="#9674e8" fill-opacity="0.46" stroke="none"/>
+  <path d="M62.99 31.75 L91.89 39.33" stroke="#cdbaff" stroke-width="3.20"/>
+  <path d="M41.79 79.11 L45.80 80.17 L45.80 70.17 L41.79 69.12 Z" fill="#4d443c" stroke-width="2.40"/>
+  <path d="M45.80 80.17 L48.61 78.66 L48.61 68.67 L45.80 70.17 Z" fill="#2b241f" stroke-width="2.40"/>
+  <path d="M39.46 78.49 L45.88 80.17 L50.94 77.47 L44.52 75.78 Z" fill="#4d443c" stroke-width="2.00"/>
+  <path d="M39.46 81.22 L45.88 82.90 L45.88 80.17 L39.46 78.49 Z" fill="#3b332c" stroke-width="2.00"/>
+  <path d="M45.88 82.90 L50.94 80.19 L50.94 77.47 L45.88 80.17 Z" fill="#2b241f" stroke-width="2.00"/>
+  <path d="M67.48 85.85 L71.49 86.90 L71.49 76.91 L67.48 75.86 Z" fill="#4d443c" stroke-width="2.40"/>
+  <path d="M71.49 86.90 L74.30 85.40 L74.30 75.41 L71.49 76.91 Z" fill="#2b241f" stroke-width="2.40"/>
+  <path d="M65.15 85.23 L71.57 86.91 L76.63 84.21 L70.21 82.52 Z" fill="#4d443c" stroke-width="2.00"/>
+  <path d="M65.15 87.95 L71.57 89.64 L71.57 86.91 L65.15 85.23 Z" fill="#3b332c" stroke-width="2.00"/>
+  <path d="M71.57 89.64 L76.63 86.93 L76.63 84.21 L71.57 86.91 Z" fill="#2b241f" stroke-width="2.00"/>
+  <path d="M36.89 65.06 L67.40 73.06 L92.69 59.53 L62.19 51.53 Z" fill="#9da39f" stroke-width="2.80"/>
+  <path d="M36.89 71.42 L67.40 79.42 L67.40 73.06 L36.89 65.06 Z" fill="#9da39f" stroke-width="2.80"/>
+  <path d="M67.40 79.42 L92.69 65.89 L92.69 59.53 L67.40 73.06 Z" fill="#7a807d" stroke-width="2.80"/>
+  <path d="M40.42 65.09 L66.11 71.83 L90.28 58.90 L64.59 52.16 Z" fill="#3b332c" stroke-width="1.80"/>
+  <path d="M45.16 63.19 L69.24 69.51" stroke="#9da39f" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M51.34 59.89 L75.43 66.20" stroke="#9da39f" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M57.53 56.58 L81.61 62.90" stroke="#9da39f" stroke-width="1.40" stroke-opacity="0.7"/>
+  <path d="M57.29 40.61 L60.98 41.58 L60.98 35.68 L57.29 34.71 Z" fill="#3b332c" stroke-width="1.30"/>
+  <path d="M60.98 41.58 L62.10 40.98 L62.10 35.07 L60.98 35.68 Z" fill="#2b241f" stroke-width="1.30"/>
+  <path d="M62.50 41.98 L66.20 42.95 L66.20 37.05 L62.50 36.08 Z" fill="#3b332c" stroke-width="1.30"/>
+  <path d="M66.20 42.95 L67.32 42.35 L67.32 36.44 L66.20 37.05 Z" fill="#2b241f" stroke-width="1.30"/>
+  <path d="M67.72 43.35 L71.41 44.32 L71.41 38.41 L67.72 37.45 Z" fill="#3b332c" stroke-width="1.30"/>
+  <path d="M71.41 44.32 L72.54 43.72 L72.54 37.81 L71.41 38.41 Z" fill="#2b241f" stroke-width="1.30"/>
+  <path d="M72.94 44.72 L76.63 45.69 L76.63 39.78 L72.94 38.81 Z" fill="#3b332c" stroke-width="1.30"/>
+  <path d="M76.63 45.69 L77.76 45.09 L77.76 39.18 L76.63 39.78 Z" fill="#2b241f" stroke-width="1.30"/>
+  <path d="M78.16 46.09 L81.85 47.06 L81.85 41.15 L78.16 40.18 Z" fill="#3b332c" stroke-width="1.30"/>
+  <path d="M81.85 47.06 L82.98 46.46 L82.98 40.55 L81.85 41.15 Z" fill="#2b241f" stroke-width="1.30"/>
+  <path d="M84.82 41.93 L90.44 43.40 L107.30 34.38 L101.68 32.91 Z" fill="#c9ceca" stroke-width="2.80"/>
+  <path d="M84.82 71.01 L90.44 72.48 L90.44 43.40 L84.82 41.93 Z" fill="#9da39f" stroke-width="2.80"/>
+  <path d="M90.44 72.48 L107.30 63.46 L107.30 34.38 L90.44 43.40 Z" fill="#7a807d" stroke-width="2.80"/>
+  <path d="M92.69 67.64 L105.06 61.03 L105.06 39.22 L92.69 45.84 Z" fill="#d68828" stroke-width="2.00"/>
+  <path d="M93.81 46.14 L101.84 48.25 L111.96 42.84 L103.93 40.73 Z" fill="#c9ceca" stroke-width="2.60"/>
+  <path d="M93.81 61.59 L101.84 63.70 L101.84 48.25 L93.81 46.14 Z" fill="#9da39f" stroke-width="2.60"/>
+  <path d="M101.84 63.70 L111.96 58.28 L111.96 42.84 L101.84 48.25 Z" fill="#7a807d" stroke-width="2.60"/>
+  <path d="M103.08 57.58 L110.72 53.49 L110.72 45.31 L103.08 49.40 Z" fill="#2b241f" stroke-width="1.80"/>
+  <path d="M104.09 52.95 L105.49 52.20 L106.62 49.15 L107.74 53.45 L108.81 49.06 L109.71 49.94" stroke="#64cf82" stroke-width="1.80"/>
+  <circle cx="109.71" cy="57.12" r="1.9" fill="#ba3d2e" stroke="#1d150f" stroke-width="1.4"/>
+  <path d="M46.53 26.88 L91.48 38.67 L109.47 29.05 L64.52 17.26 Z" fill="#c9ceca" stroke-width="3.00"/>
+  <path d="M46.53 32.33 L91.48 44.13 L91.48 38.67 L46.53 26.88 Z" fill="#9da39f" stroke-width="3.00"/>
+  <path d="M91.48 44.13 L109.47 34.50 L109.47 29.05 L91.48 38.67 Z" fill="#7a807d" stroke-width="3.00"/>
+  <path d="M52.79 24.01 L89.72 33.69 L103.21 26.48 L66.28 16.79 Z" fill="#eaab42" stroke-width="2.40"/>
+  <path d="M52.79 26.73 L89.72 36.42 L89.72 33.69 L52.79 24.01 Z" fill="#d68828" stroke-width="2.40"/>
+  <path d="M89.72 36.42 L103.21 29.20 L103.21 26.48 L89.72 33.69 Z" fill="#ad6419" stroke-width="2.40"/>
+  <path d="M54.56 33.53 L83.46 41.11 L83.46 37.48 L54.56 29.90 Z" fill="#4d443c" stroke-width="1.80"/>
+  <path d="M64.19 34.24 L73.82 36.77" stroke="#ede4cf" stroke-width="1.60"/>
+  <circle cx="58.97" cy="32.87" r="2.2" fill="#64cf82" stroke-width="1.5"/>
+  <circle cx="79.04" cy="38.14" r="2.2" fill="#ba3d2e" stroke-width="1.5"/>
+</svg>

@@ -1,32 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="86" cy="89" rx="44" ry="5.5" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
-      <!-- Meshed spur gear peeking from right side -->
-      <path d="M126 30 L132 28 L135 34 L141 35 L141 41 L146 46 L143 52 L146 58 L141 63 L141 69 L135 70 L132 76 L126 74 L120 76 L117 70 L114 66 V38 L117 34 L120 28 Z" fill="#c4ad86" stroke-width="2.3"/>
-      <circle cx="126" cy="52" r="10.5" fill="#e7d8bc" stroke-width="1.6"/>
-      <circle cx="126" cy="52" r="4.2" fill="#3f352c" stroke-width="1.4"/>
-      <!-- Tachometer outer beveled housing -->
-      <circle cx="80" cy="51" r="36" fill="#e7d8bc" stroke-width="2.7"/>
-      <path d="M108 28 A36 36 0 0 1 108 74" stroke="#c4ad86" stroke-width="4" stroke-opacity="0.7"/>
-      <circle cx="80" cy="51" r="29.5" fill="#f8f2e4" stroke-width="1.7"/>
-      <!-- Redline danger zone arc -->
-      <path d="M97 29.5 A26.5 26.5 0 0 1 106.5 51" stroke="#b53226" stroke-width="4.2"/>
-      <!-- Inner subtle track arc -->
-      <path d="M56 64 A26.5 26.5 0 1 1 104 64" stroke="#2b2118" stroke-width="1.0" stroke-opacity="0.45"/>
-      <!-- Radial graduation tick marks -->
-      <path d="M80 24 V29.5 M66.5 27.5 L69.5 32 M93.5 27.5 L90.5 32 M57 37.5 L61.5 40.5 M103 37.5 L98.5 40.5 M53.5 51 H59 M101 51 H106.5 M57 64.5 L61.5 61.5 M103 64.5 L98.5 61.5" stroke-width="1.7"/>
-      <!-- Fine minor ticks -->
-      <path d="M73 25 L74 28 M87 25 L86 28 M61 32 L63.5 34.5 M99 32 L96.5 34.5 M54.5 44 L57.5 45 M105.5 44 L102.5 45" stroke="#2b2118" stroke-width="1.0" stroke-opacity="0.65"/>
-      <!-- Odometer inset window at bottom of dial -->
-      <rect x="68" y="65" width="24" height="8" rx="1.5" fill="#3f352c" stroke-width="1.3"/>
-      <path d="M73 69 H76 M79 69 H81 M84 69 H87" stroke="#f8f2e4" stroke-width="1.4"/>
-      <!-- Swept crimson speedometer needle -->
-      <path d="M75 55 L99 33 L82 54 Z" fill="#b53226" stroke="#b53226" stroke-width="2.0"/>
-      <circle cx="80" cy="51" r="5.5" fill="#d9902b" stroke="#1a140f" stroke-width="2.0"/>
-      <circle cx="80" cy="51" r="1.8" fill="#1a140f" stroke="none"/>
-      <!-- Bezel corner mounting rivets -->
-      <circle cx="80" cy="18.2" r="1.3" fill="#1a140f" stroke="none"/>
-      <circle cx="80" cy="83.8" r="1.3" fill="#1a140f" stroke="none"/>
-      <!-- Trailing speed streaks on left -->
-      <path d="M14 38 H38 M8 51 H35 M17 64 H39" stroke="#1a140f" stroke-width="2.3"/>
-      <path d="M22 44.5 H34 M24 57.5 H36" stroke="#d9902b" stroke-width="1.6"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="98.0" cy="87.0" rx="34.0" ry="5.5" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <path d="M26.00 35.00 L54.00 35.00" stroke-width="3.00"/>
+  <path d="M14.00 45.00 L54.00 45.00" stroke-width="3.00"/>
+  <path d="M18.00 55.00 L54.00 55.00" stroke-width="3.00"/>
+  <path d="M30.00 65.00 L54.00 65.00" stroke-width="3.00"/>
+  <path d="M125.00 55.20 L133.25 59.48 L129.63 68.22 L120.77 65.41 L113.41 72.77 L116.22 81.63 L107.48 85.25 L103.20 77.00 L92.80 77.00 L88.52 85.25 L79.78 81.63 L82.59 72.77 L75.23 65.41 L66.37 68.22 L62.75 59.48 L71.00 55.20 L71.00 44.80 L62.75 40.52 L66.37 31.78 L75.23 34.59 L82.59 27.23 L79.78 18.37 L88.52 14.75 L92.80 23.00 L103.20 23.00 L107.48 14.75 L116.22 18.37 L113.41 27.23 L120.77 34.59 L129.63 31.78 L133.25 40.52 L125.00 44.80 Z" fill="#9da39f" stroke-width="3.4"/>
+  <circle cx="98.0" cy="50.0" r="20.5" fill="#7a807d" stroke-width="2.4"/>
+  <path d="M84.0 40.0 A17.2 17.2 0 0 1 110.0 38.0" stroke="#c9ceca" stroke-width="2.2" stroke-opacity="0.85"/>
+  <circle cx="98.0" cy="50.0" r="11" fill="#c9ceca" stroke-width="2.4"/>
+  <circle cx="98.0" cy="50.0" r="4.8" fill="#3b332c" stroke-width="2.0"/>
+</svg>

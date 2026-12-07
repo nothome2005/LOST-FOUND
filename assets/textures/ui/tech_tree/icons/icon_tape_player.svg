@@ -1,40 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1a140f" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="80" cy="89" rx="58" ry="6" fill="#2b1e10" fill-opacity="0.14" stroke="none"/>
-      <!-- Angled telescoping radio antenna -->
-      <path d="M124 27 L146 9" stroke-width="2.2"/>
-      <circle cx="146" cy="9" r="2.2" fill="#e7d8bc" stroke-width="1.4"/>
-      <!-- Top fold-down chrome carry handle -->
-      <path d="M36 28 L42 14 H118 L124 28" stroke="#1a140f" stroke-width="4.4"/>
-      <path d="M36 28 L42 14 H118 L124 28" stroke="#e7d8bc" stroke-width="1.8"/>
-      <rect x="64" y="11" width="32" height="6" rx="2" fill="#3f352c" stroke-width="1.6"/>
-      <!-- Top transport push-keys (including crimson REC key) & rotary knobs -->
-      <rect x="44" y="23" width="9" height="6" rx="1" fill="#b53226" stroke-width="1.6"/>
-      <rect x="55" y="23" width="9" height="6" rx="1" fill="#f8f2e4" stroke-width="1.6"/>
-      <rect x="66" y="23" width="9" height="6" rx="1" fill="#f8f2e4" stroke-width="1.6"/>
-      <rect x="77" y="23" width="9" height="6" rx="1" fill="#efb44c" stroke-width="1.6"/>
-      <rect x="100" y="22" width="10" height="7" rx="1.5" fill="#5d5043" stroke-width="1.6"/>
-      <!-- Retro TR-60 boombox main chassis -->
-      <path d="M20 33 L28 28 H132 L140 33 V82 H20 Z" fill="#e7d8bc" stroke-width="2.6"/>
-      <path d="M20 33 H140 V82 H20 Z" fill="#e7d8bc" stroke-width="2.4"/>
-      <!-- Ochre right trim side accent -->
-      <path d="M132 33 H140 V82 H132 Z" fill="#d9902b" stroke-width="1.5"/>
-      <!-- Top horizontal tuning dial scale strip -->
-      <rect x="57" y="38" width="46" height="10" rx="1.5" fill="#f8f2e4" stroke-width="1.6"/>
-      <path d="M63 41 V45 M70 41 V45 M77 41 V45 M84 41 V45 M91 41 V45 M97 41 V45" stroke="#2b2118" stroke-width="1.05"/>
-      <path d="M81 38 V48" stroke="#b53226" stroke-width="2.0"/>
-      <!-- Left circular slatted speaker grille -->
-      <circle cx="38" cy="59" r="15.5" fill="#5d5043" stroke-width="2.2"/>
-      <circle cx="38" cy="59" r="6" fill="#3f352c" stroke-width="1.2"/>
-      <path d="M24 53 H52 M23 59 H53 M24 65 H52" stroke="#e7d8bc" stroke-width="1.4"/>
-      <!-- Right circular slatted speaker grille -->
-      <circle cx="116" cy="59" r="15.5" fill="#5d5043" stroke-width="2.2"/>
-      <circle cx="116" cy="59" r="6" fill="#3f352c" stroke-width="1.2"/>
-      <path d="M102 53 H130 M101 59 H131 M102 65 H130" stroke="#e7d8bc" stroke-width="1.4"/>
-      <!-- Central recessed cassette deck bay with ochre frame -->
-      <rect x="57" y="53" width="40" height="23" rx="2" fill="#3f352c" stroke="#d9902b" stroke-width="2.2"/>
-      <rect x="62" y="56" width="30" height="5" fill="#e7d8bc" stroke="none"/>
-      <circle cx="69" cy="67" r="4.2" fill="#f8f2e4" stroke="#1a140f" stroke-width="1.4"/>
-      <circle cx="69" cy="67" r="1.5" fill="#1a140f" stroke="none"/>
-      <circle cx="85" cy="67" r="4.2" fill="#f8f2e4" stroke="#1a140f" stroke-width="1.4"/>
-      <circle cx="85" cy="67" r="1.5" fill="#1a140f" stroke="none"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 160 100" fill="none" stroke="#1d150f" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="80.0" cy="88.0" rx="62.0" ry="6.5" fill="#261a0e" fill-opacity="0.16" stroke="none"/>
+  <path d="M124.00 28.00 L147.00 9.00" stroke-width="2.60"/>
+  <circle cx="147" cy="9" r="2.5" fill="#c9ceca" stroke-width="1.8"/>
+  <path d="M34.00 29.00 L40.00 13.00 L116.00 13.00 L122.00 29.00" stroke-width="5.40"/>
+  <path d="M34.00 29.00 L40.00 13.00 L116.00 13.00 L122.00 29.00" stroke="#c9ceca" stroke-width="2.20"/>
+  <rect x="62" y="10" width="32" height="6" rx="2" fill="#3b332c" stroke-width="2.0"/>
+  <path d="M16.00 33.00 L24.00 27.00 L146.00 27.00 L140.00 33.00 Z" fill="#7a807d" stroke-width="2.80"/>
+  <path d="M140.00 33.00 L146.00 27.00 L146.00 77.00 L140.00 83.00 Z" fill="#4d443c" stroke-width="2.80"/>
+  <rect x="40" y="22.5" width="9" height="6.5" rx="1" fill="#ba3d2e" stroke-width="1.8"/>
+  <rect x="51" y="22.5" width="9" height="6.5" rx="1" fill="#ede4cf" stroke-width="1.8"/>
+  <rect x="62" y="22.5" width="9" height="6.5" rx="1" fill="#ede4cf" stroke-width="1.8"/>
+  <rect x="73" y="22.5" width="9" height="6.5" rx="1" fill="#eaab42" stroke-width="1.8"/>
+  <rect x="100" y="21.5" width="11" height="7.5" rx="1.5" fill="#3b332c" stroke-width="1.8"/>
+  <rect x="16" y="33" width="124" height="50" rx="2" fill="#9da39f" stroke-width="3.2"/>
+  <rect x="54" y="38" width="48" height="10" rx="1.5" fill="#ede4cf" stroke-width="2.0"/>
+  <path d="M60.00 41.00 L60.00 45.00" stroke="#3b332c" stroke-width="1.40"/>
+  <path d="M67.00 41.00 L67.00 45.00" stroke="#3b332c" stroke-width="1.40"/>
+  <path d="M74.00 41.00 L74.00 45.00" stroke="#3b332c" stroke-width="1.40"/>
+  <path d="M81.00 41.00 L81.00 45.00" stroke="#3b332c" stroke-width="1.40"/>
+  <path d="M88.00 41.00 L88.00 45.00" stroke="#3b332c" stroke-width="1.40"/>
+  <path d="M95.00 41.00 L95.00 45.00" stroke="#3b332c" stroke-width="1.40"/>
+  <path d="M80.00 38.00 L80.00 48.00" stroke="#ba3d2e" stroke-width="2.40"/>
+  <circle cx="35" cy="59" r="15.0" fill="#3b332c" stroke-width="2.8"/>
+  <circle cx="35" cy="59" r="5.8" fill="#7a807d" stroke-width="1.6"/>
+  <path d="M22.00 53.00 L48.00 53.00" stroke="#9da39f" stroke-width="1.50"/>
+  <path d="M21.00 59.00 L49.00 59.00" stroke="#9da39f" stroke-width="1.50"/>
+  <path d="M22.00 65.00 L48.00 65.00" stroke="#9da39f" stroke-width="1.50"/>
+  <circle cx="121" cy="59" r="15.0" fill="#3b332c" stroke-width="2.8"/>
+  <circle cx="121" cy="59" r="5.8" fill="#7a807d" stroke-width="1.6"/>
+  <path d="M108.00 53.00 L134.00 53.00" stroke="#9da39f" stroke-width="1.50"/>
+  <path d="M107.00 59.00 L135.00 59.00" stroke="#9da39f" stroke-width="1.50"/>
+  <path d="M108.00 65.00 L134.00 65.00" stroke="#9da39f" stroke-width="1.50"/>
+  <rect x="58" y="53" width="40" height="24" rx="2" fill="#2b241f" stroke="#d68828" stroke-width="2.4"/>
+  <rect x="63" y="56" width="30" height="5" fill="#ede4cf" stroke="none"/>
+  <circle cx="70" cy="68" r="4.3" fill="#ede4cf" stroke="#1d150f" stroke-width="1.6"/>
+  <circle cx="70" cy="68" r="1.6" fill="#1d150f" stroke="none"/>
+  <circle cx="86" cy="68" r="4.3" fill="#ede4cf" stroke="#1d150f" stroke-width="1.6"/>
+  <circle cx="86" cy="68" r="1.6" fill="#1d150f" stroke="none"/>
+</svg>
