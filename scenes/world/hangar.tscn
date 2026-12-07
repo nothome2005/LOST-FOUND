@@ -302,7 +302,6 @@ size = Vector2(0.016, 0.016)
 [node name="Hangar" type="Node3D" unique_id=591060251]
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1878055460]
-quality = 2
 supersampling = true
 bounce_indirect_energy = 1.15
 directional = true
