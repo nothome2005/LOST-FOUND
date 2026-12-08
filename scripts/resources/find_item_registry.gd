@@ -9,10 +9,10 @@ const TRES_PATH_PATTERN: String = "res://resources/finds/%s.tres"
 
 const ALL_ITEM_IDS: Array[StringName] = [
 	&"alarm_clock", &"ceramic_cat", &"cola_bottle", &"compass", &"flashlight",
-	&"folded_scarf", &"headphones", &"lime_soda_bottle", &"moon_lamp",
+	&"folded_scarf", &"gold_bar", &"grass_block", &"headphones", &"lime_soda_bottle", &"moon_lamp",
 	&"orange_soda_bottle", &"pocket_notebook",
 	&"postcard_set", &"ski_gloves", &"sunglasses", &"terminal_souvenir",
-	&"toiletry_pouch", &"toy_duck", &"toy_train", &"travel_camera",
+	&"toilet_paper", &"toiletry_pouch", &"toy_duck", &"toy_train", &"travel_camera",
 	&"travel_mug", &"travel_umbrella", &"water_bottle", &"wristwatch",
 ]
 
@@ -23,14 +23,14 @@ const SECRET_ITEM_IDS: Array[StringName] = [
 ]
 
 const THEMATIC_POOLS: Dictionary = {
-	"duck_bag": [&"toy_duck", &"sunglasses", &"toiletry_pouch", &"folded_scarf", &"cola_bottle", &"orange_soda_bottle"],
-	"travel_duffel": [&"ski_gloves", &"terminal_souvenir", &"water_bottle", &"travel_umbrella", &"lime_soda_bottle"],
-	"metal_case": [&"toy_train", &"ski_gloves", &"compass", &"pocket_notebook"],
-	"leather_trunk": [&"moon_lamp", &"ceramic_cat", &"alarm_clock", &"postcard_set", &"orange_soda_bottle"],
+	"duck_bag": [&"toy_duck", &"sunglasses", &"toiletry_pouch", &"toilet_paper", &"folded_scarf", &"grass_block", &"cola_bottle", &"orange_soda_bottle"],
+	"travel_duffel": [&"ski_gloves", &"terminal_souvenir", &"water_bottle", &"travel_umbrella", &"toilet_paper", &"grass_block", &"lime_soda_bottle"],
+	"metal_case": [&"toy_train", &"ski_gloves", &"compass", &"pocket_notebook", &"gold_bar"],
+	"leather_trunk": [&"moon_lamp", &"ceramic_cat", &"alarm_clock", &"postcard_set", &"gold_bar", &"orange_soda_bottle"],
 	"spinner_suitcase": [&"travel_camera", &"headphones", &"travel_mug", &"wristwatch", &"cola_bottle", &"lime_soda_bottle", &"orange_soda_bottle"],
 }
 
-const DEFAULT_POOL: Array[StringName] = [&"sunglasses", &"water_bottle", &"cola_bottle", &"lime_soda_bottle", &"orange_soda_bottle", &"travel_mug", &"pocket_notebook"]
+const DEFAULT_POOL: Array[StringName] = [&"sunglasses", &"water_bottle", &"cola_bottle", &"lime_soda_bottle", &"orange_soda_bottle", &"travel_mug", &"pocket_notebook", &"toilet_paper", &"grass_block"]
 
 static var _cache: Dictionary[StringName, FindItemData] = {}
 
