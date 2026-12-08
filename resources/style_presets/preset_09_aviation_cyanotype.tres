@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3 uid="uid://qylidv3x467e"]
+
+[ext_resource type="Script" uid="uid://cjr6uvwoey6lk" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/style_presets/materials/aviation_cyanotype.tres" id="2_mat"]
+[ext_resource type="Environment" path="res://resources/world/cyanotype_airfield_environment.tres" id="3_environment"]
+[ext_resource type="PackedScene" path="res://scenes/world/cyanotype_airfield_lighting.tscn" id="4_lighting"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"aviation_cyanotype"
+display_name = "Aviation Cyanotype"
+description = "A blue photographic print with pale silhouettes, fine halftone and a moonlit airfield."
+material = ExtResource("2_mat")
+exterior_environment = ExtResource("3_environment")
+exterior_lighting = ExtResource("4_lighting")

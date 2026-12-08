@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/style_presets/materials/painted_animation.tres" id="2_mat"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"painted_animation"
+display_name = "Painted Animation"
+description = "Matte painted surfaces, stepped light, lavender shadows and soft colored contours."
+material = ExtResource("2_mat")

@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://dpeg1fyhfev7w" path="res://scripts/world/environment_blender.gd" id="2_env_blender"]
 [ext_resource type="PackedScene" uid="uid://c21tthtiudmql" path="res://assets/3d/environment/hangar_floor/hangar_floor.glb" id="2_floor"]
 [ext_resource type="Environment" uid="uid://c3ep5b2c8r4h2" path="res://resources/world/hangar_environment.tres" id="3_interior_environment"]
+[ext_resource type="Texture2D" uid="uid://bkow47citk6h2" path="res://assets/textures/world/sky_cirrus.png" id="cloud_cirrus"]
+[ext_resource type="Texture2D" uid="uid://c7rn7fu2arcyy" path="res://assets/textures/world/sky_cumulus.png" id="cloud_cumulus"]
+[ext_resource type="Texture2D" uid="uid://docp4r14vwwyv" path="res://assets/textures/world/sky_overcast.png" id="cloud_overcast"]
 [ext_resource type="PackedScene" uid="uid://b2hqc41wm7oob" path="res://assets/3d/environment/hangar_wall/hangar_wall.glb" id="3_wall"]
 [ext_resource type="PackedScene" uid="uid://2l81oydve0ip" path="res://assets/3d/environment/hangar_frame/hangar_frame.glb" id="4_frame"]
 [ext_resource type="PackedScene" uid="uid://bfwocb0f7xa0k" path="res://assets/3d/environment/hangar_roof/hangar_roof.glb" id="5_roof"]
@@ -316,10 +319,12 @@ texel_scale = 1.5
 generate_probes_subdiv = 3
 light_data = ExtResource("1_2sy7e")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1955949026 node_paths=PackedStringArray("sun_light")]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1955949026 node_paths=PackedStringArray("exterior_light_anchor", "sun_light")]
 environment = ExtResource("1_environment")
 script = ExtResource("2_env_blender")
 interior_environment = ExtResource("3_interior_environment")
+exterior_light_anchor = NodePath("../Lighting")
+cloud_covers = Array[Texture2D]([ExtResource("cloud_cirrus"), ExtResource("cloud_cumulus"), ExtResource("cloud_overcast")])
 sun_light = NodePath("../Lighting/Sun")
 
 [node name="InteriorZone" type="Area3D" parent="." unique_id=1225779983]
@@ -718,7 +723,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.901, 0.327)
 shape = SubResource("Box_intake_back")
 
 [node name="ClaimsBoard" type="StaticBody3D" parent="Equipment" unique_id=1179564625]
-transform = Transform3D(-0.6427876, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.6427876, 3.45, 0, -1.55)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.88, 0.12, 1.34)
 collision_mask = 0
 script = ExtResource("56_claims")
 
@@ -727,18 +732,22 @@ script = ExtResource("56_claims")
 [node name="LeftFootCollision" type="CollisionShape3D" parent="Equipment/ClaimsBoard" unique_id=1301690303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.526, 0.048, 0.015)
 shape = SubResource("Box_claims_foot")
+disabled = true
 
 [node name="RightFootCollision" type="CollisionShape3D" parent="Equipment/ClaimsBoard" unique_id=1739512339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.526, 0.048, 0.015)
 shape = SubResource("Box_claims_foot")
+disabled = true
 
 [node name="LeftLegCollision" type="CollisionShape3D" parent="Equipment/ClaimsBoard" unique_id=1829256450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.526, 0.802, 0.056)
 shape = SubResource("Box_claims_leg")
+disabled = true
 
 [node name="RightLegCollision" type="CollisionShape3D" parent="Equipment/ClaimsBoard" unique_id=1371170836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.526, 0.802, 0.056)
 shape = SubResource("Box_claims_leg")
+disabled = true
 
 [node name="BoardCollision" type="CollisionShape3D" parent="Equipment/ClaimsBoard" unique_id=1466305324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.595, -0.045)
@@ -1186,9 +1195,9 @@ spot_angle = 56.0
 spot_angle_attenuation = 0.7
 
 [node name="ClaimsBoardLight" type="SpotLight3D" parent="Lighting" unique_id=934832361]
-transform = Transform3D(-0.6691306, -0.4545195, 0.5877852, 0, 0.7912237, 0.6115268, -0.7431448, 0.4092108, -0.5294292, 2.45, 2.55, -0.65)
-light_color = Color(1, 0.88, 0.7, 1)
-light_energy = 3.2
+transform = Transform3D(-4.371139e-08, -0.5, 0.8660254, 0, 0.8660254, 0.5, -1, 2.185569e-08, -3.785517e-08, 2.55, 2.55, 1.34)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 1.6
 light_volumetric_fog_energy = 0.15
 light_size = 0.12
 light_bake_mode = 1
@@ -1197,7 +1206,7 @@ spot_angle = 48.0
 spot_angle_attenuation = 0.65
 
 [node name="IncomingShelfLampLight" type="OmniLight3D" parent="Lighting" unique_id=1463476623]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.36, 1.12, 4.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29601, 1.0515836, 4.0811663)
 light_color = Color(1, 0.76, 0.4, 1)
 light_energy = 2.1
 light_volumetric_fog_energy = 0.18
