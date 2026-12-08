@@ -430,3 +430,68 @@ def build_toiletry_pouch(root, m):
     for sy in (-0.016, 0.016):
         lathe(f"Rivet_{sy}", [(0.0, 0.0), (0.0028, 0.0), (0.0024, 0.0022), (0.0, 0.0025)],
               m["brass"], root, pos=(0.084, sy, 0.048), segments=10, axis="X")
+
+
+def build_toilet_paper(root, m):
+    """Standard 2-ply toilet paper roll with kraft cardboard core and trailing perforated sheet."""
+    r_in = 0.0205
+    r_mid = 0.0225
+    r_out = 0.0525
+    h = 0.100
+
+    # Inner hollow kraft cardboard tube (slightly proud by 0.4mm at ends for crisp silhouette)
+    core_prof = [
+        (r_in, 0.0), (r_mid, 0.0), (r_mid, h), (r_in, h), (r_in, 0.0),
+    ]
+    lathe("CardboardCore", core_prof, m["cardboard"], root, segments=28, cap_bottom=False, cap_top=False)
+
+    # Spiral seam line inside cardboard core
+    core_seam = [
+        ((r_in - 0.0003) * math.cos(t), (r_in - 0.0003) * math.sin(t), 0.006 + (t / (math.tau * 1.4)) * (h - 0.012))
+        for t in [i * (math.tau * 1.4) / 24.0 for i in range(25)]
+    ]
+    sweep_tube("CoreSpiralSeam", core_seam, 0.0005, m["warm"], root, sides=6)
+
+    # Main rolled paper body with concentric layer ridges on top and bottom faces
+    roll_prof = [
+        (r_mid, 0.0008),
+        (0.028, 0.0010), (0.030, 0.0004), (0.032, 0.0010),
+        (0.037, 0.0004), (0.039, 0.0010), (0.044, 0.0004), (0.046, 0.0010),
+        (0.0505, 0.0006), (r_out, 0.0025),
+        (r_out, h - 0.0025), (0.0505, h - 0.0006),
+        (0.046, h - 0.0010), (0.044, h - 0.0004), (0.039, h - 0.0010),
+        (0.037, h - 0.0004), (0.032, h - 0.0010), (0.030, h - 0.0004),
+        (0.028, h - 0.0010), (r_mid, h - 0.0008),
+        (r_mid, 0.0008),
+    ]
+    lathe("PaperRoll", roll_prof, m["paper_white"], root, segments=36, cap_bottom=False, cap_top=False, split_angle=45.0)
+
+    # Loose trailing paper sheet peeling tangentially off the roll and draping onto the floor
+    flap_pts = [
+        (r_out - 0.0008, 0.0),
+        (r_out + 0.0006, -0.018),
+        (r_out - 0.0015, -0.038),
+        (r_out - 0.0110, -0.056),
+        (r_out - 0.0280, -0.068),
+    ]
+    thickness = 0.0016
+    flap_secs = []
+    for i, (px, py) in enumerate(flap_pts):
+        nx = 1.0 if i < 2 else 0.65
+        ny = 0.0 if i < 2 else -0.75
+        d = math.hypot(nx, ny)
+        nx, ny = nx / d, ny / d
+        flap_secs.append([
+            (px, py, 0.0015),
+            (px + nx * thickness, py + ny * thickness, 0.0015),
+            (px + nx * thickness, py + ny * thickness, h - 0.0015),
+            (px, py, h - 0.0015),
+        ])
+    loft("LooseSheet", flap_secs, m["paper_white"], root, closed_u=True, smooth=True, split_angle=50.0)
+
+    # Subtle perforated tear-line dashes across the loose sheet
+    px_tear, py_tear = flap_pts[2]
+    for k in range(7):
+        tz = 0.008 + k * ((h - 0.016) / 6.0)
+        rounded_box(f"PerfDash_{k}", (px_tear + 0.0009, py_tear, tz), (0.0008, 0.0010, 0.0065),
+                    m["cream"], root, bevel=0.0002, segments=1)

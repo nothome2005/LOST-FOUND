@@ -6,6 +6,7 @@ from finds_everyday import (
     build_pocket_notebook,
     build_postcard_set,
     build_ski_gloves,
+    build_toilet_paper,
     build_toiletry_pouch,
     build_travel_mug,
     build_travel_umbrella,
@@ -22,6 +23,7 @@ from finds_gear import (
 )
 from finds_souvenirs import (
     build_ceramic_cat,
+    build_gold_bar,
     build_moon_lamp,
     build_terminal_souvenir,
     build_toy_duck,
@@ -50,6 +52,8 @@ BUILDERS = {
     "postcard_set": build_postcard_set,
     "ceramic_cat": build_ceramic_cat,
     "toiletry_pouch": build_toiletry_pouch,
+    "toilet_paper": build_toilet_paper,
+    "gold_bar": build_gold_bar,
 }
 
 
@@ -62,6 +66,10 @@ def build_find(root, kind):
         "steel": material("Satin aluminum", "B4C2CA", 0.30, 0.72),
         "brass": material("Brushed brass", "D0A854", 0.32, 0.78),
         "gold_metal": material("Polished gold", "E0B856", 0.22, 0.88),
+        "gold_bullion": material("Bullion 24K gold", "F0C04A", 0.18, 0.96, coat=0.15),
+        "gold_recess": material("Stamped gold", "D4A336", 0.34, 0.94),
+        "paper_white": material("Soft tissue paper", "F6F3EC", 0.88, 0.0),
+        "cardboard": material("Kraft cardboard", "A87E55", 0.86, 0.0),
         "blue": material("Denim blue", "4E7E98", 0.62, 0.05),
         "glass": material("Tinted glass", "2D4A5C", 0.14, 0.32),
         "glass_reflect": material("Polarized lens", "183140", 0.08, 0.62, coat=0.9),

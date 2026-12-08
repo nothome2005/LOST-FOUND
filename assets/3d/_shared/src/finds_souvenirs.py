@@ -476,3 +476,46 @@ def build_terminal_souvenir(root, m):
     # Heavy beveled crystal-clear glass cube (height 0.068m -> top at z = 0.087m)
     rounded_box("CrystalCube", (0.0, 0.0, 0.053), (0.066, 0.066, 0.068),
                 m["crystal_glass"], root, bevel=0.0035, segments=3, split_angle=35.0)
+
+
+def build_gold_bar(root, m):
+    """Heavy 24K stamped gold bullion ingot with trapezoidal chamfered profile and mint hallmarks."""
+    from modeling import outline
+
+    # Classic trapezoidal ingot body (bottom 0.160 x 0.072m, top 0.136 x 0.052m, height 0.044m)
+    profiles = [
+        (0.000, 0.156, 0.068, 0.006),
+        (0.003, 0.160, 0.072, 0.007),
+        (0.039, 0.140, 0.055, 0.007),
+        (0.043, 0.136, 0.052, 0.006),
+        (0.044, 0.132, 0.048, 0.005),
+    ]
+    secs = [[(x, y, z) for x, y in outline(w, d, r, steps=3)] for z, w, d, r in profiles]
+    loft("IngotBody", secs, m["gold_bullion"], root, closed_u=True, smooth=True, split_angle=42.0)
+
+    # Raised top rim & sunken stamped minting bed
+    rounded_box("StampBed", (0.0, 0.0, 0.0436), (0.114, 0.038, 0.0018),
+                m["gold_recess"], root, bevel=0.0006, segments=2)
+
+    # Mint hallmark crest (octagonal/diamond seal on left side of top face)
+    crest_pts = [
+        (-0.042, 0.0), (-0.034, 0.008), (-0.026, 0.0), (-0.034, -0.008),
+    ]
+    extrude_poly("MintCrestOuter", crest_pts, 0.0443, 0.0012, m["gold_bullion"], root, bevel=0.0003, bevel_segs=1)
+    crest_inner = [
+        (-0.038, 0.0), (-0.034, 0.004), (-0.030, 0.0), (-0.034, -0.004),
+    ]
+    extrude_poly("MintCrestInner", crest_inner, 0.0453, 0.0008, m["gold_recess"], root, bevel=0.0002, bevel_segs=1)
+
+    # Embossed purity & serial bars ("999.9 FINE" stylized bullion relief bars)
+    rounded_box("PurityBarTop", (0.012, 0.006, 0.0448), (0.052, 0.0045, 0.0012),
+                m["gold_bullion"], root, bevel=0.0003, segments=1)
+    rounded_box("PurityBarMid", (0.008, -0.001, 0.0448), (0.044, 0.0035, 0.0010),
+                m["gold_bullion"], root, bevel=0.0003, segments=1)
+    for i in range(4):
+        rounded_box(f"SerialPip_{i}", (-0.008 + i * 0.011, -0.008, 0.0448), (0.006, 0.003, 0.0010),
+                    m["gold_bullion"], root, bevel=0.0002, segments=1)
+
+    # Subtle side pouring-mold seam ridge
+    rounded_box("MoldLip", (0.0, 0.0, 0.0032), (0.1605, 0.0725, 0.0012),
+                m["gold_recess"], root, bevel=0.0003, segments=1)
