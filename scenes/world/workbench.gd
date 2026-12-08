@@ -118,3 +118,30 @@ func _surface_contains(surface: CollisionShape3D, point: Vector3) -> bool:
 
 func _on_item_picked_up() -> void:
 	item = null
+
+
+## Exposes remote summoning of staged conveyor/review cases when the workbench slot is free.
+func is_door_available() -> bool:
+	if is_instance_valid(item):
+		return false
+	var op: Node = get_tree().get_first_node_in_group(&"sorting_operation")
+	return op != null and op.has_method("has_workbench_summon_bag") and bool(op.call("has_workbench_summon_bag"))
+
+
+func get_door_name() -> String:
+	return "Workbench  ·  Line Summon"
+
+
+func get_door_prompt() -> String:
+	var op: Node = get_tree().get_first_node_in_group(&"sorting_operation")
+	if op != null and op.has_method("get_workbench_summon_prompt"):
+		return String(op.call("get_workbench_summon_prompt"))
+	return "E  ·  Summon next bag"
+
+
+func toggle_door() -> void:
+	if not is_door_available():
+		return
+	var op: Node = get_tree().get_first_node_in_group(&"sorting_operation")
+	if op != null and op.has_method("summon_next_bag_to_workbench"):
+		op.call("summon_next_bag_to_workbench")

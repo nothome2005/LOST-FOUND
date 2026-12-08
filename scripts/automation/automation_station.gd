@@ -52,6 +52,10 @@ func get_door_name() -> String:
 
 
 func get_door_prompt() -> String:
+	if product_id == &"opener":
+		var bench_auto: Node = get_tree().get_first_node_in_group(&"bench_automation")
+		if bench_auto != null and bench_auto.has_method(&"get_manual_opener_prompt"):
+			return String(bench_auto.call(&"get_manual_opener_prompt"))
 	return prompt_action
 
 

@@ -8,8 +8,10 @@ signal entry_available
 
 @export_range(0.1, 8.0, 0.1, "suffix:m/s") var belt_speed: float = 1.3
 @export_range(1.0, 5.0, 0.1) var upgraded_multiplier: float = 4.0
-## Minimum distance between consecutive cases on the powered belt.
+## Minimum distance between consecutive cases on the base belt.
 @export_range(0.65, 1.5, 0.05, "suffix:m") var bag_spacing: float = 0.95
+## Tighter spacing unlocked by the High-Speed Conveyor Motor overdrive.
+@export_range(0.55, 1.2, 0.05, "suffix:m") var fast_bag_spacing: float = 0.72
 
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _entry: Marker3D = %Entry
@@ -21,6 +23,7 @@ signal entry_available
 @onready var _rail_solid: Node3D = %RailSolid
 @onready var _diverter_bay: Node3D = %DiverterBay
 @onready var _tray_bridge: Node3D = %TrayBridge
+@onready var _intake_sensor: Area3D = %IntakeSensor
 
 class Position:
 	var luggage: Suitcase
@@ -57,6 +60,8 @@ func set_installed(value: bool) -> void:
 	installed = value
 	visible = value
 	collision_layer = 1 if value else 0
+	if _intake_sensor != null:
+		_intake_sensor.monitoring = value
 	set_physics_process(value)
 	if not value:
 		_belt_animation.pause()
@@ -78,18 +83,42 @@ func _refresh_drive(id: StringName = &"fast_motor") -> void:
 		_tray_bridge.visible = has_conveyor and not has_flipper
 
 
+func _active_spacing() -> float:
+	return fast_bag_spacing if _powered else bag_spacing
+
+
 ## The physical feed surface accepts the existing interact-to-place action.
 func can_accept(candidate: RigidBody3D) -> bool:
 	return installed and candidate is BaggageBase and _entry_is_clear()
 
 
+func has_capacity_for_feed() -> bool:
+	return installed and _entry_is_clear()
+
+
 func _entry_is_clear() -> bool:
-	return _positions.is_empty() or (_powered and _positions.back().distance >= bag_spacing)
+	return _positions.is_empty() or _positions.back().distance >= _active_spacing()
 
 
 ## Describes the feed from the player interaction ray.
 func get_placement_prompt(candidate: RigidBody3D) -> String:
-	return "E  ·  Feed the conveyor" if can_accept(candidate) else "Conveyor occupied"
+	if not can_accept(candidate):
+		return "Conveyor entry full"
+	if candidate is Suitcase and (candidate as Suitcase).is_archivable_for_credit():
+		return "E  ·  Feed the conveyor (express archive)"
+	return "E  ·  Feed the conveyor"
+
+
+func _on_intake_sensor_body_entered(body: Node3D) -> void:
+	if not installed or not (body is BaggageBase):
+		return
+	var candidate: BaggageBase = body as BaggageBase
+	if candidate.freeze or candidate.is_queued_for_deletion():
+		return
+	if candidate.has_meta(&"automation_handled") or candidate.has_meta(&"archive_in_transit") or candidate.inspection_view != null:
+		return
+	if can_accept(candidate):
+		place_item.call_deferred(candidate)
 
 
 func place_item(candidate: RigidBody3D, nozzle: Marker3D = null) -> bool:
@@ -123,6 +152,7 @@ func _physics_process(delta: float) -> void:
 	if _positions.is_empty():
 		return
 	var entry_was_clear: bool = _entry_is_clear()
+	var spacing: float = _active_spacing()
 	var limit: float = _exit_distance
 	var travel: float = belt_speed * (upgraded_multiplier if _powered else 1.0) * delta
 	for slot: Position in _positions.duplicate():
@@ -133,7 +163,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		if slot.distance < limit:
 			slot.distance = minf(slot.distance + travel, limit)
-			var infeed_t: float = 1.0 - smoothstep(0.0, bag_spacing * 0.5, slot.distance)
+			var infeed_t: float = 1.0 - smoothstep(0.0, spacing * 0.5, slot.distance)
 			var infeed: Vector3 = slot.infeed_offset * infeed_t
 			if slot.shadow_suppressed and slot.distance >= 1.05:
 				slot.shadow_suppressed = false
@@ -141,9 +171,10 @@ func _physics_process(delta: float) -> void:
 			if slot.infeed_offset != Vector3.ZERO:
 				slot.luggage.scale = slot.base_scale * lerpf(1.0, 0.25, infeed_t)
 			slot.luggage.global_position = _entry.global_position + _travel_direction * slot.distance + infeed
-		limit = slot.distance - bag_spacing
+		limit = slot.distance - spacing
 		if not slot.scanned and slot.distance >= _analysis_distance:
 			slot.scanned = true
+			slot.luggage.mark_conveyor_checked()
 			bag_at_analyzer.emit(slot.luggage)
 	if not waiting_at_exit and not _positions.is_empty() and _positions.front().distance >= _exit_distance:
 		waiting_at_exit = true
@@ -170,9 +201,18 @@ func _set_luggage_cast_shadow(root_node: Node, enabled: bool) -> void:
 		(child as GeometryInstance3D).cast_shadow = mode
 
 
-## Drops the current bag into the manual collection area.
+## Drops or stages the current bag onto the multi-slot IntakeTray buffer.
 func unload_manually() -> bool:
 	if not is_instance_valid(bag):
+		return false
+	var tray: IntakeTray = get_tree().get_first_node_in_group(&"intake_tray") as IntakeTray
+	if is_instance_valid(tray):
+		if not tray.can_accept_stack():
+			return false
+		var delivered: Suitcase = bag
+		if tray.enqueue(delivered):
+			release()
+			return true
 		return false
 	for luggage: Node in get_tree().get_nodes_in_group(&"luggage"):
 		var other: RigidBody3D = luggage as RigidBody3D

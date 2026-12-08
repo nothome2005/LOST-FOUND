@@ -142,6 +142,25 @@ func auto_open(duration: float, has_laser: bool) -> bool:
 	return true
 
 
+## Closes an open case on the workbench and resets its locks so it can be carried or archived.
+func auto_close(duration: float) -> bool:
+	if not _at_workbench or _grabbed or _popping_lid or _resetting_locks or _automation_running or _lid_progress <= 0.0:
+		return false
+	_automation_running = true
+	_unlocked = false
+	_update_targets()
+	var cycle: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	cycle.tween_method(_set_lid_progress, _lid_progress, 0.0, duration).set_trans(Tween.TRANS_SINE)
+	await cycle.finished
+	_resetting_locks = true
+	for lock: BaggageLock in locks:
+		await lock.reset_lock()
+	_resetting_locks = false
+	_automation_running = false
+	_update_targets()
+	return true
+
+
 ## Lowers the lid as an approved shipment leaves its inspection fixture.
 func close_for_archive() -> void:
 	if _lid_progress <= 0.0:

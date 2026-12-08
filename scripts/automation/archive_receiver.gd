@@ -50,6 +50,21 @@ class QueuedCase:
 
 var _waiting: Array[QueuedCase] = []
 var _moving: int = 0
+var _base_roller_speed: float = 7.4
+var _base_spacing_wait: float = 0.25
+
+
+func _ready() -> void:
+	_base_roller_speed = roller_speed
+	if _spacing != null:
+		_base_spacing_wait = _spacing.wait_time
+
+
+## Scales transfer roller speed and case spacing when High-Speed Conveyor Motor overdrive is active.
+func set_overdrive(enabled: bool) -> void:
+	roller_speed = _base_roller_speed * 1.5 if enabled else _base_roller_speed
+	if _spacing != null:
+		_spacing.wait_time = maxf(0.08, _base_spacing_wait * 0.55) if enabled else _base_spacing_wait
 
 
 ## Shows only the physical roller branches matching the installed upstream equipment.

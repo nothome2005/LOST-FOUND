@@ -57,7 +57,11 @@ visible = false
 
 [node name="TurtleDrop" type="Marker3D" parent="." unique_id=1633665332]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.04, 2.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.04, 1.75)
+
+[node name="TurtleConveyorDrop" type="Marker3D" parent="." unique_id=1633665333]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.04, 1.6)
 
 [node name="VacuumOutlet" parent="." unique_id=1044821428 instance=ExtResource("outlet")]
 unique_name_in_owner = true
@@ -185,7 +189,7 @@ light_energy = 2.4
 light_volumetric_fog_energy = 0.0
 omni_range = 1.45
 
-[node name="BenchAutomation" type="Node" parent="." unique_id=868799770 node_paths=PackedStringArray("opener", "confiscator")]
+[node name="BenchAutomation" type="Node" parent="." unique_id=868799770 node_paths=PackedStringArray("opener", "confiscator") groups=["bench_automation"]]
 unique_name_in_owner = true
 script = ExtResource("bench")
 opener = NodePath("../Opener")
@@ -241,6 +245,7 @@ bus = &"Music"
 [connection signal="operated" from="TapeDeck" to="Amenities" method="_on_appliance_operated"]
 [connection signal="operated" from="CassetteSet" to="Amenities" method="_on_appliance_operated"]
 [connection signal="operated" from="CoffeeMaker" to="Amenities" method="_on_appliance_operated"]
+[connection signal="operated" from="DeskFan" to="Amenities" method="_on_appliance_operated"]
 [connection signal="automation_rejected" from="BenchAutomation" to="." method="_queue_for_review"]
 [connection signal="cleared" from="BenchAutomation" to="." method="receive_auto_delivery"]
 [connection signal="review_requested" from="BenchAutomation" to="." method="_review"]

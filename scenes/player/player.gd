@@ -213,6 +213,12 @@ func _handle_inspection_input(event: InputEvent) -> void:
 		return
 	if _view_tween != null and _view_tween.is_running():
 		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
+		var bench_auto: Node = get_tree().get_first_node_in_group(&"bench_automation")
+		if bench_auto != null and bench_auto.has_method(&"can_operate_manual_opener") and bool(bench_auto.call(&"can_operate_manual_opener")):
+			bench_auto.call(&"trigger_manual_opener")
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventMouseMotion:
 		interaction.aim_inspection_pointer(event.position, camera)
 		interaction.drag_baggage(event.relative, camera)

@@ -28,15 +28,14 @@ func _ensure_contraband_systems() -> void:
 			pc3d.position = Vector3(3.4, 0, 1.7)
 			pc3d.rotation_degrees = Vector3(0, 90, 0)
 	
-	# 2. Verify notice boards NoticeBoard and ClaimsBoard
-	for board_name in ["NoticeBoard", "ClaimsBoard"]:
-		var board: Node = find_child(board_name, true, false)
-		if board != null:
-			if board.get_script() == null:
-				board.set_script(preload("res://scenes/world/claims_board.gd"))
-				board._ready()
-			elif board.has_method("refresh_board"):
-				board.call("refresh_board")
+	# 2. Verify contraband ClaimsBoard
+	var board: Node = find_child("ClaimsBoard", true, false)
+	if board != null:
+		if board.get_script() == null:
+			board.set_script(preload("res://scenes/world/claims_board.gd"))
+			board._ready()
+		elif board.has_method("refresh_board"):
+			board.call("refresh_board")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -52,9 +51,6 @@ func _notification(what: int) -> void:
 
 func set_paused(value: bool) -> void:
 	if value:
-		var terminal: TerminalPCUI = get_tree().get_first_node_in_group(&"shift_terminal_ui") as TerminalPCUI
-		if terminal != null and terminal.visible:
-			terminal.close()
 		if hud.has_method(&"is_tech_tree_open") and bool(hud.call(&"is_tech_tree_open")):
 			hud.call(&"close_tech_tree")
 	get_tree().paused = value

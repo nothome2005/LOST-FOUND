@@ -116,13 +116,13 @@ func get_prompt(_target: Area3D) -> String:
 				return "LMB  ·  Pick padlock"
 			if directives != null and directives.call("is_equipment_active", &"lockpick"):
 				return "Press Q / 3 for Lockpick (or use bench opener)"
-			return "Order Lockpick (80 CR) or use Bench Opener"
+			return "Order Lockpick (200 CR) or use Bench Opener"
 		Attachment.SEAL:
 			if equipped_tool == &"seal_cutters":
 				return "LMB  ·  Cut security seal"
 			if directives != null and directives.call("is_equipment_active", &"seal_cutters"):
 				return "Press Q / 2 for Seal Cutters (or use bench opener)"
-			return "Order Seal Cutters (50 CR) or use Bench Opener"
+			return "Order Seal Cutters (120 CR) or use Bench Opener"
 	if drag_path != null:
 		return "Hold LMB and pull"
 	if dials.is_empty():
@@ -196,6 +196,9 @@ func wear_combination_digits() -> void:
 
 ## Unlocks a padlock after passing the lockpick reaction check.
 func complete_lockpick_success() -> void:
+	var directives: Node = get_node_or_null("/root/Directives") if is_inside_tree() else null
+	if directives != null and directives.has_method(&"record_tool_experience"):
+		directives.call(&"record_tool_experience", &"padlocks_picked")
 	_play_attachment_release()
 
 
@@ -217,6 +220,9 @@ func apply_inspection_tool(tool: StringName, target: Area3D) -> bool:
 		_play_attachment_release()
 		return true
 	if attachment == Attachment.SEAL and tool == &"seal_cutters":
+		var directives: Node = get_node_or_null("/root/Directives") if is_inside_tree() else null
+		if directives != null and directives.has_method(&"record_tool_experience"):
+			directives.call(&"record_tool_experience", &"seals_cut")
 		_play_attachment_release()
 		return true
 	if tool != &"decoder" or dials.is_empty():
@@ -227,8 +233,15 @@ func apply_inspection_tool(tool: StringName, target: Area3D) -> bool:
 	for tick: int in range(5):
 		decode.tween_callback(_play_dial_click)
 		decode.tween_interval(0.3)
-	decode.tween_callback(force_release)
+	decode.tween_callback(_on_decoder_complete)
 	return true
+
+
+func _on_decoder_complete() -> void:
+	var directives: Node = get_node_or_null("/root/Directives") if is_inside_tree() else null
+	if directives != null and directives.has_method(&"record_tool_experience"):
+		directives.call(&"record_tool_experience", &"dials_decoded")
+	force_release()
 
 
 ## Plays the attachment's release animation before completing release.

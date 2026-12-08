@@ -316,7 +316,10 @@ func _aimed_door(collider: Object) -> Node3D:
 	var node: Node = collider as Node
 	if node == null or not node.is_in_group("door_leaf"):
 		return null
-	return _find_ancestor(node, func(n: Node) -> bool: return n.is_in_group("door") and n.has_method("toggle_door")) as Node3D
+	var door: Node3D = _find_ancestor(node, func(n: Node) -> bool: return n.is_in_group("door") and n.has_method("toggle_door")) as Node3D
+	if door != null and door.has_method("is_door_available") and not door.call("is_door_available"):
+		return null
+	return door
 
 
 func _aimed_shelf(collider: Object) -> Node:
@@ -381,9 +384,12 @@ func _aimed_baggage_area() -> Area3D:
 	if not ((lock != null and lock.can_operate(area)) or (opening != null and opening.can_grab_lid(area))):
 		return null
 	if is_colliding() and (_target == null or not _target.is_ancestor_of(area)):
-		var ray_origin: Vector3 = global_position
-		if ray_origin.distance_squared_to(get_collision_point()) < ray_origin.distance_squared_to(lock_ray.get_collision_point()):
-			return null
+		var occluder: Object = get_collider()
+		var is_bench_opener: bool = occluder is AutomationStation and (occluder as AutomationStation).product_id == &"opener"
+		if not is_bench_opener:
+			var ray_origin: Vector3 = global_position
+			if ray_origin.distance_squared_to(get_collision_point()) < ray_origin.distance_squared_to(lock_ray.get_collision_point()):
+				return null
 	return area
 
 
@@ -427,6 +433,10 @@ func _update_context() -> void:
 	var cursor: StringName = result["cursor"]
 
 	if inspecting:
+		var bench_auto: Node = get_tree().get_first_node_in_group(&"bench_automation")
+		if bench_auto != null and bench_auto.has_method(&"can_operate_manual_opener") and bool(bench_auto.call(&"can_operate_manual_opener")):
+			var is_lid_open: bool = inspecting_item is Suitcase and (inspecting_item as Suitcase).opening != null and (inspecting_item as Suitcase).opening.is_lid_open()
+			action += "   Space  ·  Close Case" if is_lid_open else "   Space  ·  Bench Opener"
 		action += "   Esc  ·  Exit"
 		var pressed_cur: StringName = inspector_component.get_pressed_lock_cursor() if inspector_component != null else &""
 		if pressed_cur != &"":

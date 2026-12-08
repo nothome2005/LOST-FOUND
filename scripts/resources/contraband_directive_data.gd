@@ -14,7 +14,18 @@ extends Resource
 @export_multiline var memo_text: String = ""
 @export var entries: Array[ContrabandEntry] = []
 @export var completion_bonus: int = 150
+@export_range(30.0, 600.0, 10.0, "suffix:s") var duration_seconds: float = 180.0
 @export var is_completed: bool = false
+
+var time_remaining: float = 180.0
+
+
+## Returns a coarse, low-frequency time-remaining label for the 3D board.
+func get_time_band_label() -> String:
+	if time_remaining <= 25.0:
+		return "EXPIRING SOON"
+	var mins: int = maxi(1, int(ceil(time_remaining / 60.0)))
+	return "~%d MIN LEFT" % mins
 
 func check_completion() -> bool:
 	if is_completed:

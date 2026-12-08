@@ -28,6 +28,22 @@ func _on_appliance_operated(product: StringName) -> void:
 		&"coffee_maker":
 			get_tree().call_group(&"player", &"apply_coffee", coffee_multiplier, coffee_duration)
 			_economy.notification_posted.emit("COFFEE BREAK", "+30% walking speed · 3 minutes", true)
+		&"desk_fan":
+			var fan: Node = get_parent().get_node_or_null("%DeskFan")
+			if fan != null:
+				var anim: AnimationPlayer = fan.get_node_or_null("%MachineAnimation") as AnimationPlayer
+				var audio: AudioStreamPlayer3D = fan.get_node_or_null("%MachineAudio") as AudioStreamPlayer3D
+				var turning_off: bool = anim != null and anim.is_playing()
+				if anim != null:
+					if turning_off:
+						anim.pause()
+					else:
+						anim.play(&"Idle")
+				if audio != null:
+					if turning_off:
+						audio.stop()
+					else:
+						audio.play()
 
 
 func _play_tape() -> void:

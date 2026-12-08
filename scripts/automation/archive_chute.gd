@@ -10,7 +10,7 @@ func can_accept(candidate: RigidBody3D) -> bool:
 	if not installed or not _is_archive_ready() or not (candidate is Suitcase) or candidate.has_meta(&"archive_in_transit"):
 		return false
 	var luggage: Suitcase = candidate as Suitcase
-	return luggage.is_empty_for_archive() or luggage.is_cleared_by_scanner()
+	return luggage.is_archivable_for_credit()
 
 
 func _is_archive_ready() -> bool:
@@ -28,8 +28,8 @@ func get_door_prompt() -> String:
 	var bench: Node = get_tree().get_first_node_in_group(&"workbench")
 	var bench_bag: Suitcase = bench.get("item") as Suitcase if is_instance_valid(bench) else null
 	if is_instance_valid(bench_bag):
-		return "E  ·  Send workbench bag to archive" if can_accept(bench_bag) else "Empty or scan-clear the bag first"
-	return "Drop empty or scan-cleared bag onto rollers"
+		return "E  ·  Send workbench bag to archive" if can_accept(bench_bag) else "Empty, scan-clear, or arm-clear the bag first"
+	return "Drop empty or cleared bag onto rollers"
 
 
 func toggle_door() -> void:
@@ -51,7 +51,7 @@ func toggle_door() -> void:
 func get_placement_prompt(candidate: RigidBody3D) -> String:
 	if not _is_archive_ready():
 		return "Archive shaft busy"
-	return "E  ·  Send to the archive" if can_accept(candidate) else "Empty or scanned-clear bags only"
+	return "E  ·  Send to the archive" if can_accept(candidate) else "Empty, scan-cleared, or arm-cleared bags only"
 
 
 func place_item(candidate: RigidBody3D) -> bool:
