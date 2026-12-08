@@ -3,6 +3,7 @@ extends SceneTree
 const MAIN_SCENE_PATH: String = "res://scenes/world/main.tscn"
 const ORIGINAL_MAT_PATH: String = "res://resources/materials/world/warehouse_style.tres"
 const SHOT_DIR: String = "res://_DevTest/screenshots/"
+const NEW_STYLE_IDS: Array[StringName] = [&"grounded_pbr", &"painted_animation", &"aviation_cyanotype"]
 
 
 func _initialize() -> void:
@@ -48,6 +49,17 @@ func _run() -> void:
 		quit(1)
 		return
 
+	var presets: Array[VisualStylePreset] = settings.get_visual_style_presets()
+	var missing_style: bool = false
+	for style_id: StringName in NEW_STYLE_IDS:
+		var preset: VisualStylePreset = settings.get_visual_style_preset(style_id)
+		if preset == null or preset.id != style_id or not preset.material is ShaderMaterial or not presets.has(preset):
+			printerr("FAIL: Selectable shader preset missing: ", style_id)
+			missing_style = true
+	if missing_style:
+		quit(1)
+		return
+
 	settings.reset_visual_style()
 	settings.save_settings()
 
@@ -72,7 +84,6 @@ func _run() -> void:
 	var player: CharacterBody3D = world.get_node("Player") as CharacterBody3D
 	var camera: Camera3D = player.get_node("%Camera3D") as Camera3D
 	var hud: CanvasLayer = world.get_node("%HUD") as CanvasLayer
-	var presets: Array[VisualStylePreset] = settings.get_visual_style_presets()
 	print("PRESET COUNT: ", presets.size())
 
 	# View 1: Interior Hangar overview (luggage pile, conveyor, workbench, CRT, walls, windows)
@@ -84,6 +95,10 @@ func _run() -> void:
 	for preset: VisualStylePreset in presets:
 		settings.set_visual_style(preset.id)
 		await _wait_frames(6)
+		if preset.id in NEW_STYLE_IDS and (not style_quad.visible or style_quad.material_override != preset.material):
+			printerr("FAIL: Active fullscreen material does not match ", preset.id)
+			quit(1)
+			return
 		await _capture("style_interior_" + String(preset.id))
 
 	# View 2: Exterior sunlit yard view (sky, hangar exterior, concrete yard, sunlight)

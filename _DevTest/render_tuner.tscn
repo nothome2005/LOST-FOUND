@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://_DevTest/render_tuner.gd" id="1_tuner"]
+[ext_resource type="Script" path="res://_DevTest/render_tuner_moon.gd" id="2_moon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Tuner"]
 content_margin_left = 14.0
@@ -101,6 +102,40 @@ disabled = true
 tooltip_text = "Delete selected custom preset"
 text = "Del"
 
+[node name="MoonControls" type="HBoxContainer" parent="TunerPanel/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("2_moon")
+
+[node name="MoonLabel" type="Label" parent="TunerPanel/VBox/MoonControls"]
+layout_mode = 2
+text = "Moon"
+
+[node name="MoonImage" type="OptionButton" parent="TunerPanel/VBox/MoonControls"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Choose the lunar image shown in the night sky."
+selected = 0
+item_count = 2
+popup/item_0/text = "Full Moon"
+popup/item_0/id = 0
+popup/item_1/text = "Shaded Moon"
+popup/item_1/id = 1
+
+[node name="MoonDiameter" type="SpinBox" parent="TunerPanel/VBox/MoonControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+tooltip_text = "Angular diameter of the moon in the sky."
+min_value = 0.5
+max_value = 12.0
+step = 0.1
+value = 4.6
+suffix = "°"
+
 [node name="SavePresetBar" type="HBoxContainer" parent="TunerPanel/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 6
@@ -186,6 +221,8 @@ text = "Save .tres"
 [connection signal="pressed" from="TunerPanel/VBox/TitleBar/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="item_selected" from="TunerPanel/VBox/PresetBar/PresetOption" to="." method="_on_preset_option_item_selected"]
 [connection signal="pressed" from="TunerPanel/VBox/PresetBar/DeletePresetButton" to="." method="_on_delete_preset_button_pressed"]
+[connection signal="item_selected" from="TunerPanel/VBox/MoonControls/MoonImage" to="TunerPanel/VBox/MoonControls" method="_on_moon_image_selected"]
+[connection signal="value_changed" from="TunerPanel/VBox/MoonControls/MoonDiameter" to="TunerPanel/VBox/MoonControls" method="_on_moon_diameter_changed"]
 [connection signal="pressed" from="TunerPanel/VBox/SavePresetBar/SavePresetButton" to="." method="_on_save_preset_button_pressed"]
 [connection signal="text_changed" from="TunerPanel/VBox/FilterEdit" to="." method="_on_filter_edit_text_changed"]
 [connection signal="pressed" from="TunerPanel/VBox/ActionsBar/RevertButton" to="." method="_on_revert_button_pressed"]

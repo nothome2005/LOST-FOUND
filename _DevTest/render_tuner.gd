@@ -7,6 +7,7 @@ extends Control
 
 const CUSTOM_PRESETS_PATH: String = "user://render_tuner_presets.cfg"
 const BACKUPS_PATH: String = "user://render_tuner_backups.cfg"
+const MoonControls = preload("res://_DevTest/render_tuner_moon.gd")
 
 @onready var _open_btn: Button = %OpenButton
 @onready var _panel: PanelContainer = %TunerPanel
@@ -17,6 +18,7 @@ const BACKUPS_PATH: String = "user://render_tuner_backups.cfg"
 @onready var _material_label: Label = %MaterialLabel
 @onready var _params_box: VBoxContainer = %ParamsContainer
 @onready var _status_label: Label = %StatusLabel
+@onready var _moon_controls: MoonControls = %MoonControls
 
 var _settings: GameSettings
 var _applier: VisualStyleApplier
@@ -197,6 +199,12 @@ func _refresh_target() -> void:
 				_ensure_material_snapshots(smat)
 			mat = mat.next_pass
 
+	var world: World3D = get_viewport().find_world_3d()
+	_moon_controls.bind_environment(world.environment if world != null else null)
+	if _moon_controls.sky_material != null:
+		_active_materials.append(_moon_controls.sky_material)
+		_ensure_material_snapshots(_moon_controls.sky_material)
+
 	if not _pending_custom_apply.is_empty():
 		var cname: String = _pending_custom_apply
 		_pending_custom_apply = ""
@@ -276,13 +284,14 @@ func _capture_snapshot(smat: ShaderMaterial) -> Dictionary:
 			continue
 		var uval: Variant = smat.get_shader_parameter(uname)
 		if uval == null:
-			uval = smat.shader.get_default_uniform_value(uname)
+			uval = RenderingServer.shader_get_parameter_default(smat.shader.get_rid(), uname)
 		if uval != null:
 			snap[uname] = uval
 	return snap
 
 
 func _rebuild_params_ui() -> void:
+	_moon_controls.sync_values()
 	for child: Node in _params_box.get_children():
 		child.queue_free()
 	_param_rows.clear()
@@ -303,7 +312,7 @@ func _rebuild_params_ui() -> void:
 
 	for mat_idx: int in _active_materials.size():
 		var smat: ShaderMaterial = _active_materials[mat_idx]
-		if smat.shader == null:
+		if smat.shader == null or smat == _moon_controls.sky_material:
 			continue
 		if _active_materials.size() > 1:
 			var pass_lbl: Label = Label.new()
@@ -353,7 +362,7 @@ func _create_param_row(smat: ShaderMaterial, info: Dictionary) -> Control:
 	var hint_str: String = str(info.get("hint_string", ""))
 	var current_val: Variant = smat.get_shader_parameter(uname)
 	if current_val == null and smat.shader != null:
-		current_val = smat.shader.get_default_uniform_value(uname)
+		current_val = RenderingServer.shader_get_parameter_default(smat.shader.get_rid(), uname)
 	if current_val == null:
 		current_val = _default_for_type(utype)
 
@@ -568,7 +577,7 @@ func _on_default_button_pressed() -> void:
 			for info: Dictionary in smat.shader.get_shader_uniform_list(false):
 				var uname: String = str(info.get("name", ""))
 				if not uname.is_empty():
-					var def_val: Variant = smat.shader.get_default_uniform_value(uname)
+					var def_val: Variant = RenderingServer.shader_get_parameter_default(smat.shader.get_rid(), uname)
 					if def_val != null:
 						smat.set_shader_parameter(uname, def_val)
 	_rebuild_params_ui()
