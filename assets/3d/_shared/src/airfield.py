@@ -572,45 +572,34 @@ def _hangar_vent_fan(root, m):
 
 
 def _hangar_trim(root, m):
-    box("Fascia", (0, .02, 4.15), (4.0, .05, .34), m["galvanized"], root, .006)
-    box("FasciaLip", (0, -.015, 3.99), (4.0, .07, .05), m["steel_dark"], root, .004)
-    cylinder("Gutter", (0, .18, 3.96), .075, 3.98, m["galvanized"], root, axis="X", sides=10)
+    box("Fascia", (0, .02, 4.08), (4.0, .05, .24), m["galvanized"], root, .006)
+    box("FasciaLip", (0, .02, 3.96), (4.0, .06, .04), m["steel_dark"], root, .004)
+    cylinder("Gutter", (0, .14, 3.98), .065, 3.98, m["galvanized"], root, axis="X", sides=10)
     for x in (-1.8, -.6, .6, 1.8):
-        box("GutterBracket", (x, .12, 3.99), (.05, .18, .10), m["steel_dark"], root, .003)
-        box("FasciaBolt", (x, .05, 4.15), (.06, .02, .06), m["steel_dark"], root, 0)
-    tube("DownPipe", [(1.72, .18, 3.90), (1.72, .24, 3.78), (1.72, .24, .42),
-                      (1.86, .36, .30), (1.94, .52, .12)],
-         .055, m["galvanized"], root, sides=8)
-    for z in (.7, 1.7, 2.7, 3.5):
-        box("PipeClamp", (1.72, .19, z), (.11, .10, .05), m["steel_dark"], root, .003)
-    box("PipeShoe", (1.94, .54, .06), (.24, .30, .12), m["concrete"], root, .008)
+        box("GutterBracket", (x, .095, 3.99), (.04, .12, .08), m["steel_dark"], root, .003)
+        box("FasciaBolt", (x, .05, 4.08), (.06, .02, .06), m["steel_dark"], root, 0)
 
 
 def _hangar_trim_mirror(root, m):
-    box("Fascia", (0, .02, 4.15), (4.0, .05, .34), m["galvanized"], root, .006)
-    box("FasciaLip", (0, -.015, 3.99), (4.0, .07, .05), m["steel_dark"], root, .004)
-    cylinder("Gutter", (0, .18, 3.96), .075, 3.98, m["galvanized"], root, axis="X", sides=10)
-    for x in (1.8, .6, -.6, -1.8):
-        box("GutterBracket", (x, .12, 3.99), (.05, .18, .10), m["steel_dark"], root, .003)
-        box("FasciaBolt", (x, .05, 4.15), (.06, .02, .06), m["steel_dark"], root, 0)
-    tube("DownPipe", [(-1.72, .18, 3.90), (-1.72, .24, 3.78), (-1.72, .24, .42),
-                      (-1.86, .36, .30), (-1.94, .52, .12)],
-         .055, m["galvanized"], root, sides=8)
+    _hangar_trim(root, m)
+    tube("DownPipe", [(1.82, .14, 3.92), (1.82, .16, 3.80), (1.82, .14, .42),
+                      (1.88, .26, .30), (1.94, .42, .12)],
+         .052, m["galvanized"], root, sides=8)
     for z in (.7, 1.7, 2.7, 3.5):
-        box("PipeClamp", (-1.72, .19, z), (.11, .10, .05), m["steel_dark"], root, .003)
-    box("PipeShoe", (-1.94, .54, .06), (.24, .30, .12), m["concrete"], root, .008)
+        box("PipeClamp", (1.82, .09, z), (.11, .10, .05), m["steel_dark"], root, .003)
+    box("PipeShoe", (1.94, .44, .06), (.24, .30, .12), m["concrete"], root, .008)
 
 
 def _hangar_roof_ladder(root, m):
     for x in (-.24, .24):
-        tube("LadderRail", [(x, .16, .25), (x, .16, 4.85), (x, -.02, 5.18)],
+        tube("LadderRail", [(x, .28, .20), (x, .28, 4.85), (x, .06, 5.18)],
              .028, m["galvanized"], root, sides=6)
     for i in range(11):
         z = .45 + i * .42
-        tube("Rung", [(-.24, .16, z), (.24, .16, z)], .018, m["galvanized"], root, sides=6)
-    for z in (1.1, 2.6, 4.2):
+        tube("Rung", [(-.24, .28, z), (.24, .28, z)], .018, m["galvanized"], root, sides=6)
+    for z in (.75, 2.25, 3.65):
         for x in (-.24, .24):
-            box("Standoff", (x, .08, z), (.045, .16, .045), m["steel_dark"], root, .003)
+            box("Standoff", (x, .14, z), (.045, .28, .045), m["steel_dark"], root, .003)
 
 
 def _hangar_rolling_door(root, m):
@@ -624,13 +613,14 @@ def _hangar_rolling_door(root, m):
         box("DoorEdge", (x, -.02, 2.10), (.10, .08, 4.16), m["steel_dark"], root, .004)
         box("Track", (x, -.16, 4.30), (.22, .30, .16), m["steel_dark"], root, .006)
     box("HeaderTrack", (0, -.16, 4.30), (7.1, .30, .16), m["steel_dark"], root, .006)
-    box("GuideRail", (3.5, -.17, 2.10), (.12, .12, 4.16), m["galvanized"], root, .004)
+    for x in (-3.5, 3.5):
+        box("GuideRail", (x, -.17, 2.10), (.12, .12, 4.16), m["galvanized"], root, .004)
     box("DoorHandle", (-2.95, -.09, 1.05), (.10, .05, .34), m["dark"], root, .004)
     box("WarningBoard", (2.55, -.075, 2.4), (.55, .02, .40), m["yellow"], root, .006)
     box("WarningStripe", (2.55, -.09, 2.55), (.42, .01, .05), m["dark"], root, 0,
-        rotation=(0, 0, math.radians(-18)))
+        rotation=(0, math.radians(-18), 0))
     box("WarningStripe", (2.55, -.09, 2.25), (.42, .01, .05), m["dark"], root, 0,
-        rotation=(0, 0, math.radians(18)))
+        rotation=(0, math.radians(18), 0))
 
 
 def _baggage_scale(root, m):

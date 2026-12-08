@@ -17,7 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://d4bfwjcc6amsk" path="res://assets/audio/landing_thud.wav" id="19_thud"]
 [ext_resource type="PackedScene" uid="uid://cctfi36bvbewt" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
 [ext_resource type="PackedScene" uid="uid://fl57br5m8y" path="res://scenes/automation/sorting_operation.tscn" id="21_sorting"]
-[ext_resource type="Script" path="res://scripts/world/visual_style_applier.gd" id="22_style_applier"]
+[ext_resource type="Script" uid="uid://b7it8ggxu7ylq" path="res://scripts/world/visual_style_applier.gd" id="22_style_applier"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -33,7 +33,7 @@ process_mode = 1
 directional_shadow_split_1 = 0.06
 directional_shadow_split_2 = 0.18
 directional_shadow_split_3 = 0.46
-directional_shadow_max_distance = 110.0
+
 [node name="Yard" parent="." unique_id=1452443455 instance=ExtResource("2_yard")]
 process_mode = 1
 
@@ -365,14 +365,13 @@ bus = &"SFX"
 [connection signal="context_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_context"]
 [connection signal="focus_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_focus_target"]
 [connection signal="inspection_cursor_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_inspection_cursor"]
-[connection signal="tools_state_changed" from="Player/ShakePivot/Camera3D/InspectionTools" to="HUD" method="show_tools_state"]
 [connection signal="item_picked_up" from="Player/ShakePivot/Camera3D/Interaction" to="LandingSequence" method="_on_item_picked_up"]
+[connection signal="tools_state_changed" from="Player/ShakePivot/Camera3D/InspectionTools" to="HUD" method="show_tools_state"]
 [connection signal="quit_requested" from="HUD" to="." method="_on_quit_requested"]
 [connection signal="resume_requested" from="HUD" to="." method="_on_resume_requested"]
 [connection signal="tool_slot_pressed" from="HUD" to="Player/ShakePivot/Camera3D/InspectionTools" method="select_tool"]
 [connection signal="source_bag_collected" from="SortingOperation" to="LandingSequence" method="_on_item_picked_up"]
 [connection signal="sequence_finished" from="LandingSequence" to="SortingOperation" method="_on_aircraft_unloaded"]
-[connection signal="sequence_finished" from="LandingSequence" to="Yard/Fence/GateAnim" method="play" binds= ["gate_open"]]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 
 [editable path="Hangar"]

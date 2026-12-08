@@ -12,6 +12,7 @@ uniform float start_fade : hint_range(0.01, 0.4, 0.01) = 0.08;
 uniform float depth_fade : hint_range(0.1, 3.0, 0.1) = 0.9;
 uniform float shimmer_strength : hint_range(0.0, 0.4, 0.01) = 0.07;
 
+uniform sampler2D shaft_profile : hint_default_white, repeat_disable, filter_linear;
 uniform sampler2D scene_depth : hint_depth_texture, filter_linear_mipmap;
 
 void fragment() {
@@ -28,5 +29,6 @@ void fragment() {
 	float soft = clamp((scene_depth_value + VERTEX.z) / depth_fade, 0.0, 1.0);
 
 	ALBEDO = shaft_color.rgb;
-	ALPHA = clamp(shaft_energy * across * along * shimmer * soft, 0.0, 1.0);
+	float profile = texture(shaft_profile, UV).a;
+	ALPHA = clamp(shaft_energy * profile * across * along * shimmer * soft, 0.0, 1.0);
 }
