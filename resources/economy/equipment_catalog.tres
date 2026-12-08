@@ -7,15 +7,15 @@
 script = ExtResource("1")
 id = &"turtle"
 display_name = "Baggage Turtle"
-price = 350
+price = 850
 category = "Logistics"
-description = "Collects one bag per trip at 1.1 m/s. Delivers to the hangar drop piles."
+description = "Collects 1 bag per trip at 1.6 m/s. Stages beside your Workbench — or loads straight onto the Sorting Conveyor if installed."
 
 [sub_resource type="Resource" id="Product_1"]
 script = ExtResource("1")
 id = &"turtle_capacity_2"
 display_name = "Turtle · Capacity II"
-price = 220
+price = 650
 category = "Logistics"
 required_equipment = &"turtle"
 description = "Carries up to two bags per trip."
@@ -24,7 +24,7 @@ description = "Carries up to two bags per trip."
 script = ExtResource("1")
 id = &"turtle_capacity_3"
 display_name = "Turtle · Capacity III"
-price = 500
+price = 1400
 category = "Logistics"
 required_equipment = &"turtle_capacity_2"
 description = "Carries up to four bags per trip."
@@ -33,69 +33,69 @@ description = "Carries up to four bags per trip."
 script = ExtResource("1")
 id = &"turtle_speed_2"
 display_name = "Turtle · Drive II"
-price = 180
+price = 500
 category = "Logistics"
 required_equipment = &"turtle"
-description = "Raises travel speed to 1.8 m/s."
+description = "Raises travel speed to 2.6 m/s."
 
 [sub_resource type="Resource" id="Product_4"]
 script = ExtResource("1")
 id = &"turtle_speed_3"
 display_name = "Turtle · Drive III"
-price = 420
+price = 1100
 category = "Logistics"
 required_equipment = &"turtle_speed_2"
-description = "Raises travel speed to 2.6 m/s."
-
-[sub_resource type="Resource" id="Product_5"]
-script = ExtResource("1")
-id = &"vacuum"
-display_name = "Ground Vacuum Hopper"
-price = 1200
-category = "Logistics"
-required_equipment = &"turtle"
-description = "Dismantles the Baggage Turtle to draw bags from the aircraft apron straight to the hangar line. Also requires Sorting Conveyor Line."
+description = "Raises travel speed to 4.0 m/s."
 
 [sub_resource type="Resource" id="Product_conveyor"]
 script = ExtResource("1")
 id = &"conveyor"
 display_name = "Sorting Conveyor Line"
-price = 320
+price = 750
 category = "Sorting Line"
-description = "Installs the motorized sorting belt and output tray in the hangar."
+description = "Multi-bag sorting belt with 8-bag tray buffer, throw-to-load intake, express empty-bag archiving, and remote Workbench Summon (E). Accepts direct loading from Baggage Turtle."
+
+[sub_resource type="Resource" id="Product_5"]
+script = ExtResource("1")
+id = &"vacuum"
+display_name = "Ground Vacuum Hopper"
+price = 4800
+category = "Logistics"
+required_equipment = &"turtle"
+description = "Dismantles the Baggage Turtle to draw bags from the aircraft apron straight to the hangar line. Also requires Sorting Conveyor Line."
 
 [sub_resource type="Resource" id="Product_6"]
 script = ExtResource("1")
 id = &"scanner"
 display_name = "Conveyor Analyzer"
-price = 450
+price = 1350
 category = "Sorting Line"
 required_equipment = &"conveyor"
-description = "Checks active security directives. Certifies clean bags for archive and sends hits to the bench."
+description = "X-Ray directive analyzer. Certifies clean bags for unopened archive credit on the tray (batch-archive with E) and separates contraband hits to your Workbench summon queue."
 
 [sub_resource type="Resource" id="Product_7"]
 script = ExtResource("1")
 id = &"flipper"
 display_name = "Pneumatic Flipper"
-price = 550
+price = 2400
 category = "Sorting Line"
 required_equipment = &"scanner"
-description = "Routes certified clean bags into the archive shaft and slides flagged cases to the review rack (or left-side Auto-Workbench when closed loop is complete)."
+description = "Replaces manual archiving with an automatic Archive Shaft Receiver for clean bags, and diverts flagged cases to the review pallet (or left-side Auto-Workbench when closed loop is complete)."
 
 [sub_resource type="Resource" id="Product_8"]
 script = ExtResource("1")
 id = &"fast_motor"
 display_name = "High-Speed Conveyor Motor"
-price = 300
+price = 900
 category = "Sorting Line"
 required_equipment = &"conveyor"
-description = "Runs the belt at 5.2 m/s and feeds several bags through the sorting line at once."
+description = "Line Overdrive: 4x belt speed (5.2 m/s), tighter bag spacing, faster rollers/diverter/inline press, and continuous 20-bag vacuum waves."
 
 [sub_resource type="Resource" id="Product_9"]
 script = ExtResource("1")
 id = &"uv_light"
 display_name = "UV Inspection Lamp"
-price = 75
+price = 160
 category = "Inspection Tools"
 description = "Press V or click the equipped lamp to reveal invisible writing."
 
@@ -103,7 +103,7 @@ description = "Press V or click the equipped lamp to reveal invisible writing."
 script = ExtResource("1")
 id = &"seal_cutters"
 display_name = "Seal Cutters"
-price = 50
+price = 120
 category = "Inspection Tools"
 description = "Equip with Q and click a security seal to cut it."
 
@@ -111,7 +111,7 @@ description = "Equip with Q and click a security seal to cut it."
 script = ExtResource("1")
 id = &"lockpick"
 display_name = "Lockpick"
-price = 80
+price = 200
 category = "Inspection Tools"
 description = "Equip with Q and click a padlock to pick it via a reaction skill check."
 
@@ -119,7 +119,7 @@ description = "Equip with Q and click a padlock to pick it via a reaction skill 
 script = ExtResource("1")
 id = &"decoder"
 display_name = "Electronic Dial Decoder"
-price = 220
+price = 420
 category = "Inspection Tools"
 description = "Equip with Q and click a dial lock to decode it in 1.5 seconds."
 
@@ -127,50 +127,68 @@ description = "Equip with Q and click a dial lock to decode it in 1.5 seconds."
 script = ExtResource("1")
 id = &"opener"
 display_name = "Pneumatic Bench Opener"
-price = 400
+price = 950
 category = "Workbench"
-description = "Operate the pedal for a 0.3-second opening cycle. Accepts cutting attachments."
+required_tool = &"seal_cutters"
+required_stat_key = &"seals_cut"
+required_stat_count = 3
+required_stat_label = "Cut security seals"
+description = "Press the pedal (E) or Space during inspection for a 0.3s open/close cycle on zippers, latches, seals and padlocks. Accepts cutter attachments."
 
 [sub_resource type="Resource" id="Product_14"]
 script = ExtResource("1")
 id = &"laser_cutter"
 display_name = "Laser Cutter Attachment"
-price = 180
+price = 650
 category = "Workbench"
 required_equipment = &"opener"
+required_tool = &"decoder"
+required_stat_key = &"dials_decoded"
+required_stat_count = 3
+required_stat_label = "Decode dial locks"
 description = "Allows the bench opener to release combination locks."
 
 [sub_resource type="Resource" id="Product_15"]
 script = ExtResource("1")
 id = &"hydraulic_cutters"
 display_name = "Hydraulic Cutter Attachment"
-price = 250
+price = 800
 category = "Workbench"
 required_equipment = &"opener"
+required_tool = &"lockpick"
+required_stat_key = &"padlocks_picked"
+required_stat_count = 3
+required_stat_label = "Pick padlocks"
 description = "Allows the bench opener to force rigid metal cases."
 
 [sub_resource type="Resource" id="Product_16"]
 script = ExtResource("1")
 id = &"confiscator"
 display_name = "Magnetic Confiscator Arm"
-price = 500
+price = 1900
 category = "Workbench"
-required_equipment = &"opener"
-description = "Extracts prohibited finds from open bags. With Conveyor, Analyzer, Flipper and Opener installed, completes the closed left-side Auto-Workbench loop."
+required_tool = &"uv_light"
+required_stat_key = &"items_confiscated"
+required_stat_count = 6
+required_stat_label = "Confiscate contraband"
+description = "Standalone Workbench arm: pulls prohibited items from any open bag into the Red Tube and certifies cleared bags for immediate archiving. With Conveyor, Analyzer, Flipper & Opener, completes the left-side Auto-Workbench loop."
 
 [sub_resource type="Resource" id="Product_17"]
 script = ExtResource("1")
 id = &"chute"
 display_name = "Workbench Archive Chute"
-price = 250
+price = 550
 category = "Workbench"
-description = "Slide or drop empty bags into the rollers for archive credit."
+required_stat_key = &"green_sorted"
+required_stat_count = 12
+required_stat_label = "Sort items into Green Tube"
+description = "Press E or drop empty, scanner-cleared, or arm-cleared bags onto the rollers to sweep them straight into the Archive Shaft."
 
 [sub_resource type="Resource" id="Product_18"]
 script = ExtResource("1")
 id = &"tape_player"
 display_name = "Tape Deck & Cassette 01"
-price = 60
+price = 90
 category = "Amenities"
 description = "Plays the supplied cassette. Use the deck to play or stop."
 
@@ -178,7 +196,7 @@ description = "Plays the supplied cassette. Use the deck to play or stop."
 script = ExtResource("1")
 id = &"cassette_set"
 display_name = "Jazz & Synthwave Cassettes"
-price = 40
+price = 75
 category = "Amenities"
 required_equipment = &"tape_player"
 description = "Adds two tracks to the deck. Use the cassette case to change tracks."
@@ -187,7 +205,7 @@ description = "Adds two tracks to the deck. Use the cassette case to change trac
 script = ExtResource("1")
 id = &"coffee_maker"
 display_name = "Electric Coffee Maker"
-price = 110
+price = 240
 category = "Amenities"
 description = "Use at the counter for 30% faster walking for three minutes."
 
@@ -195,10 +213,10 @@ description = "Use at the counter for 30% faster walking for three minutes."
 script = ExtResource("1")
 id = &"desk_fan"
 display_name = "Desk Fan & Souvenirs"
-price = 35
+price = 65
 category = "Amenities"
-description = "Adds a working fan and souvenirs to the hangar desk."
+description = "Adds a toggleable working desk fan and souvenirs to the hangar counter."
 
 [resource]
 script = ExtResource("2")
-products = Array[ExtResource("1")]([SubResource("Product_0"), SubResource("Product_1"), SubResource("Product_2"), SubResource("Product_3"), SubResource("Product_4"), SubResource("Product_5"), SubResource("Product_conveyor"), SubResource("Product_6"), SubResource("Product_7"), SubResource("Product_8"), SubResource("Product_9"), SubResource("Product_10"), SubResource("Product_11"), SubResource("Product_12"), SubResource("Product_13"), SubResource("Product_14"), SubResource("Product_15"), SubResource("Product_16"), SubResource("Product_17"), SubResource("Product_18"), SubResource("Product_19"), SubResource("Product_20"), SubResource("Product_21")])
+products = Array[ExtResource("1")]([SubResource("Product_0"), SubResource("Product_1"), SubResource("Product_2"), SubResource("Product_3"), SubResource("Product_4"), SubResource("Product_conveyor"), SubResource("Product_5"), SubResource("Product_6"), SubResource("Product_7"), SubResource("Product_8"), SubResource("Product_9"), SubResource("Product_10"), SubResource("Product_11"), SubResource("Product_12"), SubResource("Product_13"), SubResource("Product_14"), SubResource("Product_15"), SubResource("Product_16"), SubResource("Product_17"), SubResource("Product_18"), SubResource("Product_19"), SubResource("Product_20"), SubResource("Product_21")])

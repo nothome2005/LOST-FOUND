@@ -29,12 +29,13 @@ _data = {
 [sub_resource type="BoxShape3D" id="BodyShape"]
 size = Vector3(0.24, 0.48, 0.24)
 
-[node name="DeskFan" type="StaticBody3D" unique_id=273496811]
+[node name="DeskFan" type="StaticBody3D" unique_id=273496811 groups=["door", "door_leaf"]]
 visible = false
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1")
 product_id = &"desk_fan"
+prompt_action = "E  ·  Toggle desk fan"
 loop_audio_when_installed = true
 
 [node name="Model" parent="." unique_id=1756790420 instance=ExtResource("2")]

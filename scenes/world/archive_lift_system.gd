@@ -25,7 +25,7 @@ signal cycle_completed
 ## Baggage archival / processing sound at bottom of shaft
 @export var archive_audio: AudioStreamPlayer3D
 ## Service credit for processed and verified luggage.
-@export_range(0, 100, 1, "suffix:CR") var processing_credit: int = 24
+@export_range(0, 100, 1, "suffix:CR") var processing_credit: int = 10
 
 # 3. @onready node references
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
@@ -35,6 +35,7 @@ signal cycle_completed
 @onready var entrance_barrier: AnimatableBody3D = get_node_or_null("%EntranceBarrier") as AnimatableBody3D
 @onready var _crane: Node3D = %CraneModel
 @onready var _receiver: ArchiveReceiver = %AutomaticReceiver
+@onready var _auto_cycle_timer: Timer = %AutoCycleTimer
 
 # 4. State variables
 var is_active: bool = false
@@ -119,12 +120,21 @@ func _archive_contents() -> void:
 		if is_instance_valid(item) and not to_archive.has(item):
 			to_archive.append(item)
 	
+	var leaked_contraband: int = 0
 	for body: Node3D in to_archive:
 		count += 1
 		if body is Suitcase:
 			var suitcase: Suitcase = body as Suitcase
-			if suitcase.is_empty_for_archive() or suitcase.is_cleared_by_scanner():
+			if suitcase.is_archivable_for_credit():
 				credited += 1
+			else:
+				for record: BaggageSlotRecord in suitcase.get_manifest().get_active_records():
+					if _economy.is_item_prohibited(record.item_id):
+						leaked_contraband += 1
+		elif body is FindItem:
+			var find_item: FindItem = body as FindItem
+			if _economy.is_item_prohibited(find_item.item_id):
+				leaked_contraband += 1
 		body.queue_free()
 	
 	_descending_luggage.clear()
@@ -134,6 +144,8 @@ func _archive_contents() -> void:
 	
 	luggage_archived.emit(count)
 	_economy.record_archived_luggage(credited, processing_credit)
+	if leaked_contraband > 0:
+		_economy.record_contraband_archived_penalty(leaked_contraband)
 
 
 ## Requests the receiver installation without interrupting an occupied manual lift.
@@ -162,6 +174,38 @@ func _refresh_receiver() -> void:
 		trigger_button.visible = not _receiver_requested
 		trigger_button.process_mode = Node.PROCESS_MODE_DISABLED if _receiver_requested else Node.PROCESS_MODE_INHERIT
 	_receiver.set_installed(_receiver_requested)
+
+
+## Scales automatic receiver throughput when High-Speed Conveyor Motor overdrive is active.
+func set_overdrive(enabled: bool) -> void:
+	if _receiver != null:
+		_receiver.set_overdrive(enabled)
+
+
+## Returns whether the manual cage can receive an express-delivered empty or cleared bag.
+func can_accept_manual_cage_delivery() -> bool:
+	return not _receiver_requested and not _receiver.visible and not is_active and not has_player_in_cage()
+
+
+## Places an archivable case into the manual lift cage and schedules a batched descent cycle.
+func receive_manual_cage_delivery(luggage: Suitcase) -> bool:
+	if not can_accept_manual_cage_delivery() or not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+		return false
+	if not luggage.is_archivable_for_credit():
+		return false
+	if luggage.opening != null:
+		luggage.opening.close_for_archive()
+	luggage.set_meta(&"archive_in_transit", true)
+	var drop_pos: Vector3 = global_position + Vector3(randf_range(-0.28, 0.28), 0.35, randf_range(-0.28, 0.28))
+	luggage.place(Transform3D(Basis.IDENTITY, drop_pos))
+	if _auto_cycle_timer != null:
+		_auto_cycle_timer.start()
+	return true
+
+
+func _on_auto_cycle_timeout() -> void:
+	if can_accept_manual_cage_delivery():
+		start_cycle()
 
 
 ## Returns whether the shaft receiver is currently ready to accept cases.

@@ -24,6 +24,8 @@ var workbench: StaticBody3D
 var _line_bag: Suitcase
 var _automatic_bag: Suitcase
 var _working: bool
+var _inline_enabled: bool = false
+var _overdrive: bool = false
 
 
 ## Exposes when the press and arm can take custody independently of the workbench.
@@ -31,9 +33,49 @@ func has_automatic_processing() -> bool:
 	return opener.installed and confiscator.installed
 
 
+## Scales inline press cycle time when High-Speed Conveyor Motor overdrive is active.
+func set_overdrive(enabled: bool) -> void:
+	_overdrive = enabled
+
+
+## Returns whether the manual workbench opener can currently be triggered on the docked case.
+func can_operate_manual_opener() -> bool:
+	if not opener.installed or _inline_enabled or not is_instance_valid(workbench) or is_instance_valid(_automatic_bag):
+		return false
+	var luggage: Suitcase = workbench.get("item") as Suitcase
+	return luggage != null and luggage.opening != null
+
+
+## Returns a dynamic status prompt for the manual workbench opener pedal/gantry.
+func get_manual_opener_prompt() -> String:
+	if not opener.installed or _inline_enabled:
+		return "Inline auto-workbench active"
+	if not is_instance_valid(workbench):
+		return "Workbench unavailable"
+	var luggage: Suitcase = workbench.get("item") as Suitcase
+	if luggage == null:
+		return "Place a closed case on the workbench"
+	if luggage.opening != null and luggage.opening.is_lid_open():
+		return "E  ·  Close Case (0.2s)"
+	var problem: String = automatic_opening_problem(luggage)
+	if not problem.is_empty():
+		return problem + " · Open manually"
+	return "E  ·  Pneumatic Open (0.3s)"
+
+
+## Triggers the manual workbench opener (called from pedal E or Space during inspection).
+func trigger_manual_opener() -> bool:
+	if not opener.installed or _inline_enabled:
+		return false
+	_run_opener(&"opener")
+	return true
+
+
 ## Mounts the purchased press above the active fixture.
 func set_inline_layout(enabled: bool) -> void:
+	_inline_enabled = enabled
 	opener.global_transform = _inline_mount.global_transform if enabled else _manual_opener_pose
+	PhysicsServer3D.body_set_state(opener.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, opener.global_transform)
 	var manual_model: Node3D = opener.get_node_or_null("%ManualModel") as Node3D
 	if manual_model == null:
 		manual_model = opener.get_node_or_null("Model") as Node3D
@@ -52,6 +94,7 @@ func set_inline_layout(enabled: bool) -> void:
 	if inline_col != null:
 		inline_col.disabled = not enabled
 	confiscator.global_transform = _auto_confiscator_mount.global_transform if enabled else _manual_confiscator_pose
+	PhysicsServer3D.body_set_state(confiscator.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, confiscator.global_transform)
 	if is_instance_valid(_auto_red_tube):
 		_auto_red_tube.visible = enabled
 		_auto_red_tube.collision_layer = 1 if enabled else 0
@@ -93,7 +136,13 @@ func accept_automatic(luggage: Suitcase) -> bool:
 
 func _open_automatically(luggage: Suitcase) -> void:
 	opener.run_cycle()
-	if not await luggage.opening.auto_open(opening_time, _economy.owns_equipment(&"laser_cutter")):
+	# Let the overhead press pistons visibly strike down before popping the lid open.
+	await get_tree().create_timer(0.11).timeout
+	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+		_automatic_bag = null
+		return
+	var cycle_duration: float = opening_time * (0.85 if _overdrive else 1.0)
+	if not await luggage.opening.auto_open(cycle_duration, _economy.owns_equipment(&"laser_cutter")):
 		_reject_automatic(luggage, "Opening cycle could not release the lock")
 
 
@@ -129,8 +178,8 @@ func _run_opener(_product_id: StringName = &"") -> void:
 			_economy.notification_posted.emit("BENCH OPENER", "Place a closed case on the workbench first.", false)
 		return
 	if luggage.opening.is_lid_open():
-		if _product_id != &"":
-			_economy.notification_posted.emit("BENCH OPENER", "Case lid is already open.", false)
+		opener.run_cycle()
+		await luggage.opening.auto_close(0.22)
 		return
 	var problem: String = automatic_opening_problem(luggage)
 	if not problem.is_empty():
@@ -185,6 +234,8 @@ func _on_work_timeout() -> void:
 			return
 		_line_bag = null
 		cleared.emit(luggage)
+	elif not luggage.is_empty_for_archive() and not luggage.is_cleared_by_arm():
+		luggage.mark_arm_cleared()
 
 
 func _get_dragged_find_item(player_node: Node) -> FindItem:
@@ -202,16 +253,32 @@ func _get_dragged_find_item(player_node: Node) -> FindItem:
 func _take_find(find: FindItem, bin: FindItem, compartment: BaggageCompartment, automatic: bool) -> void:
 	_working = true
 	var active_gripper: Marker3D = _auto_gripper if automatic else _gripper
+	var arm_anim: AnimationPlayer = confiscator.get_node_or_null("%MachineAnimation") as AnimationPlayer
+	var anim_speed: float = 0.72 if _overdrive else 0.62
+	if arm_anim != null:
+		arm_anim.speed_scale = anim_speed
+	confiscator.run_cycle()
+	# Phase 1: Wait for the mechanical arm to swing over the open suitcase before grabbing the item.
+	var reach_delay: float = 0.11 / anim_speed
+	await get_tree().create_timer(reach_delay).timeout
+	if not is_instance_valid(find) or find.is_queued_for_deletion():
+		_working = false
+		return
 	find.pick_up(active_gripper)
 	find.cancel_pickup_tween()
-	confiscator.run_cycle()
-	var transit: Tween = create_tween()
-	transit.tween_property(find, "global_position", active_gripper.global_position, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	var dock: Marker3D = workbench.get("bin_dock") as Marker3D
 	var red_tube: SortingTube = _auto_red_tube if automatic else (workbench.call("get_red_sorting_tube") as SortingTube if workbench.has_method("get_red_sorting_tube") else null)
 	var destination: Vector3 = red_tube.global_position if is_instance_valid(red_tube) else (dock.global_position if automatic else bin.global_position)
-	transit.tween_property(find, "global_position", destination + Vector3.UP * 0.26, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	# Phase 2: Lift out of the suitcase in sync with the claw clamping, then swing smoothly over the Red Tube.
+	var lift_duration: float = 0.10 / anim_speed
+	var swing_duration: float = 0.18 / anim_speed
+	var transit: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	transit.tween_property(find, "global_position", active_gripper.global_position, lift_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	transit.tween_property(find, "global_position", destination + Vector3.UP * 0.28, swing_duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	await transit.finished
+	if not is_instance_valid(find) or find.is_queued_for_deletion():
+		_working = false
+		return
 	if is_instance_valid(red_tube):
 		red_tube.suck_item(find)
 	elif is_instance_valid(bin) and (automatic or bin.get_parent() == dock):
@@ -220,4 +287,6 @@ func _take_find(find: FindItem, bin: FindItem, compartment: BaggageCompartment, 
 		compartment.put_item_inside(find)
 	else:
 		find.place(find.global_transform)
+	# Brief mechanical settle beat before releasing the cleared case to the return rollers.
+	await get_tree().create_timer(0.14).timeout
 	_working = false

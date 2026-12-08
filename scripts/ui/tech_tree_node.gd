@@ -73,7 +73,7 @@ func get_state_key() -> StringName:
 		return &"dismantled"
 	if _economy.owns_equipment(product_id):
 		return &"owned"
-	if _economy.get_missing_prerequisite(product_id) != null:
+	if not _economy.are_all_requirements_met(product_id):
 		return &"locked"
 	return &"ready"
 

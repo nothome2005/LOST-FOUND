@@ -46,14 +46,16 @@ signal tool_slot_pressed(tool_id: StringName)
 @onready var _achievement_toast: PanelContainer = get_node_or_null("%AchievementToast") as PanelContainer
 @onready var _achievement_toast_title: Label = get_node_or_null("%AchievementToastTitle") as Label
 @onready var _achievement_toast_desc: Label = get_node_or_null("%AchievementToastDesc") as Label
+@onready var _speech_panel: PanelContainer = get_node_or_null("%SpeechPanel") as PanelContainer
+@onready var _speech_label: Label = get_node_or_null("%SpeechLabel") as Label
 @onready var tech_tree_overlay: TechTreeOverlay = get_node_or_null("%TechTreeOverlay") as TechTreeOverlay
 
 var _toast_tween: Tween
+var _speech_tween: Tween
 var _achievement_tween: Tween
 var _achievement_queue: Array[Dictionary] = []
 var _achievement_showing: bool = false
 var _badge_pulse_tween: Tween
-var _terminal_open: bool = false
 var _tech_tree_open: bool = false
 var _equipped_tool: StringName = &""
 var _uv_active: bool = false
@@ -140,6 +142,28 @@ func _show_toast(message: String, pause_safe: bool) -> void:
 	_toast_tween.tween_interval(2.5)
 	_toast_tween.tween_property(hud_toast_label, "modulate:a", 0.0, 0.5)
 	_toast_tween.tween_callback(func() -> void: hud_toast_label.visible = false)
+
+
+## Displays a spoken character line near the bottom center of the HUD.
+func show_speech(line: String) -> void:
+	if _speech_panel == null or _speech_label == null:
+		return
+	_speech_label.text = "\"%s\"" % line
+	_speech_panel.visible = true
+	_speech_panel.reset_size()
+	_speech_panel.pivot_offset = _speech_panel.size * 0.5
+	_speech_panel.modulate.a = 0.0
+	_speech_panel.scale = Vector2(0.94, 0.94)
+	if _speech_tween != null and _speech_tween.is_valid():
+		_speech_tween.kill()
+	_speech_tween = create_tween()
+	_speech_tween.set_parallel(true)
+	_speech_tween.tween_property(_speech_panel, "modulate:a", 1.0, 0.16)
+	_speech_tween.tween_property(_speech_panel, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_speech_tween.set_parallel(false)
+	_speech_tween.tween_interval(2.6)
+	_speech_tween.tween_property(_speech_panel, "modulate:a", 0.0, 0.35)
+	_speech_tween.tween_callback(func() -> void: _speech_panel.visible = false)
 
 
 func _on_achievement_unlocked(achievement_id: StringName, title: String) -> void:
@@ -251,14 +275,8 @@ func _process(_delta: float) -> void:
 			point.x = clampf(point.x, 12.0, view.x - size.x - 12.0)
 			point.y = clampf(point.y, 12.0, view.y - size.y - 12.0)
 			focus_tag.position = point
-	focus_tag.visible = tagged and not _terminal_open and not _tech_tree_open
-	context_panel.visible = _context_active and not tagged and not _terminal_open and not _tech_tree_open
-
-
-## Hides the walking HUD and reticle while the player operates the terminal PC.
-func set_terminal_open(active: bool) -> void:
-	_terminal_open = active
-	_sync_hud_visibility()
+	focus_tag.visible = tagged and not _tech_tree_open
+	context_panel.visible = _context_active and not tagged and not _tech_tree_open
 
 
 ## Handles Tab shortcut for toggling the paper dossier tech tree.
@@ -266,7 +284,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if tech_tree_overlay == null:
 		return
 	if event.is_action_pressed(&"toggle_tech_tree"):
-		if get_tree().paused or _terminal_open:
+		if get_tree().paused:
 			return
 		var skill_check: Node = get_tree().get_first_node_in_group(&"lockpick_skill_check")
 		if skill_check != null and bool(skill_check.call(&"is_active")):
@@ -315,12 +333,12 @@ func _on_tech_tree_closed() -> void:
 	get_tree().call_group(&"player", &"set_terminal_open", false)
 	var player_node: Node = get_tree().get_first_node_in_group(&"player")
 	var inspecting: bool = player_node != null and bool(player_node.call(&"is_inspecting"))
-	if not get_tree().paused and not _terminal_open and not inspecting:
+	if not get_tree().paused and not inspecting:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _sync_hud_visibility() -> void:
-	var overlay_active: bool = _terminal_open or _tech_tree_open
+	var overlay_active: bool = _tech_tree_open
 	if _hud_layout != null:
 		_hud_layout.visible = not overlay_active
 	if _crosshair_center != null:
@@ -332,6 +350,8 @@ func _sync_hud_visibility() -> void:
 	if overlay_active:
 		focus_tag.visible = false
 		context_panel.visible = false
+		if _speech_panel != null:
+			_speech_panel.visible = false
 
 
 func _refresh_tech_tree_badge() -> void:
@@ -487,7 +507,7 @@ func _refresh_tool_hotbar() -> void:
 	if _tool_hotbar == null or _tool_slots == null:
 		return
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
-	_tool_hotbar.visible = not _terminal_open and not _tech_tree_open
+	_tool_hotbar.visible = not _tech_tree_open
 	_tool_hotbar.modulate.a = 0.48 if _carrying_item else 1.0
 	for child: Node in _tool_slots.get_children():
 		var btn: Button = child as Button

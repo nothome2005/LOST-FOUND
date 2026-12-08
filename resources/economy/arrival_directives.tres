@@ -9,53 +9,52 @@ script = ExtResource("3")
 item_id = &"travel_camera"
 display_name = "Travel Camera"
 target_count = 2
-reward_per_unit = 65
 
 [sub_resource type="Resource" id="Directive0"]
 script = ExtResource("2")
 subject = "Notice: Unlogged Cameras"
 memo_text = "Check incoming cabin baggage for unlogged photographic equipment. Log each camera in the secured intake."
 entries = Array[ExtResource("3")]([SubResource("Entry00")])
-completion_bonus = 90
+completion_bonus = 95
 
 [sub_resource type="Resource" id="Entry10"]
 script = ExtResource("3")
 item_id = &"alarm_clock"
 display_name = "Alarm Clock"
-reward_per_unit = 55
+reward_per_unit = 40
 
 [sub_resource type="Resource" id="Entry11"]
 script = ExtResource("3")
 item_id = &"headphones"
 display_name = "Headphones"
-reward_per_unit = 70
+reward_per_unit = 55
 
 [sub_resource type="Resource" id="Directive1"]
 script = ExtResource("2")
 subject = "Notice: Unlisted Electrical Devices"
 memo_text = "Quarantine portable electrical equipment flagged by receiving. Return the devices to the secured intake."
 entries = Array[ExtResource("3")]([SubResource("Entry10"), SubResource("Entry11")])
-completion_bonus = 90
+completion_bonus = 100
 
 [sub_resource type="Resource" id="Entry20"]
 script = ExtResource("3")
 item_id = &"toiletry_pouch"
 display_name = "Toiletry Pouch"
-reward_per_unit = 55
+reward_per_unit = 40
 
 [sub_resource type="Resource" id="Entry21"]
 script = ExtResource("3")
 item_id = &"water_bottle"
 display_name = "Water Bottle"
 target_count = 2
-reward_per_unit = 45
+reward_per_unit = 35
 
 [sub_resource type="Resource" id="Directive2"]
 script = ExtResource("2")
 subject = "Notice: Unlisted Containers"
 memo_text = "Examine personal-effects cases and log the listed containers in the secured intake."
 entries = Array[ExtResource("3")]([SubResource("Entry20"), SubResource("Entry21")])
-completion_bonus = 90
+completion_bonus = 105
 
 [resource]
 script = ExtResource("1")

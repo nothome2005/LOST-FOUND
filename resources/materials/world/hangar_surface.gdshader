@@ -19,15 +19,33 @@ uniform float triplanar_sharpness : hint_range(1.0, 12.0) = 6.0;
 // Moving parts (the door leaf) must keep their texture locked to the mesh.
 uniform bool object_space = false;
 
+group_uniforms Stylization;
+uniform vec4 macro_warm_tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform vec4 macro_cool_tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float macro_color_mix : hint_range(0.0, 1.0) = 0.0;
+uniform float base_grime_strength : hint_range(0.0, 1.0) = 0.0;
+uniform float base_grime_height : hint_range(0.05, 2.5) = 0.55;
+uniform vec4 base_grime_color : source_color = vec4(0.18, 0.16, 0.14, 1.0);
+uniform float upper_shade_strength : hint_range(0.0, 1.0) = 0.0;
+uniform float upper_shade_start : hint_range(1.5, 5.0) = 3.2;
+uniform float upper_shade_end : hint_range(2.0, 6.0) = 4.6;
+uniform vec4 upper_shade_color : source_color = vec4(0.32, 0.28, 0.24, 1.0);
+uniform vec4 cavity_tint : source_color = vec4(0.22, 0.25, 0.30, 1.0);
+uniform float cavity_tint_strength : hint_range(0.0, 1.0) = 0.0;
+group_uniforms;
+
 varying vec3 surface_position;
 varying vec3 surface_normal;
+varying float world_height;
 
 void vertex() {
+	vec3 world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_height = world_pos.y;
 	if (object_space) {
 		surface_position = VERTEX;
 		surface_normal = NORMAL;
 	} else {
-		surface_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		surface_position = world_pos;
 		surface_normal = MODEL_NORMAL_MATRIX * NORMAL;
 	}
 }
@@ -93,7 +111,28 @@ void fragment() {
 	vec3 albedo = triplanar_sample(albedo_texture, surface_position, ddx_pos, ddy_pos, facing, weights, tile_scale).rgb;
 	vec4 orm = triplanar_sample(orm_texture, surface_position, ddx_pos, ddy_pos, facing, weights, tile_scale);
 
-	ALBEDO = albedo * tint.rgb * mix(1.0 - macro_strength, 1.0 + macro_strength, macro);
+	vec3 macro_tint = mix(vec3(1.0), mix(macro_cool_tint.rgb, macro_warm_tint.rgb, macro), macro_color_mix);
+	vec3 base_color = albedo * tint.rgb * macro_tint * mix(1.0 - macro_strength, 1.0 + macro_strength, macro);
+
+	if (cavity_tint_strength > 0.0) {
+		float cavity = clamp((1.0 - orm.r) * cavity_tint_strength, 0.0, 1.0);
+		base_color = mix(base_color, base_color * cavity_tint.rgb, cavity);
+	}
+
+	float vertical_surface = 1.0 - abs(pn.y);
+	if (base_grime_strength > 0.0) {
+		float grime_band = 1.0 - smoothstep(0.0, base_grime_height, max(world_height, 0.0));
+		float grime_mask = grime_band * grime_band * vertical_surface * base_grime_strength * mix(0.65, 1.25, 1.0 - macro);
+		base_color = mix(base_color, base_grime_color.rgb, clamp(grime_mask, 0.0, 0.78));
+	}
+
+	if (upper_shade_strength > 0.0) {
+		float upper_band = smoothstep(upper_shade_start, upper_shade_end, world_height);
+		float upper_mask = upper_band * vertical_surface * upper_shade_strength;
+		base_color = mix(base_color, base_color * upper_shade_color.rgb, clamp(upper_mask, 0.0, 0.65));
+	}
+
+	ALBEDO = base_color;
 	ROUGHNESS = clamp(orm.g * roughness_scale + (macro - 0.5) * macro_roughness * 2.0, 0.02, 1.0);
 	METALLIC = clamp(orm.b * metallic_scale, 0.0, 1.0);
 	AO = mix(1.0, orm.r, ao_strength);

@@ -27,23 +27,32 @@ signal source_bag_collected(bag: RigidBody3D)
 @onready var _turtle_pickup: Marker3D = %TurtlePickup
 @onready var _arrival_timer: Timer = %ShipmentTimer
 @onready var _turtle_drop: Marker3D = %TurtleDrop
+@onready var _turtle_conveyor_drop: Marker3D = %TurtleConveyorDrop
 @onready var _bench_transfer: Marker3D = %BenchTransfer
 @onready var _review_queue: ManualReviewQueue = %ManualReviewQueue
 @onready var _chute: AutomationStation = %Chute
 
 var _archive: ArchiveLiftSystem
+var _intake_tray: IntakeTray
 var _turtle_collecting_aircraft: bool
 var _aircraft_unloaded: bool
 var _routing_to_bench: bool
 var _dispatched_source: BaggageBase
 var _unreachable_until: Dictionary = {}
 var _turtle_drop_index: int = 0
+var _fast_motor_active: bool = false
 
 
 func _ready() -> void:
 	_bench.workbench = get_tree().get_first_node_in_group(&"workbench") as StaticBody3D
 	_review_queue.workbench = _bench.workbench
 	_archive = get_tree().get_first_node_in_group(&"archive_lift") as ArchiveLiftSystem
+	_intake_tray = get_tree().get_first_node_in_group(&"intake_tray") as IntakeTray
+	if is_instance_valid(_intake_tray):
+		if not _intake_tray.batch_archive_requested.is_connected(_on_tray_batch_archive_requested):
+			_intake_tray.batch_archive_requested.connect(_on_tray_batch_archive_requested)
+		if not _intake_tray.workbench_send_requested.is_connected(_on_tray_workbench_send_requested):
+			_intake_tray.workbench_send_requested.connect(_on_tray_workbench_send_requested)
 	_economy.equipment_purchased.connect(_on_equipment_purchased)
 	_economy.equipment_availability_changed.connect(_refresh_equipment)
 	_refresh_equipment()
@@ -58,11 +67,16 @@ func _refresh_equipment() -> void:
 	_line.set_installed(has_conveyor)
 	var has_scanner: bool = has_conveyor and _economy.is_equipment_active(&"scanner")
 	var has_flipper: bool = has_scanner and _economy.is_equipment_active(&"flipper")
+	_fast_motor_active = has_conveyor and _economy.is_equipment_active(&"fast_motor")
 	var show_intake_tray: bool = has_conveyor and not has_flipper
-	var intake_tray: StaticBody3D = get_tree().get_first_node_in_group(&"intake_tray") as StaticBody3D
-	if is_instance_valid(intake_tray):
-		intake_tray.visible = show_intake_tray
-		intake_tray.collision_layer = 1 if show_intake_tray else 0
+	if not is_instance_valid(_intake_tray):
+		_intake_tray = get_tree().get_first_node_in_group(&"intake_tray") as IntakeTray
+	if is_instance_valid(_intake_tray):
+		var was_visible: bool = _intake_tray.visible
+		_intake_tray.visible = show_intake_tray
+		_intake_tray.collision_layer = 1 if show_intake_tray else 0
+		if was_visible and not show_intake_tray and has_flipper:
+			_drain_intake_tray_on_flipper_install.call_deferred()
 	var has_carrier: bool = _economy.is_equipment_active(&"turtle")
 	_turtle.set_installed(has_carrier)
 	_charge_dock.visible = has_carrier
@@ -73,7 +87,8 @@ func _refresh_equipment() -> void:
 		_red.visible = false
 	var inline: bool = has_flipper and _economy.is_equipment_active(&"opener") and _economy.is_equipment_active(&"confiscator")
 	_bench.set_inline_layout(inline)
-	_review_queue.visible = has_flipper or _review_queue.pending_count() > 0
+	_bench.set_overdrive(_fast_motor_active)
+	_review_queue.visible = has_scanner or has_flipper or _review_queue.pending_count() > 0
 	_review_queue.collision_layer = 1 if _review_queue.visible else 0
 	var has_chute: bool = _economy.is_equipment_active(&"chute")
 	var press_bridge: Node3D = _chute.get_node_or_null("%PressBridge") as Node3D
@@ -81,10 +96,22 @@ func _refresh_equipment() -> void:
 		press_bridge.visible = false
 	if is_instance_valid(_archive):
 		_archive.set_automatic_intake(has_flipper or has_chute, has_flipper, inline, has_chute)
+		_archive.set_overdrive(_fast_motor_active)
 	if has_vacuum and not is_equal_approx(_arrival_timer.wait_time, powered_shipment_interval):
 		_arrival_timer.wait_time = powered_shipment_interval
 		if not _arrival_timer.is_stopped():
 			_arrival_timer.start()
+
+
+func _drain_intake_tray_on_flipper_install() -> void:
+	if not is_instance_valid(_intake_tray):
+		return
+	for bag: Suitcase in _intake_tray.drain_all():
+		if not is_instance_valid(bag) or bag.is_queued_for_deletion():
+			continue
+		if bag.is_archivable_for_credit() and _archive_cleared(bag, ArchiveReceiver.IntakeBranch.MAIN):
+			continue
+		_review_queue.enqueue(bag)
 
 
 ## Enables background operation once the feeder, diverter, press and arm are running.
@@ -104,10 +131,18 @@ func _on_dispatch_timeout() -> void:
 	_keep_door_open_for_turtle()
 	if _vacuum.installed:
 		_feed_vacuum()
-		if _aircraft_unloaded and aircraft != null:
-			_vacuum.pull_from(aircraft, _economy.is_equipment_active(&"fast_motor"))
+		if _aircraft_unloaded and aircraft != null and _has_downstream_buffer_space():
+			_vacuum.pull_from(aircraft, _fast_motor_active)
 	if _economy.is_equipment_active(&"turtle") and _turtle.can_accept_dispatch():
 		_dispatch_turtle()
+
+
+func _has_downstream_buffer_space() -> bool:
+	if _flipper.installed:
+		return true
+	if _line.has_capacity_for_feed():
+		return true
+	return is_instance_valid(_intake_tray) and _intake_tray.visible and _intake_tray.can_accept_stack()
 
 
 func _keep_door_open_for_turtle() -> void:
@@ -133,7 +168,11 @@ func _feed_vacuum() -> void:
 
 
 func _dispatch_turtle() -> void:
-	if _count_drop_pile_bags() >= max_drop_pile_bags:
+	if _line.installed:
+		if not _has_downstream_buffer_space():
+			_return_turtle_to_dock()
+			return
+	elif _count_drop_pile_bags() >= max_drop_pile_bags:
 		_return_turtle_to_dock()
 		return
 	var source: BaggageBase = _nearest_bag(original_pile, _turtle.global_position, INF, true)
@@ -207,13 +246,13 @@ func _is_bag_collectible(bag: BaggageBase, now_s: float, check_reachable: bool) 
 		return false
 	if bag is Suitcase:
 		var suitcase: Suitcase = bag as Suitcase
-		if suitcase.is_empty_for_archive() or suitcase.has_meta(&"scanner_cleared"):
+		if suitcase.is_archivable_for_credit():
 			return false
 		if suitcase.contents_data != null and suitcase.contents_data.is_generated and not suitcase.contents_data.awaiting_first_open:
 			return false
 	if is_instance_valid(_archive) and _archive.luggage_detector != null and _archive.luggage_detector.overlaps_body(bag):
 		return false
-	if is_instance_valid(_turtle_drop) and bag.global_position.distance_squared_to(_turtle_drop.global_position) < 4.0:
+	if not _line.installed and is_instance_valid(_turtle_drop) and bag.global_position.distance_squared_to(_turtle_drop.global_position) < 4.0:
 		return false
 	if float(_unreachable_until.get(bag.get_instance_id(), 0.0)) > now_s:
 		return false
@@ -241,7 +280,7 @@ func _on_turtle_route_failed() -> void:
 
 
 func _on_turtle_load() -> void:
-	var remaining_slots: int = maxi(0, max_drop_pile_bags - _count_drop_pile_bags())
+	var remaining_slots: int = _turtle.capacity() if _line.installed else maxi(0, max_drop_pile_bags - _count_drop_pile_bags())
 	for index: int in range(mini(_turtle.capacity(), remaining_slots)):
 		var bag: BaggageBase = aircraft.nearest_cargo() if _turtle_collecting_aircraft else _nearest_bag(original_pile, _turtle.global_position, 2.5)
 		if bag == null:
@@ -251,7 +290,7 @@ func _on_turtle_load() -> void:
 			bag.begin_automatic_transfer(self)
 		var live: Suitcase = _manifest(bag)
 		if live != null:
-			_turtle.load_bag(live)
+			_turtle.load_bag(live, float(index) * 0.11)
 	if _turtle.cargo.is_empty():
 		if not _turtle_collecting_aircraft:
 			_mark_bag_unreachable(_dispatched_source)
@@ -259,13 +298,18 @@ func _on_turtle_load() -> void:
 		_turtle.finish_unload()
 	else:
 		_dispatched_source = null
-		_turtle.deliver(_turtle_drop.global_position)
+		var drop_target: Vector3 = _turtle_conveyor_drop.global_position if (_line.installed and is_instance_valid(_turtle_conveyor_drop)) else _turtle_drop.global_position
+		_turtle.deliver(drop_target)
 
 
 func _on_turtle_unload() -> void:
 	var top: BaggageBase = _turtle.top_bag()
 	if top == null:
 		_turtle.finish_unload()
+		return
+	if _line.installed:
+		if _line.place_item(top):
+			_turtle.finish_unload()
 		return
 	var pile_slot: int = _turtle_drop_index % 4
 	var col: int = pile_slot % 2
@@ -275,6 +319,8 @@ func _on_turtle_unload() -> void:
 	var drop_pose: Transform3D = _turtle_drop.global_transform
 	drop_pose.origin += Vector3((float(col) - 0.5) * 0.72, 0.04 + float(tier) * 0.36, (float(row) - 0.5) * 0.72)
 	top.place(drop_pose)
+	if is_instance_valid(original_pile) and top.get_parent() != original_pile:
+		top.reparent(original_pile, true)
 	top.remove_meta(&"automation_handled")
 	_turtle.finish_unload()
 
@@ -317,6 +363,17 @@ func _route_exit() -> void:
 		return
 	var manual_review: bool = luggage.requires_manual_review()
 	var security_hit: bool = _has_security_hit(luggage)
+	# Express auto-archive for already emptied or arm-cleared cases on ANY conveyor tier.
+	if luggage.is_empty_for_archive() or luggage.is_cleared_by_arm():
+		if is_instance_valid(_archive) and _archive.is_automatic_intake_ready():
+			if _archive_cleared(luggage, ArchiveReceiver.IntakeBranch.MAIN):
+				_line.release()
+			return
+		if is_instance_valid(_archive) and _archive.can_accept_manual_cage_delivery():
+			if _archive.receive_manual_cage_delivery(luggage):
+				_line.release()
+			return
+		return
 	if _flipper.installed and not manual_review and not security_hit:
 		if _archive_cleared(luggage, ArchiveReceiver.IntakeBranch.MAIN):
 			_line.release()
@@ -328,25 +385,28 @@ func _route_exit() -> void:
 		elif _bench.can_accept_automatic():
 			_push_to_bench(luggage, false, true)
 		return
-	if manual_review:
+	if manual_review and (_scanner.installed or _flipper.installed):
 		_review(luggage, "Protected shipment on the sorting line")
 	if _flipper.installed:
 		_slide_to_review(luggage, "Protected shipment" if manual_review else "Flagged for workbench inspection")
-	elif _scanner.installed and not manual_review and not security_hit:
-		if _line.unload_manually():
-			luggage.set_meta(&"automation_handled", true)
-	elif not manual_review and _line.unload_manually():
-		luggage.set_meta(&"automation_handled", true)
+	elif _scanner.installed:
+		if not manual_review and not security_hit:
+			if _line.unload_manually():
+				luggage.set_meta(&"automation_handled", true)
+		else:
+			_slide_to_review(luggage, "Protected shipment" if manual_review else "Flagged by Analyzer for workbench inspection")
 	elif _line.unload_manually():
 		luggage.set_meta(&"automation_handled", true)
 
 
 func _slide_to_review(luggage: Suitcase, reason: String) -> void:
 	_routing_to_bench = true
-	_flipper.run_cycle()
+	if _flipper.installed:
+		_flipper.run_cycle()
 	var slide: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	var target_pos: Vector3 = _review_queue.get_slot_position()
-	slide.tween_property(luggage, "global_position", target_pos, 0.24).set_delay(0.05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var duration: float = 0.16 if _fast_motor_active else 0.24
+	slide.tween_property(luggage, "global_position", target_pos, duration).set_delay(0.04).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await slide.finished
 	if is_instance_valid(luggage) and not luggage.is_queued_for_deletion():
 		if _queue_for_review(luggage, reason):
@@ -360,7 +420,8 @@ func _push_to_bench(luggage: Suitcase, manual_review: bool, automatic: bool = fa
 	_flipper.run_cycle()
 	var push: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	var target_pos: Vector3 = _bench.get_transfer_target(automatic) if _bench.has_method(&"get_transfer_target") else _bench_transfer.global_position
-	push.tween_property(luggage, "global_position", target_pos, 0.30).set_delay(0.05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var duration: float = 0.20 if _fast_motor_active else 0.30
+	push.tween_property(luggage, "global_position", target_pos, duration).set_delay(0.04).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await push.finished
 	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
 		_routing_to_bench = false
@@ -372,6 +433,74 @@ func _push_to_bench(luggage: Suitcase, manual_review: bool, automatic: bool = fa
 	else:
 		luggage.global_transform = belt_pose
 	_routing_to_bench = false
+
+
+## Returns whether the empty workbench can summon a staged or flagged case from the sorting line.
+func has_workbench_summon_bag() -> bool:
+	if _review_queue.pending_count() > 0:
+		return true
+	return is_instance_valid(_intake_tray) and _intake_tray.visible and _intake_tray.count_unscanned() > 0
+
+
+## Describes the remote summon action shown on an empty workbench.
+func get_workbench_summon_prompt() -> String:
+	var flagged: int = _review_queue.pending_count()
+	if flagged > 0:
+		return "E  ·  Summon flagged case (%d waiting)" % flagged
+	var staged: int = _intake_tray.count_unscanned() if is_instance_valid(_intake_tray) else 0
+	return "E  ·  Summon next bag from Conveyor (%d staged)" % staged
+
+
+## Summons the highest-priority staged case (flagged review first, then unscanned tray) to the workbench.
+func summon_next_bag_to_workbench() -> bool:
+	if not is_instance_valid(_bench.workbench) or is_instance_valid(_bench.workbench.get("item")):
+		return false
+	if _review_queue.pending_count() > 0:
+		_review_queue.toggle_door()
+		return is_instance_valid(_bench.workbench.get("item"))
+	if is_instance_valid(_intake_tray) and _intake_tray.visible:
+		var next_bag: Suitcase = _intake_tray.pop_next_unscanned()
+		if next_bag != null:
+			if _bench.workbench.call("place_item", next_bag):
+				return true
+			_intake_tray.return_bag(next_bag)
+	return false
+
+
+func _on_tray_batch_archive_requested() -> void:
+	if not is_instance_valid(_intake_tray) or not is_instance_valid(_archive):
+		return
+	var cleared_bags: Array[Suitcase] = _intake_tray.pop_all_archivable()
+	if cleared_bags.is_empty():
+		return
+	var sent: int = 0
+	var returned: int = 0
+	for bag: Suitcase in cleared_bags:
+		var delivered: bool = false
+		if _archive.is_automatic_intake_ready():
+			delivered = _archive_cleared(bag, ArchiveReceiver.IntakeBranch.MAIN)
+		elif _archive.can_accept_manual_cage_delivery():
+			delivered = _archive.receive_manual_cage_delivery(bag)
+		if delivered:
+			sent += 1
+		else:
+			_intake_tray.return_bag(bag)
+			returned += 1
+	if sent > 0:
+		_economy.notification_posted.emit("BATCH ARCHIVE", "Sent %d cleared case(s) to the Archive Lift." % sent, true)
+	elif returned > 0:
+		_economy.notification_posted.emit("ARCHIVE LIFT BUSY", "Wait for the lift cage to return before batch-archiving.", false)
+
+
+func _on_tray_workbench_send_requested() -> void:
+	if not is_instance_valid(_intake_tray) or not is_instance_valid(_bench.workbench):
+		return
+	if is_instance_valid(_bench.workbench.get("item")):
+		_economy.notification_posted.emit("WORKBENCH OCCUPIED", "Clear the workbench first or pick up a bag directly.", false)
+		return
+	var next_bag: Suitcase = _intake_tray.pop_next_unscanned()
+	if next_bag != null and not _bench.workbench.call("place_item", next_bag):
+		_intake_tray.return_bag(next_bag)
 
 
 func _has_security_hit(luggage: Suitcase) -> bool:
@@ -402,7 +531,8 @@ func _review(luggage: Suitcase, reason: String) -> void:
 func _queue_for_review(luggage: Suitcase, reason: String) -> bool:
 	if not _review_queue.enqueue(luggage):
 		return false
-	_flipper.run_cycle()
+	if _flipper.installed:
+		_flipper.run_cycle()
 	_alarm.pitch_scale = randf_range(0.9, 1.1)
 	_alarm.play()
 	_economy.notification_posted.emit("MANUAL REVIEW", reason + " · Case held at the review desk.", false)

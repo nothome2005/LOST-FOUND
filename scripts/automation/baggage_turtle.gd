@@ -9,9 +9,9 @@ signal route_failed()
 enum State { IDLE, GO_TO_PILE, LOAD_BAGS, GO_TO_DROP, UNLOAD, GO_TO_DOCK }
 
 @export var load_spacing: float = 0.34
-@export var base_speed: float = 1.1
-@export var speed_tier_two: float = 1.8
-@export var speed_tier_three: float = 2.6
+@export var base_speed: float = 1.6
+@export var speed_tier_two: float = 2.6
+@export var speed_tier_three: float = 4.0
 
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var _agent: NavigationAgent3D = %NavigationAgent
@@ -26,6 +26,7 @@ var cargo: Array[BaggageBase] = []
 var _stack_tweens: Dictionary = {}
 var _dock_yaw: float = 0.0
 var _stall_timer: float = 0.0
+var _load_wait_timer: float = 0.0
 var _last_position: Vector3 = Vector3.ZERO
 var _repather_tried: bool = false
 
@@ -94,19 +95,89 @@ func capacity() -> int:
 	return 2 if _economy.owns_equipment(&"turtle_capacity_2") else 1
 
 
-## Moves a bag onto the next tier of the shell.
-func load_bag(bag: BaggageBase) -> bool:
+## Moves a bag onto the next tier of the shell with a playful parabolic arc.
+func load_bag(bag: BaggageBase, delay: float = 0.0) -> bool:
 	_prune_cargo()
 	if cargo.size() >= capacity() or not is_instance_valid(bag):
 		return false
 	_kill_stack_tween(bag)
+	var stack_y: float = _compute_next_stack_y(bag)
 	bag.begin_automatic_transfer(_cargo)
-	_scoop_animation.play(&"Load")
+	var start_pos: Vector3 = bag.position
+	var start_rot: Vector3 = bag.rotation
+	var target_pos: Vector3 = Vector3(randf_range(-0.02, 0.02), stack_y, randf_range(-0.02, 0.02))
+	var target_rot: Vector3 = Vector3(0.0, randf_range(-0.09, 0.09), 0.0)
+	var horiz_dist: float = Vector2(start_pos.x - target_pos.x, start_pos.z - target_pos.z).length()
+	var arc_height: float = clampf(0.45 + horiz_dist * 0.28, 0.55, 1.45)
+	var flight_duration: float = clampf(0.38 + horiz_dist * 0.06, 0.40, 0.58)
+	var flip_dir: float = -1.0 if randi() % 2 == 0 else 1.0
+	var flip_x: bool = randi() % 2 == 0
 	var stacking: Tween = create_tween()
-	stacking.tween_property(bag, "transform", Transform3D(Basis.IDENTITY, Vector3.UP * cargo.size() * load_spacing), 0.30).set_trans(Tween.TRANS_SINE)
+	if delay > 0.0:
+		stacking.tween_interval(delay)
+	stacking.tween_callback(func() -> void:
+		if is_instance_valid(_scoop_animation):
+			_scoop_animation.play(&"Load")
+	)
+	stacking.tween_method(
+		func(t: float) -> void:
+			if not is_instance_valid(bag):
+				return
+			var pos: Vector3 = start_pos.lerp(target_pos, t)
+			pos.y += sin(t * PI) * arc_height
+			bag.position = pos
+			var spin_t: float = clampf(t / 0.88, 0.0, 1.0)
+			var spin_angle: float = spin_t * TAU * flip_dir
+			var wobble: float = sin(t * PI * 3.0) * 0.14 * (1.0 - t)
+			var rot: Vector3 = Vector3(
+				lerpf(start_rot.x, target_rot.x, spin_t),
+				lerpf(start_rot.y, target_rot.y, spin_t),
+				lerpf(start_rot.z, target_rot.z, spin_t)
+			)
+			if flip_x:
+				rot.x += spin_angle
+				rot.z += wobble
+			else:
+				rot.z += spin_angle
+				rot.x += wobble
+			bag.rotation = rot
+			if t < 0.88:
+				var stretch: float = sin((t / 0.88) * PI) * 0.08
+				bag.scale = Vector3(1.0 - stretch * 0.5, 1.0 + stretch, 1.0 - stretch * 0.5)
+			else:
+				var squash_t: float = (t - 0.88) / 0.12
+				bag.scale = Vector3.ONE.lerp(Vector3(1.10, 0.84, 1.10), squash_t),
+		0.0,
+		1.0,
+		flight_duration
+	)
+	stacking.tween_property(bag, "scale", Vector3.ONE, 0.16).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	_stack_tweens[bag.get_instance_id()] = stacking
+	_load_wait_timer = maxf(_load_wait_timer, delay + flight_duration * 0.85)
 	cargo.append(bag)
 	return true
+
+
+func _compute_next_stack_y(bag: BaggageBase) -> float:
+	var current_top: float = 0.0
+	for existing: BaggageBase in cargo:
+		var eb: Vector2 = _get_bag_vertical_bounds(existing)
+		current_top += maxf(0.08, eb.y - eb.x - 0.006)
+	var bounds: Vector2 = _get_bag_vertical_bounds(bag)
+	return current_top - bounds.x
+
+
+func _get_bag_vertical_bounds(bag: BaggageBase) -> Vector2:
+	var col: CollisionShape3D = bag.collision
+	if col == null:
+		col = bag.get_node_or_null("%CollisionShape3D") as CollisionShape3D
+	if col == null:
+		col = bag.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if col != null and col.shape is BoxShape3D:
+		var box: BoxShape3D = col.shape as BoxShape3D
+		var half_h: float = box.size.y * 0.5
+		return Vector2(col.position.y - half_h, col.position.y + half_h)
+	return Vector2(0.0, load_spacing)
 
 
 ## Returns the topmost valid case without shifting the rest of the stack.
@@ -133,6 +204,8 @@ func _kill_stack_tween(bag: BaggageBase) -> void:
 		if tween != null and tween.is_running():
 			tween.kill()
 		_stack_tweens.erase(id)
+	if is_instance_valid(bag):
+		bag.scale = Vector3.ONE
 
 
 func _prune_cargo() -> void:
@@ -154,6 +227,12 @@ func _go_to(target: Vector3, next_state: State) -> void:
 
 func _physics_process(delta: float) -> void:
 	if state != State.GO_TO_PILE and state != State.GO_TO_DROP and state != State.GO_TO_DOCK:
+		return
+	if _load_wait_timer > 0.0:
+		_load_wait_timer = maxf(0.0, _load_wait_timer - delta)
+		_track_animation.pause()
+		_motor_audio.stop()
+		velocity = Vector3.ZERO
 		return
 	var waypoint: Vector3 = _agent.get_next_path_position()
 	if _agent.is_navigation_finished():

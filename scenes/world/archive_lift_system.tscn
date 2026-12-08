@@ -316,4 +316,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_entrance_barrier")
 disabled = true
 
+[node name="AutoCycleTimer" type="Timer" parent="." unique_id=423686597]
+unique_name_in_owner = true
+wait_time = 0.65
+one_shot = true
+
 [connection signal="case_stored" from="AutomaticReceiver" to="." method="_on_case_stored"]
+[connection signal="timeout" from="AutoCycleTimer" to="." method="_on_auto_cycle_timeout"]

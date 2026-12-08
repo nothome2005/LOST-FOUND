@@ -6,11 +6,9 @@ extends Node3D
 
 const ContrabandEntry = preload("res://scripts/resources/contraband_entry.gd")
 const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd")
+const SHEET_SHADER: Shader = preload("res://resources/materials/world/claims_sheet.gdshader")
 
-const COLOR_WANTED: Color = Color(0.7, 0.15, 0.12, 1.0)
-const COLOR_CONFISCATED: Color = Color(0.122, 0.42, 0.212, 1.0)
-const COLOR_PROGRESS_ACTIVE: Color = Color(0.09, 0.075, 0.06, 1.0)
-const COLOR_PROGRESS_DONE: Color = Color(0.122, 0.42, 0.212, 1.0)
+const COLOR_BAN_ACTIVE: Color = Color(0.71, 0.14, 0.11, 1.0)
 
 @onready var sub_viewport: SubViewport = %SubViewport
 @onready var preview_viewport: SubViewport = %PreviewViewport
@@ -18,7 +16,6 @@ const COLOR_PROGRESS_DONE: Color = Color(0.122, 0.42, 0.212, 1.0)
 @onready var stamp_banner: PanelContainer = %StampBanner
 @onready var stamp_label: Label = %StampLabel
 @onready var item_name_label: Label = %ItemNameLabel
-@onready var progress_label: Label = %ProgressLabel
 @onready var reward_label: Label = %RewardLabel
 @onready var item_preview_root: Node3D = %ItemPreviewRoot
 @onready var display_mesh: MeshInstance3D = %DisplayMesh
@@ -53,7 +50,7 @@ func update_display() -> void:
 
 	_apply_title(current_entry.display_name)
 	_apply_metrics(current_entry)
-	_apply_status_banner(current_entry.is_fulfilled)
+	_apply_status_banner()
 	var needs_3d_render: bool = _load_3d_preview(current_entry.item_id)
 	_schedule_refresh(needs_3d_render)
 
@@ -61,18 +58,9 @@ func update_display() -> void:
 func _configure_sheet_material() -> void:
 	if display_mesh == null or sub_viewport == null:
 		return
-	var base_mat: Material = display_mesh.get_active_material(0)
-	var mat: StandardMaterial3D
-	if base_mat is StandardMaterial3D:
-		mat = base_mat.duplicate() as StandardMaterial3D
-	else:
-		mat = StandardMaterial3D.new()
-	mat.albedo_texture = sub_viewport.get_texture()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
-	mat.roughness = 0.92
-	mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var mat: ShaderMaterial = ShaderMaterial.new()
+	mat.shader = SHEET_SHADER
+	mat.set_shader_parameter(&"sheet_texture", sub_viewport.get_texture())
 	display_mesh.set_surface_override_material(0, mat)
 
 
@@ -81,7 +69,7 @@ func _make_dynamic_styles_unique() -> void:
 		var style: StyleBox = stamp_banner.get_theme_stylebox(&"panel")
 		if style != null:
 			stamp_banner.add_theme_stylebox_override(&"panel", style.duplicate())
-	for label: Label in [item_name_label, progress_label, stamp_label]:
+	for label: Label in [item_name_label, stamp_label]:
 		if label != null and label.label_settings != null:
 			label.label_settings = label.label_settings.duplicate() as LabelSettings
 
@@ -103,25 +91,17 @@ func _apply_title(display_name: String) -> void:
 
 
 func _apply_metrics(entry: ContrabandEntry) -> void:
-	if progress_label != null:
-		progress_label.text = entry.get_progress_string()
-		if progress_label.label_settings != null:
-			progress_label.label_settings.font_color = (
-				COLOR_PROGRESS_DONE if entry.is_fulfilled else COLOR_PROGRESS_ACTIVE
-			)
 	if reward_label != null:
 		reward_label.text = "+%d CR" % entry.reward_per_unit
 
 
-func _apply_status_banner(fulfilled: bool) -> void:
+func _apply_status_banner() -> void:
 	if stamp_label != null:
-		stamp_label.text = "CONFISCATED" if fulfilled else "WANTED"
-		if stamp_label.label_settings != null:
-			stamp_label.label_settings.font_size = 38 if fulfilled else 42
+		stamp_label.text = "PROHIBITED"
 	if stamp_banner != null:
 		var banner_style: StyleBoxFlat = stamp_banner.get_theme_stylebox(&"panel") as StyleBoxFlat
 		if banner_style != null:
-			banner_style.bg_color = COLOR_CONFISCATED if fulfilled else COLOR_WANTED
+			banner_style.bg_color = COLOR_BAN_ACTIVE
 
 
 func _load_3d_preview(item_id: StringName) -> bool:

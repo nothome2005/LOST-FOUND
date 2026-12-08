@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://cd8iow4hawcav" path="res://assets/textures/world/hangar_steel_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://dtfbgpnsgajow" path="res://assets/textures/world/hangar_steel_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" uid="uid://degbe175mihjo" path="res://assets/textures/world/hangar_steel_normal.png" id="4_normal"]
+
+[resource]
+resource_name = "Steel drum band"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/albedo_texture = ExtResource("2_albedo")
+shader_parameter/orm_texture = ExtResource("3_orm")
+shader_parameter/normal_texture = ExtResource("4_normal")
+shader_parameter/tint = Color(0.86, 0.8, 0.66, 1)
+shader_parameter/tile_scale = Vector2(2.6, 2.6)
+shader_parameter/macro_scale = Vector2(0.65, 0.65)
+shader_parameter/macro_strength = 0.22
+shader_parameter/macro_roughness = 0.16
+shader_parameter/normal_strength = 0.75
+shader_parameter/roughness_scale = 1.15
+shader_parameter/metallic_scale = 0.25
+shader_parameter/ao_strength = 0.8
+shader_parameter/triplanar_sharpness = 6.0
+shader_parameter/object_space = true
+shader_parameter/macro_warm_tint = Color(1.06, 0.94, 0.78, 1)
+shader_parameter/macro_cool_tint = Color(0.88, 0.89, 0.92, 1)
+shader_parameter/macro_color_mix = 0.45
+shader_parameter/cavity_tint = Color(0.35, 0.26, 0.18, 1)
+shader_parameter/cavity_tint_strength = 0.35

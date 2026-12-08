@@ -14,7 +14,7 @@ signal item_sorted(item_id: StringName, correct_tube: bool)
 @export var mode: TubeMode = TubeMode.PERMITTED
 @export var permitted_rim_material: Material
 @export var prohibited_rim_material: Material
-@export_range(0, 100, 1, "suffix:CR") var mismatch_penalty: int = 10
+@export_range(0, 100, 1, "suffix:CR") var mismatch_penalty: int = 15
 
 @onready var _model: Node3D = %Model
 @onready var _suction_zone: Area3D = %SuctionZone
