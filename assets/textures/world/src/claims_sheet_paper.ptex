@@ -1,0 +1,138 @@
+{
+  "connections": [
+    {
+      "from": "comp",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    },
+    {
+      "from": "comp",
+      "from_port": 1,
+      "to": "Material",
+      "to_port": 1
+    },
+    {
+      "from": "comp",
+      "from_port": 2,
+      "to": "Material",
+      "to_port": 2
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "norm",
+      "to_port": 0
+    },
+    {
+      "from": "norm",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    },
+    {
+      "from": "comp",
+      "from_port": 4,
+      "to": "Material",
+      "to_port": 5
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "Material",
+      "to_port": 6
+    }
+  ],
+  "label": "Graph",
+  "name": "claims_sheet_paper",
+  "node_position": {
+    "x": 0,
+    "y": 0
+  },
+  "parameters": {},
+  "type": "graph",
+  "nodes": [
+    {
+      "name": "comp",
+      "node_position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {},
+      "seed_int": 42,
+      "shader_model": {
+        "code": "\n    float pulp = surface_noise(uv, vec2(39.0, 52.0));\n    float tooth = surface_noise(uv, vec2(206.0, 280.0));\n    float fiber_a = surface_noise(uv, vec2(212.0, 81.0));\n    float fiber_b = surface_noise(uv + vec2(0.29, 0.71), vec2(71.0, 238.0));\n    float fiber = smoothstep(0.65, 0.92, fiber_a) * 0.65 + smoothstep(0.71, 0.94, fiber_b) * 0.35;\n    float tone = (pulp - 0.5) * 0.015 + (tooth - 0.5) * 0.017 - fiber * 0.026;\n    vec3 albedo = vec3(0.978, 0.966, 0.935) + tone * vec3(0.92, 1.0, 1.08);\n    float roughness = 0.92 + (pulp - 0.5) * 0.04 + fiber * 0.025;\n    float metallic = 0.0;\n    float h = 0.5 + tooth * 0.004 + fiber * 0.004;\n    float ao = 1.0;\n",
+        "global": "\nfloat surface_hash(vec2 p) {\n    vec3 v = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));\n    v += dot(v, v.yzx + 33.33);\n    return fract((v.x + v.y) * v.z);\n}\n\nfloat surface_noise(vec2 uv, vec2 frequency) {\n    vec2 p = uv * frequency;\n    vec2 cell = floor(p);\n    vec2 weight = smoothstep(vec2(0.0), vec2(1.0), fract(p));\n    float a = surface_hash(mod(cell, frequency));\n    float b = surface_hash(mod(cell + vec2(1.0, 0.0), frequency));\n    float c = surface_hash(mod(cell + vec2(0.0, 1.0), frequency));\n    float d = surface_hash(mod(cell + vec2(1.0, 1.0), frequency));\n    return mix(mix(a, b, weight.x), mix(c, d, weight.x), weight.y);\n}\n",
+        "inputs": [],
+        "instance": "",
+        "name": "uncoated_ivory_paper",
+        "outputs": [
+          {
+            "rgb": "albedo",
+            "type": "rgb"
+          },
+          {
+            "f": "metallic",
+            "type": "f"
+          },
+          {
+            "f": "roughness",
+            "type": "f"
+          },
+          {
+            "f": "h",
+            "type": "f"
+          },
+          {
+            "f": "ao",
+            "type": "f"
+          }
+        ],
+        "parameters": []
+      },
+      "type": "shader"
+    },
+    {
+      "name": "norm",
+      "node_position": {
+        "x": 300,
+        "y": 150
+      },
+      "parameters": {
+        "buffer": 1,
+        "param2": 0,
+        "size": 9,
+        "strength": 1
+      },
+      "seed_int": 0,
+      "type": "normal_map2"
+    },
+    {
+      "name": "Material",
+      "node_position": {
+        "x": 650,
+        "y": 0
+      },
+      "parameters": {
+        "albedo_color": {
+          "a": 1,
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "type": "Color"
+        },
+        "ao": 1,
+        "depth_scale": 0.5,
+        "emission_energy": 1,
+        "flags_transparent": false,
+        "metallic": 1,
+        "normal": 1,
+        "roughness": 1,
+        "size": 9,
+        "sss": 1
+      },
+      "seed_int": 0,
+      "type": "material"
+    }
+  ]
+}

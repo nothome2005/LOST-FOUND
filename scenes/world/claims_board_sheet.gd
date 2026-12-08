@@ -6,7 +6,6 @@ extends Node3D
 
 const ContrabandEntry = preload("res://scripts/resources/contraband_entry.gd")
 const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd")
-const SHEET_SHADER: Shader = preload("res://resources/materials/world/claims_sheet.gdshader")
 
 const COLOR_BAN_ACTIVE: Color = Color(0.71, 0.14, 0.11, 1.0)
 
@@ -18,7 +17,6 @@ const COLOR_BAN_ACTIVE: Color = Color(0.71, 0.14, 0.11, 1.0)
 @onready var item_name_label: Label = %ItemNameLabel
 @onready var reward_label: Label = %RewardLabel
 @onready var item_preview_root: Node3D = %ItemPreviewRoot
-@onready var display_mesh: MeshInstance3D = %DisplayMesh
 
 var current_entry: ContrabandEntry
 var _preview_instance: Node3D
@@ -27,7 +25,6 @@ var _loaded_item_id: StringName = &""
 
 
 func _ready() -> void:
-	_configure_sheet_material()
 	_make_dynamic_styles_unique()
 	if current_entry != null:
 		update_display()
@@ -53,15 +50,6 @@ func update_display() -> void:
 	_apply_status_banner()
 	var needs_3d_render: bool = _load_3d_preview(current_entry.item_id)
 	_schedule_refresh(needs_3d_render)
-
-
-func _configure_sheet_material() -> void:
-	if display_mesh == null or sub_viewport == null:
-		return
-	var mat: ShaderMaterial = ShaderMaterial.new()
-	mat.shader = SHEET_SHADER
-	mat.set_shader_parameter(&"sheet_texture", sub_viewport.get_texture())
-	display_mesh.set_surface_override_material(0, mat)
 
 
 func _make_dynamic_styles_unique() -> void:

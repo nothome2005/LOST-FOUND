@@ -7,12 +7,11 @@ extends Node3D
 
 const SheetScene = preload("res://scenes/world/claims_board_sheet.tscn")
 const ContrabandEntry = preload("res://scripts/resources/contraband_entry.gd")
-const CORK_SHADER: Shader = preload("res://resources/materials/world/cork_board.gdshader")
 const UPDATE_CHIME: AudioStream = preload("res://assets/audio/automation/scanner_hold.wav")
 
 const SHEET_TILTS_DEG: Array[float] = [-1.6, 0.9, -1.1, 1.4]
 const BOARD_SURFACE_Y: float = 1.576
-const BOARD_SURFACE_Z: float = -0.074
+const BOARD_SURFACE_Z: float = -0.082
 
 var _sheets: Array[ClaimsBoardSheet] = []
 var _beacon_mat: StandardMaterial3D
@@ -41,32 +40,33 @@ func _apply_board_materials() -> void:
 	if model == null:
 		return
 
-	var cork_mat := ShaderMaterial.new()
-	cork_mat.shader = CORK_SHADER
-
 	var steel_mat := StandardMaterial3D.new()
 	steel_mat.albedo_color = Color(0.14, 0.165, 0.19, 1.0)
 	steel_mat.metallic = 0.72
 	steel_mat.roughness = 0.42
 
 	var header_mat := StandardMaterial3D.new()
-	header_mat.albedo_color = Color(0.14, 0.30, 0.38, 1.0)
-	header_mat.metallic = 0.18
-	header_mat.roughness = 0.34
+	header_mat.albedo_color = Color(0.11, 0.15, 0.19, 1.0)
+	header_mat.metallic = 0.45
+	header_mat.roughness = 0.36
+
+	for i: int in range(1, 4):
+		var slot_node: Node3D = model.find_child("Claim0%d" % i, true, false) as Node3D
+		if slot_node != null:
+			slot_node.visible = false
 
 	for child: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh_inst: MeshInstance3D = child as MeshInstance3D
-		if mesh_inst == null:
+		if mesh_inst == null or mesh_inst.mesh == null:
 			continue
-		var n: String = mesh_inst.name
-		if n.begins_with("CorkSurface"):
-			mesh_inst.set_surface_override_material(0, cork_mat)
-		elif n.begins_with("HeaderStrip"):
-			mesh_inst.set_surface_override_material(0, header_mat)
-		elif n.begins_with("Frame") or n.begins_with("Stand") or n.begins_with("BaseFoot") or n.begins_with("CardLedge"):
-			mesh_inst.set_surface_override_material(0, steel_mat)
-		elif n.begins_with("Paper") or n.begins_with("Picture") or n.begins_with("Pin"):
-			mesh_inst.visible = false
+		if "ClaimsBoard" in mesh_inst.name:
+			for surf_idx: int in range(mesh_inst.mesh.get_surface_count()):
+				var surf_mat: Material = mesh_inst.mesh.surface_get_material(surf_idx)
+				var mat_name: String = surf_mat.resource_name if surf_mat != null else ""
+				if mat_name == "Teal accent":
+					mesh_inst.set_surface_override_material(surf_idx, header_mat)
+				elif mat_name == "Powder-coated steel":
+					mesh_inst.set_surface_override_material(surf_idx, steel_mat)
 
 
 func _setup_update_beacon() -> void:
@@ -127,7 +127,7 @@ func refresh_board(play_alert: bool = false) -> void:
 	var entries: Array[ContrabandEntry] = d_mgr.get_board_entries(4)
 	var count: int = mini(entries.size(), _sheets.size())
 	var x_positions: Array[float] = _compute_slot_x_positions(count)
-	var sheet_scale: float = 1.08 if count == 1 else (1.04 if count == 2 else (1.0 if count == 3 else 0.90))
+	var sheet_scale: float = 1.30 if count == 1 else (1.16 if count == 2 else (1.04 if count == 3 else 0.94))
 
 	for i: int in range(_sheets.size()):
 		var sheet: ClaimsBoardSheet = _sheets[i]
@@ -146,9 +146,9 @@ func _compute_slot_x_positions(count: int) -> Array[float]:
 		1:
 			return [0.0]
 		2:
-			return [-0.22, 0.22]
+			return [-0.25, 0.25]
 		3:
-			return [-0.36, 0.0, 0.36]
+			return [-0.38, 0.0, 0.38]
 		_:
 			return [-0.435, -0.145, 0.145, 0.435]
 

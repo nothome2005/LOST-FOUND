@@ -1,0 +1,138 @@
+{
+  "connections": [
+    {
+      "from": "comp",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    },
+    {
+      "from": "comp",
+      "from_port": 1,
+      "to": "Material",
+      "to_port": 1
+    },
+    {
+      "from": "comp",
+      "from_port": 2,
+      "to": "Material",
+      "to_port": 2
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "norm",
+      "to_port": 0
+    },
+    {
+      "from": "norm",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    },
+    {
+      "from": "comp",
+      "from_port": 4,
+      "to": "Material",
+      "to_port": 5
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "Material",
+      "to_port": 6
+    }
+  ],
+  "label": "Graph",
+  "name": "claims_board_cork",
+  "node_position": {
+    "x": 0,
+    "y": 0
+  },
+  "parameters": {},
+  "type": "graph",
+  "nodes": [
+    {
+      "name": "comp",
+      "node_position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {},
+      "seed_int": 42,
+      "shader_model": {
+        "code": "\n    vec2 warp = vec2(surface_noise(uv, vec2(110.0)), surface_noise(uv.yx, vec2(117.0)));\n    vec2 chip = cork_granule(uv + (warp - 0.5) * 0.003, 150.0);\n    float fine = surface_noise(uv + vec2(0.31, 0.72), vec2(322.0));\n    float pores = smoothstep(0.70, 0.94, fine);\n    float bed = surface_noise(uv, vec2(7.0)) * 0.58 + surface_noise(uv, vec2(24.0)) * 0.42;\n    float seam = 1.0 - smoothstep(0.005, 0.14, chip.y);\n    float tone = (chip.x - 0.5) * 0.15 + (fine - 0.5) * 0.067 + (bed - 0.5) * 0.10;\n    vec3 albedo = vec3(0.565, 0.476, 0.372) + tone * vec3(1.0, 0.94, 0.85);\n    albedo -= (seam * 0.023 + pores * 0.034) * vec3(1.0, 0.88, 0.72);\n    float roughness = 0.88 + chip.x * 0.05 + pores * 0.035;\n    float metallic = 0.0;\n    float h = 0.5 + chip.x * 0.007 + (1.0 - seam) * 0.009 + fine * 0.005 - pores * 0.003;\n    float ao = 1.0;\n",
+        "global": "\nfloat surface_hash(vec2 p) {\n    vec3 v = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));\n    v += dot(v, v.yzx + 33.33);\n    return fract((v.x + v.y) * v.z);\n}\n\nfloat surface_noise(vec2 uv, vec2 frequency) {\n    vec2 p = uv * frequency;\n    vec2 cell = floor(p);\n    vec2 weight = smoothstep(vec2(0.0), vec2(1.0), fract(p));\n    float a = surface_hash(mod(cell, frequency));\n    float b = surface_hash(mod(cell + vec2(1.0, 0.0), frequency));\n    float c = surface_hash(mod(cell + vec2(0.0, 1.0), frequency));\n    float d = surface_hash(mod(cell + vec2(1.0, 1.0), frequency));\n    return mix(mix(a, b, weight.x), mix(c, d, weight.x), weight.y);\n}\n\n// Find the two nearest cork granules. Wrap the IDs for a seamless tile.\nvec2 cork_granule(vec2 uv, float count) {\n    vec2 p = uv * count;\n    vec2 base = floor(p);\n    float nearest = 9.0;\n    float second = 9.0;\n    float shade = 0.0;\n    for (int y = -1; y <= 1; y++) {\n        for (int x = -1; x <= 1; x++) {\n            vec2 corner = vec2(float(x), float(y));\n            vec2 id = mod(base + corner, count);\n            vec2 jitter = vec2(surface_hash(id), surface_hash(id + vec2(59.0, 83.0)));\n            vec2 offset = corner + 0.12 + jitter * 0.76 - fract(p);\n            float distance_squared = dot(offset, offset);\n            if (distance_squared < nearest) {\n                second = nearest;\n                nearest = distance_squared;\n                shade = surface_hash(id + vec2(11.0, 31.0));\n            } else {\n                second = min(second, distance_squared);\n            }\n        }\n    }\n    return vec2(shade, sqrt(second) - sqrt(nearest));\n}\n",
+        "inputs": [],
+        "instance": "",
+        "name": "fine_pressed_cork",
+        "outputs": [
+          {
+            "rgb": "albedo",
+            "type": "rgb"
+          },
+          {
+            "f": "metallic",
+            "type": "f"
+          },
+          {
+            "f": "roughness",
+            "type": "f"
+          },
+          {
+            "f": "h",
+            "type": "f"
+          },
+          {
+            "f": "ao",
+            "type": "f"
+          }
+        ],
+        "parameters": []
+      },
+      "type": "shader"
+    },
+    {
+      "name": "norm",
+      "node_position": {
+        "x": 300,
+        "y": 150
+      },
+      "parameters": {
+        "buffer": 1,
+        "param2": 0,
+        "size": 10,
+        "strength": 1
+      },
+      "seed_int": 0,
+      "type": "normal_map2"
+    },
+    {
+      "name": "Material",
+      "node_position": {
+        "x": 650,
+        "y": 0
+      },
+      "parameters": {
+        "albedo_color": {
+          "a": 1,
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "type": "Color"
+        },
+        "ao": 1,
+        "depth_scale": 0.5,
+        "emission_energy": 1,
+        "flags_transparent": false,
+        "metallic": 1,
+        "normal": 1,
+        "roughness": 1,
+        "size": 10,
+        "sss": 1
+      },
+      "seed_int": 0,
+      "type": "material"
+    }
+  ]
+}
