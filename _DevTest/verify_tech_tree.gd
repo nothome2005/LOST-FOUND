@@ -52,8 +52,10 @@ func _run() -> void:
 	# 3. Switch back to Tree, unlock economy, buy Turtle + Conveyor + Vacuum, then select Magnetic Confiscator Arm
 	overlay.get_node("%TabTreeButton").emit_signal(&"pressed")
 	economy.set_equipment_available(true)
-	economy.balance = 5000
+	economy.balance = 20000
 	economy.balance_changed.emit(economy.balance)
+	economy.record_tool_experience(&"seals_cut", 3)
+	economy.purchase_equipment(&"seal_cutters")
 	economy.purchase_equipment(&"turtle")
 	economy.purchase_equipment(&"conveyor")
 	economy.purchase_equipment(&"vacuum")

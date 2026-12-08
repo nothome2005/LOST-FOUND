@@ -13,9 +13,14 @@ func _run() -> void:
 	current_scene = game
 	await physics_frame
 	var economy: DirectiveEconomy = root.get_node("Directives") as DirectiveEconomy
-	economy.balance = 20000
+	economy.balance = 40000
+	economy.record_tool_experience(&"seals_cut", 3)
+	economy.record_tool_experience(&"dials_decoded", 3)
+	economy.record_tool_experience(&"padlocks_picked", 3)
+	economy.record_tool_experience(&"items_confiscated", 6)
+	economy.record_tool_experience(&"green_sorted", 12)
 	var plane: An225Mriya = game.get_node("Aircraft") as An225Mriya
-	if economy.purchase_equipment(&"vacuum") or economy.balance != 20000 or plane.visible:
+	if economy.purchase_equipment(&"vacuum") or economy.balance != 40000 or plane.visible:
 		_fail("The first equipment order was available before the scripted arrival.")
 		return
 	_trigger_normal_landing(game)

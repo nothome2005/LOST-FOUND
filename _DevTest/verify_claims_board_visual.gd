@@ -79,6 +79,8 @@ func _run() -> void:
 	var hangar: Node3D = world.get_node("Hangar")
 	var claims_board: ClaimsBoard = hangar.get_node("Equipment/ClaimsBoard") as ClaimsBoard
 	_check(claims_board != null, "ClaimsBoard not found")
+	_check(hangar.get_node_or_null("Equipment/NoticeBoard") == null, "NoticeBoard must be removed")
+	_check(world.get_tree().get_nodes_in_group("claims_board").size() == 1, "Exactly one claims_board must exist")
 
 	var player: CharacterBody3D = world.get_node("Player") as CharacterBody3D
 	var camera: Camera3D = player.get_node("%Camera3D") as Camera3D
@@ -93,40 +95,35 @@ func _run() -> void:
 	await _verify_sheet_idle(world, claims_board, "Initial")
 	await _capture("claims_board_redesign_wanted")
 
-	# Confiscate wristwatch to trigger banner/counter refresh & test 1-frame update.
+	# Confiscate wristwatch: item must remain prohibited for the duration of the circular
 	var dm: DirectiveEconomy = root.get_node("Directives") as DirectiveEconomy
 	dm.confiscate_item(&"wristwatch", "Wristwatch")
+	_check(dm.is_item_prohibited(&"wristwatch"), "Wristwatch must stay prohibited during active circular")
 	await _wait_frames(6)
 	await _capture("claims_board_redesign_confiscated")
 
-	# Also test edge-case items: long title + flat sunglasses + rotated bottle
+	# Also test edge-case items: long title + flat sunglasses + rotated bottle + expiring soon
 	var ContrabandEntryScript = preload("res://scripts/resources/contraband_entry.gd")
 	var sheets: Array[ClaimsBoardSheet] = claims_board._sheets
 	if sheets.size() >= 3:
 		var e0 = ContrabandEntryScript.new()
 		e0.item_id = &"sealed_dispatch"
 		e0.display_name = "Sealed Dispatch · Flight 412"
-		e0.target_count = 2
-		e0.confiscated_count = 1
 		e0.reward_per_unit = 150
 
 		var e1 = ContrabandEntryScript.new()
 		e1.item_id = &"sunglasses"
 		e1.display_name = "Sunglasses"
-		e1.target_count = 1
 		e1.reward_per_unit = 50
 
 		var e2 = ContrabandEntryScript.new()
 		e2.item_id = &"water_bottle"
 		e2.display_name = "Water Bottle"
-		e2.target_count = 3
-		e2.confiscated_count = 3
-		e2.is_fulfilled = true
 		e2.reward_per_unit = 35
 
-		sheets[0].setup_entry(e0)
-		sheets[1].setup_entry(e1)
-		sheets[2].setup_entry(e2)
+		sheets[0].setup_entry(e0, "~3 MIN LEFT")
+		sheets[1].setup_entry(e1, "~1 MIN LEFT")
+		sheets[2].setup_entry(e2, "EXPIRING SOON")
 		await _wait_frames(6)
 		await _capture("claims_board_redesign_edge_cases")
 

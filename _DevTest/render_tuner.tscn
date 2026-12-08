@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_DevTest/render_tuner.gd" id="1_tuner"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Tuner"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.08, 0.102, 0.125, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.82, 0.95, 0.88)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 10
+
+[node name="RenderTuner" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_tuner")
+
+[node name="OpenButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -396.0
+offset_top = 14.0
+offset_right = -234.0
+offset_bottom = 48.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.65, 0.9, 1, 1)
+text = "🎨 Render (F4)"
+
+[node name="TunerPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = 56.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_Tuner")
+
+[node name="VBox" type="VBoxContainer" parent="TunerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleBar" type="HBoxContainer" parent="TunerPanel/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="TunerPanel/VBox/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.65, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "RENDER & SHADER TUNER"
+
+[node name="CloseButton" type="Button" parent="TunerPanel/VBox/TitleBar"]
+layout_mode = 2
+focus_mode = 0
+text = "✕"
+
+[node name="PresetBar" type="HBoxContainer" parent="TunerPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PresetLabel" type="Label" parent="TunerPanel/VBox/PresetBar"]
+layout_mode = 2
+text = "Preset:"
+
+[node name="PresetOption" type="OptionButton" parent="TunerPanel/VBox/PresetBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+
+[node name="DeletePresetButton" type="Button" parent="TunerPanel/VBox/PresetBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+disabled = true
+tooltip_text = "Delete selected custom preset"
+text = "Del"
+
+[node name="SavePresetBar" type="HBoxContainer" parent="TunerPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PresetNameEdit" type="LineEdit" parent="TunerPanel/VBox/SavePresetBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Custom preset name..."
+clear_button_enabled = true
+
+[node name="SavePresetButton" type="Button" parent="TunerPanel/VBox/SavePresetBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Save Preset"
+
+[node name="FilterEdit" type="LineEdit" parent="TunerPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Filter (e.g. outline, toon, grade, vignette)..."
+clear_button_enabled = true
+
+[node name="MaterialLabel" type="Label" parent="TunerPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.84, 1)
+theme_override_font_sizes/font_size = 12
+text = "Active: ..."
+clip_text = true
+
+[node name="Scroll" type="ScrollContainer" parent="TunerPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ParamsContainer" type="VBoxContainer" parent="TunerPanel/VBox/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="StatusLabel" type="Label" parent="TunerPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.92, 0.65, 1)
+theme_override_font_sizes/font_size = 12
+text = "F4 to toggle  |  Changes apply live"
+clip_text = true
+
+[node name="ActionsBar" type="HBoxContainer" parent="TunerPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RevertButton" type="Button" parent="TunerPanel/VBox/ActionsBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+tooltip_text = "Revert unsaved tweaks to the selected preset"
+text = "Revert"
+
+[node name="DefaultButton" type="Button" parent="TunerPanel/VBox/ActionsBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+tooltip_text = "Reset to untouched original .tres defaults"
+text = "Default"
+
+[node name="CopyButton" type="Button" parent="TunerPanel/VBox/ActionsBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Copy"
+
+[node name="SaveButton" type="Button" parent="TunerPanel/VBox/ActionsBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+tooltip_text = "Write current parameters into the .tres file on disk"
+text = "Save .tres"
+
+[connection signal="pressed" from="OpenButton" to="." method="_on_open_button_pressed"]
+[connection signal="pressed" from="TunerPanel/VBox/TitleBar/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="item_selected" from="TunerPanel/VBox/PresetBar/PresetOption" to="." method="_on_preset_option_item_selected"]
+[connection signal="pressed" from="TunerPanel/VBox/PresetBar/DeletePresetButton" to="." method="_on_delete_preset_button_pressed"]
+[connection signal="pressed" from="TunerPanel/VBox/SavePresetBar/SavePresetButton" to="." method="_on_save_preset_button_pressed"]
+[connection signal="text_changed" from="TunerPanel/VBox/FilterEdit" to="." method="_on_filter_edit_text_changed"]
+[connection signal="pressed" from="TunerPanel/VBox/ActionsBar/RevertButton" to="." method="_on_revert_button_pressed"]
+[connection signal="pressed" from="TunerPanel/VBox/ActionsBar/DefaultButton" to="." method="_on_default_button_pressed"]
+[connection signal="pressed" from="TunerPanel/VBox/ActionsBar/CopyButton" to="." method="_on_copy_button_pressed"]
+[connection signal="pressed" from="TunerPanel/VBox/ActionsBar/SaveButton" to="." method="_on_save_button_pressed"]

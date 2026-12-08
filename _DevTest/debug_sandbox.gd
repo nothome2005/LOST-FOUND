@@ -32,6 +32,7 @@ extends Node3D
 
 var _starting_money: int = 1000
 
+
 @export_group("Upgrades")
 ## Which preset of upgrades to activate on startup.
 @export_enum("Custom:0", "All Upgrades:1", "Logistics:2", "Automation Factory:3", "Inspection Tools:4", "Workbench:5", "Amenities:6", "None:7") var upgrade_preset: int = 1:

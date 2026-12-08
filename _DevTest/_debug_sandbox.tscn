@@ -10,9 +10,13 @@
 [ext_resource type="Script" uid="uid://bguurfbvj2iph" path="res://_DevTest/debug_modules/economy_module.gd" id="8_econ"]
 [ext_resource type="Script" uid="uid://w23parp4gnnj" path="res://_DevTest/debug_modules/upgrades_module.gd" id="9_upgr"]
 [ext_resource type="PackedScene" uid="uid://c8qv7x1a5k6p4" path="res://_DevTest/debug_menu.tscn" id="10_menu"]
+[ext_resource type="PackedScene" path="res://_DevTest/render_tuner.tscn" id="11_tuner"]
 
 [node name="DebugSandbox" type="Node3D" unique_id=1937627623]
 script = ExtResource("1_lpiiy")
+apply_aircraft = false
+apply_sequence = false
+apply_economy = false
 apply_upgrades = false
 starting_money = 999999
 
@@ -68,3 +72,5 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 16
 
 [node name="DebugMenu" parent="DebugUI" unique_id=83744077 instance=ExtResource("10_menu")]
+
+[node name="RenderTuner" parent="DebugUI" unique_id=2043468791 instance=ExtResource("11_tuner")]

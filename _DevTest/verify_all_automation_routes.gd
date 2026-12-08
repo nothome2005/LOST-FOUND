@@ -17,10 +17,15 @@ func _run() -> void:
 	var lift: ArchiveLiftSystem = get_first_node_in_group(&"archive_lift") as ArchiveLiftSystem
 	var receiver: Node3D = lift.get_node_or_null("AutomaticReceiver") as Node3D
 	var crane: Node3D = lift.get_node("CraneModel") as Node3D
-	directives.set("balance", 25000)
+	directives.set("balance", 40000)
+	directives.call("record_tool_experience", &"seals_cut", 3)
+	directives.call("record_tool_experience", &"dials_decoded", 3)
+	directives.call("record_tool_experience", &"padlocks_picked", 3)
+	directives.call("record_tool_experience", &"items_confiscated", 6)
+	directives.call("record_tool_experience", &"green_sorted", 12)
 
 	# 0A. Standalone conveyor + manual bench opener modular state & Workbench InspectionView clearance
-	for id: StringName in [&"conveyor", &"opener"]:
+	for id: StringName in [&"seal_cutters", &"conveyor", &"opener"]:
 		if not directives.call("purchase_equipment", id):
 			_fail("Could not install %s." % id)
 			return
@@ -86,6 +91,7 @@ func _run() -> void:
 
 	# 0C. Purchase remaining upgrades (completing closed left-side Auto-Workbench loop + right-side Chute)
 	for id: StringName in [
+		&"uv_light", &"lockpick", &"decoder",
 		&"confiscator", &"chute",
 		&"turtle", &"turtle_capacity_2", &"turtle_capacity_3",
 		&"turtle_speed_2", &"turtle_speed_3", &"vacuum",
@@ -154,7 +160,7 @@ func _run() -> void:
 			break
 		if receiver.is_ancestor_of(clean) and receiver.to_local(clean.global_position).z > -0.65:
 			entered_receiver = true
-	if not entered_receiver or stored.count(clean_id) != 1 or is_instance_valid(clean) or directives.get("balance") != starting_balance + 24:
+	if not entered_receiver or stored.count(clean_id) != 1 or is_instance_valid(clean) or directives.get("balance") != starting_balance + lift.processing_credit:
 		_fail("Clean bag failed MainBranch delivery: entered=%s count=%d valid=%s bal=%d" % [
 			entered_receiver, stored.count(clean_id), is_instance_valid(clean), directives.get("balance")
 		])
