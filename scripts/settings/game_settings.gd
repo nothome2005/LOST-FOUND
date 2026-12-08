@@ -9,7 +9,12 @@ signal frame_rate_changed(max_fps: int)
 signal vsync_changed(enabled: bool)
 signal fullscreen_changed(enabled: bool)
 signal visual_style_changed(style_id: StringName)
+## Emitted when the player selects a different sky in Graphics.
+signal cloud_style_changed(style: int)
 signal secrets_changed
+
+## Stable option IDs used by the Graphics menu and settings.cfg.
+enum CloudStyle { CLEAR = 0, CIRRUS = 1, CUMULUS = 2, OVERCAST = 3 }
 
 const CONFIG_PATH: String = "user://settings.cfg"
 const AUDIO_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX", &"Ambience"]
@@ -59,6 +64,8 @@ var vsync_enabled: bool = true
 var fullscreen_enabled: bool = false
 ## Active post-processing visual style preset ID.
 var visual_style_id: StringName = &"original"
+## Selected look for the airfield sky.
+var cloud_style: int = CloudStyle.CLEAR
 ## Master toggle for Easter-egg secret events during shifts.
 var secrets_enabled: bool = true
 ## Per-event spawn probability (0.0 .. 1.0).
@@ -153,6 +160,15 @@ func set_visual_style(style_id: StringName) -> void:
 	visual_style_changed.emit(visual_style_id)
 
 
+## Applies a sky option by its stable ID.
+func set_cloud_style(style: int) -> void:
+	var resolved: int = _resolve_cloud_style(style)
+	if cloud_style == resolved:
+		return
+	cloud_style = resolved
+	cloud_style_changed.emit(cloud_style)
+
+
 ## Advances the active visual style preset by step (wraps around) and returns it.
 func cycle_visual_style(step: int) -> VisualStylePreset:
 	var presets: Array[VisualStylePreset] = STYLE_CATALOG.presets
@@ -181,6 +197,7 @@ func save_settings() -> void:
 	config.set_value("video", "vsync", vsync_enabled)
 	config.set_value("video", "fullscreen", fullscreen_enabled)
 	config.set_value("video", "visual_style", String(visual_style_id))
+	config.set_value("video", "cloud_style", cloud_style)
 	config.set_value("secrets", "enabled", secrets_enabled)
 	for def: Dictionary in SECRET_EVENT_DEFS:
 		var ev_id: StringName = def["id"] as StringName
@@ -195,6 +212,7 @@ func _load_settings() -> void:
 	vsync_enabled = PROFILE.default_vsync
 	fullscreen_enabled = PROFILE.default_fullscreen
 	visual_style_id = PROFILE.default_visual_style
+	cloud_style = CloudStyle.CLEAR
 	for bus_name: StringName in AUDIO_BUSES:
 		bus_volumes[bus_name] = _default_volume(bus_name)
 	secrets_enabled = true
@@ -215,11 +233,19 @@ func _load_settings() -> void:
 	var stored_style: StringName = StringName(String(config.get_value("video", "visual_style", String(PROFILE.default_visual_style))))
 	var resolved_style: VisualStylePreset = STYLE_CATALOG.get_preset(stored_style)
 	visual_style_id = resolved_style.id if resolved_style != null else PROFILE.default_visual_style
+	cloud_style = _resolve_cloud_style(config.get_value("video", "cloud_style", CloudStyle.CLEAR))
 	secrets_enabled = bool(config.get_value("secrets", "enabled", true))
 	for def: Dictionary in SECRET_EVENT_DEFS:
 		var ev_id: StringName = def["id"] as StringName
 		var fallback_ch: float = float(def["default_chance"])
 		secret_event_chances[ev_id] = clampf(float(config.get_value("secrets", String(ev_id), fallback_ch)), 0.0, 1.0)
+
+
+## Treats missing, malformed, and unknown IDs like a fresh install.
+func _resolve_cloud_style(value: Variant) -> int:
+	if value is int and value >= CloudStyle.CLEAR and value <= CloudStyle.OVERCAST:
+		return value
+	return CloudStyle.CLEAR
 
 
 func is_secrets_enabled() -> bool:

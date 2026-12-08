@@ -217,6 +217,29 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
+[node name="CloudStyleLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid"]
+custom_minimum_size = Vector2(260, 40)
+layout_mode = 2
+text = "Clouds"
+vertical_alignment = 1
+
+[node name="CloudStyleOption" type="OptionButton" parent="Tabs/VideoTab/VideoContent/VideoGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+item_count = 4
+popup/item_0/text = "Clear Sky"
+popup/item_0/id = 0
+popup/item_1/text = "Cirrus"
+popup/item_1/id = 1
+popup/item_2/text = "Cumulus"
+popup/item_2/id = 2
+popup/item_3/text = "Overcast"
+popup/item_3/id = 3
+selected = 0
+
 [node name="VSyncLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=919271049]
 custom_minimum_size = Vector2(260, 40)
 layout_mode = 2
@@ -324,6 +347,7 @@ autostart = true
 [connection signal="value_changed" from="Tabs/AudioTab/AudioContent/AudioGrid/AmbienceRow/AmbienceSlider" to="." method="_on_ambience_slider_value_changed"]
 [connection signal="item_selected" from="Tabs/VideoTab/VideoContent/VideoGrid/FrameRateOption" to="." method="_on_frame_rate_selected"]
 [connection signal="item_selected" from="Tabs/VideoTab/VideoContent/VideoGrid/VisualStyleOption" to="." method="_on_visual_style_selected"]
+[connection signal="item_selected" from="Tabs/VideoTab/VideoContent/VideoGrid/CloudStyleOption" to="." method="_on_cloud_style_selected"]
 [connection signal="toggled" from="Tabs/VideoTab/VideoContent/VideoGrid/VSyncCheck" to="." method="_on_vsync_toggled"]
 [connection signal="toggled" from="Tabs/VideoTab/VideoContent/VideoGrid/FullscreenCheck" to="." method="_on_fullscreen_toggled"]
 [connection signal="pressed" from="CloseButton" to="." method="_on_close_pressed"]
