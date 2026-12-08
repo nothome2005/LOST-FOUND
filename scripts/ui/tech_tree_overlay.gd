@@ -22,13 +22,19 @@ const TREE_EDGES: Array[Dictionary] = [
 	{"from": &"conveyor", "to": &"fast_motor", "idx": 0},
 	{"from": &"conveyor", "to": &"vacuum", "idx": 1},
 	{"from": &"opener", "to": &"laser_cutter", "idx": 0},
-	{"from": &"opener", "to": &"hydraulic_cutters", "idx": 0},
-	{"from": &"opener", "to": &"confiscator", "idx": 0}
+	{"from": &"opener", "to": &"hydraulic_cutters", "idx": 0}
 ]
 
 const CATALOG_EDGES: Array[Dictionary] = [
 	{"from": &"tape_player", "to": &"cassette_set", "idx": 0}
 ]
+
+const TAB_ORDER: Dictionary[StringName, int] = {
+	&"tree": 0,
+	&"catalog": 1,
+	&"bestiary": 2,
+	&"achievements": 3,
+}
 
 @onready var _desk_stage: Control = %DeskStage
 @onready var _inspector_stack: Control = %InspectorStack
@@ -65,8 +71,15 @@ const CATALOG_EDGES: Array[Dictionary] = [
 @onready var _insp_price: Label = %InspPrice
 @onready var _insp_status: Label = %InspStatus
 @onready var _reqs_head: Label = %ReqsHead
+@onready var _req_row_0: HBoxContainer = %ReqRow0
+@onready var _req_icon_0: TextureRect = %ReqIcon0
 @onready var _req_label_0: Label = %ReqLabel0
+@onready var _req_row_1: HBoxContainer = %ReqRow1
+@onready var _req_icon_1: TextureRect = %ReqIcon1
 @onready var _req_label_1: Label = %ReqLabel1
+@onready var _req_row_2: HBoxContainer = %ReqRow2
+@onready var _req_icon_2: TextureRect = %ReqIcon2
+@onready var _req_label_2: Label = %ReqLabel2
 @onready var _insp_icon: TextureRect = %InspIcon
 @onready var _stamp_btn_wrap: Control = %StampBtnWrap
 @onready var _buy_btn: Button = %BuyButton
@@ -87,7 +100,12 @@ var _selected_bestiary_id: StringName = &"alarm_clock"
 var _selected_achievement_id: StringName = &"first_bag"
 var _folder_tween: Tween
 var _tab_tween: Tween
+var _cards_tween: Tween
 var _insp_tween: Tween
+var _balance_tween: Tween
+var _toast_tween: Tween
+var _animated_cards: Array[Control] = []
+var _displayed_balance: int = -1
 var _active_tab: StringName = &"tree"
 var _is_closing: bool = false
 var _desk_rest_pos: Vector2 = Vector2.ZERO
@@ -125,6 +143,7 @@ func _ready() -> void:
 		_economy.equipment_availability_changed.connect(_on_economy_updated)
 		_economy.equipment_purchased.connect(_on_equipment_purchased)
 		_economy.bestiary_updated.connect(_on_economy_updated)
+		_economy.tool_experience_changed.connect(func(_k: StringName, _c: int) -> void: _on_economy_updated())
 		_economy.achievement_unlocked.connect(func(_id: StringName, _title: String) -> void: _on_economy_updated())
 
 	_switch_tab(&"tree", false)
@@ -165,10 +184,13 @@ func close() -> void:
 func _finish_close() -> void:
 	_is_closing = false
 	visible = false
+	_reset_animated_cards()
 	if _desk_rest_cached:
 		_desk_stage.position = _desk_rest_pos
 	_desk_stage.scale = Vector2.ONE
 	_desk_stage.modulate.a = 1.0
+	_inspector_stack.modulate.a = 1.0
+	_insp_icon.rotation_degrees = 0.0
 	closed.emit()
 
 
@@ -202,11 +224,16 @@ func _play_entrance() -> void:
 		_folder_tween.tween_property(mat, "shader_parameter/blur_amount", 2.3, 0.24)
 		_folder_tween.tween_property(mat, "shader_parameter/vignette_opacity", 0.72, 0.24)
 	_folder_tween.finished.connect(_queue_redraw_connectors, CONNECT_ONE_SHOT)
+	_animate_tab_cards(_active_tab, 0.06)
+	_animate_inspector_refresh()
 
 
 func _switch_tab(tab_key: StringName, animate: bool) -> void:
 	if animate and _active_tab == tab_key:
 		return
+	var prev_idx: int = int(TAB_ORDER.get(_active_tab, 0))
+	var next_idx: int = int(TAB_ORDER.get(tab_key, 0))
+	var slide_dir: float = 1.0 if next_idx >= prev_idx else -1.0
 	_active_tab = tab_key
 	var is_tree: bool = (tab_key == &"tree")
 	var is_catalog: bool = (tab_key == &"catalog")
@@ -240,18 +267,32 @@ func _switch_tab(tab_key: StringName, animate: bool) -> void:
 		if _tab_tween != null and _tab_tween.is_valid():
 			_tab_tween.kill()
 		var target_panel: Control = _panel_tree
+		var active_btn: Button = _tab_tree_btn
 		if is_catalog:
 			target_panel = _panel_catalog
+			active_btn = _tab_catalog_btn
 		elif is_bestiary:
 			target_panel = _panel_bestiary
+			active_btn = _tab_bestiary_btn
 		elif is_achievements:
 			target_panel = _panel_achievements
-		target_panel.position.x = 16.0
+			active_btn = _tab_achievements_btn
+		target_panel.position.x = 24.0 * slide_dir
 		target_panel.modulate.a = 0.0
+		_board_heading.modulate.a = 0.15
+		active_btn.pivot_offset = active_btn.size * 0.5
+		active_btn.scale = Vector2(1.06, 1.06)
 		_tab_tween = create_tween().set_parallel(true)
-		_tab_tween.tween_property(target_panel, "position:x", 0.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_tab_tween.tween_property(target_panel, "modulate:a", 1.0, 0.16)
+		_tab_tween.tween_property(target_panel, "position:x", 0.0, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_tab_tween.tween_property(target_panel, "modulate:a", 1.0, 0.18)
+		_tab_tween.tween_property(_board_heading, "modulate:a", 1.0, 0.18)
+		_tab_tween.tween_property(active_btn, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if _legend_wrap.visible:
+			_legend_wrap.modulate.a = 0.0
+			_tab_tween.tween_property(_legend_wrap, "modulate:a", 1.0, 0.20).set_delay(0.05)
 		_tab_tween.finished.connect(_queue_redraw_connectors, CONNECT_ONE_SHOT)
+		_animate_tab_cards(tab_key, 0.02)
+		_animate_inspector_refresh()
 
 
 func _apply_tab_style(btn: Button, selected: bool) -> void:
@@ -282,32 +323,117 @@ func _attempt_purchase(id: StringName) -> void:
 	if prod == null:
 		return
 	if not _economy.equipment_available:
-		_toast_log.text = "> Awaiting AN-225 landing & ramp clearance."
+		_show_toast_log("> Awaiting AN-225 landing & ramp clearance.", false)
 		return
 	if _economy.purchase_equipment(id):
 		if id == &"vacuum":
-			_toast_log.text = "> GROUND VACUUM: Baggage Turtle dismantled for turbine."
+			_show_toast_log("> GROUND VACUUM: Baggage Turtle dismantled for turbine.", true)
 		else:
-			_toast_log.text = "> Installed: %s (-%d CR)." % [prod.display_name, prod.price]
-		_animate_purchase_pop()
+			_show_toast_log("> Installed: %s (-%d CR)." % [prod.display_name, prod.price], true)
+		_animate_purchase_pop(id)
 	else:
-		_toast_log.text = "> Order declined (%s)." % prod.display_name
+		_show_toast_log("> Order declined (%s)." % prod.display_name, false)
+
+
+func _show_toast_log(message: String, is_success: bool) -> void:
+	if _toast_log == null:
+		return
+	_toast_log.text = message
+	if _toast_tween != null and _toast_tween.is_valid():
+		_toast_tween.kill()
+	_toast_log.pivot_offset = _toast_log.size * 0.5
+	_toast_log.modulate = Color(0.11, 0.45, 0.22, 0.0) if is_success else Color(0.72, 0.2, 0.16, 0.0)
+	_toast_log.scale = Vector2(0.97, 0.97)
+	_toast_tween = create_tween().set_parallel(true)
+	_toast_tween.tween_property(_toast_log, "modulate:a", 1.0, 0.14)
+	_toast_tween.tween_property(_toast_log, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_toast_tween.tween_property(_toast_log, "modulate", Color.WHITE, 0.65).set_delay(0.25)
+
+
+func _reset_animated_cards() -> void:
+	if _cards_tween != null and _cards_tween.is_valid():
+		_cards_tween.kill()
+	for card: Control in _animated_cards:
+		if is_instance_valid(card):
+			card.modulate.a = 1.0
+			card.scale = Vector2.ONE
+	_animated_cards.clear()
+
+
+func _animate_tab_cards(tab_key: StringName, base_delay: float = 0.0) -> void:
+	_reset_animated_cards()
+	var cards: Array[Control] = []
+	if tab_key == &"tree" or tab_key == &"catalog":
+		var container: Node = _panel_tree if tab_key == &"tree" else _panel_catalog
+		for node: Node in container.find_children("*", "TechTreeNode", true, false):
+			var ctrl: Control = node as Control
+			if ctrl != null and ctrl.visible:
+				cards.append(ctrl)
+		cards.sort_custom(func(a: Control, b: Control) -> bool:
+			if not is_equal_approx(a.position.x, b.position.x):
+				return a.position.x < b.position.x
+			return a.position.y < b.position.y
+		)
+	elif tab_key == &"bestiary":
+		for child: Node in _bestiary_std_grid.get_children():
+			if child is Control and (child as Control).visible:
+				cards.append(child as Control)
+		for child: Node in _bestiary_sec_grid.get_children():
+			if child is Control and (child as Control).visible:
+				cards.append(child as Control)
+	elif tab_key == &"achievements":
+		for child: Node in _achievements_grid.get_children():
+			if child is Control and (child as Control).visible:
+				cards.append(child as Control)
+
+	if cards.is_empty():
+		return
+	var max_stagger: int = mini(cards.size(), 14)
+	var step_delay: float = 0.018 if (tab_key == &"tree" or tab_key == &"catalog") else 0.012
+	_cards_tween = create_tween().set_parallel(true)
+	for i: int in range(max_stagger):
+		var card: Control = cards[i]
+		_animated_cards.append(card)
+		card.pivot_offset = card.size * 0.5
+		card.scale = Vector2(0.91, 0.91)
+		card.modulate.a = 0.0
+		var d: float = base_delay + float(i) * step_delay
+		_cards_tween.tween_property(card, "scale", Vector2.ONE, 0.22).set_delay(d).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_cards_tween.tween_property(card, "modulate:a", 1.0, 0.16).set_delay(d)
 
 
 func _animate_inspector_refresh() -> void:
 	if _insp_tween != null and _insp_tween.is_valid():
 		_insp_tween.kill()
-	_insp_icon.pivot_offset = _insp_icon.size * 0.5
-	_insp_icon.scale = Vector2(0.84, 0.84)
-	_insp_icon.modulate.a = 0.25
-	_insp_title.modulate.a = 0.4
 	_insp_tween = create_tween().set_parallel(true)
-	_insp_tween.tween_property(_insp_icon, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_insp_tween.tween_property(_insp_icon, "modulate:a", 1.0, 0.16)
-	_insp_tween.tween_property(_insp_title, "modulate:a", 1.0, 0.15)
+	if _insp_icon.visible:
+		_insp_icon.pivot_offset = _insp_icon.size * 0.5
+		_insp_icon.scale = Vector2(0.80, 0.80)
+		_insp_icon.rotation_degrees = -5.0
+		_insp_icon.modulate.a = 0.2
+		_insp_tween.tween_property(_insp_icon, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_insp_tween.tween_property(_insp_icon, "rotation_degrees", 0.0, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_insp_tween.tween_property(_insp_icon, "modulate:a", 1.0, 0.16)
+	_insp_category.modulate.a = 0.25
+	_insp_title.modulate.a = 0.25
+	_insp_desc.modulate.a = 0.25
+	_insp_tween.tween_property(_insp_category, "modulate:a", 1.0, 0.14)
+	_insp_tween.tween_property(_insp_title, "modulate:a", 1.0, 0.16).set_delay(0.02)
+	_insp_tween.tween_property(_insp_desc, "modulate:a", 1.0, 0.18).set_delay(0.04)
+	var req_rows: Array[HBoxContainer] = [_req_row_0, _req_row_1, _req_row_2]
+	var row_idx: int = 0
+	for row: HBoxContainer in req_rows:
+		if row != null and row.visible:
+			row.modulate.a = 0.0
+			_insp_tween.tween_property(row, "modulate:a", 1.0, 0.16).set_delay(0.05 + float(row_idx) * 0.035)
+			row_idx += 1
+	if _stamp_btn_wrap.visible:
+		_stamp_btn_wrap.pivot_offset = _stamp_btn_wrap.size * 0.5
+		_stamp_btn_wrap.scale = Vector2(0.95, 0.95)
+		_insp_tween.tween_property(_stamp_btn_wrap, "scale", Vector2.ONE, 0.18).set_delay(0.04).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-func _animate_purchase_pop() -> void:
+func _animate_purchase_pop(purchased_id: StringName = &"") -> void:
 	if _receipt_stack != null:
 		_receipt_stack.pivot_offset = _receipt_stack.size * 0.5
 		_receipt_stack.scale = Vector2(1.08, 1.08)
@@ -317,6 +443,13 @@ func _animate_purchase_pop() -> void:
 	_buy_btn.scale = Vector2(1.1, 1.1)
 	var bt: Tween = create_tween()
 	bt.tween_property(_buy_btn, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if purchased_id != &"":
+		var card: TechTreeNode = _nodes_by_id.get(purchased_id) as TechTreeNode
+		if card != null:
+			card.pivot_offset = card.size * 0.5
+			card.scale = Vector2(1.11, 1.11)
+			var ct: Tween = create_tween()
+			ct.tween_property(card, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _on_economy_updated(_arg: Variant = null) -> void:
@@ -329,14 +462,41 @@ func _on_equipment_purchased(_id: StringName) -> void:
 
 func _refresh_all() -> void:
 	if _economy != null:
-		_balance_stamp_label.text = "CREDITS: %d CR" % _economy.balance
-		_balance_sub_label.text = "%d CR" % _economy.balance
+		_update_balance_display(_economy.balance)
 	for card: TechTreeNode in _nodes_by_id.values():
 		card.refresh_state()
 	_refresh_bestiary_cards()
 	_refresh_achievement_cards()
 	_refresh_selection_and_inspector()
 	_queue_redraw_connectors()
+
+
+func _update_balance_display(target_balance: int) -> void:
+	if _displayed_balance < 0 or not visible:
+		_displayed_balance = target_balance
+		_set_balance_text(target_balance)
+		return
+	if _displayed_balance == target_balance:
+		return
+	var start_val: int = _displayed_balance
+	_displayed_balance = target_balance
+	if _balance_tween != null and _balance_tween.is_valid():
+		_balance_tween.kill()
+	_balance_stamp_label.pivot_offset = _balance_stamp_label.size * 0.5
+	_balance_stamp_label.scale = Vector2(1.1, 1.1)
+	_balance_tween = create_tween().set_parallel(true)
+	_balance_tween.tween_method(
+		func(v: float) -> void: _set_balance_text(int(round(v))),
+		float(start_val),
+		float(target_balance),
+		0.32
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_balance_tween.tween_property(_balance_stamp_label, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _set_balance_text(val: int) -> void:
+	_balance_stamp_label.text = "CREDITS: %d CR" % val
+	_balance_sub_label.text = "%d CR" % val
 
 
 func _refresh_selection_and_inspector() -> void:
@@ -373,24 +533,35 @@ func _refresh_selection_and_inspector() -> void:
 	_insp_icon.texture = card.icon_texture
 	_insp_status.text = _status_text(state_key)
 
-	var reqs: Array[StringName] = _get_prerequisites(prod)
-	if reqs.is_empty():
+	var req_entries: Array[Dictionary] = _build_requirement_entries(prod)
+	var req_rows: Array[HBoxContainer] = [_req_row_0, _req_row_1, _req_row_2]
+	var req_icons: Array[TextureRect] = [_req_icon_0, _req_icon_1, _req_icon_2]
+	var req_labels: Array[Label] = [_req_label_0, _req_label_1, _req_label_2]
+	if req_entries.is_empty():
+		_req_row_0.visible = true
+		_req_icon_0.visible = false
 		_req_label_0.visible = true
 		_req_label_0.text = "Base module (no prerequisites)"
 		_req_label_0.add_theme_color_override(&"font_color", Color(0.12, 0.095, 0.07, 1.0))
-		_req_label_1.visible = false
+		_req_row_1.visible = false
+		_req_row_2.visible = false
 	else:
-		var req_labels: Array[Label] = [_req_label_0, _req_label_1]
-		for i: int in range(req_labels.size()):
+		for i: int in range(req_rows.size()):
+			var row: HBoxContainer = req_rows[i]
+			var icon_rect: TextureRect = req_icons[i]
 			var lbl: Label = req_labels[i]
-			if i >= reqs.size():
-				lbl.visible = false
+			if i >= req_entries.size():
+				row.visible = false
 				continue
-			var req_id: StringName = reqs[i]
-			var req_prod: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(req_id)
-			var met: bool = _economy != null and _economy.owns_equipment(req_id)
+			var entry: Dictionary = req_entries[i]
+			var met: bool = bool(entry["met"])
+			var tex: Texture2D = entry.get("icon") as Texture2D
+			row.visible = true
+			icon_rect.visible = tex != null
+			icon_rect.texture = tex
+			icon_rect.modulate = Color.WHITE if met else Color(0.75, 0.45, 0.42, 0.85)
 			lbl.visible = true
-			lbl.text = "%s  %s" % ["[✓]" if met else "[ ]", req_prod.display_name if req_prod != null else String(req_id)]
+			lbl.text = String(entry["text"])
 			lbl.add_theme_color_override(&"font_color", Color(0.11, 0.41, 0.22, 1.0) if met else Color(0.65, 0.18, 0.15, 1.0))
 
 	var available: bool = _economy != null and _economy.equipment_available
@@ -409,6 +580,38 @@ func _refresh_selection_and_inspector() -> void:
 		_buy_btn.text = "NEED %d MORE CR" % (prod.price - balance)
 	else:
 		_buy_btn.text = "INSTALL · %d CR" % prod.price
+
+
+func _build_requirement_entries(prod: EquipmentProduct) -> Array[Dictionary]:
+	var entries: Array[Dictionary] = []
+	for req_id: StringName in _get_prerequisites(prod):
+		var req_prod: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(req_id)
+		var met: bool = _economy != null and _economy.owns_equipment(req_id)
+		var req_card: TechTreeNode = _nodes_by_id.get(req_id) as TechTreeNode
+		entries.append({
+			"text": "%s  %s" % ["[✓]" if met else "[ ]", req_prod.display_name if req_prod != null else String(req_id)],
+			"met": met,
+			"icon": req_card.icon_texture if req_card != null else null,
+		})
+	if prod.required_tool != &"":
+		var tool_prod: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(prod.required_tool)
+		var tool_met: bool = _economy != null and _economy.owns_equipment(prod.required_tool)
+		var tool_card: TechTreeNode = _nodes_by_id.get(prod.required_tool) as TechTreeNode
+		entries.append({
+			"text": "%s  Tool: %s" % ["[✓]" if tool_met else "[ ]", tool_prod.display_name if tool_prod != null else String(prod.required_tool)],
+			"met": tool_met,
+			"icon": tool_card.icon_texture if tool_card != null else null,
+		})
+	if prod.required_stat_key != &"" and prod.required_stat_count > 0:
+		var cur: int = _economy.get_tool_experience(prod.required_stat_key) if _economy != null else 0
+		var stat_met: bool = cur >= prod.required_stat_count
+		var label: String = prod.required_stat_label if not prod.required_stat_label.is_empty() else String(prod.required_stat_key)
+		entries.append({
+			"text": "%s  %s (%d/%d)" % ["[✓]" if stat_met else "[ ]", label, mini(cur, prod.required_stat_count), prod.required_stat_count],
+			"met": stat_met,
+			"icon": null,
+		})
+	return entries
 
 
 func _get_prerequisites(prod: EquipmentProduct) -> Array[StringName]:
@@ -469,13 +672,19 @@ func _build_bestiary_and_achievement_cards() -> void:
 
 
 func _on_bestiary_selected(item_id: StringName) -> void:
+	var changed: bool = _selected_bestiary_id != item_id
 	_selected_bestiary_id = item_id
 	_refresh_bestiary_inspector()
+	if changed:
+		_animate_inspector_refresh()
 
 
 func _on_achievement_selected(aid: StringName) -> void:
+	var changed: bool = _selected_achievement_id != aid
 	_selected_achievement_id = aid
 	_refresh_achievement_inspector()
+	if changed:
+		_animate_inspector_refresh()
 
 
 func _get_bestiary_icon(item_id: StringName) -> Texture2D:
@@ -579,13 +788,19 @@ func _refresh_bestiary_inspector() -> void:
 	_insp_price.text = "%d CR" % data.base_value if discovered else "---"
 	_insp_status.text = _rarity_label(data.rarity) if discovered else "UNKNOWN"
 
+	_req_row_0.visible = true
+	_req_icon_0.visible = false
 	_req_label_0.visible = true
 	_req_label_0.text = "Material: %s" % data.material_type.capitalize() if discovered else "Status: Not yet cataloged"
 	_req_label_0.add_theme_color_override(&"font_color", Color(0.12, 0.095, 0.07, 1.0))
-	_req_label_1.visible = discovered and data.protected_shipment
-	if _req_label_1.visible:
+	var show_prot: bool = discovered and data.protected_shipment
+	_req_row_1.visible = show_prot
+	_req_icon_1.visible = false
+	_req_label_1.visible = show_prot
+	if show_prot:
 		_req_label_1.text = "[!] Protected shipment (operator review)"
 		_req_label_1.add_theme_color_override(&"font_color", Color(0.65, 0.18, 0.15, 1.0))
+	_req_row_2.visible = false
 
 
 func _refresh_achievement_inspector() -> void:
@@ -618,10 +833,13 @@ func _refresh_achievement_inspector() -> void:
 	_insp_price.text = "%d / %d" % [int(selected.get("progress", 0)), int(selected.get("target", 1))]
 	_insp_status.text = "UNLOCKED" if unlocked else "LOCKED"
 
+	_req_row_0.visible = true
+	_req_icon_0.visible = false
 	_req_label_0.visible = true
 	_req_label_0.text = "%s  %s" % ["[✓]" if unlocked else "[ ]", String(selected.get("cond", ""))]
 	_req_label_0.add_theme_color_override(&"font_color", Color(0.11, 0.41, 0.22, 1.0) if unlocked else Color(0.12, 0.095, 0.07, 1.0))
-	_req_label_1.visible = false
+	_req_row_1.visible = false
+	_req_row_2.visible = false
 
 
 func _rarity_label(rarity: int) -> String:

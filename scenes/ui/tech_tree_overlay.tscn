@@ -1419,19 +1419,75 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="ReqLabel0" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
+[node name="ReqRow0" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ReqIcon0" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow0"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReqLabel0" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 13
 text = "Base module"
 autowrap_mode = 3
 
-[node name="ReqLabel1" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
+[node name="ReqRow1" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(236, 0)
 layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ReqIcon1" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow1"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReqLabel1" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="ReqRow2" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ReqIcon2" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow2"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReqLabel2" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 

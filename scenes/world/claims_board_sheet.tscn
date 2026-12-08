@@ -26,25 +26,62 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.16, 0.13, 0.105, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inner_hairline"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.38, 0.3, 0.45)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pushpin"]
+bg_color = Color(0.76, 0.16, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22, 0.08, 0.07, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.08, 0.06, 0.04, 0.45)
+shadow_size = 4
+shadow_offset = Vector2(2, 3)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
-bg_color = Color(0.7, 0.15, 0.12, 1)
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.71, 0.14, 0.11, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.16, 0.13, 0.105, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_micro_header"]
+font = SubResource("Font_caption")
+font_size = 18
+font_color = Color(0.32, 0.25, 0.19, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_stamp"]
 font = SubResource("Font_display")
-font_size = 42
+font_size = 44
 font_color = Color(0.99, 0.98, 0.95, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub_banner"]
+font = SubResource("Font_caption")
+font_size = 19
+font_color = Color(0.98, 0.87, 0.72, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preview_box"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.23, 0.3, 0.34, 1)
+bg_color = Color(0.11, 0.165, 0.2, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -54,15 +91,15 @@ border_color = Color(0.16, 0.13, 0.105, 1)
 [sub_resource type="Environment" id="Environment_preview"]
 background_mode = 0
 ambient_light_source = 2
-ambient_light_color = Color(0.78, 0.83, 0.88, 1)
-ambient_light_energy = 0.72
+ambient_light_color = Color(0.84, 0.88, 0.92, 1)
+ambient_light_energy = 0.8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_name_plate"]
 content_margin_left = 10.0
 content_margin_top = 4.0
 content_margin_right = 10.0
 content_margin_bottom = 4.0
-bg_color = Color(0.902, 0.863, 0.796, 1)
+bg_color = Color(0.91, 0.865, 0.785, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -72,37 +109,37 @@ border_color = Color(0.16, 0.13, 0.105, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_name"]
 line_spacing = -4.0
 font = SubResource("Font_display")
-font_size = 46
+font_size = 44
 font_color = Color(0.09, 0.075, 0.06, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_target_card"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tube_card"]
 content_margin_left = 6.0
 content_margin_top = 4.0
 content_margin_right = 6.0
 content_margin_bottom = 4.0
-bg_color = Color(0.902, 0.863, 0.796, 1)
+bg_color = Color(0.935, 0.87, 0.85, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.16, 0.13, 0.105, 1)
+border_color = Color(0.55, 0.14, 0.12, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_caption_dark"]
+[sub_resource type="LabelSettings" id="LabelSettings_caption_red"]
 font = SubResource("Font_display")
-font_size = 27
-font_color = Color(0.2, 0.16, 0.125, 1)
+font_size = 21
+font_color = Color(0.5, 0.11, 0.09, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_progress"]
+[sub_resource type="LabelSettings" id="LabelSettings_tube"]
 font = SubResource("Font_display")
-font_size = 56
-font_color = Color(0.09, 0.075, 0.06, 1)
+font_size = 34
+font_color = Color(0.68, 0.13, 0.1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reward_card"]
 content_margin_left = 6.0
 content_margin_top = 4.0
 content_margin_right = 6.0
 content_margin_bottom = 4.0
-bg_color = Color(0.863, 0.918, 0.851, 1)
+bg_color = Color(0.863, 0.922, 0.847, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -111,12 +148,12 @@ border_color = Color(0.133, 0.349, 0.196, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_caption_green"]
 font = SubResource("Font_display")
-font_size = 27
+font_size = 22
 font_color = Color(0.11, 0.31, 0.165, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_reward"]
 font = SubResource("Font_display")
-font_size = 50
+font_size = 44
 font_color = Color(0.078, 0.302, 0.137, 1)
 
 [node name="ClaimsBoardSheet" type="Node3D" unique_id=616419837]
@@ -139,7 +176,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.953, 0.925, 0.878, 1)
+color = Color(0.957, 0.929, 0.875, 1)
 
 [node name="FrameBorder" type="Panel" parent="SubViewport" unique_id=828942142]
 anchors_preset = 15
@@ -153,35 +190,63 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_outer_frame")
 
+[node name="InnerHairline" type="Panel" parent="SubViewport" unique_id=828942143]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inner_hairline")
+
 [node name="ContentMargin" type="MarginContainer" parent="SubViewport" unique_id=1285953607]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
 [node name="VBox" type="VBoxContainer" parent="SubViewport/ContentMargin" unique_id=2002417140]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
+
+[node name="HeaderNote" type="Label" parent="SubViewport/ContentMargin/VBox" unique_id=2002417141]
+layout_mode = 2
+text = "AVIATION SECURITY · HANGAR 04"
+label_settings = SubResource("LabelSettings_micro_header")
+horizontal_alignment = 1
 
 [node name="StampBanner" type="PanelContainer" parent="SubViewport/ContentMargin/VBox" unique_id=1929777311]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 68)
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
 
-[node name="StampLabel" type="Label" parent="SubViewport/ContentMargin/VBox/StampBanner" unique_id=1063188143]
+[node name="BannerVBox" type="VBoxContainer" parent="SubViewport/ContentMargin/VBox/StampBanner" unique_id=1929777312]
+layout_mode = 2
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="StampLabel" type="Label" parent="SubViewport/ContentMargin/VBox/StampBanner/BannerVBox" unique_id=1063188143]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 1
-text = "WANTED"
+text = "PROHIBITED"
 label_settings = SubResource("LabelSettings_stamp")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SubBannerLabel" type="Label" parent="SubViewport/ContentMargin/VBox/StampBanner/BannerVBox" unique_id=1063188144]
+layout_mode = 2
+text = "DEPOSIT IN RED TUBE"
+label_settings = SubResource("LabelSettings_sub_banner")
+horizontal_alignment = 1
 
 [node name="PreviewFrame" type="PanelContainer" parent="SubViewport/ContentMargin/VBox" unique_id=1288053843]
 layout_mode = 2
@@ -198,7 +263,7 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 msaa_3d = 2
-size = Vector2i(516, 396)
+size = Vector2i(512, 368)
 render_target_update_mode = 1
 
 [node name="PreviewWorldEnvironment" type="WorldEnvironment" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=422023921]
@@ -214,18 +279,117 @@ far = 10.0
 
 [node name="PreviewSun" type="DirectionalLight3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=560312060]
 transform = Transform3D(0.76604444, -0.45451948, 0.45451948, 0, 0.70710677, 0.70710677, -0.6427876, -0.5416752, 0.5416752, 0, 0, 0)
-light_energy = 1.9
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 2.0
 
 [node name="PreviewRim" type="DirectionalLight3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=389590044]
 transform = Transform3D(-0.76604444, 0.3213938, -0.5566704, 0, 0.8660254, 0.5, 0.6427876, 0.38302222, -0.66341394, 0, 0, 0)
-light_color = Color(0.82, 0.9, 1, 1)
-light_energy = 0.85
+light_color = Color(0.75, 0.88, 1, 1)
+light_energy = 0.95
+
+[node name="ReticleOverlay" type="Control" parent="SubViewport/ContentMargin/VBox/PreviewFrame" unique_id=1288053844]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TL_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 34.0
+offset_bottom = 13.0
+color = Color(0.45, 0.72, 0.78, 0.55)
+
+[node name="TL_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 13.0
+offset_bottom = 34.0
+color = Color(0.45, 0.72, 0.78, 0.55)
+
+[node name="TR_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -34.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 13.0
+grow_horizontal = 0
+color = Color(0.45, 0.72, 0.78, 0.55)
+
+[node name="TR_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -13.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 34.0
+grow_horizontal = 0
+color = Color(0.45, 0.72, 0.78, 0.55)
+
+[node name="BL_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 34.0
+offset_bottom = -10.0
+grow_vertical = 0
+color = Color(0.45, 0.72, 0.78, 0.55)
+
+[node name="BL_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -34.0
+offset_right = 13.0
+offset_bottom = -10.0
+grow_vertical = 0
+color = Color(0.45, 0.72, 0.78, 0.55)
+
+[node name="BR_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -34.0
+offset_top = -13.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0.45, 0.72, 0.78, 0.55)
+
+[node name="BR_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = -34.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0.45, 0.72, 0.78, 0.55)
 
 [node name="ItemPreviewRoot" type="Node3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=364132500]
 unique_name_in_owner = true
 
 [node name="NamePlate" type="PanelContainer" parent="SubViewport/ContentMargin/VBox" unique_id=2050011001]
-custom_minimum_size = Vector2(0, 98)
+custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_name_plate")
 
@@ -240,31 +404,30 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="FooterSplit" type="HBoxContainer" parent="SubViewport/ContentMargin/VBox" unique_id=2050011002]
-custom_minimum_size = Vector2(0, 124)
+custom_minimum_size = Vector2(0, 108)
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TargetCard" type="PanelContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit" unique_id=2050011003]
+[node name="TubeCard" type="PanelContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit" unique_id=2050011003]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_target_card")
+theme_override_styles/panel = SubResource("StyleBoxFlat_tube_card")
 
-[node name="VBox" type="VBoxContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit/TargetCard" unique_id=2050011004]
+[node name="VBox" type="VBoxContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit/TubeCard" unique_id=2050011004]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 2
 alignment = 1
 
-[node name="TargetCaption" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/TargetCard/VBox" unique_id=2050011005]
+[node name="TubeCaption" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/TubeCard/VBox" unique_id=2050011005]
 layout_mode = 2
-text = "SEIZED"
-label_settings = SubResource("LabelSettings_caption_dark")
+text = "DISPOSAL"
+label_settings = SubResource("LabelSettings_caption_red")
 horizontal_alignment = 1
 
-[node name="ProgressLabel" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/TargetCard/VBox" unique_id=622966604]
-unique_name_in_owner = true
+[node name="TubeLabel" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/TubeCard/VBox" unique_id=622966604]
 layout_mode = 2
-text = "0 / 1"
-label_settings = SubResource("LabelSettings_progress")
+text = "RED TUBE"
+label_settings = SubResource("LabelSettings_tube")
 horizontal_alignment = 1
 
 [node name="RewardCard" type="PanelContainer" parent="SubViewport/ContentMargin/VBox/FooterSplit" unique_id=2050011006]
@@ -279,7 +442,7 @@ alignment = 1
 
 [node name="RewardCaption" type="Label" parent="SubViewport/ContentMargin/VBox/FooterSplit/RewardCard/VBox" unique_id=2050011008]
 layout_mode = 2
-text = "REWARD"
+text = "BOUNTY"
 label_settings = SubResource("LabelSettings_caption_green")
 horizontal_alignment = 1
 
@@ -289,3 +452,14 @@ layout_mode = 2
 text = "+60 CR"
 label_settings = SubResource("LabelSettings_reward")
 horizontal_alignment = 1
+
+[node name="Pushpin" type="Panel" parent="SubViewport" unique_id=828942144]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pushpin")

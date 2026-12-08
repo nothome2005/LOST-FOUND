@@ -21,10 +21,21 @@ signal entry_selected(entry_id: StringName)
 var entry_id: StringName = &""
 var _is_unlocked: bool = false
 var _is_selected: bool = false
+var _hover_tween: Tween
 
 
 func _ready() -> void:
+	pivot_offset = size * 0.5
+	resized.connect(_update_pivot)
 	_click_btn.pressed.connect(func() -> void: entry_selected.emit(entry_id))
+	_click_btn.mouse_entered.connect(_on_hover_entered)
+	_click_btn.mouse_exited.connect(_on_hover_exited)
+	_click_btn.button_down.connect(_on_button_down)
+	_click_btn.button_up.connect(_on_button_up)
+
+
+func _update_pivot() -> void:
+	pivot_offset = size * 0.5
 
 
 ## Populates the card with title, right badge, subtitle, status line, unlock state, and optional item icon.
@@ -57,8 +68,41 @@ func configure(
 
 ## Updates selection highlight border.
 func set_selected(selected: bool) -> void:
+	var changed: bool = _is_selected != selected
 	_is_selected = selected
 	_apply_style()
+	if changed and _is_selected and is_inside_tree():
+		_update_pivot()
+		if _hover_tween != null and _hover_tween.is_valid():
+			_hover_tween.kill()
+		var rest: Vector2 = Vector2(1.024, 1.024) if _click_btn.is_hovered() else Vector2.ONE
+		_hover_tween = create_tween()
+		_hover_tween.tween_property(self, "scale", Vector2(1.035, 1.035), 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_hover_tween.tween_property(self, "scale", rest, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _on_hover_entered() -> void:
+	_tween_scale(Vector2(1.024, 1.024), 0.10)
+
+
+func _on_hover_exited() -> void:
+	_tween_scale(Vector2.ONE, 0.13)
+
+
+func _on_button_down() -> void:
+	_tween_scale(Vector2(0.975, 0.975), 0.06)
+
+
+func _on_button_up() -> void:
+	_tween_scale(Vector2(1.024, 1.024) if _click_btn.is_hovered() else Vector2.ONE, 0.11)
+
+
+func _tween_scale(target: Vector2, duration: float) -> void:
+	_update_pivot()
+	if _hover_tween != null and _hover_tween.is_valid():
+		_hover_tween.kill()
+	_hover_tween = create_tween()
+	_hover_tween.tween_property(self, "scale", target, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _apply_style() -> void:
