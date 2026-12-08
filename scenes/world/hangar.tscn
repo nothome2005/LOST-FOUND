@@ -718,7 +718,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.901, 0.327)
 shape = SubResource("Box_intake_back")
 
 [node name="ClaimsBoard" type="StaticBody3D" parent="Equipment" unique_id=1179564625]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 5.52)
+transform = Transform3D(-0.6427876, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.6427876, 3.45, 0, -1.55)
 collision_mask = 0
 script = ExtResource("56_claims")
 
@@ -1184,6 +1184,17 @@ light_bake_mode = 1
 spot_range = 2.4
 spot_angle = 56.0
 spot_angle_attenuation = 0.7
+
+[node name="ClaimsBoardLight" type="SpotLight3D" parent="Lighting" unique_id=934832361]
+transform = Transform3D(-0.6691306, -0.4545195, 0.5877852, 0, 0.7912237, 0.6115268, -0.7431448, 0.4092108, -0.5294292, 2.45, 2.55, -0.65)
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 3.2
+light_volumetric_fog_energy = 0.15
+light_size = 0.12
+light_bake_mode = 1
+spot_range = 4.2
+spot_angle = 48.0
+spot_angle_attenuation = 0.65
 
 [node name="IncomingShelfLampLight" type="OmniLight3D" parent="Lighting" unique_id=1463476623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.36, 1.12, 4.12)

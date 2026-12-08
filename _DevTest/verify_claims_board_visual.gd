@@ -87,7 +87,8 @@ func _run() -> void:
 	var hud: CanvasLayer = world.get_node("HUD")
 	hud.visible = false
 	camera.fov = 55.0
-	player.position = claims_board.global_position + Vector3(0.0, 0.0, -1.65)
+	var front_dir: Vector3 = -claims_board.global_transform.basis.z.normalized()
+	player.position = claims_board.global_position + front_dir * 1.65
 	await _wait_frames(4)
 	camera.look_at(claims_board.global_position + Vector3(0.0, 1.56, 0.0))
 	await _wait_frames(4)
@@ -97,33 +98,31 @@ func _run() -> void:
 
 	# Confiscate wristwatch: item must remain prohibited for the duration of the circular
 	var dm: DirectiveEconomy = root.get_node("Directives") as DirectiveEconomy
+	_check(dm.get_board_entries(4).size() == 1, "Starter circular must have 1 prohibited item")
 	dm.confiscate_item(&"wristwatch", "Wristwatch")
 	_check(dm.is_item_prohibited(&"wristwatch"), "Wristwatch must stay prohibited during active circular")
 	await _wait_frames(6)
 	await _capture("claims_board_redesign_confiscated")
 
-	# Also test edge-case items: long title + flat sunglasses + rotated bottle + expiring soon
+	# Test 4 simultaneous prohibited items (max escalation)
 	var ContrabandEntryScript = preload("res://scripts/resources/contraband_entry.gd")
 	var sheets: Array[ClaimsBoardSheet] = claims_board._sheets
-	if sheets.size() >= 3:
-		var e0 = ContrabandEntryScript.new()
-		e0.item_id = &"sealed_dispatch"
-		e0.display_name = "Sealed Dispatch · Flight 412"
-		e0.reward_per_unit = 150
-
-		var e1 = ContrabandEntryScript.new()
-		e1.item_id = &"sunglasses"
-		e1.display_name = "Sunglasses"
-		e1.reward_per_unit = 50
-
-		var e2 = ContrabandEntryScript.new()
-		e2.item_id = &"water_bottle"
-		e2.display_name = "Water Bottle"
-		e2.reward_per_unit = 35
-
-		sheets[0].setup_entry(e0, "~3 MIN LEFT")
-		sheets[1].setup_entry(e1, "~1 MIN LEFT")
-		sheets[2].setup_entry(e2, "EXPIRING SOON")
+	if sheets.size() >= 4:
+		var specs: Array[Array] = [
+			[&"sealed_dispatch", "Sealed Dispatch", 150],
+			[&"sunglasses", "Sunglasses", 50],
+			[&"water_bottle", "Water Bottle", 35],
+			[&"toy_duck", "Rubber Duck", 40],
+		]
+		var xs: Array[float] = claims_board._compute_slot_x_positions(4)
+		for i: int in range(4):
+			var e = ContrabandEntryScript.new()
+			e.item_id = specs[i][0]
+			e.display_name = specs[i][1]
+			e.reward_per_unit = specs[i][2]
+			sheets[i].position = Vector3(xs[i], ClaimsBoard.BOARD_SURFACE_Y, ClaimsBoard.BOARD_SURFACE_Z)
+			sheets[i].scale = Vector3.ONE * 0.90
+			sheets[i].setup_entry(e)
 		await _wait_frames(6)
 		await _capture("claims_board_redesign_edge_cases")
 
