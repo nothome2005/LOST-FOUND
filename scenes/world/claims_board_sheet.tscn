@@ -1,12 +1,45 @@
 [gd_scene format=3 uid="uid://b2m3s4j5k6l7m"]
 
 [ext_resource type="Script" uid="uid://xvcbual0oqm0" path="res://scenes/world/claims_board_sheet.gd" id="1_sheet"]
+[ext_resource type="Shader" path="res://resources/materials/world/claims_sheet.gdshader" id="2_paper"]
+[ext_resource type="Texture2D" path="res://assets/textures/world/claims_sheet_paper_albedo.png" id="3_paper_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/world/claims_sheet_paper_orm.png" id="4_paper_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/world/claims_sheet_paper_normal.png" id="5_paper_normal"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_sheet"]
 size = Vector2(0.28, 0.38)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sheet"]
-roughness = 0.92
+[sub_resource type="ViewportTexture" id="ViewportTexture_print"]
+resource_local_to_scene = true
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_paper"]
+resource_local_to_scene = true
+shader = ExtResource("2_paper")
+shader_parameter/sheet_texture = SubResource("ViewportTexture_print")
+shader_parameter/paper_albedo = ExtResource("3_paper_albedo")
+shader_parameter/paper_orm = ExtResource("4_paper_orm")
+shader_parameter/paper_normal = ExtResource("5_paper_normal")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pin_head"]
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.005
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pin_head"]
+albedo_color = Color(0.78, 0.14, 0.11, 1)
+metallic = 0.25
+roughness = 0.28
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pin_shaft"]
+top_radius = 0.0022
+bottom_radius = 0.0012
+height = 0.014
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pin_shaft"]
+albedo_color = Color(0.76, 0.78, 0.8, 1)
+metallic = 0.92
+roughness = 0.22
 
 [sub_resource type="SystemFont" id="Font_display"]
 font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "DejaVu Sans", "Liberation Sans")
@@ -81,7 +114,7 @@ content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.11, 0.165, 0.2, 1)
+bg_color = Color(0.055, 0.085, 0.115, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -99,7 +132,7 @@ content_margin_left = 10.0
 content_margin_top = 4.0
 content_margin_right = 10.0
 content_margin_bottom = 4.0
-bg_color = Color(0.91, 0.865, 0.785, 1)
+bg_color = Color(0.95, 0.943, 0.92, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -162,7 +195,20 @@ script = ExtResource("1_sheet")
 [node name="DisplayMesh" type="MeshInstance3D" parent="." unique_id=1285920390]
 unique_name_in_owner = true
 mesh = SubResource("QuadMesh_sheet")
-surface_material_override/0 = SubResource("StandardMaterial3D_sheet")
+surface_material_override/0 = SubResource("ShaderMaterial_paper")
+
+[node name="Pushpin3D" type="Node3D" parent="." unique_id=1285920391]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0.172, 0.007)
+
+[node name="PinHead" type="MeshInstance3D" parent="Pushpin3D" unique_id=1285920392]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.005)
+mesh = SubResource("CylinderMesh_pin_head")
+surface_material_override/0 = SubResource("StandardMaterial3D_pin_head")
+
+[node name="PinShaft" type="MeshInstance3D" parent="Pushpin3D" unique_id=1285920393]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.002)
+mesh = SubResource("CylinderMesh_pin_shaft")
+surface_material_override/0 = SubResource("StandardMaterial3D_pin_shaft")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1731161966]
 unique_name_in_owner = true
@@ -176,7 +222,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.957, 0.929, 0.875, 1)
+color = Color(1, 1, 1, 1)
 
 [node name="FrameBorder" type="Panel" parent="SubViewport" unique_id=828942142]
 anchors_preset = 15
@@ -452,14 +498,3 @@ layout_mode = 2
 text = "+60 CR"
 label_settings = SubResource("LabelSettings_reward")
 horizontal_alignment = 1
-
-[node name="Pushpin" type="Panel" parent="SubViewport" unique_id=828942144]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -12.0
-offset_top = 4.0
-offset_right = 12.0
-offset_bottom = 28.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_pushpin")

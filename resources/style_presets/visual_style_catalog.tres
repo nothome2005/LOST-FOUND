@@ -9,7 +9,10 @@
 [ext_resource type="Resource" uid="uid://ddp5sfmussqan" path="res://resources/style_presets/preset_04_anime_cel.tres" id="7_p4"]
 [ext_resource type="Resource" uid="uid://c08eb6ynrwx5p" path="res://resources/style_presets/preset_05_cartoon_toon.tres" id="8_p5"]
 [ext_resource type="Resource" path="res://resources/style_presets/preset_06_realistic_luggage_outline.tres" id="9_p6"]
+[ext_resource type="Resource" path="res://resources/style_presets/preset_07_grounded_pbr.tres" id="10_p7"]
+[ext_resource type="Resource" path="res://resources/style_presets/preset_08_painted_animation.tres" id="11_p8"]
+[ext_resource type="Resource" path="res://resources/style_presets/preset_09_aviation_cyanotype.tres" id="12_p9"]
 
 [resource]
 script = ExtResource("1_catalog")
-presets = Array[ExtResource("2_preset")]([ExtResource("3_p0"), ExtResource("4_p1"), ExtResource("5_p2"), ExtResource("9_p6"), ExtResource("6_p3"), ExtResource("7_p4"), ExtResource("8_p5")])
+presets = Array[ExtResource("2_preset")]([ExtResource("3_p0"), ExtResource("4_p1"), ExtResource("5_p2"), ExtResource("9_p6"), ExtResource("6_p3"), ExtResource("7_p4"), ExtResource("8_p5"), ExtResource("10_p7"), ExtResource("11_p8"), ExtResource("12_p9")])

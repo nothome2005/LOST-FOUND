@@ -16,3 +16,9 @@ extends Resource
 @export var material: Material
 ## Enables the stencil mask overlay on luggage meshes for luggage-only outline presets.
 @export var requires_luggage_stencil: bool = false
+
+@export_group("World Environment")
+## Replaces the airfield environment, including the sky seen from the hangar.
+@export var exterior_environment: Environment
+## Scene with a replacement for the daytime sun and any additional airfield lights.
+@export var exterior_lighting: PackedScene

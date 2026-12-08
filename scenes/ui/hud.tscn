@@ -227,6 +227,41 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="DossierBadgePanelStyle"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.075, 0.118, 0.11, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.72, 0.34, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.03, 0.05, 0.04, 0.5)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="DossierKeycapStyle"]
+content_margin_left = 7.0
+content_margin_top = 3.0
+content_margin_right = 7.0
+content_margin_bottom = 3.0
+bg_color = Color(0.94, 0.76, 0.36, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.55, 0.38, 0.12, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [node name="HUD" type="CanvasLayer" unique_id=2129769253 groups=["hud"]]
 process_mode = 3
 script = ExtResource("1_script")
@@ -268,6 +303,8 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Brand" type="VBoxContainer" parent="Layout/Rows/Header" unique_id=1249469527]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -286,10 +323,13 @@ text = "LOST & FOUND SERVICE"
 
 [node name="Terminal" type="VBoxContainer" parent="Layout/Rows/Header" unique_id=1462724131]
 layout_mode = 2
+size_flags_horizontal = 10
 mouse_filter = 2
 theme_override_constants/separation = 5
 
 [node name="TerminalName" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=134683241]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "TERMINAL 04  /  MORNING SHIFT"
@@ -297,6 +337,7 @@ horizontal_alignment = 2
 
 [node name="CarryStatus" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=1280041058]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.83, 0.79, 1)
 theme_override_font_sizes/font_size = 12
@@ -391,6 +432,8 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Footer" type="HBoxContainer" parent="Layout/Rows" unique_id=127903476]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 mouse_filter = 2
 
@@ -661,24 +704,17 @@ text = "4"
 
 [node name="TechTreeHudBadge" type="PanelContainer" parent="."]
 unique_name_in_owner = true
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -96.0
-offset_top = -114.0
-offset_right = -24.0
-offset_bottom = -46.0
-grow_horizontal = 0
-grow_vertical = 0
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 216.0
+offset_bottom = 78.0
 mouse_filter = 1
 theme = ExtResource("2_theme")
-theme_override_styles/panel = SubResource("ToolBarPanelStyle")
+theme_override_styles/panel = SubResource("DossierBadgePanelStyle")
 
 [node name="TechTreeHudBtn" type="Button" parent="TechTreeHudBadge"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(58, 56)
+custom_minimum_size = Vector2(180, 48)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -686,7 +722,7 @@ theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
 theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
 theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
 
-[node name="IconPad" type="MarginContainer" parent="TechTreeHudBadge/TechTreeHudBtn"]
+[node name="ContentPad" type="MarginContainer" parent="TechTreeHudBadge/TechTreeHudBtn"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -694,49 +730,60 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
 
-[node name="Icon" type="TextureRect" parent="TechTreeHudBadge/TechTreeHudBtn/IconPad"]
+[node name="Row" type="HBoxContainer" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad"]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+modulate = Color(0.96, 0.93, 0.85, 1)
 texture = ExtResource("31_tech_hud_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="KeyPad" type="MarginContainer" parent="TechTreeHudBadge/TechTreeHudBtn"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Labels" type="VBoxContainer" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 2
+theme_override_constants/separation = -2
 
-[node name="KeyLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/KeyPad"]
+[node name="TitleLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row/Labels"]
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.96, 0.78, 0.4, 0.95)
+theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
 theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 10
-text = "TAB"
+theme_override_font_sizes/font_size = 12
+text = "DOSSIER"
 
-[node name="BottomLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/KeyPad"]
+[node name="SubLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row/Labels"]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.86, 0.9, 0.87, 0.9)
+theme_override_colors/font_color = Color(0.9, 0.75, 0.44, 0.95)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 9
-text = "TECH"
-horizontal_alignment = 1
+text = "TECH & LOGS"
+
+[node name="Keycap" type="PanelContainer" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DossierKeycapStyle")
+
+[node name="KeyLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row/Keycap"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.08, 0.04, 1)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 11
+text = "TAB"
 
 [node name="TechTreeNotifyDot" type="ColorRect" parent="TechTreeHudBadge/TechTreeHudBtn"]
 unique_name_in_owner = true

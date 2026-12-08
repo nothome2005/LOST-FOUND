@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[node name="CyanotypeAirfieldLighting" type="Node3D"]
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.27712092, -0.45219386, 0.84777635, 0, 0.88233286, 0.4706259, -0.96083504, -0.13042028, 0.24451289, 0, 0, 0)
+light_color = Color(0.64, 0.77, 1, 1)
+light_energy = 0.43
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.32
+light_angular_distance = 0.55
+light_bake_mode = 0
+shadow_enabled = true
+shadow_blur = 1.1
+directional_shadow_split_1 = 0.1
+directional_shadow_split_2 = 0.24
+directional_shadow_split_3 = 0.52
+directional_shadow_max_distance = 65.0
+
+[node name="ApronFloodlight" type="SpotLight3D" parent="."]
+position = Vector3(14.83, 6.55, 15.78)
+rotation_degrees = Vector3(-32, 47, 0)
+light_color = Color(1, 0.87, 0.69, 1)
+light_energy = 9.0
+light_volumetric_fog_energy = 0.30
+light_bake_mode = 0
+shadow_enabled = true
+spot_range = 26.0
+spot_attenuation = 0.8
+spot_angle = 43.0
+spot_angle_attenuation = 1.6
+
+[node name="ServiceFloodlight" type="SpotLight3D" parent="."]
+position = Vector3(15.83, 6.55, -8)
+rotation_degrees = Vector3(-29, 139, 0)
+light_color = Color(0.76, 0.85, 1, 1)
+light_energy = 7.0
+light_volumetric_fog_energy = 0.26
+light_bake_mode = 0
+shadow_enabled = true
+spot_range = 27.0
+spot_attenuation = 0.88
+spot_angle = 43.0
+spot_angle_attenuation = 1.65

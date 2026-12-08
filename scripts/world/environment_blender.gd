@@ -13,6 +13,14 @@ signal interior_changed(inside: bool)
 ## Fade time between the exterior and interior environments.
 @export_range(0.1, 5.0, 0.1, "suffix:s") var transition_duration: float = 1.2
 
+@export_group("Exterior")
+## Spatial parent for the optional lighting scene supplied by the current style.
+@export var exterior_light_anchor: Node3D
+## Equirectangular cover textures in menu order, starting with Cirrus.
+@export var cloud_covers: Array[Texture2D]
+## Amount of blue removed from the sky gradient in the Overcast preset.
+@export_range(0.0, 1.0, 0.05) var overcast_desaturation: float = 0.85
+
 @export_group("Sun Shadows")
 ## Primary directional sun light whose shadow cascades adapt between interior and airfield.
 @export var sun_light: DirectionalLight3D
@@ -41,7 +49,12 @@ const INTERIOR_FOG_OFF: Array[StringName] = [
 
 @onready var interior_zone: Area3D = %InteriorZone
 
+var _daytime_environment: Environment
+var _daytime_sun_visible: bool
+var _settings: GameSettings
 var _exterior: Environment
+var _exterior_light_scene: PackedScene
+var _exterior_lights: Node
 var _interior_values: Dictionary[StringName, Variant] = {}
 var _blend: float = 0.0
 var _tween: Tween
@@ -49,10 +62,83 @@ var _tween: Tween
 
 func _ready() -> void:
 	assert(interior_environment != null, "Interior environment must be assigned!")
-	_exterior = environment
-	environment = _exterior.duplicate()
+	_daytime_environment = environment
+	_daytime_sun_visible = sun_light != null and sun_light.visible
 	_cache_interior_values()
+	_settings = get_node_or_null("/root/Settings") as GameSettings
+	if _settings != null:
+		_settings.visual_style_changed.connect(_on_visual_style_changed)
+		_settings.cloud_style_changed.connect(_on_cloud_style_changed)
+	_on_visual_style_changed(_settings.visual_style_id if _settings != null else &"original")
 	_snap_to_player.call_deferred()
+
+
+## Changes the exterior while preserving the current position in the indoor blend.
+func _on_visual_style_changed(style_id: StringName) -> void:
+	var preset: VisualStylePreset = _settings.get_visual_style_preset(style_id) if _settings != null else null
+	var next_environment: Environment = _daytime_environment
+	var next_lighting: PackedScene
+	if preset != null:
+		if preset.exterior_environment != null:
+			next_environment = preset.exterior_environment
+		next_lighting = preset.exterior_lighting
+
+	_set_exterior_lights(next_lighting)
+	if next_environment != _exterior:
+		_exterior = next_environment
+		environment = _exterior.duplicate() as Environment
+		if _settings != null:
+			_on_cloud_style_changed(_settings.cloud_style)
+		_apply(_blend)
+
+
+## Swaps the background on selection or when a visual style supplies a different sky.
+func _on_cloud_style_changed(style: int) -> void:
+	var base_sky: Sky = _exterior.sky
+	var cover_index: int = style - 1
+	if (cover_index < 0 or cover_index >= cloud_covers.size() or cloud_covers[cover_index] == null
+			or base_sky == null):
+		environment.sky = base_sky
+		return
+	var cover: Texture2D = cloud_covers[cover_index]
+	var base_material: Material = base_sky.sky_material
+	var cloud_material: Material
+	if base_material is ProceduralSkyMaterial:
+		var procedural: ProceduralSkyMaterial = base_material.duplicate() as ProceduralSkyMaterial
+		procedural.sky_cover = cover
+		if style == GameSettings.CloudStyle.OVERCAST:
+			var top_color: Color = procedural.sky_top_color
+			var luminance: float = top_color.get_luminance()
+			procedural.sky_top_color = top_color.lerp(Color(luminance, luminance, luminance), overcast_desaturation)
+		cloud_material = procedural
+	elif base_material is ShaderMaterial and base_material.get_shader_parameter(&"clouds_enabled") is bool:
+		var shader_material: ShaderMaterial = base_material.duplicate() as ShaderMaterial
+		shader_material.set_shader_parameter(&"cloud_cover", cover)
+		shader_material.set_shader_parameter(&"clouds_enabled", true)
+		cloud_material = shader_material
+	else:
+		environment.sky = base_sky
+		return
+	var cloud_sky: Sky = base_sky.duplicate() as Sky
+	cloud_sky.sky_material = cloud_material
+	cloud_sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
+	environment.sky = cloud_sky
+
+
+## Swaps authored light rigs and restores the scene's original sun visibility on reset.
+func _set_exterior_lights(next_lighting: PackedScene) -> void:
+	if next_lighting == _exterior_light_scene or exterior_light_anchor == null:
+		return
+	if _exterior_lights != null:
+		exterior_light_anchor.remove_child(_exterior_lights)
+		_exterior_lights.queue_free()
+		_exterior_lights = null
+	_exterior_light_scene = next_lighting
+	if next_lighting != null:
+		_exterior_lights = next_lighting.instantiate()
+		exterior_light_anchor.add_child(_exterior_lights)
+	if sun_light != null:
+		sun_light.visible = _exterior_lights == null and _daytime_sun_visible
 
 
 func _on_interior_zone_body_entered(_body: Node3D) -> void:

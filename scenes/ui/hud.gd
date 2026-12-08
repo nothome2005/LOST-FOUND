@@ -9,6 +9,9 @@ signal tool_slot_pressed(tool_id: StringName)
 @export var inspection_cursors: Dictionary[StringName, Texture2D]
 ## Pixel where the glove makes contact or the neutral ring is centered.
 @export var inspection_cursor_hotspot: Vector2 = Vector2(16, 16)
+@export_group("Debug HUD")
+## Shows extra prototype/debug HUD labels (brand, shift name, carry status, goal/controls hints).
+@export var debug_hud_enabled: bool = false
 @export_group("Tool Hotbar")
 @export var tool_slot_normal_style: StyleBox
 @export var tool_slot_active_style: StyleBox
@@ -48,6 +51,9 @@ signal tool_slot_pressed(tool_id: StringName)
 @onready var _achievement_toast_desc: Label = get_node_or_null("%AchievementToastDesc") as Label
 @onready var _speech_panel: PanelContainer = get_node_or_null("%SpeechPanel") as PanelContainer
 @onready var _speech_label: Label = get_node_or_null("%SpeechLabel") as Label
+@onready var _debug_brand: Control = get_node_or_null("%Brand") as Control
+@onready var _debug_terminal_name: Control = get_node_or_null("%TerminalName") as Control
+@onready var _debug_footer: Control = get_node_or_null("%Footer") as Control
 @onready var tech_tree_overlay: TechTreeOverlay = get_node_or_null("%TechTreeOverlay") as TechTreeOverlay
 
 var _toast_tween: Tween
@@ -107,6 +113,7 @@ func _ready() -> void:
 	_refresh_tool_hotbar()
 	_refresh_tech_tree_badge()
 	_refresh_context_dock()
+	_apply_debug_hud_visibility()
 
 
 func _on_visual_style_changed(style_id: StringName) -> void:
@@ -279,8 +286,12 @@ func _process(_delta: float) -> void:
 	context_panel.visible = _context_active and not tagged and not _tech_tree_open
 
 
-## Handles Tab shortcut for toggling the paper dossier tech tree.
+## Handles Tab shortcut for toggling the paper dossier tech tree and F3 for debug HUD.
 func _unhandled_input(event: InputEvent) -> void:
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_F3:
+		set_debug_hud(not debug_hud_enabled)
+		get_viewport().set_input_as_handled()
+		return
 	if tech_tree_overlay == null:
 		return
 	if event.is_action_pressed(&"toggle_tech_tree"):
@@ -335,6 +346,23 @@ func _on_tech_tree_closed() -> void:
 	var inspecting: bool = player_node != null and bool(player_node.call(&"is_inspecting"))
 	if not get_tree().paused and not inspecting:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _apply_debug_hud_visibility() -> void:
+	if _debug_brand != null:
+		_debug_brand.visible = debug_hud_enabled
+	if _debug_terminal_name != null:
+		_debug_terminal_name.visible = debug_hud_enabled
+	if carry_status != null:
+		carry_status.visible = debug_hud_enabled
+	if _debug_footer != null:
+		_debug_footer.visible = debug_hud_enabled
+
+
+## Toggles optional debug/prototype HUD labels (also bound to F3 in debug builds).
+func set_debug_hud(enabled: bool) -> void:
+	debug_hud_enabled = enabled
+	_apply_debug_hud_visibility()
 
 
 func _sync_hud_visibility() -> void:
