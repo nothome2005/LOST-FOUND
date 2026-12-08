@@ -235,8 +235,6 @@ def _hangar_floor(root, m):
         box("ExpansionJoint", (x, 0, -.003), (.009, 4.0, .005), m["steel_dark"], root, 0)
     for x in (-1.65, 1.65):
         box("LaneMark", (x, 0, .0005), (.056, 4.0, .004), m["yellow"], root, 0)
-    for y in (-1.83, 1.83):
-        box("PaintDash", (0, y, .0005), (.16, .164, .004), m["cream"], root, 0)
 
 
 def _hangar_wall(root, m):
@@ -661,20 +659,43 @@ def _electrical_panel(root, m):
 
 
 def _fire_extinguisher(root, m):
-    box("Bracket", (0, .018, 0), (.20, .036, .30), m["steel_dark"], root, .004)
-    box("BracketArm", (0, .058, 0), (.06, .05, .05), m["steel_dark"], root, .003)
-    cylinder("Body", (0, .115, -.10), .075, .50, m["red"], root, sides=14)
-    cylinder("Shoulder", (0, .115, .165), .075, .045, m["red"], root, upper=.032)
-    cylinder("Neck", (0, .115, .21), .024, .05, m["dark"], root)
-    box("Valve", (0, .115, .247), (.07, .05, .04), m["dark"], root, .004)
-    box("Lever", (0, .135, .272), (.045, .09, .014), m["dark"], root, .003)
-    tube("Hose", [(.055, .19, .24), (.12, .205, .10), (.125, .19, -.22), (.10, .185, -.30)],
-         .012, m["rubber"], root, sides=6)
-    box("Nozzle", (.10, .185, -.325), (.035, .03, .06), m["dark"], root, .003)
-    box("Sign", (0, .012, .43), (.19, .014, .22), m["cream"], root, .002)
-    box("SignHead", (0, .022, .505), (.19, .004, .06), m["red"], root, .001)
-    box("SignMark", (0, .022, .41), (.055, .005, .09), m["red"], root, .001)
-    box("SignLabel", (0, .022, .35), (.11, .005, .02), m["dark"], root, .001)
+    # Wall mount bracket with retention strap
+    box("Bracket", (0, .014, .02), (.18, .024, .34), m["steel_dark"], root, .004)
+    for sx in (-.065, .065):
+        for sz in (-.12, .15):
+            cylinder("Bolt", (sx, .028, sz), .008, .008, m["chrome"], root, axis="Y", sides=8)
+    box("BracketHook", (0, .052, .12), (.05, .055, .04), m["dark"], root, .003)
+    cylinder("Strap", (0, .115, -.08), .082, .024, m["dark"], root, sides=20)
+    # Glossy safety-red tank with foot ring and domed shoulder
+    cylinder("FootRing", (0, .115, -.355), .079, .024, m["dark"], root, sides=24)
+    cylinder("Body", (0, .115, -.105), .077, .48, m["red_gloss"], root, sides=24)
+    cylinder("ShoulderLow", (0, .115, .152), .077, .036, m["red_gloss"], root, upper=.060, sides=24)
+    cylinder("ShoulderTop", (0, .115, .184), .060, .028, m["red_gloss"], root, upper=.028, sides=24)
+    # Front instruction decal band
+    box("DecalPlate", (0, .191, -.05), (.088, .004, .18), m["cream"], root, .001)
+    box("DecalHeader", (0, .194, .015), (.078, .003, .032), m["dark"], root, 0)
+    for lz in (-.025, -.055, -.085, -.112):
+        box("DecalLine", (0, .194, lz), (.068, .002, .010), m["dark"], root, 0)
+    # Brass valve, pressure gauge, squeeze levers & yellow pull pin
+    cylinder("Neck", (0, .115, .212), .024, .034, m["brass"], root, sides=14)
+    box("ValveBody", (0, .115, .245), (.056, .044, .042), m["brass"], root, .004)
+    cylinder("GaugeBezel", (0, .142, .245), .017, .014, m["chrome"], root, axis="Y", sides=14)
+    cylinder("GaugeFace", (0, .150, .245), .013, .004, m["cream"], root, axis="Y", sides=12)
+    box("GaugeGreen", (0, .153, .249), (.012, .002, .006), m["green_lit"], root, 0)
+    box("CarryHandle", (0, .105, .268), (.022, .105, .014), m["dark"], root, .003, rotation=(math.radians(-8), 0, 0))
+    box("SqueezeLever", (0, .100, .295), (.022, .115, .012), m["dark"], root, .003, rotation=(math.radians(-18), 0, 0))
+    cylinder("PullPin", (-.038, .125, .258), .014, .005, m["yellow"], root, axis="X", sides=12)
+    # Curved rubber hose clipped to side + flared conical horn nozzle
+    tube("Hose", [(.028, .120, .242), (.092, .142, .210), (.115, .145, .06),
+                  (.112, .140, -.12), (.105, .135, -.25)],
+         .011, m["rubber"], root, sides=8)
+    cylinder("NozzleCollar", (.105, .135, -.265), .016, .024, m["brass"], root, sides=12)
+    cylinder("NozzleHorn", (.105, .135, -.315), .030, .085, m["dark"], root, upper=.015, sides=16)
+    # Clean safety wall placard above
+    box("Sign", (0, .010, .44), (.20, .012, .23), m["cream"], root, .002)
+    box("SignBorder", (0, .017, .515), (.185, .004, .058), m["red_gloss"], root, .001)
+    box("SignIcon", (0, .017, .425), (.052, .004, .092), m["red_gloss"], root, .001)
+    box("SignText", (0, .017, .355), (.12, .004, .018), m["dark"], root, .001)
 
 
 def _wall_clock(root, m):
@@ -701,13 +722,39 @@ def _wall_clock(root, m):
 
 
 def _pendant_lamp(root, m):
-    box("CeilingCap", (0, 0, -.018), (.11, .11, .036), m["steel_dark"], root)
-    tube("DropCable", [(0, 0, -.03), (0, 0, -1.04)], .007, m["rubber"], root, sides=6)
-    cylinder("Socket", (0, 0, -1.075), .048, .10, m["dark"], root)
-    cylinder("Shade", (0, 0, -1.26), .30, .23, m["steel_dark"], root, upper=.075)
-    cylinder("ShadeRim", (0, 0, -1.375), .303, .024, m["dark"], root)
-    cylinder("BulbStem", (0, 0, -1.40), .026, .05, m["dark"], root)
-    cylinder("Bulb", (0, 0, -1.455), .060, .085, m["bulb"], root, upper=.042)
+    # Turned ceiling canopy rosette + strain-relief collar
+    cylinder("CeilingRosette", (0, 0, -.016), .072, .032, m["dark"], root, upper=.055, sides=18)
+    cylinder("StrainRelief", (0, 0, -.044), .018, .028, m["brass"], root, upper=.026, sides=12)
+    tube("DropCable", [(0, 0, -.052), (0, 0, -1.01)], .008, m["rubber"], root, sides=8)
+    # Stepped ventilated industrial socket neck
+    cylinder("CordGrip", (0, 0, -1.03), .022, .042, m["brass"], root, upper=.014, sides=14)
+    cylinder("SocketUpper", (0, 0, -1.085), .054, .078, m["dark"], root, upper=.046, sides=20)
+    for i in range(6):
+        ang = i * math.tau / 6
+        box("VentFin", (math.cos(ang) * .053, math.sin(ang) * .053, -1.085),
+            (.012, .016, .045), m["brass"], root, .001, rotation=(0, 0, ang))
+    cylinder("ShadeCollar", (0, 0, -1.142), .078, .042, m["steel_dark"], root, upper=.056, sides=24)
+    # Vintage stepped industrial enamel dome shade + bright cream inner reflector
+    cylinder("ShadeUpper", (0, 0, -1.215), .215, .105, m["steel_dark"], root, upper=.078, sides=24)
+    cylinder("ShadeFlare", (0, 0, -1.315), .305, .105, m["steel_dark"], root, upper=.215, sides=24)
+    cylinder("ShadeRolledRim", (0, 0, -1.372), .312, .022, m["dark"], root, upper=.305, sides=24)
+    cylinder("InnerReflector", (0, 0, -1.320), .292, .095, m["enamel_inner"], root, upper=.205, sides=24)
+    # Brass lamp holder + rounded pear-shaped Edison bulb + protective wire guard
+    cylinder("LampHolder", (0, 0, -1.335), .028, .052, m["brass"], root, sides=14)
+    cylinder("BulbNeck", (0, 0, -1.378), .030, .036, m["bulb"], root, upper=.022, sides=16)
+    sphere("BulbGlobe", (0, 0, -1.425), (.088, .088, .096), m["bulb"], root, segments=16, belts=10)
+    # 4-rib wire bulb cage
+    for i in range(4):
+        ang = i * math.tau / 4
+        ca, sa = math.cos(ang), math.sin(ang)
+        tube("CageRib", [
+            (ca * .085, sa * .085, -1.355),
+            (ca * .092, sa * .092, -1.430),
+            (ca * .060, sa * .060, -1.488),
+            (0.0, 0.0, -1.502),
+        ], .0038, m["dark"], root, sides=5)
+    ring_pts = [(math.cos(i * math.tau / 16) * .090, math.sin(i * math.tau / 16) * .090, -1.425) for i in range(16)]
+    tube("CageBand", ring_pts, .0038, m["dark"], root, sides=5, closed=True)
 
 
 def _shelving_rack(root, m):
@@ -726,23 +773,73 @@ def _shelving_rack(root, m):
 
 
 def _cardboard_box(root, m):
-    box("BoxBody", (0, 0, .17), (.52, .40, .34), m["cardboard"], root, .006)
-    box("TapeTop", (0, 0, .342), (.075, .402, .006), m["tape"], root, .001)
-    box("FlapSeam", (0, 0, .341), (.526, .004, .004), m["cardboard_dark"], root, 0)
-    box("Label", (.16, .202, .24), (.12, .004, .09), m["paper"], root, .001)
-    box("LabelLine", (.16, .205, .225), (.08, .002, .012), m["dark"], root, 0)
-    box("SideMark", (-.259, .07, .19), (.006, .09, .05), m["cardboard_dark"], root, 0)
+    box("BoxBody", (0, 0, .17), (.52, .40, .34), m["cardboard"], root, .007)
+    # Continuous packing tape across top and folded down both front & back ends
+    box("TapeTop", (0, 0, .343), (.074, .406, .005), m["tape"], root, .001)
+    for sy in (-.202, .202):
+        box("TapeFold", (0, sy, .295), (.074, .005, .096), m["tape"], root, .001)
+    # Top flap seam + subtle cross seam
+    box("FlapSeam", (0, 0, .341), (.522, .005, .004), m["cardboard_dark"], root, 0)
+    # Recessed side hand-hold slots (flush dark cutouts)
+    for sx in (-.260, .260):
+        box("HandSlot", (sx, 0, .245), (.003, .105, .032), m["cardboard_dark"], root, 0)
+    # Shipping label with header + barcode stripes + red Fragile stamp
+    box("Label", (.13, .203, .225), (.15, .004, .105), m["paper"], root, .001)
+    box("LabelHead", (.13, .206, .258), (.13, .002, .016), m["dark"], root, 0)
+    for bx in (.08, .10, .115, .135, .155, .175):
+        box("Barcode", (bx, .206, .205), (.008, .002, .032), m["dark"], root, 0)
+    box("FragileStamp", (-.15, .203, .255), (.085, .004, .038), m["red"], root, .001)
+    box("SideMark", (-.261, .09, .15), (.004, .10, .055), m["cardboard_dark"], root, 0)
 
 
 def _cardboard_box_open(root, m):
-    box("BoxBody", (0, 0, .17), (.52, .40, .34), m["cardboard"], root, .006)
-    box("BoxInterior", (0, 0, .336), (.47, .35, .01), m["cardboard_dark"], root, 0)
-    box("FrontFlap", (0, .200, .415), (.52, .018, .175), m["cardboard"], root, .003)
-    box("BackFlap", (0, -.200, .415), (.52, .018, .175), m["cardboard"], root, .003)
-    box("LeftFlap", (-.255, 0, .412), (.018, .36, .165), m["cardboard"], root, .003)
-    box("RightFlap", (.255, 0, .412), (.018, .36, .165), m["cardboard"], root, .003)
-    sphere("PackingPaper", (0, 0, .315), (.30, .24, .14), m["paper"], root, segments=10, belts=5)
-    box("Tag", (.18, .209, .39), (.09, .004, .06), m["paper"], root, .001)
+    # Real hollow 4-wall corrugated box + floor
+    wall_t = .018
+    box("BoxFloor", (0, 0, .012), (.52, .40, .024), m["cardboard_dark"], root, .003)
+    box("WallFront", (0, .191, .17), (.52, wall_t, .34), m["cardboard"], root, .004)
+    box("WallBack", (0, -.191, .17), (.52, wall_t, .34), m["cardboard"], root, .004)
+    box("WallLeft", (-.251, 0, .17), (wall_t, .365, .34), m["cardboard"], root, .004)
+    box("WallRight", (.251, 0, .17), (wall_t, .365, .34), m["cardboard"], root, .004)
+    # Side hand-holds (flush dark cutouts)
+    for sx in (-.260, .260):
+        box("HandSlot", (sx, 0, .24), (.003, .10, .030), m["cardboard_dark"], root, 0)
+    # Hinged open flaps pivoted cleanly from the top box rim (z = 0.34)
+    z_hinge = .338
+    half_fb = .085
+    half_lr = .080
+    a_front = math.radians(38)
+    a_back = math.radians(46)
+    a_left = math.radians(34)
+    a_right = math.radians(42)
+    box("FrontFlap", (0, .193 + half_fb * math.sin(a_front), z_hinge + half_fb * math.cos(a_front)),
+        (.514, .012, half_fb * 2), m["cardboard"], root, .002, rotation=(-a_front, 0, 0))
+    box("BackFlap", (0, -.193 - half_fb * math.sin(a_back), z_hinge + half_fb * math.cos(a_back)),
+        (.514, .012, half_fb * 2), m["cardboard"], root, .002, rotation=(a_back, 0, 0))
+    box("LeftFlap", (-.253 - half_lr * math.sin(a_left), 0, z_hinge + half_lr * math.cos(a_left)),
+        (.012, .362, half_lr * 2), m["cardboard"], root, .002, rotation=(0, -a_left, 0))
+    box("RightFlap", (.253 + half_lr * math.sin(a_right), 0, z_hinge + half_lr * math.cos(a_right)),
+        (.012, .362, half_lr * 2), m["cardboard"], root, .002, rotation=(0, a_right, 0))
+    # Torn packing tape glued flush to the outer face of FrontFlap
+    tape_d = .115
+    tape_off = .008
+    box("TornTape", (
+        .05,
+        .193 + tape_d * math.sin(a_front) + tape_off * math.cos(a_front),
+        z_hinge + tape_d * math.cos(a_front) - tape_off * math.sin(a_front),
+    ), (.068, .004, .095), m["tape"], root, .001, rotation=(-a_front, 0, 0))
+    # Contents inside: stacked archive folders + angled parcel + folded paper sheets (no egg sphere!)
+    box("InnerParcel", (-.10, -.03, .13), (.22, .24, .20), m["cardboard_dark"], root, .004,
+        rotation=(0, 0, math.radians(7)))
+    box("InnerFolderA", (.11, .02, .16), (.16, .24, .032), m["cream"], root, .002,
+        rotation=(math.radians(8), math.radians(-12), math.radians(-14)))
+    box("InnerFolderB", (.10, -.01, .21), (.15, .23, .028), m["sticky"], root, .002,
+        rotation=(math.radians(-6), math.radians(-16), math.radians(6)))
+    box("PaperSheetA", (-.02, .05, .265), (.20, .15, .008), m["paper"], root, .001,
+        rotation=(math.radians(18), math.radians(12), math.radians(-22)))
+    box("PaperSheetB", (.06, -.04, .285), (.17, .14, .008), m["paper"], root, .001,
+        rotation=(math.radians(-14), math.radians(-20), math.radians(16)))
+    box("Label", (.14, .203, .21), (.13, .004, .09), m["paper"], root, .001)
+    box("LabelBar", (.14, .206, .232), (.10, .002, .014), m["dark"], root, 0)
 
 
 def _wooden_pallet(root, m):
@@ -758,15 +855,30 @@ def _wooden_pallet(root, m):
 
 
 def _steel_drum(root, m):
-    cylinder("Body", (0, 0, .43), .285, .86, m["drum"], root, sides=20)
-    for z in (.20, .62):
-        cylinder("Hoop", (0, 0, z), .298, .045, m["drum_dark"], root, sides=20)
-    cylinder("BottomRim", (0, 0, .022), .295, .045, m["drum_dark"], root, sides=20)
-    cylinder("TopRim", (0, 0, .855), .295, .035, m["drum_dark"], root, sides=20)
-    cylinder("Lid", (0, 0, .878), .268, .016, m["drum"], root, sides=20)
-    for x in (-.13, .13):
-        cylinder("Bung", (x, 0, .89), .028, .016, m["drum_dark"], root, sides=8)
-    box("Label", (0, -.283, .50), (.18, .012, .10), m["yellow"], root, .001)
+    # Two-tone painted 55-gallon industrial steel barrel (slate-teal + weathered cream belly band)
+    cylinder("BodyLower", (0, 0, .15), .285, .30, m["drum"], root, sides=28)
+    cylinder("BodyBand", (0, 0, .43), .287, .26, m["drum_band"], root, sides=28)
+    cylinder("BodyUpper", (0, 0, .71), .285, .30, m["drum"], root, sides=28)
+    # Bold swedged rolling hoops + rolled top/bottom chime rims
+    for z in (.28, .58):
+        cylinder("HoopCore", (0, 0, z), .302, .036, m["drum_dark"], root, sides=28)
+        cylinder("HoopTop", (0, 0, z + .024), .302, .014, m["drum_dark"], root, upper=.286, sides=28)
+        cylinder("HoopBot", (0, 0, z - .024), .286, .014, m["drum_dark"], root, upper=.302, sides=28)
+    cylinder("BottomChime", (0, 0, .022), .298, .044, m["drum_dark"], root, sides=28)
+    # Recessed top head with chime rim + 2" and 3/4" brass bung plugs
+    cylinder("TopChime", (0, 0, .868), .298, .042, m["drum_dark"], root, sides=28)
+    cylinder("RecessedHead", (0, 0, .852), .278, .016, m["drum"], root, sides=28)
+    cylinder("MainBung", (-.135, .04, .868), .032, .020, m["brass"], root, sides=12)
+    box("MainBungSlot", (-.135, .04, .879), (.044, .010, .006), m["dark"], root, .001)
+    cylinder("VentBung", (.145, -.05, .868), .020, .018, m["brass"], root, sides=10)
+    # Hazard diamond & stencil bars on front belly band
+    box("HazardDiamond", (0, -.289, .43), (.11, .008, .11), m["yellow"], root, .002,
+        rotation=(0, math.radians(45), 0))
+    box("HazardInner", (0, -.294, .43), (.082, .004, .082), m["red_gloss"], root, .001,
+        rotation=(0, math.radians(45), 0))
+    for sx in (-.13, .13):
+        box("StencilBar", (sx, -.289, .46), (.055, .004, .014), m["dark"], root, 0)
+        box("StencilBarLow", (sx, -.289, .40), (.045, .004, .010), m["dark"], root, 0)
 
 
 def _traffic_cone(root, m):
@@ -777,13 +889,37 @@ def _traffic_cone(root, m):
 
 
 def _trash_bin(root, m):
-    cylinder("Body", (0, 0, .32), .255, .64, m["bin"], root, sides=18)
-    cylinder("BottomRim", (0, 0, .028), .265, .056, m["dark"], root, sides=18)
-    cylinder("TopRim", (0, 0, .642), .262, .05, m["dark"], root, sides=18)
-    cylinder("Liner", (0, 0, .652), .205, .028, m["liner"], root, sides=14)
-    for x, y, size in ((.34, .10, (.105, .095, .09)), (.28, -.12, (.085, .07, .07)),
-                       (-.30, .16, (.07, .06, .05))):
-        sphere("PaperWad", (x, y, size[2] * .5), size, m["paper"], root, segments=8, belts=4)
+    # Tapered ribbed industrial workshop trash bin with swing-top dome hood (no stray spheres!)
+    cylinder("BaseBumper", (0, 0, .022), .224, .044, m["rubber"], root, sides=24)
+    cylinder("Body", (0, 0, .285), .216, .49, m["bin"], root, upper=.248, sides=24)
+    # 12 vertical stiffening flutes around the drum
+    for i in range(12):
+        ang = i * math.tau / 12
+        r = .235
+        box("Rib", (math.cos(ang) * r, math.sin(ang) * r, .285),
+            (.014, .018, .41), m["drum_dark"], root, .002, rotation=(0, 0, ang))
+    # Side steel carry handles
+    for sx in (-1, 1):
+        tube("SideHandle", [
+            (sx * .246, -.055, .44),
+            (sx * .278, -.050, .435),
+            (sx * .278, .050, .435),
+            (sx * .246, .055, .44),
+        ], .008, m["chrome"], root, sides=6)
+    # Folded dark plastic trash liner overhanging upper rim
+    cylinder("LinerCollar", (0, 0, .520), .256, .062, m["liner"], root, upper=.254, sides=24)
+    cylinder("TopRim", (0, 0, .555), .260, .026, m["dark"], root, sides=24)
+    # Industrial dome swing-top hood with stainless push flap
+    cylinder("DomeLower", (0, 0, .600), .254, .068, m["bin"], root, upper=.218, sides=24)
+    cylinder("DomeUpper", (0, 0, .654), .218, .042, m["bin"], root, upper=.145, sides=24)
+    cylinder("DomeCap", (0, 0, .682), .145, .016, m["dark"], root, sides=20)
+    # Front swing-door frame + recessed stainless push flap
+    box("FlapFrame", (0, -.215, .615), (.23, .042, .11), m["dark"], root, .005,
+        rotation=(math.radians(24), 0, 0))
+    box("PushFlap", (0, -.232, .615), (.19, .012, .085), m["chrome"], root, .002,
+        rotation=(math.radians(24), 0, 0))
+    box("PushLabel", (0, -.239, .615), (.085, .004, .016), m["dark"], root, 0,
+        rotation=(math.radians(24), 0, 0))
 
 
 def _canvas_sack(root, m):
@@ -797,15 +933,49 @@ def _canvas_sack(root, m):
 
 
 def _fire_hose_reel(root, m):
-    box("BracketPlate", (0, .015, 0), (.42, .03, .50), m["steel_dark"], root, .004)
-    box("BracketArm", (0, .10, 0), (.10, .18, .08), m["steel_dark"], root, .004)
-    cylinder("ReelBack", (0, .13, 0), .27, .03, m["red"], root, axis="Y", sides=24)
-    cylinder("ReelDrum", (0, .22, 0), .15, .19, m["rubber"], root, axis="Y", sides=16)
-    cylinder("ReelFront", (0, .315, 0), .27, .03, m["red"], root, axis="Y", sides=24)
-    cylinder("Hub", (0, .335, 0), .065, .03, m["dark"], root, axis="Y", sides=10)
-    tube("HoseTail", [(0, .34, .20), (.05, .37, .33), (.02, .36, .44)], .022, m["rubber"], root, sides=6)
-    box("Nozzle", (.02, .36, .47), (.05, .05, .10), m["steel_dark"], root, .004)
-    box("Label", (0, .018, .32), (.18, .006, .07), m["yellow"], root, .001)
+    # Heavy wall mount bracket with bolts + vertical red water riser pipe + brass shutoff valve
+    box("BracketPlate", (0, .016, 0), (.40, .030, .48), m["steel_dark"], root, .005)
+    for sx in (-.16, .16):
+        for sz in (-.20, .20):
+            cylinder("MountBolt", (sx, .034, sz), .010, .010, m["chrome"], root, axis="Y", sides=8)
+    box("SwingArmUpper", (0, .095, .06), (.07, .15, .04), m["dark"], root, .004)
+    box("SwingArmLower", (0, .095, -.06), (.07, .15, .04), m["dark"], root, .004)
+    # Water supply inlet pipe + brass gate valve wheel on the left
+    tube("WaterPipe", [(-.25, .055, -.38), (-.25, .055, 0.0), (-.04, .10, 0.0)], .018, m["red_gloss"], root, sides=10)
+    cylinder("ValveBody", (-.25, .065, -.16), .028, .055, m["brass"], root, sides=12)
+    cylinder("ValveStem", (-.25, .105, -.16), .010, .045, m["brass"], root, axis="Y", sides=8)
+    wheel_pts = [(-.25 + math.cos(i * math.tau / 12) * .055, .130, -.16 + math.sin(i * math.tau / 12) * .055) for i in range(12)]
+    tube("ValveWheel", wheel_pts, .008, m["red_gloss"], root, sides=6, closed=True)
+    # Open-spoked industrial red reel flanges so coiled rubber hose is clearly visible
+    for y_flange in (.135, .305):
+        rim_pts = [(math.cos(i * math.tau / 24) * .255, y_flange, math.sin(i * math.tau / 24) * .255) for i in range(24)]
+        tube("ReelOuterRim", rim_pts, .018, m["red_gloss"], root, sides=8, closed=True)
+        mid_pts = [(math.cos(i * math.tau / 18) * .135, y_flange, math.sin(i * math.tau / 18) * .135) for i in range(18)]
+        tube("ReelInnerRing", mid_pts, .011, m["red_gloss"], root, sides=6, closed=True)
+        for i in range(6):
+            ang = i * math.tau / 6
+            box("ReelSpoke", (math.cos(ang) * .14, y_flange, math.sin(ang) * .14),
+                (.22, .016, .028), m["red_gloss"], root, .003, rotation=(0, -ang, 0))
+    # Coiled ribbed rubber hose wrapped tightly between the two flanges
+    cylinder("DrumCore", (0, .220, 0), .120, .165, m["dark"], root, axis="Y", sides=18)
+    for layer_r in (.150, .185, .218):
+        for y_turn in (.162, .196, .230, .264):
+            coil_pts = [(math.cos(i * math.tau / 22) * layer_r, y_turn, math.sin(i * math.tau / 22) * layer_r) for i in range(22)]
+            tube("HoseCoil", coil_pts, .017, m["rubber"], root, sides=6, closed=True)
+    # Brass central rotary union hub + fold-out crank handle
+    cylinder("RotaryHub", (0, .325, 0), .052, .042, m["brass"], root, axis="Y", sides=14)
+    cylinder("HubCap", (0, .352, 0), .028, .018, m["chrome"], root, axis="Y", sides=12)
+    box("CrankArm", (.08, .335, 0), (.16, .014, .024), m["dark"], root, .003)
+    cylinder("CrankGrip", (.155, .375, 0), .014, .072, m["rubber"], root, axis="Y", sides=10)
+    # Outlet hose hanging naturally downward into a side holster + brass jet nozzle
+    tube("OutletHose", [(.19, .26, -.10), (.26, .24, -.24), (.28, .17, -.34), (.27, .09, -.26)],
+         .018, m["rubber"], root, sides=8)
+    box("NozzleClip", (.27, .055, -.22), (.055, .075, .045), m["steel_dark"], root, .003)
+    cylinder("BrassCoupling", (.27, .09, -.21), .024, .036, m["brass"], root, sides=12)
+    cylinder("BrassNozzle", (.27, .09, -.13), .022, .125, m["brass"], root, upper=.011, sides=14)
+    # Top safety placard
+    box("SignPlate", (0, .022, .31), (.24, .010, .085), m["red_gloss"], root, .002)
+    box("SignText", (0, .029, .31), (.18, .004, .034), m["cream"], root, 0)
 
 
 def _wall_speaker(root, m):
@@ -868,6 +1038,10 @@ def build_warehouse_model(root, kind):
         "wood": material("Worn wood top", "9C7A50", .78), "wood_dark": material("Stained wood", "6E5138", .80),
         "machine": material("Machine cream", "C7C0AE", .55, .10),
         "red": material("Toolbox red", "B03A2E", .62),
+        "red_gloss": material("Safety red enamel", "C42F25", .32, .12, coat=.35),
+        "brass": material("Machined brass", "C89D46", .32, .85),
+        "chrome": material("Brushed steel", "C8CDC9", .28, .88),
+        "enamel_inner": material("Lamp enamel cream", "F6ECD4", .38, .04),
         "glass_lit": material("Sunlit glazing", "FFD9A0", .40, emission=.85),
         "xray": material("X-ray screen", "123C3C", .30, emission=.55),
         "xray_line": material("X-ray trace", "8FF2E0", .30, emission=1.6),
@@ -882,6 +1056,7 @@ def build_warehouse_model(root, kind):
         "sack": material("Canvas sack", "6F654A", .95),
         "rope": material("Sack rope", "564B38", .90),
         "drum": material("Steel drum enamel", "4E666B", .55, .35),
+        "drum_band": material("Steel drum band", "DDD2B8", .62, .12),
         "drum_dark": material("Steel drum rim", "36474A", .50, .45),
         "cone": material("Traffic cone", "C1522F", .72),
         "reflective": material("Reflective band", "E9E0C6", .35, .05, emission=.10),

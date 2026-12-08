@@ -40,7 +40,25 @@ import_script/path="res://scripts/import/lightmap_post_import.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Steel drum band": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/steel_drum_band.tres",
+"use_external/path": "res://resources/materials/world/steel_drum_band.tres"
+},
+"Steel drum enamel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/steel_drum_enamel.tres",
+"use_external/path": "res://resources/materials/world/steel_drum_enamel.tres"
+},
+"Steel drum rim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/steel_drum_rim.tres",
+"use_external/path": "res://resources/materials/world/steel_drum_rim.tres"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

@@ -324,86 +324,179 @@ def stadium_track_shell(name, x, half_len, z_mid, radius, width, mat="rubber"):
 # ---------------------------------------------------------------------------
 
 def turtle():
-    # Chamfered lower belly pan + armored ochre & slate main hull (matching icon_turtle.svg!)
-    box("BellySkid", (0, 0, 0.075), (0.82, 1.04, 0.055), "cast_iron", 0.006)
-    box("MainHull", (0, -0.02, 0.20), (0.90, 1.12, 0.22), "cream_paint", 0.018, segments=2)
-    box("HullMidBelt", (0, -0.02, 0.20), (0.94, 1.15, 0.048), "ochre", 0.004)
-    box("DeckFrame", (0, -0.03, 0.355), (0.96, 1.08, 0.095), "enamel", 0.010, segments=2)
+    # -----------------------------------------------------------------------
+    # 1. SCULPTED TURTLE CARAPACE (sloped armored shell + flared rim)
+    # -----------------------------------------------------------------------
+    # Lower armored belly pan
+    box("BellySkid", (0, -0.02, 0.085), (0.80, 1.06, 0.065), "cast_iron", 0.008)
 
-    # Rubber wrap-around corner bumpers + rear tow bumper
+    # Faceted sloped carapace body (X-extruded side profile for angled front/rear glacis)
+    carapace_profile = [
+        (-0.56, 0.12),
+        (0.50, 0.12),
+        (0.56, 0.22),
+        (0.44, 0.38),
+        (-0.46, 0.38),
+        (-0.58, 0.24),
+    ]
+    sculpt_poly("CarapaceCore", carapace_profile, 0.88, axis="X", at=(0, 0, 0), material="cream_paint", bevel=0.014)
+
+    # Flared octagonal turtle shell rim (overhangs tracks like a real carapace)
+    rim_profile = [
+        (-0.46, -0.58),
+        (0.46, -0.58),
+        (0.56, -0.34),
+        (0.56, 0.34),
+        (0.42, 0.56),
+        (-0.42, 0.56),
+        (-0.56, 0.34),
+        (-0.56, -0.34),
+    ]
+    sculpt_poly("CarapaceRim", rim_profile, 0.065, axis="Z", at=(0, 0, 0.255), material="ochre", bevel=0.008)
+
+    # Upper sloped shell dome / dorsal armor plates
+    upper_shell_profile = [
+        (-0.48, 0.28),
+        (0.46, 0.28),
+        (0.36, 0.44),
+        (-0.40, 0.44),
+    ]
+    sculpt_poly("CarapaceDome", upper_shell_profile, 0.94, axis="X", at=(0, 0, 0), material="enamel", bevel=0.012)
+
+    # Dorsal scute ribs along the shell sides for unmistakable turtle-shell segmentation
+    for y in (-0.28, -0.04, 0.20):
+        box("ShellScuteRib", (0, y, 0.365), (0.98, 0.095, 0.075), "cream_paint", 0.008)
+        for sx in (-1, 1):
+            drum("ShellRivet", (sx * 0.48, y, 0.32), 0.014, 0.025, "brass", "X", 8, 0.002)
+
+    # Wrap-around rubber corner bumpers
     for sx in (-1, 1):
         for sy in (-1, 1):
-            box("CornerBumper", (sx * 0.45, sy * 0.56, 0.20), (0.10, 0.09, 0.14), "rubber", 0.008)
-    box("RearBumper", (0, -0.615, 0.175), (0.92, 0.075, 0.11), "cast_iron", 0.006)
-    hazard_strip("RearHazard", (0, -0.654, 0.175), 0.72, 0.055, 0.012, "X", 6)
+            box("CornerBumper", (sx * 0.48, sy * 0.46, 0.255), (0.11, 0.10, 0.085), "rubber", 0.008)
 
-    # Recessed twin caged headlamps
-    for x in (-0.28, 0.28):
-        drum("HeadlampHousing", (x, 0.56, 0.26), 0.048, 0.055, "cast_iron", "Y", 18, 0.004)
-        drum("HeadlampRim", (x, 0.59, 0.26), 0.044, 0.014, "brass", "Y", 16, 0.002)
-        drum("HeadlampLens", (x, 0.596, 0.26), 0.032, 0.012, "amber", "Y", 14, 0.002)
-        for z_off in (-0.014, 0.014):
-            box("LampGuardBar", (x, 0.606, 0.26 + z_off), (0.072, 0.006, 0.006), "steel", 0.001)
+    # -----------------------------------------------------------------------
+    # 2. EXPRESSIVE TURTLE HEAD & SENSOR VISOR (+Y forward)
+    # -----------------------------------------------------------------------
+    # Articulated neck collar peeking under front carapace lip
+    drum("TurtleNeck", (0, 0.52, 0.275), 0.140, 0.12, "rubber", "Y", 16, 0.006)
+    drum("NeckCollar", (0, 0.50, 0.275), 0.160, 0.04, "cast_iron", "Y", 16, 0.004)
 
-    # Rear recessed battery bay & brass charge pads (align with ChargingStation prongs!)
-    box("BatteryHatch", (0, -0.575, 0.295), (0.54, 0.030, 0.14), "enamel", 0.005)
+    # Chamfered turtle head pod (raised slightly so eyes clear the front scoop!)
+    head_profile = [
+        (-0.10, -0.05),
+        (0.11, -0.05),
+        (0.14, 0.02),
+        (0.09, 0.095),
+        (-0.10, 0.095),
+    ]
+    sculpt_poly("TurtleHead", head_profile, 0.32, axis="X", at=(0, 0.61, 0.305), material="enamel", bevel=0.010)
+    # Protective brow hood / visor peak
+    box("HeadBrow", (0, 0.65, 0.395), (0.33, 0.12, 0.024), "ochre", 0.005, (-0.10, 0, 0))
+    # Cute snout bumper
+    box("TurtleBeak", (0, 0.740, 0.265), (0.20, 0.045, 0.040), "rubber", 0.006)
+
+    # Twin expressive round "eye" headlamps with brass bezels
+    for x in (-0.100, 0.100):
+        drum("EyeHousing", (x, 0.70, 0.320), 0.052, 0.055, "cast_iron", "Y", 18, 0.004)
+        drum("EyeRim", (x, 0.728, 0.320), 0.048, 0.016, "brass", "Y", 16, 0.002)
+        drum("EyeLens", (x, 0.735, 0.320), 0.036, 0.014, "amber", "Y", 16, 0.002)
+        box("EyeEyelid", (x, 0.728, 0.358), (0.088, 0.035, 0.014), "enamel", 0.003, (-0.15, 0, 0))
+
+    # Little side sensor antenna on the head
+    rod("HeadAntenna", (-0.165, 0.59, 0.35), (-0.185, 0.57, 0.49), 0.008, "steel", 10)
+    drum("AntennaTip", (-0.185, 0.57, 0.495), 0.015, 0.018, "brass", "Z", 10, 0.002)
+
+    # -----------------------------------------------------------------------
+    # 3. REAR BATTERY BAY, CHARGE PADS & STUBBY TAIL
+    # -----------------------------------------------------------------------
+    box("RearBumper", (0, -0.60, 0.175), (0.86, 0.075, 0.105), "cast_iron", 0.006)
+    hazard_strip("RearHazard", (0, -0.640, 0.175), 0.68, 0.052, 0.012, "X", 6)
+    box("BatteryHatch", (0, -0.565, 0.295), (0.50, 0.035, 0.13), "enamel", 0.005)
     for x in (-0.11, 0.11):
         drum("ChargePadBase", (x, -0.596, 0.265), 0.038, 0.016, "rubber", "Y", 16, 0.002)
         drum("ChargePad", (x, -0.606, 0.265), 0.026, 0.014, "brass", "Y", 16, 0.002)
-    for i in range(5):
-        box("VentSlot", ((i - 2) * 0.068, -0.592, 0.335), (0.026, 0.012, 0.036), "cast_iron", 0.002)
+    # Stubby turtle tail exhaust pipe
+    rod("TurtleTail", (0.24, -0.53, 0.23), (0.28, -0.65, 0.27), 0.024, "cast_iron", 12)
+    drum("TailTip", (0.28, -0.655, 0.272), 0.028, 0.020, "brass", "Y", 12, 0.002)
 
-    # Authentic oval caterpillar tracks with high-contrast cream/steel bogie hubs (matching icon_turtle.svg!)
+    # -----------------------------------------------------------------------
+    # 4. CATERPILLAR TRACK PODS & ARMORED FENDERS (UpperTreads / LowerTreads)
+    # -----------------------------------------------------------------------
     top_treads = []
     bottom_treads = []
     for x in (-0.54, 0.54):
         side = -1 if x < 0 else 1
-        stadium_track_shell("TrackLoop", x, 0.49, 0.168, 0.138, 0.20, "rubber")
-        box("TrackSideFrame", (x + side * 0.02, 0, 0.168), (0.12, 0.96, 0.105), "cast_iron", 0.005)
-        box("TrackGuardTop", (x, 0, 0.332), (0.24, 1.08, 0.028), "enamel", 0.004)
-        for y in (-0.49, 0.49):
-            drum("DriveSprocket", (x + side * 0.088, y, 0.168), 0.124, 0.055, "cast_iron", "X", 18)
-            drum("SprocketHub", (x + side * 0.116, y, 0.168), 0.082, 0.024, "cream_paint", "X", 16)
-            drum("SprocketNut", (x + side * 0.132, y, 0.168), 0.030, 0.018, "cast_iron", "X", 10)
-        for y in (-0.25, 0.0, 0.25):
-            drum("RoadWheel", (x + side * 0.085, y, 0.148), 0.102, 0.048, "cast_iron", "X", 16)
-            drum("WheelCap", (x + side * 0.112, y, 0.148), 0.068, 0.022, "cream_paint", "X", 16)
-            drum("WheelAxle", (x + side * 0.126, y, 0.148), 0.024, 0.016, "cast_iron", "X", 10)
+        stadium_track_shell("TrackLoop", x, 0.46, 0.165, 0.135, 0.19, "rubber")
+        box("TrackSideFrame", (x + side * 0.02, 0, 0.165), (0.12, 0.92, 0.105), "cast_iron", 0.005)
+        # Angled armored track fender curving over the treads
+        fender_profile = [
+            (-0.56, 0.24),
+            (-0.44, 0.345),
+            (0.44, 0.345),
+            (0.56, 0.24),
+            (0.52, 0.31),
+            (-0.52, 0.31),
+        ]
+        sculpt_poly("TrackFender", fender_profile, 0.23, axis="X", at=(x, 0, 0), material="enamel", bevel=0.005)
+
+        for y in (-0.46, 0.46):
+            drum("DriveSprocket", (x + side * 0.088, y, 0.165), 0.122, 0.055, "cast_iron", "X", 18)
+            drum("SprocketHub", (x + side * 0.116, y, 0.165), 0.080, 0.024, "cream_paint", "X", 16)
+            drum("SprocketNut", (x + side * 0.132, y, 0.165), 0.030, 0.018, "brass", "X", 10)
+        for y in (-0.23, 0.0, 0.23):
+            drum("RoadWheel", (x + side * 0.085, y, 0.145), 0.100, 0.048, "cast_iron", "X", 16)
+            drum("WheelCap", (x + side * 0.112, y, 0.145), 0.066, 0.022, "cream_paint", "X", 16)
+            drum("WheelAxle", (x + side * 0.126, y, 0.145), 0.024, 0.016, "cast_iron", "X", 10)
         for i in range(13):
             y = (i - 6) * 0.079
-            top_treads.append(box("TreadCleatTop", (x, y, 0.310), (0.216, 0.028, 0.018), "cast_iron", 0.003))
-            bottom_treads.append(box("TreadCleatBot", (x, y, 0.026), (0.216, 0.028, 0.018), "cast_iron", 0.003))
+            top_treads.append(box("TreadCleatTop", (x, y, 0.304), (0.205, 0.028, 0.018), "cast_iron", 0.003))
+            bottom_treads.append(box("TreadCleatBot", (x, y, 0.026), (0.205, 0.028, 0.018), "cast_iron", 0.003))
     pivot("UpperTreads", (0, 0, 0), top_treads)
     pivot("LowerTreads", (0, 0, 0), bottom_treads)
 
-    # Cream/steel roller-bed cargo deck + bold ochre retention rails + raised beacon pedestal
-    box("CargoDeck", (0, -0.04, 0.455), (0.90, 1.02, 0.13), "cream_paint", 0.008)
-    box("CargoDeckTrim", (0, -0.04, 0.415), (0.94, 1.05, 0.042), "ochre", 0.005)
-    for i in range(7):
-        y = -0.39 + i * 0.13
-        drum("DeckRoller", (0, y, 0.525), 0.024, 0.74, "steel", "X", 14, 0.002)
-    for x in (-0.43, 0.43):
-        box("CargoSideRail", (x, -0.04, 0.568), (0.048, 0.96, 0.082), "ochre", 0.005)
-        box("RailRubberTrim", (x * 0.94, -0.04, 0.580), (0.018, 0.92, 0.040), "rubber", 0.003)
-    box("CargoBackstop", (0, -0.51, 0.575), (0.86, 0.048, 0.095), "ochre", 0.005)
+    # -----------------------------------------------------------------------
+    # 5. RECESSED ROLLER-BED CARGO CRADLE (flush on top of carapace)
+    # -----------------------------------------------------------------------
+    box("CargoDeckBase", (0, -0.04, 0.435), (0.82, 0.86, 0.045), "cast_iron", 0.006)
+    for i in range(6):
+        y = -0.36 + i * 0.13
+        drum("DeckRoller", (0, y, 0.460), 0.020, 0.72, "steel", "X", 14, 0.002)
+    for x in (-0.40, 0.40):
+        box("CargoSideRail", (x, -0.04, 0.495), (0.045, 0.88, 0.068), "ochre", 0.005)
+        box("RailRubberTrim", (x * 0.94, -0.04, 0.505), (0.018, 0.84, 0.032), "rubber", 0.003)
+    box("CargoBackstop", (0, -0.46, 0.500), (0.80, 0.045, 0.078), "ochre", 0.005)
 
-    # Articulated hydraulic front scoop forks (preserve exact pivot name "Scoop")
+    # -----------------------------------------------------------------------
+    # 6. ARTICULATED FRONT SCOOP (preserve exact pivot name "Scoop")
+    # -----------------------------------------------------------------------
     scoop = []
-    for x in (-0.34, 0.34):
-        scoop.append(box("ScoopArm", (x, 0.56, 0.22), (0.072, 0.46, 0.072), "steel", 0.005, (-0.52, 0, 0)))
-        scoop.append(drum("ScoopPivotPin", (x, 0.40, 0.35), 0.036, 0.082, "brass", "X", 12))
-        scoop.append(rod("ScoopRam", (x * 0.85, 0.46, 0.34), (x * 0.85, 0.68, 0.14), 0.019, "cast_iron", 10))
-    scoop.append(box("ScoopBlade", (0, 0.74, 0.088), (0.82, 0.22, 0.046), "steel", 0.005))
-    scoop.append(box("ScoopSideCheek", (-0.40, 0.74, 0.115), (0.030, 0.20, 0.080), "steel", 0.004))
-    scoop.append(box("ScoopSideCheek", (0.40, 0.74, 0.115), (0.030, 0.20, 0.080), "steel", 0.004))
-    scoop.append(box("ScoopRubberEdge", (0, 0.855, 0.078), (0.82, 0.034, 0.028), "rubber", 0.003))
+    for x in (-0.35, 0.35):
+        scoop.append(box("ScoopArm", (x, 0.56, 0.22), (0.065, 0.46, 0.065), "steel", 0.005, (-0.52, 0, 0)))
+        scoop.append(drum("ScoopPivotPin", (x, 0.40, 0.35), 0.034, 0.080, "brass", "X", 12))
+        scoop.append(rod("ScoopRam", (x * 0.85, 0.46, 0.34), (x * 0.85, 0.68, 0.14), 0.018, "cast_iron", 10))
+    scoop.append(box("ScoopBlade", (0, 0.76, 0.088), (0.80, 0.22, 0.040), "steel", 0.005))
+    for sx in (-1, 1):
+        scoop.append(
+            sculpt_poly(
+                "ScoopCheek",
+                [(0.64, 0.08), (0.86, 0.07), (0.84, 0.16), (0.64, 0.19)],
+                0.032,
+                axis="X",
+                at=(sx * 0.39, 0, 0),
+                material="ochre",
+                bevel=0.004,
+            )
+        )
+    scoop.append(box("ScoopRubberEdge", (0, 0.872, 0.078), (0.80, 0.034, 0.026), "rubber", 0.003))
     pivot("Scoop", (0, 0.39, 0.36), scoop)
 
-    # Raised rear-corner amber strobe pedestal cleanly visible over cargo rail!
-    box("BeaconPedestal", (0.35, -0.46, 0.575), (0.15, 0.15, 0.085), "cast_iron", 0.005)
-    caged_beacon((0.35, -0.46, 0.620), "amber", 1.15)
-    box("TagPlate", (-0.22, -0.34, 0.535), (0.24, 0.12, 0.008), "cast_iron", 0.002)
-    label("T-01", (-0.22, -0.36, 0.542), 0.072)
+    # -----------------------------------------------------------------------
+    # 7. CAGED AMBER BEACON & TAG PLATE
+    # -----------------------------------------------------------------------
+    box("BeaconPedestal", (0.35, -0.44, 0.485), (0.14, 0.14, 0.075), "cast_iron", 0.005)
+    caged_beacon((0.35, -0.44, 0.522), "amber", 1.10)
+    box("TagPlate", (-0.22, -0.34, 0.462), (0.24, 0.12, 0.008), "cast_iron", 0.002)
+    label("T-01", (-0.22, -0.36, 0.469), 0.072)
 
 
 def station():
