@@ -795,11 +795,11 @@ def _cardboard_box(root, m):
 def _cardboard_box_open(root, m):
     # Real hollow 4-wall corrugated box + floor
     wall_t = .018
-    box("BoxFloor", (0, 0, .012), (.52, .40, .024), m["cardboard_dark"], root, .003)
+    box("BoxFloor", (0, 0, .013), (.484, .364, .022), m["cardboard_dark"], root, .003)
     box("WallFront", (0, .191, .17), (.52, wall_t, .34), m["cardboard"], root, .004)
     box("WallBack", (0, -.191, .17), (.52, wall_t, .34), m["cardboard"], root, .004)
-    box("WallLeft", (-.251, 0, .17), (wall_t, .365, .34), m["cardboard"], root, .004)
-    box("WallRight", (.251, 0, .17), (wall_t, .365, .34), m["cardboard"], root, .004)
+    box("WallLeft", (-.251, 0, .17), (wall_t, .364, .34), m["cardboard"], root, .004)
+    box("WallRight", (.251, 0, .17), (wall_t, .364, .34), m["cardboard"], root, .004)
     # Side hand-holds (flush dark cutouts)
     for sx in (-.260, .260):
         box("HandSlot", (sx, 0, .24), (.003, .10, .030), m["cardboard_dark"], root, 0)

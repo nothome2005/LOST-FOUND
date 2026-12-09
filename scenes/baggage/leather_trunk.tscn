@@ -10,15 +10,20 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.36, 0.108, 0.11)
 
-[node name="LeatherTrunk" type="Node3D" unique_id=1882954804 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "open_audio", "lid_tag", "handle_tag")]
+[node name="LeatherTrunk" type="Node3D" unique_id=1882954804 node_paths=PackedStringArray("lid_air_seam", "lid_animation", "lid_grip", "locks", "open_audio", "lid_tag", "handle_tag")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
+lid_air_seam = NodePath("LidAirSeam")
 lid_grip = NodePath("Model/LeatherTrunk/Lid/LidGrip")
 locks = [NodePath("Model/LeatherTrunk/LockMount/CombinationLock")]
 lid_pop_progress = 0.1
 open_audio = NodePath("OpenAudio")
 lid_tag = NodePath("Model/LeatherTrunk/Lid/DynamicTag")
 handle_tag = NodePath("Model/LeatherTrunk/Handle/DynamicTagHandle")
+
+[node name="LidAirSeam" type="Marker3D" parent="."]
+position = Vector3(0, 0.203, 0)
+scale = Vector3(0.325, 1, 0.215)
 
 [node name="Model" parent="." unique_id=16716928 instance=ExtResource("1_model")]
 

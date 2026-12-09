@@ -4,12 +4,25 @@ extends Node
 ## Handles workbench inspection mode: ray aiming through mouse pointer,
 ## dragging mechanism zippers, lifting lids, and moving/rotating items inside compartments.
 
+## The lid shut sharply. The seam transform describes the open sides of the case.
+signal lid_slammed(seam: Transform3D, along_zipper: bool)
+
 const FindItem = preload("res://scenes/items/find_item.gd")
 const BaggageCompartment = preload("res://scripts/baggage/baggage_compartment.gd")
+
+## Minimum lid edge speed near contact, in metres per second.
+const LID_SLAM_SPEED: float = 1.25
+## Keep a fast approach briefly when the final mouse sample travels only a tiny distance.
+const LID_SLAM_WINDOW_USEC: int = 85_000
+## Only closing motion near the seam can arm the wave.
+const LID_SLAM_APPROACH: float = 0.20
 
 var _inspection_item: RigidBody3D
 var _grabbed_lock: BaggageLock
 var _grabbed_lid: BaggageOpening
+var _held_lid_edge: Area3D
+var _last_lid_sample_usec: int
+var _fast_close_usec: int = -1
 var _grabbed_find_item: FindItem
 var _find_drag_origin: Transform3D
 var _drag_view: Camera3D
@@ -84,6 +97,9 @@ func operate(area: Area3D, lock_col_pt: Vector3, find_item: FindItem) -> void:
 					_pressed_lock_cursor = &"latch_held" if lock.dials.is_empty() else &"dial_held"
 		elif opening != null and opening.begin_lid_drag(area, lock_col_pt):
 			_grabbed_lid = opening
+			_held_lid_edge = area
+			_last_lid_sample_usec = Time.get_ticks_usec()
+			_fast_close_usec = -1
 		return
 
 	if find_item != null and not find_item.is_in_group("intake_bin"):
@@ -121,9 +137,35 @@ func drag_baggage(motion: Vector2, camera: Camera3D) -> void:
 	_grabbed_lock.drag(motion, camera)
 
 
+## Samples the manually held edge before and after the pointer moves it.
 func update_lid_grip(lock_ray: RayCast3D) -> void:
-	if is_instance_valid(_grabbed_lid):
-		_grabbed_lid.aim_held_lid(lock_ray.global_position, lock_ray.to_global(lock_ray.target_position))
+	if not is_instance_valid(_grabbed_lid):
+		return
+	var previous_progress: float = _grabbed_lid.get_lid_progress()
+	var previous_edge: Vector3 = _held_lid_edge.global_position
+	_grabbed_lid.aim_held_lid(lock_ray.global_position, lock_ray.to_global(lock_ray.target_position))
+	var current_progress: float = _grabbed_lid.get_lid_progress()
+	var now: int = Time.get_ticks_usec()
+	# Pointer events arrive only during motion. Bound the sample interval across a pause or a burst of events.
+	var elapsed: float = clampf((now - _last_lid_sample_usec) / 1_000_000.0, 1.0 / 120.0, 0.05)
+	_last_lid_sample_usec = now
+	if current_progress > previous_progress or current_progress > LID_SLAM_APPROACH:
+		_fast_close_usec = -1
+	elif current_progress < previous_progress:
+		var speed: float = previous_edge.distance_to(_held_lid_edge.global_position) / elapsed
+		if speed >= LID_SLAM_SPEED:
+			_fast_close_usec = now
+	_emit_slam_on_contact(previous_progress, now)
+
+
+## Consumes the fast approach once the held edge has actually reached the seam.
+func _emit_slam_on_contact(previous_progress: float, now: int) -> void:
+	if previous_progress <= 0.0 or _grabbed_lid.get_lid_progress() > 0.0:
+		return
+	var fresh_impact: bool = _fast_close_usec >= 0 and now - _fast_close_usec <= LID_SLAM_WINDOW_USEC
+	_fast_close_usec = -1
+	if fresh_impact and _grabbed_lid.lid_air_seam != null:
+		lid_slammed.emit(_grabbed_lid.lid_air_seam.global_transform, _grabbed_lid.lid_air_along_zipper)
 
 
 func rotate_find_item(angle_rad: float, fallback_item: FindItem) -> bool:
@@ -145,11 +187,14 @@ func release_baggage() -> void:
 	if is_instance_valid(_grabbed_lock):
 		_grabbed_lock.end_drag()
 	if is_instance_valid(_grabbed_lid):
+		var previous_progress: float = _grabbed_lid.get_lid_progress()
 		_grabbed_lid.end_lid_drag()
+		_emit_slam_on_contact(previous_progress, Time.get_ticks_usec())
 	if is_instance_valid(_grabbed_find_item):
 		_release_grabbed_find_item()
 	_grabbed_lock = null
 	_grabbed_lid = null
+	_held_lid_edge = null
 	_grabbed_find_item = null
 	_drag_view = null
 	_pressed_lock_cursor = &""

@@ -358,6 +358,12 @@ func throw_item(carrier: CharacterBody3D, is_bin_targeted: bool, target_bin: Nod
 		puff.watch(item)
 
 
+func spawn_floor_puff_at(point: Vector3, normal: Vector3) -> void:
+	var puff: ThrowLandingEffect = FLOOR_PUFF.instantiate() as ThrowLandingEffect
+	add_child(puff)
+	puff.play_at(point, normal)
+
+
 func play_handling_sound(volume_db: float = -16.0) -> void:
 	var now: int = Time.get_ticks_msec()
 	if now - _last_handling_sound_time < 180:

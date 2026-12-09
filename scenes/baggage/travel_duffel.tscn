@@ -11,9 +11,11 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.3, 0.08, 0.063)
 
-[node name="TravelDuffel" type="Node3D" unique_id=250351847 node_paths=PackedStringArray("lid_animation", "lid_grip", "extra_lid_grips", "locks", "open_audio", "lid_tag", "handle_tag")]
+[node name="TravelDuffel" type="Node3D" unique_id=250351847 node_paths=PackedStringArray("lid_air_seam", "lid_animation", "lid_grip", "extra_lid_grips", "locks", "open_audio", "lid_tag", "handle_tag")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
+lid_air_seam = NodePath("LidAirSeam")
+lid_air_along_zipper = true
 lid_grip = NodePath("Model/TravelDuffel/Lid/LidGrip")
 extra_lid_grips = [NodePath("Model/TravelDuffel/FrontFlap/FrontFlapGrip")]
 locks = [NodePath("Model/TravelDuffel/Lid/LockMount/ZipperPull")]
@@ -21,6 +23,10 @@ open_audio = NodePath("OpenAudio")
 lid_tag = NodePath("Model/TravelDuffel/Lid/DynamicTag")
 handle_tag = NodePath("Model/TravelDuffel/Handle/DynamicTagHandle")
 lid_uses_loop_tag = true
+
+[node name="LidAirSeam" type="Marker3D" parent="."]
+position = Vector3(0, 0.148, 0)
+scale = Vector3(0.315, 1, 0.19)
 
 [node name="Model" parent="." unique_id=581325598 instance=ExtResource("1_model")]
 

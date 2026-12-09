@@ -26,6 +26,12 @@ const GRIP_END_TOLERANCE: float = 0.003
 ## Physics layer used by the baggage mechanism ray.
 @export_flags_3d_physics var interaction_layer: int = 8
 
+@export_group("Closing Feedback")
+## Seam center, with local -Z facing the free edge and X/Z scale storing half extents.
+@export var lid_air_seam: Marker3D
+## Split flaps vent out both ends of the center zipper.
+@export var lid_air_along_zipper: bool = false
+
 @export_group("Audio")
 ## Handle-release click played when the lid first starts to move.
 @export var open_audio: AudioStreamPlayer3D
