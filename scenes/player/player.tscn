@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dy7m5vwrxl56r" path="res://resources/audio/footsteps_metal.tres" id="9_metal_steps"]
 [ext_resource type="AudioStream" uid="uid://uiatio4lscrl" path="res://resources/audio/cloth_swishes.tres" id="10_cloth_swishes"]
 [ext_resource type="PackedScene" uid="uid://d1a4sxa5j6dbk" path="res://scenes/automation/inspection_toolkit.tscn" id="equipment_tools"]
+[ext_resource type="PackedScene" path="res://scenes/effects/manual_find_feedback.tscn" id="manual_marks"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.28
@@ -35,6 +36,9 @@ shape = SubResource("Capsule_player")
 
 [node name="ShakePivot" type="Node3D" parent="." unique_id=2042825061]
 script = ExtResource("6_camera_shake")
+
+[node name="ManualFindFeedback" parent="." instance=ExtResource("manual_marks")]
+unique_name_in_owner = true
 
 [node name="Camera3D" type="Camera3D" parent="ShakePivot" unique_id=1557535393]
 unique_name_in_owner = true
@@ -158,5 +162,7 @@ volume_db = -15.0
 bus = &"SFX"
 
 [connection signal="focus_changed" from="ShakePivot/Camera3D/Interaction" to="FocusHighlight" method="set_focus"]
+[connection signal="item_picked_up" from="ShakePivot/Camera3D/Interaction" to="ManualFindFeedback" method="on_pickup"]
+[connection signal="find_exhibited" from="ShakePivot/Camera3D/Interaction" to="ManualFindFeedback" method="on_exhibited"]
 [connection signal="timeout" from="Footsteps/StepTimer" to="Footsteps" method="_on_step_timer_timeout"]
 [connection signal="timeout" from="CoffeeTimer" to="." method="_on_coffee_timer_timeout"]

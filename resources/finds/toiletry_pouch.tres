@@ -64,5 +64,6 @@ base_value = 45
 model_path = "res://assets/3d/finds/toiletry_pouch/toiletry_pouch.glb"
 collision_size = Vector3(0.1981, 0.0865, 0.1015)
 collision_center = Vector3(0.011, 0.0432, 0.0038)
+shelf_rotation_deg = Vector3(0, 165, 0)
 material_type = "cloth"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])

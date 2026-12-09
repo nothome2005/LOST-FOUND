@@ -64,6 +64,6 @@ base_value = 150
 model_path = "res://assets/3d/finds/anomaly_detector/anomaly_detector.glb"
 collision_size = Vector3(0.0805, 0.0481, 0.1506)
 collision_center = Vector3(0.0017, 0.024, -0.0143)
-shelf_rotation_deg = Vector3(68, 0, 0)
+shelf_rotation_deg = Vector3(-72, 0, 0)
 material_type = "plastic"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])

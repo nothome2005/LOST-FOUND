@@ -64,5 +64,6 @@ base_value = 50
 model_path = "res://assets/3d/finds/ceramic_cat/ceramic_cat.glb"
 collision_size = Vector3(0.0788, 0.0827, 0.0967)
 collision_center = Vector3(0.0044, 0.0414, -0.0041)
+shelf_rotation_deg = Vector3(0, 155, 0)
 material_type = "ceramic"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])
