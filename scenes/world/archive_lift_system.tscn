@@ -220,7 +220,7 @@ collision_mask = 0
 
 [node name="Model" parent="ArchiveCage" unique_id=1134091499 instance=ExtResource("3_cage")]
 
-[node name="FloorCollision" type="CollisionShape3D" parent="ArchiveCage" unique_id=986708263]
+[node name="FloorCollision" type="CollisionShape3D" parent="ArchiveCage" unique_id=986708263 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 shape = SubResource("Box_cage_floor")
 

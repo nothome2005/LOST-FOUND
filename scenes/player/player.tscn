@@ -19,6 +19,9 @@ height = 1.75
 [sub_resource type="SphereShape3D" id="Sphere_carry"]
 radius = 0.48
 
+[sub_resource type="Environment" id="Environment_highlight"]
+background_mode = 0
+
 [node name="Player" type="CharacterBody3D" unique_id=187561972 groups=["player"]]
 process_mode = 1
 collision_layer = 4
@@ -73,6 +76,42 @@ unique_name_in_owner = true
 [node name="FocusHighlight" type="Node" parent="." unique_id=1331122389]
 script = ExtResource("3_highlight")
 highlight_material = ExtResource("4_highlight_material")
+
+[node name="HighlightViewport" type="SubViewport" parent="FocusHighlight" unique_id=1942108111]
+unique_name_in_owner = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+msaa_3d = 0
+screen_space_aa = 0
+use_taa = false
+use_debanding = false
+debug_draw = 1
+positional_shadow_atlas_size = 0
+render_target_update_mode = 0
+
+[node name="HighlightCamera" type="Camera3D" parent="FocusHighlight/HighlightViewport" unique_id=1942108112]
+unique_name_in_owner = true
+cull_mask = 524288
+environment = SubResource("Environment_highlight")
+current = true
+fov = 78.0
+near = 0.04
+far = 2200.0
+
+[node name="HighlightLayer" type="CanvasLayer" parent="FocusHighlight" unique_id=1942108113]
+layer = 0
+
+[node name="HighlightRect" type="ColorRect" parent="FocusHighlight/HighlightLayer" unique_id=1942108114]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = ExtResource("4_highlight_material")
 
 [node name="AimAssist" type="Node3D" parent="." unique_id=1857483808]
 unique_name_in_owner = true

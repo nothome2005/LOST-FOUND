@@ -24,6 +24,8 @@ signal interior_changed(inside: bool)
 @export_group("Sun Shadows")
 ## Primary directional sun light whose shadow cascades adapt between interior and airfield.
 @export var sun_light: DirectionalLight3D
+## Window shafts authored for the daytime sun.
+@export var daytime_window_rays: Node3D
 ## Tight shadow range inside the hangar for higher texel density and fewer outdoor shadow casters.
 @export_range(10.0, 60.0, 1.0, "suffix:m") var interior_shadow_distance: float = 28.0
 ## Cascade split fractions inside the hangar.
@@ -39,12 +41,7 @@ const BLENDED_PROPERTIES: Array[StringName] = [
 	&"ssao_radius", &"ssao_intensity", &"ssao_detail", &"ssao_light_affect",
 	&"ssil_radius", &"ssil_intensity",
 	&"glow_intensity", &"glow_bloom", &"glow_hdr_threshold",
-	&"fog_density", &"fog_sun_scatter", &"fog_aerial_perspective", &"fog_sky_affect",
-	&"volumetric_fog_density", &"volumetric_fog_albedo", &"volumetric_fog_anisotropy",
-	&"volumetric_fog_length",
-]
-const INTERIOR_FOG_OFF: Array[StringName] = [
-	&"fog_density", &"fog_sun_scatter", &"fog_aerial_perspective", &"fog_sky_affect",
+	&"fog_density", &"fog_light_energy", &"fog_sun_scatter", &"fog_aerial_perspective", &"fog_sky_affect",
 ]
 
 @onready var interior_zone: Area3D = %InteriorZone
@@ -139,6 +136,8 @@ func _set_exterior_lights(next_lighting: PackedScene) -> void:
 		exterior_light_anchor.add_child(_exterior_lights)
 	if sun_light != null:
 		sun_light.visible = _exterior_lights == null and _daytime_sun_visible
+	if daytime_window_rays != null:
+		daytime_window_rays.visible = _exterior_lights == null
 
 
 func _on_interior_zone_body_entered(_body: Node3D) -> void:
@@ -167,8 +166,6 @@ func _snap_to_player() -> void:
 func _cache_interior_values() -> void:
 	for property: StringName in BLENDED_PROPERTIES:
 		_interior_values[property] = interior_environment.get(property)
-	for property: StringName in INTERIOR_FOG_OFF:
-		_interior_values[property] = 0.0
 
 
 func _fade_to(target: float) -> void:

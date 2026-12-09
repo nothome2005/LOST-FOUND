@@ -147,19 +147,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.24, 0, 0, -0.245)
 [node name="FrameCollision" type="StaticBody3D" parent="." unique_id=1875684067]
 collision_mask = 0
 
-[node name="RimNorth" type="CollisionShape3D" parent="FrameCollision" unique_id=2046971656]
+[node name="RimNorth" type="CollisionShape3D" parent="FrameCollision" unique_id=2046971656 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -1.6462)
 shape = SubResource("BoxShape3D_frame_rim_fb")
 
-[node name="RimSouth" type="CollisionShape3D" parent="FrameCollision" unique_id=436548734]
+[node name="RimSouth" type="CollisionShape3D" parent="FrameCollision" unique_id=436548734 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 1.1562)
 shape = SubResource("BoxShape3D_frame_rim_fb")
 
-[node name="RimWest" type="CollisionShape3D" parent="FrameCollision" unique_id=2131309291]
+[node name="RimWest" type="CollisionShape3D" parent="FrameCollision" unique_id=2131309291 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.38, -0.04, -0.245)
 shape = SubResource("BoxShape3D_frame_rim_lr")
 
-[node name="RimEast" type="CollisionShape3D" parent="FrameCollision" unique_id=540126899]
+[node name="RimEast" type="CollisionShape3D" parent="FrameCollision" unique_id=540126899 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, -0.04, -0.245)
 shape = SubResource("BoxShape3D_frame_rim_lr")
 
@@ -182,7 +182,7 @@ shape = SubResource("BoxShape3D_pit_wall_lr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.34, -4.4, -0.245)
 shape = SubResource("BoxShape3D_pit_wall_lr")
 
-[node name="PitFloor" type="CollisionShape3D" parent="ShaftPitCollision" unique_id=1037578645]
+[node name="PitFloor" type="CollisionShape3D" parent="ShaftPitCollision" unique_id=1037578645 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.85, -0.245)
 shape = SubResource("BoxShape3D_pit_floor")
 
@@ -190,7 +190,7 @@ shape = SubResource("BoxShape3D_pit_floor")
 unique_name_in_owner = true
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeftCollision" unique_id=1229907241]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeftCollision" unique_id=1229907241 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.635, -0.04, -0.245)
 shape = SubResource("BoxShape3D_door_leaf_l")
 
@@ -198,7 +198,7 @@ shape = SubResource("BoxShape3D_door_leaf_l")
 unique_name_in_owner = true
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorRightCollision" unique_id=2099632084]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorRightCollision" unique_id=2099632084 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.635, -0.04, -0.245)
 shape = SubResource("BoxShape3D_door_leaf_r")
 

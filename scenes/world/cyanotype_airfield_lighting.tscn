@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/3d/environment/hangar_moonshaft/hangar_moonshaft.glb" id="1_rays"]
+[ext_resource type="PackedScene" uid="uid://dq0544qje7jbv" path="res://assets/3d/environment/hangar_sunshaft/hangar_sunshaft.glb" id="1_rays"]
 [ext_resource type="Material" path="res://resources/materials/world/moonshaft.tres" id="2_rays"]
 
 [node name="CyanotypeAirfieldLighting" type="Node3D"]
@@ -48,10 +48,10 @@ spot_angle_attenuation = 1.65
 
 [node name="MoonWindowRays" parent="." instance=ExtResource("1_rays")]
 
-[node name="MoonshaftMesh" parent="MoonWindowRays/HangarMoonshaft" index="0"]
+[node name="SunshaftMesh" parent="MoonWindowRays/HangarSunshaft" index="0"]
 material_override = ExtResource("2_rays")
 cast_shadow = 0
 gi_mode = 0
 
 [editable path="MoonWindowRays"]
-[editable path="MoonWindowRays/HangarMoonshaft"]
+[editable path="MoonWindowRays/HangarSunshaft"]

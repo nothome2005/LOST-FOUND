@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://hrttjrgyfp07" path="res://resources/audio/lock_unlocks.tres" id="4_unlocks"]
 [ext_resource type="Material" uid="uid://cod748xbsr6lo" path="res://resources/materials/baggage/dial_patina.tres" id="5_wear"]
 
+[ext_resource type="PackedScene" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.032, 0.033, 0.034)
 
@@ -58,6 +60,11 @@ volume_db = 1.5
 unit_size = 1.0
 max_distance = 8.0
 bus = &"SFX"
+
+[node name="ReleaseSparks" parent="." instance=ExtResource("fx_sparks")]
+position = Vector3(0, 0.055, -0.055)
+
+[connection signal="released" from="." to="ReleaseSparks" method="restart"]
 
 [node name="UnlockAudio" type="AudioStreamPlayer3D" parent="." unique_id=1069810926]
 stream = ExtResource("4_unlocks")

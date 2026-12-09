@@ -14,10 +14,6 @@
 
 [node name="DebugSandbox" type="Node3D" unique_id=1937627623]
 script = ExtResource("1_lpiiy")
-apply_aircraft = false
-apply_sequence = false
-apply_economy = false
-apply_upgrades = false
 starting_money = 999999
 
 [node name="Main" parent="." unique_id=1231748632 instance=ExtResource("2_22gmi")]

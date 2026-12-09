@@ -31,7 +31,7 @@ func _check(condition: bool, message: String) -> void:
 func _overlay_count(bag: RigidBody3D) -> int:
 	var count: int = 0
 	for node: Node in bag.find_children("*", "MeshInstance3D", true, false):
-		if (node as MeshInstance3D).material_overlay != null:
+		if (node as MeshInstance3D).get_layer_mask_value(20):
 			count += 1
 	return count
 

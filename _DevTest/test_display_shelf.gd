@@ -152,9 +152,14 @@ func _test_player_interaction_flow() -> void:
 	var clock_data = FindItemRegistry.get_item_data(&"alarm_clock")
 	item.item_data = clock_data
 	hangar.add_child(item)
+	var feedback: Sprite3D = player.get_node_or_null("%ManualFindFeedback") as Sprite3D
+	var animation: AnimationPlayer = feedback.get_node("AnimationPlayer") if feedback != null else null
+	shelf.place_item(item)
+	_check(feedback != null and not feedback.visible, "Non-player shelf placement leaves feedback idle")
 	
 	interaction.pick_up_direct(item)
 	_check(interaction.held_item == item, "player is carrying FindItem")
+	_check(feedback != null and feedback.visible and animation.current_animation == &"pickup", "Taking a find by hand plays the pickup strokes")
 	
 	# Position player facing DisplayShelf
 	# Shelf is at (3.36, 0, -3.85), rotated 90 deg around Y.
@@ -176,6 +181,7 @@ func _test_player_interaction_flow() -> void:
 	_check(interaction.held_item == null, "item placed, player no longer holding it")
 	_check(shelf.get_free_slots_count() == 8, "shelf has 8 free slots after player placement")
 	_check(shelf.get_placed_items().has(item), "item is registered on shelf")
+	_check(feedback != null and feedback.visible and animation.current_animation == &"exhibit", "Successful manual exhibition plays the shelf glint")
 	
 	# Now player looks at the placed item and picks it up
 	camera.look_at(item.global_position)
@@ -190,6 +196,8 @@ func _test_player_interaction_flow() -> void:
 	interaction.interact()
 	_check(interaction.held_item == item, "player picked item back up from shelf")
 	_check(shelf.get_free_slots_count() == 9, "shelf slots restored to 9 after player pickup")
+	await create_timer(0.65).timeout
+	_check(feedback != null and not feedback.visible and not animation.is_playing(), "The shared effect is hidden and idle after playback")
 	
 	hangar.queue_free()
 	player.queue_free()
