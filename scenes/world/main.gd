@@ -3,10 +3,6 @@ extends Node3D
 @onready var hud: CanvasLayer = %HUD
 @onready var _sorting_operation: Node = %SortingOperation
 
-func _enter_tree() -> void:
-	var economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
-	economy.set_equipment_available(false)
-
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
