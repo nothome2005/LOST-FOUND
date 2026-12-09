@@ -63,6 +63,6 @@ base_value = 12
 model_path = "res://assets/3d/finds/postcard_set/postcard_set.glb"
 collision_size = Vector3(0.159, 0.0115, 0.1121)
 collision_center = Vector3(-0.0032, 0.0049, -0.006)
-shelf_rotation_deg = Vector3(-72, 0, 0)
+shelf_rotation_deg = Vector3(0, 20, 0)
 material_type = "paper"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])

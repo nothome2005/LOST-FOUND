@@ -64,6 +64,6 @@ base_value = 65
 model_path = "res://assets/3d/finds/headphones/headphones.glb"
 collision_size = Vector3(0.177, 0.059, 0.1702)
 collision_center = Vector3(0.0, 0.023, 0.0126)
-shelf_rotation_deg = Vector3(78, 0, 0)
+shelf_rotation_deg = Vector3(0, 155, 0)
 material_type = "metal"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])
