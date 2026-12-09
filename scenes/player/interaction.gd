@@ -13,10 +13,14 @@ signal context_changed(item_name: String, action: String, carrying: bool)
 signal item_picked_up(item: RigidBody3D)
 ## The player successfully placed a find in an exhibit slot.
 signal find_exhibited(item: FindItem)
+## A sharp manual closure reached the seam of a held lid.
+signal lid_slammed(seam: Transform3D, along_zipper: bool)
 ## The luggage highlighted by the reticle, or null when nothing is aimed at.
 signal focus_changed(target: RigidBody3D)
 ## Selects the workbench cursor. An empty name restores the system cursor.
 signal inspection_cursor_changed(cursor: StringName)
+## Emitted after luggage is placed onto the workbench slot and is ready for inspection.
+signal baggage_docked_on_workbench(item: RigidBody3D)
 
 @export var carry_anchor: Marker3D
 @export var carry_clearance: ShapeCast3D
@@ -63,6 +67,7 @@ func _ready() -> void:
 	inspector_component = WorkbenchInspectorComponent.new()
 	inspector_component.name = "WorkbenchInspectorComponent"
 	add_child(inspector_component)
+	inspector_component.lid_slammed.connect(lid_slammed.emit)
 
 
 func _physics_process(delta: float) -> void:
@@ -254,6 +259,7 @@ func interact() -> void:
 		if _can_place and carry_component != null:
 			var item: RigidBody3D = held_item
 			var placed_in_bag: bool = false
+			var docked_on_workbench: RigidBody3D = null
 			if item is FindItem and not item.is_in_group("intake_bin"):
 				var comp: BaggageCompartment = _find_compartment_at(get_collision_point())
 				if comp != null:
@@ -269,6 +275,9 @@ func interact() -> void:
 				elif _workbench != null and not (item is FindItem):
 					if not _workbench.place_item(item):
 						return
+					var docked: RigidBody3D = _workbench.get("item") as RigidBody3D
+					if is_instance_valid(docked) and is_instance_valid(docked.get("inspection_view")):
+						docked_on_workbench = docked
 				elif _shelf != null and (item is FindItem):
 					if not _shelf.call("place_item", item, _placement):
 						return
@@ -283,8 +292,14 @@ func interact() -> void:
 						item.place(_placement)
 						if is_instance_valid(_find_drop_parent) and item.get_parent() != _find_drop_parent:
 							item.reparent(_find_drop_parent)
+						if not (item is FindItem) and _is_aiming_at_impact_floor():
+							carry_component.spawn_floor_puff_at(get_collision_point(), get_collision_normal())
 					_drop_gravity = false
 			carry_component.release_held_item()
+			if docked_on_workbench != null:
+				_update_context()
+				baggage_docked_on_workbench.emit(docked_on_workbench)
+				return
 	elif _target != null and _target.can_pick_up():
 		var pickup_item: RigidBody3D = _target
 		if pickup_item.has_method("prepare_live"):
@@ -302,6 +317,17 @@ func interact() -> void:
 	elif _door != null:
 		_door.call("toggle_door")
 	_update_context()
+
+
+func _is_aiming_at_impact_floor() -> bool:
+	if not is_colliding():
+		return false
+	var collider: CollisionObject3D = get_collider() as CollisionObject3D
+	if collider == null:
+		return false
+	var owner_id: int = collider.shape_find_owner(get_collider_shape())
+	var surface: Node = collider.shape_owner_get_owner(owner_id) as Node
+	return surface != null and surface.is_in_group(&"throw_impact_floor")
 
 
 func _find_ancestor(start: Node, predicate: Callable, stop_at_luggage: bool = false) -> Node:

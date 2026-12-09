@@ -38,6 +38,8 @@ var _terminal_open: bool = false
 func _ready() -> void:
 	if _inspection_tools != null and not _inspection_tools.tools_state_changed.is_connected(_on_tools_state_changed):
 		_inspection_tools.tools_state_changed.connect(_on_tools_state_changed)
+	if interaction != null and not interaction.baggage_docked_on_workbench.is_connected(_on_baggage_docked_on_workbench):
+		interaction.baggage_docked_on_workbench.connect(_on_baggage_docked_on_workbench)
 
 
 func _on_tools_state_changed(_equipped_id: StringName, _uv_active: bool, _carrying: bool) -> void:
@@ -145,11 +147,21 @@ func is_inspecting() -> bool:
 	return _in_inspection_view and is_instance_valid(_inspection_item)
 
 
-func _begin_inspection() -> void:
-	var item: RigidBody3D = interaction.get_inspection_item()
+func _on_baggage_docked_on_workbench(item: RigidBody3D) -> void:
+	if is_inspecting() or _terminal_open:
+		return
+	if _view_tween != null and _view_tween.is_running():
+		return
+	_begin_inspection(item)
+
+
+func _begin_inspection(target_item: RigidBody3D = null) -> void:
+	var item: RigidBody3D = target_item if is_instance_valid(target_item) else interaction.get_inspection_item()
 	if item == null:
 		return
 	var viewpoint: Marker3D = item.get("inspection_view") as Marker3D
+	if not is_instance_valid(viewpoint):
+		return
 	_inspection_item = item
 	_in_inspection_view = true
 	_walk_view = camera.transform

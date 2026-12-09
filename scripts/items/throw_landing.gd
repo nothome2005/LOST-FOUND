@@ -17,6 +17,13 @@ func watch(item: RigidBody3D) -> void:
 	item.tree_exiting.connect(queue_free, CONNECT_ONE_SHOT)
 
 
+## Plays the dust burst immediately at the given floor contact point.
+func play_at(point: Vector3, normal: Vector3) -> void:
+	global_position = point + normal * 0.025
+	set_physics_process(false)
+	restart()
+
+
 func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(_item) or _item.freeze or _item.sleeping or is_queued_for_deletion():
 		queue_free()

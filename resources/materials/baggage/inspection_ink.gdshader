@@ -35,7 +35,8 @@ float ink_stroke(vec2 point, vec2 start, vec2 end) {
 
 void fragment() {
 	float horizontal = clamp(UV.x * 3.0, 0.0, 2.999);
-	int digit = int(code_digits[int(horizontal)]);
+	int idx = int(horizontal);
+	int digit = int((idx == 0) ? code_digits.x : ((idx == 1) ? code_digits.y : code_digits.z));
 	vec2 glyph = vec2(fract(horizontal) + (UV.y - 0.5) * 0.055, UV.y);
 	float coverage = 0.0;
 	for (int i = 0; i < 7; i++) {
