@@ -329,7 +329,6 @@ func _on_aircraft_unloaded() -> void:
 	if _aircraft_unloaded:
 		return
 	_aircraft_unloaded = true
-	_economy.set_equipment_available(true)
 	_on_shipment_timeout()
 	_arrival_timer.start()
 

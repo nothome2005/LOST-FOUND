@@ -322,9 +322,6 @@ func _attempt_purchase(id: StringName) -> void:
 	var prod: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(id)
 	if prod == null:
 		return
-	if not _economy.equipment_available:
-		_show_toast_log("> Awaiting AN-225 landing & ramp clearance.", false)
-		return
 	if _economy.purchase_equipment(id):
 		if id == &"vacuum":
 			_show_toast_log("> GROUND VACUUM: Baggage Turtle dismantled for turbine.", true)
@@ -564,9 +561,8 @@ func _refresh_selection_and_inspector() -> void:
 			lbl.text = String(entry["text"])
 			lbl.add_theme_color_override(&"font_color", Color(0.11, 0.41, 0.22, 1.0) if met else Color(0.65, 0.18, 0.15, 1.0))
 
-	var available: bool = _economy != null and _economy.equipment_available
 	var balance: int = _economy.balance if _economy != null else 0
-	var can_buy: bool = available and state_key == &"ready" and balance >= prod.price
+	var can_buy: bool = _economy != null and state_key == &"ready" and balance >= prod.price
 	_buy_btn.disabled = not can_buy
 	if state_key == &"owned":
 		_buy_btn.text = "INSTALLED"
@@ -574,8 +570,6 @@ func _refresh_selection_and_inspector() -> void:
 		_buy_btn.text = "DISMANTLED (VACUUM)"
 	elif state_key == &"locked":
 		_buy_btn.text = "PREREQUISITE REQUIRED"
-	elif not available:
-		_buy_btn.text = "AWAITING AN-225"
 	elif balance < prod.price:
 		_buy_btn.text = "NEED %d MORE CR" % (prod.price - balance)
 	else:
