@@ -5,6 +5,8 @@
 [ext_resource type="AudioStream" path="res://resources/audio/padlock_unlocks.tres" id="3_audio"]
 [ext_resource type="AudioStream" path="res://resources/audio/padlock_rattles.tres" id="4_rattle"]
 
+[ext_resource type="PackedScene" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_padlock"]
 size = Vector3(0.056, 0.068, 0.042)
 
@@ -38,3 +40,8 @@ bus = &"SFX"
 [node name="RattleAudio" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("4_rattle")
 bus = &"SFX"
+
+[node name="ReleaseSparks" parent="." instance=ExtResource("fx_sparks")]
+position = Vector3(0, 0.024, -0.02)
+
+[connection signal="released" from="." to="ReleaseSparks" method="restart"]

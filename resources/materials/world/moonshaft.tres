@@ -1,27 +1,11 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cd0crldbngh8q"]
 
-[ext_resource type="Shader" path="res://resources/materials/world/sunshaft.gdshader" id="1_shaft"]
-
-[sub_resource type="Gradient" id="Gradient_profile"]
-interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.62, 1, 1, 1, 1, 1, 1, 1, 0.62, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_profile"]
-gradient = SubResource("Gradient_profile")
-width = 128
-height = 4
-fill_from = Vector2(0, 0)
-fill_to = Vector2(1, 0)
+[ext_resource type="Shader" uid="uid://uhr2cmfvv3e5" path="res://resources/materials/world/sunshaft.gdshader" id="1_shaft"]
 
 [resource]
 resource_name = "Cyanotype Window Moonshaft"
+render_priority = 0
 shader = ExtResource("1_shaft")
 shader_parameter/shaft_color = Color(0.59, 0.77, 1, 1)
-shader_parameter/shaft_energy = 0.12
-shader_parameter/edge_softness = 0.11
-shader_parameter/length_falloff = 1.25
-shader_parameter/start_fade = 0.055
-shader_parameter/depth_fade = 0.55
-shader_parameter/shimmer_strength = 0.0
-shader_parameter/shaft_profile = SubResource("GradientTexture2D_profile")
+shader_parameter/shaft_energy = 0.2
+shader_parameter/near_fade = 1.8

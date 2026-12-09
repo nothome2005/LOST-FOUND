@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/items/throw_landing.gd" id="1_landing"]
+[ext_resource type="Texture2D" path="res://assets/textures/effects/impact_dust.svg" id="2_dust"]
+
+[sub_resource type="StandardMaterial3D" id="DustInk"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_dust")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="DustPuff"]
+material = SubResource("DustInk")
+size = Vector2(0.22, 0.165)
+
+[sub_resource type="Curve" id="PuffSize"]
+_data = [Vector2(0, 0.2), 0.0, 5.0, 0, 0, Vector2(0.24, 0.85), 0.8, 0.8, 0, 0, Vector2(0.6, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.55), -1.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Dissipate"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="ThrowFloorPuff" type="CPUParticles3D"]
+top_level = true
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 0.43
+one_shot = true
+explosiveness = 0.94
+mesh = SubResource("DustPuff")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.01
+emission_ring_radius = 0.11
+emission_ring_inner_radius = 0.035
+direction = Vector3(0, 1, 0)
+spread = 77.0
+gravity = Vector3(0, -1.1, 0)
+initial_velocity_min = 0.58
+initial_velocity_max = 1.15
+scale_amount_min = 0.68
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("PuffSize")
+color_ramp = SubResource("Dissipate")
+script = ExtResource("1_landing")
+
+[connection signal="finished" from="." to="." method="queue_free"]

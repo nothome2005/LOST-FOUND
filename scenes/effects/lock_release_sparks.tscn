@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/effects/lock_glint.svg" id="1_glint"]
+
+[sub_resource type="StandardMaterial3D" id="GlintInk"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_glint")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Glint"]
+material = SubResource("GlintInk")
+size = Vector2(0.045, 0.045)
+
+[sub_resource type="Curve" id="Twinkle"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(0.18, 1), 0.0, 0.0, 0, 0, Vector2(0.56, 0.74), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="ReleaseSparks" type="CPUParticles3D"]
+cast_shadow = 0
+emitting = false
+amount = 6
+lifetime = 0.36
+one_shot = true
+explosiveness = 0.92
+mesh = SubResource("Glint")
+direction = Vector3(0, 1, -0.4)
+spread = 68.0
+gravity = Vector3(0, -0.9, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.48
+angle_min = -20.0
+angle_max = 20.0
+scale_amount_min = 0.55
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Twinkle")

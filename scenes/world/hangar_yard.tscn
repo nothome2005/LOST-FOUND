@@ -418,19 +418,19 @@ mesh = SubResource("PlaneMesh_runway")
 [node name="GroundCollision" type="StaticBody3D" parent="Ground" unique_id=1376308716]
 collision_mask = 0
 
-[node name="North" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=312673808]
+[node name="North" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=312673808 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, -143)
 shape = SubResource("BoxShape_ground_north")
 
-[node name="South" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=1371456473]
+[node name="South" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=1371456473 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, 163)
 shape = SubResource("BoxShape_ground_south")
 
-[node name="West" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=1216800152]
+[node name="West" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=1216800152 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132, -1, 0)
 shape = SubResource("BoxShape_ground_west")
 
-[node name="East" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=489917869]
+[node name="East" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=489917869 groups=["throw_impact_floor"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 172, -1, 0)
 shape = SubResource("BoxShape_ground_east")
 

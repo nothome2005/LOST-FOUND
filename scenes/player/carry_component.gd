@@ -5,6 +5,7 @@ extends Node
 ## for luggage and found items carried in first-person view.
 
 const FindItem = preload("res://scenes/items/find_item.gd")
+const FLOOR_PUFF: PackedScene = preload("res://scenes/effects/throw_floor_puff.tscn")
 
 const CARRY_INSPECT_TARGET: Vector3 = Vector3(0.0, -0.18, -0.50)
 const CARRY_REST_TARGET: Vector3 = Vector3(0.0, -0.22, -0.85)
@@ -322,7 +323,9 @@ func throw_item(carrier: CharacterBody3D, is_bin_targeted: bool, target_bin: Nod
 					carrier.add_collision_exception_with(child)
 	var velocity: Vector3
 	var spin: Vector3
+	var free_throw: bool = true
 	if item.is_in_group("intake_bin"):
+		free_throw = false
 		velocity = forward * 0.6 + Vector3.DOWN * 0.4 + carrier_vel
 		spin = Vector3.ZERO
 		item.global_position += forward * 0.15
@@ -333,6 +336,7 @@ func throw_item(carrier: CharacterBody3D, is_bin_targeted: bool, target_bin: Nod
 			var spin_axis: Vector3 = Vector3.UP.cross(forward)
 			spin = spin_axis.normalized() * throw_spin if spin_axis.length_squared() > 0.001 else Vector3.ZERO
 		elif is_bin_targeted and is_col:
+			free_throw = false
 			var drop_pos: Vector3 = col_pt + Vector3.UP * 0.12
 			if target_bin != null and target_bin.has_method("is_over_bin"):
 				var local_drop: Vector3 = target_bin.to_local(col_pt)
@@ -348,6 +352,10 @@ func throw_item(carrier: CharacterBody3D, is_bin_targeted: bool, target_bin: Nod
 		var spin_axis: Vector3 = Vector3.UP.cross(forward)
 		spin = spin_axis.normalized() * throw_spin if spin_axis.length_squared() > 0.001 else Vector3.ZERO
 	item.throw(velocity, spin)
+	if free_throw:
+		var puff: ThrowLandingEffect = FLOOR_PUFF.instantiate() as ThrowLandingEffect
+		add_child(puff)
+		puff.watch(item)
 
 
 func play_handling_sound(volume_db: float = -16.0) -> void:

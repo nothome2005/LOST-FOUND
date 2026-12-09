@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://d7dj60kj4bu4" path="res://assets/3d/automation/security_seal/security_seal.glb" id="2_model"]
 [ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="3_audio"]
 
+[ext_resource type="PackedScene" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_seal"]
 size = Vector3(0.068, 0.068, 0.042)
 
@@ -80,3 +82,8 @@ libraries/ = SubResource("AnimationLibrary_seal")
 [node name="ReleaseAudio" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("3_audio")
 bus = &"SFX"
+
+[node name="ReleaseSparks" parent="." instance=ExtResource("fx_sparks")]
+position = Vector3(-0.01, 0.025, -0.026)
+
+[connection signal="released" from="." to="ReleaseSparks" method="restart"]

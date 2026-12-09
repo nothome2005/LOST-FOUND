@@ -16,6 +16,12 @@ signal item_sorted(item_id: StringName, correct_tube: bool)
 @export var prohibited_rim_material: Material
 @export_range(0, 100, 1, "suffix:CR") var mismatch_penalty: int = 15
 
+@export_group("Verdict Effects")
+## World-space stamp for a correctly routed item.
+@export var accepted_stamp: QuadMesh
+## World-space stamp for a sorting mistake.
+@export var rejected_stamp: QuadMesh
+
 @onready var _model: Node3D = %Model
 @onready var _suction_zone: Area3D = %SuctionZone
 @onready var _approach: Marker3D = %IntakeApproach
@@ -24,6 +30,8 @@ signal item_sorted(item_id: StringName, correct_tube: bool)
 @onready var _rim_glow: OmniLight3D = %RimGlow
 @onready var _suction_audio: AudioStreamPlayer3D = %SuctionAudio
 @onready var _error_audio: AudioStreamPlayer3D = %ErrorAudio
+## Reused for each verdict, including consecutive items in the same tube.
+@onready var _verdict_stamp: CPUParticles3D = %VerdictStamp
 
 
 func _ready() -> void:
@@ -31,6 +39,12 @@ func _ready() -> void:
 	if _suction_zone != null and not _suction_zone.body_entered.is_connected(_on_suction_body_entered):
 		_suction_zone.body_entered.connect(_on_suction_body_entered)
 	_apply_mode_visuals()
+
+
+## Displays the latest sorting result above the mouth of this tube.
+func _on_item_sorted(_item_id: StringName, correct: bool) -> void:
+	_verdict_stamp.mesh = accepted_stamp if correct else rejected_stamp
+	_verdict_stamp.restart()
 
 
 func _apply_mode_visuals() -> void:
