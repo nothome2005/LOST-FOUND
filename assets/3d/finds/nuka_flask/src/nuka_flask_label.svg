@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 320" width="2048" height="320">
+  <defs>
+    <linearGradient id="nukaBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A1016"/>
+      <stop offset="18%" stop-color="#BA1C23"/>
+      <stop offset="50%" stop-color="#D1242B"/>
+      <stop offset="82%" stop-color="#BA1C23"/>
+      <stop offset="100%" stop-color="#8A1016"/>
+    </linearGradient>
+    <radialGradient id="quantumGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#70F3FF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#19C7FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#19C7FF" stop-opacity="0"/>
+    </radialGradient>
+    <g id="nukaHero">
+      <!-- Retro Atomic Quantum Crest on the left -->
+      <g transform="translate(-178,0)">
+        <circle cx="0" cy="0" r="88" fill="url(#quantumGlow)"/>
+        <!-- 3 intersecting atomic orbital ellipses -->
+        <ellipse cx="0" cy="0" rx="68" ry="22" fill="none" stroke="#5CEEFF" stroke-width="5" transform="rotate(30)"/>
+        <ellipse cx="0" cy="0" rx="68" ry="22" fill="none" stroke="#5CEEFF" stroke-width="5" transform="rotate(-30)"/>
+        <ellipse cx="0" cy="0" rx="68" ry="22" fill="none" stroke="#F6EFE0" stroke-width="4" transform="rotate(90)"/>
+        <!-- Retro miniature rocket silhouette at core -->
+        <path d="M 0,-40 C 14,-22 16,6 10,24 L 22,36 L 8,32 L 0,44 L -8,32 L -22,36 L -10,24 C -16,6 -14,-22 0,-40 Z" fill="#F6EFE0" stroke="#24080A" stroke-width="3"/>
+        <circle cx="0" cy="-10" r="6" fill="#2AD8FF"/>
+      </g>
+      <!-- Retro stylized "NUKA" block-script wordmark -->
+      <g transform="translate(52,-20)">
+        <!-- Shadow -->
+        <g transform="translate(4,5)" fill="#4A060A">
+          <!-- N -->
+          <path d="M -154,-46 H -126 L -98,4 V -46 H -70 V 38 H -98 L -126,-12 V 38 H -154 Z"/>
+          <!-- U -->
+          <path d="M -52,-46 H -24 V 10 C -24,18 -20,22 -12,22 C -4,22 0,18 0,10 V -46 H 28 V 10 C 28,30 14,42 -12,42 C -38,42 -52,30 -52,10 Z"/>
+          <!-- K -->
+          <path d="M 46,-46 H 74 V -10 L 104,-46 H 138 L 102,-6 L 140,38 H 104 L 74,4 V 38 H 46 Z"/>
+          <!-- A -->
+          <path d="M 164,-46 H 196 L 228,38 H 198 L 192,20 H 168 L 162,38 H 134 Z M 172,2 H 188 L 180,-22 Z"/>
+        </g>
+        <!-- Warm vintage ivory face -->
+        <g fill="#F8F1E1">
+          <path d="M -154,-46 H -126 L -98,4 V -46 H -70 V 38 H -98 L -126,-12 V 38 H -154 Z"/>
+          <path d="M -52,-46 H -24 V 10 C -24,18 -20,22 -12,22 C -4,22 0,18 0,10 V -46 H 28 V 10 C 28,30 14,42 -12,42 C -38,42 -52,30 -52,10 Z"/>
+          <path d="M 46,-46 H 74 V -10 L 104,-46 H 138 L 102,-6 L 140,38 H 104 L 74,4 V 38 H 46 Z"/>
+          <path d="M 164,-46 H 196 L 228,38 H 198 L 192,20 H 168 L 162,38 H 134 Z M 172,2 H 188 L 180,-22 Z"/>
+        </g>
+        <!-- Electric cyan QUANTUM pill banner centered beneath NUKA -->
+        <rect x="-152" y="48" width="380" height="44" rx="22" fill="#0B2333" stroke="#5CEEFF" stroke-width="4"/>
+        <!-- Crisp vector "QUANTUM" lettering centered at x=38, y=70 -->
+        <g fill="#5CEEFF" transform="translate(73,68)">
+          <!-- Q -->
+          <path d="M -154,-12 C -164,-12 -170,-6 -170,2 C -170,10 -164,16 -154,16 C -144,16 -138,10 -138,2 C -138,-6 -144,-12 -154,-12 Z M -154,-6 C -149,-6 -146,-3 -146,2 C -146,7 -149,10 -154,10 C -159,10 -162,7 -162,2 C -162,-3 -159,-6 -154,-6 Z M -146,9 L -138,15 L -143,19 L -151,12 Z"/>
+          <!-- U -->
+          <path d="M -124,-12 H -116 V 4 C -116,8 -114,10 -110,10 C -106,10 -104,8 -104,4 V -12 H -96 V 4 C -96,12 -101,16 -110,16 C -119,16 -124,12 -124,4 Z"/>
+          <!-- A -->
+          <path d="M -76,-12 H -66 L -56,16 H -64 L -66,10 H -76 L -78,16 H -86 Z M -74,4 H -68 L -71,-5 Z"/>
+          <!-- N -->
+          <path d="M -46,-12 H -38 L -26,4 V -12 H -18 V 16 H -26 L -38,0 V 16 H -46 Z"/>
+          <!-- T -->
+          <path d="M -8,-12 H 16 V -5 H 8 V 16 H 0 V -5 H -8 Z"/>
+          <!-- U -->
+          <path d="M 24,-12 H 32 V 4 C 32,8 34,10 38,10 C 42,10 44,8 44,4 V -12 H 52 V 4 C 52,12 47,16 38,16 C 29,16 24,12 24,4 Z"/>
+          <!-- M -->
+          <path d="M 64,-12 H 74 L 82,2 L 90,-12 H 100 V 16 H 92 V -1 L 85,11 H 79 L 72,-1 V 16 H 64 Z"/>
+        </g>
+      </g>
+    </g>
+    <g id="nukaSide">
+      <!-- Retro Radiation / Quantum Starburst Trefoil Badge -->
+      <circle cx="0" cy="0" r="56" fill="#0B2333" stroke="#F6EFE0" stroke-width="4"/>
+      <circle cx="0" cy="0" r="10" fill="#5CEEFF"/>
+      <path d="M -8,-16 L -22,-40 A 44,44 0 0 1 22,-40 L 8,-16 Z" fill="#5CEEFF"/>
+      <path d="M 18,4 L 44,4 A 44,44 0 0 1 22,40 L 8,16 Z" fill="#5CEEFF"/>
+      <path d="M -18,4 L -44,4 A 44,44 0 0 0 -22,40 L -8,16 Z" fill="#5CEEFF"/>
+    </g>
+  </defs>
+
+  <!-- Crimson Nuka background -->
+  <rect width="2048" height="320" fill="url(#nukaBg)"/>
+
+  <!-- Vintage ivory & electric cyan pinstripes top & bottom -->
+  <rect x="0" y="14" width="2048" height="8" fill="#F6EFE0"/>
+  <rect x="0" y="26" width="2048" height="4" fill="#5CEEFF"/>
+  <rect x="0" y="298" width="2048" height="8" fill="#F6EFE0"/>
+  <rect x="0" y="290" width="2048" height="4" fill="#5CEEFF"/>
+
+  <!-- Hero Logos centered at top (+Z) and bottom (-Z) -->
+  <use href="#nukaHero" x="512" y="160"/>
+  <use href="#nukaHero" x="1536" y="160"/>
+
+  <!-- Side retro radiation badges -->
+  <use href="#nukaSide" x="1024" y="160"/>
+  <use href="#nukaSide" x="0" y="160"/>
+  <use href="#nukaSide" x="2048" y="160"/>
+</svg>

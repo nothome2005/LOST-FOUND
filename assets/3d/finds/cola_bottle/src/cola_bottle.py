@@ -8,7 +8,7 @@ source = Path(__file__).resolve()
 sys.path.insert(0, str(source.parents[3] / "_shared" / "src"))
 sys.dont_write_bytecode = True
 
-from find_mesh import knurled_cylinder, lathe, loft, sweep_tube, torus
+from find_mesh import cylindrical_label, image_material, knurled_cylinder, lathe, loft
 from modeling import build_asset, material
 
 
@@ -29,7 +29,7 @@ def build(root):
     # Fallback preview materials (overridden in Godot by bottle_glass_clear.tres & liquid_cola.tres)
     glass_mat = material("Cola glass", "DFF4F2", 0.06, 0.08, alpha=0.18, coat=1.0)
     liquid_mat = material("Cola liquid", "3B1006", 0.08, 0.0, coat=0.9)
-    label_red = material("Cola label crimson", "CC1922", 0.28, 0.04, coat=0.55)
+    label_mat = image_material("Cola label wrap", source.parent / "cola_bottle_label.png", roughness=0.32, coat=0.45)
     ribbon_white = material("Cola ribbon white", "FAF8F5", 0.25, 0.02, coat=0.45)
     cap_red = material("Cola crown cap", "C41820", 0.28, 0.72)
 
@@ -73,29 +73,15 @@ def build(root):
     liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=28)
     liq_obj["merge_name"] = "BottleLiquid"
 
-    # 3. BottleHardware — crimson waist label, flowing white wave ribbon, crimped crown cap
+    # 3. Flat flush UV-mapped BottleLabel + crimped crown cap
     label_prof = [
-        (0.0248, 0.062), (0.0256, 0.063), (0.0255, 0.079),
-        (0.0260, 0.096), (0.0252, 0.097),
+        (0.02492, 0.064),
+        (0.02488, 0.066),
+        (0.02505, 0.079),
+        (0.02528, 0.094),
+        (0.02548, 0.095),
     ]
-    lbl = lathe("CrimsonLabel", label_prof, label_red, root, segments=32, cap_bottom=False, cap_top=False)
-    lbl["merge_name"] = "BottleHardware"
-
-    # Iconic flowing white dynamic ribbon wave wrapping around the crimson waist label
-    wave_pts = []
-    n_wave = 32
-    for i in range(n_wave):
-        ang = i * math.tau / n_wave
-        z = 0.0795 + 0.0055 * math.sin(ang * 2.0 + 0.4)
-        r = 0.0260
-        wave_pts.append((r * math.cos(ang), r * math.sin(ang), z))
-    wave = sweep_tube("WhiteRibbon", wave_pts, 0.0016, ribbon_white, root, sides=8, closed=True, scale_y=1.8)
-    wave["merge_name"] = "BottleHardware"
-
-    # Crisp thin white pinstripe borders top & bottom of label
-    for bz, br in ((0.0635, 0.0257), (0.0955, 0.0261)):
-        stripe = torus(f"LabelBorder_{bz}", (0.0, 0.0, bz), br, 0.0007, ribbon_white, root, major_seg=32, minor_seg=6)
-        stripe["merge_name"] = "BottleHardware"
+    cylindrical_label("BottleLabel", label_prof, label_mat, root, segments=48)
 
     # Fluted crimped crimson crown cap
     cap = knurled_cylinder("CrownCap", (0.0, 0.0, 0.191), 0.0132, 0.0068, cap_red, root, teeth=21, depth=0.0011)

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 692" width="2048" height="692">
+  <defs>
+    <linearGradient id="canteenBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8DEC8"/>
+      <stop offset="20%" stop-color="#F6EFE0"/>
+      <stop offset="80%" stop-color="#F6EFE0"/>
+      <stop offset="100%" stop-color="#E4D9C1"/>
+    </linearGradient>
+    <g id="alpineBadge">
+      <!-- Teal & Charcoal outdoor mountain crest -->
+      <circle cx="0" cy="-58" r="118" fill="#232C31" stroke="#E86A24" stroke-width="10"/>
+      <circle cx="0" cy="-58" r="102" fill="#2B6E68"/>
+      <!-- Sun / Orange outdoor disc -->
+      <circle cx="48" cy="-102" r="24" fill="#E86A24"/>
+      <!-- Layered mountain range -->
+      <polygon points="-92,-16 -38,-96 14,-22 52,-76 96,-16" fill="#1E262B"/>
+      <!-- Snow caps -->
+      <polygon points="-38,-96 -56,-70 -40,-66 -26,-76 -16,-62" fill="#F6EFE0"/>
+      <polygon points="52,-76 38,-56 50,-52 60,-60 68,-52" fill="#F6EFE0"/>
+      <!-- Crisp water droplet centered in foreground -->
+      <path d="M 0,-44 C 18,-18 28,2 28,18 C 28,34 15,46 0,46 C -15,46 -28,34 -28,18 C -28,2 -18,-18 0,-44 Z" fill="#F6EFE0" stroke="#232C31" stroke-width="5"/>
+      <path d="M -10,16 C -10,24 -4,30 2,32" fill="none" stroke="#2B6E68" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Crisp geometric "ALPINE" wordmark -->
+      <g fill="#232C31" transform="translate(0,118)">
+        <!-- A -->
+        <path d="M -178,-30 H -152 L -128,32 H -148 L -153,18 H -177 L -182,32 H -202 Z M -172,4 H -158 L -165,-16 Z"/>
+        <!-- L -->
+        <path d="M -114,-30 H -94 V 16 H -66 V 32 H -114 Z"/>
+        <!-- P -->
+        <path d="M -52,-30 H -16 C 0,-30 10,-20 10,-6 C 10,8 0,18 -16,18 H -32 V 32 H -52 Z M -32,-14 V 2 H -18 C -12,2 -9,-1 -9,-6 C -9,-11 -12,-14 -18,-14 Z"/>
+        <!-- I -->
+        <path d="M 24,-30 H 44 V 32 H 24 Z"/>
+        <!-- N -->
+        <path d="M 60,-30 H 80 L 106,4 V -30 H 126 V 32 H 106 L 80,-2 V 32 H 60 Z"/>
+        <!-- E -->
+        <path d="M 142,-30 H 194 V -14 H 162 V -6 H 188 V 10 H 162 V 16 H 196 V 32 H 142 Z"/>
+      </g>
+
+      <!-- Safety orange pill badge "H2O • 750" -->
+      <rect x="-112" y="168" width="224" height="44" rx="22" fill="#E86A24"/>
+      <g fill="#F6EFE0" transform="translate(0,190)">
+        <!-- H -->
+        <path d="M -86,-12 H -78 V -3 H -66 V -12 H -58 V 12 H -66 V 3 H -78 V 12 H -86 Z"/>
+        <!-- 2 (crisp S-step numeral, smaller subscript) -->
+        <path d="M -48,-6 H -30 V 4 H -41 V 8 H -30 V 13 H -48 V 0 H -37 V -2 H -48 Z"/>
+        <!-- O -->
+        <path d="M -12,-12 C -20,-12 -24,-7 -24,0 C -24,7 -20,12 -12,12 C -4,12 0,7 0,0 C 0,-7 -4,-12 -12,-12 Z M -12,-6 C -8,-6 -7,-4 -7,0 C -7,4 -8,6 -12,6 C -16,6 -17,4 -17,0 C -17,-4 -16,-6 -12,-6 Z"/>
+        <!-- dot -->
+        <circle cx="12" cy="0" r="4"/>
+        <!-- 7 -->
+        <path d="M 24,-12 H 44 V -6 L 33,12 H 26 L 35,-5 H 24 Z"/>
+        <!-- 5 -->
+        <path d="M 50,-12 H 68 V -6 H 57 V -3 H 68 V 12 H 50 V 6 H 61 V 3 H 50 Z"/>
+        <!-- 0 -->
+        <path d="M 80,-12 C 74,-12 71,-7 71,0 C 71,7 74,12 80,12 C 86,12 89,7 89,0 C 89,-7 86,-12 80,-12 Z M 80,-6 C 82,-6 83,-4 83,0 C 83,4 82,6 80,6 C 78,6 77,4 77,0 C 77,-4 78,-6 80,-6 Z"/>
+      </g>
+    </g>
+    <g id="volumeGauge">
+      <!-- Clean vertical hydration volume graduation ruler -->
+      <rect x="-54" y="-235" width="108" height="470" rx="16" fill="#232C31" opacity="0.94"/>
+      <rect x="-46" y="-227" width="92" height="454" rx="12" fill="none" stroke="#E86A24" stroke-width="3"/>
+      <!-- Vertical spine -->
+      <rect x="-24" y="-175" width="6" height="350" rx="3" fill="#F6EFE0"/>
+      <!-- Major & minor volume ticks -->
+      <rect x="-24" y="-175" width="44" height="8" rx="3" fill="#E86A24"/>
+      <rect x="-24" y="-116" width="24" height="5" rx="2" fill="#F6EFE0"/>
+      <rect x="-24" y="-58" width="40" height="8" rx="3" fill="#F6EFE0"/>
+      <rect x="-24" y="0" width="24" height="5" rx="2" fill="#F6EFE0"/>
+      <rect x="-24" y="58" width="40" height="8" rx="3" fill="#F6EFE0"/>
+      <rect x="-24" y="116" width="24" height="5" rx="2" fill="#F6EFE0"/>
+      <rect x="-24" y="168" width="44" height="8" rx="3" fill="#E86A24"/>
+      <!-- Top "ML" vector mark -->
+      <g fill="#E86A24" transform="translate(10,-206)">
+        <path d="M -22,14 V -4 H -16 L -11,6 L -6,-4 H 0 V 14 H -5 V 3 L -10,12 H -12 L -17,3 V 14 Z"/>
+        <path d="M 6,-4 H 11 V 9 H 21 V 14 H 6 Z"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Cream wrap label background -->
+  <rect width="2048" height="692" fill="url(#canteenBg)"/>
+
+  <!-- Top & bottom charcoal and safety-orange sports bands -->
+  <rect x="0" y="0" width="2048" height="38" fill="#232C31"/>
+  <rect x="0" y="44" width="2048" height="12" fill="#E86A24"/>
+  <rect x="0" y="654" width="2048" height="38" fill="#232C31"/>
+  <rect x="0" y="636" width="2048" height="12" fill="#E86A24"/>
+
+  <!-- Subtle teal framing pinstripes -->
+  <rect x="0" y="68" width="2048" height="4" fill="#2B6E68" opacity="0.45"/>
+  <rect x="0" y="620" width="2048" height="4" fill="#2B6E68" opacity="0.45"/>
+
+  <!-- Hero Outdoor Alpine Crest Logos -->
+  <use href="#alpineBadge" x="512" y="346"/>
+  <use href="#alpineBadge" x="1536" y="346"/>
+
+  <!-- Side Volume Graduation Scales -->
+  <use href="#volumeGauge" x="1024" y="346"/>
+  <use href="#volumeGauge" x="0" y="346"/>
+  <use href="#volumeGauge" x="2048" y="346"/>
+</svg>

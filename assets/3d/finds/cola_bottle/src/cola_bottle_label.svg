@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 408" width="2048" height="408">
+  <defs>
+    <linearGradient id="colaBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9E0D14"/>
+      <stop offset="18%" stop-color="#C8161E"/>
+      <stop offset="50%" stop-color="#DC1D25"/>
+      <stop offset="82%" stop-color="#C8161E"/>
+      <stop offset="100%" stop-color="#9E0D14"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2ECE9"/>
+    </linearGradient>
+    <g id="colaWordmark">
+      <!-- Subtle dark shadow for depth -->
+      <g transform="translate(5,6)" opacity="0.32" fill="#4A0408">
+        <path d="M -130,-74 C -198,-80 -238,-24 -226,32 C -216,74 -168,94 -116,74 C -92,64 -76,46 -68,30 L -86,20 C -95,38 -108,52 -126,56 C -160,64 -188,46 -194,16 C -200,-24 -172,-58 -130,-54 C -106,-52 -92,-38 -88,-24 L -64,-32 C -74,-58 -98,-72 -130,-74 Z"/>
+        <path d="M -16,-22 C -46,-22 -68,4 -64,36 C -60,64 -38,78 -10,74 C 20,70 40,42 36,12 C 32,-14 12,-22 -16,-22 Z M -14,0 C 2,0 10,12 12,26 C 14,42 4,54 -12,54 C -26,54 -36,42 -38,26 C -40,10 -30,0 -14,0 Z"/>
+        <path d="M 68,-82 L 46,56 C 44,70 54,78 72,76 C 84,74 94,68 100,60 L 92,44 C 86,50 80,54 74,54 C 70,54 68,50 70,44 L 94,-82 Z"/>
+        <path d="M 148,-22 C 118,-22 98,4 102,36 C 106,64 126,76 150,74 C 166,72 178,62 184,50 L 182,66 C 180,76 192,82 208,74 C 218,68 226,60 232,52 L 222,38 C 216,46 210,52 206,52 C 204,52 203,48 204,42 L 214,-18 L 190,-18 L 187,-2 C 178,-16 164,-22 148,-22 Z M 152,0 C 168,0 178,12 180,26 C 182,42 170,54 154,54 C 138,54 128,42 126,26 C 124,10 136,0 152,0 Z"/>
+        <path d="M -180,94 C -50,78 90,82 225,104 C 110,102 -35,98 -180,108 Z"/>
+      </g>
+      <!-- Crisp white vintage Cola script -->
+      <g fill="#FFFFFF">
+        <!-- Sweeping C -->
+        <path d="M -130,-74 C -198,-80 -238,-24 -226,32 C -216,74 -168,94 -116,74 C -92,64 -76,46 -68,30 L -86,20 C -95,38 -108,52 -126,56 C -160,64 -188,46 -194,16 C -200,-24 -172,-58 -130,-54 C -106,-52 -92,-38 -88,-24 L -64,-32 C -74,-58 -98,-72 -130,-74 Z"/>
+        <!-- Upper C flourish -->
+        <path d="M -150,-72 C -110,-94 -40,-96 20,-76 C -30,-80 -95,-78 -138,-60 Z"/>
+        <!-- Script o -->
+        <path d="M -16,-22 C -46,-22 -68,4 -64,36 C -60,64 -38,78 -10,74 C 20,70 40,42 36,12 C 32,-14 12,-22 -16,-22 Z M -14,0 C 2,0 10,12 12,26 C 14,42 4,54 -12,54 C -26,54 -36,42 -38,26 C -40,10 -30,0 -14,0 Z"/>
+        <!-- Script l -->
+        <path d="M 68,-82 L 46,56 C 44,70 54,78 72,76 C 84,74 94,68 100,60 L 92,44 C 86,50 80,54 74,54 C 70,54 68,50 70,44 L 94,-82 Z"/>
+        <!-- Script a -->
+        <path d="M 148,-22 C 118,-22 98,4 102,36 C 106,64 126,76 150,74 C 166,72 178,62 184,50 L 182,66 C 180,76 192,82 208,74 C 218,68 226,60 232,52 L 222,38 C 216,46 210,52 206,52 C 204,52 203,48 204,42 L 214,-18 L 190,-18 L 187,-2 C 178,-16 164,-22 148,-22 Z M 152,0 C 168,0 178,12 180,26 C 182,42 170,54 154,54 C 138,54 128,42 126,26 C 124,10 136,0 152,0 Z"/>
+        <!-- Underline dynamic swash -->
+        <path d="M -180,94 C -50,78 90,82 225,104 C 110,102 -35,98 -180,108 Z"/>
+      </g>
+    </g>
+    <g id="sidePanel">
+      <!-- White rounded spec & barcode box -->
+      <rect x="-86" y="-68" width="172" height="136" rx="14" fill="#FFFFFF" opacity="0.95"/>
+      <rect x="-78" y="-60" width="156" height="120" rx="10" fill="none" stroke="#C8161E" stroke-width="3"/>
+      <!-- 355 ML vector badge -->
+      <rect x="-66" y="-50" width="132" height="36" rx="6" fill="#C8161E"/>
+      <!-- Tiny vector "355" + "ML" bars -->
+      <g fill="#FFFFFF" transform="translate(-44,-40)">
+        <!-- 3 -->
+        <path d="M 0,0 H 16 V 16 H 0 V 12 H 11 V 9 H 3 V 6 H 11 V 3 H 0 Z"/>
+        <!-- 5 -->
+        <path d="M 22,0 H 38 V 3 H 26 V 6 H 38 V 16 H 22 V 12 H 33 V 9 H 22 Z"/>
+        <!-- 5 -->
+        <path d="M 44,0 H 60 V 3 H 48 V 6 H 60 V 16 H 44 V 12 H 55 V 9 H 44 Z"/>
+        <!-- ML -->
+        <path d="M 70,16 V 0 H 75 L 79,9 L 83,0 H 88 V 16 H 84 V 6 L 80,15 H 78 L 74,6 V 16 Z"/>
+        <path d="M 93,0 H 97 V 12 H 106 V 16 H 93 Z"/>
+      </g>
+      <!-- Barcode -->
+      <g fill="#1F1212" transform="translate(-62,-4)">
+        <rect x="0" y="0" width="5" height="52"/>
+        <rect x="8" y="0" width="2" height="52"/>
+        <rect x="14" y="0" width="7" height="52"/>
+        <rect x="25" y="0" width="3" height="52"/>
+        <rect x="32" y="0" width="6" height="52"/>
+        <rect x="42" y="0" width="2" height="52"/>
+        <rect x="48" y="0" width="4" height="52"/>
+        <rect x="56" y="0" width="8" height="52"/>
+        <rect x="68" y="0" width="3" height="52"/>
+        <rect x="75" y="0" width="5" height="52"/>
+        <rect x="84" y="0" width="2" height="52"/>
+        <rect x="90" y="0" width="6" height="52"/>
+        <rect x="100" y="0" width="4" height="52"/>
+        <rect x="108" y="0" width="7" height="52"/>
+        <rect x="119" y="0" width="5" height="52"/>
+      </g>
+    </g>
+    <g id="sparkleStar">
+      <path d="M 0,-14 L 3.5,-3.5 L 14,0 L 3.5,3.5 L 0,14 L -3.5,3.5 L -14,0 L -3.5,-3.5 Z" fill="#FFFFFF"/>
+    </g>
+  </defs>
+
+  <!-- Crimson wrap background -->
+  <rect width="2048" height="408" fill="url(#colaBg)"/>
+
+  <!-- Seamless flowing dynamic white ribbon waves (period = 1024, smooth C1 continuity) -->
+  <path d="M 0,292 C 170,245 342,245 512,292 C 682,339 854,339 1024,292 C 1194,245 1366,245 1536,292 C 1706,339 1878,339 2048,292 L 2048,314 C 1878,361 1706,361 1536,314 C 1366,267 1194,267 1024,314 C 854,361 682,361 512,314 C 342,267 170,267 0,314 Z" fill="url(#ribbonGrad)" opacity="0.96"/>
+  <path d="M 0,326 C 170,279 342,279 512,326 C 682,373 854,373 1024,326 C 1194,279 1366,279 1536,326 C 1706,373 1878,373 2048,326 L 2048,336 C 1878,383 1706,383 1536,336 C 1366,289 1194,289 1024,336 C 854,383 682,383 512,336 C 342,289 170,289 0,336 Z" fill="#FFFFFF" opacity="0.52"/>
+
+  <!-- Top & bottom crisp white pinstripes -->
+  <rect x="0" y="18" width="2048" height="8" fill="#FFFFFF" opacity="0.94"/>
+  <rect x="0" y="32" width="2048" height="3" fill="#FFFFFF" opacity="0.45"/>
+  <rect x="0" y="382" width="2048" height="8" fill="#FFFFFF" opacity="0.94"/>
+  <rect x="0" y="373" width="2048" height="3" fill="#FFFFFF" opacity="0.45"/>
+
+  <!-- Front & Back Hero Wordmarks (U=0.25 and U=0.75) -->
+  <use href="#colaWordmark" x="512" y="182"/>
+  <use href="#colaWordmark" x="1536" y="182"/>
+
+  <!-- Effervescent fizz bubbles & sparkle stars -->
+  <use href="#sparkleStar" transform="translate(235,110) scale(0.85)"/>
+  <use href="#sparkleStar" transform="translate(780,102) scale(0.75)"/>
+  <use href="#sparkleStar" transform="translate(1260,110) scale(0.85)"/>
+  <use href="#sparkleStar" transform="translate(1804,102) scale(0.75)"/>
+  <g fill="#FFFFFF" opacity="0.7">
+    <circle cx="268" cy="145" r="7"/><circle cx="290" cy="122" r="4"/>
+    <circle cx="754" cy="142" r="6"/><circle cx="732" cy="118" r="4"/>
+    <circle cx="1292" cy="145" r="7"/><circle cx="1314" cy="122" r="4"/>
+    <circle cx="1778" cy="142" r="6"/><circle cx="1756" cy="118" r="4"/>
+  </g>
+
+  <!-- Side spec/barcode panels (seamless at x=0/2048 and centered at x=1024) -->
+  <use href="#sidePanel" x="1024" y="196"/>
+  <use href="#sidePanel" x="0" y="196"/>
+  <use href="#sidePanel" x="2048" y="196"/>
+</svg>

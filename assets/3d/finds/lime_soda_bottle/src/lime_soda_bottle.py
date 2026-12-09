@@ -8,7 +8,7 @@ source = Path(__file__).resolve()
 sys.path.insert(0, str(source.parents[3] / "_shared" / "src"))
 sys.dont_write_bytecode = True
 
-from find_mesh import hemisphere, knurled_cylinder, lathe, sweep_tube, torus
+from find_mesh import cylindrical_label, hemisphere, image_material, knurled_cylinder, lathe
 from modeling import build_asset, material
 
 
@@ -16,9 +16,8 @@ def build(root):
     # Fallback preview materials (overridden in Godot by bottle_glass_green.tres & liquid_sprite.tres)
     glass_mat = material("Sprite green glass", "22B858", 0.06, 0.08, alpha=0.26, coat=1.0)
     liquid_mat = material("Sprite liquid", "C8FAD2", 0.06, 0.0, coat=0.9)
-    label_green = material("Sprite label emerald", "0F8A42", 0.28, 0.04, coat=0.5)
+    label_mat = image_material("Sprite label wrap", source.parent / "lime_soda_bottle_label.png", roughness=0.32, coat=0.45)
     sash_yellow = material("Sprite lemon yellow", "F6DC2A", 0.26, 0.02, coat=0.45)
-    stripe_white = material("Sprite white crisp", "FAFDFB", 0.24, 0.02, coat=0.45)
     cap_green = material("Sprite crown cap", "138F46", 0.28, 0.72)
 
     # 1. BottleGlass — classic Sprite-style emerald glass bottle (height ~0.194m, max dia ~0.056m)
@@ -72,30 +71,8 @@ def build(root):
     liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=28)
     liq_obj["merge_name"] = "BottleLiquid"
 
-    # 3. BottleHardware — emerald waist label, bold lemon-yellow citrus sash & white accent, crimped cap
-    lbl = lathe("EmeraldLabel", [(0.0281, 0.058), (0.0286, 0.059), (0.0286, 0.095), (0.0281, 0.096)],
-                label_green, root, segments=32, cap_bottom=False, cap_top=False)
-    lbl["merge_name"] = "BottleHardware"
-
-    # Bold lemon-yellow diagonal citrus sash & bright white sparkle stripe around waist label
-    sash_pts = []
-    white_pts = []
-    n_sash = 32
-    for i in range(n_sash):
-        ang = i * math.tau / n_sash
-        r = 0.0289
-        z_sash = 0.077 + 0.0065 * math.cos(ang * 2.0)
-        z_w = 0.077 + 0.0065 * math.cos(ang * 2.0) - 0.0045
-        sash_pts.append((r * math.cos(ang), r * math.sin(ang), z_sash))
-        white_pts.append((r * math.cos(ang), r * math.sin(ang), z_w))
-    sash = sweep_tube("CitrusSash", sash_pts, 0.0020, sash_yellow, root, sides=8, closed=True, scale_y=1.7)
-    sash["merge_name"] = "BottleHardware"
-    w_sash = sweep_tube("SparkleStripe", white_pts, 0.0012, stripe_white, root, sides=8, closed=True, scale_y=1.5)
-    w_sash["merge_name"] = "BottleHardware"
-
-    for bz in (0.0595, 0.0945):
-        b = torus(f"LabelTrim_{bz}", (0.0, 0.0, bz), 0.0287, 0.0007, sash_yellow, root, major_seg=32, minor_seg=6)
-        b["merge_name"] = "BottleHardware"
+    # 3. Flat flush UV-mapped BottleLabel + crimped emerald crown cap
+    cylindrical_label("BottleLabel", [(0.02826, 0.058), (0.02826, 0.095)], label_mat, root, segments=48)
 
     # Fluted crimped emerald-green metal crown cap with bright yellow top accent
     cap = knurled_cylinder("CrownCap", (0.0, 0.0, 0.191), 0.0132, 0.0068, cap_green, root, teeth=21, depth=0.0011)

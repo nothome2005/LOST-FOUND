@@ -306,6 +306,65 @@ def knurled_cylinder(name, pos, radius, height, mat, parent, *, teeth=24, depth=
     return _finish_bm(bm, name, mat, parent, pos, _axis_rotation(axis, rotation), smooth, split_angle)
 
 
+def image_material(name, image_path, *, roughness=0.34, metallic=0.0, coat=0.35):
+    """Create a Principled BSDF material driven by an image texture for flat UV-mapped labels."""
+    existing = bpy.data.materials.get(name)
+    if existing is not None:
+        return existing
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    bsdf = nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metallic
+    if coat > 0.0 and "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = coat
+    tex = nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(image_path))
+    tex.interpolation = "Linear"
+    tex.extension = "REPEAT"
+    links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    return mat
+
+
+def cylindrical_label(name, profile, mat, parent, pos=(0, 0, 0), *,
+                      segments=48, axis="Z", rotation=None, angle_offset=0.0):
+    """Build a thin flush cylindrical wrap sleeve with seamless [0..1]x[0..1] UVs."""
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    z_min = min(z for _, z in profile)
+    z_max = max(z for _, z in profile)
+    z_span = max(z_max - z_min, 1e-6)
+
+    grid = []
+    for r, z in profile:
+        v_coord = (z - z_min) / z_span
+        row = []
+        for i in range(segments + 1):
+            u_coord = i / segments
+            ang = angle_offset + u_coord * math.tau
+            vert = bm.verts.new((r * math.cos(ang), r * math.sin(ang), z))
+            row.append((vert, (u_coord, v_coord)))
+        grid.append(row)
+
+    for row_idx in range(len(grid) - 1):
+        r0 = grid[row_idx]
+        r1 = grid[row_idx + 1]
+        for i in range(segments):
+            v00, uv00 = r0[i]
+            v10, uv10 = r0[i + 1]
+            v11, uv11 = r1[i + 1]
+            v01, uv01 = r1[i]
+            face = bm.faces.new((v00, v10, v11, v01))
+            for loop, uv in zip(face.loops, (uv00, uv10, uv11, uv01)):
+                loop[uv_layer].uv = uv
+
+    obj = _finish_bm(bm, name, mat, parent, pos, _axis_rotation(axis, rotation), True, 0.0)
+    obj["preserve_uvs"] = True
+    return obj
+
+
 def displaced_sphere(name, pos, radius, mat, parent, *, segments=36, rings_count=22,
                      displace_fn=None, mats=None, face_mat_fn=None, smooth=True):
     """Sculpted UV sphere with custom radial displacement and per-face materials."""

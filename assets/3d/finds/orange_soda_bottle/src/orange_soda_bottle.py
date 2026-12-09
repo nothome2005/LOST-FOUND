@@ -8,7 +8,7 @@ source = Path(__file__).resolve()
 sys.path.insert(0, str(source.parents[3] / "_shared" / "src"))
 sys.dont_write_bytecode = True
 
-from find_mesh import knurled_cylinder, lathe, loft, sweep_tube, torus
+from find_mesh import cylindrical_label, image_material, knurled_cylinder, lathe, loft, torus
 from modeling import build_asset, material
 
 
@@ -29,10 +29,8 @@ def build(root):
     # Fallback preview materials (overridden in Godot by bottle_glass_clear.tres & liquid_fanta.tres)
     glass_mat = material("Fanta clear glass", "F2FAF8", 0.06, 0.08, alpha=0.18, coat=1.0)
     liquid_mat = material("Fanta orange liquid", "F26B05", 0.08, 0.0, coat=0.9)
+    label_mat = image_material("Fanta label wrap", source.parent / "orange_soda_bottle_label.png", roughness=0.32, coat=0.45)
     label_blue = material("Fanta label royal blue", "0F47A1", 0.28, 0.04, coat=0.55)
-    sash_orange = material("Fanta splash orange", "FF6E0A", 0.25, 0.02, coat=0.50)
-    leaf_green = material("Fanta citrus leaf green", "29A83B", 0.26, 0.02, coat=0.45)
-    trim_white = material("Fanta crisp white", "FAF9F6", 0.24, 0.02, coat=0.45)
     cap_orange = material("Fanta crown cap", "F06008", 0.28, 0.72)
 
     # 1. BottleGlass — iconic Fanta ring/splash twisted-ribbed clear glass silhouette (height ~0.194m, max dia ~0.058m)
@@ -79,37 +77,14 @@ def build(root):
     liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=28)
     liq_obj["merge_name"] = "BottleLiquid"
 
-    # 3. BottleHardware — royal-blue waist label, tangerine splash wave, leaf-green accent, white trim & orange crown cap
+    # 3. Flat flush UV-mapped BottleLabel + orange crown cap
     label_prof = [
-        (0.0253, 0.060),
-        (0.0261, 0.061),
-        (0.0261, 0.078),
-        (0.0265, 0.095),
-        (0.0257, 0.096),
+        (0.02546, 0.061),
+        (0.02548, 0.062),
+        (0.02568, 0.078),
+        (0.02588, 0.095),
     ]
-    lbl = lathe("BlueLabel", label_prof, label_blue, root, segments=32, cap_bottom=False, cap_top=False)
-    lbl["merge_name"] = "BottleHardware"
-
-    # Vibrant tangerine-orange diagonal splash sash & fresh green leaf accent around waist label
-    orange_pts = []
-    green_pts = []
-    n_wave = 32
-    for i in range(n_wave):
-        ang = i * math.tau / n_wave
-        r = 0.0265
-        z_org = 0.078 + 0.0068 * math.sin(ang * 2.0 + 0.25)
-        z_grn = 0.078 + 0.0068 * math.sin(ang * 2.0 + 0.25) + 0.0046
-        orange_pts.append((r * math.cos(ang), r * math.sin(ang), z_org))
-        green_pts.append((r * math.cos(ang), r * math.sin(ang), z_grn))
-    org_sash = sweep_tube("OrangeSplashSash", orange_pts, 0.0021, sash_orange, root, sides=8, closed=True, scale_y=1.7)
-    org_sash["merge_name"] = "BottleHardware"
-    grn_sash = sweep_tube("CitrusLeafAccent", green_pts, 0.0012, leaf_green, root, sides=8, closed=True, scale_y=1.4)
-    grn_sash["merge_name"] = "BottleHardware"
-
-    # Crisp white highlight borders top & bottom of label
-    for bz, br in ((0.0615, 0.0262), (0.0945, 0.0266)):
-        trim = torus(f"LabelTrim_{bz}", (0.0, 0.0, bz), br, 0.0007, trim_white, root, major_seg=32, minor_seg=6)
-        trim["merge_name"] = "BottleHardware"
+    cylindrical_label("BottleLabel", label_prof, label_mat, root, segments=48)
 
     # Fluted crimped vibrant-orange metal crown cap with royal-blue & white top accent
     cap = knurled_cylinder("CrownCap", (0.0, 0.0, 0.191), 0.0132, 0.0068, cap_orange, root, teeth=21, depth=0.0011)

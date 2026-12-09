@@ -11,6 +11,8 @@ const WorkbenchInspectorComponent = preload("res://scenes/player/workbench_inspe
 signal context_changed(item_name: String, action: String, carrying: bool)
 ## A pile bag left its parent slot; emitted before the carry reparent.
 signal item_picked_up(item: RigidBody3D)
+## The player successfully placed a find in an exhibit slot.
+signal find_exhibited(item: FindItem)
 ## The luggage highlighted by the reticle, or null when nothing is aimed at.
 signal focus_changed(target: RigidBody3D)
 ## Selects the workbench cursor. An empty name restores the system cursor.
@@ -270,6 +272,7 @@ func interact() -> void:
 				elif _shelf != null and (item is FindItem):
 					if not _shelf.call("place_item", item, _placement):
 						return
+					find_exhibited.emit(item as FindItem)
 				else:
 					if _drop_gravity:
 						item.global_transform = _placement

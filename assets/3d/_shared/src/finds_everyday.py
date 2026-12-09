@@ -1,10 +1,13 @@
 """High-craft Blender builders for drinkware, soft goods, and stationery finds."""
 
 import math
+from pathlib import Path
 
 from find_mesh import (
+    cylindrical_label,
     extrude_poly,
     hemisphere,
+    image_material,
     knurled_cylinder,
     lathe,
     loft,
@@ -32,14 +35,10 @@ def build_water_bottle(root, m):
     ]
     lathe("BottomBoot", boot_prof, m["rubber_dark"], root, segments=28, cap_top=False)
 
-    # Cream printed branding band + embossed volume graduation ticks
-    lathe("LabelBand", [(0.0332, 0.072), (0.0338, 0.073), (0.0338, 0.088), (0.0332, 0.089)],
-          m["cream"], root, segments=28, cap_bottom=False, cap_top=False)
-    for i in range(5):
-        tz = 0.040 + i * 0.016
-        w = 0.008 if i % 2 == 0 else 0.0045
-        rounded_box(f"VolTick_{i}", (0.0, -0.0333, tz), (w, 0.0012, 0.0014),
-                    m["cream"], root, bevel=0.0002, segments=1)
+    # Flat flush printed Alpine H2O label with volume graduation scale (replaces protruding blocks)
+    label_tex = Path(__file__).resolve().parents[2] / "finds" / "water_bottle" / "src" / "water_bottle_label.png"
+    label_mat = image_material("WaterBottle label wrap", label_tex, roughness=0.40, coat=0.25)
+    cylindrical_label("BottleLabel", [(0.03326, 0.042), (0.03326, 0.112)], label_mat, root, segments=48)
 
     # Silicone seal ring & ribbed leakproof twist cap
     torus("SealRing", (0.0, 0.0, 0.157), 0.021, 0.0018, m["orange"], root, major_seg=24, minor_seg=8)

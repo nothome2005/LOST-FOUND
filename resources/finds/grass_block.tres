@@ -64,5 +64,6 @@ base_value = 64
 model_path = "res://assets/3d/finds/grass_block/grass_block.glb"
 collision_size = Vector3(0.096, 0.096, 0.096)
 collision_center = Vector3(0.0, 0.048, 0.0)
+shelf_rotation_deg = Vector3(0, 35, 0)
 material_type = "general"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])

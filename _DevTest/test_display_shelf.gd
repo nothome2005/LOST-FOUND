@@ -161,11 +161,10 @@ func _test_player_interaction_flow() -> void:
 	_check(interaction.held_item == item, "player is carrying FindItem")
 	_check(feedback != null and feedback.visible and animation.current_animation == &"pickup", "Taking a find by hand plays the pickup strokes")
 	
-	# Position player facing DisplayShelf
-	# Shelf is at (3.36, 0, -3.85), rotated 90 deg around Y.
-	player.global_position = Vector3(2.2, 0.0, -3.85)
+	# Aim from the open side of the cabinet, wherever it is mounted.
+	player.global_position = shelf.to_global(Vector3(0, 0.03, -1.45))
 	var camera: Camera3D = player.get_node("%Camera3D")
-	camera.look_at(Vector3(3.36, 1.067, -3.85))
+	camera.look_at(shelf.to_global(Vector3(0, 1.067, 0)))
 	
 	# Force physics and raycast updates
 	await _wait_physics_frame()
@@ -184,7 +183,7 @@ func _test_player_interaction_flow() -> void:
 	_check(feedback != null and feedback.visible and animation.current_animation == &"exhibit", "Successful manual exhibition plays the shelf glint")
 	
 	# Now player looks at the placed item and picks it up
-	camera.look_at(item.global_position)
+	camera.look_at(item.to_global(item.get_carry_pivot_offset()))
 	await _wait_physics_frame()
 	interaction.force_raycast_update()
 	interaction._physics_process(0.016)

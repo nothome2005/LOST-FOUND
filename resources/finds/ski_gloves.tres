@@ -63,5 +63,6 @@ base_value = 25
 model_path = "res://assets/3d/finds/ski_gloves/ski_gloves.glb"
 collision_size = Vector3(0.2104, 0.0604, 0.1489)
 collision_center = Vector3(0.0, 0.02, -0.0027)
+shelf_rotation_deg = Vector3(72, 0, 180)
 material_type = "cloth"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])

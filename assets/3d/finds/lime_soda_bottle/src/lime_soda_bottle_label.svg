@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 440" width="2048" height="440">
+  <defs>
+    <linearGradient id="limeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#065E2B"/>
+      <stop offset="22%" stop-color="#0A853D"/>
+      <stop offset="50%" stop-color="#0F9C48"/>
+      <stop offset="78%" stop-color="#0A853D"/>
+      <stop offset="100%" stop-color="#065E2B"/>
+    </linearGradient>
+    <radialGradient id="citrusGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3AE06E" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0A853D" stop-opacity="0"/>
+    </radialGradient>
+    <g id="citrusBurst">
+      <!-- Radiant emerald glow -->
+      <ellipse cx="0" cy="0" rx="280" ry="160" fill="url(#citrusGlow)"/>
+      <!-- Iconic jagged lemon-yellow starburst -->
+      <polygon points="0,-138 38,-96 98,-126 106,-72 184,-88 158,-34 228,-12 178,26 218,74 144,82 146,132 76,104 26,144 -20,104 -86,138 -96,86 -178,100 -152,44 -226,18 -174,-24 -216,-78 -140,-82 -136,-132 -66,-98" fill="#F8DF1E" stroke="#044720" stroke-width="6" stroke-linejoin="round"/>
+      <!-- Crisp inner white splash star -->
+      <polygon points="0,-116 32,-80 82,-106 88,-60 156,-74 134,-28 194,-10 150,22 184,62 122,68 124,112 64,88 22,122 -18,88 -72,116 -82,72 -150,84 -128,36 -190,14 -146,-20 -182,-66 -118,-70 -114,-112 -56,-82" fill="#FFFFFF" opacity="0.92"/>
+      <!-- Bold emerald geometric slanted "LIME" wordmark -->
+      <g transform="skewX(-10)">
+        <!-- Deep forest drop shadow -->
+        <g transform="translate(5,6)" fill="#033B1A">
+          <!-- L -->
+          <path d="M -146,-46 H -116 V 26 H -74 V 50 H -146 Z"/>
+          <!-- I -->
+          <path d="M -56,-18 H -28 V 50 H -56 Z"/>
+          <!-- M -->
+          <path d="M -8,-46 H 24 L 44,-2 L 64,-46 H 96 V 50 H 68 V -6 L 50,32 H 38 L 20,-6 V 50 H -8 Z"/>
+          <!-- E -->
+          <path d="M 114,-46 H 178 V -24 H 142 V -10 H 172 V 12 H 142 V 28 H 180 V 50 H 114 Z"/>
+        </g>
+        <!-- Vivid green face -->
+        <g fill="#0A823B">
+          <path d="M -146,-46 H -116 V 26 H -74 V 50 H -146 Z"/>
+          <path d="M -56,-18 H -28 V 50 H -56 Z"/>
+          <path d="M -8,-46 H 24 L 44,-2 L 64,-46 H 96 V 50 H 68 V -6 L 50,32 H 38 L 20,-6 V 50 H -8 Z"/>
+          <path d="M 114,-46 H 178 V -24 H 142 V -10 H 172 V 12 H 142 V 28 H 180 V 50 H 114 Z"/>
+        </g>
+      </g>
+      <!-- Iconic Lemon-Lime Slice dot over the "I" -->
+      <g transform="translate(-35,-42)">
+        <circle cx="0" cy="0" r="22" fill="#F8DF1E" stroke="#044720" stroke-width="4"/>
+        <circle cx="0" cy="0" r="16" fill="#A6E22E"/>
+        <path d="M 0,-15 L 0,15 M -13,-7 L 13,7 M -13,7 L 13,-7" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="limeSide">
+      <!-- Citrus wedge illustration -->
+      <g transform="translate(0,-42)">
+        <path d="M -54,18 A 54,54 0 0 1 54,18 Z" fill="#1EB84E" stroke="#FFFFFF" stroke-width="5"/>
+        <path d="M -42,14 A 42,42 0 0 1 42,14 Z" fill="#B6F25C"/>
+        <path d="M 0,14 L -28,-14 M 0,14 L 0,-26 M 0,14 L 28,-14" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- Lemon yellow spec box -->
+      <rect x="-78" y="4" width="156" height="72" rx="12" fill="#F8DF1E" stroke="#044720" stroke-width="4"/>
+      <g fill="#044720" transform="translate(-56,22)">
+        <rect x="0" y="0" width="4" height="36"/>
+        <rect x="7" y="0" width="2" height="36"/>
+        <rect x="13" y="0" width="6" height="36"/>
+        <rect x="23" y="0" width="3" height="36"/>
+        <rect x="30" y="0" width="5" height="36"/>
+        <rect x="39" y="0" width="2" height="36"/>
+        <rect x="45" y="0" width="7" height="36"/>
+        <rect x="56" y="0" width="3" height="36"/>
+        <rect x="63" y="0" width="4" height="36"/>
+        <rect x="71" y="0" width="6" height="36"/>
+        <rect x="81" y="0" width="2" height="36"/>
+        <rect x="87" y="0" width="5" height="36"/>
+        <rect x="96" y="0" width="3" height="36"/>
+        <rect x="103" y="0" width="6" height="36"/>
+      </g>
+    </g>
+    <g id="fizzStar">
+      <path d="M 0,-16 L 4,-4 L 16,0 L 4,4 L 0,16 L -4,4 L -16,0 L -4,-4 Z" fill="#FFFFFF"/>
+    </g>
+  </defs>
+
+  <!-- Emerald green wrap background -->
+  <rect width="2048" height="440" fill="url(#limeBg)"/>
+
+  <!-- Seamless diagonal citrus swoosh ribbons -->
+  <path d="M 0,275 L 256,215 L 512,265 L 768,205 L 1024,275 L 1280,215 L 1536,265 L 1792,205 L 2048,275 L 2048,315 L 1792,245 L 1536,305 L 1280,255 L 1024,315 L 768,245 L 512,305 L 256,255 L 0,315 Z" fill="#F8DF1E" opacity="0.95"/>
+  <path d="M 0,322 L 256,262 L 512,312 L 768,252 L 1024,322 L 1280,262 L 1536,312 L 1792,252 L 2048,322 L 2048,340 L 1792,270 L 1536,330 L 1280,280 L 1024,340 L 768,270 L 512,330 L 256,280 L 0,340 Z" fill="#FFFFFF" opacity="0.88"/>
+
+  <!-- Top & bottom lemon-yellow pinstripes -->
+  <rect x="0" y="18" width="2048" height="10" fill="#F8DF1E"/>
+  <rect x="0" y="34" width="2048" height="4" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="0" y="412" width="2048" height="10" fill="#F8DF1E"/>
+  <rect x="0" y="402" width="2048" height="4" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Hero Starburst Logos -->
+  <use href="#citrusBurst" x="512" y="218"/>
+  <use href="#citrusBurst" x="1536" y="218"/>
+
+  <!-- Sparkle accents & bubbles -->
+  <use href="#fizzStar" transform="translate(230,118)"/>
+  <use href="#fizzStar" transform="translate(795,128) scale(0.8)"/>
+  <use href="#fizzStar" transform="translate(1254,118)"/>
+  <use href="#fizzStar" transform="translate(1819,128) scale(0.8)"/>
+  <g fill="#FFFFFF" opacity="0.75">
+    <circle cx="256" cy="160" r="8"/><circle cx="282" cy="134" r="5"/>
+    <circle cx="770" cy="168" r="7"/><circle cx="748" cy="140" r="4"/>
+    <circle cx="1280" cy="160" r="8"/><circle cx="1306" cy="134" r="5"/>
+    <circle cx="1794" cy="168" r="7"/><circle cx="1772" cy="140" r="4"/>
+  </g>
+
+  <!-- Seamless side panels -->
+  <use href="#limeSide" x="1024" y="220"/>
+  <use href="#limeSide" x="0" y="220"/>
+  <use href="#limeSide" x="2048" y="220"/>
+</svg>

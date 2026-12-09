@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 420" width="2048" height="420">
+  <defs>
+    <linearGradient id="fantaBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#072F73"/>
+      <stop offset="20%" stop-color="#0D47A1"/>
+      <stop offset="50%" stop-color="#155CC9"/>
+      <stop offset="80%" stop-color="#0D47A1"/>
+      <stop offset="100%" stop-color="#072F73"/>
+    </linearGradient>
+    <radialGradient id="sunOrange" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFAE19"/>
+      <stop offset="55%" stop-color="#FF6D00"/>
+      <stop offset="100%" stop-color="#E64A00"/>
+    </radialGradient>
+    <g id="orangeHero">
+      <!-- White splash outline behind orange circle -->
+      <circle cx="0" cy="0" r="142" fill="#FFFFFF"/>
+      <circle cx="-132" cy="-58" r="22" fill="#FFFFFF"/>
+      <circle cx="-154" cy="18" r="14" fill="#FFFFFF"/>
+      <circle cx="144" cy="48" r="18" fill="#FFFFFF"/>
+      <!-- Juicy tangerine sphere -->
+      <circle cx="0" cy="0" r="130" fill="url(#sunOrange)"/>
+      <!-- Glossy crescent highlight -->
+      <path d="M -88,-52 A 96,96 0 0 1 42,-98 A 82,82 0 0 0 -76,-34 Z" fill="#FFD166" opacity="0.65"/>
+      <!-- Fresh vibrant green citrus leaf on top-right -->
+      <g transform="translate(64,-120) rotate(-22)">
+        <path d="M -48,14 C -24,-28 24,-34 54,-6 C 32,28 -18,36 -48,14 Z" fill="#28C740" stroke="#FFFFFF" stroke-width="5"/>
+        <path d="M -38,10 C -10,0 18,-2 42,-4" stroke="#A6F5A8" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- Chunky playful slanted wordmark "ORANGE" -->
+      <g transform="translate(-8,6) skewX(-8) rotate(-4) scale(0.86)">
+        <!-- Deep royal blue shadow -->
+        <g transform="translate(5,7)" fill="#062863">
+          <!-- O -->
+          <path d="M -212,-36 C -240,-36 -256,-16 -256,12 C -256,40 -240,58 -212,58 C -184,58 -168,40 -168,12 C -168,-16 -184,-36 -212,-36 Z M -212,-14 C -200,-14 -194,-4 -194,12 C -194,28 -200,36 -212,36 C -224,36 -230,28 -230,12 C -230,-4 -224,-14 -212,-14 Z"/>
+          <!-- R -->
+          <path d="M -156,-34 H -114 C -94,-34 -84,-22 -84,-6 C -84,8 -92,16 -104,20 L -80,56 H -108 L -128,22 H -132 V 56 H -156 Z M -132,-14 V 4 H -116 C -110,4 -108,0 -108,-5 C -108,-10 -110,-14 -116,-14 Z"/>
+          <!-- A -->
+          <path d="M -52,-34 H -24 L 4,56 H -22 L -28,38 H -48 L -54,56 H -78 Z M -43,18 H -33 L -38,-6 Z"/>
+          <!-- N -->
+          <path d="M 12,-34 H 36 L 62,14 V -34 H 86 V 56 H 62 L 36,8 V 56 H 12 Z"/>
+          <!-- G -->
+          <path d="M 134,-36 C 106,-36 92,-16 92,12 C 92,40 108,58 136,58 C 152,58 164,52 170,44 V 6 H 134 V 26 H 146 V 34 C 144,36 140,37 136,37 C 124,37 118,26 118,12 C 118,-4 124,-14 136,-14 C 144,-14 148,-10 150,-4 L 172,-14 C 166,-28 152,-36 134,-36 Z"/>
+          <!-- E -->
+          <path d="M 184,-34 H 246 V -12 H 210 V 0 H 240 V 20 H 210 V 34 H 248 V 56 H 184 Z"/>
+        </g>
+        <!-- Crisp white face -->
+        <g fill="#FFFFFF">
+          <path d="M -212,-36 C -240,-36 -256,-16 -256,12 C -256,40 -240,58 -212,58 C -184,58 -168,40 -168,12 C -168,-16 -184,-36 -212,-36 Z M -212,-14 C -200,-14 -194,-4 -194,12 C -194,28 -200,36 -212,36 C -224,36 -230,28 -230,12 C -230,-4 -224,-14 -212,-14 Z"/>
+          <path d="M -156,-34 H -114 C -94,-34 -84,-22 -84,-6 C -84,8 -92,16 -104,20 L -80,56 H -108 L -128,22 H -132 V 56 H -156 Z M -132,-14 V 4 H -116 C -110,4 -108,0 -108,-5 C -108,-10 -110,-14 -116,-14 Z"/>
+          <path d="M -52,-34 H -24 L 4,56 H -22 L -28,38 H -48 L -54,56 H -78 Z M -43,18 H -33 L -38,-6 Z"/>
+          <path d="M 12,-34 H 36 L 62,14 V -34 H 86 V 56 H 62 L 36,8 V 56 H 12 Z"/>
+          <path d="M 134,-36 C 106,-36 92,-16 92,12 C 92,40 108,58 136,58 C 152,58 164,52 170,44 V 6 H 134 V 26 H 146 V 34 C 144,36 140,37 136,37 C 124,37 118,26 118,12 C 118,-4 124,-14 136,-14 C 144,-14 148,-10 150,-4 L 172,-14 C 166,-28 152,-36 134,-36 Z"/>
+          <path d="M 184,-34 H 246 V -12 H 210 V 0 H 240 V 20 H 210 V 34 H 248 V 56 H 184 Z"/>
+        </g>
+      </g>
+    </g>
+    <g id="orangeSide">
+      <!-- Stylized orange wheel slice -->
+      <circle cx="0" cy="-42" r="46" fill="#FF7A00" stroke="#FFFFFF" stroke-width="5"/>
+      <circle cx="0" cy="-42" r="36" fill="#FFC043"/>
+      <path d="M 0,-76 L 0,-8 M -34,-42 L 34,-42 M -24,-66 L 24,-18 M -24,-18 L 24,-66" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <!-- White spec/barcode card -->
+      <rect x="-76" y="18" width="152" height="66" rx="12" fill="#FFFFFF" stroke="#FF6D00" stroke-width="4"/>
+      <g fill="#072F73" transform="translate(-56,32)">
+        <rect x="0" y="0" width="4" height="36"/>
+        <rect x="8" y="0" width="2" height="36"/>
+        <rect x="14" y="0" width="6" height="36"/>
+        <rect x="24" y="0" width="3" height="36"/>
+        <rect x="31" y="0" width="5" height="36"/>
+        <rect x="40" y="0" width="2" height="36"/>
+        <rect x="46" y="0" width="7" height="36"/>
+        <rect x="57" y="0" width="3" height="36"/>
+        <rect x="64" y="0" width="4" height="36"/>
+        <rect x="72" y="0" width="6" height="36"/>
+        <rect x="82" y="0" width="2" height="36"/>
+        <rect x="88" y="0" width="5" height="36"/>
+        <rect x="97" y="0" width="3" height="36"/>
+        <rect x="104" y="0" width="6" height="36"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Royal blue wrap background -->
+  <rect width="2048" height="420" fill="url(#fantaBlue)"/>
+
+  <!-- Seamless energetic tangerine splash wave + leaf-green accent stripe (smooth C1 continuity) -->
+  <path d="M 0,285 C 170,242 342,242 512,285 C 682,328 854,328 1024,285 C 1194,242 1366,242 1536,285 C 1706,328 1878,328 2048,285 L 2048,342 C 1878,385 1706,385 1536,342 C 1366,299 1194,299 1024,342 C 854,385 682,385 512,342 C 342,299 170,299 0,342 Z" fill="#FF6D00"/>
+  <path d="M 0,275 C 170,232 342,232 512,275 C 682,318 854,318 1024,275 C 1194,232 1366,232 1536,275 C 1706,318 1878,318 2048,275 L 2048,287 C 1878,330 1706,330 1536,287 C 1366,244 1194,244 1024,287 C 854,330 682,330 512,287 C 342,244 170,244 0,287 Z" fill="#28C740"/>
+
+  <!-- Crisp white & orange top/bottom trim -->
+  <rect x="0" y="16" width="2048" height="9" fill="#FFFFFF"/>
+  <rect x="0" y="29" width="2048" height="5" fill="#FF6D00"/>
+  <rect x="0" y="395" width="2048" height="9" fill="#FFFFFF"/>
+  <rect x="0" y="386" width="2048" height="5" fill="#FF6D00"/>
+
+  <!-- Hero Orange Citrus Logos -->
+  <use href="#orangeHero" x="512" y="208"/>
+  <use href="#orangeHero" x="1536" y="208"/>
+
+  <!-- Bubbly tangerine & white droplets -->
+  <g fill="#FF8C1A" opacity="0.85">
+    <circle cx="240" cy="135" r="10"/><circle cx="268" cy="108" r="6"/>
+    <circle cx="788" cy="126" r="9"/><circle cx="760" cy="96" r="5"/>
+    <circle cx="1264" cy="135" r="10"/><circle cx="1292" cy="108" r="6"/>
+    <circle cx="1812" cy="126" r="9"/><circle cx="1784" cy="96" r="5"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.85">
+    <circle cx="290" cy="152" r="5"/><circle cx="745" cy="155" r="5"/>
+    <circle cx="1314" cy="152" r="5"/><circle cx="1769" cy="155" r="5"/>
+  </g>
+
+  <!-- Seamless side panels -->
+  <use href="#orangeSide" x="1024" y="210"/>
+  <use href="#orangeSide" x="0" y="210"/>
+  <use href="#orangeSide" x="2048" y="210"/>
+</svg>

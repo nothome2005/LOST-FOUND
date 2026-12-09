@@ -62,5 +62,6 @@ description = "Hardcover pocket notebook containing a list of baggage tags and d
 model_path = "res://assets/3d/finds/pocket_notebook/pocket_notebook.glb"
 collision_size = Vector3(0.1148, 0.0259, 0.176)
 collision_center = Vector3(-0.0044, 0.0117, 0.0096)
+shelf_rotation_deg = Vector3(-72, 0, 0)
 material_type = "paper"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])

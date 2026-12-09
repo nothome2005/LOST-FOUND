@@ -53,8 +53,16 @@ func _run() -> void:
 	vp.add_child(pivot)
 
 	var all_ids: Array[StringName] = []
-	all_ids.append_array(FindItemRegistry.ALL_ITEM_IDS)
-	all_ids.append_array(FindItemRegistry.SECRET_ITEM_IDS)
+	var filter_arg: String = ""
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--filter="):
+			filter_arg = arg.trim_prefix("--filter=")
+	if not filter_arg.is_empty():
+		for part: String in filter_arg.split(",", false):
+			all_ids.append(StringName(part.strip_edges()))
+	else:
+		all_ids.append_array(FindItemRegistry.ALL_ITEM_IDS)
+		all_ids.append_array(FindItemRegistry.SECRET_ITEM_IDS)
 
 	var rendered: int = 0
 	for item_id: StringName in all_ids:

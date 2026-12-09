@@ -8,15 +8,15 @@ source = Path(__file__).resolve()
 sys.path.insert(0, str(source.parents[3] / "_shared" / "src"))
 sys.dont_write_bytecode = True
 
-from find_mesh import knurled_cylinder, lathe, loft, torus
+from find_mesh import cylindrical_label, image_material, knurled_cylinder, lathe, loft, torus
 from modeling import build_asset, material
 
 
 def build(root):
     quantum_glass = material("Nuka quantum glass", "36C6FF", 0.10, 0.04, emission=0.85, alpha=0.84, coat=1.0)
     quantum_core = material("Nuka quantum glow", "5EE6FF", 0.18, 0.0, emission=1.65)
+    label_mat = image_material("Nuka label wrap", source.parent / "nuka_flask_label.png", roughness=0.35, coat=0.40)
     red_label = material("Nuka label red", "C62828", 0.36, 0.08, coat=0.4)
-    ivory_trim = material("Nuka label ivory", "F6EFE0", 0.45, 0.02)
     cap_metal = material("Nuka bottle cap", "C2CCD2", 0.28, 0.85)
 
     cz = 0.028  # Resting flat along Y
@@ -48,12 +48,9 @@ def build(root):
             secs.append(sec)
         loft(f"RocketFin_{i}", secs, quantum_glass, root, smooth=True, split_angle=35.0)
 
-    # Classic crimson-red waist label band with crisp ivory trim stripes
-    lathe("LabelBand", [(0.0266, -0.022), (0.0274, -0.021), (0.0274, 0.006), (0.0266, 0.007)],
-          red_label, root, pos=(0.0, 0.0, cz), segments=28, axis="Y", cap_bottom=False, cap_top=False)
-    for ly in (-0.019, 0.004):
-        torus(f"LabelTrim_{ly}", (0.0, ly, cz), 0.0272, 0.0010, ivory_trim, root,
-              major_seg=28, minor_seg=6, axis="Y")
+    # Flat flush UV-mapped Nuka Quantum waist label (no bulky 3D torus trim)
+    cylindrical_label("BottleLabel", [(0.02676, -0.020), (0.02676, 0.006)], label_mat, root,
+                      pos=(0.0, 0.0, cz), segments=48, axis="Y")
 
     # Beaded glass neck collar & fluted serrated crimped metal crown cap
     torus("NeckBead", (0.0, 0.065, cz), 0.0116, 0.0014, quantum_glass, root, major_seg=20, minor_seg=6, axis="Y")
