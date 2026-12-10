@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="156" viewBox="0 0 280 156">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c343a"/>
+      <stop offset="55%" stop-color="#1e2429"/>
+      <stop offset="100%" stop-color="#15191c"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="280" height="156" fill="url(#bgGrad)"/>
+  <rect width="280" height="156" fill="url(#grid)"/>
+  <!-- Viewfinder corner brackets -->
+  <g stroke="#e0b861" stroke-opacity="0.55" stroke-width="2" fill="none">
+    <path d="M12 24 L12 12 L24 12"/>
+    <path d="M256 12 L268 12 L268 24"/>
+    <path d="M12 132 L12 144 L24 144"/>
+    <path d="M256 144 L268 144 L268 132"/>
+  </g>
+  <!-- Stylized suitcase pile placeholder silhouette -->
+  <g fill="#364149" stroke="#53626d" stroke-width="1.5">
+    <rect x="52" y="88" width="66" height="30" rx="4"/>
+    <rect x="110" y="76" width="72" height="42" rx="5"/>
+    <rect x="174" y="92" width="54" height="26" rx="4"/>
+    <rect x="82" y="54" width="64" height="32" rx="5" fill="#424f58" stroke="#e0b861" stroke-opacity="0.7"/>
+  </g>
+  <!-- Center play circle watermark -->
+  <circle cx="140" cy="74" r="22" fill="#0d1114" fill-opacity="0.65" stroke="#e0b861" stroke-width="2" stroke-opacity="0.85"/>
+  <polygon points="134,64 152,74 134,84" fill="#e0b861" fill-opacity="0.9"/>
+</svg>

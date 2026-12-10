@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <radialGradient id="paperVig" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#f5ecd8"/>
+      <stop offset="72%" stop-color="#ede0c6"/>
+      <stop offset="100%" stop-color="#d8c5a2"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="320" rx="6" fill="url(#paperVig)"/>
+  <!-- Subtle horizontal notebook rules -->
+  <g stroke="#8e7a5e" stroke-opacity="0.24" stroke-width="1">
+    <line x1="16" y1="54" x2="304" y2="54"/>
+    <line x1="16" y1="78" x2="304" y2="78"/>
+    <line x1="16" y1="102" x2="304" y2="102"/>
+    <line x1="16" y1="126" x2="304" y2="126"/>
+    <line x1="16" y1="150" x2="304" y2="150"/>
+    <line x1="16" y1="174" x2="304" y2="174"/>
+    <line x1="16" y1="198" x2="304" y2="198"/>
+    <line x1="16" y1="222" x2="304" y2="222"/>
+    <line x1="16" y1="246" x2="304" y2="246"/>
+    <line x1="16" y1="270" x2="304" y2="270"/>
+  </g>
+  <!-- Soft aged corner vignette -->
+  <rect x="1" y="1" width="318" height="318" rx="5" fill="none" stroke="#9e8765" stroke-opacity="0.45" stroke-width="1.5"/>
+</svg>
