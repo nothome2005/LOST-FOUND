@@ -4,6 +4,11 @@ extends Node3D
 @onready var _sorting_operation: Node = %SortingOperation
 
 
+## Starts each shift with the Dossier catalog waiting for the aircraft.
+func _enter_tree() -> void:
+	Directives.set_equipment_available(false)
+
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_ensure_contraband_systems()

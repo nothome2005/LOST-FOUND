@@ -387,9 +387,9 @@ func _refresh_tech_tree_badge() -> void:
 		return
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	var can_buy_any: bool = false
-	if d_mgr != null:
+	if d_mgr != null and d_mgr.equipment_available:
 		for prod: EquipmentProduct in DirectiveEconomy.EQUIPMENT_CATALOG.products:
-			if not d_mgr.owns_equipment(prod.id) and d_mgr.get_missing_prerequisite(prod.id) == null and d_mgr.balance >= prod.price:
+			if not d_mgr.owns_equipment(prod.id) and d_mgr.are_all_requirements_met(prod.id) and d_mgr.balance >= prod.price:
 				can_buy_any = true
 				break
 	_tech_tree_notify_dot.visible = can_buy_any
