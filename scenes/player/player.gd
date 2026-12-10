@@ -33,6 +33,7 @@ var _is_rotating_held_item: bool = false
 var _last_lmb_click_time: int = 0
 var _coffee_multiplier: float = 1.0
 var _terminal_open: bool = false
+var _field_manual_open: bool = false
 
 
 func _ready() -> void:
@@ -52,8 +53,18 @@ func set_terminal_open(active: bool) -> void:
 	_terminal_open = active
 
 
+## Reports whether a terminal or dossier currently owns player input.
+func is_terminal_open() -> bool:
+	return _terminal_open
+
+
+## Gives manual page navigation and clicks priority over world input.
+func set_field_manual_open(active: bool) -> void:
+	_field_manual_open = active
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _terminal_open:
+	if _terminal_open or _field_manual_open:
 		return
 	if is_inspecting() or _is_mouse_captured():
 		if event.is_action_pressed(&"cycle_inspection_tool"):
@@ -285,7 +296,7 @@ func _physics_process(delta: float) -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction: Vector3 = global_basis * Vector3(input.x, 0.0, input.y)
 	var speed: float = sprint_speed if Input.is_action_pressed("sprint") else walk_speed * _coffee_multiplier
-	if _terminal_open or is_inspecting() or (_view_tween != null and _view_tween.is_running()):
+	if _terminal_open or _field_manual_open or is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 		velocity.x = 0.0
 		velocity.z = 0.0
 	else:

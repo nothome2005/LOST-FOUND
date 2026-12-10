@@ -1232,6 +1232,14 @@ custom_minimum_size = Vector2(380, 54)
 layout_mode = 2
 text = "QUIT GAME"
 
+[node name="PauseTutorialHints" type="CheckButton" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+button_pressed = true
+theme_override_colors/font_color = Color(0.29, 0.19, 0.12, 1)
+text = "Show Tutorial Hints"
+
 [node name="SettingsMenu" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=2035281209 instance=ExtResource("12_settings")]
 unique_name_in_owner = true
 visible = false
@@ -1284,4 +1292,5 @@ stretch_mode = 5
 [connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/ResumeButton" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/SettingsButton" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/PauseTutorialHints" to="." method="_on_pause_tutorial_hints_toggled"]
 [connection signal="closed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/SettingsMenu" to="." method="_on_settings_closed"]

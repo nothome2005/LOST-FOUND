@@ -112,6 +112,11 @@ var _desk_rest_pos: Vector2 = Vector2.ZERO
 var _desk_rest_cached: bool = false
 
 
+## Exposes the Catalog tab as the target of the shop tutorial.
+func get_catalog_tab() -> Control:
+	return _tab_catalog_btn if not _panel_catalog.visible else null
+
+
 func _ready() -> void:
 	visible = false
 	for node: Node in find_children("*", "TechTreeNode", true, false):

@@ -12,6 +12,13 @@ signal visual_style_changed(style_id: StringName)
 ## Emitted when the player selects a different sky in Graphics.
 signal cloud_style_changed(style: int)
 signal secrets_changed
+## Updates automatic cards and markers in the current shift.
+signal tutorial_hints_changed(enabled: bool)
+
+## Whether gameplay may show automatic tutorial cards and markers.
+var show_tutorial_hints: bool = true
+## Stable field-manual IDs discovered in the local profile.
+var seen_tutorial_steps: Array[StringName] = []
 
 ## Stable option IDs used by the Graphics menu and settings.cfg.
 enum CloudStyle { CLEAR = 0, CIRRUS = 1, CUMULUS = 2, OVERCAST = 3 }
@@ -188,6 +195,23 @@ func reset_visual_style() -> void:
 	set_visual_style(PROFILE.default_visual_style)
 
 
+## Applies and persists the tutorial preference immediately.
+func set_show_tutorial_hints(enabled: bool) -> void:
+	if show_tutorial_hints == enabled:
+		return
+	show_tutorial_hints = enabled
+	save_settings()
+	tutorial_hints_changed.emit(enabled)
+
+
+## Unlocks a page once and persists its ID immediately.
+func mark_tutorial_step_seen(step: StringName) -> void:
+	if seen_tutorial_steps.has(step):
+		return
+	seen_tutorial_steps.append(step)
+	save_settings()
+
+
 ## Writes the current values so the next launch restores them.
 func save_settings() -> void:
 	var config: ConfigFile = ConfigFile.new()
@@ -198,6 +222,8 @@ func save_settings() -> void:
 	config.set_value("video", "fullscreen", fullscreen_enabled)
 	config.set_value("video", "visual_style", String(visual_style_id))
 	config.set_value("video", "cloud_style", cloud_style)
+	config.set_value("tutorial", "show_hints", show_tutorial_hints)
+	config.set_value("tutorial", "seen_steps", seen_tutorial_steps)
 	config.set_value("secrets", "enabled", secrets_enabled)
 	for def: Dictionary in SECRET_EVENT_DEFS:
 		var ev_id: StringName = def["id"] as StringName
@@ -222,6 +248,14 @@ func _load_settings() -> void:
 	var config: ConfigFile = ConfigFile.new()
 	if config.load(CONFIG_PATH) != OK:
 		return
+	show_tutorial_hints = bool(config.get_value("tutorial", "show_hints", true))
+	var stored_steps: Variant = config.get_value("tutorial", "seen_steps", [])
+	if stored_steps is Array:
+		for step: Variant in stored_steps:
+			if step is StringName or step is String:
+				var id: StringName = StringName(step)
+				if id != &"" and not seen_tutorial_steps.has(id):
+					seen_tutorial_steps.append(id)
 	for bus_name: StringName in AUDIO_BUSES:
 		var fallback: float = _default_volume(bus_name)
 		var stored: float = float(config.get_value("audio", String(bus_name), fallback))
