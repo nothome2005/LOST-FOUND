@@ -42,7 +42,12 @@ def build(root):
     bevel.limit_method = "ANGLE"
 
     box("OpeningMat", (-.16, .057, .904), (1.14, .64, .015), rubber, root, .009)
-    box("IntakeCradle", (.74, .20, .723), (.50, .35, .038), steel, root)
+    # Dual-opening cradle frame around the two sorting pipe drop shafts (centers at x=0.615 and x=0.865, y=0.224)
+    box("IntakeCradleRear", (.74, .085, .723), (.50, .120, .038), steel, root)
+    box("IntakeCradleFront", (.74, .340, .723), (.50, .070, .038), steel, root)
+    box("IntakeCradleLeft", (.5125, .225, .723), (.045, .160, .038), steel, root)
+    box("IntakeCradleCenter", (.740, .225, .723), (.090, .160, .038), steel, root)
+    box("IntakeCradleRight", (.9675, .225, .723), (.045, .160, .038), steel, root)
     for x in (.505, .975):
         box("CradleGuide", (x, .20, .787), (.023, .34, .156), steel, root, .004)
 
