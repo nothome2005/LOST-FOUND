@@ -13,7 +13,7 @@ import struct
 import subprocess
 import sys
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BACKUP_DIR = os.path.join(PROJECT_ROOT, "_DevTest", "backup_imports")
 TEXTURES_DIR = os.path.join(PROJECT_ROOT, "assets", "textures")
 
@@ -159,7 +159,7 @@ def main():
     print(f"• Textures constrained (2048 -> 1024): {len(optimized)} pcs")
     print("• Estimated VRAM and PCK savings: ~150-160 MB!")
     print("• Source PNG files left untouched on disk.")
-    print("• To revert at any time run: python _DevTest/restore_textures.py")
+    print("• To revert at any time run: python _DevTest/texture_tools/restore_textures.py")
     print("=" * 65)
 
 if __name__ == "__main__":

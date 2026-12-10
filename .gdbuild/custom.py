@@ -3,7 +3,7 @@ openxr = "no"  # OpenXR Virtual and Augmented Reality runtime support.
 # Optimized size, speed, and disabled unused modules/features
 
 # Target configurations
-optimize = "speed"  # Optimize for size (use "speed" for absolute performance, but "size" reduces binary size dramatically)
+optimize = "size"  # Optimize for size (use "speed" for absolute performance, but "size" reduces binary size dramatically)
 debug_symbols = "no"
 lto = "full"  # Link-time optimization (highly recommended)
 production = "yes"  # Enable production optimizations
@@ -39,7 +39,7 @@ module_raycast_enabled = "no"
 module_squish_enabled = "no"
 module_svg_enabled = "no"
 module_tga_enabled = "no"
-module_theora_enabled = "no"
+module_theora_enabled = "yes"
 module_tinyexr_enabled = "yes"
 module_upnp_enabled = "no"
 module_vhacd_enabled = "no"
