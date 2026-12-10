@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="1_mono_bold"]
+
+[sub_resource type="StyleBoxFlat" id="DeltaBadgeStyle"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.06, 0.085, 0.08, 0.94)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.92, 0.56, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[node name="BalanceDeltaBadge" type="PanelContainer"]
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("DeltaBadgeStyle")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="TagLabel" type="Label" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.84, 0.8, 0.9)
+theme_override_fonts/font = ExtResource("1_mono_bold")
+theme_override_font_sizes/font_size = 10
+text = "CREDIT"
+
+[node name="AmountLabel" type="Label" parent="Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.38, 0.96, 0.58, 1)
+theme_override_fonts/font = ExtResource("1_mono_bold")
+theme_override_font_sizes/font_size = 14
+text = "+45 CR"

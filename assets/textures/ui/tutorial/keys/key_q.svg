@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="24" viewBox="0 0 26 24">
+  <rect x="0.75" y="1.75" width="24.5" height="21.5" rx="4.5" fill="#bda888" stroke="#3a2c1e" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="23.0" height="17.5" rx="3.8" fill="#fbf5e8" stroke="#e4d6bd" stroke-width="1"/>
+  <line x1="4.5" y1="2.4" x2="21.5" y2="2.4" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1" stroke-linecap="round"/>
+  <path d="M770 -25Q462 -25 268 175Q74 377 74 698Q74 1037 271 1248Q467 1458 793 1458Q1100 1458 1289 1257Q1479 1057 1479 727Q1479 390 1282 182Q1275 175 1269.0 168.5Q1263 162 1256 156L1619 -193H1167L977 0Q883 -25 770 -25ZM784 1180Q615 1180 514 1052Q414 925 414 715Q414 502 514 378Q614 254 776 254Q943 254 1041 374Q1139 496 1139 709Q1139 931 1044 1056Q950 1180 784 1180Z" transform="translate(8.64, 14.27) scale(0.00562, -0.00562)" fill="#211810"/>
+</svg>

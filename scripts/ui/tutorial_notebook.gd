@@ -1,6 +1,8 @@
 class_name TutorialNotebook
 extends Control
 
+const TutorialKeycaps = preload("res://scripts/ui/tutorial_keycaps.gd")
+
 ## Hanging spiral-bound tutorial notebook with slide-down, 3D perspective unfold,
 ## page-flip, and fold-away animations.
 
@@ -50,19 +52,21 @@ const _CONFIRM_REST_Y: float = 678.0
 @onready var _preview_texture: TextureRect = %PreviewTexture
 @onready var _preview_video: VideoStreamPlayer = %PreviewVideo
 @onready var _media_badge_label: Label = %MediaBadgeLabel
+@onready var _rec_dot: Panel = %RecDot
 @onready var _video_progress: ProgressBar = %VideoProgress
 @onready var _section_tag_label: Label = %SectionTagLabel
 @onready var _top_page_content: Control = %TopPageContent
-@onready var _instructions_heading: Label = %InstructionsHeadingLabel
+@onready var _instructions_heading: RichTextLabel = %InstructionsHeadingLabel
 @onready var _instructions_body: RichTextLabel = %InstructionsRichText
 @onready var _sticky_note: Control = %StickyNote
-@onready var _tip_label: Label = %TipLabel
+@onready var _tip_label: RichTextLabel = %TipLabel
 @onready var _prev_page_button: Button = %PrevPageButton
 @onready var _next_page_button: Button = %NextPageButton
 @onready var _page_counter_label: Label = %PageCounterLabel
 @onready var _pagination_row: HBoxContainer = %PaginationRow
 @onready var _confirm_anchor: Control = %ConfirmButtonAnchor
 @onready var _confirm_button: Button = %ConfirmButton
+@onready var _confirm_action_label: Label = %ConfirmActionLabel
 
 # 4. Local state
 var _current_page_index: int = 0
@@ -72,6 +76,8 @@ var _is_animating: bool = false
 var _main_tween: Tween
 var _page_tween: Tween
 var _preview_tween: Tween
+var _rec_tween: Tween
+var _sticky_tween: Tween
 var _preview_duration: float
 var _idle_time: float = 0.0
 var _front_mat: ShaderMaterial
@@ -319,6 +325,7 @@ func go_to_page(index: int) -> void:
 
 	_page_tween.tween_callback(func() -> void:
 		_apply_page_data(target_index)
+		_animate_sticky_note()
 		page_changed.emit(_current_page_index)
 	)
 
@@ -350,6 +357,11 @@ func is_notebook_open() -> bool:
 	return _is_open
 
 
+## Displays the practice tally in the current popup's section badge.
+func set_objective_progress(progress: String) -> void:
+	_section_tag_label.text = progress
+
+
 func _on_unfold_midpoint() -> void:
 	_front_cover_flip.visible = false
 	_bottom_half_flip.visible = true
@@ -367,6 +379,7 @@ func _on_open_finished() -> void:
 	_is_open = true
 	_idle_time = 0.0
 	_set_bottom_flip_angle(0.0)
+	_animate_sticky_note()
 	opened.emit()
 
 
@@ -397,7 +410,13 @@ func _apply_cover_data() -> void:
 		return
 	_cover_title_label.text = notebook_data.cover_title
 	_cover_subtitle_label.text = notebook_data.cover_subtitle
-	_confirm_button.text = notebook_data.confirm_label
+	var label_text: String = notebook_data.confirm_label
+	for prefix: String in ["[ ENTER ]", "[ENTER]"]:
+		if label_text.begins_with(prefix):
+			label_text = label_text.substr(prefix.length()).strip_edges()
+			break
+	_confirm_action_label.text = label_text
+	_confirm_button.text = ""
 
 
 func _apply_page_data(index: int) -> void:
@@ -419,10 +438,10 @@ func _apply_page_data(index: int) -> void:
 	_preview_video.visible = page.preview_video != null
 	if visible:
 		_start_preview()
-	_instructions_heading.text = page.instructions_heading
-	_instructions_body.text = page.instructions_bbcode
+	_instructions_heading.text = TutorialKeycaps.format_bbcode(page.instructions_heading, 17)
+	_instructions_body.text = TutorialKeycaps.format_bbcode(page.instructions_bbcode, 17)
 	_sticky_note.visible = not page.tip_text.strip_edges().is_empty()
-	_tip_label.text = page.tip_text
+	_tip_label.text = TutorialKeycaps.format_bbcode(page.tip_text, 13)
 	_page_counter_label.text = "Page %d/%d" % [_current_page_index + 1, total]
 	var multi_page: bool = total > 1
 	_pagination_row.visible = multi_page
@@ -448,11 +467,17 @@ func _stop_preview() -> void:
 	_preview_video.stop()
 	if _preview_tween != null and _preview_tween.is_running():
 		_preview_tween.kill()
+	if _rec_tween != null and _rec_tween.is_running():
+		_rec_tween.kill()
+	_rec_dot.modulate.a = 1.0
 	_video_progress.value = 0.0
 
 
 func _start_preview() -> void:
 	_stop_preview()
+	_rec_tween = create_tween().set_loops().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_rec_tween.tween_property(_rec_dot, "modulate:a", 0.28, 0.65).set_trans(Tween.TRANS_SINE)
+	_rec_tween.tween_property(_rec_dot, "modulate:a", 1.0, 0.65).set_trans(Tween.TRANS_SINE)
 	if _preview_video.stream != null:
 		_preview_video.play()
 		return
@@ -464,8 +489,24 @@ func _start_preview() -> void:
 	_preview_tween.tween_callback(func() -> void: _video_progress.value = 0.0)
 
 
+func _animate_sticky_note() -> void:
+	if not _sticky_note.visible:
+		return
+	if _sticky_tween != null and _sticky_tween.is_running():
+		_sticky_tween.kill()
+	_sticky_note.rotation_degrees = -5.6
+	_sticky_note.scale = Vector2(0.93, 0.93)
+	_sticky_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	_sticky_tween.tween_property(_sticky_note, "rotation_degrees", -2.75, 0.28) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_sticky_tween.tween_property(_sticky_note, "scale", Vector2.ONE, 0.26) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func _kill_tweens() -> void:
 	if _main_tween != null and _main_tween.is_running():
 		_main_tween.kill()
 	if _page_tween != null and _page_tween.is_running():
 		_page_tween.kill()
+	if _sticky_tween != null and _sticky_tween.is_running():
+		_sticky_tween.kill()

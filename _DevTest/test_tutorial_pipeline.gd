@@ -13,12 +13,18 @@ func _run() -> void:
 		root.mode = Window.MODE_WINDOWED
 	root.size = Vector2i(1280, 800)
 	var main_scene: PackedScene = load("res://scenes/world/main.tscn")
+	await _check_arrival_intro(main_scene, visual_check)
 	var main: Node = main_scene.instantiate()
 	var notebook: TutorialNotebook = main.get_node("TutorialCoordinator/TutorialNotebook")
 	notebook.always_restart_tutorial = false
 	root.add_child(main)
 	current_scene = main
 	main.get_node("Player/%Interaction").set_physics_process(false)
+	var resume_visual_check: Callable = func() -> void:
+		if paused:
+			main.set_paused(false)
+	if visual_check:
+		process_frame.connect(resume_visual_check)
 	await process_frame
 	var director: Node = main.get_node_or_null("TutorialCoordinator")
 	_check(director != null, "The hangar runs the tutorial coordinator")
@@ -45,6 +51,15 @@ func _run() -> void:
 			"The Dossier cannot accept an order before arrival")
 		director.get_node("StartupTimer").timeout.emit()
 		_check(notebook.visible, "The startup timer shows the first card")
+		_check(notebook.get_node("%InstructionsRichText").text.contains("Security Board"),
+			"The first card explains the board before any bag is opened")
+		var starter_case: PileBag = main.get_node("Baggage/StarterCase")
+		var decoy_bag: PileBag = main.get_node("Baggage/PinkBag")
+		main.get_node("Player/%Interaction").item_picked_up.emit(decoy_bag)
+		_check(director.get("_guided_case") == starter_case,
+			"Picking up a different bag does not redirect the introductory waypoint")
+		if visual_check:
+			await _check_waypoint_motion(main, starter_case)
 		_check(not notebook.get_node("%NextPageButton").is_visible_in_tree(), "A popup has no page-turn button")
 		main.get_node("LandingSequence").sequence_finished.emit()
 		_check(economy.equipment_available, "Arrival unlocks the Dossier shop")
@@ -55,6 +70,8 @@ func _run() -> void:
 		var hud: CanvasLayer = main.get_node("HUD")
 		hud.open_tech_tree()
 		_check(not notebook.visible, "Opening the Dossier dismisses its tutorial")
+		_check(is_instance_valid(dossier.get_tutorial_product_target(&"seal_cutters")),
+			"The Dossier can point the player to the exact tool or its tab")
 		hud.close_tech_tree()
 		await dossier.closed
 		director.discover(&"inspection_basics")
@@ -63,24 +80,44 @@ func _run() -> void:
 		var starter: RigidBody3D = main.get_node("Baggage/StarterCase")
 		_check(bench.place_item(starter), "The production bench accepts the starter case")
 		var docked_case: Suitcase = bench.get("item") as Suitcase
+		_check(docked_case.is_in_group(&"tutorial_starter") and docked_case.bag_color.is_equal_approx(Color(0.16, 0.39, 0.56)),
+			"The fixed blue starter suitcase keeps its identity and color after docking")
 		main.get_node("Player/%Interaction").baggage_docked_on_workbench.emit(docked_case)
+		_check(is_instance_valid(director.get_node("BenchHints").get_starter_zipper()),
+			"The inspection hint targets the actual zipper slider")
 		docked_case.opening.auto_open(0.08, true)
 		await docked_case.opening.opened
 		_check(not notebook.visible, "The lid cracking open does not skip the opening action")
 		while docked_case.opening.get_lid_progress() < 0.45:
 			await docked_case.opening.lid_progress_changed
 		_check(notebook.get_node("%StepTitleLabel").text == "SORTING & CONTRABAND", "An opened lid introduces sorting")
+		var matching_find: FindItem = director.get_node("BenchHints").get_board_match() as FindItem
+		_check(is_instance_valid(matching_find) and economy.is_item_prohibited(matching_find.item_id),
+			"The board match highlights the real find inside the open case")
 		var green_tube: SortingTube = bench.get_node("GreenSortingTube")
+		var red_tube: SortingTube = bench.get_node("RedSortingTube")
+		var compartment: BaggageCompartment = docked_case.get_compartment()
+		_check(compartment.live_items.size() == 3 and compartment.live_items.has(&"wristwatch"),
+			"The starter contains the board-listed item and two more finds")
 		green_tube.item_sorted.emit(&"travel_mug", false)
 		_check(notebook.visible, "An incorrect sort keeps the current tutorial visible")
-		green_tube.item_sorted.emit(&"travel_mug", true)
-		_check(notebook.visible, "The sorting tutorial stays open while the bag still contains finds")
-		var compartment: BaggageCompartment = docked_case.get_compartment()
+		_check(hud.get_node("%SpeechLabel").text.contains("Use the red tube"),
+			"An item rejected by the green tube explains the red route")
 		for item: FindItem in compartment.live_items.values():
 			var removed_pose: Transform3D = item.global_transform
 			removed_pose.origin += Vector3.BACK * 3.0
 			compartment.put_item_outside(item, main, removed_pose)
-		_check(notebook.get_node("%StepTitleLabel").text == "ARCHIVE LIFT", "Removing the last find introduces the lift")
+		_check(not director.get("_encountered").has(&"archive_lift"),
+			"An empty case alone does not advance to the lift tutorial")
+		red_tube.item_sorted.emit(&"wristwatch", true)
+		_check(notebook.get_node("%StepTitleLabel").text == "SORTING & CONTRABAND", "A red sort alone does not complete practice")
+		green_tube.item_sorted.emit(&"travel_mug", true)
+		_check(notebook.get_node("%StepTitleLabel").text == "SORTING & CONTRABAND", "One green and one red still leave a green sort")
+		green_tube.item_sorted.emit(&"folded_scarf", true)
+		_check(notebook.get_node("%StepTitleLabel").text == "ARCHIVE LIFT", "Two green sorts and one red advance to the lift")
+		main.get_node("Player/%Interaction").report_lid_blocks_pickup(docked_case)
+		_check(hud.get_node("%SpeechLabel").text == "CLOSE THE LID TO PICK UP",
+			"An open case explains why it cannot be picked up")
 		if visual_check:
 			await _check_lid_under_card(main, notebook, docked_case)
 		settings.set_show_tutorial_hints(false)
@@ -107,6 +144,8 @@ func _run() -> void:
 		settings.save_settings()
 		economy.balance = 200
 		_check(economy.purchase_equipment(&"seal_cutters"), "Tools are purchasable after arrival")
+	if visual_check:
+		process_frame.disconnect(resume_visual_check)
 	main.queue_free()
 	await process_frame
 	await process_frame
@@ -149,10 +188,87 @@ func _press_key(key: Key) -> void:
 	root.push_input(event)
 
 
+func _check_arrival_intro(main_scene: PackedScene, visual_check: bool) -> void:
+	var world: Node3D
+	if visual_check:
+		var menu_scene: PackedScene = load("res://scenes/ui/main_menu.tscn")
+		var menu: Node = menu_scene.instantiate()
+		root.add_child(menu)
+		current_scene = menu
+		menu.get_node("%StartButton").pressed.emit()
+		await scene_changed
+		await process_frame
+		world = current_scene as Node3D
+	else:
+		world = main_scene.instantiate()
+		root.add_child(world)
+	_check(world.has_method(&"start_arrival_intro"), "The game entry provides the hangar intro")
+	if world.has_method(&"start_arrival_intro"):
+		var actor: CharacterBody3D = world.get_node("%Player")
+		var door: HangarDoor = world.get_node("Hangar/Architecture/Walls/RightFront")
+		var intro: Node = world.get_node("%ArrivalIntro")
+		if not visual_check:
+			world.start_arrival_intro()
+		_check(actor.global_position.x > door.global_position.x and not actor.is_physics_processing(),
+			"The intro starts outside with movement disabled")
+		var crossed_open_door: bool = false
+		var outside_captured: bool = false
+		while intro.is_running():
+			await process_frame
+			if visual_check and not outside_captured:
+				outside_captured = true
+				await _capture_visual_frame("arrival_outside")
+			if not crossed_open_door and door.is_fully_open() and actor.global_position.x < door.global_position.x:
+				crossed_open_door = true
+				if visual_check:
+					await _capture_visual_frame("arrival_crossing")
+		_check(crossed_open_door and not door.is_open and actor.is_physics_processing(),
+			"The player crosses the open door and regains controls once it shuts")
+		var camera: Camera3D = actor.get_node("%Camera3D")
+		var case: PileBag = world.get_node("Baggage/StarterCase")
+		_check((-camera.global_basis.z).dot(camera.global_position.direction_to(case.global_position)) > 0.9,
+			"The intro finishes facing the blue suitcase")
+		if visual_check:
+			await _capture_visual_frame("arrival_handoff")
+	world.queue_free()
+	await process_frame
+
+
+func _capture_visual_frame(filename: String) -> void:
+	await RenderingServer.frame_post_draw
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var out_dir: String = args[args.find("--capture-notebook") + 1]
+	var result: Error = root.get_texture().get_image().save_png(out_dir.path_join(filename + ".png"))
+	_check(result == OK, "Saves a frame of the arrival intro")
+
+
 func _check_media(manual: TutorialNotebookData) -> void:
 	for page: TutorialPageData in manual.pages:
 		_check(page.preview_video is VideoStreamTheora, "%s has a playable clip" % page.step_id)
 		_check(page.preview_texture != null, "%s has a poster" % page.step_id)
+
+
+func _check_waypoint_motion(main: Node, starter: PileBag) -> void:
+	await process_frame
+	await process_frame
+	var arrow: Node2D = main.get_node("TutorialCoordinator/TutorialMarkers/%WaypointDirection")
+	var bounce: Node2D = arrow.get_node("Bounce")
+	var edge_rotation: float = arrow.rotation
+	var camera: Camera3D = main.get_node("Player/%Camera3D")
+	var original_pose: Transform3D = camera.global_transform
+	camera.look_at(starter.global_position + Vector3.UP * 0.8)
+	await process_frame
+	await process_frame
+	_check(arrow.visible and absf(angle_difference(edge_rotation, arrow.rotation)) > 0.2,
+		"The waypoint arrow turns toward the visible suitcase")
+	var first_offset: float = bounce.position.x
+	await create_timer(0.16).timeout
+	_check(not is_equal_approx(bounce.position.x, first_offset), "The waypoint arrow bounces")
+	await RenderingServer.frame_post_draw
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	var out_dir: String = args[args.find("--capture-notebook") + 1]
+	root.get_texture().get_image().save_png(out_dir.path_join("waypoint.png"))
+	camera.global_transform = original_pose
 
 
 func _check_lid_under_card(main: Node, notebook: TutorialNotebook, luggage: Suitcase) -> void:

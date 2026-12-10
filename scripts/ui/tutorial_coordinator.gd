@@ -5,12 +5,17 @@ extends CanvasLayer
 ## Lets the player use the field manual without sending page keys to movement.
 signal manual_open_changed(active: bool)
 
+const BOARD_MARKER_HEIGHT: float = 1.6
+const PRACTICE_LEGAL_REQUIRED: int = 2
+const PRACTICE_BANNED_REQUIRED: int = 1
+
 @export_group("Scene links")
 @export var player: CharacterBody3D
 @export var hud: CanvasLayer
-@export var baggage_root: Node3D
+## The authored suitcase shown in the introductory footage.
+@export var starter_case: PileBag
 @export var workbench: Node3D
-@export var board: Node3D
+@export var board: ClaimsBoard
 @export var red_tube: SortingTube
 @export var green_tube: SortingTube
 @export var archive: ArchiveLiftSystem
@@ -23,6 +28,7 @@ signal manual_open_changed(active: bool)
 @onready var _bench_hints: TutorialBenchHints = %BenchHints
 @onready var _board_timer: Timer = %BoardTimer
 @onready var _shelf_timer: Timer = %ShelfTimer
+@onready var _board_match_timer: Timer = %BoardMatchTimer
 
 var _queue: Array[StringName] = []
 var _encountered: Array[StringName] = []
@@ -32,10 +38,12 @@ var _known_at_start: Array[StringName] = []
 var _replay_seen_steps: Array[StringName] = []
 var _manual: bool = false
 var _start_ready: bool = false
-var _bag_taken: bool = false
+var _intro_active: bool = false
+var _guided_case: RigidBody3D
 var _bag_docked: bool = false
-var _sorted: bool = false
-var _sorting_bag_empty: bool = false
+var _legal_sorted: int = 0
+var _banned_sorted: int = 0
+var _archive_ready: bool = false
 var _board_done: bool = false
 var _bag_in_cage: bool = false
 var _lift_used: bool = false
@@ -49,15 +57,17 @@ var _has_shown_shelf: bool = false
 
 
 func _ready() -> void:
+	_guided_case = starter_case
 	_known_at_start.assign(_seen_steps())
 	Settings.tutorial_hints_changed.connect(_on_preference_changed)
 	Directives.equipment_purchased.connect(_on_equipment_purchased)
 	Directives.luggage_archived.connect(_on_luggage_archived)
-	red_tube.item_sorted.connect(_on_item_sorted)
-	green_tube.item_sorted.connect(_on_item_sorted)
+	red_tube.item_sorted.connect(_on_item_sorted.bind(SortingTube.TubeMode.PROHIBITED))
+	green_tube.item_sorted.connect(_on_item_sorted.bind(SortingTube.TubeMode.PERMITTED))
 	archive.luggage_detector.body_entered.connect(_on_cage_entered)
 	archive.luggage_detector.body_exited.connect(_on_cage_exited)
 	archive.cycle_started.connect(_on_lift_started)
+	player.interaction.baggage_action_blocked.connect(_on_baggage_action_blocked)
 
 
 func _process(_delta: float) -> void:
@@ -67,6 +77,8 @@ func _process(_delta: float) -> void:
 	_markers.visible = Settings.show_tutorial_hints and not get_tree().paused and (not blocked or hud.is_tech_tree_open())
 	if _markers.visible:
 		_update_markers()
+	if blocked or _manual or not _markers.visible:
+		_board_timer.stop()
 	_show_next_card()
 
 
@@ -140,6 +152,8 @@ func _show_next_card() -> void:
 	var step: StringName = _queue.pop_front()
 	if _notebook.open_steps([step]):
 		_active_step = step
+		if step == &"directives_and_tubes":
+			_notebook.set_objective_progress(_sorting_progress_text())
 		_mark_step_seen(step)
 
 
@@ -158,7 +172,16 @@ func _mark_step_seen(step: StringName) -> void:
 
 
 func _has_overlay() -> bool:
-	return get_tree().paused or player.is_terminal_open()
+	return _intro_active or get_tree().paused or player.is_terminal_open()
+
+
+## Starts the tutorial after the intro returns movement to the player.
+func set_intro_active(active: bool) -> void:
+	_intro_active = active
+	if active:
+		%StartupTimer.stop()
+	else:
+		_on_start_timer()
 
 
 func _on_notebook_closed() -> void:
@@ -188,47 +211,79 @@ func _on_start_timer() -> void:
 
 
 func _on_pickup(body: RigidBody3D) -> void:
-	if body is BaggageBase:
-		_bag_taken = true
+	if body.is_in_group(&"tutorial_starter"):
+		_guided_case = body
 
 
-func _on_docked(_body: RigidBody3D) -> void:
-	_bag_taken = true
-	_bag_docked = true
+func _on_docked(body: RigidBody3D) -> void:
+	if body.is_in_group(&"tutorial_starter"):
+		_guided_case = body
+		_bag_docked = true
+		_board_timer.stop()
 	_review_hint = false
 
 
 func _on_bench_step(step: StringName) -> void:
 	if step == &"directives_and_tubes" and not _encountered.has(step) and not _known_at_start.has(step):
-		_board_timer.start()
-	if step == &"archive_lift":
-		_sorting_bag_empty = true
-		if _sorted:
-			_complete_step(&"directives_and_tubes")
+		_board_match_timer.start()
+	if step == &"archive_lift" and _encountered.has(&"directives_and_tubes") and not _completed_steps.has(&"directives_and_tubes"):
+		_archive_ready = true
+		return
 	discover(step)
 
 
-func _on_item_sorted(_item_id: StringName, correct_tube: bool) -> void:
-	if correct_tube:
-		_sorted = true
-		if _sorting_bag_empty:
-			_complete_step(&"directives_and_tubes")
+func _on_item_sorted(_item_id: StringName, correct_tube: bool, mode: SortingTube.TubeMode) -> void:
+	if not _encountered.has(&"directives_and_tubes") or _completed_steps.has(&"directives_and_tubes"):
+		return
+	if not correct_tube:
+		if Settings.show_tutorial_hints:
+			var hint: String = "Whoa, that's contraband! Use the red tube." if mode == SortingTube.TubeMode.PERMITTED else "Totally harmless! Toss it in the green tube."
+			hud.show_speech(hint, false)
+		return
+	if mode == SortingTube.TubeMode.PERMITTED:
+		_legal_sorted = mini(_legal_sorted + 1, PRACTICE_LEGAL_REQUIRED)
+	else:
+		_banned_sorted = mini(_banned_sorted + 1, PRACTICE_BANNED_REQUIRED)
+	if _legal_sorted >= PRACTICE_LEGAL_REQUIRED and _banned_sorted >= PRACTICE_BANNED_REQUIRED:
+		_complete_step(&"directives_and_tubes")
+		if _archive_ready:
+			_archive_ready = false
+			discover(&"archive_lift")
+	elif _active_step == &"directives_and_tubes":
+		_notebook.set_objective_progress(_sorting_progress_text())
+
+
+func _sorting_progress_text() -> String:
+	return "GREEN %d/%d  ·  RED %d/%d" % [_legal_sorted, PRACTICE_LEGAL_REQUIRED, _banned_sorted, PRACTICE_BANNED_REQUIRED]
 
 
 func _on_board_done() -> void:
 	_board_done = true
 
 
+func _on_baggage_action_blocked(reason: StringName) -> void:
+	if not Settings.show_tutorial_hints:
+		return
+	if reason == &"zipper_locked" and _active_step == &"inspection_basics":
+		hud.show_speech("HOLD ON — UNZIP IT ALL THE WAY FIRST!", false)
+	elif reason == &"lid_open" and _encountered.has(&"archive_lift") and not _lift_used:
+		hud.show_speech("CLOSE THE LID TO PICK UP", false)
+
+
 func _on_cage_entered(body: Node3D) -> void:
-	if body is Suitcase:
+	if _is_archive_case(body):
 		_bag_in_cage = true
 
 
 func _on_cage_exited(exiting: Node3D) -> void:
 	_bag_in_cage = false
 	for body: Node3D in archive.luggage_detector.get_overlapping_bodies():
-		if body is Suitcase and body != exiting:
+		if _is_archive_case(body) and body != exiting:
 			_bag_in_cage = true
+
+
+func _is_archive_case(body: Node3D) -> bool:
+	return body is Suitcase and (not is_instance_valid(_guided_case) or body == _guided_case)
 
 
 func _on_lift_started() -> void:
@@ -301,12 +356,21 @@ func _on_find_exhibited(_item: FindItem) -> void:
 func _update_markers() -> void:
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	_update_world_marker(camera)
-	_update_sorting_marker(camera)
 	var tool: StringName = _bench_hints.get_tool_hint()
+	_update_detail_marker(camera, tool)
+	_update_hud_spotlight(tool)
+
+
+func _update_hud_spotlight(tool: StringName) -> void:
 	var target: Control
 	var caption: String
 	if hud.is_tech_tree_open():
-		if _catalog_hint or tool != &"" and not Directives.owns_equipment(tool):
+		if tool != &"" and not Directives.owns_equipment(tool):
+			var product: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(tool)
+			if product != null:
+				target = hud.get_tutorial_target(tool)
+				caption = "%s · %d CR" % [product.display_name.to_upper(), product.price]
+		elif _catalog_hint:
 			target = hud.get_tutorial_target(&"catalog")
 			caption = "CATALOG"
 			_catalog_hint = _catalog_hint and target != null
@@ -318,7 +382,7 @@ func _update_markers() -> void:
 			caption = "NEED: %s (%d CR)" % [label, product.price]
 		elif Directives.is_equipment_active(tool):
 			target = hud.get_tutorial_target(tool)
-			caption = "PRESS [V] / [1]" if tool == &"uv_light" else ("EQUIP [2]" if tool == &"seal_cutters" else "EQUIP [3]")
+			caption = "FLASH UV LAMP [V] / [1]" if tool == &"uv_light" else ("SNIPPERS READY [2]" if tool == &"seal_cutters" else "LOCKPICK READY [3]")
 	elif _encountered.has(&"dossier_and_shop") and not _dossier_opened:
 		target = hud.get_tutorial_target(&"dossier")
 		caption = "OPEN DOSSIER [TAB]"
@@ -330,53 +394,101 @@ func _update_world_marker(camera: Camera3D) -> void:
 	var caption: String
 	var height: float = 0.8
 	if not hud.is_tech_tree_open():
-		if _start_ready and not _bag_docked and _encountered.has(&"inspection_basics"):
-			target = workbench if _bag_taken else _nearest_pile_bag()
-			caption = "WORKBENCH" if _bag_taken else "PICK UP BAG"
+		if _start_ready and not _bag_docked and not _known_at_start.has(&"directives_and_tubes"):
+			var carrying_starter: bool = is_instance_valid(_guided_case) and player.interaction.held_item == _guided_case
+			if carrying_starter:
+				_update_board_focus(camera)
+				target = workbench if _board_done else board
+				caption = "DROP ON BENCH [E]" if _board_done else "READ SECURITY BOARD"
+				height = 0.8 if _board_done else BOARD_MARKER_HEIGHT
+			else:
+				_board_timer.stop()
+				target = _guided_case if is_instance_valid(_guided_case) else null
+				caption = "GRAB BLUE CASE [E]"
 		elif _review_hint:
 			target = workbench
-			caption = "INSPECT CASE"
+			caption = "INSPECT SUSPECT CASE!"
 		elif not _shelf_timer.is_stopped():
 			target = shelf
-			caption = "DISPLAY SHELF [E]"
-		elif _encountered.has(&"archive_lift") and not _lift_used:
-			target = lift_button if _bag_in_cage else archive.archive_cage
-			caption = "START LIFT [E]" if _bag_in_cage else "ARCHIVE CAGE"
-			height = 0.18 if _bag_in_cage else 1.0
+			caption = "SHOW OFF ON SHELF [E]"
+		elif _encountered.has(&"archive_lift") and not _lift_used and _active_step != &"directives_and_tubes":
+			if _bag_in_cage:
+				target = lift_button
+				caption = "LAUNCH LIFT! [E]"
+				height = 0.18
+			elif not is_instance_valid(_guided_case) or player.interaction.held_item == _guided_case:
+				target = archive.archive_cage
+				caption = "CHUCK IN CAGE [RMB]"
+				height = 1.0
+			elif not player.is_inspecting():
+				target = _guided_case
+				var luggage: Suitcase = _guided_case as Suitcase
+				caption = "INSPECT [F]" if luggage != null and luggage.opening.get_lid_progress() > 0.0 else "GRAB CASE [E]"
 		elif _encountered.has(&"dossier_and_shop") and not _apron_reached:
 			target = ramp
-			caption = "CARGO RAMP"
+			caption = "CHECK OUT THE AN-225!"
 		elif _summon_hint and not is_instance_valid(workbench.get("item")):
 			target = workbench
-			caption = "SUMMON BAG [E]"
+			caption = "SUMMON NEXT BAG [E]"
 	_markers.show_waypoint(camera, target, caption, height)
 
 
-func _update_sorting_marker(camera: Camera3D) -> void:
-	var target: Node3D
-	var caption: String
-	var height: float = 0.35
-	if not _sorted and _encountered.has(&"directives_and_tubes") and player.is_inspecting() and not hud.is_tech_tree_open():
-		if not _board_done:
-			target = board
-			caption = "CHECK BOARD"
-			height = 1.6
+func _update_detail_marker(camera: Camera3D, tool: StringName) -> void:
+	_markers.show_anchor(camera, null, "", 0.0)
+	if _has_overlay() or camera == null:
+		return
+	if _start_ready and not _board_done and not _bag_docked and is_instance_valid(_guided_case) and player.interaction.held_item == _guided_case:
+		_markers.show_focus(camera, board.get_tutorial_portrait(), "WANTED! MATCH THIS", 0.0, 0.11)
+		return
+	if _encountered.has(&"directives_and_tubes") and not _completed_steps.has(&"directives_and_tubes"):
+		_show_sorting_focus(camera)
+		return
+	if not player.is_inspecting():
+		return
+	var luggage: Suitcase = _guided_case as Suitcase if is_instance_valid(_guided_case) else null
+	if luggage != null and player.interaction.get_inspection_item() == luggage:
+		if _encountered.has(&"archive_lift") and not _lift_used:
+			if luggage.opening.get_lid_progress() > 0.0:
+				_markers.show_focus(camera, luggage.opening.lid_grip, "DRAG IT SHUT [LMB]", 0.0, 0.075)
+			else:
+				_markers.show_focus(camera, luggage, "STEP BACK [F]", 0.15, 0.12)
+			return
+		if _encountered.has(&"inspection_basics") and not _completed_steps.has(&"inspection_basics"):
+			var zipper: Node3D = _bench_hints.get_starter_zipper()
+			if zipper != null:
+				_markers.show_focus(camera, zipper, "UNZIP! [LMB] + DRAG", 0.0, 0.025)
+			else:
+				_markers.show_focus(camera, luggage.opening.lid_grip, "POP THE LID! [LMB]", 0.0, 0.075)
+			return
+	if tool != &"" and Directives.is_equipment_active(tool):
+		var hint: String = "SHINE UV ON CLUE [V]" if tool == &"uv_light" else "CRACK LOCK! [LMB]"
+		_markers.show_focus(camera, _bench_hints.get_tool_focus(tool), hint, 0.03, 0.08)
+
+
+func _show_sorting_focus(camera: Camera3D) -> void:
+	var find: FindItem = player.interaction.get_active_find() as FindItem
+	if is_instance_valid(find) and not find.is_in_group(&"intake_bin"):
+		var banned: bool = Directives.is_item_prohibited(find.item_id)
+		var tube: SortingTube = red_tube if banned else green_tube
+		var caption: String = "BANNED! RED TUBE" if banned else "SAFE! GREEN TUBE"
+		_markers.show_focus(camera, tube, caption + "  " + _sorting_progress_text(), 0.27, 0.13)
+	elif player.is_inspecting():
+		var match_item: FindItem = _bench_hints.get_board_match()
+		if not _board_match_timer.is_stopped() and is_instance_valid(match_item):
+			_markers.show_focus(camera, match_item, "BUSTED! ON THE BOARD", 0.05, 0.07)
 		else:
-			var red: Vector3 = red_tube.global_position + Vector3.UP * 0.35
-			target = green_tube if camera != null and not camera.is_position_in_frustum(red) else red_tube
-			caption = "RED = BANNED  ·  GREEN = LEGAL"
-	_markers.show_anchor(camera, target, caption, height)
+			var target: SortingTube = green_tube if _banned_sorted >= PRACTICE_BANNED_REQUIRED else red_tube
+			_markers.show_anchor(camera, target, _sorting_progress_text(), 0.35)
 
 
-func _nearest_pile_bag() -> Node3D:
-	var nearest: Node3D
-	var distance: float = INF
-	for child: Node in baggage_root.get_children():
-		var bag: BaggageBase = child as BaggageBase
-		if bag == null or not bag.is_in_group(&"luggage") or bag.is_queued_for_deletion():
-			continue
-		var candidate: float = bag.global_position.distance_squared_to(player.global_position)
-		if candidate < distance:
-			nearest = bag
-			distance = candidate
-	return nearest
+## Advances the early board waypoint once the player has faced it long enough to read it.
+func _update_board_focus(camera: Camera3D) -> void:
+	if _board_done or camera == null:
+		return
+	var board_offset: Vector3 = board.global_position + Vector3.UP * BOARD_MARKER_HEIGHT - camera.global_position
+	var in_reading_range: bool = board_offset.length_squared() <= 16.0
+	var facing_board: bool = in_reading_range and -camera.global_basis.z.dot(board_offset.normalized()) >= 0.97
+	if not facing_board:
+		_board_timer.stop()
+	elif _board_timer.is_stopped():
+		_board_timer.start()
