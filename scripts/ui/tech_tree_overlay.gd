@@ -117,6 +117,16 @@ func get_catalog_tab() -> Control:
 	return _tab_catalog_btn if not _panel_catalog.visible else null
 
 
+## Points at a specific product or the tab containing it.
+func get_tutorial_product_target(id: StringName) -> Control:
+	var card: TechTreeNode = _nodes_by_id.get(id) as TechTreeNode
+	if card == null:
+		return get_catalog_tab()
+	if card.is_visible_in_tree():
+		return _buy_btn if id == _selected_id else card
+	return _tab_catalog_btn if _panel_catalog.is_ancestor_of(card) else _tab_tree_btn
+
+
 func _ready() -> void:
 	visible = false
 	for node: Node in find_children("*", "TechTreeNode", true, false):

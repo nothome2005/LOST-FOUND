@@ -3,6 +3,9 @@ extends Node3D
 
 ## Swings the exit door leaf outward and exposes its prompts to the interaction ray.
 
+## Emitted after the swinging leaf reaches its end pose.
+signal motion_finished(opened: bool)
+
 @export_group("Audio")
 ## Hinge creak heard while the leaf starts to swing.
 @export var hinge_audio: AudioStreamPlayer3D
@@ -64,3 +67,4 @@ func unlock() -> void:
 func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"close" and close_audio != null:
 		close_audio.play()
+	motion_finished.emit(is_open)

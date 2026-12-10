@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://fl57br5m8y" path="res://scenes/automation/sorting_operation.tscn" id="21_sorting"]
 [ext_resource type="Script" uid="uid://b7it8ggxu7ylq" path="res://scripts/world/visual_style_applier.gd" id="22_style_applier"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tutorial_layer.tscn" id="23_tutorial"]
+[ext_resource type="Script" path="res://scripts/world/hangar_arrival_intro.gd" id="24_intro"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -66,8 +67,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4.5)
 [node name="Baggage" type="Node3D" parent="." unique_id=1700668217]
 process_mode = 1
 
-[node name="StarterCase" parent="Baggage" unique_id=643698149 instance=ExtResource("5_spinner")]
+[node name="StarterCase" parent="Baggage" unique_id=643698149 groups=["tutorial_starter"] instance=ExtResource("5_spinner")]
 transform = Transform3D(0.96105546, 0, -0.27635565, 0, 1, 0, 0.27635565, 0, 0.96105546, 1.25, 0.03, 4.55)
+bag_color = Color(0.16, 0.39, 0.56, 1)
+tag_chance = 0.0
+shipment_seed = 0
 
 [node name="PinkBag" parent="Baggage" unique_id=1452436674 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9553365, 0, -0.29552022, 0, 1, 0, 0.29552022, 0, 0.9553365, -1.75, 1, 3.42)
@@ -364,10 +368,11 @@ unit_size = 36.0
 max_distance = 500.0
 bus = &"SFX"
 
-[node name="TutorialCoordinator" parent="." node_paths=PackedStringArray("player", "hud", "baggage_root", "workbench", "board", "red_tube", "green_tube", "archive", "lift_button", "ramp", "shelf") instance=ExtResource("23_tutorial")]
+[node name="TutorialCoordinator" parent="." node_paths=PackedStringArray("player", "hud", "starter_case", "workbench", "board", "red_tube", "green_tube", "archive", "lift_button", "ramp", "shelf") instance=ExtResource("23_tutorial")]
+unique_name_in_owner = true
 player = NodePath("../Player")
 hud = NodePath("../HUD")
-baggage_root = NodePath("../Baggage")
+starter_case = NodePath("../Baggage/StarterCase")
 workbench = NodePath("../Hangar/Equipment/Workbench")
 board = NodePath("../Hangar/Equipment/ClaimsBoard")
 red_tube = NodePath("../Hangar/Equipment/Workbench/RedSortingTube")
@@ -379,6 +384,31 @@ shelf = NodePath("../Hangar/Equipment/DisplayShelf")
 
 [node name="BenchHints" parent="TutorialCoordinator" index="2" node_paths=PackedStringArray("interaction")]
 interaction = NodePath("../../Player/ShakePivot/Camera3D/Interaction")
+
+[node name="ArrivalIntro" type="Node3D" parent="." node_paths=PackedStringArray("player", "door", "starter_case", "footsteps")]
+unique_name_in_owner = true
+process_mode = 1
+script = ExtResource("24_intro")
+player = NodePath("../Player")
+door = NodePath("../Hangar/Architecture/Walls/RightFront")
+starter_case = NodePath("../Baggage/StarterCase")
+footsteps = NodePath("../Player/Footsteps")
+
+[node name="OutsideStart" type="Marker3D" parent="ArrivalIntro"]
+unique_name_in_owner = true
+position = Vector3(8.4, -0.07, 4)
+
+[node name="OutsideThreshold" type="Marker3D" parent="ArrivalIntro"]
+unique_name_in_owner = true
+position = Vector3(5.55, 0.045, 4)
+
+[node name="InsideStop" type="Marker3D" parent="ArrivalIntro"]
+unique_name_in_owner = true
+position = Vector3(2.75, 0.05, 4)
+
+[node name="IntroStepTimer" type="Timer" parent="ArrivalIntro"]
+unique_name_in_owner = true
+wait_time = 0.42
 
 [node name="TutorialApron" type="Area3D" parent="."]
 position = Vector3(6, 1, 4)
@@ -411,6 +441,8 @@ shape = SubResource("BoxShape3D_apron")
 [connection signal="workbench_bag_summoned" from="SortingOperation" to="TutorialCoordinator" method="_on_summoned"]
 [connection signal="manual_open_changed" from="TutorialCoordinator" to="Player" method="set_field_manual_open"]
 [connection signal="body_entered" from="TutorialApron" to="TutorialCoordinator" method="_on_ramp_entered"]
+[connection signal="timeout" from="ArrivalIntro/IntroStepTimer" to="ArrivalIntro" method="_on_intro_step"]
+[connection signal="finished" from="ArrivalIntro" to="." method="_on_arrival_intro_finished"]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 
 [editable path="Hangar"]

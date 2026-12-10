@@ -6,6 +6,14 @@ signal tool_slot_pressed(tool_id: StringName)
 ## Reports when the player opens the Dossier from either entry point.
 signal dossier_opened
 
+const BALANCE_DELTA_BADGE_SCENE: PackedScene = preload("res://scenes/ui/balance_delta_badge.tscn")
+const BALANCE_BG_BASE: Color = Color(0.075, 0.118, 0.11, 0.95)
+const BALANCE_BORDER_BASE: Color = Color(0.92, 0.72, 0.34, 0.96)
+const BALANCE_TEXT_BASE: Color = Color(0.96, 0.95, 0.91, 1.0)
+const BALANCE_CREDIT_ACCENT: Color = Color(0.38, 0.96, 0.58, 1.0)
+const BALANCE_FINE_ACCENT: Color = Color(0.98, 0.34, 0.3, 1.0)
+const BALANCE_ORDER_ACCENT: Color = Color(0.94, 0.76, 0.36, 1.0)
+
 @export_group("Inspection Cursor")
 ## Native cursor images keyed by the workbench interaction state.
 @export var inspection_cursors: Dictionary[StringName, Texture2D]
@@ -41,6 +49,9 @@ signal dossier_opened
 @onready var focus_name_label: Label = %FocusName
 @onready var focus_action_label: Label = %FocusAction
 @onready var hud_balance_label: Label = get_node_or_null("%HudBalanceLabel") as Label
+@onready var _balance_card: PanelContainer = get_node_or_null("%BalanceCard") as PanelContainer
+@onready var _credits_icon: TextureRect = get_node_or_null("%CreditsIcon") as TextureRect
+@onready var _balance_delta_feed: VBoxContainer = get_node_or_null("%BalanceDeltaFeed") as VBoxContainer
 @onready var hud_toast_label: Label = get_node_or_null("%HudToastLabel") as Label
 @onready var _hud_layout: Control = get_node_or_null("%Layout") as Control
 @onready var _crosshair_center: Control = get_node_or_null("%CrosshairCenter") as Control
@@ -60,6 +71,12 @@ signal dossier_opened
 @onready var tech_tree_overlay: TechTreeOverlay = get_node_or_null("%TechTreeOverlay") as TechTreeOverlay
 
 var _toast_tween: Tween
+var _balance_roll_tween: Tween
+var _balance_fx_tween: Tween
+var _balance_card_style: StyleBoxFlat
+var _balance_card_base_x: float = 228.0
+var _displayed_balance: int = -1
+var _last_known_balance: int = -1
 var _speech_tween: Tween
 var _achievement_tween: Tween
 var _achievement_queue: Array[Dictionary] = []
@@ -87,6 +104,12 @@ func _ready() -> void:
 	UiFeedback.attach_button(resume_button)
 	UiFeedback.attach_button(settings_button)
 	UiFeedback.attach_button(quit_button)
+	if _balance_card != null:
+		_balance_card_base_x = _balance_card.position.x
+		var base_style: StyleBoxFlat = _balance_card.get_theme_stylebox(&"panel") as StyleBoxFlat
+		if base_style != null:
+			_balance_card_style = base_style.duplicate() as StyleBoxFlat
+			_balance_card.add_theme_stylebox_override(&"panel", _balance_card_style)
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	if d_mgr != null:
 		d_mgr.balance_changed.connect(_on_directives_balance_changed)
@@ -97,7 +120,9 @@ func _ready() -> void:
 		d_mgr.balance_changed.connect(func(_b: int) -> void: _refresh_tech_tree_badge())
 		d_mgr.equipment_availability_changed.connect(_refresh_tech_tree_badge)
 		d_mgr.equipment_purchased.connect(func(_id: StringName) -> void: _refresh_tech_tree_badge())
-		_on_directives_balance_changed(d_mgr.balance)
+		_last_known_balance = d_mgr.balance
+		_displayed_balance = d_mgr.balance
+		_set_balance_label(d_mgr.balance)
 	if _tool_slots != null:
 		for child: Node in _tool_slots.get_children():
 			var btn: Button = child as Button
@@ -130,13 +155,149 @@ func _on_visual_style_changed(style_id: StringName) -> void:
 	_show_toast("[ STYLE %d/%d: %s  ·  [ / ] switch · \\ reset ]" % [idx, total, style_name], true)
 
 func _on_directives_balance_changed(new_balance: int) -> void:
-	if hud_balance_label != null:
-		hud_balance_label.text = "BALANCE: %d CR" % new_balance
+	if _last_known_balance < 0:
+		_last_known_balance = new_balance
+		_displayed_balance = new_balance
+		_set_balance_label(new_balance)
+		return
+	var delta: int = new_balance - _last_known_balance
+	_last_known_balance = new_balance
+	if delta == 0:
+		return
+	if _tech_tree_open:
+		_displayed_balance = new_balance
+		_set_balance_label(new_balance)
+		return
+	_play_balance_roll(new_balance)
+	_play_balance_feedback(delta, delta < 0)
+	_spawn_balance_delta(delta, delta < 0)
 
-func _on_directives_notification(title: String, message: String, _is_success: bool) -> void:
+
+func _on_directives_notification(title: String, message: String, is_success: bool) -> void:
 	if title == "ACHIEVEMENT UNLOCKED":
 		return
-	_show_toast("[ %s: %s ]" % [title, message], false)
+	var tint: Color = Color(0.55, 0.96, 0.68, 1.0) if is_success else Color(1.0, 0.48, 0.44, 1.0)
+	_show_toast("[ %s: %s ]" % [title, message], false, tint)
+	if not is_success and _last_known_balance == 0 and not _tech_tree_open:
+		if title.contains("MISSED") or title.contains("ERROR") or title.contains("BREACH"):
+			_play_balance_feedback(0, true)
+			_spawn_balance_delta(0, true)
+
+
+func _set_balance_label(amount: int) -> void:
+	if hud_balance_label != null:
+		hud_balance_label.text = "%d CR" % amount
+
+
+func _play_balance_roll(target_balance: int) -> void:
+	if _balance_roll_tween != null and _balance_roll_tween.is_running():
+		_balance_roll_tween.kill()
+	var start_val: int = _displayed_balance if _displayed_balance >= 0 else target_balance
+	_displayed_balance = target_balance
+	_balance_roll_tween = create_tween()
+	_balance_roll_tween.tween_method(
+		func(v: float) -> void: _set_balance_label(int(round(v))),
+		float(start_val),
+		float(target_balance),
+		0.42
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _play_balance_feedback(delta: int, is_fine: bool) -> void:
+	if _balance_card == null:
+		return
+	if _balance_fx_tween != null and _balance_fx_tween.is_running():
+		_balance_fx_tween.kill()
+	_balance_card.pivot_offset = _balance_card.size * 0.5
+	_balance_card.position.x = _balance_card_base_x
+
+	var accent: Color = BALANCE_FINE_ACCENT if is_fine else (BALANCE_CREDIT_ACCENT if delta > 0 else BALANCE_ORDER_ACCENT)
+	var bg_flash: Color = Color(0.24, 0.06, 0.06, 0.98) if is_fine else Color(0.08, 0.22, 0.14, 0.98)
+	var duration: float = 0.72 if is_fine else 0.55
+
+	_balance_fx_tween = create_tween().set_parallel(true)
+	if _balance_card_style != null:
+		_balance_card_style.border_color = accent
+		_balance_card_style.bg_color = bg_flash
+		_balance_fx_tween.tween_property(_balance_card_style, "border_color", BALANCE_BORDER_BASE, duration) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_balance_fx_tween.tween_property(_balance_card_style, "bg_color", BALANCE_BG_BASE, duration) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if hud_balance_label != null:
+		hud_balance_label.add_theme_color_override(&"font_color", accent)
+		_balance_fx_tween.tween_method(
+			func(c: Color) -> void: hud_balance_label.add_theme_color_override(&"font_color", c),
+			accent,
+			BALANCE_TEXT_BASE,
+			duration
+		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if is_fine:
+		_balance_card.scale = Vector2(1.06, 1.06)
+		_balance_fx_tween.tween_property(_balance_card, "scale", Vector2.ONE, 0.28) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		var shake: Tween = _balance_card.create_tween()
+		for offset_x: float in [7.0, -6.0, 5.0, -3.5, 2.0, 0.0]:
+			shake.tween_property(_balance_card, "position:x", _balance_card_base_x + offset_x, 0.048)
+		if _credits_icon != null:
+			_credits_icon.modulate = accent
+			_balance_fx_tween.tween_property(_credits_icon, "modulate", Color.WHITE, duration)
+	else:
+		_balance_card.scale = Vector2(1.1, 1.1)
+		_balance_fx_tween.tween_property(_balance_card, "scale", Vector2.ONE, 0.30) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if _credits_icon != null:
+			_credits_icon.pivot_offset = _credits_icon.size * 0.5
+			_credits_icon.scale = Vector2(1.24, 1.24)
+			_credits_icon.rotation_degrees = -14.0
+			_balance_fx_tween.tween_property(_credits_icon, "scale", Vector2.ONE, 0.32) \
+				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_balance_fx_tween.tween_property(_credits_icon, "rotation_degrees", 0.0, 0.34) \
+				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _spawn_balance_delta(delta: int, is_fine: bool) -> void:
+	if _balance_delta_feed == null or BALANCE_DELTA_BADGE_SCENE == null:
+		return
+	while _balance_delta_feed.get_child_count() >= 3:
+		var oldest: Node = _balance_delta_feed.get_child(0)
+		_balance_delta_feed.remove_child(oldest)
+		oldest.queue_free()
+
+	var badge: PanelContainer = BALANCE_DELTA_BADGE_SCENE.instantiate() as PanelContainer
+	if badge == null:
+		return
+	var accent: Color = BALANCE_FINE_ACCENT if is_fine else (BALANCE_CREDIT_ACCENT if delta > 0 else BALANCE_ORDER_ACCENT)
+	var style: StyleBoxFlat = badge.get_theme_stylebox(&"panel") as StyleBoxFlat
+	if style != null:
+		var inst_style: StyleBoxFlat = style.duplicate() as StyleBoxFlat
+		inst_style.border_color = accent
+		inst_style.bg_color = Color(0.18, 0.05, 0.05, 0.95) if is_fine else Color(0.055, 0.11, 0.085, 0.94)
+		badge.add_theme_stylebox_override(&"panel", inst_style)
+
+	var tag_lbl: Label = badge.get_node_or_null("Row/TagLabel") as Label
+	var amt_lbl: Label = badge.get_node_or_null("Row/AmountLabel") as Label
+	if tag_lbl != null:
+		tag_lbl.text = "FINE!" if is_fine else ("CREDIT" if delta > 0 else "ORDER")
+		tag_lbl.add_theme_color_override(&"font_color", Color(1.0, 0.72, 0.7, 0.95) if is_fine else Color(0.84, 0.9, 0.85, 0.9))
+	if amt_lbl != null:
+		amt_lbl.text = ("-%d CR" % absi(delta)) if is_fine else ("+%d CR" % delta if delta > 0 else "%d CR" % delta)
+		amt_lbl.add_theme_color_override(&"font_color", accent)
+
+	_balance_delta_feed.add_child(badge)
+	badge.reset_size()
+	badge.pivot_offset = badge.size * 0.5
+	badge.modulate.a = 0.0
+	badge.scale = Vector2(0.76, 0.76)
+
+	var hold_time: float = 1.65 if is_fine else 1.25
+	var tween: Tween = badge.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(badge, "modulate:a", 1.0, 0.14)
+	tween.tween_property(badge, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.set_parallel(false)
+	tween.tween_interval(hold_time)
+	tween.tween_property(badge, "modulate:a", 0.0, 0.32)
+	tween.tween_callback(badge.queue_free)
 
 func _show_toast(message: String, pause_safe: bool, tint: Color = Color.WHITE) -> void:
 	if hud_toast_label == null:
@@ -160,10 +321,10 @@ func show_tutorial_review_alert() -> void:
 
 
 ## Displays a spoken character line near the bottom center of the HUD.
-func show_speech(line: String) -> void:
+func show_speech(line: String, quoted: bool = true) -> void:
 	if _speech_panel == null or _speech_label == null:
 		return
-	_speech_label.text = "\"%s\"" % line
+	_speech_label.text = "\"%s\"" % line if quoted else line
 	_speech_panel.visible = true
 	_speech_panel.reset_size()
 	_speech_panel.pivot_offset = _speech_panel.size * 0.5
@@ -353,6 +514,8 @@ func get_tutorial_target(id: StringName) -> Control:
 		return tech_tree_overlay.get_catalog_tab() if _tech_tree_open else null
 	if id == &"dossier":
 		return _tech_tree_hud_badge
+	if _tech_tree_open:
+		return tech_tree_overlay.get_tutorial_product_target(id)
 	for child: Node in _tool_slots.get_children():
 		if child.get_meta(&"tool_id", &"") == id:
 			return child as Control
@@ -396,6 +559,10 @@ func _sync_hud_visibility() -> void:
 		_tool_hotbar.visible = not overlay_active
 	if _tech_tree_hud_badge != null:
 		_tech_tree_hud_badge.visible = not overlay_active
+	if _balance_card != null:
+		_balance_card.visible = not overlay_active
+	if _balance_delta_feed != null:
+		_balance_delta_feed.visible = not overlay_active
 	if overlay_active:
 		focus_tag.visible = false
 		context_panel.visible = false

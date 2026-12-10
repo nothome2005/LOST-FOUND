@@ -52,6 +52,11 @@ func _on_step_timer_timeout() -> void:
 	step_timer.start(_interval())
 
 
+## Reuses the player's surface audio in authored walk sequences.
+func play_scripted_step() -> void:
+	_play_step()
+
+
 func _play_step() -> void:
 	var player: AudioStreamPlayer3D = metal_steps if _standing_on_metal() else soft_steps
 	player.play()

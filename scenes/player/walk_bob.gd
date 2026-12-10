@@ -1,43 +1,43 @@
 class_name WalkBob
 extends Node
 
-## Adds a subtle, smooth walking glide to the first-person camera without jarring tilt or shake.
+## Adds a smooth, visible, comfortable walking glide to the first-person camera.
 
 @export_group("References")
 ## Player body whose ground contact and horizontal velocity drive the walking glide.
 @export var body: CharacterBody3D
-## Local eye offset above ShakePivot used only if optional tilt angles are enabled.
+## Local eye offset above ShakePivot so optional roll rotates around eye level, not the feet.
 @export var eye_offset: Vector3 = Vector3(0.0, 1.62, 0.0)
 
 @export_group("Cadence")
 ## Reference walking speed where amplitude reaches 1.0x.
 @export_range(1.0, 8.0, 0.1, "suffix:m/s") var reference_speed: float = 3.4
 ## Gait cycle speed (radians/sec) at reference_speed; two steps equal TAU radians.
-@export_range(2.0, 10.0, 0.1, "suffix:rad/s") var base_rate: float = 5.4
-## Controls how gently cadence rises with speed (lower avoids frantic sprint bobbing).
-@export_range(0.2, 1.0, 0.05) var speed_rate_exponent: float = 0.55
+@export_range(2.0, 10.0, 0.1, "suffix:rad/s") var base_rate: float = 4.9
+## Keeps cadence relaxed and smooth even while sprinting.
+@export_range(0.2, 1.0, 0.05) var speed_rate_exponent: float = 0.4
 ## Minimum horizontal speed that activates walking motion.
-@export_range(0.05, 2.0, 0.05, "suffix:m/s") var move_threshold: float = 0.4
+@export_range(0.05, 2.0, 0.05, "suffix:m/s") var move_threshold: float = 0.35
 
 @export_group("Amplitude")
 ## Half-amplitude of the smooth vertical step arc at reference speed.
-@export_range(0.0, 0.03, 0.0005, "suffix:m") var vertical_amplitude: float = 0.0055
+@export_range(0.0, 0.04, 0.001, "suffix:m") var vertical_amplitude: float = 0.016
 ## Half-amplitude of the gentle side-to-side weight shift at reference speed.
-@export_range(0.0, 0.03, 0.0005, "suffix:m") var horizontal_amplitude: float = 0.004
+@export_range(0.0, 0.03, 0.001, "suffix:m") var horizontal_amplitude: float = 0.010
 ## Extra amplitude scale above reference_speed (for example while sprinting).
-@export_range(0.0, 1.0, 0.05) var sprint_scale: float = 0.25
-## Optional subtle camera roll toward the planted foot (0 keeps the horizon locked).
-@export_range(0.0, 1.5, 0.05, "suffix:deg") var roll_degrees: float = 0.0
-## Optional subtle pitch nod on each step (0 keeps aim rock-steady).
-@export_range(0.0, 1.5, 0.05, "suffix:deg") var pitch_degrees: float = 0.0
+@export_range(0.0, 1.0, 0.05) var sprint_scale: float = 0.2
+## Subtle roll tilt toward the planted foot; low enough to keep the horizon comfortable.
+@export_range(0.0, 1.5, 0.02, "suffix:deg") var roll_degrees: float = 0.18
+## Optional pitch nod on each step (0 keeps vertical aim rock-steady).
+@export_range(0.0, 1.5, 0.02, "suffix:deg") var pitch_degrees: float = 0.0
 
 @export_group("Smoothing")
 ## How softly walking motion fades in when starting to move.
 @export_range(2.0, 20.0, 0.5) var blend_in_speed: float = 6.5
 ## How smoothly walking motion settles to zero when stopping.
-@export_range(2.0, 25.0, 0.5) var blend_out_speed: float = 9.0
+@export_range(2.0, 25.0, 0.5) var blend_out_speed: float = 8.5
 ## Output smoothing rate to filter sudden velocity changes.
-@export_range(4.0, 30.0, 0.5) var output_smoothing: float = 14.0
+@export_range(4.0, 30.0, 0.5) var output_smoothing: float = 16.0
 ## Brief floor-contact grace window so ramps and seams never interrupt the glide.
 @export_range(0.0, 0.25, 0.01, "suffix:s") var air_grace_time: float = 0.08
 
@@ -86,7 +86,7 @@ func step(delta: float) -> void:
 	var target_pos: Vector3 = Vector3.ZERO
 	var target_rot: Vector3 = Vector3.ZERO
 	if _weight > 0.001:
-		# U-arc gait: highest over each planted foot (PI/2, 3*PI/2), lowest when passing center.
+		# Smooth U-arc gait: gently rises over the planted leg and dips cleanly between steps.
 		var sway_x: float = sin(_phase)
 		var arc_y: float = -cos(2.0 * _phase)
 		target_pos = Vector3(

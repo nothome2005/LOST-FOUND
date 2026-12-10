@@ -30,6 +30,8 @@ func change_to_scene(scene: PackedScene) -> Error:
 func _reveal_world() -> void:
 	var tree: SceneTree = get_tree()
 	await tree.scene_changed
+	if tree.current_scene.has_method(&"start_arrival_intro"):
+		tree.current_scene.start_arrival_intro()
 	for frame: int in covered_frames:
 		if DisplayServer.get_name() == "headless":
 			await tree.process_frame

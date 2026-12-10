@@ -64,6 +64,13 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="RecDotStyle"]
+bg_color = Color(0.94, 0.32, 0.27, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="StyleBoxFlat" id="ScrubberBgStyle"]
 bg_color = Color(0.15, 0.17, 0.19, 0.85)
 corner_radius_top_left = 3
@@ -238,7 +245,6 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
 open_on_ready = true
-always_restart_tutorial = true
 
 [node name="RightDock" type="Control" parent="." unique_id=541459983]
 unique_name_in_owner = true
@@ -415,7 +421,21 @@ grow_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("MediaBadgeStyle")
 
-[node name="MediaBadgeLabel" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/MediaBadge" unique_id=1509169872]
+[node name="BadgeRow" type="HBoxContainer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/MediaBadge" unique_id=1957214401]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="RecDot" type="Panel" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/MediaBadge/BadgeRow" unique_id=1957214402]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(6, 6)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("RecDotStyle")
+
+[node name="MediaBadgeLabel" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/MediaBadge/BadgeRow" unique_id=1509169872]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 0.95)
@@ -555,13 +575,19 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="InstructionsHeadingLabel" type="Label" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox" unique_id=557191828]
+[node name="InstructionsHeadingLabel" type="RichTextLabel" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox" unique_id=557191828]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.14, 0.1, 0.07, 1)
-theme_override_fonts/font = ExtResource("12_font_head")
-theme_override_font_sizes/font_size = 14
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.14, 0.1, 0.07, 1)
+theme_override_fonts/normal_font = ExtResource("12_font_head")
+theme_override_fonts/bold_font = ExtResource("12_font_head")
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
 text = "ЗАГЛУШКА ІНСТРУКЦІЇ 1:"
+fit_content = true
+scroll_active = false
 
 [node name="InstructionsRichText" type="RichTextLabel" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox" unique_id=820550461]
 unique_name_in_owner = true
@@ -569,7 +595,7 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.16, 0.13, 0.1, 1)
-theme_override_constants/line_separation = 4
+theme_override_constants/line_separation = 5
 theme_override_fonts/normal_font = ExtResource("13_font_body")
 theme_override_fonts/bold_font = ExtResource("14_font_bold")
 theme_override_font_sizes/normal_font_size = 12
@@ -625,12 +651,12 @@ text = "D"
 [node name="StickyNote" type="Control" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot" unique_id=1707787111]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 148.0
-offset_top = 196.0
-offset_right = 310.0
+offset_left = 132.0
+offset_top = 192.0
+offset_right = 312.0
 offset_bottom = 262.0
 rotation = -0.048
-pivot_offset = Vector2(81, 33)
+pivot_offset = Vector2(90, 35)
 mouse_filter = 2
 
 [node name="StickyCard" type="PanelContainer" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/StickyNote" unique_id=1311596727]
@@ -644,20 +670,27 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StickyNoteStyle")
 
-[node name="TipLabel" type="Label" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/StickyNote/StickyCard" unique_id=939236041]
+[node name="TipLabel" type="RichTextLabel" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/StickyNote/StickyCard" unique_id=939236041]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.15, 0.1, 1)
-theme_override_fonts/font = ExtResource("14_font_bold")
-theme_override_font_sizes/font_size = 10
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.2, 0.15, 0.1, 1)
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("14_font_bold")
+theme_override_fonts/bold_font = ExtResource("14_font_bold")
+theme_override_font_sizes/normal_font_size = 10
+theme_override_font_sizes/bold_font_size = 10
+bbcode_enabled = true
 text = "ПОРАДА: Заглушка корисної підказки!"
-autowrap_mode = 2
+fit_content = true
+scroll_active = false
 
 [node name="TapeStrip" type="TextureRect" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/StickyNote" unique_id=1778203227]
 layout_mode = 0
-offset_left = 48.0
+offset_left = 57.0
 offset_top = -3.0
-offset_right = 114.0
+offset_right = 123.0
 offset_bottom = 17.0
 mouse_filter = 2
 texture = ExtResource("9_tape")
@@ -802,6 +835,7 @@ theme_override_styles/panel = SubResource("ConfirmFrameStyle")
 
 [node name="ConfirmButton" type="Button" parent="RightDock/HangingRig/ConfirmButtonAnchor/ConfirmFrame" unique_id=1482337449]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(216, 34)
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(0.11, 0.09, 0.07, 1)
@@ -812,4 +846,35 @@ theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("ConfirmBtnNormal")
 theme_override_styles/pressed = SubResource("ConfirmBtnPressed")
 theme_override_styles/hover = SubResource("ConfirmBtnHover")
-text = "[ ENTER ] ЗРОЗУМІЛО"
+
+[node name="ConfirmContent" type="HBoxContainer" parent="RightDock/HangingRig/ConfirmButtonAnchor/ConfirmFrame/ConfirmButton" unique_id=1482337450]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="ConfirmKeycap" type="PanelContainer" parent="RightDock/HangingRig/ConfirmButtonAnchor/ConfirmFrame/ConfirmButton/ConfirmContent" unique_id=1482337451]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("KeycapNormalStyle")
+
+[node name="ConfirmKeyLabel" type="Label" parent="RightDock/HangingRig/ConfirmButtonAnchor/ConfirmFrame/ConfirmButton/ConfirmContent/ConfirmKeycap" unique_id=1482337452]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.14, 0.1, 1)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "ENTER ↵"
+
+[node name="ConfirmActionLabel" type="Label" parent="RightDock/HangingRig/ConfirmButtonAnchor/ConfirmFrame/ConfirmButton/ConfirmContent" unique_id=1482337453]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.09, 0.07, 1)
+theme_override_fonts/font = ExtResource("12_font_head")
+theme_override_font_sizes/font_size = 15
+text = "GOT IT, BOSS!"

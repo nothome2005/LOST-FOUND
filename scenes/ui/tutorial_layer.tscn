@@ -25,6 +25,7 @@ unique_name_in_owner = true
 script = ExtResource("5")
 
 [node name="StartupTimer" type="Timer" parent="."]
+unique_name_in_owner = true
 process_mode = 1
 wait_time = 1.5
 one_shot = true
@@ -33,7 +34,7 @@ autostart = true
 [node name="BoardTimer" type="Timer" parent="."]
 unique_name_in_owner = true
 process_mode = 1
-wait_time = 3.0
+wait_time = 0.65
 one_shot = true
 
 [node name="ShelfTimer" type="Timer" parent="."]
@@ -42,10 +43,15 @@ process_mode = 1
 wait_time = 10.0
 one_shot = true
 
+[node name="BoardMatchTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+process_mode = 1
+wait_time = 3.0
+one_shot = true
+
 [connection signal="timeout" from="StartupTimer" to="." method="_on_start_timer"]
 [connection signal="timeout" from="BoardTimer" to="." method="_on_board_done"]
 [connection signal="closed" from="TutorialNotebook" to="." method="_on_notebook_closed"]
 [connection signal="step_discovered" from="BenchHints" to="." method="_on_bench_step"]
 [connection signal="step_completed" from="BenchHints" to="." method="_complete_step"]
 [connection signal="secret_found" from="BenchHints" to="." method="_on_secret_found"]
-[connection signal="first_find_moved" from="BenchHints" to="." method="_on_board_done"]

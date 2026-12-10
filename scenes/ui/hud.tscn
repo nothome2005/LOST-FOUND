@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/lockpick_skill_check.tscn" id="29_skill_check"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tech_tree_overlay.tscn" id="30_tech_tree"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/tech_tree_hud_icon.svg" id="31_tech_hud_icon"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/credits_emblem.svg" id="32_credits_emblem"]
 
 [sub_resource type="StyleBoxFlat" id="DossierPanelStyle"]
 content_margin_left = 16.0
@@ -262,6 +263,38 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="BalanceCardStyle"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.075, 0.118, 0.11, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.72, 0.34, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.03, 0.05, 0.04, 0.5)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="ToastPillStyle"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.065, 0.082, 0.09, 0.88)
+border_width_left = 2
+border_color = Color(0.88, 0.72, 0.36, 0.8)
+corner_radius_top_left = 2
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 2
+
 [node name="HUD" type="CanvasLayer" unique_id=2129769253 groups=["hud"]]
 process_mode = 3
 script = ExtResource("1_script")
@@ -344,20 +377,15 @@ theme_override_font_sizes/font_size = 12
 text = "HANDS EMPTY"
 horizontal_alignment = 2
 
-[node name="HudBalanceLabel" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=515427624]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.35, 0.95, 0.5, 1)
-theme_override_font_sizes/font_size = 12
-text = "BALANCE: 50 CR"
-horizontal_alignment = 2
-
 [node name="HudToastLabel" type="Label" parent="Layout/Rows/Header/Terminal" unique_id=557039691]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
-theme_override_font_sizes/font_size = 12
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.96, 0.86, 0.52, 1)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("ToastPillStyle")
 text = "ITEM CONFISCATED"
 horizontal_alignment = 2
 
@@ -799,6 +827,67 @@ offset_bottom = 10.0
 grow_horizontal = 0
 mouse_filter = 2
 color = Color(0.38, 0.96, 0.56, 1)
+
+[node name="BalanceCard" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(148, 54)
+offset_left = 228.0
+offset_top = 24.0
+offset_right = 380.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("BalanceCardStyle")
+
+[node name="Row" type="HBoxContainer" parent="BalanceCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="CreditsIcon" type="TextureRect" parent="BalanceCard/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+pivot_offset = Vector2(14, 14)
+mouse_filter = 2
+texture = ExtResource("32_credits_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Labels" type="VBoxContainer" parent="BalanceCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="BalanceTitle" type="Label" parent="BalanceCard/Row/Labels"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.75, 0.44, 0.95)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 9
+text = "SHIFT FUNDS"
+
+[node name="HudBalanceLabel" type="Label" parent="BalanceCard/Row/Labels"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 17
+text = "40 CR"
+
+[node name="BalanceDeltaFeed" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 228.0
+offset_top = 84.0
+offset_right = 408.0
+offset_bottom = 220.0
+mouse_filter = 2
+theme_override_constants/separation = 4
 
 [node name="AchievementToast" type="PanelContainer" parent="."]
 unique_name_in_owner = true

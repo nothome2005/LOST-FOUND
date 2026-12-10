@@ -35,6 +35,15 @@ tracks/0/keys = {
 "update": 0,
 "values": [1.0, 0.35, 1.0]
 }
+tracks/1/type = "value"
+tracks/1/path = NodePath("WaypointDirection/Bounce:position:x")
+tracks/1/interp = 2
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.7, 1.05, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-13.0, 2.0, -13.0, 2.0, -13.0]
+}
 
 [sub_resource type="AnimationLibrary" id="Pulses"]
 _data = {&"pulse": SubResource("Pulse")}
@@ -54,25 +63,59 @@ visible = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Caption")
 
-[node name="WaypointLabel" type="Label" parent="Waypoint"]
+[node name="WaypointLabel" type="RichTextLabel" parent="Waypoint"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.89, 0.72, 0.33, 1)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.89, 0.72, 0.33, 1)
+theme_override_font_sizes/normal_font_size = 17
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="WaypointDirection" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+
+[node name="Bounce" type="Node2D" parent="WaypointDirection"]
+
+[node name="Outline" type="Polygon2D" parent="WaypointDirection/Bounce"]
+color = Color(0.11, 0.08, 0.04, 1)
+polygon = PackedVector2Array(-21, -9, -2, -9, -2, -17, 23, 0, -2, 17, -2, 9, -21, 9)
+
+[node name="Fill" type="Polygon2D" parent="WaypointDirection/Bounce"]
+color = Color(1, 0.79, 0.28, 1)
+polygon = PackedVector2Array(-18, -6, 1, -6, 1, -12, 18, 0, 1, 12, 1, 6, -18, 6)
 
 [node name="InViewAnchor" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
+z_index = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Caption")
 
-[node name="AnchorLabel" type="Label" parent="InViewAnchor"]
+[node name="AnchorLabel" type="RichTextLabel" parent="InViewAnchor"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.89, 0.72, 0.33, 1)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.89, 0.72, 0.33, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="Spotlight" type="Panel" parent="."]
 unique_name_in_owner = true
 visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="DetailFrame" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 1
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Frame")
 
@@ -82,10 +125,15 @@ visible = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Caption")
 
-[node name="SpotlightLabel" type="Label" parent="SpotlightCaption"]
+[node name="SpotlightLabel" type="RichTextLabel" parent="SpotlightCaption"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.89, 0.72, 0.33, 1)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.89, 0.72, 0.33, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="Pulse" type="AnimationPlayer" parent="."]
 libraries = {&"": SubResource("Pulses")}

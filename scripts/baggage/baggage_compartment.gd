@@ -146,7 +146,9 @@ func is_point_inside(global_pt: Vector3) -> bool:
 ## Populates initial contents on first opening and saves layout.
 func _generate_initial_contents() -> void:
 	contents_data.is_generated = true
-	var items: Array[FindItemData] = FindItemRegistry.pick_items_for_bag(bag_kind)
+	var items: Array[FindItemData] = _starter_practice_items()
+	if items.is_empty():
+		items = FindItemRegistry.pick_items_for_bag(bag_kind)
 	if _suitcase != null and _suitcase.has_method("get_special_find"):
 		var special_find: StringName = _suitcase.call("get_special_find")
 		if not special_find.is_empty():
@@ -160,6 +162,29 @@ func _generate_initial_contents() -> void:
 		var item_data: FindItemData = items[i]
 		var pose: Transform3D = poses[i]
 		contents_data.add_or_update_record(item_data.id, pose, false)
+
+
+## Packs the first suitcase with both categories displayed on the live security board.
+func _starter_practice_items() -> Array[FindItemData]:
+	var items: Array[FindItemData] = []
+	if _suitcase == null or not _suitcase.is_in_group(&"tutorial_starter"):
+		return items
+	var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
+	if economy == null:
+		return items
+	var entries: Array[ContrabandEntry] = economy.get_board_entries(1)
+	if entries.is_empty():
+		return items
+	items.append(FindItemRegistry.get_item_data(entries[0].item_id))
+	var candidates: Array[StringName] = [&"travel_mug", &"folded_scarf"]
+	candidates.append_array(FindItemRegistry.ALL_ITEM_IDS)
+	for id: StringName in candidates:
+		var data: FindItemData = FindItemRegistry.get_item_data(id)
+		if not economy.is_item_prohibited(id) and not items.has(data):
+			items.append(data)
+		if items.size() == 3:
+			break
+	return items
 
 
 ## Spawns physical FindItem instances for all non-removed records.
