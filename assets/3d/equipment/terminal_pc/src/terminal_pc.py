@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 from modeling import box, build_asset, cylinder, empty, material, mesh, tube
 
 
-def _curved_crt_screen(name, pos, width, height, bulge, mat, parent, cols=6, rows=5):
+def _curved_crt_screen(name, pos, width, height, bulge, mat, parent, cols=10, rows=8):
     """Build a gently convex CRT glass surface with exact [0, 1] UVs facing +Y."""
     vertices = []
     uvs = []
@@ -74,7 +74,7 @@ def _build_terminal_pc(root):
     power_led = material("TerminalPowerLED", "36E67A", 0.25, 0.0, emission=1.8)
     activity_led = material("TerminalActivityLED", "FF9C2E", 0.25, 0.0, emission=1.5)
     sticky_note = material("TerminalStickyNote", "F2D268", 0.85, 0.0)
-    screen_mat = material("TerminalScreen", "163A26", 0.18, 0.05, emission=0.8)
+    screen_mat = material("TerminalScreen", "060708", 0.05, 0.12, emission=0.0, coat=1.0)
 
     desk_w = 1.36
     desk_d = 0.70
