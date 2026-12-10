@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cug4ql0doklrw" path="res://scenes/player/aim_assist.gd" id="5_aim_assist"]
 [ext_resource type="Script" uid="uid://dsgydtvhi3jv8" path="res://scenes/player/camera_shake.gd" id="6_camera_shake"]
 [ext_resource type="Script" uid="uid://027rxrwa5qq8" path="res://scenes/player/footstep_audio.gd" id="7_footsteps"]
+[ext_resource type="Script" path="res://scenes/player/walk_bob.gd" id="11_walk_bob"]
 [ext_resource type="AudioStream" uid="uid://cyonfgvcd4yk7" path="res://resources/audio/footsteps_soft.tres" id="8_soft_steps"]
 [ext_resource type="AudioStream" uid="uid://dy7m5vwrxl56r" path="res://resources/audio/footsteps_metal.tres" id="9_metal_steps"]
 [ext_resource type="AudioStream" uid="uid://uiatio4lscrl" path="res://resources/audio/cloth_swishes.tres" id="10_cloth_swishes"]
@@ -35,8 +36,13 @@ script = ExtResource("1_player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("Capsule_player")
 
-[node name="ShakePivot" type="Node3D" parent="." unique_id=2042825061]
+[node name="ShakePivot" type="Node3D" parent="." unique_id=2042825061 node_paths=PackedStringArray("walk_bob")]
 script = ExtResource("6_camera_shake")
+walk_bob = NodePath("../WalkBob")
+
+[node name="WalkBob" type="Node" parent="." unique_id=2042825062 node_paths=PackedStringArray("body")]
+script = ExtResource("11_walk_bob")
+body = NodePath("..")
 
 [node name="ManualFindFeedback" parent="." instance=ExtResource("manual_marks")]
 unique_name_in_owner = true

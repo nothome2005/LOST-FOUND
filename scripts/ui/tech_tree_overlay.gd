@@ -112,6 +112,11 @@ var _desk_rest_pos: Vector2 = Vector2.ZERO
 var _desk_rest_cached: bool = false
 
 
+## Exposes the Catalog tab as the target of the shop tutorial.
+func get_catalog_tab() -> Control:
+	return _tab_catalog_btn if not _panel_catalog.visible else null
+
+
 func _ready() -> void:
 	visible = false
 	for node: Node in find_children("*", "TechTreeNode", true, false):
@@ -318,6 +323,9 @@ func _on_purchase_requested(id: StringName) -> void:
 
 func _attempt_purchase(id: StringName) -> void:
 	if _economy == null:
+		return
+	if not _economy.equipment_available:
+		_show_toast_log("> Orders open after the AN-225 arrives.", false)
 		return
 	var prod: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(id)
 	if prod == null:
@@ -562,9 +570,12 @@ func _refresh_selection_and_inspector() -> void:
 			lbl.add_theme_color_override(&"font_color", Color(0.11, 0.41, 0.22, 1.0) if met else Color(0.65, 0.18, 0.15, 1.0))
 
 	var balance: int = _economy.balance if _economy != null else 0
-	var can_buy: bool = _economy != null and state_key == &"ready" and balance >= prod.price
+	var shop_open: bool = _economy != null and _economy.equipment_available
+	var can_buy: bool = shop_open and state_key == &"ready" and balance >= prod.price
 	_buy_btn.disabled = not can_buy
-	if state_key == &"owned":
+	if not shop_open:
+		_buy_btn.text = "AWAITING AIRCRAFT"
+	elif state_key == &"owned":
 		_buy_btn.text = "INSTALLED"
 	elif state_key == &"dismantled":
 		_buy_btn.text = "DISMANTLED (VACUUM)"

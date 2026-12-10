@@ -32,6 +32,11 @@ var _lid: Node3D
 var _lid_rest_transform: Transform3D = Transform3D.IDENTITY
 
 
+## Reports whether this shipment's clue needs ultraviolet light.
+func has_uv_clue() -> bool:
+	return _needs_uv
+
+
 ## Assigns the shipment code and evidence once for each live bag.
 func configure(opening: BaggageOpening, seed_value: int) -> void:
 	_bind_to_lid(opening)

@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="TutorialNotebookData" format=3 uid="uid://ojqb1vu4gg2w"]
+
+[ext_resource type="Script" uid="uid://dxaweg6m7ddw5" path="res://scripts/resources/tutorial_notebook_data.gd" id="1_nb"]
+[ext_resource type="Script" uid="uid://dnxqwbtaq5vli" path="res://scripts/resources/tutorial_page_data.gd" id="2_page"]
+[ext_resource type="Texture2D" uid="uid://okpv6yj10n38" path="res://assets/textures/ui/tutorial/video_placeholder.svg" id="3_preview"]
+
+[sub_resource type="Resource" id="Page_1"]
+script = ExtResource("2_page")
+step_subtitle = "ЗАГЛУШКА ПЕРШОГО КРОКУ"
+section_tag = "01. ЗАГЛУШКА"
+preview_texture = ExtResource("3_preview")
+instructions_heading = "ЗАГЛУШКА ІНСТРУКЦІЇ 1:"
+instructions_bbcode = "1. [b][E][/b] — Заглушка першої дії гравця.
+2. [b][ПКМ] + Миша[/b] — Заглушка другої дії.
+3. [b][E][/b] — Заглушка третього кроку.
+4. [b]Результат[/b] — Заглушка опису результату."
+tip_text = "ПОРАДА: Заглушка корисної підказки на стікері!"
+
+[sub_resource type="Resource" id="Page_2"]
+script = ExtResource("2_page")
+step_title = "НАВЧАННЯ: КРОК 2"
+step_subtitle = "ЗАГЛУШКА ДРУГОГО КРОКУ"
+section_tag = "02. ЗАГЛУШКА"
+preview_texture = ExtResource("3_preview")
+instructions_heading = "ЗАГЛУШКА ІНСТРУКЦІЇ 2:"
+instructions_bbcode = "1. [b][1–4][/b] — Заглушка вибору інструмента.
+2. [b][ЛКМ][/b] — Заглушка взаємодії.
+3. [b][F][/b] — Заглушка додаткового огляду."
+tip_text = "ПОРАДА: Друга заглушка підказки для перевірки гортання."
+
+[sub_resource type="Resource" id="Page_3"]
+script = ExtResource("2_page")
+step_title = "НАВЧАННЯ: КРОК 3"
+step_subtitle = "ЗАГЛУШКА ТРЕТЬОГО КРОКУ"
+section_tag = "03. ЗАГЛУШКА"
+preview_texture = ExtResource("3_preview")
+instructions_heading = "ЗАГЛУШКА ІНСТРУКЦІЇ 3:"
+instructions_bbcode = "1. [b][TAB][/b] — Заглушка відкриття досьє.
+2. [b]Крок Б[/b] — Заглушка сортування предметів.
+3. [b]Крок В[/b] — Заглушка завершення зміни."
+tip_text = "ПОРАДА: Третя заглушка підказки."
+
+[sub_resource type="Resource" id="Page_4"]
+script = ExtResource("2_page")
+step_title = "НАВЧАННЯ: КРОК 4"
+step_subtitle = "ЗАГЛУШКА ФІНАЛЬНОГО КРОКУ"
+section_tag = "04. ЗАГЛУШКА"
+preview_texture = ExtResource("3_preview")
+instructions_heading = "ЗАГЛУШКА ІНСТРУКЦІЇ 4:"
+instructions_bbcode = "1. [b]Готово[/b] — Заглушка підсумку навчання.
+2. [b][ENTER][/b] — Закрити блокнот і повернутися до гри."
+tip_text = "ПОРАДА: Натисніть ENTER, щоб згорнути блокнот!"
+
+[resource]
+script = ExtResource("1_nb")
+pages = Array[ExtResource("2_page")]([SubResource("Page_1"), SubResource("Page_2"), SubResource("Page_3"), SubResource("Page_4")])

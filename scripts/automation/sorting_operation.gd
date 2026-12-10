@@ -2,6 +2,10 @@ extends Node3D
 
 ## Coordinates bag handoffs between the installed machinery in the hangar.
 signal source_bag_collected(bag: RigidBody3D)
+## Reports a successful player request for a conveyor or review case.
+signal workbench_bag_summoned(bag: RigidBody3D)
+## Reports delivery of a flagged case where the player can inspect it.
+signal manual_review_requested
 
 @export var original_pile: Node3D
 @export var aircraft: An225Mriya
@@ -329,6 +333,7 @@ func _on_aircraft_unloaded() -> void:
 	if _aircraft_unloaded:
 		return
 	_aircraft_unloaded = true
+	_economy.set_equipment_available(true)
 	_on_shipment_timeout()
 	_arrival_timer.start()
 
@@ -456,11 +461,16 @@ func summon_next_bag_to_workbench() -> bool:
 		return false
 	if _review_queue.pending_count() > 0:
 		_review_queue.toggle_door()
-		return is_instance_valid(_bench.workbench.get("item"))
+		var summoned: RigidBody3D = _bench.workbench.get("item") as RigidBody3D
+		if is_instance_valid(summoned):
+			workbench_bag_summoned.emit(summoned)
+			return true
+		return false
 	if is_instance_valid(_intake_tray) and _intake_tray.visible:
 		var next_bag: Suitcase = _intake_tray.pop_next_unscanned()
 		if next_bag != null:
 			if _bench.workbench.call("place_item", next_bag):
+				workbench_bag_summoned.emit(next_bag)
 				return true
 			_intake_tray.return_bag(next_bag)
 	return false
@@ -525,6 +535,7 @@ func _review(luggage: Suitcase, reason: String) -> void:
 	_alarm.pitch_scale = randf_range(0.9, 1.1)
 	_alarm.play()
 	_economy.notification_posted.emit("SIR, YOU NEED TO SEE THIS!", reason + " · Inspect at the workbench.", false)
+	manual_review_requested.emit()
 
 
 func _queue_for_review(luggage: Suitcase, reason: String) -> bool:
@@ -535,6 +546,7 @@ func _queue_for_review(luggage: Suitcase, reason: String) -> bool:
 	_alarm.pitch_scale = randf_range(0.9, 1.1)
 	_alarm.play()
 	_economy.notification_posted.emit("MANUAL REVIEW", reason + " · Case held at the review desk.", false)
+	manual_review_requested.emit()
 	return true
 
 

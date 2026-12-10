@@ -3,6 +3,8 @@ extends CanvasLayer
 signal resume_requested
 signal quit_requested
 signal tool_slot_pressed(tool_id: StringName)
+## Reports when the player opens the Dossier from either entry point.
+signal dossier_opened
 
 @export_group("Inspection Cursor")
 ## Native cursor images keyed by the workbench interaction state.
@@ -33,6 +35,7 @@ signal tool_slot_pressed(tool_id: StringName)
 @onready var resume_button: Button = %ResumeButton
 @onready var settings_button: Button = %SettingsButton
 @onready var quit_button: Button = %QuitButton
+@onready var tutorial_hints_check: CheckButton = %PauseTutorialHints
 @onready var settings_menu: SettingsMenu = %SettingsMenu
 @onready var focus_tag: PanelContainer = %FocusTag
 @onready var focus_name_label: Label = %FocusName
@@ -135,12 +138,12 @@ func _on_directives_notification(title: String, message: String, _is_success: bo
 		return
 	_show_toast("[ %s: %s ]" % [title, message], false)
 
-func _show_toast(message: String, pause_safe: bool) -> void:
+func _show_toast(message: String, pause_safe: bool, tint: Color = Color.WHITE) -> void:
 	if hud_toast_label == null:
 		return
 	hud_toast_label.text = message
 	hud_toast_label.visible = true
-	hud_toast_label.modulate = Color.WHITE
+	hud_toast_label.modulate = tint
 	if _toast_tween != null and _toast_tween.is_running():
 		_toast_tween.kill()
 	_toast_tween = create_tween()
@@ -149,6 +152,11 @@ func _show_toast(message: String, pause_safe: bool) -> void:
 	_toast_tween.tween_interval(2.5)
 	_toast_tween.tween_property(hud_toast_label, "modulate:a", 0.0, 0.5)
 	_toast_tween.tween_callback(func() -> void: hud_toast_label.visible = false)
+
+
+## Highlights the first manual-review alarm in the HUD.
+func show_tutorial_review_alert() -> void:
+	_show_toast("SIR, YOU NEED TO SEE THIS!", false, Color(1.0, 0.52, 0.55))
 
 
 ## Displays a spoken character line near the bottom center of the HUD.
@@ -324,6 +332,7 @@ func open_tech_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().call_group(&"player", &"set_terminal_open", true)
 	tech_tree_overlay.open()
+	dossier_opened.emit()
 
 
 ## Closes the paper dossier tech tree if open.
@@ -336,6 +345,18 @@ func close_tech_tree() -> void:
 ## Reports whether the Tab paper dossier tech tree is currently open.
 func is_tech_tree_open() -> bool:
 	return _tech_tree_open
+
+
+## Finds the actual Dossier badge, catalog tab, or owned tool slot for a tutorial spotlight.
+func get_tutorial_target(id: StringName) -> Control:
+	if id == &"catalog":
+		return tech_tree_overlay.get_catalog_tab() if _tech_tree_open else null
+	if id == &"dossier":
+		return _tech_tree_hud_badge
+	for child: Node in _tool_slots.get_children():
+		if child.get_meta(&"tool_id", &"") == id:
+			return child as Control
+	return null
 
 
 func _on_tech_tree_closed() -> void:
@@ -387,9 +408,9 @@ func _refresh_tech_tree_badge() -> void:
 		return
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	var can_buy_any: bool = false
-	if d_mgr != null:
+	if d_mgr != null and d_mgr.equipment_available:
 		for prod: EquipmentProduct in DirectiveEconomy.EQUIPMENT_CATALOG.products:
-			if not d_mgr.owns_equipment(prod.id) and d_mgr.get_missing_prerequisite(prod.id) == null and d_mgr.balance >= prod.price:
+			if not d_mgr.owns_equipment(prod.id) and d_mgr.are_all_requirements_met(prod.id) and d_mgr.balance >= prod.price:
 				can_buy_any = true
 				break
 	_tech_tree_notify_dot.visible = can_buy_any
@@ -462,10 +483,15 @@ func close_settings() -> void:
 
 func _show_pause_page() -> void:
 	folder_tab_title.text = "PAUSE"
+	tutorial_hints_check.set_pressed_no_signal(Settings.show_tutorial_hints)
 	pause_page.visible = true
 	pause_page.position = Vector2.ZERO
 	pause_page.modulate.a = 1.0
 	settings_menu.visible = false
+
+## Updates the tutorial preference without entering the Settings page.
+func _on_pause_tutorial_hints_toggled(enabled: bool) -> void:
+	Settings.set_show_tutorial_hints(enabled)
 
 func _on_settings_pressed() -> void:
 	if _page_tween and _page_tween.is_valid():
@@ -484,6 +510,7 @@ func _on_settings_closed() -> void:
 		_page_tween.kill()
 	folder_tab_title.text = "PAUSE"
 	settings_menu.visible = false
+	tutorial_hints_check.set_pressed_no_signal(Settings.show_tutorial_hints)
 	pause_page.visible = true
 	pause_page.position.x = -20.0
 	pause_page.modulate.a = 0.0

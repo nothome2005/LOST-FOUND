@@ -21,6 +21,8 @@ signal focus_changed(target: RigidBody3D)
 signal inspection_cursor_changed(cursor: StringName)
 ## Emitted after luggage is placed onto the workbench slot and is ready for inspection.
 signal baggage_docked_on_workbench(item: RigidBody3D)
+## Reports when the inspection cursor grabs a find.
+signal find_drag_started(item: FindItem)
 
 @export var carry_anchor: Marker3D
 @export var carry_clearance: ShapeCast3D
@@ -207,6 +209,8 @@ func operate_baggage() -> void:
 	var col_pt: Vector3 = lock_ray.get_collision_point() if lock_ray != null else Vector3.ZERO
 	if inspector_component != null:
 		inspector_component.operate(area, col_pt, aimed_find)
+		if aimed_find != null and inspector_component.is_dragging_find_item():
+			find_drag_started.emit(aimed_find)
 	_update_context()
 
 

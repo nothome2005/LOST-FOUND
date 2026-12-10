@@ -18,9 +18,13 @@
 [ext_resource type="PackedScene" uid="uid://cctfi36bvbewt" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
 [ext_resource type="PackedScene" uid="uid://fl57br5m8y" path="res://scenes/automation/sorting_operation.tscn" id="21_sorting"]
 [ext_resource type="Script" uid="uid://b7it8ggxu7ylq" path="res://scripts/world/visual_style_applier.gd" id="22_style_applier"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_layer.tscn" id="23_tutorial"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_apron"]
+size = Vector3(3, 3, 4)
 
 [node name="Main" type="Node3D" unique_id=91219370]
 process_mode = 3
@@ -360,19 +364,55 @@ unit_size = 36.0
 max_distance = 500.0
 bus = &"SFX"
 
+[node name="TutorialCoordinator" parent="." node_paths=PackedStringArray("player", "hud", "baggage_root", "workbench", "board", "red_tube", "green_tube", "archive", "lift_button", "ramp", "shelf") instance=ExtResource("23_tutorial")]
+player = NodePath("../Player")
+hud = NodePath("../HUD")
+baggage_root = NodePath("../Baggage")
+workbench = NodePath("../Hangar/Equipment/Workbench")
+board = NodePath("../Hangar/Equipment/ClaimsBoard")
+red_tube = NodePath("../Hangar/Equipment/Workbench/RedSortingTube")
+green_tube = NodePath("../Hangar/Equipment/Workbench/GreenSortingTube")
+archive = NodePath("../Hangar/Equipment/ArchiveLiftSystem")
+lift_button = NodePath("../Hangar/Equipment/RedButton")
+ramp = NodePath("../Aircraft/RampCollision/RampFoot")
+shelf = NodePath("../Hangar/Equipment/DisplayShelf")
+
+[node name="BenchHints" parent="TutorialCoordinator" index="2" node_paths=PackedStringArray("interaction")]
+interaction = NodePath("../../Player/ShakePivot/Camera3D/Interaction")
+
+[node name="TutorialApron" type="Area3D" parent="."]
+position = Vector3(6, 1, 4)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialApron"]
+shape = SubResource("BoxShape3D_apron")
+
 [connection signal="cargo_ready" from="Aircraft" to="LandingSequence" method="_finish_arrival"]
 [connection signal="inspection_changed" from="Player" to="HUD" method="show_inspection"]
 [connection signal="context_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_context"]
 [connection signal="focus_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_focus_target"]
 [connection signal="inspection_cursor_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_inspection_cursor"]
 [connection signal="item_picked_up" from="Player/ShakePivot/Camera3D/Interaction" to="LandingSequence" method="_on_item_picked_up"]
+[connection signal="item_picked_up" from="Player/ShakePivot/Camera3D/Interaction" to="TutorialCoordinator" method="_on_pickup"]
+[connection signal="baggage_docked_on_workbench" from="Player/ShakePivot/Camera3D/Interaction" to="TutorialCoordinator" method="_on_docked"]
+[connection signal="find_exhibited" from="Player/ShakePivot/Camera3D/Interaction" to="TutorialCoordinator" method="_on_find_exhibited"]
 [connection signal="tools_state_changed" from="Player/ShakePivot/Camera3D/InspectionTools" to="HUD" method="show_tools_state"]
 [connection signal="quit_requested" from="HUD" to="." method="_on_quit_requested"]
 [connection signal="resume_requested" from="HUD" to="." method="_on_resume_requested"]
 [connection signal="tool_slot_pressed" from="HUD" to="Player/ShakePivot/Camera3D/InspectionTools" method="select_tool"]
 [connection signal="source_bag_collected" from="SortingOperation" to="LandingSequence" method="_on_item_picked_up"]
+[connection signal="source_bag_collected" from="SortingOperation" to="TutorialCoordinator" method="_on_turtle_collected_bag"]
 [connection signal="sequence_finished" from="LandingSequence" to="SortingOperation" method="_on_aircraft_unloaded"]
+[connection signal="sequence_finished" from="LandingSequence" to="TutorialCoordinator" method="_on_arrival"]
+[connection signal="dossier_opened" from="HUD" to="TutorialCoordinator" method="_on_dossier_opened"]
+[connection signal="manual_review_requested" from="SortingOperation" to="TutorialCoordinator" method="_on_review_requested"]
+[connection signal="workbench_bag_summoned" from="SortingOperation" to="TutorialCoordinator" method="_on_summoned"]
+[connection signal="manual_open_changed" from="TutorialCoordinator" to="Player" method="set_field_manual_open"]
+[connection signal="body_entered" from="TutorialApron" to="TutorialCoordinator" method="_on_ramp_entered"]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 
 [editable path="Hangar"]
 [editable path="Player"]
+[editable path="TutorialCoordinator"]

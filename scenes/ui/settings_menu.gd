@@ -20,6 +20,7 @@ signal closed
 @onready var cloud_style_option: OptionButton = %CloudStyleOption
 @onready var vsync_check: CheckButton = %VSyncCheck
 @onready var fullscreen_check: CheckButton = %FullscreenCheck
+@onready var tutorial_hints_check: CheckButton = %TutorialHintsCheck
 @onready var vsync_graphic: SwitchGraphic = %VSyncGraphic
 @onready var fullscreen_graphic: SwitchGraphic = %FullscreenGraphic
 @onready var fps_value: Label = %FpsValue
@@ -34,6 +35,7 @@ var _current_tab_idx: int = 0
 func _ready() -> void:
 	tabs.set_tab_title(0, "AUDIO")
 	tabs.set_tab_title(1, "GRAPHICS")
+	tabs.set_tab_title(2, "GAMEPLAY")
 	tabs.tab_changed.connect(_on_tab_changed)
 	UiFeedback.attach_button(close_button)
 	UiFeedback.attach_button(frame_rate_option)
@@ -156,6 +158,7 @@ func _populate_visual_styles() -> void:
 
 
 func _sync_controls() -> void:
+	tutorial_hints_check.set_pressed_no_signal(Settings.show_tutorial_hints)
 	_syncing = true
 	master_slider.value = Settings.get_bus_volume(&"Master")
 	music_slider.value = Settings.get_bus_volume(&"Music")
@@ -301,6 +304,11 @@ func _on_fullscreen_toggled(enabled: bool) -> void:
 		_tween_switch_punch(fullscreen_check)
 		Settings.set_fullscreen(enabled)
 		_queue_save()
+
+
+## Applies the same preference from the main menu and pause settings.
+func _on_tutorial_hints_toggled(enabled: bool) -> void:
+	Settings.set_show_tutorial_hints(enabled)
 
 
 func _on_save_timer_timeout() -> void:

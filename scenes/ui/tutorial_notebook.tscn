@@ -1,0 +1,815 @@
+[gd_scene format=3 uid="uid://c2m6pgmjm22r6"]
+
+[ext_resource type="Script" uid="uid://ed57v3yv1tiq" path="res://scripts/ui/tutorial_notebook.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://dkhdp1yr7y82j" path="res://resources/ui/tutorial_perspective_flip.gdshader" id="3_flip_shader"]
+[ext_resource type="Texture2D" uid="uid://dmvnyxynyntyx" path="res://assets/textures/ui/tutorial/cord_rope.svg" id="4_cord"]
+[ext_resource type="Texture2D" uid="uid://ispbhoh48rr" path="res://assets/textures/ui/tutorial/binder_clip.svg" id="5_clip"]
+[ext_resource type="Texture2D" uid="uid://d3nvsjrtvwfle" path="res://assets/textures/ui/tutorial/spiral_rings.svg" id="6_spiral"]
+[ext_resource type="Texture2D" uid="uid://51xfw735dxu3" path="res://assets/textures/ui/tutorial/top_paper.svg" id="7_top_paper"]
+[ext_resource type="Texture2D" uid="uid://b7kwyifshlbgc" path="res://assets/textures/ui/tutorial/lined_paper.svg" id="8_lined_paper"]
+[ext_resource type="Texture2D" uid="uid://b157e2ucj1hg4" path="res://assets/textures/ui/tutorial/scotch_tape.svg" id="9_tape"]
+[ext_resource type="Texture2D" uid="uid://bffnk2dcv6ybl" path="res://assets/textures/ui/tutorial/cover_emblem.svg" id="10_emblem"]
+[ext_resource type="Texture2D" uid="uid://okpv6yj10n38" path="res://assets/textures/ui/tutorial/video_placeholder.svg" id="11_video"]
+[ext_resource type="SystemFont" path="res://resources/ui/fonts/tutorial_heading_font.tres" id="12_font_head"]
+[ext_resource type="SystemFont" path="res://resources/ui/fonts/tutorial_body_font.tres" id="13_font_body"]
+[ext_resource type="SystemFont" path="res://resources/ui/fonts/tutorial_body_bold_font.tres" id="14_font_bold"]
+
+[sub_resource type="StyleBoxFlat" id="LeatherBoardStyle"]
+bg_color = Color(0.41, 0.28, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2, 0.13, 0.08, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.52)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="PreviewFrameStyle"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.16, 0.18, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.52, 0.45, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="MediaBadgeStyle"]
+content_margin_left = 7.0
+content_margin_top = 2.0
+content_margin_right = 7.0
+content_margin_bottom = 2.0
+bg_color = Color(0.08, 0.09, 0.11, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.72, 0.42, 0.55)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ScrubberBgStyle"]
+bg_color = Color(0.15, 0.17, 0.19, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ScrubberFillStyle"]
+bg_color = Color(0.92, 0.78, 0.44, 0.95)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="SectionTagStyle"]
+content_margin_left = 9.0
+content_margin_top = 2.0
+content_margin_right = 9.0
+content_margin_bottom = 2.0
+bg_color = Color(0.92, 0.87, 0.76, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.53, 0.4, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="ShaderMaterial" id="BottomHalfFlipMat"]
+shader = ExtResource("3_flip_shader")
+shader_parameter/flip_angle = 0.0
+shader_parameter/hinge_at_bottom = false
+shader_parameter/camera_distance = 3.6
+shader_parameter/shade_strength = 0.36
+shader_parameter/crease_shadow = 0.15
+
+[sub_resource type="StyleBoxFlat" id="KeycapNormalStyle"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.96, 0.93, 0.86, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.32, 0.26, 0.2, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="KeycapHoverStyle"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.94, 0.8, 0.45, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.24, 0.18, 0.12, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StickyNoteStyle"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+bg_color = Color(0.95, 0.9, 0.74, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.63, 0.46, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.12, 0.08, 0.04, 0.28)
+shadow_size = 5
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="ShaderMaterial" id="FrontCoverFlipMat"]
+shader = ExtResource("3_flip_shader")
+shader_parameter/flip_angle = 0.0
+shader_parameter/hinge_at_bottom = true
+shader_parameter/camera_distance = 3.6
+shader_parameter/shade_strength = 0.38
+shader_parameter/crease_shadow = 0.12
+
+[sub_resource type="StyleBoxFlat" id="ClosedCoverStyle"]
+bg_color = Color(0.39, 0.26, 0.16, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16, 0.1, 0.06, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="ConfirmFrameStyle"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08, 0.095, 0.11, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.67, 0.34, 0.88)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="ConfirmBtnNormal"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.89, 0.72, 0.33, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ConfirmBtnPressed"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.75, 0.58, 0.24, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ConfirmBtnHover"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.97, 0.81, 0.42, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="TutorialNotebook" type="Control" unique_id=1048452478]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+open_on_ready = true
+always_restart_tutorial = true
+
+[node name="RightDock" type="Control" parent="." unique_id=541459983]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -404.0
+offset_right = -20.0
+offset_bottom = 760.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="HangingRig" type="Control" parent="RightDock" unique_id=268700294]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 740.0
+pivot_offset = Vector2(192, 0)
+mouse_filter = 2
+
+[node name="CordsLayer" type="Control" parent="RightDock/HangingRig" unique_id=1742837336]
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 120.0
+mouse_filter = 2
+
+[node name="LeftCord" type="TextureRect" parent="RightDock/HangingRig/CordsLayer" unique_id=820241953]
+layout_mode = 0
+offset_left = 84.0
+offset_top = -480.0
+offset_right = 100.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("4_cord")
+stretch_mode = 1
+
+[node name="RightCord" type="TextureRect" parent="RightDock/HangingRig/CordsLayer" unique_id=1213062947]
+layout_mode = 0
+offset_left = 284.0
+offset_top = -480.0
+offset_right = 300.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("4_cord")
+stretch_mode = 1
+
+[node name="TopHalfContainer" type="Control" parent="RightDock/HangingRig" unique_id=64424462]
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 66.0
+offset_right = 356.0
+offset_bottom = 362.0
+mouse_filter = 2
+
+[node name="TopLeatherBoard" type="Panel" parent="RightDock/HangingRig/TopHalfContainer" unique_id=708159858]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("LeatherBoardStyle")
+
+[node name="TopPaperBg" type="TextureRect" parent="RightDock/HangingRig/TopHalfContainer" unique_id=1740543005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_top_paper")
+expand_mode = 1
+
+[node name="TopPageContent" type="MarginContainer" parent="RightDock/HangingRig/TopHalfContainer" unique_id=919787667]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent" unique_id=1668319219]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="StepTitleLabel" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox" unique_id=969615454]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_fonts/font = ExtResource("12_font_head")
+theme_override_font_sizes/font_size = 21
+text = "НАВЧАННЯ: КРОК 1"
+horizontal_alignment = 1
+
+[node name="StepSubtitleLabel" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox" unique_id=1365783253]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.22, 0.17, 1)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "ЗАГЛУШКА ПЕРШОГО КРОКУ"
+horizontal_alignment = 1
+
+[node name="PreviewSpacer" type="Control" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox" unique_id=532124955]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PreviewFrame" type="PanelContainer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox" unique_id=534711981]
+custom_minimum_size = Vector2(0, 158)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PreviewFrameStyle")
+
+[node name="PreviewStack" type="Control" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame" unique_id=196505201]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PreviewTexture" type="TextureRect" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack" unique_id=721051686]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_video")
+expand_mode = 1
+
+[node name="PreviewVideo" type="VideoStreamPlayer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack" unique_id=1797431209]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand = true
+loop = true
+
+[node name="MediaBadge" type="PanelContainer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack" unique_id=1438720390]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 26.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("MediaBadgeStyle")
+
+[node name="MediaBadgeLabel" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/MediaBadge" unique_id=1509169872]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 0.95)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "ВІДЕО (GIF)"
+horizontal_alignment = 1
+
+[node name="PlayerBarBg" type="ColorRect" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack" unique_id=1087621965]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.06, 0.07, 0.09, 0.72)
+
+[node name="PlayerBarRow" type="HBoxContainer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/PlayerBarBg" unique_id=756781287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PlayIcon" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/PlayerBarBg/PlayerBarRow" unique_id=253433382]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.76, 0.95)
+theme_override_font_sizes/font_size = 11
+text = "▶"
+
+[node name="VideoProgress" type="ProgressBar" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/PlayerBarBg/PlayerBarRow" unique_id=1743793028]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("ScrubberBgStyle")
+theme_override_styles/fill = SubResource("ScrubberFillStyle")
+value = 38.0
+show_percentage = false
+
+[node name="TagRow" type="HBoxContainer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox" unique_id=951051281]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="SectionTagPanel" type="PanelContainer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/TagRow" unique_id=1636603487]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SectionTagStyle")
+
+[node name="SectionTagLabel" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/TagRow/SectionTagPanel" unique_id=554968629]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.19, 0.14, 1)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "01. ЗАГЛУШКА"
+
+[node name="BottomHalfFlip" type="SubViewportContainer" parent="RightDock/HangingRig" unique_id=478599662]
+unique_name_in_owner = true
+material = SubResource("BottomHalfFlipMat")
+layout_mode = 0
+offset_top = 362.0
+offset_right = 768.0
+offset_bottom = 1002.0
+scale = Vector2(0.5, 0.5)
+stretch = true
+
+[node name="BottomSubViewport" type="SubViewport" parent="RightDock/HangingRig/BottomHalfFlip" unique_id=1003637411]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(768, 640)
+size_2d_override = Vector2i(384, 320)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="BottomPageRoot" type="Control" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport" unique_id=320134340]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 28.0
+offset_right = 356.0
+offset_bottom = 304.0
+
+[node name="BottomLeatherBoard" type="Panel" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot" unique_id=970508500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("LeatherBoardStyle")
+
+[node name="LinedPaperBg" type="TextureRect" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot" unique_id=1393085178]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_lined_paper")
+expand_mode = 1
+
+[node name="BottomMargin" type="MarginContainer" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot" unique_id=1924934742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 10
+
+[node name="BottomVBox" type="VBoxContainer" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin" unique_id=1650945642]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InstructionsHeadingLabel" type="Label" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox" unique_id=557191828]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.1, 0.07, 1)
+theme_override_fonts/font = ExtResource("12_font_head")
+theme_override_font_sizes/font_size = 14
+text = "ЗАГЛУШКА ІНСТРУКЦІЇ 1:"
+
+[node name="InstructionsRichText" type="RichTextLabel" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox" unique_id=820550461]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.16, 0.13, 0.1, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("13_font_body")
+theme_override_fonts/bold_font = ExtResource("14_font_bold")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+bbcode_enabled = true
+text = "1. [b][E][/b] — Заглушка першої дії гравця.
+2. [b][ПКМ] + Миша[/b] — Заглушка другої дії."
+fit_content = true
+scroll_active = false
+
+[node name="PaginationRow" type="HBoxContainer" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox" unique_id=1497025685]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PrevPageButton" type="Button" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox/PaginationRow" unique_id=272560802]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(26, 22)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.18, 0.14, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.08, 0.06, 1)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("KeycapNormalStyle")
+theme_override_styles/pressed = SubResource("KeycapHoverStyle")
+theme_override_styles/hover = SubResource("KeycapHoverStyle")
+text = "A"
+
+[node name="PageCounterLabel" type="Label" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox/PaginationRow" unique_id=1033802562]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.19, 0.14, 1)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 12
+text = "Стор. 1/4"
+
+[node name="NextPageButton" type="Button" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox/PaginationRow" unique_id=2092016229]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(26, 22)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.18, 0.14, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.08, 0.06, 1)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("KeycapNormalStyle")
+theme_override_styles/pressed = SubResource("KeycapHoverStyle")
+theme_override_styles/hover = SubResource("KeycapHoverStyle")
+text = "D"
+
+[node name="StickyNote" type="Control" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot" unique_id=1707787111]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 148.0
+offset_top = 196.0
+offset_right = 310.0
+offset_bottom = 262.0
+rotation = -0.048
+pivot_offset = Vector2(81, 33)
+mouse_filter = 2
+
+[node name="StickyCard" type="PanelContainer" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/StickyNote" unique_id=1311596727]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StickyNoteStyle")
+
+[node name="TipLabel" type="Label" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/StickyNote/StickyCard" unique_id=939236041]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.15, 0.1, 1)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "ПОРАДА: Заглушка корисної підказки!"
+autowrap_mode = 2
+
+[node name="TapeStrip" type="TextureRect" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/StickyNote" unique_id=1778203227]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -3.0
+offset_right = 114.0
+offset_bottom = 17.0
+mouse_filter = 2
+texture = ExtResource("9_tape")
+expand_mode = 1
+
+[node name="FrontCoverFlip" type="SubViewportContainer" parent="RightDock/HangingRig" unique_id=825798385]
+unique_name_in_owner = true
+material = SubResource("FrontCoverFlipMat")
+layout_mode = 0
+offset_top = 50.0
+offset_right = 768.0
+offset_bottom = 674.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+stretch = true
+
+[node name="FrontCoverSubViewport" type="SubViewport" parent="RightDock/HangingRig/FrontCoverFlip" unique_id=1926002496]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(768, 624)
+size_2d_override = Vector2i(384, 312)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="FrontCoverRoot" type="Control" parent="RightDock/HangingRig/FrontCoverFlip/FrontCoverSubViewport" unique_id=432097476]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 16.0
+offset_right = 356.0
+offset_bottom = 312.0
+mouse_filter = 2
+
+[node name="ClosedCoverPanel" type="Panel" parent="RightDock/HangingRig/FrontCoverFlip/FrontCoverSubViewport/FrontCoverRoot" unique_id=790852123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ClosedCoverStyle")
+
+[node name="CoverEmblem" type="TextureRect" parent="RightDock/HangingRig/FrontCoverFlip/FrontCoverSubViewport/FrontCoverRoot" unique_id=78352540]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_top = 24.0
+offset_right = 126.0
+offset_bottom = 204.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("10_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoverTitles" type="VBoxContainer" parent="RightDock/HangingRig/FrontCoverFlip/FrontCoverSubViewport/FrontCoverRoot" unique_id=623242268]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -94.0
+offset_right = -20.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="CoverTitleLabel" type="Label" parent="RightDock/HangingRig/FrontCoverFlip/FrontCoverSubViewport/FrontCoverRoot/CoverTitles" unique_id=385275467]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.78, 0.49, 0.96)
+theme_override_fonts/font = ExtResource("12_font_head")
+theme_override_font_sizes/font_size = 24
+text = "ІНСТРУКТАЖ"
+horizontal_alignment = 1
+
+[node name="CoverSubtitleLabel" type="Label" parent="RightDock/HangingRig/FrontCoverFlip/FrontCoverSubViewport/FrontCoverRoot/CoverTitles" unique_id=215066554]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.69, 0.48, 0.78)
+theme_override_fonts/font = ExtResource("14_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "ПОСІБНИК ПРАЦІВНИКА"
+horizontal_alignment = 1
+
+[node name="SpiralHinge" type="TextureRect" parent="RightDock/HangingRig" unique_id=1447479559]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 340.0
+offset_right = 352.0
+offset_bottom = 384.0
+mouse_filter = 2
+texture = ExtResource("6_spiral")
+expand_mode = 1
+
+[node name="TopClipsLayer" type="Control" parent="RightDock/HangingRig" unique_id=412678850]
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 110.0
+mouse_filter = 2
+
+[node name="LeftClip" type="TextureRect" parent="RightDock/HangingRig/TopClipsLayer" unique_id=743646949]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 42.0
+offset_right = 116.0
+offset_bottom = 86.0
+mouse_filter = 2
+texture = ExtResource("5_clip")
+expand_mode = 1
+
+[node name="RightClip" type="TextureRect" parent="RightDock/HangingRig/TopClipsLayer" unique_id=1855923238]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 42.0
+offset_right = 316.0
+offset_bottom = 86.0
+mouse_filter = 2
+texture = ExtResource("5_clip")
+expand_mode = 1
+
+[node name="ConfirmButtonAnchor" type="CenterContainer" parent="RightDock/HangingRig" unique_id=1721832400]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 678.0
+offset_right = 356.0
+offset_bottom = 724.0
+mouse_filter = 2
+
+[node name="ConfirmFrame" type="PanelContainer" parent="RightDock/HangingRig/ConfirmButtonAnchor" unique_id=1983821068]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ConfirmFrameStyle")
+
+[node name="ConfirmButton" type="Button" parent="RightDock/HangingRig/ConfirmButtonAnchor/ConfirmFrame" unique_id=1482337449]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.11, 0.09, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.06, 0.04, 1)
+theme_override_fonts/font = ExtResource("12_font_head")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("ConfirmBtnNormal")
+theme_override_styles/pressed = SubResource("ConfirmBtnPressed")
+theme_override_styles/hover = SubResource("ConfirmBtnHover")
+text = "[ ENTER ] ЗРОЗУМІЛО"

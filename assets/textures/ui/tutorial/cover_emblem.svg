@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="160" viewBox="0 0 220 160">
+  <!-- Embossed stitched border frame -->
+  <rect x="8" y="8" width="204" height="144" rx="8" fill="none" stroke="#c89e5a" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="16" y="16" width="188" height="128" rx="4" fill="#2c1d13" fill-opacity="0.45" stroke="#c89e5a" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Corner rivets -->
+  <circle cx="24" cy="24" r="2.6" fill="#d4aa64" fill-opacity="0.75"/>
+  <circle cx="196" cy="24" r="2.6" fill="#d4aa64" fill-opacity="0.75"/>
+  <circle cx="24" cy="136" r="2.6" fill="#d4aa64" fill-opacity="0.75"/>
+  <circle cx="196" cy="136" r="2.6" fill="#d4aa64" fill-opacity="0.75"/>
+  <!-- Suitcase / manual emblem -->
+  <g transform="translate(110, 68)">
+    <!-- Handle -->
+    <path d="M-12 -18 L-12 -24 C-12 -27 12 -27 12 -24 L12 -18" fill="none" stroke="#e4bc74" stroke-width="3" stroke-linecap="round"/>
+    <!-- Body -->
+    <rect x="-28" y="-18" width="56" height="36" rx="5" fill="#422c1c" stroke="#e4bc74" stroke-width="2.5"/>
+    <!-- Straps -->
+    <line x1="-14" y1="-18" x2="-14" y2="18" stroke="#e4bc74" stroke-width="2.2" stroke-opacity="0.8"/>
+    <line x1="14" y1="-18" x2="14" y2="18" stroke="#e4bc74" stroke-width="2.2" stroke-opacity="0.8"/>
+    <!-- Tag icon -->
+    <circle cx="0" cy="0" r="7" fill="none" stroke="#f0cd86" stroke-width="2"/>
+    <path d="M-3 0 L-0.5 2.5 L4 -2.5" fill="none" stroke="#f0cd86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Horizontal divider -->
+  <line x1="42" y1="104" x2="178" y2="104" stroke="#d4aa64" stroke-opacity="0.5" stroke-width="1.2"/>
+  <line x1="68" y1="112" x2="152" y2="112" stroke="#d4aa64" stroke-opacity="0.3" stroke-width="1"/>
+</svg>

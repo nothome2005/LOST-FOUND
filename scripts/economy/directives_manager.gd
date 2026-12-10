@@ -49,7 +49,7 @@ var unlocked_achievements: Dictionary[StringName, bool] = {}
 var tool_experience: Dictionary[StringName, int] = {}
 var sorting_streak: int = 0
 var consecutive_errors: int = 0
-var equipment_available: bool = true
+var equipment_available: bool = false
 var archived_luggage: int = 0
 var _loose_finds_fifo: Array[Node] = []
 var _circular_timer: Timer
@@ -169,7 +169,7 @@ func set_equipment_available(available: bool) -> void:
 
 ## Existing orders are kept; dismantled turtle upgrades are disabled once vacuum is installed.
 func is_equipment_active(id: StringName) -> bool:
-	if not owns_equipment(id):
+	if not equipment_available or not owns_equipment(id):
 		return false
 	if String(id).begins_with("turtle") and owns_equipment(&"vacuum"):
 		return false
@@ -178,6 +178,8 @@ func is_equipment_active(id: StringName) -> bool:
 
 ## Charges the catalog price and records ownership before dispatching signals.
 func purchase_equipment(id: StringName) -> bool:
+	if not equipment_available:
+		return false
 	var product: EquipmentProduct = EQUIPMENT_CATALOG.find_product(id)
 	if product == null or owns_equipment(id) or not are_all_requirements_met(id) or balance < product.price:
 		return false

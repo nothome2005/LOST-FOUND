@@ -73,7 +73,7 @@ func get_state_key() -> StringName:
 		return &"dismantled"
 	if _economy.owns_equipment(product_id):
 		return &"owned"
-	if not _economy.are_all_requirements_met(product_id):
+	if not _economy.equipment_available or not _economy.are_all_requirements_met(product_id):
 		return &"locked"
 	return &"ready"
 
@@ -106,7 +106,7 @@ func refresh_state() -> void:
 	match state_key:
 		&"owned":
 			_apply_card_style(style_vacuum_ready if is_vacuum else style_owned)
-			_stamp_label.text = "[ INSTALLED ]"
+			_stamp_label.text = "[ INSTALLED ]" if _economy.equipment_available else "[ STANDBY ]"
 			_stamp_label.modulate = Color(0.61, 0.32, 0.05, 1.0)
 			_icon_rect.texture = icon_texture
 			_icon_rect.modulate = Color.WHITE
