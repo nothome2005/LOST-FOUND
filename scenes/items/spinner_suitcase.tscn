@@ -41,17 +41,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.005)
 clue_position = Vector3(0.062, 0.287, 0.256)
 hardware_position = Vector3(-0.188, 0.194, -0.334)
 hardware_rotation_degrees = Vector3(14, 22, 0)
-key_position = Vector3(0.172, 0.288, -0.19)
-key_rotation_degrees = Vector3(0, 6, 0)
 clue_scale = 0.55
 clue_jitter = Vector2(0.045, 0.004)
 
 [node name="BaggageCompartment" type="Node3D" parent="." unique_id=325214087]
 script = ExtResource("inspection_compartment")
-bag_kind = "spinner_suitcase"
-compartment_size = Vector3(0.344, 0.12, 0.52)
-compartment_offset = Vector3(0, 0.099, 0)
-corner_radius = 0.055
 use_scene_bounds = true
 
 [node name="Model" parent="." unique_id=1435508810 instance=ExtResource("2_model")]

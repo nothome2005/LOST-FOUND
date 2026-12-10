@@ -1,9 +1,9 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dqjbideykcjm2"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_label_reject_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_label_reject_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_label_reject_normal.png" id="3_normal"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_label_reject_emission.png" id="4_emission"]
+[ext_resource type="Texture2D" uid="uid://dmwqtbilivxrj" path="res://assets/textures/world/sorting_tube_label_reject_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://wr0mnpu4prlm" path="res://assets/textures/world/sorting_tube_label_reject_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://73ppkfwd03et" path="res://assets/textures/world/sorting_tube_label_reject_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://c5ky4v0bs6niv" path="res://assets/textures/world/sorting_tube_label_reject_emission.png" id="4_emission"]
 
 [resource]
 resource_name = "Sorting Tube Label Reject"
@@ -13,12 +13,11 @@ metallic_texture = ExtResource("2_orm")
 metallic_texture_channel = 2
 roughness_texture = ExtResource("2_orm")
 roughness_texture_channel = 1
+emission_enabled = true
+emission_energy_multiplier = 1.15
+emission_texture = ExtResource("4_emission")
 normal_enabled = true
 normal_texture = ExtResource("3_normal")
 ao_enabled = true
 ao_light_affect = 0.5
 ao_texture = ExtResource("2_orm")
-emission_enabled = true
-emission = Color(0.0, 0.0, 0.0, 1.0)
-emission_energy_multiplier = 1.15
-emission_texture = ExtResource("4_emission")

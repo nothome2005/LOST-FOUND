@@ -1,4 +1,4 @@
-[gd_resource type="AudioStreamRandomizer" format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bof64nksytdoi"]
 
 [ext_resource type="AudioStream" uid="uid://dt8d27tlj6i03" path="res://assets/audio/padlock_rattle_1.wav" id="1_first"]
 [ext_resource type="AudioStream" uid="uid://bj0bq0hd4dysl" path="res://assets/audio/padlock_rattle_2.wav" id="2_second"]

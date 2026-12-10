@@ -21,13 +21,13 @@
 [ext_resource type="Script" uid="uid://t38opu3o6627" path="res://scripts/automation/sorting_operation.gd" id="operation"]
 [ext_resource type="PackedScene" uid="uid://dvran0uiyqpks" path="res://assets/3d/automation/vacuum_outlet/vacuum_outlet.glb" id="outlet"]
 [ext_resource type="AudioStream" uid="uid://pbtulupnxicj" path="res://assets/audio/automation/quality_alarm.wav" id="quality_alarm"]
-[ext_resource type="Script" uid="uid://nt4k8fybpdyq" path="res://scripts/automation/manual_review_queue.gd" id="review_queue"]
 [ext_resource type="PackedScene" uid="uid://bpbtock8123dq" path="res://assets/3d/props/wooden_pallet/wooden_pallet.glb" id="review_pallet"]
+[ext_resource type="Script" uid="uid://nt4k8fybpdyq" path="res://scripts/automation/manual_review_queue.gd" id="review_queue"]
 [ext_resource type="AudioStream" uid="uid://o6k2mkmt8qt8" path="res://assets/audio/automation/scanner_hold.wav" id="scanner_hold"]
+[ext_resource type="PackedScene" path="res://scenes/items/sorting_tube.tscn" id="sorting_tube"]
 [ext_resource type="PackedScene" uid="uid://bfcsksugb3v4d" path="res://scenes/automation/tape_deck.tscn" id="TapeDeck"]
 [ext_resource type="PackedScene" uid="uid://dpff04maguwql" path="res://scenes/automation/baggage_turtle.tscn" id="turtle"]
 [ext_resource type="PackedScene" uid="uid://c2bp5ctlam84t" path="res://scenes/automation/ground_vacuum.tscn" id="Vacuum"]
-[ext_resource type="PackedScene" path="res://scenes/items/sorting_tube.tscn" id="sorting_tube"]
 
 [sub_resource type="NavigationMesh" id="ServiceRoutes"]
 vertices = PackedVector3Array(0.15, 0, -3.35, 1.8, 0, -3.35, -1.6, 0, 3.92, 1.8, 0, 3.92, 2.7, 0, 3.92, 3.55, 0, 3.92, -1.6, 0, 4.08, 1.8, 0, 4.08, 2.7, 0, 4.08, 3.55, 0, 4.08, -1.6, 0, 4.95, 2.7, 0, 4.95, 2.7, 0, 5.15, 3.55, 0, 5.15, 5.11, 0, 3.92, 5.11, 0, 4.08, 8.25, 0, 3.88, 8.25, 0, 4.22, 11.8, 0, 5.25, 11.8, 0, 5.8, 13.65, 0, 8.65, 13.65, 0, 9.3, 16.2, 0, 10.6, 16.2, 0, 11.15, 21.85, 0, 10.6, 21.85, 0, 11.15, 45, 0, 3.9, 45, 0, 11.15)

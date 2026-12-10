@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ouu12hylncsh"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/floor_marking_chevrons.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://yc3boang0fp8" path="res://assets/textures/world/floor_marking_chevrons.png" id="1_tex"]
 
 [resource]
 resource_name = "Floor Marking Chevrons"

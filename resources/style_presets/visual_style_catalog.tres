@@ -2,16 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bm7guffpdfqxi" path="res://scripts/resources/visual_style_catalog.gd" id="1_catalog"]
 [ext_resource type="Script" uid="uid://cjr6uvwoey6lk" path="res://scripts/resources/visual_style_preset.gd" id="2_preset"]
-[ext_resource type="Resource" path="res://resources/style_presets/preset_00_original.tres" id="3_p0"]
-[ext_resource type="Resource" path="res://resources/style_presets/preset_01_raw_pbr.tres" id="4_p1"]
-[ext_resource type="Resource" path="res://resources/style_presets/preset_02_realistic_cinematic.tres" id="5_p2"]
+[ext_resource type="Resource" uid="uid://b0arwxc2n5cts" path="res://resources/style_presets/preset_00_original.tres" id="3_p0"]
+[ext_resource type="Resource" uid="uid://cqq057gxfih3o" path="res://resources/style_presets/preset_01_raw_pbr.tres" id="4_p1"]
+[ext_resource type="Resource" uid="uid://cow7l3kk6jjuc" path="res://resources/style_presets/preset_02_realistic_cinematic.tres" id="5_p2"]
 [ext_resource type="Resource" uid="uid://cbvn0mk6ger2l" path="res://resources/style_presets/preset_03_painterly_ghibli.tres" id="6_p3"]
 [ext_resource type="Resource" uid="uid://ddp5sfmussqan" path="res://resources/style_presets/preset_04_anime_cel.tres" id="7_p4"]
 [ext_resource type="Resource" uid="uid://c08eb6ynrwx5p" path="res://resources/style_presets/preset_05_cartoon_toon.tres" id="8_p5"]
-[ext_resource type="Resource" path="res://resources/style_presets/preset_06_realistic_luggage_outline.tres" id="9_p6"]
-[ext_resource type="Resource" path="res://resources/style_presets/preset_07_grounded_pbr.tres" id="10_p7"]
-[ext_resource type="Resource" path="res://resources/style_presets/preset_08_painted_animation.tres" id="11_p8"]
-[ext_resource type="Resource" path="res://resources/style_presets/preset_09_aviation_cyanotype.tres" id="12_p9"]
+[ext_resource type="Resource" uid="uid://c5vtsurxdwwb3" path="res://resources/style_presets/preset_06_realistic_luggage_outline.tres" id="9_p6"]
+[ext_resource type="Resource" uid="uid://c7fgbqjvbv2v0" path="res://resources/style_presets/preset_07_grounded_pbr.tres" id="10_p7"]
+[ext_resource type="Resource" uid="uid://cmmx8wqt27qs2" path="res://resources/style_presets/preset_08_painted_animation.tres" id="11_p8"]
+[ext_resource type="Resource" uid="uid://qylidv3x467e" path="res://resources/style_presets/preset_09_aviation_cyanotype.tres" id="12_p9"]
 
 [resource]
 script = ExtResource("1_catalog")

@@ -18,6 +18,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 16
 current_tab = 0
+tab_2/title = "GAMEPLAY"
 
 [node name="AudioTab" type="MarginContainer" parent="Tabs" unique_id=38239449]
 layout_mode = 2
@@ -217,18 +218,19 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="CloudStyleLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid"]
+[node name="CloudStyleLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=243249376]
 custom_minimum_size = Vector2(260, 40)
 layout_mode = 2
 text = "Clouds"
 vertical_alignment = 1
 
-[node name="CloudStyleOption" type="OptionButton" parent="Tabs/VideoTab/VideoContent/VideoGrid"]
+[node name="CloudStyleOption" type="OptionButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=457908201]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+selected = 0
 item_count = 4
 popup/item_0/text = "Clear Sky"
 popup/item_0/id = 0
@@ -238,7 +240,6 @@ popup/item_2/text = "Cumulus"
 popup/item_2/id = 2
 popup/item_3/text = "Overcast"
 popup/item_3/id = 3
-selected = 0
 
 [node name="VSyncLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=919271049]
 custom_minimum_size = Vector2(260, 40)
@@ -325,12 +326,13 @@ theme_override_font_sizes/font_size = 12
 text = "Hotkeys: [ / ] or F6 / F7 to switch in-game  ·  \\ or F8 to reset to Original"
 horizontal_alignment = 1
 
-[node name="GameplayTab" type="CenterContainer" parent="Tabs"]
+[node name="GameplayTab" type="CenterContainer" parent="Tabs" unique_id=1972899263]
 visible = false
 layout_mode = 2
 metadata/_tab_name = "GAMEPLAY"
+metadata/_tab_index = 2
 
-[node name="TutorialHintsCheck" type="CheckButton" parent="Tabs/GameplayTab"]
+[node name="TutorialHintsCheck" type="CheckButton" parent="Tabs/GameplayTab" unique_id=1121443522]
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true

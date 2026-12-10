@@ -1,28 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dajvk8r8jrq34"]
 
-[ext_resource type="Script" path="res://scripts/ui/dossier_entry_card.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://sxkydo3d43wj" path="res://scripts/ui/dossier_entry_card.gd" id="1_script"]
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="2_mono"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_mono_bold"]
-[ext_resource type="Shader" path="res://resources/ui/bestiary_item_icon.gdshader" id="4_icon_shader"]
-
-[sub_resource type="StyleBoxFlat" id="StyleUnlocked"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-bg_color = Color(0.955, 0.918, 0.824, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.11, 0.41, 0.22, 0.72)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-shadow_color = Color(0.09, 0.06, 0.03, 0.18)
-shadow_size = 4
-shadow_offset = Vector2(1, 2)
+[ext_resource type="Shader" uid="uid://ble0lk485f4lx" path="res://resources/ui/bestiary_item_icon.gdshader" id="4_icon_shader"]
 
 [sub_resource type="StyleBoxFlat" id="StyleLocked"]
 content_margin_left = 10.0
@@ -43,6 +24,25 @@ shadow_color = Color(0.09, 0.06, 0.03, 0.14)
 shadow_size = 3
 shadow_offset = Vector2(1, 2)
 
+[sub_resource type="StyleBoxFlat" id="StyleUnlocked"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.955, 0.918, 0.824, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.11, 0.41, 0.22, 0.72)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.09, 0.06, 0.03, 0.18)
+shadow_size = 4
+shadow_offset = Vector2(1, 2)
+
 [sub_resource type="StyleBoxFlat" id="StyleSelected"]
 content_margin_left = 10.0
 content_margin_top = 8.0
@@ -61,8 +61,6 @@ corner_radius_bottom_left = 4
 shadow_color = Color(0.09, 0.06, 0.03, 0.24)
 shadow_size = 5
 shadow_offset = Vector2(1, 3)
-
-[sub_resource type="StyleBoxEmpty" id="StyleEmpty"]
 
 [sub_resource type="StyleBoxFlat" id="StyleIconFrame"]
 content_margin_left = 3.0
@@ -88,7 +86,9 @@ shader_parameter/silhouette_color = Color(0.03, 0.025, 0.02, 0.94)
 shader_parameter/outline_color = Color(0.01, 0.008, 0.006, 0.98)
 shader_parameter/outline_width = 2.8
 
-[node name="DossierEntryCard" type="PanelContainer"]
+[sub_resource type="StyleBoxEmpty" id="StyleEmpty"]
+
+[node name="DossierEntryCard" type="PanelContainer" unique_id=1386307867]
 custom_minimum_size = Vector2(0, 74)
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleLocked")
@@ -97,12 +97,12 @@ style_unlocked = SubResource("StyleUnlocked")
 style_locked = SubResource("StyleLocked")
 style_selected = SubResource("StyleSelected")
 
-[node name="CardHBox" type="HBoxContainer" parent="."]
+[node name="CardHBox" type="HBoxContainer" parent="." unique_id=1350914961]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="IconFrame" type="PanelContainer" parent="CardHBox"]
+[node name="IconFrame" type="PanelContainer" parent="CardHBox" unique_id=1604469082]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(58, 58)
@@ -111,7 +111,7 @@ size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleIconFrame")
 
-[node name="ItemIcon" type="TextureRect" parent="CardHBox/IconFrame"]
+[node name="ItemIcon" type="TextureRect" parent="CardHBox/IconFrame" unique_id=1596455070]
 unique_name_in_owner = true
 material = SubResource("ShaderMatIcon")
 layout_mode = 2
@@ -119,19 +119,19 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="VBox" type="VBoxContainer" parent="CardHBox"]
+[node name="VBox" type="VBoxContainer" parent="CardHBox" unique_id=1374528305]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="TopRow" type="HBoxContainer" parent="CardHBox/VBox"]
+[node name="TopRow" type="HBoxContainer" parent="CardHBox/VBox" unique_id=1318212674]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="TitleLabel" type="Label" parent="CardHBox/VBox/TopRow"]
+[node name="TitleLabel" type="Label" parent="CardHBox/VBox/TopRow" unique_id=1660141524]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -141,7 +141,7 @@ theme_override_font_sizes/font_size = 13
 text = "Entry Title"
 text_overrun_behavior = 3
 
-[node name="BadgeLabel" type="Label" parent="CardHBox/VBox/TopRow"]
+[node name="BadgeLabel" type="Label" parent="CardHBox/VBox/TopRow" unique_id=1440254037]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.18, 0.14, 0.1, 1)
@@ -149,7 +149,7 @@ theme_override_fonts/font = ExtResource("3_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "15 CR"
 
-[node name="StatusLabel" type="Label" parent="CardHBox/VBox"]
+[node name="StatusLabel" type="Label" parent="CardHBox/VBox" unique_id=2085959376]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.41, 0.22, 1)
@@ -157,7 +157,7 @@ theme_override_fonts/font = ExtResource("3_mono_bold")
 theme_override_font_sizes/font_size = 11
 text = "[ CATALOGED ]"
 
-[node name="SubLabel" type="Label" parent="CardHBox/VBox"]
+[node name="SubLabel" type="Label" parent="CardHBox/VBox" unique_id=1967363231]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.16, 0.12, 1)
@@ -166,12 +166,12 @@ theme_override_font_sizes/font_size = 12
 text = "Personal Effects"
 text_overrun_behavior = 3
 
-[node name="ClickButton" type="Button" parent="."]
+[node name="ClickButton" type="Button" parent="." unique_id=998056967]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
-flat = true
 theme_override_styles/normal = SubResource("StyleEmpty")
-theme_override_styles/hover = SubResource("StyleEmpty")
 theme_override_styles/pressed = SubResource("StyleEmpty")
+theme_override_styles/hover = SubResource("StyleEmpty")
 theme_override_styles/focus = SubResource("StyleEmpty")
+flat = true

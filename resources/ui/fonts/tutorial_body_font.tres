@@ -1,6 +1,4 @@
-[gd_resource type="SystemFont" format=3]
+[gd_resource type="SystemFont" format=3 uid="uid://by08i0k5g1dmg"]
 
 [resource]
 font_names = PackedStringArray("Segoe UI", "Arial", "sans-serif")
-font_weight = 400
-subpixel_positioning = 1

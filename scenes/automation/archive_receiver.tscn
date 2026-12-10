@@ -11,6 +11,18 @@
 [ext_resource type="PackedScene" uid="uid://dlur6k338ghns" path="res://assets/3d/automation/archive_receiver_cap_auto/archive_receiver_cap_auto.glb" id="9"]
 [ext_resource type="Material" uid="uid://vb5k0dbeftnp" path="res://resources/materials/world/hangar_concrete.tres" id="10"]
 
+[sub_resource type="BoxMesh" id="InfillSouthMesh"]
+material = ExtResource("10")
+size = Vector3(2.72, 0.174, 0.65)
+
+[sub_resource type="BoxMesh" id="InfillNorthMesh"]
+material = ExtResource("10")
+size = Vector3(2.72, 0.174, 0.15)
+
+[sub_resource type="BoxMesh" id="InfillSideMesh"]
+material = ExtResource("10")
+size = Vector3(0.74, 0.174, 1.84)
+
 [sub_resource type="BoxShape3D" id="Side"]
 size = Vector3(0.18, 1.72, 2.06)
 
@@ -18,7 +30,7 @@ size = Vector3(0.18, 1.72, 2.06)
 size = Vector3(1.54, 0.35, 2.13)
 
 [sub_resource type="BoxShape3D" id="MainStraight"]
-size = Vector3(1.0, 0.85, 1.45)
+size = Vector3(1, 0.85, 1.45)
 
 [sub_resource type="BoxShape3D" id="WkLift"]
 size = Vector3(1.02, 3.6, 1.02)
@@ -36,22 +48,10 @@ size = Vector3(1.02, 0.85, 1.02)
 size = Vector3(1.24, 0.85, 1.35)
 
 [sub_resource type="BoxShape3D" id="AutoStraight"]
-size = Vector3(1.0, 0.85, 1.56)
+size = Vector3(1, 0.85, 1.56)
 
 [sub_resource type="BoxShape3D" id="AutoTurn"]
 size = Vector3(1.07, 0.85, 0.96)
-
-[sub_resource type="BoxMesh" id="InfillSouthMesh"]
-material = ExtResource("10")
-size = Vector3(2.72, 0.174, 0.65)
-
-[sub_resource type="BoxMesh" id="InfillNorthMesh"]
-material = ExtResource("10")
-size = Vector3(2.72, 0.174, 0.15)
-
-[sub_resource type="BoxMesh" id="InfillSideMesh"]
-material = ExtResource("10")
-size = Vector3(0.74, 0.174, 1.84)
 
 [sub_resource type="BoxShape3D" id="InfillSouthCol"]
 size = Vector3(2.72, 0.174, 0.65)

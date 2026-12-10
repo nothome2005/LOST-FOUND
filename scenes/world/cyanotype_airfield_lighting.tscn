@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://caupo5xcg3awi"]
 
 [ext_resource type="PackedScene" uid="uid://dq0544qje7jbv" path="res://assets/3d/environment/hangar_sunshaft/hangar_sunshaft.glb" id="1_rays"]
-[ext_resource type="Material" path="res://resources/materials/world/moonshaft.tres" id="2_rays"]
+[ext_resource type="Material" uid="uid://cd0crldbngh8q" path="res://resources/materials/world/moonshaft.tres" id="2_rays"]
 
-[node name="CyanotypeAirfieldLighting" type="Node3D"]
+[node name="CyanotypeAirfieldLighting" type="Node3D" unique_id=2030859681]
 
-[node name="Moonlight" type="DirectionalLight3D" parent="."]
+[node name="Moonlight" type="DirectionalLight3D" parent="." unique_id=1917492854]
 transform = Transform3D(0.27712092, -0.45219386, 0.84777635, 0, 0.88233286, 0.4706259, -0.96083504, -0.13042028, 0.24451289, 0, 0, 0)
 light_color = Color(0.64, 0.77, 1, 1)
 light_energy = 0.43
@@ -15,17 +15,15 @@ light_angular_distance = 0.55
 light_bake_mode = 0
 shadow_enabled = true
 shadow_blur = 1.1
-directional_shadow_split_1 = 0.1
 directional_shadow_split_2 = 0.24
 directional_shadow_split_3 = 0.52
 directional_shadow_max_distance = 65.0
 
-[node name="ApronFloodlight" type="SpotLight3D" parent="."]
-position = Vector3(14.83, 6.55, 15.78)
-rotation_degrees = Vector3(-32, 47, 0)
+[node name="ApronFloodlight" type="SpotLight3D" parent="." unique_id=1874373250]
+transform = Transform3D(0.6819984, -0.38755843, 0.6202231, 0, 0.8480481, 0.52991927, -0.7313537, -0.3614041, 0.5783674, 14.83, 6.55, 15.78)
 light_color = Color(1, 0.87, 0.69, 1)
 light_energy = 9.0
-light_volumetric_fog_energy = 0.30
+light_volumetric_fog_energy = 0.3
 light_bake_mode = 0
 shadow_enabled = true
 spot_range = 26.0
@@ -33,9 +31,8 @@ spot_attenuation = 0.8
 spot_angle = 43.0
 spot_angle_attenuation = 1.6
 
-[node name="ServiceFloodlight" type="SpotLight3D" parent="."]
-position = Vector3(15.83, 6.55, -8)
-rotation_degrees = Vector3(-29, 139, 0)
+[node name="ServiceFloodlight" type="SpotLight3D" parent="." unique_id=751377198]
+transform = Transform3D(-0.75470966, -0.31806368, 0.5738021, 0, 0.8746197, 0.4848096, -0.65605897, 0.3658905, -0.66008395, 15.83, 6.55, -8)
 light_color = Color(0.76, 0.85, 1, 1)
 light_energy = 7.0
 light_volumetric_fog_energy = 0.26
@@ -46,12 +43,10 @@ spot_attenuation = 0.88
 spot_angle = 43.0
 spot_angle_attenuation = 1.65
 
-[node name="MoonWindowRays" parent="." instance=ExtResource("1_rays")]
+[node name="MoonWindowRays" parent="." unique_id=1946874975 instance=ExtResource("1_rays")]
 
-[node name="SunshaftMesh" parent="MoonWindowRays/HangarSunshaft" index="0"]
+[node name="SunshaftMesh" parent="MoonWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(1946874975, 1236045186) index="0" unique_id=1470109587]
 material_override = ExtResource("2_rays")
 cast_shadow = 0
-gi_mode = 0
 
 [editable path="MoonWindowRays"]
-[editable path="MoonWindowRays/HangarSunshaft"]

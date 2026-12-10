@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c6dowd1slfuoc"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_blades_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_blades_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_blades_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://dbwhqyjcf24ac" path="res://assets/textures/world/sorting_tube_blades_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://mfquem8ac8j7" path="res://assets/textures/world/sorting_tube_blades_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://bs6fupngvafpa" path="res://assets/textures/world/sorting_tube_blades_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Sorting Tube Blades"

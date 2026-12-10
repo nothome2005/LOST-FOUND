@@ -43,8 +43,8 @@
 [ext_resource type="PackedScene" uid="uid://7bih7x3sp8g2" path="res://assets/3d/props/fence_sign/fence_sign.glb" id="50_sign"]
 [ext_resource type="Material" uid="uid://crr3n32xwyed6" path="res://resources/materials/world/yard_stain.tres" id="51_stain"]
 [ext_resource type="Material" uid="uid://cdacbeiqkd1m3" path="res://resources/materials/world/yard_dirt.tres" id="52_dirt"]
-[ext_resource type="Material" path="res://resources/materials/world/sign_nova_poshta.tres" id="53_np_sign"]
 [ext_resource type="Material" uid="uid://bktqxevjvfcbn" path="res://resources/materials/world/yard_gravel.tres" id="53_gravel"]
+[ext_resource type="Material" path="res://resources/materials/world/sign_nova_poshta.tres" id="53_np_sign"]
 [ext_resource type="Material" uid="uid://bb8rcxsr0nm2d" path="res://resources/materials/world/yard_crack.tres" id="54_crack"]
 [ext_resource type="MultiMesh" uid="uid://cp2rnrhye83ww" path="res://resources/meshes/yard_edge_lights.res" id="55_edgemm"]
 [ext_resource type="Shader" uid="uid://bvjtdxbqvsq00" path="res://resources/materials/world/yard_paint.gdshader" id="56_paint"]
@@ -58,7 +58,7 @@
 [ext_resource type="PackedScene" uid="uid://cjv7ekiydq3j1" path="res://assets/3d/props/wire_cage_cart/wire_cage_cart.glb" id="64_roll_cage"]
 [ext_resource type="PackedScene" uid="uid://c1eqquw6kr6oi" path="res://assets/3d/props/pallet_jack/pallet_jack.glb" id="65_jack"]
 [ext_resource type="Shader" uid="uid://c2d8homreme83" path="res://resources/materials/world/yard_wear.gdshader" id="66_wear_shader"]
-[ext_resource type="PackedScene" path="res://scenes/world/airfield_detail.tscn" id="67_airfield_detail"]
+[ext_resource type="PackedScene" uid="uid://bxmn7axk1jjya" path="res://scenes/world/airfield_detail.tscn" id="67_airfield_detail"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_grass_north"]
 material = ExtResource("3_grass")

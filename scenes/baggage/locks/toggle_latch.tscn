@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://cvsv5ivwyq46v" path="res://assets/3d/locks/toggle_latch/toggle_latch.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
 [ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="3_latch"]
-
 [ext_resource type="PackedScene" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
@@ -35,7 +34,7 @@ unit_size = 1.0
 max_distance = 8.0
 bus = &"SFX"
 
-[node name="ReleaseSparks" parent="." instance=ExtResource("fx_sparks")]
-position = Vector3(0, 0.022, -0.055)
+[node name="ReleaseSparks" parent="." unique_id=1087104573 instance=ExtResource("fx_sparks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, -0.055)
 
 [connection signal="released" from="." to="ReleaseSparks" method="restart"]

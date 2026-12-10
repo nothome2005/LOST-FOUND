@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3 uid="uid://cmmx8wqt27qs2"]
 
-[ext_resource type="Script" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
-[ext_resource type="Material" path="res://resources/style_presets/materials/painted_animation.tres" id="2_mat"]
+[ext_resource type="Script" uid="uid://cjr6uvwoey6lk" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" uid="uid://bla5n8ddsht6f" path="res://resources/style_presets/materials/painted_animation.tres" id="2_mat"]
 
 [resource]
 script = ExtResource("1_script")

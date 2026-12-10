@@ -1,7 +1,7 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ds316olah7olc"]
 
 [ext_resource type="Shader" uid="uid://dgv31xj5psf6b" path="res://resources/style_presets/visual_style_post.gdshader" id="1_shader"]
-[ext_resource type="Material" path="res://resources/style_presets/materials/luggage_stencil_outline.tres" id="2_outline"]
+[ext_resource type="Material" uid="uid://18jyrdfunnyd" path="res://resources/style_presets/materials/luggage_stencil_outline.tres" id="2_outline"]
 
 [resource]
 resource_name = "Style Realistic Luggage Outline"

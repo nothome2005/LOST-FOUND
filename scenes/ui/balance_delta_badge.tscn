@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://csdqkg8g303md"]
 
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="1_mono_bold"]
 
@@ -21,27 +21,25 @@ shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 8
 shadow_offset = Vector2(0, 3)
 
-[node name="BalanceDeltaBadge" type="PanelContainer"]
+[node name="BalanceDeltaBadge" type="PanelContainer" unique_id=1035362897]
 size_flags_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("DeltaBadgeStyle")
 
-[node name="Row" type="HBoxContainer" parent="."]
+[node name="Row" type="HBoxContainer" parent="." unique_id=1713893748]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 7
 
-[node name="TagLabel" type="Label" parent="Row"]
+[node name="TagLabel" type="Label" parent="Row" unique_id=1760697551]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.76, 0.84, 0.8, 0.9)
 theme_override_fonts/font = ExtResource("1_mono_bold")
 theme_override_font_sizes/font_size = 10
 text = "CREDIT"
 
-[node name="AmountLabel" type="Label" parent="Row"]
+[node name="AmountLabel" type="Label" parent="Row" unique_id=1810438747]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.38, 0.96, 0.58, 1)
 theme_override_fonts/font = ExtResource("1_mono_bold")
 theme_override_font_sizes/font_size = 14

@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="2_lock"]
 [ext_resource type="AudioStream" uid="uid://dux1m0tjrec67" path="res://resources/audio/zipper_slides.tres" id="3_slide"]
 [ext_resource type="Script" uid="uid://fq21mec8hfel" path="res://scripts/baggage/zipper_slide_audio.gd" id="4_slide_audio"]
-
 [ext_resource type="PackedScene" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
@@ -54,6 +53,9 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Slider/PickArea" unique_id=1152610393]
 shape = SubResource("BoxShape3D_pick")
 
+[node name="ReleaseSparks" parent="Slider" unique_id=1800043209 instance=ExtResource("fx_sparks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.018)
+
 [node name="ReleaseAnimation" type="AnimationPlayer" parent="." unique_id=1299029583]
 libraries/ = SubResource("AnimationLibrary_zipper")
 
@@ -71,9 +73,6 @@ stop_timer = NodePath("../SlideStopTimer")
 unique_name_in_owner = true
 wait_time = 0.12
 one_shot = true
-
-[node name="ReleaseSparks" parent="Slider" instance=ExtResource("fx_sparks")]
-position = Vector3(0, 0, -0.018)
 
 [connection signal="released" from="." to="Slider/ReleaseSparks" method="restart"]
 [connection signal="timeout" from="SlideStopTimer" to="SlideAudio" method="_on_stop_timer_timeout"]

@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8ortleqm0txv"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/sign_incoming_baggage.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://bejyfw8fmkhjq" path="res://assets/textures/world/sign_incoming_baggage.png" id="1_tex"]
 
 [resource]
 resource_name = "Sign Incoming Baggage"

@@ -110,22 +110,22 @@ close_audio = NodePath("CloseAudio")
 
 [node name="Model" parent="." unique_id=1695368191 instance=ExtResource("1_model")]
 
-[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="0" unique_id=1062429174]
+[node name="DoorLeafMesh" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1300757016) index="0" unique_id=801309579]
 gi_mode = 0
 
-[node name="LeafBottomOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="1" unique_id=2088800001]
+[node name="LeafBottomOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1300757016) index="1" unique_id=2088800001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.66, -0.015)
 occluder = SubResource("Occ_leaf_bottom")
 
-[node name="LeafTopOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="2" unique_id=2088800002]
+[node name="LeafTopOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1300757016) index="2" unique_id=2088800002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 1.97, -0.015)
 occluder = SubResource("Occ_leaf_top")
 
-[node name="LeafLeftOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="3" unique_id=2088800003]
+[node name="LeafLeftOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1300757016) index="3" unique_id=2088800003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 1.53, -0.015)
 occluder = SubResource("Occ_leaf_left")
 
-[node name="LeafRightOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1340691719) index="4" unique_id=2088800004]
+[node name="LeafRightOccluder" type="OccluderInstance3D" parent="Model/HangarDoor/DoorLeaf" parent_id_path=PackedInt32Array(1695368191, 1300757016) index="4" unique_id=2088800004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 1.53, -0.015)
 occluder = SubResource("Occ_leaf_right")
 

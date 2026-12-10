@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://crmy23n816ado"]
 
 [ext_resource type="Script" uid="uid://bspuvuo7j6js4" path="res://scenes/items/pile_bag.gd" id="1_script"]
-[ext_resource type="ArrayMesh" uid="uid://cwtxw0l4wb544" path="res://resources/meshes/pile/spinner_suitcase_pile.res" id="2_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://r2vsiwywkmtq" path="res://resources/meshes/pile/spinner_suitcase_pile.res" id="2_mesh"]
 [ext_resource type="PackedScene" uid="uid://cohq7qjgvmart" path="res://scenes/items/spinner_suitcase.tscn" id="3_live"]
 [ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="5_drops"]
-[ext_resource type="ArrayMesh" uid="uid://cxhvpmvlpel8l" path="res://resources/meshes/pile/spinner_suitcase_pile_teeth.res" id="6_teeth"]
+[ext_resource type="ArrayMesh" uid="uid://uh8ogusjhlt6" path="res://resources/meshes/pile/spinner_suitcase_pile_teeth.res" id="6_teeth"]
 [ext_resource type="AudioStream" uid="uid://btgxnra4lv6ly" path="res://resources/audio/bag_hits.tres" id="7_hits"]
-[ext_resource type="ArrayMesh" uid="uid://uoqli74lu24y" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://j5h1h42dfn3a" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
 
 [sub_resource type="PhysicsMaterial" id="Physics_luggage"]
 friction = 0.85

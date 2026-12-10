@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/padlock.tscn" id="2_padlock"]
 [ext_resource type="PackedScene" path="res://scenes/baggage/locks/security_seal.tscn" id="3_seal"]
 [ext_resource type="Shader" uid="uid://cit0jmlwv6ha7" path="res://resources/materials/baggage/inspection_ink.gdshader" id="6"]
-[ext_resource type="FontFile" path="res://resources/fonts/font_marker.tres" id="8_font_marker"]
+[ext_resource type="FontFile" uid="uid://c46ldgj1yxngi" path="res://resources/fonts/font_marker.tres" id="8_font_marker"]
 
 [sub_resource type="ShaderMaterial" id="InkMaterial"]
 render_priority = 0

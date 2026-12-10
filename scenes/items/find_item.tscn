@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cpnhv01a5xk2d" path="res://scenes/items/find_item.gd" id="1_script"]
 [ext_resource type="AudioStream" uid="uid://b1qws14wm2sa1" path="res://resources/audio/cloth_rustles.tres" id="2_pickup_audio"]
 [ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="3_drop_audio"]
-[ext_resource type="Script" path="res://scripts/items/liquid_slosh_component.gd" id="4_slosh"]
+[ext_resource type="Script" uid="uid://c31uyiovgnwfl" path="res://scripts/items/liquid_slosh_component.gd" id="4_slosh"]
 [ext_resource type="AudioStream" uid="uid://bu5d3vsf6yy71" path="res://assets/audio/soda_fizz.wav" id="5_fizz_audio"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
