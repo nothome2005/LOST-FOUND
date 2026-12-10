@@ -1,7 +1,7 @@
 class_name CameraShake
 extends Node3D
 
-## Adds engine shake and walking glide to the first-person camera without touching aim input.
+## Adds engine shake, touchdown shockwaves, and walking glide to the camera without touching aim input.
 
 @export_group("References")
 ## Optional walking head-bob component combined onto this pivot.
@@ -9,15 +9,25 @@ extends Node3D
 
 @export_group("Limits")
 ## Maximum pivot sway in meters at full energy.
-@export var max_offset: Vector3 = Vector3(0.055, 0.045, 0.02)
-## Maximum yaw and roll sway in degrees at full energy.
-@export var max_angles: Vector2 = Vector2(0.85, 0.55)
+@export var max_offset: Vector3 = Vector3(0.075, 0.065, 0.03)
+## Maximum pitch, yaw, and roll sway in degrees at full energy.
+@export var max_angles: Vector2 = Vector2(1.25, 0.85)
 ## How quickly a one-off trauma burst fades.
-@export_range(0.2, 5.0, 0.1) var trauma_decay: float = 1.6
+@export_range(0.2, 5.0, 0.1) var trauma_decay: float = 1.3
+
+@export_group("Touchdown Impact")
+## Stiffness of the spring-damped floor shockwave on heavy impacts.
+@export_range(40.0, 300.0, 5.0) var impact_stiffness: float = 140.0
+## Damping of the floor shockwave spring.
+@export_range(4.0, 35.0, 0.5) var impact_damping: float = 16.0
 
 var _trauma: float = 0.0
 var _sustain: float = 0.0
 var _time: float = 0.0
+var _impact_y: float = 0.0
+var _impact_vel: float = 0.0
+var _impact_pitch: float = 0.0
+var _impact_pitch_vel: float = 0.0
 var _noise: FastNoiseLite = FastNoiseLite.new()
 
 
@@ -32,9 +42,16 @@ func add_trauma(amount: float) -> void:
 	_trauma = clampf(_trauma + amount, 0.0, 1.0)
 
 
-## Holds a steady level, used while the aircraft is rolling in.
+## Holds a steady rumble level, used while the aircraft approaches and brakes.
 func set_sustain(amount: float) -> void:
 	_sustain = clampf(amount, 0.0, 1.0)
+
+
+## Triggers a heavy downward floor shockwave (e.g. main gear touchdown).
+func add_impact(strength: float = 1.0) -> void:
+	var clamped: float = clampf(strength, 0.0, 1.5)
+	_impact_vel -= 1.25 * clamped
+	_impact_pitch_vel -= deg_to_rad(24.0) * clamped
 
 
 func _process(delta: float) -> void:
@@ -48,23 +65,45 @@ func _process(delta: float) -> void:
 			var eye: Vector3 = walk_bob.eye_offset
 			bob_pos += eye - Basis.from_euler(bob_rot) * eye
 
+	if delta > 0.0 and (absf(_impact_y) > 0.0001 or absf(_impact_vel) > 0.0001 or absf(_impact_pitch) > 0.00005 or absf(_impact_pitch_vel) > 0.00005):
+		var dt: float = minf(delta, 0.05)
+		_impact_vel += (-impact_stiffness * _impact_y - impact_damping * _impact_vel) * dt
+		_impact_y += _impact_vel * dt
+		_impact_pitch_vel += (-impact_stiffness * _impact_pitch - impact_damping * _impact_pitch_vel) * dt
+		_impact_pitch += _impact_pitch_vel * dt
+	else:
+		_impact_y = 0.0
+		_impact_vel = 0.0
+		_impact_pitch = 0.0
+		_impact_pitch_vel = 0.0
+
+	var impact_pos: Vector3 = Vector3(0.0, _impact_y, 0.0)
+	var impact_rot: Vector3 = Vector3(_impact_pitch, 0.0, _impact_pitch * 0.25)
+
 	_trauma = maxf(_trauma - trauma_decay * delta, 0.0)
 	var energy: float = maxf(_trauma, _sustain)
 	if energy <= 0.001:
-		position = bob_pos
-		rotation = bob_rot
+		position = bob_pos + impact_pos
+		rotation = bob_rot + impact_rot
 		return
-	_time += delta * (1.0 + energy * 2.0)
+
+	_time += delta * (1.0 + energy * 2.2)
 	var strength: float = energy * energy
-	var sway: Vector3 = Vector3(
-			_noise.get_noise_2d(_time * 41.0, 0.0),
-			_noise.get_noise_2d(0.0, _time * 37.0),
-			_noise.get_noise_2d(_time * 29.0, _time * 33.0))
-	position = bob_pos + Vector3(
+	var deep: Vector3 = Vector3(
+			_noise.get_noise_2d(_time * 14.0, 0.0),
+			_noise.get_noise_2d(0.0, _time * 12.0),
+			_noise.get_noise_2d(_time * 10.0, _time * 11.0))
+	var rattle: Vector3 = Vector3(
+			_noise.get_noise_2d(_time * 43.0, 17.0),
+			_noise.get_noise_2d(23.0, _time * 39.0),
+			_noise.get_noise_2d(_time * 31.0, _time * 35.0))
+	var sway: Vector3 = deep * 0.6 + rattle * 0.4
+
+	position = bob_pos + impact_pos + Vector3(
 			sway.x * max_offset.x,
 			sway.y * max_offset.y,
 			sway.z * max_offset.z) * strength
-	rotation = bob_rot + Vector3(
+	rotation = bob_rot + impact_rot + Vector3(
 			sway.y * deg_to_rad(max_angles.x),
 			sway.z * deg_to_rad(max_angles.x * 0.35),
 			sway.x * deg_to_rad(max_angles.y)) * strength

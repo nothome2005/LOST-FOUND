@@ -141,6 +141,14 @@ func refresh_board(play_alert: bool = false) -> void:
 			sheet.visible = false
 
 
+## Returns the painted portrait of the first active board entry.
+func get_tutorial_portrait() -> Marker3D:
+	for sheet: ClaimsBoardSheet in _sheets:
+		if sheet.visible and sheet.current_entry != null:
+			return sheet.tutorial_portrait
+	return null
+
+
 func _compute_slot_x_positions(count: int) -> Array[float]:
 	match count:
 		1:

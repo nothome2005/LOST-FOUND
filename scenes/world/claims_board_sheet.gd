@@ -17,6 +17,7 @@ const COLOR_BAN_ACTIVE: Color = Color(0.71, 0.14, 0.11, 1.0)
 @onready var item_name_label: Label = %ItemNameLabel
 @onready var reward_label: Label = %RewardLabel
 @onready var item_preview_root: Node3D = %ItemPreviewRoot
+@onready var tutorial_portrait: Marker3D = %TutorialPortrait
 
 var current_entry: ContrabandEntry
 var _preview_instance: Node3D

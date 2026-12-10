@@ -2,6 +2,8 @@ extends Node3D
 
 @onready var hud: CanvasLayer = %HUD
 @onready var _sorting_operation: Node = %SortingOperation
+@onready var _arrival_intro: HangarArrivalIntro = %ArrivalIntro
+@onready var _tutorial: CanvasLayer = %TutorialCoordinator
 
 
 ## Starts each shift with the Dossier catalog waiting for the aircraft.
@@ -12,6 +14,24 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_ensure_contraband_systems()
+
+
+## Starts the authored walk when entering the shift from the main menu.
+func start_arrival_intro() -> void:
+	hud.hide()
+	_tutorial.set_intro_active(true)
+	_arrival_intro.start()
+
+
+## Suppresses gameplay input while the first-person camera follows the intro.
+func _input(_event: InputEvent) -> void:
+	if _arrival_intro.is_running():
+		get_viewport().set_input_as_handled()
+
+
+func _on_arrival_intro_finished() -> void:
+	hud.show()
+	_tutorial.set_intro_active(false)
 
 func _ensure_contraband_systems() -> void:
 	# 1. Ensure shift PC exists near workstation (next to workbench and board)
@@ -47,7 +67,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not _sorting_operation.call("is_unattended"):
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not _arrival_intro.is_running() and not _sorting_operation.call("is_unattended"):
 		set_paused(true)
 
 func set_paused(value: bool) -> void:

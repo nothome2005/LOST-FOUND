@@ -23,6 +23,8 @@ signal inspection_cursor_changed(cursor: StringName)
 signal baggage_docked_on_workbench(item: RigidBody3D)
 ## Reports when the inspection cursor grabs a find.
 signal find_drag_started(item: FindItem)
+## Explains why a requested baggage action cannot be performed.
+signal baggage_action_blocked(reason: StringName)
 
 @export var carry_anchor: Marker3D
 @export var carry_clearance: ShapeCast3D
@@ -50,6 +52,7 @@ var _bin_workbench: StaticBody3D
 var _find_drop_parent: Node3D
 var _shelf: Node
 var _sorting_tube: Node
+var _hovered_sorting_tube: Node
 var _door: Node3D
 var _placement: Transform3D
 var _can_place: bool = false
@@ -211,6 +214,8 @@ func operate_baggage() -> void:
 		inspector_component.operate(area, col_pt, aimed_find)
 		if aimed_find != null and inspector_component.is_dragging_find_item():
 			find_drag_started.emit(aimed_find)
+		elif lock == null and not inspector_component.is_dragging():
+			_report_locked_lid_at_pointer()
 	_update_context()
 
 
@@ -220,6 +225,35 @@ func is_dragging() -> bool:
 
 func is_dragging_find_item() -> bool:
 	return inspector_component != null and inspector_component.is_dragging_find_item()
+
+
+## Returns the find currently being held or dragged toward a destination.
+func get_active_find() -> FindItem:
+	if held_item is FindItem:
+		return held_item as FindItem
+	return inspector_component.get_grabbed_find_item() if inspector_component != null else null
+
+
+## Reports the closed-lid prerequisite on a pickup attempt.
+func report_lid_blocks_pickup(luggage: Suitcase) -> void:
+	if luggage != null and luggage.opening != null and luggage.opening.get_lid_progress() > 0.0:
+		baggage_action_blocked.emit(&"lid_open")
+
+
+func _report_locked_lid_at_pointer() -> void:
+	var luggage: Suitcase = get_inspection_item() as Suitcase
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if luggage == null or luggage.opening == null or camera == null:
+		return
+	var opening: BaggageOpening = luggage.opening
+	var grip: Area3D = opening.lid_grip
+	if grip == null or opening.can_grab_lid(grip) or not opening.can_carry() or camera.is_position_behind(grip.global_position):
+		return
+	if camera.unproject_position(grip.global_position).distance_to(get_viewport().get_mouse_position()) <= 54.0:
+		for mechanism: BaggageLock in opening.locks:
+			if mechanism.slider != null and not mechanism.is_released():
+				baggage_action_blocked.emit(&"zipper_locked")
+				return
 
 
 func is_dragging_zipper() -> bool:
@@ -318,6 +352,8 @@ func interact() -> void:
 		pick_up_direct(pickup_item)
 	elif _aimed_find_item() != null and _aimed_find_item().can_pick_up():
 		pick_up_direct(_aimed_find_item())
+	elif _target is Suitcase:
+		report_lid_blocks_pickup(_target as Suitcase)
 	elif _door != null:
 		_door.call("toggle_door")
 	_update_context()
@@ -488,6 +524,19 @@ func _update_context() -> void:
 	if context != _last_context:
 		_last_context = context
 		context_changed.emit(item_name, action, held_item != null)
+
+	var next_hovered_tube: Node = null
+	if _sorting_tube != null and is_colliding():
+		var aperture_center: Vector3 = _sorting_tube.call("get_aperture_center") as Vector3 if _sorting_tube.has_method("get_aperture_center") else (_sorting_tube as Node3D).global_position
+		if global_position.distance_to(aperture_center) <= 1.25 and _sorting_tube.has_method("is_over_tube") and bool(_sorting_tube.call("is_over_tube", get_collision_point())):
+			next_hovered_tube = _sorting_tube
+
+	if next_hovered_tube != _hovered_sorting_tube:
+		if is_instance_valid(_hovered_sorting_tube) and _hovered_sorting_tube.has_method("set_aim_hovered"):
+			_hovered_sorting_tube.call("set_aim_hovered", false)
+		_hovered_sorting_tube = next_hovered_tube
+		if is_instance_valid(_hovered_sorting_tube) and _hovered_sorting_tube.has_method("set_aim_hovered"):
+			_hovered_sorting_tube.call("set_aim_hovered", true)
 
 	_emit_focus_target(collider, inspecting, aimed_find)
 

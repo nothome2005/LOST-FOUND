@@ -37,6 +37,11 @@ func has_uv_clue() -> bool:
 	return _needs_uv
 
 
+## Locates the surface that reveals the clue under the UV lamp.
+func get_uv_clue_target() -> Node3D:
+	return _clue if _needs_uv else null
+
+
 ## Assigns the shipment code and evidence once for each live bag.
 func configure(opening: BaggageOpening, seed_value: int) -> void:
 	_bind_to_lid(opening)

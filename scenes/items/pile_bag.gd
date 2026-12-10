@@ -123,6 +123,8 @@ func prepare_live() -> RigidBody3D:
 	var live: RigidBody3D = live_scene.instantiate() as RigidBody3D
 	if live == null:
 		return null
+	if is_in_group(&"tutorial_starter"):
+		live.add_to_group(&"tutorial_starter")
 	if live.has_method("set_bag_color"):
 		live.call("set_bag_color", bag_color)
 	if has_sticker and live.has_method("set_sticker"):

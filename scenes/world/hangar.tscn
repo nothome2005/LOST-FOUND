@@ -1053,7 +1053,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
 shape = SubResource("Cylinder_stool")
 
 [node name="TerminalMug" parent="SetDressing" unique_id=872145386 instance=ExtResource("74_mug")]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 3.2, 0.77, 1.96)
+transform = Transform3D(-0.34202, 0, -0.93969, 0, 1, 0, 0.93969, 0, -0.34202, 3.2, 0.77, 1.96)
 
 [node name="SignClaims" type="MeshInstance3D" parent="SetDressing" unique_id=1577002610]
 transform = Transform3D(-7.54979e-08, 0, -1, 0, 1, 0, 1, 0, -7.54979e-08, 3.83, 1.98, 1.12)
@@ -1247,7 +1247,7 @@ omni_attenuation = 1.3
 
 [node name="SunWindowRays" parent="Lighting" unique_id=545403298 instance=ExtResource("sun_rays")]
 
-[node name="SunshaftMesh" parent="Lighting/SunWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(545403298, 1149549017) index="0" unique_id=76852796]
+[node name="SunshaftMesh" parent="Lighting/SunWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(545403298, 1236045186) index="0" unique_id=1470109587]
 material_override = ExtResource("sun_rays_material")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_46et5")
