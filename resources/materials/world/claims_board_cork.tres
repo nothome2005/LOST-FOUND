@@ -1,8 +1,8 @@
-[gd_resource type="ORMMaterial3D" format=3]
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://boltpufvdex8i"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/claims_board_cork_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/claims_board_cork_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/claims_board_cork_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://by8hyma1lqr07" path="res://assets/textures/world/claims_board_cork_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://42ed5rxpp5wm" path="res://assets/textures/world/claims_board_cork_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://c8ulemk1rcwr4" path="res://assets/textures/world/claims_board_cork_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Fine pressed cork"

@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bfd03kr3y22t6"]
 
-[ext_resource type="Script" path="res://scripts/items/throw_landing.gd" id="1_landing"]
-[ext_resource type="Texture2D" path="res://assets/textures/effects/impact_dust.svg" id="2_dust"]
+[ext_resource type="Script" uid="uid://u1c7ytbet8fx" path="res://scripts/items/throw_landing.gd" id="1_landing"]
+[ext_resource type="Texture2D" uid="uid://ba0shpf7ux2at" path="res://assets/textures/effects/impact_dust.svg" id="2_dust"]
 
 [sub_resource type="StandardMaterial3D" id="DustInk"]
 transparency = 1
@@ -23,7 +23,7 @@ point_count = 4
 offsets = PackedFloat32Array(0, 0.45, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[node name="ThrowFloorPuff" type="CPUParticles3D"]
+[node name="ThrowFloorPuff" type="CPUParticles3D" unique_id=154148355]
 top_level = true
 cast_shadow = 0
 emitting = false
@@ -37,6 +37,7 @@ emission_ring_axis = Vector3(0, 1, 0)
 emission_ring_height = 0.01
 emission_ring_radius = 0.11
 emission_ring_inner_radius = 0.035
+emission_ring_cone_angle = 90.0
 direction = Vector3(0, 1, 0)
 spread = 77.0
 gravity = Vector3(0, -1.1, 0)

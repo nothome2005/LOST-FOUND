@@ -1,9 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://q7qpa25ve8cs"]
 
 [ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="1_lock"]
 [ext_resource type="PackedScene" uid="uid://d7dj60kj4bu4" path="res://assets/3d/automation/security_seal/security_seal.glb" id="2_model"]
 [ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="3_audio"]
-
 [ext_resource type="PackedScene" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_seal"]
@@ -54,7 +53,7 @@ _data = {
 &"Release": SubResource("Animation_seal_release")
 }
 
-[node name="SecuritySeal" type="Node3D" node_paths=PackedStringArray("targets", "release_animation", "attachment_model", "unlock_audio")]
+[node name="SecuritySeal" type="Node3D" unique_id=431040274 node_paths=PackedStringArray("targets", "release_animation", "attachment_model", "unlock_audio")]
 script = ExtResource("1_lock")
 display_name = "Security Seal"
 targets = [NodePath("Target")]
@@ -64,26 +63,26 @@ attachment = 2
 attachment_model = NodePath("Model")
 unlock_audio = NodePath("ReleaseAudio")
 
-[node name="Model" parent="." instance=ExtResource("2_model")]
+[node name="Model" parent="." unique_id=744001889 instance=ExtResource("2_model")]
 
-[node name="Target" type="Area3D" parent="."]
+[node name="Target" type="Area3D" parent="." unique_id=868530064]
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target" unique_id=1936756015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.004, 0)
 shape = SubResource("BoxShape3D_seal")
 
-[node name="ReleaseAnimation" type="AnimationPlayer" parent="."]
+[node name="ReleaseAnimation" type="AnimationPlayer" parent="." unique_id=779783552]
 libraries/ = SubResource("AnimationLibrary_seal")
 
-[node name="ReleaseAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="ReleaseAudio" type="AudioStreamPlayer3D" parent="." unique_id=679956629]
 stream = ExtResource("3_audio")
 bus = &"SFX"
 
-[node name="ReleaseSparks" parent="." instance=ExtResource("fx_sparks")]
-position = Vector3(-0.01, 0.025, -0.026)
+[node name="ReleaseSparks" parent="." unique_id=1510096176 instance=ExtResource("fx_sparks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.025, -0.026)
 
 [connection signal="released" from="." to="ReleaseSparks" method="restart"]

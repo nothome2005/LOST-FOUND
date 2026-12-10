@@ -1,4 +1,4 @@
-[gd_resource type="SystemFont" format=3]
+[gd_resource type="SystemFont" format=3 uid="uid://c4cvoecvop3r4"]
 
 [resource]
 font_names = PackedStringArray("Courier New", "Consolas", "monospace")

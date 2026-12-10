@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bv28gm75d6cwa"]
 
-[ext_resource type="Script" path="res://_DevTest/render_tuner.gd" id="1_tuner"]
-[ext_resource type="Script" path="res://_DevTest/render_tuner_moon.gd" id="2_moon"]
+[ext_resource type="Script" uid="uid://djwb1xr71c1vk" path="res://_DevTest/render_tuner.gd" id="1_tuner"]
+[ext_resource type="Script" uid="uid://ggwc0r6uojdt" path="res://_DevTest/render_tuner_moon.gd" id="2_moon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Tuner"]
 content_margin_left = 14.0
@@ -20,7 +20,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 shadow_size = 10
 
-[node name="RenderTuner" type="Control"]
+[node name="RenderTuner" type="Control" unique_id=1220920135]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,7 +30,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_tuner")
 
-[node name="OpenButton" type="Button" parent="."]
+[node name="OpenButton" type="Button" parent="." unique_id=1360522072]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
@@ -45,7 +45,7 @@ focus_mode = 0
 theme_override_colors/font_color = Color(0.65, 0.9, 1, 1)
 text = "🎨 Render (F4)"
 
-[node name="TunerPanel" type="PanelContainer" parent="."]
+[node name="TunerPanel" type="PanelContainer" parent="." unique_id=1380878249]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -61,59 +61,59 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_Tuner")
 
-[node name="VBox" type="VBoxContainer" parent="TunerPanel"]
+[node name="VBox" type="VBoxContainer" parent="TunerPanel" unique_id=1965037109]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TitleBar" type="HBoxContainer" parent="TunerPanel/VBox"]
+[node name="TitleBar" type="HBoxContainer" parent="TunerPanel/VBox" unique_id=1722219337]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="TunerPanel/VBox/TitleBar"]
+[node name="TitleLabel" type="Label" parent="TunerPanel/VBox/TitleBar" unique_id=1186967145]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.65, 0.9, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "RENDER & SHADER TUNER"
 
-[node name="CloseButton" type="Button" parent="TunerPanel/VBox/TitleBar"]
+[node name="CloseButton" type="Button" parent="TunerPanel/VBox/TitleBar" unique_id=1430439544]
 layout_mode = 2
 focus_mode = 0
 text = "✕"
 
-[node name="PresetBar" type="HBoxContainer" parent="TunerPanel/VBox"]
+[node name="PresetBar" type="HBoxContainer" parent="TunerPanel/VBox" unique_id=656044538]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="PresetLabel" type="Label" parent="TunerPanel/VBox/PresetBar"]
+[node name="PresetLabel" type="Label" parent="TunerPanel/VBox/PresetBar" unique_id=481035215]
 layout_mode = 2
 text = "Preset:"
 
-[node name="PresetOption" type="OptionButton" parent="TunerPanel/VBox/PresetBar"]
+[node name="PresetOption" type="OptionButton" parent="TunerPanel/VBox/PresetBar" unique_id=920125039]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 
-[node name="DeletePresetButton" type="Button" parent="TunerPanel/VBox/PresetBar"]
+[node name="DeletePresetButton" type="Button" parent="TunerPanel/VBox/PresetBar" unique_id=438030737]
 unique_name_in_owner = true
 layout_mode = 2
+tooltip_text = "Delete selected custom preset"
 focus_mode = 0
 disabled = true
-tooltip_text = "Delete selected custom preset"
 text = "Del"
 
-[node name="MoonControls" type="HBoxContainer" parent="TunerPanel/VBox"]
+[node name="MoonControls" type="HBoxContainer" parent="TunerPanel/VBox" unique_id=1997698797]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 6
 script = ExtResource("2_moon")
 
-[node name="MoonLabel" type="Label" parent="TunerPanel/VBox/MoonControls"]
+[node name="MoonLabel" type="Label" parent="TunerPanel/VBox/MoonControls" unique_id=221281923]
 layout_mode = 2
 text = "Moon"
 
-[node name="MoonImage" type="OptionButton" parent="TunerPanel/VBox/MoonControls"]
+[node name="MoonImage" type="OptionButton" parent="TunerPanel/VBox/MoonControls" unique_id=190028429]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -125,7 +125,7 @@ popup/item_0/id = 0
 popup/item_1/text = "Shaded Moon"
 popup/item_1/id = 1
 
-[node name="MoonDiameter" type="SpinBox" parent="TunerPanel/VBox/MoonControls"]
+[node name="MoonDiameter" type="SpinBox" parent="TunerPanel/VBox/MoonControls" unique_id=1001720000]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(92, 0)
 layout_mode = 2
@@ -136,30 +136,30 @@ step = 0.1
 value = 4.6
 suffix = "°"
 
-[node name="SavePresetBar" type="HBoxContainer" parent="TunerPanel/VBox"]
+[node name="SavePresetBar" type="HBoxContainer" parent="TunerPanel/VBox" unique_id=1822181476]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="PresetNameEdit" type="LineEdit" parent="TunerPanel/VBox/SavePresetBar"]
+[node name="PresetNameEdit" type="LineEdit" parent="TunerPanel/VBox/SavePresetBar" unique_id=7863813]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Custom preset name..."
 clear_button_enabled = true
 
-[node name="SavePresetButton" type="Button" parent="TunerPanel/VBox/SavePresetBar"]
+[node name="SavePresetButton" type="Button" parent="TunerPanel/VBox/SavePresetBar" unique_id=1704006024]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 text = "Save Preset"
 
-[node name="FilterEdit" type="LineEdit" parent="TunerPanel/VBox"]
+[node name="FilterEdit" type="LineEdit" parent="TunerPanel/VBox" unique_id=1791661184]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Filter (e.g. outline, toon, grade, vignette)..."
 clear_button_enabled = true
 
-[node name="MaterialLabel" type="Label" parent="TunerPanel/VBox"]
+[node name="MaterialLabel" type="Label" parent="TunerPanel/VBox" unique_id=814198010]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.78, 0.84, 1)
@@ -167,18 +167,18 @@ theme_override_font_sizes/font_size = 12
 text = "Active: ..."
 clip_text = true
 
-[node name="Scroll" type="ScrollContainer" parent="TunerPanel/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="TunerPanel/VBox" unique_id=1910289593]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="ParamsContainer" type="VBoxContainer" parent="TunerPanel/VBox/Scroll"]
+[node name="ParamsContainer" type="VBoxContainer" parent="TunerPanel/VBox/Scroll" unique_id=1596521221]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="StatusLabel" type="Label" parent="TunerPanel/VBox"]
+[node name="StatusLabel" type="Label" parent="TunerPanel/VBox" unique_id=1741350606]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.92, 0.65, 1)
@@ -186,35 +186,35 @@ theme_override_font_sizes/font_size = 12
 text = "F4 to toggle  |  Changes apply live"
 clip_text = true
 
-[node name="ActionsBar" type="HBoxContainer" parent="TunerPanel/VBox"]
+[node name="ActionsBar" type="HBoxContainer" parent="TunerPanel/VBox" unique_id=293748413]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="RevertButton" type="Button" parent="TunerPanel/VBox/ActionsBar"]
+[node name="RevertButton" type="Button" parent="TunerPanel/VBox/ActionsBar" unique_id=515187018]
 layout_mode = 2
 size_flags_horizontal = 3
-focus_mode = 0
 tooltip_text = "Revert unsaved tweaks to the selected preset"
+focus_mode = 0
 text = "Revert"
 
-[node name="DefaultButton" type="Button" parent="TunerPanel/VBox/ActionsBar"]
+[node name="DefaultButton" type="Button" parent="TunerPanel/VBox/ActionsBar" unique_id=402459253]
 layout_mode = 2
 size_flags_horizontal = 3
-focus_mode = 0
 tooltip_text = "Reset to untouched original .tres defaults"
+focus_mode = 0
 text = "Default"
 
-[node name="CopyButton" type="Button" parent="TunerPanel/VBox/ActionsBar"]
+[node name="CopyButton" type="Button" parent="TunerPanel/VBox/ActionsBar" unique_id=699644070]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "Copy"
 
-[node name="SaveButton" type="Button" parent="TunerPanel/VBox/ActionsBar"]
+[node name="SaveButton" type="Button" parent="TunerPanel/VBox/ActionsBar" unique_id=1189192482]
 layout_mode = 2
 size_flags_horizontal = 3
-focus_mode = 0
 tooltip_text = "Write current parameters into the .tres file on disk"
+focus_mode = 0
 text = "Save .tres"
 
 [connection signal="pressed" from="OpenButton" to="." method="_on_open_button_pressed"]

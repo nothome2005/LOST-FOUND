@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://4naiemcwjtkh"]
 
 [ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" uid="uid://bjnh26d4563k6" path="res://assets/textures/world/hangar_roof_rust_albedo.png" id="2_albedo"]
@@ -26,5 +26,12 @@ shader_parameter/object_space = true
 shader_parameter/macro_warm_tint = Color(1.22, 0.82, 0.6, 1)
 shader_parameter/macro_cool_tint = Color(0.75, 0.82, 0.88, 1)
 shader_parameter/macro_color_mix = 0.58
+shader_parameter/base_grime_strength = 0.0
+shader_parameter/base_grime_height = 0.55
+shader_parameter/base_grime_color = Color(0.18, 0.16, 0.14, 1)
+shader_parameter/upper_shade_strength = 0.0
+shader_parameter/upper_shade_start = 3.2
+shader_parameter/upper_shade_end = 4.6
+shader_parameter/upper_shade_color = Color(0.32, 0.28, 0.24, 1)
 shader_parameter/cavity_tint = Color(0.24, 0.15, 0.1, 1)
 shader_parameter/cavity_tint_strength = 0.45

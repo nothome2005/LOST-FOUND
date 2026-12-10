@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cod53lyrvkexp"]
 
-[ext_resource type="Script" path="res://scenes/items/sorting_tube.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://assets/3d/equipment/sorting_tube/sorting_tube.glb" id="2_model"]
+[ext_resource type="Script" uid="uid://ddifi7mfiq40c" path="res://scenes/items/sorting_tube.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bmj1j3w6sbgmi" path="res://assets/3d/equipment/sorting_tube/sorting_tube.glb" id="2_model"]
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_rim_green.tres" id="3_green_rim"]
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_rim_red.tres" id="4_red_rim"]
-[ext_resource type="AudioStream" path="res://assets/audio/automation/vacuum_intake.wav" id="5_suction_sfx"]
-[ext_resource type="AudioStream" path="res://assets/audio/automation/scanner_hold.wav" id="6_error_sfx"]
-[ext_resource type="Texture2D" path="res://assets/textures/effects/sort_accepted.svg" id="7_accepted"]
-[ext_resource type="Texture2D" path="res://assets/textures/effects/sort_rejected.svg" id="8_rejected"]
+[ext_resource type="AudioStream" uid="uid://kbuu5tgbsbbm" path="res://assets/audio/automation/vacuum_intake.wav" id="5_suction_sfx"]
+[ext_resource type="AudioStream" uid="uid://o6k2mkmt8qt8" path="res://assets/audio/automation/scanner_hold.wav" id="6_error_sfx"]
+[ext_resource type="Texture2D" uid="uid://bmiel4v8vok1o" path="res://assets/textures/effects/sort_accepted.svg" id="7_accepted"]
+[ext_resource type="Texture2D" uid="uid://ckn1orwrpdjap" path="res://assets/textures/effects/sort_rejected.svg" id="8_rejected"]
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_housing.tres" id="9_housing"]
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_blades.tres" id="10_blades"]
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_collar.tres" id="11_collar"]
@@ -15,28 +15,28 @@
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_label_reject.tres" id="13_reject_label"]
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_enamel_green.tres" id="14_green_pipe"]
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_enamel_red.tres" id="15_red_pipe"]
-[ext_resource type="AudioStream" path="res://resources/audio/latch_clicks.tres" id="16_iris_sfx"]
+[ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="16_iris_sfx"]
 [ext_resource type="Material" path="res://resources/materials/world/sorting_tube_throat.tres" id="17_throat"]
 
 [sub_resource type="StandardMaterial3D" id="AcceptedInk"]
 transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_accepted")
 billboard_mode = 3
 billboard_keep_scale = true
-albedo_texture = ExtResource("7_accepted")
+
+[sub_resource type="QuadMesh" id="AcceptedStamp"]
+material = SubResource("AcceptedInk")
+size = Vector2(0.19, 0.19)
 
 [sub_resource type="StandardMaterial3D" id="RejectedInk"]
 transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("8_rejected")
 billboard_mode = 3
 billboard_keep_scale = true
-albedo_texture = ExtResource("8_rejected")
-
-[sub_resource type="QuadMesh" id="AcceptedStamp"]
-material = SubResource("AcceptedInk")
-size = Vector2(0.19, 0.19)
 
 [sub_resource type="QuadMesh" id="RejectedStamp"]
 material = SubResource("RejectedInk")
@@ -71,6 +71,7 @@ emission_ring_axis = Vector3(0, 1, 0)
 emission_ring_height = 0.04
 emission_ring_radius = 0.085
 emission_ring_inner_radius = 0.025
+emission_ring_cone_angle = 90.0
 direction = Vector3(0, -1, 0)
 spread = 14.0
 initial_velocity_min = 0.8
@@ -89,8 +90,7 @@ billboard_mode = 3
 material = SubResource("AirflowMat")
 size = Vector2(0.016, 0.016)
 
-[node name="SortingTube" type="StaticBody3D" groups=["sorting_tube"]]
-collision_layer = 1
+[node name="SortingTube" type="StaticBody3D" unique_id=508134905 groups=["sorting_tube"]]
 collision_mask = 0
 script = ExtResource("1_script")
 housing_material = ExtResource("9_housing")
@@ -106,9 +106,9 @@ prohibited_pipe_material = ExtResource("15_red_pipe")
 accepted_stamp = SubResource("AcceptedStamp")
 rejected_stamp = SubResource("RejectedStamp")
 
-[node name="VerdictStamp" type="CPUParticles3D" parent="."]
+[node name="VerdictStamp" type="CPUParticles3D" parent="." unique_id=830660618]
 unique_name_in_owner = true
-position = Vector3(0, 0.33, 0.024)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.024)
 cast_shadow = 0
 emitting = false
 amount = 1
@@ -124,46 +124,46 @@ initial_velocity_max = 0.28
 scale_amount_curve = SubResource("StampPop")
 color_ramp = SubResource("StampFade")
 
-[node name="Model" parent="." instance=ExtResource("2_model")]
+[node name="Model" parent="." unique_id=100859581 instance=ExtResource("2_model")]
 unique_name_in_owner = true
 
-[node name="DeckCollision" type="CollisionShape3D" parent="."]
+[node name="DeckCollision" type="CollisionShape3D" parent="." unique_id=1518894684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.168, 0)
 shape = SubResource("DeckShape")
 
-[node name="BodyCollision" type="CollisionShape3D" parent="."]
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=2007530970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29, 0.024)
 shape = SubResource("BodyShape")
 
-[node name="SuctionZone" type="Area3D" parent="."]
+[node name="SuctionZone" type="Area3D" parent="." unique_id=533665016]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="SuctionShape" type="CollisionShape3D" parent="SuctionZone"]
+[node name="SuctionShape" type="CollisionShape3D" parent="SuctionZone" unique_id=669131236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0.024)
 shape = SubResource("SuctionShape")
 
-[node name="ProximityZone" type="Area3D" parent="."]
+[node name="ProximityZone" type="Area3D" parent="." unique_id=1806170991]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 10
 monitorable = false
 
-[node name="ProximityShape" type="CollisionShape3D" parent="ProximityZone"]
+[node name="ProximityShape" type="CollisionShape3D" parent="ProximityZone" unique_id=372756394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.215, 0.024)
 shape = SubResource("ProximityShape")
 
-[node name="IntakeApproach" type="Marker3D" parent="."]
+[node name="IntakeApproach" type="Marker3D" parent="." unique_id=176337454]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0.024)
 
-[node name="ThroatTarget" type="Marker3D" parent="."]
+[node name="ThroatTarget" type="Marker3D" parent="." unique_id=1432259889]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0.024)
 
-[node name="Airflow" type="GPUParticles3D" parent="."]
+[node name="Airflow" type="GPUParticles3D" parent="." unique_id=156329976]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.024)
 emitting = false
@@ -175,7 +175,7 @@ local_coords = true
 process_material = SubResource("AirflowProcess")
 draw_pass_1 = SubResource("AirflowQuad")
 
-[node name="RimGlow" type="OmniLight3D" parent="."]
+[node name="RimGlow" type="OmniLight3D" parent="." unique_id=1832999217]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0.024)
 light_color = Color(0.2, 0.9, 0.45, 1)
@@ -184,21 +184,21 @@ light_volumetric_fog_energy = 0.0
 light_bake_mode = 0
 omni_range = 0.24
 
-[node name="SuctionAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="SuctionAudio" type="AudioStreamPlayer3D" parent="." unique_id=758921157]
 unique_name_in_owner = true
 stream = ExtResource("5_suction_sfx")
 volume_db = -8.0
 max_distance = 14.0
 bus = &"SFX"
 
-[node name="ErrorAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="ErrorAudio" type="AudioStreamPlayer3D" parent="." unique_id=1950033843]
 unique_name_in_owner = true
 stream = ExtResource("6_error_sfx")
 volume_db = -6.0
 max_distance = 14.0
 bus = &"SFX"
 
-[node name="IrisAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="IrisAudio" type="AudioStreamPlayer3D" parent="." unique_id=1003064805]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.024)
 stream = ExtResource("16_iris_sfx")
@@ -206,7 +206,7 @@ volume_db = -12.0
 max_distance = 10.0
 bus = &"SFX"
 
-[node name="SuctionOpenTimer" type="Timer" parent="."]
+[node name="SuctionOpenTimer" type="Timer" parent="." unique_id=1718744882]
 unique_name_in_owner = true
 wait_time = 0.3
 one_shot = true

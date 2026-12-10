@@ -1,7 +1,7 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://pdvlsh8xofy7"]
 
 [ext_resource type="Shader" uid="uid://cdvvb7rjbaj7" path="res://resources/materials/world/flag_wind.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/japan_flag.svg" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://c43cmi01abylk" path="res://assets/textures/world/japan_flag.svg" id="2_albedo"]
 
 [resource]
 resource_name = "Japan flag cloth"

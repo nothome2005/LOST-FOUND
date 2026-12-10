@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://7nj36qg0q5k"]
 
 [ext_resource type="Script" uid="uid://bspuvuo7j6js4" path="res://scenes/items/pile_bag.gd" id="1_script"]
-[ext_resource type="ArrayMesh" uid="uid://bkte53e0mv6kq" path="res://resources/meshes/pile/travel_duffel_pile.res" id="2_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://c7rtqw45fk8yr" path="res://resources/meshes/pile/travel_duffel_pile.res" id="2_mesh"]
 [ext_resource type="PackedScene" uid="uid://gub81l416t0p" path="res://scenes/items/travel_duffel.tscn" id="3_live"]
 [ext_resource type="AudioStream" uid="uid://b1qws14wm2sa1" path="res://resources/audio/cloth_rustles.tres" id="4_cloth"]
 [ext_resource type="AudioStream" uid="uid://fimqbjqrhol3" path="res://resources/audio/bag_drops.tres" id="5_drops"]
-[ext_resource type="ArrayMesh" uid="uid://dleurugg8oqr3" path="res://resources/meshes/pile/travel_duffel_pile_teeth.res" id="6_teeth"]
+[ext_resource type="ArrayMesh" uid="uid://dpeh055u6ri" path="res://resources/meshes/pile/travel_duffel_pile_teeth.res" id="6_teeth"]
 [ext_resource type="AudioStream" uid="uid://btgxnra4lv6ly" path="res://resources/audio/bag_hits.tres" id="7_hits"]
-[ext_resource type="ArrayMesh" uid="uid://uoqli74lu24y" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://j5h1h42dfn3a" path="res://resources/meshes/baggage/baggage_tag.res" id="8_tag_mesh"]
 
 [sub_resource type="BoxShape3D" id="Box_case"]
 size = Vector3(0.65, 0.34, 0.45)
@@ -20,9 +20,9 @@ linear_damp = 1.5
 angular_damp = 4.0
 script = ExtResource("1_script")
 live_scene = ExtResource("3_live")
-display_name = "Green Travel Duffel"
 lid_uses_loop_tag = true
 lid_tag_mesh = ExtResource("8_tag_mesh")
+display_name = "Green Travel Duffel"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=564445385]
 unique_name_in_owner = true

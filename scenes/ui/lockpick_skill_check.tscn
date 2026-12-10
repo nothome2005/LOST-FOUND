@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://pyb40t63n78o"]
 
-[ext_resource type="Script" path="res://scripts/ui/lockpick_skill_check.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c7nwkpua7kpk2" path="res://scripts/ui/lockpick_skill_check.gd" id="1_script"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="2_font_bold"]
 
 [sub_resource type="StyleBoxFlat" id="KeyBadgeStyle"]
@@ -19,7 +19,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="LockpickSkillCheck" type="Control" groups=["lockpick_skill_check"]]
+[node name="LockpickSkillCheck" type="Control" unique_id=355490502 groups=["lockpick_skill_check"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +29,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=768633374]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,13 +38,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="DialPanel" type="Control" parent="Center"]
+[node name="DialPanel" type="Control" parent="Center" unique_id=755914469]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="DialContent" type="Control" parent="Center/DialPanel"]
+[node name="DialContent" type="Control" parent="Center/DialPanel" unique_id=1595150245]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -54,7 +54,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="DialCanvas" type="Control" parent="Center/DialPanel/DialContent"]
+[node name="DialCanvas" type="Control" parent="Center/DialPanel/DialContent" unique_id=967893597]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -64,7 +64,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PromptCenter" type="CenterContainer" parent="Center/DialPanel/DialContent"]
+[node name="PromptCenter" type="CenterContainer" parent="Center/DialPanel/DialContent" unique_id=214836713]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,13 +73,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBox" type="VBoxContainer" parent="Center/DialPanel/DialContent/PromptCenter"]
+[node name="VBox" type="VBoxContainer" parent="Center/DialPanel/DialContent/PromptCenter" unique_id=792357466]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="Center/DialPanel/DialContent/PromptCenter/VBox"]
+[node name="TitleLabel" type="Label" parent="Center/DialPanel/DialContent/PromptCenter/VBox" unique_id=32081638]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.92, 0.94, 0.9)
@@ -88,13 +88,13 @@ theme_override_font_sizes/font_size = 11
 text = "PICK LOCK"
 horizontal_alignment = 1
 
-[node name="KeyBadge" type="PanelContainer" parent="Center/DialPanel/DialContent/PromptCenter/VBox"]
+[node name="KeyBadge" type="PanelContainer" parent="Center/DialPanel/DialContent/PromptCenter/VBox" unique_id=1092203531]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("KeyBadgeStyle")
 
-[node name="PromptLabel" type="Label" parent="Center/DialPanel/DialContent/PromptCenter/VBox/KeyBadge"]
+[node name="PromptLabel" type="Label" parent="Center/DialPanel/DialContent/PromptCenter/VBox/KeyBadge" unique_id=2089611872]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)

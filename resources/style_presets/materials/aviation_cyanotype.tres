@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c2531ix0apvky"]
 
-[ext_resource type="Shader" path="res://resources/style_presets/aviation_cyanotype.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://w7abvx6xcsnf" path="res://resources/style_presets/aviation_cyanotype.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "Aviation Cyanotype"

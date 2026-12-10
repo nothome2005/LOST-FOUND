@@ -1,57 +1,59 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ce8e8jkdb0x2j"]
 
-[ext_resource type="Script" path="res://scripts/ui/tutorial_coordinator.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_notebook.tscn" id="2"]
-[ext_resource type="Resource" path="res://resources/ui/tutorial_pages_en.tres" id="3"]
+[ext_resource type="Script" uid="uid://dgi4770sxebvh" path="res://scripts/ui/tutorial_coordinator.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c2m6pgmjm22r6" path="res://scenes/ui/tutorial_notebook.tscn" id="2"]
+[ext_resource type="Resource" uid="uid://bbosq7pujob16" path="res://resources/ui/tutorial_pages_en.tres" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tutorial_markers.tscn" id="4"]
-[ext_resource type="Script" path="res://scripts/ui/tutorial_bench_hints.gd" id="5"]
+[ext_resource type="Script" uid="uid://bivceyjcf00fj" path="res://scripts/ui/tutorial_bench_hints.gd" id="5"]
 
-[node name="TutorialCoordinator" type="CanvasLayer"]
+[node name="TutorialCoordinator" type="CanvasLayer" unique_id=815055518]
 process_mode = 3
 layer = 2
 script = ExtResource("1")
 
-[node name="TutorialMarkers" parent="." instance=ExtResource("4")]
+[node name="TutorialMarkers" parent="." unique_id=1758312256 instance=ExtResource("4")]
 unique_name_in_owner = true
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="TutorialNotebook" parent="." instance=ExtResource("2")]
+[node name="TutorialNotebook" parent="." unique_id=995872859 instance=ExtResource("2")]
 unique_name_in_owner = true
 notebook_data = ExtResource("3")
 open_on_ready = false
 handle_keyboard_input = false
 
-[node name="BenchHints" type="Node" parent="."]
+[node name="BenchHints" type="Node" parent="." unique_id=939268374]
 unique_name_in_owner = true
 script = ExtResource("5")
 
-[node name="StartupTimer" type="Timer" parent="."]
+[node name="StartupTimer" type="Timer" parent="." unique_id=1387675306]
 unique_name_in_owner = true
 process_mode = 1
 wait_time = 1.5
 one_shot = true
 autostart = true
 
-[node name="BoardTimer" type="Timer" parent="."]
+[node name="BoardTimer" type="Timer" parent="." unique_id=231863014]
 unique_name_in_owner = true
 process_mode = 1
 wait_time = 0.65
 one_shot = true
 
-[node name="ShelfTimer" type="Timer" parent="."]
+[node name="ShelfTimer" type="Timer" parent="." unique_id=1812727003]
 unique_name_in_owner = true
 process_mode = 1
 wait_time = 10.0
 one_shot = true
 
-[node name="BoardMatchTimer" type="Timer" parent="."]
+[node name="BoardMatchTimer" type="Timer" parent="." unique_id=68125207]
 unique_name_in_owner = true
 process_mode = 1
 wait_time = 3.0
 one_shot = true
 
+[connection signal="closed" from="TutorialNotebook" to="." method="_on_notebook_closed"]
+[connection signal="secret_found" from="BenchHints" to="." method="_on_secret_found"]
+[connection signal="step_completed" from="BenchHints" to="." method="_complete_step"]
+[connection signal="step_discovered" from="BenchHints" to="." method="_on_bench_step"]
 [connection signal="timeout" from="StartupTimer" to="." method="_on_start_timer"]
 [connection signal="timeout" from="BoardTimer" to="." method="_on_board_done"]
-[connection signal="closed" from="TutorialNotebook" to="." method="_on_notebook_closed"]
-[connection signal="step_discovered" from="BenchHints" to="." method="_on_bench_step"]
-[connection signal="step_completed" from="BenchHints" to="." method="_complete_step"]
-[connection signal="secret_found" from="BenchHints" to="." method="_on_secret_found"]

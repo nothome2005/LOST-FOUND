@@ -38,8 +38,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, -0.025)
 clue_position = Vector3(0.088, 0.179, 0.132)
 hardware_position = Vector3(0.164, 0.118, -0.212)
 hardware_rotation_degrees = Vector3(12, 0, 0)
-key_position = Vector3(-0.085, 0.178, -0.135)
-key_rotation_degrees = Vector3(0, 75, 0)
 clue_scale = 0.55
 clue_jitter = Vector2(0.055, 0.004)
 

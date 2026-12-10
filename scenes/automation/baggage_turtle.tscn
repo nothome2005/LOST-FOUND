@@ -108,7 +108,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0)
 
 [node name="Beacon" type="OmniLight3D" parent="." unique_id=2060446131]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.41, 0.30)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.41, 0.3)
 light_color = Color(1, 0.54, 0.09, 1)
 light_energy = 0.6
 light_volumetric_fog_energy = 0.0
@@ -126,7 +126,7 @@ libraries/ = SubResource("ScoopLibrary")
 unique_name_in_owner = true
 libraries/ = SubResource("TrackLibrary")
 
-[node name="MotorAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="MotorAudio" type="AudioStreamPlayer3D" parent="." unique_id=269636993]
 unique_name_in_owner = true
 stream = ExtResource("3_motor")
 volume_db = -12.0

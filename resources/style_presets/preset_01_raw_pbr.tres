@@ -1,10 +1,9 @@
-[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3 uid="uid://cqq057gxfih3o"]
 
-[ext_resource type="Script" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cjr6uvwoey6lk" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"raw_pbr"
 display_name = "Raw PBR (Off)"
 description = "Pure unmodified Godot Forward+ PBR lighting without any style post-process."
-material = null

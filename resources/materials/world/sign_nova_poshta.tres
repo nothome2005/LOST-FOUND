@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://j3oprlxk460"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/sign_nova_poshta.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://vfl16dvbykkk" path="res://assets/textures/world/sign_nova_poshta.png" id="1_tex"]
 
 [resource]
 resource_name = "Sign Nova Poshta"

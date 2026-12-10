@@ -1,8 +1,8 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c7cag1stp5h7q"]
 
-[ext_resource type="Shader" path="res://resources/world/cyanotype_night_sky.gdshader" id="1_sky"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/cyanotype_moon_full.png" id="2_full"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/cyanotype_moon_shaded.png" id="3_shaded"]
+[ext_resource type="Shader" uid="uid://b7dsex26kv0py" path="res://resources/world/cyanotype_night_sky.gdshader" id="1_sky"]
+[ext_resource type="Texture2D" uid="uid://ca508mp46x8wf" path="res://assets/textures/world/cyanotype_moon_full.png" id="2_full"]
+[ext_resource type="Texture2D" uid="uid://bb5glgtd073rs" path="res://assets/textures/world/cyanotype_moon_shaded.png" id="3_shaded"]
 
 [resource]
 resource_name = "Cyanotype Night Sky"
@@ -12,4 +12,10 @@ shader_parameter/moon_diameter_degrees = 4.6
 shader_parameter/moon_intensity = 1.35
 shader_parameter/moon_full = ExtResource("2_full")
 shader_parameter/moon_gibbous = ExtResource("3_shaded")
+shader_parameter/full_frame = Vector4(0.496, 0.5, 0.902, 0.914)
+shader_parameter/shaded_frame = Vector4(0.497, 0.493, 0.825, 0.838)
+shader_parameter/zenith = Color(0.026, 0.045, 0.112, 1)
+shader_parameter/horizon = Color(0.106, 0.165, 0.276, 1)
+shader_parameter/nadir = Color(0.015, 0.028, 0.051, 1)
 shader_parameter/clouds_enabled = false
+shader_parameter/cloud_tint = Color(0.54, 0.68, 0.9, 0.28)

@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dc12hyvenpvkx"]
 
-[ext_resource type="Shader" path="res://resources/materials/finds/bottle_liquid.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://4smt7xwl3s1t" path="res://resources/materials/finds/bottle_liquid.gdshader" id="1_shader"]
 
 [resource]
 render_priority = 1

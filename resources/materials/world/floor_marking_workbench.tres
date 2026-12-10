@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bkck41tqjt4ec"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/floor_marking_workbench.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://dm661b3ammh5p" path="res://assets/textures/world/floor_marking_workbench.png" id="1_tex"]
 
 [resource]
 resource_name = "Floor Marking Workbench"

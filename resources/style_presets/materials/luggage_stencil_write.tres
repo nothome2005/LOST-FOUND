@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cs5ck6xeiamg2"]
 
-[ext_resource type="Shader" path="res://resources/style_presets/luggage_stencil_write.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://0n0jq2evnysc" path="res://resources/style_presets/luggage_stencil_write.gdshader" id="1_shader"]
 
 [resource]
 resource_name = "Luggage Stencil Write"

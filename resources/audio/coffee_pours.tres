@@ -1,4 +1,4 @@
-[gd_resource type="AudioStreamRandomizer" format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://ybood1d07jba"]
 
 [ext_resource type="AudioStream" uid="uid://jd8ya3wf1eq6" path="res://assets/audio/coffee_pour_1.wav" id="1_first"]
 [ext_resource type="AudioStream" uid="uid://bfre2fuw21uc1" path="res://assets/audio/coffee_pour_2.wav" id="2_second"]

@@ -1,7 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://plf27iyhd6oe"]
 
-[ext_resource type="Script" path="res://_DevTest/test_tutorial_notebook.gd" id="1_test_script"]
-[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_notebook.tscn" id="2_notebook"]
+[ext_resource type="Script" uid="uid://b5tpy64cev4h4" path="res://_DevTest/test_tutorial_notebook.gd" id="1_test_script"]
+[ext_resource type="PackedScene" uid="uid://c2m6pgmjm22r6" path="res://scenes/ui/tutorial_notebook.tscn" id="2_notebook"]
 
 [sub_resource type="StyleBoxFlat" id="TestBarStyle"]
 content_margin_left = 12.0
@@ -19,7 +19,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="TestTutorialNotebook" type="Control"]
+[node name="TestTutorialNotebook" type="Control" unique_id=1976622040]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_test_script")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=199363855]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,11 +37,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14, 0.16, 0.18, 1)
 
-[node name="TutorialNotebook" parent="." instance=ExtResource("2_notebook")]
+[node name="TutorialNotebook" parent="." unique_id=912119282 instance=ExtResource("2_notebook")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="TestControlsBar" type="PanelContainer" parent="."]
+[node name="TestControlsBar" type="PanelContainer" parent="." unique_id=240260286]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
@@ -54,31 +54,31 @@ offset_bottom = -20.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("TestBarStyle")
 
-[node name="Row" type="HBoxContainer" parent="TestControlsBar"]
+[node name="Row" type="HBoxContainer" parent="TestControlsBar" unique_id=153834962]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="OpenBtn" type="Button" parent="TestControlsBar/Row"]
+[node name="OpenBtn" type="Button" parent="TestControlsBar/Row" unique_id=392257413]
 unique_name_in_owner = true
 layout_mode = 2
 text = "[O] Open"
 
-[node name="CloseBtn" type="Button" parent="TestControlsBar/Row"]
+[node name="CloseBtn" type="Button" parent="TestControlsBar/Row" unique_id=797486617]
 unique_name_in_owner = true
 layout_mode = 2
 text = "[C] Close"
 
-[node name="PrevBtn" type="Button" parent="TestControlsBar/Row"]
+[node name="PrevBtn" type="Button" parent="TestControlsBar/Row" unique_id=1441870339]
 unique_name_in_owner = true
 layout_mode = 2
 text = "[A] Prev"
 
-[node name="NextBtn" type="Button" parent="TestControlsBar/Row"]
+[node name="NextBtn" type="Button" parent="TestControlsBar/Row" unique_id=1861358308]
 unique_name_in_owner = true
 layout_mode = 2
 text = "[D] Next"
 
-[node name="HintLabel" type="Label" parent="TestControlsBar/Row"]
+[node name="HintLabel" type="Label" parent="TestControlsBar/Row" unique_id=891123767]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.85, 0.88, 0.85)
 text = "| Enter: Close"

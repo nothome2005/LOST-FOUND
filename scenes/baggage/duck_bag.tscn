@@ -12,37 +12,36 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.26, 0.09, 0.095)
 
-[node name="DuckBag" type="Node3D" unique_id=1478080074 node_paths=PackedStringArray("lid_air_seam", "lid_animation", "lid_grip", "locks", "open_audio", "lid_tag", "handle_tag")]
+[node name="DuckBag" type="Node3D" unique_id=1478080074 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "lid_air_seam", "open_audio", "lid_tag", "handle_tag")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
-lid_air_seam = NodePath("LidAirSeam")
 lid_grip = NodePath("Model/DuckBag/Lid/LidGrip")
 locks = [NodePath("Model/DuckBag/LockMount/ZipperPull")]
+lid_air_seam = NodePath("LidAirSeam")
 open_audio = NodePath("OpenAudio")
 lid_tag = NodePath("Model/DuckBag/Lid/DynamicTag")
 handle_tag = NodePath("Model/DuckBag/Handle/DynamicTagHandle")
 
-[node name="LidAirSeam" type="Marker3D" parent="."]
-position = Vector3(0, 0.14, 0)
-scale = Vector3(0.245, 1, 0.17)
+[node name="LidAirSeam" type="Marker3D" parent="." unique_id=1832377234]
+transform = Transform3D(0.245, 0, 0, 0, 1, 0, 0, 0, 0.17, 0, 0.14, 0)
 
 [node name="Model" parent="." unique_id=177934105 instance=ExtResource("1_model")]
 
-[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/DuckBag/Handle" parent_id_path=PackedInt32Array(177934105, 1286673897) index="1" unique_id=1703701082]
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/DuckBag/Handle" parent_id_path=PackedInt32Array(177934105, 1192752039) index="1" unique_id=1703701082]
 transform = Transform3D(-1, 0, 0, 0, 0.374607, -0.927184, 0, -0.927184, -0.374607, -0.042, 0, -0.058)
 visible = false
 mesh = ExtResource("6_tag_mesh")
 
-[node name="BaggageTag" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1997842564) index="0" unique_id=443150466]
+[node name="BaggageTag" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1941910886) index="0" unique_id=1685118106]
 visible = false
 
-[node name="ZipperUpperRow" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1997842564) index="4" unique_id=1805806278]
+[node name="ZipperUpperRow" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1941910886) index="4" unique_id=451097926]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, 0.0095, 0)
 
-[node name="LidGrip" type="Area3D" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1997842564) index="5" unique_id=602382358]
+[node name="LidGrip" type="Area3D" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1941910886) index="5" unique_id=602382358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, -0.301)
 collision_layer = 0
 collision_mask = 0
@@ -52,18 +51,18 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/DuckBag/Lid/LidGrip" unique_id=983471874]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="DynamicTag" type="MeshInstance3D" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1997842564) index="6" unique_id=391556628]
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/DuckBag/Lid" parent_id_path=PackedInt32Array(177934105, 1941910886) index="6" unique_id=391556628]
 transform = Transform3D(-0.132214, 0, 0.940755, 0, 1, 0, -0.940755, 0, -0.132214, -0.072, 0.0484, -0.255)
 visible = false
 mesh = ExtResource("7_tag_flat_mesh")
 
-[node name="ZipperPull" parent="Model/DuckBag/LockMount" parent_id_path=PackedInt32Array(177934105, 937253209) index="0" unique_id=35384378 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
+[node name="ZipperPull" parent="Model/DuckBag/LockMount" parent_id_path=PackedInt32Array(177934105, 616796279) index="0" unique_id=35384378 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
 drag_path = ExtResource("4_zipper_path")
 zipper_face = 1
 zipper_rows = [NodePath("../../Lid/ZipperUpperRow"), NodePath("../../ZipperLowerRow")]
 zipper_slider_row = NodePath("../../ZipperLowerRow")
 
-[node name="ZipperLowerRow" parent="Model/DuckBag" parent_id_path=PackedInt32Array(177934105, 1690215069) index="10" unique_id=1591900444]
+[node name="ZipperLowerRow" parent="Model/DuckBag" parent_id_path=PackedInt32Array(177934105, 668104528) index="10" unique_id=2045021481]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dqhccktaftdqx"]
 
 [ext_resource type="Script" uid="uid://b3c3q0nbhnt8i" path="res://_DevTest/guide_preview/test_guide_preview.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://_DevTest/guide_preview/guide_character.tscn" id="2_guide"]
+[ext_resource type="PackedScene" uid="uid://b8egxca0oqe67" path="res://_DevTest/guide_preview/guide_character.tscn" id="2_guide"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 14.0

@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bnluecf55ep4q"]
 
 [resource]
 resource_name = "SortingTubeRimRed"

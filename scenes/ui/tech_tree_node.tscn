@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bhh8hirscst36"]
 
-[ext_resource type="Script" path="res://scripts/ui/tech_tree_node.gd" id="1_node_script"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_padlock.svg" id="2_padlock"]
+[ext_resource type="Script" uid="uid://bam7rhh21623a" path="res://scripts/ui/tech_tree_node.gd" id="1_node_script"]
+[ext_resource type="Texture2D" uid="uid://cu86bn77148ud" path="res://assets/textures/ui/tech_tree/icons/icon_padlock.svg" id="2_padlock"]
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="3_mono"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="4_mono_bold"]
 
@@ -119,12 +119,7 @@ shadow_color = Color(0.09, 0.06, 0.03, 0.18)
 shadow_size = 4
 shadow_offset = Vector2(1, 2)
 
-[sub_resource type="StyleBoxFlat" id="HitHover"]
-bg_color = Color(1, 0.96, 0.86, 0.14)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxEmpty" id="HitEmpty"]
 
 [sub_resource type="StyleBoxFlat" id="HitPressed"]
 bg_color = Color(0.24, 0.17, 0.1, 0.1)
@@ -133,9 +128,14 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxEmpty" id="HitEmpty"]
+[sub_resource type="StyleBoxFlat" id="HitHover"]
+bg_color = Color(1, 0.96, 0.86, 0.14)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
-[node name="TechTreeNode" type="PanelContainer"]
+[node name="TechTreeNode" type="PanelContainer" unique_id=773148398]
 custom_minimum_size = Vector2(226, 62)
 offset_right = 226.0
 offset_bottom = 64.0
@@ -151,7 +151,7 @@ style_dismantled = SubResource("StyleDismantled")
 style_vacuum_ready = SubResource("StyleVacuumReady")
 style_vacuum_locked = SubResource("StyleVacuumLocked")
 
-[node name="ContentPad" type="MarginContainer" parent="."]
+[node name="ContentPad" type="MarginContainer" parent="." unique_id=781259682]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 11
@@ -159,17 +159,17 @@ theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 11
 theme_override_constants/margin_bottom = 7
 
-[node name="VBox" type="VBoxContainer" parent="ContentPad"]
+[node name="VBox" type="VBoxContainer" parent="ContentPad" unique_id=1094759352]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="TopRow" type="HBoxContainer" parent="ContentPad/VBox"]
+[node name="TopRow" type="HBoxContainer" parent="ContentPad/VBox" unique_id=549425724]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="TitleLabel" type="Label" parent="ContentPad/VBox/TopRow"]
+[node name="TitleLabel" type="Label" parent="ContentPad/VBox/TopRow" unique_id=1626910866]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -179,7 +179,7 @@ theme_override_font_sizes/font_size = 11
 text = "Baggage Turtle"
 text_overrun_behavior = 3
 
-[node name="PriceLabel" type="Label" parent="ContentPad/VBox/TopRow"]
+[node name="PriceLabel" type="Label" parent="ContentPad/VBox/TopRow" unique_id=2041928517]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
@@ -188,7 +188,7 @@ theme_override_font_sizes/font_size = 11
 text = "350 CR"
 horizontal_alignment = 2
 
-[node name="WarningLabel" type="Label" parent="ContentPad/VBox"]
+[node name="WarningLabel" type="Label" parent="ContentPad/VBox" unique_id=680028356]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -198,27 +198,27 @@ theme_override_font_sizes/font_size = 9
 text = "⚠ Dismantles Baggage Turtle"
 autowrap_mode = 3
 
-[node name="BottomRow" type="HBoxContainer" parent="ContentPad/VBox"]
+[node name="BottomRow" type="HBoxContainer" parent="ContentPad/VBox" unique_id=1115917433]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="MetaCol" type="VBoxContainer" parent="ContentPad/VBox/BottomRow"]
+[node name="MetaCol" type="VBoxContainer" parent="ContentPad/VBox/BottomRow" unique_id=1004773649]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 1
 
-[node name="StampLabel" type="Label" parent="ContentPad/VBox/BottomRow/MetaCol"]
+[node name="StampLabel" type="Label" parent="ContentPad/VBox/BottomRow/MetaCol" unique_id=1359369248]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_mono_bold")
 theme_override_font_sizes/font_size = 9
 text = "[ AVAILABLE ]"
 
-[node name="CategoryLabel" type="Label" parent="ContentPad/VBox/BottomRow/MetaCol"]
+[node name="CategoryLabel" type="Label" parent="ContentPad/VBox/BottomRow/MetaCol" unique_id=1156885038]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
@@ -226,7 +226,7 @@ theme_override_fonts/font = ExtResource("3_mono")
 theme_override_font_sizes/font_size = 9
 text = "Logistics"
 
-[node name="IconRect" type="TextureRect" parent="ContentPad/VBox/BottomRow"]
+[node name="IconRect" type="TextureRect" parent="ContentPad/VBox/BottomRow" unique_id=1320727926]
 unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(54, 32)
@@ -236,7 +236,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HitButton" type="Button" parent="."]
+[node name="HitButton" type="Button" parent="." unique_id=1671170711]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0

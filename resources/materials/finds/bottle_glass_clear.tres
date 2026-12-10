@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4f18mwnj6etd"]
 
-[ext_resource type="Shader" path="res://resources/materials/finds/bottle_glass.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://buln71puhhbn8" path="res://resources/materials/finds/bottle_glass.gdshader" id="1_shader"]
 
 [resource]
 render_priority = 2

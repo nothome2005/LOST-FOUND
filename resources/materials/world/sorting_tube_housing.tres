@@ -1,8 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b757gt80ibony"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_housing_albedo.png" id="1_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_housing_orm.png" id="2_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/sorting_tube_housing_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://f50dkev4g6t7" path="res://assets/textures/world/sorting_tube_housing_albedo.png" id="1_albedo"]
+[ext_resource type="Texture2D" uid="uid://yyfl68k12iib" path="res://assets/textures/world/sorting_tube_housing_orm.png" id="2_orm"]
+[ext_resource type="Texture2D" uid="uid://ddqpdb8vi82o6" path="res://assets/textures/world/sorting_tube_housing_normal.png" id="3_normal"]
 
 [resource]
 resource_name = "Sorting Tube Housing"

@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://b2m3s4j5k6l7m"]
 
 [ext_resource type="Script" uid="uid://xvcbual0oqm0" path="res://scenes/world/claims_board_sheet.gd" id="1_sheet"]
-[ext_resource type="Shader" path="res://resources/materials/world/claims_sheet.gdshader" id="2_paper"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/claims_sheet_paper_albedo.png" id="3_paper_albedo"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/claims_sheet_paper_orm.png" id="4_paper_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/world/claims_sheet_paper_normal.png" id="5_paper_normal"]
+[ext_resource type="Shader" uid="uid://c3sdabnwwieit" path="res://resources/materials/world/claims_sheet.gdshader" id="2_paper"]
+[ext_resource type="Texture2D" uid="uid://8ty8xgdn4oiv" path="res://assets/textures/world/claims_sheet_paper_albedo.png" id="3_paper_albedo"]
+[ext_resource type="Texture2D" uid="uid://daogcb6qbnwwn" path="res://assets/textures/world/claims_sheet_paper_orm.png" id="4_paper_orm"]
+[ext_resource type="Texture2D" uid="uid://bf8gma42cg47y" path="res://assets/textures/world/claims_sheet_paper_normal.png" id="5_paper_normal"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_sheet"]
 size = Vector2(0.28, 0.38)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_print"]
-resource_local_to_scene = true
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_paper"]
 resource_local_to_scene = true
+render_priority = 0
 shader = ExtResource("2_paper")
 shader_parameter/sheet_texture = SubResource("ViewportTexture_print")
 shader_parameter/paper_albedo = ExtResource("3_paper_albedo")
@@ -41,16 +41,6 @@ albedo_color = Color(0.76, 0.78, 0.8, 1)
 metallic = 0.92
 roughness = 0.22
 
-[sub_resource type="SystemFont" id="Font_display"]
-font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "DejaVu Sans", "Liberation Sans")
-font_weight = 800
-subpixel_positioning = 0
-
-[sub_resource type="SystemFont" id="Font_caption"]
-font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "DejaVu Sans", "Liberation Sans")
-font_weight = 700
-subpixel_positioning = 0
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_outer_frame"]
 draw_center = false
 border_width_left = 4
@@ -67,20 +57,15 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.45, 0.38, 0.3, 0.45)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pushpin"]
-bg_color = Color(0.76, 0.16, 0.14, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.22, 0.08, 0.07, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0.08, 0.06, 0.04, 0.45)
-shadow_size = 4
-shadow_offset = Vector2(2, 3)
+[sub_resource type="SystemFont" id="Font_caption"]
+font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "DejaVu Sans", "Liberation Sans")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_micro_header"]
+font = SubResource("Font_caption")
+font_size = 18
+font_color = Color(0.32, 0.25, 0.19, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
 content_margin_left = 10.0
@@ -94,10 +79,10 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.16, 0.13, 0.105, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_micro_header"]
-font = SubResource("Font_caption")
-font_size = 18
-font_color = Color(0.32, 0.25, 0.19, 1)
+[sub_resource type="SystemFont" id="Font_display"]
+font_names = PackedStringArray("Bahnschrift", "Segoe UI", "Arial", "DejaVu Sans", "Liberation Sans")
+font_weight = 800
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_stamp"]
 font = SubResource("Font_display")
@@ -122,7 +107,6 @@ border_width_bottom = 3
 border_color = Color(0.16, 0.13, 0.105, 1)
 
 [sub_resource type="Environment" id="Environment_preview"]
-background_mode = 0
 ambient_light_source = 2
 ambient_light_color = Color(0.84, 0.88, 0.92, 1)
 ambient_light_energy = 0.8
@@ -192,9 +176,9 @@ font_color = Color(0.078, 0.302, 0.137, 1)
 [node name="ClaimsBoardSheet" type="Node3D" unique_id=616419837]
 script = ExtResource("1_sheet")
 
-[node name="TutorialPortrait" type="Marker3D" parent="."]
+[node name="TutorialPortrait" type="Marker3D" parent="." unique_id=1613821704]
 unique_name_in_owner = true
-position = Vector3(0, 0.014, 0.012)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.014, 0.012)
 
 [node name="DisplayMesh" type="MeshInstance3D" parent="." unique_id=1285920390]
 unique_name_in_owner = true
@@ -226,7 +210,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 1)
 
 [node name="FrameBorder" type="Panel" parent="SubViewport" unique_id=828942142]
 anchors_preset = 15
@@ -313,8 +296,8 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 msaa_3d = 2
-size = Vector2i(512, 368)
-render_target_update_mode = 1
+size = Vector2i(512, 389)
+render_target_update_mode = 4
 
 [node name="PreviewWorldEnvironment" type="WorldEnvironment" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=422023921]
 environment = SubResource("Environment_preview")
@@ -337,11 +320,14 @@ transform = Transform3D(-0.76604444, 0.3213938, -0.5566704, 0, 0.8660254, 0.5, 0
 light_color = Color(0.75, 0.88, 1, 1)
 light_energy = 0.95
 
+[node name="ItemPreviewRoot" type="Node3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=364132500]
+unique_name_in_owner = true
+
 [node name="ReticleOverlay" type="Control" parent="SubViewport/ContentMargin/VBox/PreviewFrame" unique_id=1288053844]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TL_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+[node name="TL_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay" unique_id=2014809212]
 layout_mode = 1
 offset_left = 10.0
 offset_top = 10.0
@@ -349,7 +335,7 @@ offset_right = 34.0
 offset_bottom = 13.0
 color = Color(0.45, 0.72, 0.78, 0.55)
 
-[node name="TL_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+[node name="TL_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay" unique_id=2050417339]
 layout_mode = 1
 offset_left = 10.0
 offset_top = 10.0
@@ -357,7 +343,7 @@ offset_right = 13.0
 offset_bottom = 34.0
 color = Color(0.45, 0.72, 0.78, 0.55)
 
-[node name="TR_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+[node name="TR_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay" unique_id=885085419]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -369,7 +355,7 @@ offset_bottom = 13.0
 grow_horizontal = 0
 color = Color(0.45, 0.72, 0.78, 0.55)
 
-[node name="TR_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+[node name="TR_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay" unique_id=1068538740]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -381,7 +367,7 @@ offset_bottom = 34.0
 grow_horizontal = 0
 color = Color(0.45, 0.72, 0.78, 0.55)
 
-[node name="BL_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+[node name="BL_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay" unique_id=1977826016]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -393,7 +379,7 @@ offset_bottom = -10.0
 grow_vertical = 0
 color = Color(0.45, 0.72, 0.78, 0.55)
 
-[node name="BL_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+[node name="BL_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay" unique_id=332115547]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -405,7 +391,7 @@ offset_bottom = -10.0
 grow_vertical = 0
 color = Color(0.45, 0.72, 0.78, 0.55)
 
-[node name="BR_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+[node name="BR_H" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay" unique_id=1738402045]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -420,7 +406,7 @@ grow_horizontal = 0
 grow_vertical = 0
 color = Color(0.45, 0.72, 0.78, 0.55)
 
-[node name="BR_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay"]
+[node name="BR_V" type="ColorRect" parent="SubViewport/ContentMargin/VBox/PreviewFrame/ReticleOverlay" unique_id=1292435849]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -434,9 +420,6 @@ offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 color = Color(0.45, 0.72, 0.78, 0.55)
-
-[node name="ItemPreviewRoot" type="Node3D" parent="SubViewport/ContentMargin/VBox/PreviewFrame/PreviewContainer/PreviewViewport" unique_id=364132500]
-unique_name_in_owner = true
 
 [node name="NamePlate" type="PanelContainer" parent="SubViewport/ContentMargin/VBox" unique_id=2050011001]
 custom_minimum_size = Vector2(0, 88)

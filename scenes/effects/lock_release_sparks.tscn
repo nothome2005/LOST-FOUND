@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dvhmprqgfr60u"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/effects/lock_glint.svg" id="1_glint"]
+[ext_resource type="Texture2D" uid="uid://cp18gusvcbe0i" path="res://assets/textures/effects/lock_glint.svg" id="1_glint"]
 
 [sub_resource type="StandardMaterial3D" id="GlintInk"]
 transparency = 1
@@ -18,7 +18,7 @@ size = Vector2(0.045, 0.045)
 _data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(0.18, 1), 0.0, 0.0, 0, 0, Vector2(0.56, 0.74), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[node name="ReleaseSparks" type="CPUParticles3D"]
+[node name="ReleaseSparks" type="CPUParticles3D" unique_id=1020804491]
 cast_shadow = 0
 emitting = false
 amount = 6
@@ -34,5 +34,4 @@ initial_velocity_max = 0.48
 angle_min = -20.0
 angle_max = 20.0
 scale_amount_min = 0.55
-scale_amount_max = 1.0
 scale_amount_curve = SubResource("Twinkle")

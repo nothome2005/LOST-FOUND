@@ -7,13 +7,13 @@
 [ext_resource type="Script" uid="uid://cug4ql0doklrw" path="res://scenes/player/aim_assist.gd" id="5_aim_assist"]
 [ext_resource type="Script" uid="uid://dsgydtvhi3jv8" path="res://scenes/player/camera_shake.gd" id="6_camera_shake"]
 [ext_resource type="Script" uid="uid://027rxrwa5qq8" path="res://scenes/player/footstep_audio.gd" id="7_footsteps"]
-[ext_resource type="Script" path="res://scenes/player/walk_bob.gd" id="11_walk_bob"]
 [ext_resource type="AudioStream" uid="uid://cyonfgvcd4yk7" path="res://resources/audio/footsteps_soft.tres" id="8_soft_steps"]
 [ext_resource type="AudioStream" uid="uid://dy7m5vwrxl56r" path="res://resources/audio/footsteps_metal.tres" id="9_metal_steps"]
 [ext_resource type="AudioStream" uid="uid://uiatio4lscrl" path="res://resources/audio/cloth_swishes.tres" id="10_cloth_swishes"]
+[ext_resource type="Script" uid="uid://b0fnpayc6kysj" path="res://scenes/player/walk_bob.gd" id="11_walk_bob"]
 [ext_resource type="PackedScene" uid="uid://d1a4sxa5j6dbk" path="res://scenes/automation/inspection_toolkit.tscn" id="equipment_tools"]
-[ext_resource type="PackedScene" path="res://scenes/effects/manual_find_feedback.tscn" id="manual_marks"]
-[ext_resource type="PackedScene" path="res://scenes/effects/lid_slam_air.tscn" id="lid_air"]
+[ext_resource type="PackedScene" uid="uid://cy26a21w584ii" path="res://scenes/effects/lid_slam_air.tscn" id="lid_air"]
+[ext_resource type="PackedScene" uid="uid://d2fqal5e350qo" path="res://scenes/effects/manual_find_feedback.tscn" id="manual_marks"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.28
@@ -23,7 +23,6 @@ height = 1.75
 radius = 0.48
 
 [sub_resource type="Environment" id="Environment_highlight"]
-background_mode = 0
 
 [node name="Player" type="CharacterBody3D" unique_id=187561972 groups=["player"]]
 process_mode = 1
@@ -39,16 +38,6 @@ shape = SubResource("Capsule_player")
 [node name="ShakePivot" type="Node3D" parent="." unique_id=2042825061 node_paths=PackedStringArray("walk_bob")]
 script = ExtResource("6_camera_shake")
 walk_bob = NodePath("../WalkBob")
-
-[node name="WalkBob" type="Node" parent="." unique_id=2042825062 node_paths=PackedStringArray("body")]
-script = ExtResource("11_walk_bob")
-body = NodePath("..")
-
-[node name="ManualFindFeedback" parent="." instance=ExtResource("manual_marks")]
-unique_name_in_owner = true
-
-[node name="LidSlamAir" parent="." instance=ExtResource("lid_air")]
-unique_name_in_owner = true
 
 [node name="Camera3D" type="Camera3D" parent="ShakePivot" unique_id=1557535393]
 unique_name_in_owner = true
@@ -87,6 +76,16 @@ collision_mask = 3
 [node name="InspectionTools" parent="ShakePivot/Camera3D" unique_id=572680639 instance=ExtResource("equipment_tools")]
 unique_name_in_owner = true
 
+[node name="WalkBob" type="Node" parent="." unique_id=2042825062 node_paths=PackedStringArray("body")]
+script = ExtResource("11_walk_bob")
+body = NodePath("..")
+
+[node name="ManualFindFeedback" parent="." unique_id=1111855164 instance=ExtResource("manual_marks")]
+unique_name_in_owner = true
+
+[node name="LidSlamAir" parent="." unique_id=982317609 instance=ExtResource("lid_air")]
+unique_name_in_owner = true
+
 [node name="FocusHighlight" type="Node" parent="." unique_id=1331122389]
 script = ExtResource("3_highlight")
 highlight_material = ExtResource("4_highlight_material")
@@ -95,12 +94,8 @@ highlight_material = ExtResource("4_highlight_material")
 unique_name_in_owner = true
 transparent_bg = true
 handle_input_locally = false
-gui_disable_input = true
-msaa_3d = 0
-screen_space_aa = 0
-use_taa = false
-use_debanding = false
 debug_draw = 1
+gui_disable_input = true
 positional_shadow_atlas_size = 0
 render_target_update_mode = 0
 
@@ -119,13 +114,13 @@ layer = 0
 [node name="HighlightRect" type="ColorRect" parent="FocusHighlight/HighlightLayer" unique_id=1942108114]
 unique_name_in_owner = true
 visible = false
+material = ExtResource("4_highlight_material")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-material = ExtResource("4_highlight_material")
 
 [node name="AimAssist" type="Node3D" parent="." unique_id=1857483808]
 unique_name_in_owner = true
@@ -171,9 +166,9 @@ stream = ExtResource("10_cloth_swishes")
 volume_db = -15.0
 bus = &"SFX"
 
+[connection signal="find_exhibited" from="ShakePivot/Camera3D/Interaction" to="ManualFindFeedback" method="on_exhibited"]
 [connection signal="focus_changed" from="ShakePivot/Camera3D/Interaction" to="FocusHighlight" method="set_focus"]
 [connection signal="item_picked_up" from="ShakePivot/Camera3D/Interaction" to="ManualFindFeedback" method="on_pickup"]
-[connection signal="find_exhibited" from="ShakePivot/Camera3D/Interaction" to="ManualFindFeedback" method="on_exhibited"]
 [connection signal="lid_slammed" from="ShakePivot/Camera3D/Interaction" to="LidSlamAir" method="play_at_seam"]
 [connection signal="timeout" from="Footsteps/StepTimer" to="Footsteps" method="_on_step_timer_timeout"]
 [connection signal="timeout" from="CoffeeTimer" to="." method="_on_coffee_timer_timeout"]

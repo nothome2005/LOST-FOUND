@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://f62jqp0nn8t6"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/world/sign_claims.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://bbw4o2lmx84o2" path="res://assets/textures/world/sign_claims.png" id="1_tex"]
 
 [resource]
 resource_name = "Sign Claims"

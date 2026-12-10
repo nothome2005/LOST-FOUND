@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c54mpp33pmsll"]
 
 [resource]
 resource_name = "Sorting Tube Vacuum Throat"

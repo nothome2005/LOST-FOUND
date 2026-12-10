@@ -1,51 +1,77 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://tqcfkibbeivb"]
 
-[ext_resource type="Script" path="res://scripts/ui/tech_tree_overlay.gd" id="1_overlay"]
-[ext_resource type="Script" path="res://scripts/ui/tech_tree_connectors.gd" id="2_connectors"]
-[ext_resource type="PackedScene" path="res://scenes/ui/tech_tree_node.tscn" id="3_node"]
+[ext_resource type="Script" uid="uid://bnligehweao16" path="res://scripts/ui/tech_tree_overlay.gd" id="1_overlay"]
+[ext_resource type="Script" uid="uid://soimqbfm2uhl" path="res://scripts/ui/tech_tree_connectors.gd" id="2_connectors"]
+[ext_resource type="PackedScene" uid="uid://bhh8hirscst36" path="res://scenes/ui/tech_tree_node.tscn" id="3_node"]
 [ext_resource type="Material" uid="uid://dwpkapaikte2a" path="res://resources/ui/pause_blur.tres" id="4_blur"]
-[ext_resource type="Theme" path="res://resources/ui/tech_tree_theme.tres" id="5_theme"]
+[ext_resource type="Theme" uid="uid://cogngo83k7lby" path="res://resources/ui/tech_tree_theme.tres" id="5_theme"]
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="6_mono"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="7_mono_bold"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/kraft_board_albedo.png" id="8_kraft"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/dossier_paper_albedo.png" id="9_paper"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/dossier_paper_ruled.png" id="10_ruled"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/torn_notebook_sheet.png" id="11_notebook"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/torn_header_strip.png" id="12_header"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/serrated_receipt.png" id="13_receipt"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/masking_tape.png" id="14_tape"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/ink_splatter.png" id="15_splatter"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/folder_crease_v.png" id="16_crease_v"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/folder_crease_h.png" id="17_crease_h"]
+[ext_resource type="Texture2D" uid="uid://b0bonid154aab" path="res://assets/textures/ui/tech_tree/kraft_board_albedo.png" id="8_kraft"]
+[ext_resource type="Texture2D" uid="uid://ce51qb3evgwqk" path="res://assets/textures/ui/tech_tree/dossier_paper_ruled.png" id="10_ruled"]
+[ext_resource type="Texture2D" uid="uid://67usf3afnei5" path="res://assets/textures/ui/tech_tree/torn_notebook_sheet.png" id="11_notebook"]
+[ext_resource type="Texture2D" uid="uid://dwcoljb51mjyf" path="res://assets/textures/ui/tech_tree/torn_header_strip.png" id="12_header"]
+[ext_resource type="Texture2D" uid="uid://dyoh4ydedpdl6" path="res://assets/textures/ui/tech_tree/serrated_receipt.png" id="13_receipt"]
+[ext_resource type="Texture2D" uid="uid://b1cn3lje4oet8" path="res://assets/textures/ui/tech_tree/masking_tape.png" id="14_tape"]
+[ext_resource type="Texture2D" uid="uid://bve58kx8s3g12" path="res://assets/textures/ui/tech_tree/ink_splatter.png" id="15_splatter"]
+[ext_resource type="Texture2D" uid="uid://4g2v3vr6xbk3" path="res://assets/textures/ui/tech_tree/folder_crease_v.png" id="16_crease_v"]
+[ext_resource type="Texture2D" uid="uid://ofh65llr3xoq" path="res://assets/textures/ui/tech_tree/folder_crease_h.png" id="17_crease_h"]
 [ext_resource type="Texture2D" uid="uid://ifnxwe8s4mm0" path="res://assets/textures/ui/paperclip.svg" id="18_paperclip"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/props/binder_clip.svg" id="19_binder"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/props/rubber_stamp_kit.svg" id="20_stamp_kit"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/props/desk_bolts.svg" id="21_bolts"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/props/desk_pencil.svg" id="22_pencil"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/props/blueprint_scrap.svg" id="23_blueprint"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_turtle.svg" id="30_turtle"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_turtle_capacity_2.svg" id="31_cap2"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_turtle_capacity_3.svg" id="32_cap3"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_turtle_speed_2.svg" id="33_spd2"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_turtle_speed_3.svg" id="34_spd3"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_vacuum.svg" id="35_vacuum"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_conveyor.svg" id="36_conveyor"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_scanner.svg" id="37_scanner"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_flipper.svg" id="38_flipper"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_fast_motor.svg" id="39_motor"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_opener.svg" id="40_opener"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_laser_cutter.svg" id="41_laser"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_hydraulic_cutters.svg" id="42_hydraulic"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_confiscator.svg" id="43_confiscator"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_chute.svg" id="44_chute"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_uv_light.svg" id="45_uv"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_seal_cutters.svg" id="46_cutters"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_lockpick.svg" id="47_lockpick"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_decoder.svg" id="48_decoder"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_tape_player.svg" id="49_tape"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_cassette_set.svg" id="50_cassettes"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_coffee_maker.svg" id="51_coffee"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_desk_fan.svg" id="52_fan"]
+[ext_resource type="Texture2D" uid="uid://twhnlhq07sid" path="res://assets/textures/ui/tech_tree/props/binder_clip.svg" id="19_binder"]
+[ext_resource type="Texture2D" uid="uid://cw0ylmpcau1o6" path="res://assets/textures/ui/tech_tree/props/rubber_stamp_kit.svg" id="20_stamp_kit"]
+[ext_resource type="Texture2D" uid="uid://c2nj0pd3xij7g" path="res://assets/textures/ui/tech_tree/props/desk_bolts.svg" id="21_bolts"]
+[ext_resource type="Texture2D" uid="uid://dlouytryb3y1l" path="res://assets/textures/ui/tech_tree/props/desk_pencil.svg" id="22_pencil"]
+[ext_resource type="Texture2D" uid="uid://ci8j82nu0mox" path="res://assets/textures/ui/tech_tree/props/blueprint_scrap.svg" id="23_blueprint"]
+[ext_resource type="Texture2D" uid="uid://cbiksswege5ic" path="res://assets/textures/ui/tech_tree/icons/icon_turtle.svg" id="30_turtle"]
+[ext_resource type="Texture2D" uid="uid://ctlatjm6rokhq" path="res://assets/textures/ui/tech_tree/icons/icon_turtle_capacity_2.svg" id="31_cap2"]
+[ext_resource type="Texture2D" uid="uid://jir23xmc52h4" path="res://assets/textures/ui/tech_tree/icons/icon_turtle_capacity_3.svg" id="32_cap3"]
+[ext_resource type="Texture2D" uid="uid://0mqsb8khi2qj" path="res://assets/textures/ui/tech_tree/icons/icon_turtle_speed_2.svg" id="33_spd2"]
+[ext_resource type="Texture2D" uid="uid://dqkwdrp425cjy" path="res://assets/textures/ui/tech_tree/icons/icon_turtle_speed_3.svg" id="34_spd3"]
+[ext_resource type="Texture2D" uid="uid://b3j2tfeolyvae" path="res://assets/textures/ui/tech_tree/icons/icon_vacuum.svg" id="35_vacuum"]
+[ext_resource type="Texture2D" uid="uid://b6lq44tlfrb8l" path="res://assets/textures/ui/tech_tree/icons/icon_conveyor.svg" id="36_conveyor"]
+[ext_resource type="Texture2D" uid="uid://b8dsmflm1lrte" path="res://assets/textures/ui/tech_tree/icons/icon_scanner.svg" id="37_scanner"]
+[ext_resource type="Texture2D" uid="uid://cve4uqpr78o8f" path="res://assets/textures/ui/tech_tree/icons/icon_flipper.svg" id="38_flipper"]
+[ext_resource type="Texture2D" uid="uid://bjhsdqxo2ms77" path="res://assets/textures/ui/tech_tree/icons/icon_fast_motor.svg" id="39_motor"]
+[ext_resource type="Texture2D" uid="uid://bhs0ufg87h2y" path="res://assets/textures/ui/tech_tree/icons/icon_opener.svg" id="40_opener"]
+[ext_resource type="Texture2D" uid="uid://cvrm7mtg6qdmv" path="res://assets/textures/ui/tech_tree/icons/icon_laser_cutter.svg" id="41_laser"]
+[ext_resource type="Texture2D" uid="uid://d1gxi62pd4run" path="res://assets/textures/ui/tech_tree/icons/icon_hydraulic_cutters.svg" id="42_hydraulic"]
+[ext_resource type="Texture2D" uid="uid://ckojx2857rdc0" path="res://assets/textures/ui/tech_tree/icons/icon_confiscator.svg" id="43_confiscator"]
+[ext_resource type="Texture2D" uid="uid://fg5hk4teg5f4" path="res://assets/textures/ui/tech_tree/icons/icon_chute.svg" id="44_chute"]
+[ext_resource type="Texture2D" uid="uid://bqonpx3j5e4e1" path="res://assets/textures/ui/tech_tree/icons/icon_uv_light.svg" id="45_uv"]
+[ext_resource type="Texture2D" uid="uid://cf2t8jx3pceub" path="res://assets/textures/ui/tech_tree/icons/icon_seal_cutters.svg" id="46_cutters"]
+[ext_resource type="Texture2D" uid="uid://bie1b34w0w27m" path="res://assets/textures/ui/tech_tree/icons/icon_lockpick.svg" id="47_lockpick"]
+[ext_resource type="Texture2D" uid="uid://ctmx55qylrik3" path="res://assets/textures/ui/tech_tree/icons/icon_decoder.svg" id="48_decoder"]
+[ext_resource type="Texture2D" uid="uid://bjhsoh2hbsl55" path="res://assets/textures/ui/tech_tree/icons/icon_tape_player.svg" id="49_tape"]
+[ext_resource type="Texture2D" uid="uid://xcod33xmn5d" path="res://assets/textures/ui/tech_tree/icons/icon_cassette_set.svg" id="50_cassettes"]
+[ext_resource type="Texture2D" uid="uid://gkvmerw314i1" path="res://assets/textures/ui/tech_tree/icons/icon_coffee_maker.svg" id="51_coffee"]
+[ext_resource type="Texture2D" uid="uid://biir8wv7ltb8m" path="res://assets/textures/ui/tech_tree/icons/icon_desk_fan.svg" id="52_fan"]
+
+[sub_resource type="StyleBoxFlat" id="TabSelectedStyle"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.85, 0.76, 0.6, 1)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_color = Color(0.38, 0.29, 0.2, 0.78)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="TabUnselectedStyle"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(0.71, 0.6, 0.44, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.29, 0.2, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
 
 [sub_resource type="StyleBoxFlat" id="FolderStack3Style"]
 bg_color = Color(0.65, 0.54, 0.37, 1)
@@ -139,32 +165,28 @@ bg_color = Color(0.82, 0.72, 0.55, 1)
 border_width_top = 2
 border_color = Color(0.42, 0.33, 0.22, 1)
 
-[sub_resource type="StyleBoxFlat" id="TabSelectedStyle"]
-content_margin_left = 14.0
-content_margin_top = 6.0
-content_margin_right = 14.0
-content_margin_bottom = 6.0
-bg_color = Color(0.85, 0.76, 0.6, 1)
-border_width_left = 1
-border_width_top = 2
-border_width_right = 1
-border_color = Color(0.38, 0.29, 0.2, 0.78)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-
-[sub_resource type="StyleBoxFlat" id="TabUnselectedStyle"]
-content_margin_left = 14.0
-content_margin_top = 5.0
-content_margin_right = 14.0
-content_margin_bottom = 5.0
-bg_color = Color(0.71, 0.6, 0.44, 1)
+[sub_resource type="StyleBoxFlat" id="UnderPaperStyle"]
+bg_color = Color(0.9, 0.85, 0.76, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.38, 0.29, 0.2, 0.55)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
+border_color = Color(0.58, 0.52, 0.42, 1)
+shadow_color = Color(0.08, 0.05, 0.02, 0.28)
+shadow_size = 5
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="StyleBoxFlat" id="RedStampFrame"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.65, 0.18, 0.15, 0.08)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.18, 0.15, 1)
 
 [sub_resource type="StyleBoxFlat" id="LegendStripStyle"]
 content_margin_left = 12.0
@@ -179,17 +201,6 @@ border_width_bottom = 1
 border_color = Color(0.66, 0.6, 0.5, 1)
 shadow_color = Color(0.1, 0.07, 0.04, 0.24)
 shadow_size = 4
-shadow_offset = Vector2(2, 3)
-
-[sub_resource type="StyleBoxFlat" id="UnderPaperStyle"]
-bg_color = Color(0.9, 0.85, 0.76, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.58, 0.52, 0.42, 1)
-shadow_color = Color(0.08, 0.05, 0.02, 0.28)
-shadow_size = 5
 shadow_offset = Vector2(2, 3)
 
 [sub_resource type="StyleBoxFlat" id="InspectorSheetStyle"]
@@ -219,19 +230,7 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.17, 0.13, 0.1, 1)
 
-[sub_resource type="StyleBoxFlat" id="RedStampFrame"]
-content_margin_left = 6.0
-content_margin_top = 2.0
-content_margin_right = 6.0
-content_margin_bottom = 2.0
-bg_color = Color(0.65, 0.18, 0.15, 0.08)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.65, 0.18, 0.15, 1)
-
-[node name="TechTreeOverlay" type="ColorRect"]
+[node name="TechTreeOverlay" type="ColorRect" unique_id=1434436644]
 visible = false
 material = ExtResource("4_blur")
 anchors_preset = 15
@@ -245,7 +244,7 @@ script = ExtResource("1_overlay")
 tab_selected_style = SubResource("TabSelectedStyle")
 tab_unselected_style = SubResource("TabUnselectedStyle")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=569106224]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -253,12 +252,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DeskStage" type="Control" parent="Center"]
+[node name="DeskStage" type="Control" parent="Center" unique_id=1865575201]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1192, 726)
 layout_mode = 2
 
-[node name="BlueprintUnder" type="TextureRect" parent="Center/DeskStage"]
+[node name="BlueprintUnder" type="TextureRect" parent="Center/DeskStage" unique_id=1065292697]
 layout_mode = 0
 offset_left = 180.0
 offset_top = 708.0
@@ -268,7 +267,7 @@ mouse_filter = 2
 texture = ExtResource("23_blueprint")
 expand_mode = 1
 
-[node name="PencilUnder" type="TextureRect" parent="Center/DeskStage"]
+[node name="PencilUnder" type="TextureRect" parent="Center/DeskStage" unique_id=515539300]
 layout_mode = 0
 offset_left = 1184.0
 offset_top = 340.0
@@ -278,7 +277,7 @@ mouse_filter = 2
 texture = ExtResource("22_pencil")
 expand_mode = 1
 
-[node name="FolderStack3" type="Panel" parent="Center/DeskStage"]
+[node name="FolderStack3" type="Panel" parent="Center/DeskStage" unique_id=344594006]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -293,7 +292,7 @@ rotation = 0.006
 mouse_filter = 2
 theme_override_styles/panel = SubResource("FolderStack3Style")
 
-[node name="FolderStack2" type="Panel" parent="Center/DeskStage"]
+[node name="FolderStack2" type="Panel" parent="Center/DeskStage" unique_id=1302825811]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -308,7 +307,7 @@ rotation = -0.004
 mouse_filter = 2
 theme_override_styles/panel = SubResource("FolderStack2Style")
 
-[node name="FolderStack1" type="Panel" parent="Center/DeskStage"]
+[node name="FolderStack1" type="Panel" parent="Center/DeskStage" unique_id=255242529]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -323,7 +322,7 @@ rotation = -0.005
 mouse_filter = 2
 theme_override_styles/panel = SubResource("FolderStack1Style")
 
-[node name="ManilaFolder" type="PanelContainer" parent="Center/DeskStage"]
+[node name="ManilaFolder" type="PanelContainer" parent="Center/DeskStage" unique_id=747156922]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -332,11 +331,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("ManilaFolderStyle")
 
-[node name="FolderBgLayer" type="Control" parent="Center/DeskStage/ManilaFolder"]
+[node name="FolderBgLayer" type="Control" parent="Center/DeskStage/ManilaFolder" unique_id=608577913]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="KraftTexture" type="TextureRect" parent="Center/DeskStage/ManilaFolder/FolderBgLayer"]
+[node name="KraftTexture" type="TextureRect" parent="Center/DeskStage/ManilaFolder/FolderBgLayer" unique_id=1035651693]
 modulate = Color(1, 0.97, 0.91, 0.96)
 layout_mode = 1
 anchors_preset = 15
@@ -348,7 +347,7 @@ mouse_filter = 2
 texture = ExtResource("8_kraft")
 stretch_mode = 1
 
-[node name="SpineCrease" type="TextureRect" parent="Center/DeskStage/ManilaFolder/FolderBgLayer"]
+[node name="SpineCrease" type="TextureRect" parent="Center/DeskStage/ManilaFolder/FolderBgLayer" unique_id=920573277]
 layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5
@@ -362,7 +361,7 @@ mouse_filter = 2
 texture = ExtResource("16_crease_v")
 expand_mode = 1
 
-[node name="SplatterLeft" type="TextureRect" parent="Center/DeskStage/ManilaFolder/FolderBgLayer"]
+[node name="SplatterLeft" type="TextureRect" parent="Center/DeskStage/ManilaFolder/FolderBgLayer" unique_id=1641106092]
 modulate = Color(1, 1, 1, 0.55)
 layout_mode = 0
 offset_left = 105.0
@@ -373,7 +372,7 @@ mouse_filter = 2
 texture = ExtResource("15_splatter")
 expand_mode = 1
 
-[node name="SplatterTop" type="TextureRect" parent="Center/DeskStage/ManilaFolder/FolderBgLayer"]
+[node name="SplatterTop" type="TextureRect" parent="Center/DeskStage/ManilaFolder/FolderBgLayer" unique_id=1602600631]
 modulate = Color(1, 1, 1, 0.48)
 layout_mode = 0
 offset_left = 275.0
@@ -384,7 +383,7 @@ mouse_filter = 2
 texture = ExtResource("15_splatter")
 expand_mode = 1
 
-[node name="PocketSheets" type="Control" parent="Center/DeskStage/ManilaFolder/FolderBgLayer"]
+[node name="PocketSheets" type="Control" parent="Center/DeskStage/ManilaFolder/FolderBgLayer" unique_id=1398816272]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -396,7 +395,7 @@ offset_bottom = 102.0
 grow_horizontal = 0
 mouse_filter = 2
 
-[node name="YellowTab1" type="Panel" parent="Center/DeskStage/ManilaFolder/FolderBgLayer/PocketSheets"]
+[node name="YellowTab1" type="Panel" parent="Center/DeskStage/ManilaFolder/FolderBgLayer/PocketSheets" unique_id=1255102573]
 layout_mode = 0
 offset_left = -10.0
 offset_top = -4.0
@@ -406,17 +405,16 @@ rotation = -0.02
 mouse_filter = 2
 theme_override_styles/panel = SubResource("PocketYellow1Style")
 
-[node name="YellowTab2" type="Panel" parent="Center/DeskStage/ManilaFolder/FolderBgLayer/PocketSheets"]
+[node name="YellowTab2" type="Panel" parent="Center/DeskStage/ManilaFolder/FolderBgLayer/PocketSheets" unique_id=500240978]
 layout_mode = 0
 offset_left = 20.0
-offset_top = 0.0
 offset_right = 370.0
 offset_bottom = 36.0
 rotation = -0.012
 mouse_filter = 2
 theme_override_styles/panel = SubResource("PocketYellow2Style")
 
-[node name="CreamTab1" type="Panel" parent="Center/DeskStage/ManilaFolder/FolderBgLayer/PocketSheets"]
+[node name="CreamTab1" type="Panel" parent="Center/DeskStage/ManilaFolder/FolderBgLayer/PocketSheets" unique_id=1072174617]
 layout_mode = 0
 offset_left = 75.0
 offset_top = 8.0
@@ -426,7 +424,7 @@ rotation = 0.008
 mouse_filter = 2
 theme_override_styles/panel = SubResource("PocketCreamStyle")
 
-[node name="PocketLip" type="Panel" parent="Center/DeskStage/ManilaFolder/FolderBgLayer/PocketSheets"]
+[node name="PocketLip" type="Panel" parent="Center/DeskStage/ManilaFolder/FolderBgLayer/PocketSheets" unique_id=2078353920]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -438,26 +436,26 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("PocketLipStyle")
 
-[node name="ContentPad" type="MarginContainer" parent="Center/DeskStage/ManilaFolder"]
+[node name="ContentPad" type="MarginContainer" parent="Center/DeskStage/ManilaFolder" unique_id=1285555828]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 18
 theme_override_constants/margin_bottom = 18
 
-[node name="MainVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad"]
+[node name="MainVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad" unique_id=705977587]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="TopBar" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox"]
+[node name="TopBar" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox" unique_id=1892493205]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TitleStack" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar"]
+[node name="TitleStack" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar" unique_id=1209441947]
 custom_minimum_size = Vector2(540, 58)
 layout_mode = 2
 
-[node name="TitleUnder" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack"]
+[node name="TitleUnder" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack" unique_id=442013760]
 layout_mode = 0
 offset_left = 6.0
 offset_top = 5.0
@@ -467,7 +465,7 @@ rotation = 0.014
 mouse_filter = 2
 theme_override_styles/panel = SubResource("UnderPaperStyle")
 
-[node name="TitleStrip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack"]
+[node name="TitleStrip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack" unique_id=1304810950]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -478,7 +476,7 @@ mouse_filter = 2
 texture = ExtResource("12_header")
 expand_mode = 1
 
-[node name="TitleText" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack"]
+[node name="TitleText" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack" unique_id=1693415455]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -492,48 +490,47 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 1
 
-[node name="TitleMain" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack/TitleText"]
+[node name="TitleMain" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack/TitleText" unique_id=210438455]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 15
 text = "LOST & FOUND // LOST LUGGAGE SERVICE"
 
-[node name="TitleSub" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack/TitleText"]
+[node name="TitleSub" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack/TitleText" unique_id=1000718977]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 11
 text = "// EQUIPMENT PROGRESSION"
 
-[node name="TitleClip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack"]
+[node name="TitleClip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/TitleStack" unique_id=342015100]
 layout_mode = 0
 offset_left = -4.0
-offset_top = 0.0
 offset_right = 18.0
 offset_bottom = 42.0
-pivot_offset = Vector2(11, 21)
 rotation = 1.54
+pivot_offset = Vector2(11, 21)
 mouse_filter = 2
 texture = ExtResource("18_paperclip")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TopSpacer" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar"]
+[node name="TopSpacer" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar" unique_id=376441823]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HudBar" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar"]
+[node name="HudBar" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar" unique_id=1972220392]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 10
 
-[node name="ReceiptStack" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar"]
+[node name="ReceiptStack" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar" unique_id=314990848]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 62)
 layout_mode = 2
 
-[node name="ReceiptUnder" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack"]
+[node name="ReceiptUnder" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack" unique_id=362572898]
 layout_mode = 0
 offset_left = 6.0
 offset_top = 6.0
@@ -543,7 +540,7 @@ rotation = -0.022
 mouse_filter = 2
 theme_override_styles/panel = SubResource("UnderPaperStyle")
 
-[node name="ReceiptPaper" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack"]
+[node name="ReceiptPaper" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack" unique_id=1505032993]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -555,7 +552,7 @@ mouse_filter = 2
 texture = ExtResource("13_receipt")
 expand_mode = 1
 
-[node name="ReceiptVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper"]
+[node name="ReceiptVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper" unique_id=1294715008]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -569,12 +566,12 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="StampFrame" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox"]
+[node name="StampFrame" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox" unique_id=1729789251]
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("RedStampFrame")
 
-[node name="BalanceStampLabel" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox/StampFrame"]
+[node name="BalanceStampLabel" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox/StampFrame" unique_id=250006797]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.18, 0.15, 1)
@@ -583,11 +580,11 @@ theme_override_font_sizes/font_size = 12
 text = "CREDITS: 50 CR"
 horizontal_alignment = 1
 
-[node name="SubRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox"]
+[node name="SubRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox" unique_id=459858188]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="SubLeft" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox/SubRow"]
+[node name="SubLeft" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox/SubRow" unique_id=1891026153]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
@@ -595,7 +592,7 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 9
 text = "CREDITS:"
 
-[node name="BalanceSubLabel" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox/SubRow"]
+[node name="BalanceSubLabel" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar/ReceiptStack/ReceiptPaper/ReceiptVBox/SubRow" unique_id=295639874]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
@@ -604,7 +601,7 @@ theme_override_font_sizes/font_size = 9
 text = "50 CR"
 horizontal_alignment = 2
 
-[node name="CloseButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar"]
+[node name="CloseButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TopBar/HudBar" unique_id=378386799]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(124, 34)
 layout_mode = 2
@@ -612,11 +609,11 @@ size_flags_vertical = 4
 focus_mode = 0
 text = "Close [Tab]"
 
-[node name="TabsRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox"]
+[node name="TabsRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox" unique_id=2094493625]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="TabTreeButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
+[node name="TabTreeButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow" unique_id=133073014]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
@@ -625,7 +622,7 @@ theme_override_styles/pressed = SubResource("TabSelectedStyle")
 theme_override_styles/hover = SubResource("TabSelectedStyle")
 text = "[01] AUTOMATION TREE (15)"
 
-[node name="TabCatalogButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
+[node name="TabCatalogButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow" unique_id=1430910247]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
@@ -634,7 +631,7 @@ theme_override_styles/pressed = SubResource("TabUnselectedStyle")
 theme_override_styles/hover = SubResource("TabSelectedStyle")
 text = "[02] TOOLS & AMENITIES (8)"
 
-[node name="TabBestiaryButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
+[node name="TabBestiaryButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow" unique_id=1796335690]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
@@ -643,7 +640,7 @@ theme_override_styles/pressed = SubResource("TabUnselectedStyle")
 theme_override_styles/hover = SubResource("TabSelectedStyle")
 text = "[03] BESTIARY (32)"
 
-[node name="TabAchievementsButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
+[node name="TabAchievementsButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow" unique_id=278244108]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
@@ -652,11 +649,11 @@ theme_override_styles/pressed = SubResource("TabUnselectedStyle")
 theme_override_styles/hover = SubResource("TabSelectedStyle")
 text = "[04] ACHIEVEMENTS (12)"
 
-[node name="TabBorderFill" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow"]
+[node name="TabBorderFill" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow" unique_id=309433866]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Line" type="ColorRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow/TabBorderFill"]
+[node name="Line" type="ColorRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/TabsRow/TabBorderFill" unique_id=1789277907]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -667,21 +664,21 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.35, 0.27, 0.17, 1)
 
-[node name="Workspace" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox"]
+[node name="Workspace" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox" unique_id=1590746507]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="BoardArea" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace"]
+[node name="BoardArea" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace" unique_id=1189440485]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="BoardHeaderRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea"]
+[node name="BoardHeaderRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea" unique_id=1436773068]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BoardHeading" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow"]
+[node name="BoardHeading" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow" unique_id=1519364376]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -690,12 +687,12 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 13
 text = "[01] AUTOMATION TREE (15)"
 
-[node name="LegendWrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow"]
+[node name="LegendWrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow" unique_id=344429567]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 28)
 layout_mode = 2
 
-[node name="LegendStrip" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap"]
+[node name="LegendStrip" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap" unique_id=983895303]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -705,39 +702,39 @@ grow_vertical = 2
 rotation = -0.005
 theme_override_styles/panel = SubResource("LegendStripStyle")
 
-[node name="LegendRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip"]
+[node name="LegendRow" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip" unique_id=14249200]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="LegReady" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow"]
+[node name="LegReady" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow" unique_id=1759752250]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.41, 0.22, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
 text = "■ Available"
 
-[node name="LegOwned" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow"]
+[node name="LegOwned" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow" unique_id=2114339063]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.61, 0.32, 0.05, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
 text = "■ Installed"
 
-[node name="LegLocked" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow"]
+[node name="LegLocked" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow" unique_id=1793995191]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.21, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
 text = "■ Locked"
 
-[node name="LegDismantled" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow"]
+[node name="LegDismantled" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap/LegendStrip/LegendRow" unique_id=48238473]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.18, 0.15, 1)
 theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 10
 text = "■ Dismantled"
 
-[node name="LegendTape" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap"]
+[node name="LegendTape" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap" unique_id=653588041]
 layout_mode = 0
 offset_left = -16.0
 offset_top = 4.0
@@ -748,7 +745,7 @@ mouse_filter = 2
 texture = ExtResource("14_tape")
 expand_mode = 1
 
-[node name="LegendClip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap"]
+[node name="LegendClip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardHeaderRow/LegendWrap" unique_id=2051507903]
 layout_mode = 0
 offset_left = 332.0
 offset_top = -12.0
@@ -760,12 +757,12 @@ texture = ExtResource("18_paperclip")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BoardStage" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea"]
+[node name="BoardStage" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea" unique_id=487232248]
 custom_minimum_size = Vector2(780, 560)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PanelTree" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage"]
+[node name="PanelTree" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage" unique_id=2088876986]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -774,7 +771,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TreeConnectors" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree"]
+[node name="TreeConnectors" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree" unique_id=266873029]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -785,7 +782,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_connectors")
 
-[node name="TreeVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree"]
+[node name="TreeVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree" unique_id=1747989821]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -794,18 +791,18 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="DagColumns" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox"]
+[node name="DagColumns" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox" unique_id=975194167]
 layout_mode = 2
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="Col1Wrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns"]
+[node name="Col1Wrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns" unique_id=580183565]
 custom_minimum_size = Vector2(256, 178)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="RootsUnder" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap"]
+[node name="RootsUnder" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap" unique_id=116329648]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -820,7 +817,7 @@ rotation = 0.025
 mouse_filter = 2
 theme_override_styles/panel = SubResource("UnderPaperStyle")
 
-[node name="RootsSheet" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap"]
+[node name="RootsSheet" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap" unique_id=2119224988]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -836,7 +833,7 @@ mouse_filter = 2
 texture = ExtResource("11_notebook")
 expand_mode = 1
 
-[node name="Col1Cards" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap"]
+[node name="Col1Cards" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap" unique_id=447576656]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -850,17 +847,17 @@ grow_vertical = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="TurtleNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap/Col1Cards" instance=ExtResource("3_node")]
+[node name="TurtleNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap/Col1Cards" unique_id=1450999032 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"turtle"
 icon_texture = ExtResource("30_turtle")
 
-[node name="ConveyorNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap/Col1Cards" instance=ExtResource("3_node")]
+[node name="ConveyorNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap/Col1Cards" unique_id=1761110587 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"conveyor"
 icon_texture = ExtResource("36_conveyor")
 
-[node name="TapeTop" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap"]
+[node name="TapeTop" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap" unique_id=195346710]
 layout_mode = 0
 offset_left = 96.0
 offset_top = -20.0
@@ -871,7 +868,7 @@ mouse_filter = 2
 texture = ExtResource("14_tape")
 expand_mode = 1
 
-[node name="TapeBottom" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap"]
+[node name="TapeBottom" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col1Wrap" unique_id=367615044]
 layout_mode = 0
 offset_left = 78.0
 offset_top = 180.0
@@ -882,70 +879,70 @@ mouse_filter = 2
 texture = ExtResource("14_tape")
 expand_mode = 1
 
-[node name="Col2Cards" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns"]
+[node name="Col2Cards" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns" unique_id=1951970965]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 7
 
-[node name="Cap2Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" instance=ExtResource("3_node")]
+[node name="Cap2Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" unique_id=976544376 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"turtle_capacity_2"
 icon_texture = ExtResource("31_cap2")
 
-[node name="Spd2Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" instance=ExtResource("3_node")]
+[node name="Spd2Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" unique_id=142312469 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"turtle_speed_2"
 icon_texture = ExtResource("33_spd2")
 
-[node name="ScannerNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" instance=ExtResource("3_node")]
+[node name="ScannerNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" unique_id=491546525 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"scanner"
 icon_texture = ExtResource("37_scanner")
 
-[node name="MotorNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" instance=ExtResource("3_node")]
+[node name="MotorNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col2Cards" unique_id=710583634 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"fast_motor"
 icon_texture = ExtResource("39_motor")
 
-[node name="Col3Cards" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns"]
+[node name="Col3Cards" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns" unique_id=1782803232]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/separation = 7
 
-[node name="Cap3Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" instance=ExtResource("3_node")]
+[node name="Cap3Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" unique_id=706644888 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"turtle_capacity_3"
 icon_texture = ExtResource("32_cap3")
 
-[node name="Spd3Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" instance=ExtResource("3_node")]
+[node name="Spd3Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" unique_id=1229263354 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"turtle_speed_3"
 icon_texture = ExtResource("34_spd3")
 
-[node name="FlipperNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" instance=ExtResource("3_node")]
+[node name="FlipperNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" unique_id=1544361402 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"flipper"
 icon_texture = ExtResource("38_flipper")
 
-[node name="VacuumNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" instance=ExtResource("3_node")]
+[node name="VacuumNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/DagColumns/Col3Cards" unique_id=626022204 instance=ExtResource("3_node")]
 custom_minimum_size = Vector2(226, 78)
 layout_mode = 2
 product_id = &"vacuum"
 icon_texture = ExtResource("35_vacuum")
 note_warning = "Dismantles Turtle for turbine"
 
-[node name="FoldCrease" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox"]
+[node name="FoldCrease" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox" unique_id=355551293]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("17_crease_h")
 expand_mode = 1
 
-[node name="WorkbenchHeader" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox"]
+[node name="WorkbenchHeader" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox" unique_id=858379194]
 layout_mode = 2
 
-[node name="WorkbenchTitle" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchHeader"]
+[node name="WorkbenchTitle" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchHeader" unique_id=1305826516]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
@@ -953,7 +950,7 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "WORKBENCH"
 
-[node name="WorkbenchNote" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchHeader"]
+[node name="WorkbenchNote" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchHeader" unique_id=1255983853]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("6_mono")
@@ -961,52 +958,52 @@ theme_override_font_sizes/font_size = 10
 text = "Opener -> Confiscator + Cutters | Chute: personal bench return"
 horizontal_alignment = 2
 
-[node name="WorkbenchColumns" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox"]
+[node name="WorkbenchColumns" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox" unique_id=1357313808]
 layout_mode = 2
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="WbCol1" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns"]
+[node name="WbCol1" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns" unique_id=1763602615]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="OpenerNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol1" instance=ExtResource("3_node")]
+[node name="OpenerNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol1" unique_id=1267984589 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"opener"
 icon_texture = ExtResource("40_opener")
 
-[node name="WbCol2" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns"]
+[node name="WbCol2" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns" unique_id=1902989412]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 7
 
-[node name="LaserNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol2" instance=ExtResource("3_node")]
+[node name="LaserNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol2" unique_id=1499671416 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"laser_cutter"
 icon_texture = ExtResource("41_laser")
 
-[node name="HydraulicNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol2" instance=ExtResource("3_node")]
+[node name="HydraulicNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol2" unique_id=1328564611 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"hydraulic_cutters"
 icon_texture = ExtResource("42_hydraulic")
 
-[node name="WbCol3" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns"]
+[node name="WbCol3" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns" unique_id=1987499579]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 7
 
-[node name="ConfiscatorNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol3" instance=ExtResource("3_node")]
+[node name="ConfiscatorNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol3" unique_id=379915794 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"confiscator"
 icon_texture = ExtResource("43_confiscator")
 
-[node name="ChuteNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol3" instance=ExtResource("3_node")]
+[node name="ChuteNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelTree/TreeVBox/WorkbenchColumns/WbCol3" unique_id=844877042 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"chute"
 icon_texture = ExtResource("44_chute")
 
-[node name="PanelCatalog" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage"]
+[node name="PanelCatalog" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage" unique_id=1690710362]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -1016,7 +1013,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CatalogConnectors" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog"]
+[node name="CatalogConnectors" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog" unique_id=678547713]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -1027,7 +1024,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_connectors")
 
-[node name="CatalogVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog"]
+[node name="CatalogVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog" unique_id=1896297393]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1036,10 +1033,10 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 16
 
-[node name="ToolsHeader" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
+[node name="ToolsHeader" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox" unique_id=688603376]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsHeader"]
+[node name="Title" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsHeader" unique_id=2049962475]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
@@ -1047,50 +1044,50 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "INSPECTION TOOLS"
 
-[node name="Note" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsHeader"]
+[node name="Note" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsHeader" unique_id=370116272]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("6_mono")
 theme_override_font_sizes/font_size = 10
 text = "Cycle held tools with [Q]"
 
-[node name="ToolsGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
+[node name="ToolsGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox" unique_id=1038397015]
 layout_mode = 2
 theme_override_constants/h_separation = 26
 theme_override_constants/v_separation = 12
 columns = 2
 
-[node name="UvNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsGrid" instance=ExtResource("3_node")]
+[node name="UvNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsGrid" unique_id=1571907534 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"uv_light"
 icon_texture = ExtResource("45_uv")
 
-[node name="CuttersNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsGrid" instance=ExtResource("3_node")]
+[node name="CuttersNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsGrid" unique_id=982419459 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"seal_cutters"
 icon_texture = ExtResource("46_cutters")
 
-[node name="LockpickNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsGrid" instance=ExtResource("3_node")]
+[node name="LockpickNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsGrid" unique_id=1963531217 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"lockpick"
 icon_texture = ExtResource("47_lockpick")
 
-[node name="DecoderNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsGrid" instance=ExtResource("3_node")]
+[node name="DecoderNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/ToolsGrid" unique_id=568269919 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"decoder"
 icon_texture = ExtResource("48_decoder")
 
-[node name="AmenitiesCrease" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
+[node name="AmenitiesCrease" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox" unique_id=1011052327]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("17_crease_h")
 expand_mode = 1
 
-[node name="AmenitiesHeader" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
+[node name="AmenitiesHeader" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox" unique_id=1437088900]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesHeader"]
+[node name="Title" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesHeader" unique_id=1889128746]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
@@ -1098,40 +1095,40 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "SHIFT AMENITIES"
 
-[node name="Note" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesHeader"]
+[node name="Note" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesHeader" unique_id=1745245447]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
 theme_override_fonts/font = ExtResource("6_mono")
 theme_override_font_sizes/font_size = 10
 text = "Tape Deck unlocks Jazz & Synthwave cassettes"
 
-[node name="AmenitiesGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
+[node name="AmenitiesGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox" unique_id=840395177]
 layout_mode = 2
 theme_override_constants/h_separation = 26
 theme_override_constants/v_separation = 12
 columns = 2
 
-[node name="TapeNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesGrid" instance=ExtResource("3_node")]
+[node name="TapeNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesGrid" unique_id=1960140890 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"tape_player"
 icon_texture = ExtResource("49_tape")
 
-[node name="CassettesNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesGrid" instance=ExtResource("3_node")]
+[node name="CassettesNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesGrid" unique_id=1078060785 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"cassette_set"
 icon_texture = ExtResource("50_cassettes")
 
-[node name="CoffeeNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesGrid" instance=ExtResource("3_node")]
+[node name="CoffeeNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesGrid" unique_id=1816902544 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"coffee_maker"
 icon_texture = ExtResource("51_coffee")
 
-[node name="FanNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesGrid" instance=ExtResource("3_node")]
+[node name="FanNode" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/AmenitiesGrid" unique_id=850905588 instance=ExtResource("3_node")]
 layout_mode = 2
 product_id = &"desk_fan"
 icon_texture = ExtResource("52_fan")
 
-[node name="PanelBestiary" type="ScrollContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage"]
+[node name="PanelBestiary" type="ScrollContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage" unique_id=462607543]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -1142,12 +1139,12 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
 
-[node name="BestiaryVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary"]
+[node name="BestiaryVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary" unique_id=1673145791]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="BestiaryStandardHeader" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
+[node name="BestiaryStandardHeader" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox" unique_id=906317018]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
@@ -1155,7 +1152,7 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 13
 text = "STANDARD PASSENGER EFFECTS (0 / 23)"
 
-[node name="BestiaryStandardGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
+[node name="BestiaryStandardGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox" unique_id=780427670]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1163,7 +1160,7 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 3
 
-[node name="BestiarySecretHeader" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
+[node name="BestiarySecretHeader" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox" unique_id=379402067]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.16, 0.12, 1)
@@ -1171,7 +1168,7 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 13
 text = "CLASSIFIED ANOMALIES (0 / 9)"
 
-[node name="BestiarySecretGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox"]
+[node name="BestiarySecretGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary/BestiaryVBox" unique_id=611289625]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1179,7 +1176,7 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 3
 
-[node name="PanelAchievements" type="ScrollContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage"]
+[node name="PanelAchievements" type="ScrollContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage" unique_id=1979844416]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -1190,12 +1187,12 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
 
-[node name="AchievementsVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements"]
+[node name="AchievementsVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements" unique_id=718154698]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="AchievementsSummary" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements/AchievementsVBox"]
+[node name="AchievementsSummary" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements/AchievementsVBox" unique_id=1561540823]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
@@ -1203,7 +1200,7 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 13
 text = "SERVICE COMMENDATIONS: 0 / 12 UNLOCKED"
 
-[node name="AchievementsGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements/AchievementsVBox"]
+[node name="AchievementsGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelAchievements/AchievementsVBox" unique_id=269303237]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1211,14 +1208,14 @@ theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 10
 columns = 2
 
-[node name="InspectorStack" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace"]
+[node name="InspectorStack" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace" unique_id=1288206370]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(292, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 
-[node name="InspectorUnder3" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack"]
+[node name="InspectorUnder3" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack" unique_id=495235764]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1233,7 +1230,7 @@ rotation = 0.028
 mouse_filter = 2
 theme_override_styles/panel = SubResource("UnderPaperStyle")
 
-[node name="InspectorUnder2" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack"]
+[node name="InspectorUnder2" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack" unique_id=230539285]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1248,7 +1245,7 @@ rotation = -0.024
 mouse_filter = 2
 theme_override_styles/panel = SubResource("UnderPaperStyle")
 
-[node name="InspectorUnder1" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack"]
+[node name="InspectorUnder1" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack" unique_id=954281024]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1263,7 +1260,7 @@ rotation = 0.012
 mouse_filter = 2
 theme_override_styles/panel = SubResource("UnderPaperStyle")
 
-[node name="InspectorSheet" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack"]
+[node name="InspectorSheet" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack" unique_id=935136941]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 15
@@ -1273,7 +1270,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("InspectorSheetStyle")
 
-[node name="RuledBg" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet"]
+[node name="RuledBg" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet" unique_id=307445558]
 modulate = Color(1, 1, 1, 0.32)
 layout_mode = 2
 mouse_filter = 2
@@ -1281,23 +1278,23 @@ texture = ExtResource("10_ruled")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="InspPad" type="MarginContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet"]
+[node name="InspPad" type="MarginContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet" unique_id=829002458]
 layout_mode = 2
 theme_override_constants/margin_left = 14
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 18
 
-[node name="InspVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad"]
+[node name="InspVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad" unique_id=44908643]
 custom_minimum_size = Vector2(262, 0)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HeaderBlock" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
+[node name="HeaderBlock" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox" unique_id=1070124630]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="InspCategory" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/HeaderBlock"]
+[node name="InspCategory" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/HeaderBlock" unique_id=774310371]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 0)
 layout_mode = 2
@@ -1306,7 +1303,7 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "LOGISTICS"
 
-[node name="InspTitle" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/HeaderBlock"]
+[node name="InspTitle" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/HeaderBlock" unique_id=326167901]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 0)
 layout_mode = 2
@@ -1316,7 +1313,7 @@ theme_override_font_sizes/font_size = 18
 text = "Baggage Turtle"
 autowrap_mode = 3
 
-[node name="InspDesc" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
+[node name="InspDesc" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox" unique_id=2097575562]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 0)
 layout_mode = 2
@@ -1326,15 +1323,15 @@ theme_override_font_sizes/font_size = 13
 text = "Collects one bag per trip at 1.1 m/s."
 autowrap_mode = 3
 
-[node name="OrderBox" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
+[node name="OrderBox" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox" unique_id=1220544191]
 layout_mode = 2
 theme_override_styles/panel = SubResource("InspectorBoxStyle")
 
-[node name="OrderVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox"]
+[node name="OrderVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox" unique_id=1375101959]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="OrderHead" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
+[node name="OrderHead" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox" unique_id=1473723968]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
@@ -1342,10 +1339,10 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "REQUISITION SPECS"
 
-[node name="RowId" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
+[node name="RowId" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox" unique_id=2040018333]
 layout_mode = 2
 
-[node name="SpecKey0" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowId"]
+[node name="SpecKey0" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowId" unique_id=127379475]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1353,17 +1350,17 @@ theme_override_colors/font_color = Color(0.16, 0.13, 0.1, 1)
 theme_override_font_sizes/font_size = 13
 text = "Module ID:"
 
-[node name="InspId" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowId"]
+[node name="InspId" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowId" unique_id=1017389762]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.08, 0.06, 0.045, 1)
 theme_override_font_sizes/font_size = 13
 text = "&\"turtle\""
 
-[node name="RowPrice" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
+[node name="RowPrice" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox" unique_id=300868218]
 layout_mode = 2
 
-[node name="SpecKey1" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowPrice"]
+[node name="SpecKey1" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowPrice" unique_id=87172470]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1371,7 +1368,7 @@ theme_override_colors/font_color = Color(0.16, 0.13, 0.1, 1)
 theme_override_font_sizes/font_size = 13
 text = "Cost:"
 
-[node name="InspPrice" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowPrice"]
+[node name="InspPrice" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowPrice" unique_id=105232151]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
@@ -1379,10 +1376,10 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 13
 text = "350 CR"
 
-[node name="RowStatus" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox"]
+[node name="RowStatus" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox" unique_id=601831592]
 layout_mode = 2
 
-[node name="SpecKey2" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowStatus"]
+[node name="SpecKey2" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowStatus" unique_id=1021270190]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1390,7 +1387,7 @@ theme_override_colors/font_color = Color(0.16, 0.13, 0.1, 1)
 theme_override_font_sizes/font_size = 13
 text = "Status:"
 
-[node name="InspStatus" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowStatus"]
+[node name="InspStatus" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/OrderBox/OrderVBox/RowStatus" unique_id=595050379]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
@@ -1398,15 +1395,15 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 13
 text = "AVAILABLE"
 
-[node name="ReqsBox" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
+[node name="ReqsBox" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox" unique_id=242158333]
 layout_mode = 2
 theme_override_styles/panel = SubResource("InspectorBoxStyle")
 
-[node name="ReqsWrap" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox"]
+[node name="ReqsWrap" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox" unique_id=166031879]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="ReqsHead" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap"]
+[node name="ReqsHead" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap" unique_id=2102217114]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.06, 0.045, 0.03, 1)
@@ -1414,17 +1411,17 @@ theme_override_fonts/font = ExtResource("7_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "PREREQUISITES"
 
-[node name="InspReqsList" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap"]
+[node name="InspReqsList" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap" unique_id=1254835662]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="ReqRow0" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
+[node name="ReqRow0" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList" unique_id=1309747460]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="ReqIcon0" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow0"]
+[node name="ReqIcon0" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow0" unique_id=1796982198]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(20, 20)
@@ -1434,7 +1431,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ReqLabel0" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow0"]
+[node name="ReqLabel0" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow0" unique_id=1921307488]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
@@ -1443,13 +1440,13 @@ theme_override_font_sizes/font_size = 13
 text = "Base module"
 autowrap_mode = 3
 
-[node name="ReqRow1" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
+[node name="ReqRow1" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList" unique_id=1067608758]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="ReqIcon1" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow1"]
+[node name="ReqIcon1" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow1" unique_id=710266530]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(20, 20)
@@ -1459,7 +1456,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ReqLabel1" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow1"]
+[node name="ReqLabel1" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow1" unique_id=1506506279]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
@@ -1467,13 +1464,13 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 
-[node name="ReqRow2" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList"]
+[node name="ReqRow2" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList" unique_id=91700095]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="ReqIcon2" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow2"]
+[node name="ReqIcon2" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow2" unique_id=1081147277]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(20, 20)
@@ -1483,7 +1480,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ReqLabel2" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow2"]
+[node name="ReqLabel2" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/ReqsBox/ReqsWrap/InspReqsList/ReqRow2" unique_id=1431930596]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
@@ -1491,7 +1488,7 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 
-[node name="InspIcon" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
+[node name="InspIcon" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox" unique_id=259639050]
 unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(0, 88)
@@ -1501,12 +1498,12 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StampBtnWrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
+[node name="StampBtnWrap" type="Control" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox" unique_id=601493432]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 42)
 layout_mode = 2
 
-[node name="BuyButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/StampBtnWrap"]
+[node name="BuyButton" type="Button" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox/StampBtnWrap" unique_id=1863386904]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -1519,7 +1516,7 @@ focus_mode = 0
 theme_type_variation = &"StampButton"
 text = "INSTALL · 350 CR"
 
-[node name="ToastLog" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox"]
+[node name="ToastLog" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox" unique_id=1860790260]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(252, 0)
 layout_mode = 2
@@ -1529,7 +1526,7 @@ theme_override_font_sizes/font_size = 12
 text = "> TERMINAL READY. SELECT MODULE."
 autowrap_mode = 3
 
-[node name="InspectorClip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack"]
+[node name="InspectorClip" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack" unique_id=1591710055]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -1545,7 +1542,7 @@ texture = ExtResource("18_paperclip")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BinderTop" type="TextureRect" parent="Center/DeskStage"]
+[node name="BinderTop" type="TextureRect" parent="Center/DeskStage" unique_id=1123331370]
 layout_mode = 0
 offset_left = -16.0
 offset_top = 200.0
@@ -1556,7 +1553,7 @@ texture = ExtResource("19_binder")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BinderBottom" type="TextureRect" parent="Center/DeskStage"]
+[node name="BinderBottom" type="TextureRect" parent="Center/DeskStage" unique_id=1500289688]
 layout_mode = 0
 offset_left = -18.0
 offset_top = 365.0
@@ -1567,7 +1564,7 @@ texture = ExtResource("19_binder")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BottomClipLeft" type="TextureRect" parent="Center/DeskStage"]
+[node name="BottomClipLeft" type="TextureRect" parent="Center/DeskStage" unique_id=981738317]
 layout_mode = 0
 offset_left = 26.0
 offset_top = 696.0
@@ -1579,7 +1576,7 @@ texture = ExtResource("18_paperclip")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StampKit" type="TextureRect" parent="Center/DeskStage"]
+[node name="StampKit" type="TextureRect" parent="Center/DeskStage" unique_id=1148326870]
 layout_mode = 0
 offset_left = 68.0
 offset_top = 692.0
@@ -1590,7 +1587,7 @@ texture = ExtResource("20_stamp_kit")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="DeskBolts" type="TextureRect" parent="Center/DeskStage"]
+[node name="DeskBolts" type="TextureRect" parent="Center/DeskStage" unique_id=1537975193]
 layout_mode = 0
 offset_left = 740.0
 offset_top = 706.0
@@ -1601,7 +1598,7 @@ texture = ExtResource("21_bolts")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BottomClipRight" type="TextureRect" parent="Center/DeskStage"]
+[node name="BottomClipRight" type="TextureRect" parent="Center/DeskStage" unique_id=610562338]
 layout_mode = 0
 offset_left = 852.0
 offset_top = 698.0
