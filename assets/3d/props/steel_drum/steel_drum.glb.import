@@ -45,17 +45,17 @@ _subresources={
 "Steel drum band": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/steel_drum_band.tres",
-"use_external/path": "res://resources/materials/world/steel_drum_band.tres"
+"use_external/path": "uid://xvhdn1tr3yet"
 },
 "Steel drum enamel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/steel_drum_enamel.tres",
-"use_external/path": "res://resources/materials/world/steel_drum_enamel.tres"
+"use_external/path": "uid://ilsb4cgr1cqi"
 },
 "Steel drum rim": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/steel_drum_rim.tres",
-"use_external/path": "res://resources/materials/world/steel_drum_rim.tres"
+"use_external/path": "uid://4naiemcwjtkh"
 }
 }
 }

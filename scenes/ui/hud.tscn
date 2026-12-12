@@ -27,8 +27,8 @@
 [ext_resource type="Texture2D" uid="uid://ew0606d1ep5w" path="res://assets/textures/ui/tools/tool_seal_cutters.svg" id="26_icon_cutters"]
 [ext_resource type="Texture2D" uid="uid://dn8nyt3y3841n" path="res://assets/textures/ui/tools/tool_lockpick.svg" id="27_icon_lockpick"]
 [ext_resource type="Texture2D" uid="uid://kh3h85iylxfv" path="res://assets/textures/ui/tools/tool_decoder.svg" id="28_icon_decoder"]
-[ext_resource type="PackedScene" path="res://scenes/ui/lockpick_skill_check.tscn" id="29_skill_check"]
-[ext_resource type="PackedScene" path="res://scenes/ui/tech_tree_overlay.tscn" id="30_tech_tree"]
+[ext_resource type="PackedScene" uid="uid://pyb40t63n78o" path="res://scenes/ui/lockpick_skill_check.tscn" id="29_skill_check"]
+[ext_resource type="PackedScene" uid="uid://tqcfkibbeivb" path="res://scenes/ui/tech_tree_overlay.tscn" id="30_tech_tree"]
 [ext_resource type="Texture2D" uid="uid://d23py1kb8eh0w" path="res://assets/textures/ui/tech_tree/tech_tree_hud_icon.svg" id="31_tech_hud_icon"]
 [ext_resource type="Texture2D" uid="uid://ctnfm4j4y8aj6" path="res://assets/textures/ui/credits_emblem.svg" id="32_credits_emblem"]
 
@@ -798,7 +798,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.75, 0.44, 0.95)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 9
-text = "TECH & LOGS"
+text = "BUY UPGRADES"
 
 [node name="Keycap" type="PanelContainer" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row" unique_id=1859839437]
 layout_mode = 2

@@ -1247,7 +1247,7 @@ omni_attenuation = 1.3
 
 [node name="SunWindowRays" parent="Lighting" unique_id=545403298 instance=ExtResource("sun_rays")]
 
-[node name="SunshaftMesh" parent="Lighting/SunWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(545403298, 1236045186) index="0" unique_id=1470109587]
+[node name="SunshaftMesh" parent="Lighting/SunWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(545403298, 954152747) index="0" unique_id=1252460939]
 material_override = ExtResource("sun_rays_material")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_46et5")

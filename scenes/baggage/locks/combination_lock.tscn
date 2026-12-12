@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://cd4sd3004hxi8" path="res://resources/audio/lock_dials.tres" id="3_dials"]
 [ext_resource type="AudioStream" uid="uid://hrttjrgyfp07" path="res://resources/audio/lock_unlocks.tres" id="4_unlocks"]
 [ext_resource type="Material" uid="uid://cod748xbsr6lo" path="res://resources/materials/baggage/dial_patina.tres" id="5_wear"]
-[ext_resource type="PackedScene" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
+[ext_resource type="PackedScene" uid="uid://dvhmprqgfr60u" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.032, 0.033, 0.034)

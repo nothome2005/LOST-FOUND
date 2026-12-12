@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wi8qaeupslht"
-path="res://.godot/imported/clip_07_automation.webp-f288948a6441aa59979ccc23069ea0cd.ctex"
+uid="uid://cajhm1gf1emf5"
+path="res://.godot/imported/clip_06_latches.webp-4011df4e2efd2dd90f248f44d36bbdeb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/ui/tutorial/clip_07_automation.webp"
-dest_files=["res://.godot/imported/clip_07_automation.webp-f288948a6441aa59979ccc23069ea0cd.ctex"]
+source_file="res://assets/textures/ui/tutorial/clip_06_latches.webp"
+dest_files=["res://.godot/imported/clip_06_latches.webp-4011df4e2efd2dd90f248f44d36bbdeb.ctex"]
 
 [params]
 

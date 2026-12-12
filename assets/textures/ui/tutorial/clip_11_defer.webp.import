@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gg423cnbl24h"
-path="res://.godot/imported/clip_05_dial_uv.webp-56540e045bab0b50aca0191d57964771.ctex"
+uid="uid://dyv6gaaup75sf"
+path="res://.godot/imported/clip_11_defer.webp-16ed60424c1debd87bb73562ccb3d4ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/ui/tutorial/clip_05_dial_uv.webp"
-dest_files=["res://.godot/imported/clip_05_dial_uv.webp-56540e045bab0b50aca0191d57964771.ctex"]
+source_file="res://assets/textures/ui/tutorial/clip_11_defer.webp"
+dest_files=["res://.godot/imported/clip_11_defer.webp-16ed60424c1debd87bb73562ccb3d4ab.ctex"]
 
 [params]
 

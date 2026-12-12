@@ -9,6 +9,8 @@ const TutorialKeycaps = preload("res://scripts/ui/tutorial_keycaps.gd")
 # 1. Signals
 signal opened
 signal closed
+## Emitted only by the player confirming the current card.
+signal confirmed
 signal page_changed(page_index: int)
 
 # 2. Exported parameters
@@ -21,7 +23,7 @@ signal page_changed(page_index: int)
 @export var handle_keyboard_input: bool = true
 
 @export_group("Testing")
-## Replays the tutorial from the first encounter on every shift with temporary progress.
+## Replays each shift launched with the editor binary, using temporary progress.
 @export var always_restart_tutorial: bool = false
 
 @export_group("Animation")
@@ -96,7 +98,7 @@ func _ready() -> void:
 
 	_prev_page_button.pressed.connect(prev_page)
 	_next_page_button.pressed.connect(next_page)
-	_confirm_button.pressed.connect(dismiss)
+	_confirm_button.pressed.connect(confirm)
 	UiFeedback.attach_button(_confirm_button, 1.03, 0.97, 0.12)
 	UiFeedback.attach_button(_prev_page_button, 1.08, 0.94, 0.1)
 	UiFeedback.attach_button(_next_page_button, 1.08, 0.94, 0.1)
@@ -128,7 +130,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not handle_keyboard_input or not visible:
 		return
 	if event.is_action_pressed(&"tutorial_confirm"):
-		dismiss()
+		confirm()
 	elif event.is_action_pressed(&"tutorial_previous"):
 		prev_page()
 	elif event.is_action_pressed(&"tutorial_next"):
@@ -162,6 +164,16 @@ func dismiss() -> void:
 	closed.emit()
 
 
+## Acknowledges the page before the coordinator advances the queue.
+func confirm() -> void:
+	if not visible:
+		return
+	_kill_tweens()
+	_set_instant_hidden()
+	confirmed.emit()
+	closed.emit()
+
+
 ## Temporarily hides the presentation while another game overlay owns the UI.
 func set_surface_visible(enabled: bool) -> void:
 	if _right_dock.visible == enabled:
@@ -170,11 +182,17 @@ func set_surface_visible(enabled: bool) -> void:
 	_preview_video.paused = not enabled
 
 
+## Leaves space for the notebook's dock while its surface is visible.
+func get_visible_dock_left() -> float:
+	return _right_dock.get_global_rect().position.x if _right_dock.is_visible_in_tree() else INF
+
+
 ## Keeps the lid and finds visible and clickable beneath a floating card.
 func set_bench_pointer_active(active: bool) -> void:
 	_bottom_half_flip.mouse_filter = Control.MOUSE_FILTER_IGNORE if active else Control.MOUSE_FILTER_STOP
-	_confirm_button.mouse_filter = Control.MOUSE_FILTER_IGNORE if active else Control.MOUSE_FILTER_STOP
-	var pointer_under_card: bool = active and _right_dock.get_global_rect().has_point(get_global_mouse_position())
+	var pointer: Vector2 = get_global_mouse_position()
+	var over_confirm: bool = _confirm_button.is_visible_in_tree() and _confirm_button.get_global_rect().has_point(pointer)
+	var pointer_under_card: bool = active and not over_confirm and _right_dock.get_global_rect().has_point(pointer)
 	_right_dock.modulate.a = 0.12 if pointer_under_card else 1.0
 
 
@@ -185,7 +203,6 @@ func open_notebook(start_page: int = 0) -> void:
 	_apply_page_data(start_page)
 
 	visible = true
-	_start_preview()
 	_top_page_content.modulate.a = 1.0
 	_is_open = false
 	_is_animating = true
@@ -325,6 +342,7 @@ func go_to_page(index: int) -> void:
 
 	_page_tween.tween_callback(func() -> void:
 		_apply_page_data(target_index)
+		_start_preview()
 		_animate_sticky_note()
 		page_changed.emit(_current_page_index)
 	)
@@ -351,6 +369,10 @@ func set_preview_state(rig_y: float, front_angle: float, bottom_angle: float, sh
 	_confirm_anchor.visible = show_confirm
 	_confirm_anchor.modulate.a = 1.0 if show_confirm else 0.0
 	_confirm_anchor.position.y = _CONFIRM_REST_Y
+	if show_bottom:
+		_start_preview()
+	else:
+		_stop_preview()
 
 
 func is_notebook_open() -> bool:
@@ -366,6 +388,7 @@ func _on_unfold_midpoint() -> void:
 	_front_cover_flip.visible = false
 	_bottom_half_flip.visible = true
 	_set_bottom_flip_angle(_HALF_PI_SAFE)
+	_start_preview()
 
 
 func _on_fold_midpoint() -> void:
@@ -435,9 +458,6 @@ func _apply_page_data(index: int) -> void:
 	_stop_preview()
 	_preview_video.stream = page.preview_video
 	_preview_duration = page.preview_duration
-	_preview_video.visible = page.preview_video != null
-	if visible:
-		_start_preview()
 	_instructions_heading.text = TutorialKeycaps.format_bbcode(page.instructions_heading, 17)
 	_instructions_body.text = TutorialKeycaps.format_bbcode(page.instructions_bbcode, 17)
 	_sticky_note.visible = not page.tip_text.strip_edges().is_empty()
@@ -465,6 +485,7 @@ func _set_bottom_flip_angle(angle: float) -> void:
 
 func _stop_preview() -> void:
 	_preview_video.stop()
+	_preview_video.hide()
 	if _preview_tween != null and _preview_tween.is_running():
 		_preview_tween.kill()
 	if _rec_tween != null and _rec_tween.is_running():
@@ -479,6 +500,7 @@ func _start_preview() -> void:
 	_rec_tween.tween_property(_rec_dot, "modulate:a", 0.28, 0.65).set_trans(Tween.TRANS_SINE)
 	_rec_tween.tween_property(_rec_dot, "modulate:a", 1.0, 0.65).set_trans(Tween.TRANS_SINE)
 	if _preview_video.stream != null:
+		_preview_video.show()
 		_preview_video.play()
 		return
 	if _preview_texture.texture == null:

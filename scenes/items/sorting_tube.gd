@@ -11,6 +11,8 @@ enum TubeMode {
 }
 
 signal item_sorted(item_id: StringName, correct_tube: bool)
+## Reports the source suitcase while the sorted item is still valid.
+signal find_sorted(item: FindItem, correct_tube: bool)
 
 const IRIS_ANIMATION: StringName = &"IrisOpen"
 const IRIS_AUDIO_COOLDOWN_MSEC: int = 140
@@ -104,6 +106,11 @@ func _ready() -> void:
 func _on_item_sorted(_item_id: StringName, correct: bool) -> void:
 	_verdict_stamp.mesh = accepted_stamp if correct else rejected_stamp
 	_verdict_stamp.restart()
+
+
+## Locates the intake above the iris for aiming and tutorial markers.
+func get_intake_target() -> Marker3D:
+	return _approach
 
 
 func _apply_mode_visuals() -> void:
@@ -392,6 +399,7 @@ func _finish_suction(item: FindItem) -> void:
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	if d_mgr == null:
 		item_sorted.emit(item_id, true)
+		find_sorted.emit(item, true)
 		return
 
 	var is_prohibited: bool = d_mgr.is_item_prohibited(item_id)
@@ -414,3 +422,4 @@ func _finish_suction(item: FindItem) -> void:
 				_error_audio.play()
 
 	item_sorted.emit(item_id, correct)
+	find_sorted.emit(item, correct)

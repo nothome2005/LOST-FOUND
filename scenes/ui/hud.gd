@@ -508,12 +508,41 @@ func is_tech_tree_open() -> bool:
 	return _tech_tree_open
 
 
+## Returns the active Dossier tab when the overlay is open.
+func get_active_tab() -> StringName:
+	return tech_tree_overlay.get_active_tab() if _tech_tree_open else &""
+
+
+## Provides the selected or suggested product for the shop lesson.
+func get_dossier_browse_product(suggest_tool: bool = true) -> StringName:
+	return tech_tree_overlay.get_tutorial_browse_product(suggest_tool) if _tech_tree_open else &""
+
+
+## The active tool in the HUD hotbar.
+func get_equipped_tool() -> StringName:
+	return _equipped_tool
+
+
+## Reports whether the spotlight has reached the enabled order action.
+func is_tutorial_order_target(target: Control) -> bool:
+	return _tech_tree_open and tech_tree_overlay.is_tutorial_order_target(target)
+
+
+## Identifies the requirements box under the highlighted product.
+func is_tutorial_requirement_target(target: Control) -> bool:
+	return _tech_tree_open and tech_tree_overlay.is_tutorial_requirement_target(target)
+
+
 ## Finds the actual Dossier badge, catalog tab, or owned tool slot for a tutorial spotlight.
 func get_tutorial_target(id: StringName) -> Control:
 	if id == &"catalog":
 		return tech_tree_overlay.get_catalog_tab() if _tech_tree_open else null
+	if id == &"close_dossier":
+		return tech_tree_overlay.get_tutorial_close_target() if _tech_tree_open else null
 	if id == &"dossier":
 		return _tech_tree_hud_badge
+	if id == &"balance":
+		return hud_balance_label
 	if _tech_tree_open:
 		return tech_tree_overlay.get_tutorial_product_target(id)
 	for child: Node in _tool_slots.get_children():
@@ -575,7 +604,7 @@ func _refresh_tech_tree_badge() -> void:
 		return
 	var d_mgr: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	var can_buy_any: bool = false
-	if d_mgr != null and d_mgr.equipment_available:
+	if d_mgr != null:
 		for prod: EquipmentProduct in DirectiveEconomy.EQUIPMENT_CATALOG.products:
 			if not d_mgr.owns_equipment(prod.id) and d_mgr.are_all_requirements_met(prod.id) and d_mgr.balance >= prod.price:
 				can_buy_any = true

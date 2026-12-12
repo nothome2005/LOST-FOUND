@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://wmcamodyq136" path="res://scripts/baggage/baggage_lock.gd" id="1_lock"]
 [ext_resource type="PackedScene" uid="uid://peeng2ord3vp" path="res://assets/3d/automation/padlock/padlock.glb" id="2_model"]
-[ext_resource type="AudioStream" path="res://resources/audio/padlock_unlocks.tres" id="3_audio"]
-[ext_resource type="AudioStream" path="res://resources/audio/padlock_rattles.tres" id="4_rattle"]
-[ext_resource type="PackedScene" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
+[ext_resource type="AudioStream" uid="uid://c8t165awnwkek" path="res://resources/audio/padlock_unlocks.tres" id="3_audio"]
+[ext_resource type="AudioStream" uid="uid://bof64nksytdoi" path="res://resources/audio/padlock_rattles.tres" id="4_rattle"]
+[ext_resource type="PackedScene" uid="uid://dvhmprqgfr60u" path="res://scenes/effects/lock_release_sparks.tscn" id="fx_sparks"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_padlock"]
 size = Vector3(0.056, 0.068, 0.042)

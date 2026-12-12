@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c7tjkp08u2c2g"]
+
+[ext_resource type="Texture2D" uid="uid://bji8oqmoc403f" path="res://assets/textures/world/gpu_decal_hv.png" id="1_albedo"]
+
+[resource]
+resource_name = "GPU High Voltage Decal"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.3
+albedo_texture = ExtResource("1_albedo")
+metallic = 0.05
+roughness = 0.62

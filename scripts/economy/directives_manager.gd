@@ -15,6 +15,8 @@ signal bestiary_updated
 signal achievement_unlocked(achievement_id: StringName, title: String)
 signal tool_experience_changed(stat_key: StringName, count: int)
 signal sorting_streak_changed(streak: int, multiplier: float)
+## Reports the charged credits and cause after the active streak is reset.
+signal penalty_incurred(reason: StringName, amount: int, was_prohibited: bool)
 
 const ContrabandEntry = preload("res://scripts/resources/contraband_entry.gd")
 const ContrabandDirectiveData = preload("res://scripts/resources/contraband_directive_data.gd")
@@ -49,7 +51,7 @@ var unlocked_achievements: Dictionary[StringName, bool] = {}
 var tool_experience: Dictionary[StringName, int] = {}
 var sorting_streak: int = 0
 var consecutive_errors: int = 0
-var equipment_available: bool = false
+var equipment_available: bool = true
 var archived_luggage: int = 0
 var _loose_finds_fifo: Array[Node] = []
 var _circular_timer: Timer
@@ -159,7 +161,7 @@ func _reset_sorting_streak() -> void:
 		sorting_streak_changed.emit(0, 1.0)
 
 
-## Enables orders and installations for the current shift after the cargo ramp opens.
+## Keeps compatibility with callers; equipment is always available for purchase and use.
 func set_equipment_available(available: bool) -> void:
 	if equipment_available == available:
 		return
@@ -169,7 +171,7 @@ func set_equipment_available(available: bool) -> void:
 
 ## Existing orders are kept; dismantled turtle upgrades are disabled once vacuum is installed.
 func is_equipment_active(id: StringName) -> bool:
-	if not equipment_available or not owns_equipment(id):
+	if not owns_equipment(id):
 		return false
 	if String(id).begins_with("turtle") and owns_equipment(&"vacuum"):
 		return false
@@ -178,8 +180,6 @@ func is_equipment_active(id: StringName) -> bool:
 
 ## Charges the catalog price and records ownership before dispatching signals.
 func purchase_equipment(id: StringName) -> bool:
-	if not equipment_available:
-		return false
 	var product: EquipmentProduct = EQUIPMENT_CATALOG.find_product(id)
 	if product == null or owns_equipment(id) or not are_all_requirements_met(id) or balance < product.price:
 		return false
@@ -440,6 +440,7 @@ func record_sorting_error(item_id: StringName, item_display_name: String, penalt
 		"%s is permitted — use Green Tube! (-%d CR · Streak reset)" % [item_display_name, applied_penalty]
 	)
 	notification_posted.emit(title, msg, false)
+	penalty_incurred.emit(&"wrong_tube", applied_penalty, was_prohibited)
 	return applied_penalty
 
 
@@ -464,6 +465,7 @@ func record_contraband_archived_penalty(contraband_count: int) -> int:
 		"%d prohibited item(s) sent to archive (-%d CR · Streak reset)" % [contraband_count, applied_penalty],
 		false
 	)
+	penalty_incurred.emit(&"contraband_archived", applied_penalty, true)
 	return applied_penalty
 
 

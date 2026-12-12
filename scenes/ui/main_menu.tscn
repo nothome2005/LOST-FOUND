@@ -9,7 +9,7 @@
 [ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="9_folder_theme"]
 [ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="10_font_bold"]
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="11_font"]
-[ext_resource type="SystemFont" path="res://resources/ui/fonts/menu_typewriter_bold.tres" id="12_menu_font_bold"]
+[ext_resource type="SystemFont" uid="uid://c4cvoecvop3r4" path="res://resources/ui/fonts/menu_typewriter_bold.tres" id="12_menu_font_bold"]
 [ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="13_transition_sfx"]
 [ext_resource type="Script" uid="uid://b2hxrny1m7gm8" path="res://scripts/ui/scene_transition_canvas.gd" id="14_fade"]
 [ext_resource type="AudioStream" uid="uid://c548q46srbnwn" path="res://resources/audio/main_menu_theme.tres" id="15_music"]

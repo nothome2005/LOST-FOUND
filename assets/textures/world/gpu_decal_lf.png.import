@@ -2,20 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi03wvxtx7yna"
-path="res://.godot/imported/clip_08_shelf_comfort.webp-4e80d5e6c6edd06806e9886c7aaa7439.ctex"
+uid="uid://d0ubx0wwjpfn4"
+path.s3tc="res://.godot/imported/gpu_decal_lf.png-37e01d553d191f0d60002eed62e217f2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/textures/ui/tutorial/clip_08_shelf_comfort.webp"
-dest_files=["res://.godot/imported/clip_08_shelf_comfort.webp-4e80d5e6c6edd06806e9886c7aaa7439.ctex"]
+source_file="res://assets/textures/world/gpu_decal_lf.png"
+dest_files=["res://.godot/imported/gpu_decal_lf.png-37e01d553d191f0d60002eed62e217f2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -24,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

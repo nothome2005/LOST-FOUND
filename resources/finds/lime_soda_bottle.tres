@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="FindItemData" format=3 uid="uid://b3csbhh8v2m8y"]
 
 [ext_resource type="Script" uid="uid://cvcm6a60mb4uk" path="res://scripts/resources/find_item_data.gd" id="1_script"]
-[ext_resource type="Material" path="res://resources/materials/finds/liquid_sprite.tres" id="2_liquid"]
-[ext_resource type="Material" path="res://resources/materials/finds/bottle_glass_green.tres" id="3_glass"]
+[ext_resource type="Material" uid="uid://cx6wxa7olqiga" path="res://resources/materials/finds/liquid_sprite.tres" id="2_liquid"]
+[ext_resource type="Material" uid="uid://dn0gcv8vcfudo" path="res://resources/materials/finds/bottle_glass_green.tres" id="3_glass"]
 [ext_resource type="Script" uid="uid://bh3rgwpyllt7x" path="res://scripts/resources/baggage_item_placement.gd" id="placement_script"]
 
 [sub_resource type="Resource" id="Placement_duck_bag"]

@@ -1396,6 +1396,7 @@ theme_override_font_sizes/font_size = 13
 text = "AVAILABLE"
 
 [node name="ReqsBox" type="PanelContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack/InspectorSheet/InspPad/InspVBox" unique_id=242158333]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("InspectorBoxStyle")
 
