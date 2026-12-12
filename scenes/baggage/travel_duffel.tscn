@@ -29,13 +29,13 @@ transform = Transform3D(0.315, 0, 0, 0, 1, 0, 0, 0, 0.19, 0, 0.148, 0)
 
 [node name="Model" parent="." unique_id=581325598 instance=ExtResource("1_model")]
 
-[node name="ZipperLowerRow" parent="Model/TravelDuffel/FrontFlap" parent_id_path=PackedInt32Array(581325598, 491126058) index="2" unique_id=1224946320]
+[node name="ZipperLowerRow" parent="Model/TravelDuffel/FrontFlap" parent_id_path=PackedInt32Array(581325598, 1788851529) index="2" unique_id=1321768224]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, 0, -0.011)
 
-[node name="FrontFlapGrip" type="Area3D" parent="Model/TravelDuffel/FrontFlap" parent_id_path=PackedInt32Array(581325598, 491126058) index="3" unique_id=1785712277]
+[node name="FrontFlapGrip" type="Area3D" parent="Model/TravelDuffel/FrontFlap" parent_id_path=PackedInt32Array(581325598, 1788851529) index="3" unique_id=1785712277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.103, 0.155)
 collision_layer = 0
 collision_mask = 0
@@ -45,26 +45,26 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/TravelDuffel/FrontFlap/FrontFlapGrip" unique_id=950102173]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/TravelDuffel/Handle" parent_id_path=PackedInt32Array(581325598, 1297684323) index="1" unique_id=971098930]
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/TravelDuffel/Handle" parent_id_path=PackedInt32Array(581325598, 1259864125) index="1" unique_id=971098930]
 transform = Transform3D(-1, 0, 0, 0, 0.275637, -0.961262, 0, -0.961262, -0.275637, -0.052, 0, -0.058)
 visible = false
 mesh = ExtResource("6_tag_mesh")
 
-[node name="BaggageTag" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 1181701762) index="0" unique_id=932725114]
+[node name="BaggageTag" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 61791748) index="0" unique_id=1438573616]
 visible = false
 
-[node name="ZipperPull" parent="Model/TravelDuffel/Lid/LockMount" parent_id_path=PackedInt32Array(581325598, 1597933710) index="0" unique_id=10498756 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
+[node name="ZipperPull" parent="Model/TravelDuffel/Lid/LockMount" parent_id_path=PackedInt32Array(581325598, 1462092844) index="0" unique_id=10498756 node_paths=PackedStringArray("zipper_rows", "zipper_slider_row") instance=ExtResource("2_lock")]
 drag_path = ExtResource("4_zipper_path")
 zipper_rows = [NodePath("../../ZipperUpperRow"), NodePath("../../../FrontFlap/ZipperLowerRow")]
 zipper_slider_row = NodePath("../../ZipperUpperRow")
 
-[node name="ZipperUpperRow" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 1181701762) index="4" unique_id=60451294]
+[node name="ZipperUpperRow" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 61791748) index="4" unique_id=1514250904]
 material_override = ExtResource("5_zipper_teeth")
 extra_cull_margin = 0.02
 gi_mode = 2
 instance_shader_parameters/unzip_offset = Vector3(0, 0, 0.011)
 
-[node name="LidGrip" type="Area3D" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 1181701762) index="5" unique_id=1785712276]
+[node name="LidGrip" type="Area3D" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 61791748) index="5" unique_id=1785712276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.103, -0.155)
 collision_layer = 0
 collision_mask = 0
@@ -74,7 +74,7 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/TravelDuffel/Lid/LidGrip" unique_id=950102172]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="DynamicTag" type="MeshInstance3D" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 1181701762) index="6" unique_id=1050728651]
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/TravelDuffel/Lid" parent_id_path=PackedInt32Array(581325598, 61791748) index="6" unique_id=1050728651]
 transform = Transform3D(-1, 0, 0, 0, 0.669131, -0.743145, 0, -0.743145, -0.669131, -0.055, 0.192, -0.1007)
 visible = false
 mesh = ExtResource("6_tag_mesh")

@@ -2,6 +2,7 @@ class_name TutorialObjectives
 extends Control
 
 const TutorialKeycaps = preload("res://scripts/ui/tutorial_keycaps.gd")
+const CAPTION_MARGIN: float = 8.0
 
 ## Projects tutorial targets and draws one spotlight over a live HUD control.
 
@@ -11,9 +12,14 @@ const TutorialKeycaps = preload("res://scripts/ui/tutorial_keycaps.gd")
 @onready var _anchor: PanelContainer = %InViewAnchor
 @onready var _anchor_label: RichTextLabel = %AnchorLabel
 @onready var _detail_frame: Panel = %DetailFrame
+@onready var _spotlight_shade: Control = %SpotlightShade
 @onready var _spotlight: Panel = %Spotlight
 @onready var _spotlight_caption: PanelContainer = %SpotlightCaption
 @onready var _spotlight_label: RichTextLabel = %SpotlightLabel
+
+## Rightmost available point for captions while the notebook occupies the right dock.
+var caption_right_edge: float = INF
+var _spotlight_text: String = ""
 
 ## Displays a waypoint in the world or along the viewport edge.
 func show_waypoint(camera: Camera3D, target: Node3D, caption: String, height: float) -> void:
@@ -27,6 +33,11 @@ func show_anchor(camera: Camera3D, target: Node3D, caption: String, height: floa
 	_project(_anchor, _anchor_label, camera, target, caption, height, false)
 
 
+## Gives the close-up target precedence over a distant waypoint.
+func has_detail_marker() -> bool:
+	return _anchor.visible or _detail_frame.visible
+
+
 ## Frames a small world feature and places its control cue above it.
 func show_focus(camera: Camera3D, target: Node3D, caption: String, height: float, radius: float) -> void:
 	if not is_instance_valid(target) or camera == null:
@@ -34,11 +45,11 @@ func show_focus(camera: Camera3D, target: Node3D, caption: String, height: float
 		return
 	show_anchor(camera, target, caption, height + radius)
 	var center: Vector3 = target.global_position + Vector3.UP * height
-	if not _anchor.visible or camera.is_position_behind(center):
+	if camera.is_position_behind(center):
 		return
 	var point: Vector2 = camera.unproject_position(center)
 	var side: Vector2 = camera.unproject_position(center + camera.global_basis.x * radius)
-	if not point.is_finite() or not side.is_finite():
+	if not point.is_finite() or not side.is_finite() or not Rect2(Vector2.ZERO, size).has_point(point):
 		return
 	var diameter: float = clampf(point.distance_to(side) * 2.0, 23.0, 115.0)
 	_detail_frame.size = Vector2.ONE * diameter
@@ -47,7 +58,8 @@ func show_focus(camera: Camera3D, target: Node3D, caption: String, height: float
 
 
 ## Positions the pulsing frame over the target's current screen rectangle.
-func show_spotlight(target: Control, caption: String) -> void:
+func show_spotlight(target: Control, caption: String, shade_background: bool = false) -> void:
+	_spotlight_shade.hide()
 	_spotlight.visible = is_instance_valid(target) and target.is_visible_in_tree()
 	_spotlight_caption.visible = _spotlight.visible
 	if not _spotlight.visible:
@@ -57,18 +69,39 @@ func show_spotlight(target: Control, caption: String) -> void:
 		_spotlight.hide()
 		_spotlight_caption.hide()
 		return
-	target_rect = target_rect.grow(3.0)
+	target_rect = target_rect.grow(4.0).intersection(Rect2(Vector2.ZERO, size))
+	if not target_rect.has_area():
+		_spotlight.hide()
+		_spotlight_caption.hide()
+		return
 	_spotlight.position = target_rect.position
 	_spotlight.size = target_rect.size
-	_spotlight_label.text = TutorialKeycaps.format_plain_with_keys(caption, 16)
-	_spotlight_caption.reset_size()
-	var y: float = target_rect.end.y + 5.0
+	if shade_background:
+		_show_spotlight_shade(target_rect)
+	if caption != _spotlight_text:
+		_spotlight_text = caption
+		_spotlight_label.text = TutorialKeycaps.format_plain_with_keys(caption, 20)
+		_spotlight_caption.reset_size()
+	var y: float = target_rect.end.y + 9.0
 	if y + _spotlight_caption.size.y > size.y:
-		y = target_rect.position.y - _spotlight_caption.size.y - 5.0
-	_spotlight_caption.position = Vector2(
-		clampf(target_rect.get_center().x - _spotlight_caption.size.x * 0.5, 8.0, size.x - _spotlight_caption.size.x - 8.0),
-		y
-	)
+		y = target_rect.position.y - _spotlight_caption.size.y - 9.0
+	var preferred: Vector2 = Vector2(target_rect.get_center().x - _spotlight_caption.size.x * 0.5, y)
+	_place_caption(_spotlight_caption, preferred)
+
+
+## Dims the area around the live shop control while preserving its pointer input.
+func _show_spotlight_shade(target: Rect2) -> void:
+	var rects: Array[Rect2] = [
+		Rect2(0.0, 0.0, size.x, target.position.y),
+		Rect2(0.0, target.end.y, size.x, size.y - target.end.y),
+		Rect2(0.0, target.position.y, target.position.x, target.size.y),
+		Rect2(target.end.x, target.position.y, size.x - target.end.x, target.size.y),
+	]
+	for i: int in range(rects.size()):
+		var panel: ColorRect = _spotlight_shade.get_child(i) as ColorRect
+		panel.position = rects[i].position
+		panel.size = rects[i].size
+	_spotlight_shade.show()
 
 
 func _project(panel: PanelContainer, label: RichTextLabel, camera: Camera3D, target: Node3D, caption: String, height: float, edge: bool) -> void:
@@ -107,9 +140,22 @@ func _project(panel: PanelContainer, label: RichTextLabel, camera: Camera3D, tar
 	var vertical_anchor: float = 0.5
 	if in_view:
 		vertical_anchor = 0.0 if direction.y < 0.0 else 1.0
-	panel.position = (point - panel.size * Vector2(0.5, vertical_anchor)).clamp(Vector2(8.0, 8.0), size - panel.size - Vector2(8.0, 8.0))
-	panel.show()
-	if edge:
+	var preferred: Vector2 = point - panel.size * Vector2(0.5, vertical_anchor)
+	var arrow_space: float = 0.0
+	if edge and not in_view and caption_right_edge < size.x:
+		arrow_space = maxf(direction.x, 0.0) * 46.0
+	_place_caption(panel, preferred, arrow_space)
+	if edge and panel.visible:
 		var offset: float = panel.size.dot(direction.abs()) * 0.5 + 25.0
 		_waypoint_direction.position = projected_target - direction * 25.0 if in_view else panel.get_rect().get_center() + direction * offset
 		_waypoint_direction.rotation = direction.angle()
+
+
+## Fits the caption into the available HUD space while leaving its target in place.
+func _place_caption(panel: PanelContainer, preferred: Vector2, arrow_space: float = 0.0) -> void:
+	var margin: Vector2 = Vector2.ONE * CAPTION_MARGIN
+	var available: Vector2 = Vector2(minf(size.x, caption_right_edge) - arrow_space, size.y)
+	var last_position: Vector2 = available - panel.size - margin
+	panel.visible = last_position.x >= margin.x and last_position.y >= margin.y
+	if panel.visible:
+		panel.position = preferred.clamp(margin, last_position)

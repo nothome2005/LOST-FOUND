@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dgi4770sxebvh" path="res://scripts/ui/tutorial_coordinator.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://c2m6pgmjm22r6" path="res://scenes/ui/tutorial_notebook.tscn" id="2"]
 [ext_resource type="Resource" uid="uid://bbosq7pujob16" path="res://resources/ui/tutorial_pages_en.tres" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_markers.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://dmgniyirp2lfi" path="res://scenes/ui/tutorial_markers.tscn" id="4"]
 [ext_resource type="Script" uid="uid://bivceyjcf00fj" path="res://scripts/ui/tutorial_bench_hints.gd" id="5"]
 
 [node name="TutorialCoordinator" type="CanvasLayer" unique_id=815055518]
@@ -13,11 +13,10 @@ script = ExtResource("1")
 
 [node name="TutorialMarkers" parent="." unique_id=1758312256 instance=ExtResource("4")]
 unique_name_in_owner = true
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="TutorialNotebook" parent="." unique_id=995872859 instance=ExtResource("2")]
 unique_name_in_owner = true
+z_index = 3
 notebook_data = ExtResource("3")
 open_on_ready = false
 handle_keyboard_input = false
@@ -52,8 +51,11 @@ wait_time = 3.0
 one_shot = true
 
 [connection signal="closed" from="TutorialNotebook" to="." method="_on_notebook_closed"]
+[connection signal="confirmed" from="TutorialNotebook" to="." method="_on_notebook_confirmed"]
 [connection signal="secret_found" from="BenchHints" to="." method="_on_secret_found"]
 [connection signal="step_completed" from="BenchHints" to="." method="_complete_step"]
 [connection signal="step_discovered" from="BenchHints" to="." method="_on_bench_step"]
+[connection signal="starter_ready_for_archive" from="BenchHints" to="." method="_on_starter_ready_for_archive"]
+[connection signal="starter_closed_empty" from="BenchHints" to="." method="_finish_starter_sorting"]
 [connection signal="timeout" from="StartupTimer" to="." method="_on_start_timer"]
 [connection signal="timeout" from="BoardTimer" to="." method="_on_board_done"]

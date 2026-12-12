@@ -27,6 +27,7 @@ var special_find: StringName
 var requires_review: bool
 var _needs_uv: bool
 var _uv_exposure: float = 0.0
+var _uv_clue_revealed: bool = false
 var _opening: BaggageOpening
 var _lid: Node3D
 var _lid_rest_transform: Transform3D = Transform3D.IDENTITY
@@ -40,6 +41,11 @@ func has_uv_clue() -> bool:
 ## Locates the surface that reveals the clue under the UV lamp.
 func get_uv_clue_target() -> Node3D:
 	return _clue if _needs_uv else null
+
+
+## Remembers that the player lit the ink long enough to read it.
+func has_revealed_uv_clue() -> bool:
+	return _uv_clue_revealed
 
 
 ## Assigns the shipment code and evidence once for each live bag.
@@ -183,6 +189,8 @@ func _physics_process(delta: float) -> void:
 	if is_equal_approx(next_exposure, _uv_exposure):
 		return
 	_uv_exposure = next_exposure
+	if _uv_exposure >= 0.75:
+		_uv_clue_revealed = true
 	_ink.set_instance_shader_parameter(&"uv_exposure", _uv_exposure)
 
 

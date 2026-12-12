@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://cyujvunkbhwe6" path="res://resources/audio/bag_opens.tres" id="4_opens"]
 [ext_resource type="QuadMesh" uid="uid://1uvn314b3xee" path="res://resources/meshes/baggage/sticker_quad.tres" id="5_sticker_quad"]
 [ext_resource type="ArrayMesh" uid="uid://j5h1h42dfn3a" path="res://resources/meshes/baggage/baggage_tag.res" id="6_tag_mesh"]
-[ext_resource type="ArrayMesh" path="res://resources/meshes/baggage/baggage_tag_flat.res" id="7_tag_flat_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://mt5jdmktl7ig" path="res://resources/meshes/baggage/baggage_tag_flat.res" id="7_tag_flat_mesh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.3, 0.082, 0.092)
@@ -26,15 +26,15 @@ transform = Transform3D(0.265, 0, 0, 0, 1, 0, 0, 0, 0.18, 0, 0.133, 0)
 
 [node name="Model" parent="." unique_id=404085952 instance=ExtResource("1_model")]
 
-[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/MetalCase/Handle" parent_id_path=PackedInt32Array(404085952, 287237491) index="1" unique_id=186617867]
+[node name="DynamicTagHandle" type="MeshInstance3D" parent="Model/MetalCase/Handle" parent_id_path=PackedInt32Array(404085952, 821267830) index="1" unique_id=186617867]
 transform = Transform3D(-1, 0, 0, 0, 0.438371, -0.898794, 0, -0.898794, -0.438371, -0.048, 0, -0.058)
 visible = false
 mesh = ExtResource("6_tag_mesh")
 
-[node name="BaggageTag" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1093676691) index="0" unique_id=41088612]
+[node name="BaggageTag" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1126589779) index="0" unique_id=247696579]
 visible = false
 
-[node name="LidGrip" type="Area3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1093676691) index="4" unique_id=1674947556]
+[node name="LidGrip" type="Area3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1126589779) index="4" unique_id=1674947556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, -0.321)
 collision_layer = 0
 collision_mask = 0
@@ -44,18 +44,18 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Model/MetalCase/Lid/LidGrip" unique_id=880444990]
 shape = SubResource("BoxShape3D_lid_grip")
 
-[node name="Sticker" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1093676691) index="5" unique_id=1674947557]
+[node name="Sticker" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1126589779) index="5" unique_id=1674947557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.146, 0.055, -0.193)
 mesh = ExtResource("5_sticker_quad")
 
-[node name="DynamicTag" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1093676691) index="6" unique_id=770644905]
+[node name="DynamicTag" type="MeshInstance3D" parent="Model/MetalCase/Lid" parent_id_path=PackedInt32Array(404085952, 1126589779) index="6" unique_id=770644905]
 transform = Transform3D(-0.062781, 0, 0.897808, 0, 1, 0, -0.897808, 0, -0.062781, -0.12, 0.0434, -0.311)
 visible = false
 mesh = ExtResource("7_tag_flat_mesh")
 
-[node name="ToggleLatch" parent="Model/MetalCase/LockMountLeft" parent_id_path=PackedInt32Array(404085952, 1465116000) index="0" unique_id=1189183508 instance=ExtResource("2_lock")]
+[node name="ToggleLatch" parent="Model/MetalCase/LockMountLeft" parent_id_path=PackedInt32Array(404085952, 207243940) index="0" unique_id=1189183508 instance=ExtResource("2_lock")]
 
-[node name="ToggleLatch" parent="Model/MetalCase/LockMountRight" parent_id_path=PackedInt32Array(404085952, 995684144) index="0" unique_id=217947980 instance=ExtResource("2_lock")]
+[node name="ToggleLatch" parent="Model/MetalCase/LockMountRight" parent_id_path=PackedInt32Array(404085952, 1124026367) index="0" unique_id=217947980 instance=ExtResource("2_lock")]
 
 [node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1996054280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

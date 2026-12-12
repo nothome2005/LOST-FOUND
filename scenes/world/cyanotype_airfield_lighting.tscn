@@ -45,7 +45,7 @@ spot_angle_attenuation = 1.65
 
 [node name="MoonWindowRays" parent="." unique_id=1946874975 instance=ExtResource("1_rays")]
 
-[node name="SunshaftMesh" parent="MoonWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(1946874975, 1236045186) index="0" unique_id=1470109587]
+[node name="SunshaftMesh" parent="MoonWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(1946874975, 954152747) index="0" unique_id=1252460939]
 material_override = ExtResource("2_rays")
 cast_shadow = 0
 

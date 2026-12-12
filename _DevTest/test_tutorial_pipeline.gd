@@ -1,6 +1,22 @@
 extends SceneTree
 
+const MAIN: String = "res://scenes/world/main.tscn"
+const MANUAL: String = "res://resources/ui/tutorial_pages_en.tres"
+const METAL_CASE: PackedScene = preload("res://scenes/items/metal_case.tscn")
+const TRUNK: PackedScene = preload("res://scenes/items/leather_trunk.tscn")
+const FIND: PackedScene = preload("res://scenes/items/find_item.tscn")
+
 var _failures: int = 0
+var _settings: GameSettings
+var _economy: DirectiveEconomy
+var _world: Node3D
+var _director: CanvasLayer
+var _notebook: TutorialNotebook
+var _bench: StaticBody3D
+var _hints: TutorialBenchHints
+var _interaction: RayCast3D
+var _hud: CanvasLayer
+var _penalties: Array[Array] = []
 
 
 func _initialize() -> void:
@@ -8,177 +24,551 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var visual_check: bool = OS.get_cmdline_user_args().has("--capture-notebook")
-	if visual_check:
+	_settings = root.get_node("Settings")
+	_economy = root.get_node("Directives")
+	if OS.get_cmdline_user_args().has("--capture-shop-guide"):
 		root.mode = Window.MODE_WINDOWED
-	root.size = Vector2i(1280, 800)
-	var main_scene: PackedScene = load("res://scenes/world/main.tscn")
-	await _check_arrival_intro(main_scene, visual_check)
-	var main: Node = main_scene.instantiate()
-	var notebook: TutorialNotebook = main.get_node("TutorialCoordinator/TutorialNotebook")
-	notebook.always_restart_tutorial = false
-	root.add_child(main)
-	current_scene = main
-	main.get_node("Player/%Interaction").set_physics_process(false)
-	var resume_visual_check: Callable = func() -> void:
-		if paused:
-			main.set_paused(false)
-	if visual_check:
-		process_frame.connect(resume_visual_check)
-	await process_frame
-	var director: Node = main.get_node_or_null("TutorialCoordinator")
-	_check(director != null, "The hangar runs the tutorial coordinator")
-	var pages_path: String = "res://resources/ui/tutorial_pages_en.tres"
-	_check(ResourceLoader.exists(pages_path), "The hangar has an English field manual")
-	if director != null and ResourceLoader.exists(pages_path):
-		var manual: TutorialNotebookData = load(pages_path) as TutorialNotebookData
-		_check(manual.pages.size() == 8, "The manual contains eight steps")
-		var settings: GameSettings = root.get_node("Settings")
-		var economy: DirectiveEconomy = root.get_node("Directives")
-		var old_seen: Array[StringName] = settings.seen_tutorial_steps.duplicate()
-		var old_enabled: bool = settings.show_tutorial_hints
-		var old_secrets: bool = settings.secrets_enabled
-		settings.secrets_enabled = false
-		settings.seen_tutorial_steps.clear()
-		settings.set_show_tutorial_hints(true)
-		_check(not economy.equipment_available, "First shift starts with the Dossier shop locked")
-		economy.balance = 200
-		var dossier: TechTreeOverlay = main.get_node("HUD/%TechTreeOverlay")
-		dossier._on_node_selected(&"seal_cutters")
-		var order_button: Button = dossier.get_node("%BuyButton")
-		_check(order_button.disabled, "The Dossier visibly locks the order control before arrival")
-		_check(not economy.purchase_equipment(&"seal_cutters") and economy.balance == 200,
-			"The Dossier cannot accept an order before arrival")
-		director.get_node("StartupTimer").timeout.emit()
-		_check(notebook.visible, "The startup timer shows the first card")
-		_check(notebook.get_node("%InstructionsRichText").text.contains("Security Board"),
-			"The first card explains the board before any bag is opened")
-		var starter_case: PileBag = main.get_node("Baggage/StarterCase")
-		var decoy_bag: PileBag = main.get_node("Baggage/PinkBag")
-		main.get_node("Player/%Interaction").item_picked_up.emit(decoy_bag)
-		_check(director.get("_guided_case") == starter_case,
-			"Picking up a different bag does not redirect the introductory waypoint")
-		if visual_check:
-			await _check_waypoint_motion(main, starter_case)
-		_check(not notebook.get_node("%NextPageButton").is_visible_in_tree(), "A popup has no page-turn button")
-		main.get_node("LandingSequence").sequence_finished.emit()
-		_check(economy.equipment_available, "Arrival unlocks the Dossier shop")
-		_check(not order_button.disabled, "The affordable order becomes available after arrival")
-		_check(notebook.get_node("%StepTitleLabel").text == "BAGGAGE INSPECTION", "Arrival queues its own card")
-		_press_key(KEY_ENTER)
-		_check(notebook.get_node("%StepTitleLabel").text == "DOSSIER & SHOP", "Enter dismisses the first card and advances the queue")
-		var hud: CanvasLayer = main.get_node("HUD")
-		hud.open_tech_tree()
-		_check(not notebook.visible, "Opening the Dossier dismisses its tutorial")
-		_check(is_instance_valid(dossier.get_tutorial_product_target(&"seal_cutters")),
-			"The Dossier can point the player to the exact tool or its tab")
-		hud.close_tech_tree()
-		await dossier.closed
-		director.discover(&"inspection_basics")
-		_check(not notebook.visible, "Repeated encounters do not show a popup")
-		var bench: StaticBody3D = main.get_node("Hangar/%Workbench")
-		var starter: RigidBody3D = main.get_node("Baggage/StarterCase")
-		_check(bench.place_item(starter), "The production bench accepts the starter case")
-		var docked_case: Suitcase = bench.get("item") as Suitcase
-		_check(docked_case.is_in_group(&"tutorial_starter") and docked_case.bag_color.is_equal_approx(Color(0.16, 0.39, 0.56)),
-			"The fixed blue starter suitcase keeps its identity and color after docking")
-		main.get_node("Player/%Interaction").baggage_docked_on_workbench.emit(docked_case)
-		_check(is_instance_valid(director.get_node("BenchHints").get_starter_zipper()),
-			"The inspection hint targets the actual zipper slider")
-		docked_case.opening.auto_open(0.08, true)
-		await docked_case.opening.opened
-		_check(not notebook.visible, "The lid cracking open does not skip the opening action")
-		while docked_case.opening.get_lid_progress() < 0.45:
-			await docked_case.opening.lid_progress_changed
-		_check(notebook.get_node("%StepTitleLabel").text == "SORTING & CONTRABAND", "An opened lid introduces sorting")
-		var matching_find: FindItem = director.get_node("BenchHints").get_board_match() as FindItem
-		_check(is_instance_valid(matching_find) and economy.is_item_prohibited(matching_find.item_id),
-			"The board match highlights the real find inside the open case")
-		var green_tube: SortingTube = bench.get_node("GreenSortingTube")
-		var red_tube: SortingTube = bench.get_node("RedSortingTube")
-		var compartment: BaggageCompartment = docked_case.get_compartment()
-		_check(compartment.live_items.size() == 3 and compartment.live_items.has(&"wristwatch"),
-			"The starter contains the board-listed item and two more finds")
-		green_tube.item_sorted.emit(&"travel_mug", false)
-		_check(notebook.visible, "An incorrect sort keeps the current tutorial visible")
-		_check(hud.get_node("%SpeechLabel").text.contains("Use the red tube"),
-			"An item rejected by the green tube explains the red route")
-		for item: FindItem in compartment.live_items.values():
-			var removed_pose: Transform3D = item.global_transform
-			removed_pose.origin += Vector3.BACK * 3.0
-			compartment.put_item_outside(item, main, removed_pose)
-		_check(not director.get("_encountered").has(&"archive_lift"),
-			"An empty case alone does not advance to the lift tutorial")
-		red_tube.item_sorted.emit(&"wristwatch", true)
-		_check(notebook.get_node("%StepTitleLabel").text == "SORTING & CONTRABAND", "A red sort alone does not complete practice")
-		green_tube.item_sorted.emit(&"travel_mug", true)
-		_check(notebook.get_node("%StepTitleLabel").text == "SORTING & CONTRABAND", "One green and one red still leave a green sort")
-		green_tube.item_sorted.emit(&"folded_scarf", true)
-		_check(notebook.get_node("%StepTitleLabel").text == "ARCHIVE LIFT", "Two green sorts and one red advance to the lift")
-		main.get_node("Player/%Interaction").report_lid_blocks_pickup(docked_case)
-		_check(hud.get_node("%SpeechLabel").text == "CLOSE THE LID TO PICK UP",
-			"An open case explains why it cannot be picked up")
-		if visual_check:
-			await _check_lid_under_card(main, notebook, docked_case)
-		settings.set_show_tutorial_hints(false)
-		_check(not notebook.visible, "Disabling hints immediately hides a popup")
-		_press_key(KEY_F1)
-		_check(notebook.visible, "Disabling tips preserves access to the manual")
-		_check(not notebook.get_node("%NextPageButton").disabled, "The manual can page through unlocked cards")
-		await notebook.opened
-		_press_key(KEY_D)
-		await notebook.page_changed
-		_check(notebook.get_node("%StepTitleLabel").text == "SORTING & CONTRABAND", "D advances the manual in chapter order")
-		var stored: ConfigFile = ConfigFile.new()
-		var load_error: Error = stored.load("user://settings.cfg")
-		var seen: Array = stored.get_value("tutorial", "seen_steps", [])
-		_check(load_error == OK and seen.has(&"inspection_basics") and seen.has(&"archive_lift"),
-			"Seen steps are persisted (load %s, disk %s, memory %s)" % [load_error, seen, settings.seen_tutorial_steps])
-		_check_media(manual)
-		if visual_check:
-			await _capture_pages(notebook, manual)
-		notebook.dismiss()
-		settings.seen_tutorial_steps.assign(old_seen)
-		settings.secrets_enabled = old_secrets
-		settings.set_show_tutorial_hints(old_enabled)
-		settings.save_settings()
-		economy.balance = 200
-		_check(economy.purchase_equipment(&"seal_cutters"), "Tools are purchasable after arrival")
-	if visual_check:
-		process_frame.disconnect(resume_visual_check)
-	main.queue_free()
+		await process_frame
+		root.size = Vector2i(1280, 800)
+		await _check_locks_and_shop(true)
+		_world.queue_free()
+		await process_frame
+		quit(1 if _failures else 0)
+		return
+	if OS.get_cmdline_user_args().has("--capture-zipper-caption"):
+		root.mode = Window.MODE_WINDOWED
+		await process_frame
+		root.size = Vector2i(1280, 800)
+		await _check_zipper_caption(true)
+		quit(1 if _failures else 0)
+		return
+	var before: Array[StringName] = _settings.seen_tutorial_steps.duplicate()
+	var previous_hints: bool = _settings.show_tutorial_hints
+	_economy.penalty_incurred.connect(_remember_penalty)
+	await _check_arrival_intro()
+	await _check_editor_replay()
+	await _check_zipper_caption()
+	await _check_starter_sorts()
+	await _check_alternative_exits()
+	await _check_early_archive()
+	await _check_affordability()
+	await _check_locks_and_shop()
+	await _check_automation_and_shelf()
+	_check_media()
+	_world.queue_free()
 	await process_frame
 	await process_frame
-	var next_shift: Node = main_scene.instantiate()
-	var next_notebook: TutorialNotebook = next_shift.get_node("TutorialCoordinator/TutorialNotebook")
-	next_notebook.always_restart_tutorial = true
-	var profile: GameSettings = root.get_node("Settings")
-	var previous_steps: Array[StringName] = profile.seen_tutorial_steps.duplicate()
-	var previous_hints: bool = profile.show_tutorial_hints
-	profile.seen_tutorial_steps.assign([&"inspection_basics", &"dossier_and_shop"])
-	profile.set_show_tutorial_hints(true)
-	root.add_child(next_shift)
-	var shift_economy: DirectiveEconomy = root.get_node("Directives")
-	_check(shift_economy.owns_equipment(&"seal_cutters") and not shift_economy.is_equipment_active(&"seal_cutters"),
-		"A new shift keeps owned tools inactive until arrival")
-	next_shift.get_node("TutorialCoordinator/StartupTimer").timeout.emit()
-	_check(next_notebook.visible and next_notebook.get_node("%StepTitleLabel").text == "BAGGAGE INSPECTION",
-		"Replay starts at the first card even when it is already in the profile")
-	next_shift.get_node("TutorialCoordinator/BenchHints").step_completed.emit(&"inspection_basics")
-	_check(not next_notebook.visible, "Opening the first bag dismisses the inspection tutorial")
-	next_shift.get_node("LandingSequence").sequence_finished.emit()
-	_check(next_notebook.visible and next_notebook.get_node("%StepTitleLabel").text == "DOSSIER & SHOP",
-		"Replay also shows later cards when their gameplay events occur")
-	next_notebook.dismiss()
-	next_shift.get_node("TutorialCoordinator").discover(&"archive_lift")
-	_check(not profile.seen_tutorial_steps.has(&"archive_lift"), "Replay progress stays out of the profile")
-	profile.seen_tutorial_steps.assign(previous_steps)
-	profile.set_show_tutorial_hints(previous_hints)
-	profile.save_settings()
-	next_shift.free()
+	_settings.seen_tutorial_steps.assign(before)
+	_settings.set_show_tutorial_hints(previous_hints)
+	_settings.save_settings()
 	if _failures == 0:
-		print("PASS: Tutorial triggers, queue, key bindings, profile and media")
-	quit(_failures)
+		print("PASS: Tutorial V2 triggers, sorting recovery, batch archive, locks, Dossier, profile and media")
+	quit(1 if _failures else 0)
+
+
+func _new_shift(replay: bool = false) -> void:
+	if is_instance_valid(_world):
+		_world.queue_free()
+		await process_frame
+	_settings.secrets_enabled = false
+	_settings.seen_tutorial_steps.clear()
+	if replay:
+		_settings.seen_tutorial_steps.assign([&"inspection_basics"])
+	_settings.set_show_tutorial_hints(true)
+	_economy.balance = 40
+	_economy.sorting_streak = 0
+	_economy.consecutive_errors = 0
+	_penalties.clear()
+	var scene: PackedScene = load(MAIN) as PackedScene
+	_world = scene.instantiate() as Node3D
+	_director = _world.get_node("%TutorialCoordinator")
+	_notebook = _director.get_node("%TutorialNotebook")
+	if not replay:
+		_notebook.always_restart_tutorial = false
+	root.add_child(_world)
+	current_scene = _world
+	_hints = _director.get_node("%BenchHints")
+	_hud = _world.get_node("%HUD")
+	_bench = _world.get_node("Hangar/%Workbench")
+	_interaction = _world.get_node("Player/%Interaction")
+	_interaction.set_physics_process(false)
+	_director.get_node("%StartupTimer").stop()
+
+
+func _check_arrival_intro() -> void:
+	await _new_shift()
+	_world.start_arrival_intro()
+	var actor: CharacterBody3D = _world.get_node("%Player")
+	var door: HangarDoor = _world.get_node("Hangar/Architecture/Walls/RightFront")
+	var intro: Node = _world.get_node("%ArrivalIntro")
+	_check(actor.global_position.x > door.global_position.x and not actor.is_physics_processing(),
+		"The intro starts outside with movement disabled")
+	var crossed_open_door: bool = false
+	var deadline: SceneTreeTimer = create_timer(18.0)
+	while intro.is_running() and deadline.time_left > 0.0:
+		await process_frame
+		if door.is_fully_open() and actor.global_position.x < door.global_position.x:
+			crossed_open_door = true
+	_check(crossed_open_door and not door.is_open and actor.is_physics_processing(),
+		"The player crosses the open door and regains controls once it shuts")
+	var camera: Camera3D = actor.get_node("%Camera3D")
+	var starter: PileBag = _world.get_node("Baggage/StarterCase")
+	_check((-camera.global_basis.z).dot(camera.global_position.direction_to(starter.global_position)) > 0.9,
+		"The intro ends facing the starter case")
+	_check(not _notebook.visible and not _director.get_node("%StartupTimer").is_stopped(),
+		"The 1.5-second startup timer begins when the intro returns control")
+	_director.get_node("%StartupTimer").timeout.emit()
+	actor.set_physics_process(false)
+	await _look_at_security_board()
+	_check(not _notebook.visible, "Looking at the board before pickup leaves the notebook closed")
+	_pick_up_starter(starter)
+	camera.look_at(camera.global_position + Vector3.BACK)
+	await create_timer(0.85).timeout
+	_check(not _notebook.visible, "Picking up the case and facing away leaves the notebook closed")
+	await _look_at_security_board()
+	_check(_title() == "BAGGAGE INSPECTION", "Reading the board with the starter opens the unpacking card")
+	var instructions: RichTextLabel = _notebook.get_node("%InstructionsRichText")
+	_check(instructions.text.contains("workbench") and not instructions.text.contains("Security Board"),
+		"The card starts with the next action at the bench")
+	await process_frame
+	await process_frame
+	var waypoint: RichTextLabel = _director.get_node("%TutorialMarkers/%WaypointLabel")
+	_check(waypoint.text.contains("DROP ON BENCH"), "Reading the board advances the waypoint to the bench")
+
+
+func _check_editor_replay() -> void:
+	await _new_shift(true)
+	_check(_notebook.always_restart_tutorial, "The hangar inherits the editor replay option from the notebook scene")
+	var startup: Timer = _director.get_node("%StartupTimer")
+	startup.start()
+	await startup.timeout
+	_check(not _notebook.visible, "Editor replay still starts with the world waypoint")
+	_pick_up_starter(_world.get_node("Baggage/StarterCase") as PileBag)
+	await _look_at_security_board()
+	_check(_title() == "BAGGAGE INSPECTION", "Editor replay opens the first card after the board even when the profile has seen it")
+	_notebook.confirm()
+	_director.discover(&"dossier_and_shop")
+	_check(_title() == "DOSSIER & SHOP" and not _settings.seen_tutorial_steps.has(&"dossier_and_shop"),
+		"Editor replay keeps newly encountered pages out of the saved progress")
+
+
+func _check_zipper_caption(capture: bool = false) -> void:
+	await _new_shift()
+	var luggage: Suitcase = await _dock_starter_for_test()
+	if luggage == null or not _notebook.visible:
+		return
+	var player: CharacterBody3D = _world.get_node("%Player")
+	player.set_physics_process(false)
+	player._begin_inspection(luggage)
+	await _notebook.opened
+
+	var camera: Camera3D = player.get_node("%Camera3D")
+	var zipper: Node3D = _hints.get_starter_zipper()
+	var markers: TutorialObjectives = _director.get_node("%TutorialMarkers")
+	var caption: Control = markers.get_node("%InViewAnchor")
+	var frame: Control = markers.get_node("%DetailFrame")
+	var dock_left: float = _notebook.get_visible_dock_left()
+	var zipper_screen: Vector2 = camera.unproject_position(zipper.global_position)
+	var depth: float = -camera.to_local(zipper.global_position).z
+	var near_dock: Vector2 = Vector2(dock_left - 24.0, zipper_screen.y)
+	camera.global_position += zipper.global_position - camera.project_position(near_dock, depth)
+	await process_frame
+	await process_frame
+
+	var unshifted_x: float = camera.unproject_position(zipper.global_position + Vector3.UP * 0.025).x
+	_check(unshifted_x + caption.size.x * 0.5 > dock_left,
+		"The zipper is close enough to the dock to reproduce the overlapping caption")
+	_check(caption.visible and caption.get_rect().end.x <= dock_left,
+		"The zipper caption stays clear of the open notebook")
+	_check(frame.visible and frame.get_rect().get_center().distance_to(near_dock) < 1.0,
+		"The highlight frame remains centered on the zipper")
+
+	if capture:
+		await RenderingServer.frame_post_draw
+		var saved: Error = root.get_texture().get_image().save_png("res://_DevTest/screenshots/verify_notebook_zipper_caption.png")
+		_check(saved == OK, "The zipper caption screenshot was saved")
+
+	_notebook.dismiss()
+	await process_frame
+	await process_frame
+	_check(caption.visible and caption.get_rect().end.x > dock_left,
+		"The caption can use the full viewport once the notebook closes")
+
+
+func _check_starter_sorts() -> void:
+	await _new_shift()
+	_economy.balance = 180
+	_economy.sorting_streak = 14
+	var luggage: Suitcase = await _open_starter()
+	var green: SortingTube = _bench.get_node("GreenSortingTube")
+	var red: SortingTube = _bench.get_node("RedSortingTube")
+	var other: FindItem = FIND.instantiate() as FindItem
+	_world.add_child(other)
+	other.setup_item(FindItemRegistry.get_item_data(&"travel_mug"))
+	await _sort(green, other)
+	_check(int(_director.get("_total_starter_sorts")) == 0, "Other bags cannot advance starter practice")
+	var compartment: BaggageCompartment = luggage.get_compartment()
+	var watch: FindItem = compartment.live_items.get(&"wristwatch")
+	var mug: FindItem = compartment.live_items.get(&"travel_mug")
+	var scarf: FindItem = compartment.live_items.get(&"folded_scarf")
+	await _sort(green, watch)
+	_check(_penalties == [[&"wrong_tube", 35, true]], "Wrong green tube charges the real 35 CR fine")
+	_check(_economy.sorting_streak == 0 and _encountered(&"jit_fines_and_streaks"), "First fine resets streak and queues the lesson")
+	_check(_title() == "SORTING & CONTRABAND", "The first mistake keeps starter practice active")
+	await _sort(red, mug)
+	_check(_penalties.size() == 2 and _penalties[1] == [&"wrong_tube", 20, false], "Consecutive errors escalate the charge")
+	await _sort(green, scarf)
+	_check(int(_director.get("_total_starter_sorts")) == 3 and _completed(&"directives_and_tubes"),
+		"All three starter sorts count, including wrong tubes")
+	_check(_title() == "FINES & STREAKS", "The queued fine lesson appears when practice finishes")
+	_press_key(KEY_ENTER)
+	_check(_title() == "CLOSE THE CASE", "The lid lesson follows the fine lesson")
+	_settings.set_show_tutorial_hints(false)
+	_check(not _notebook.visible, "Disabling hints hides the current card")
+	_press_key(KEY_F1)
+	_check(_notebook.visible and not _notebook.get_node("%NextPageButton").disabled,
+		"The manual remains usable with hints disabled")
+	await _notebook.opened
+	_press_key(KEY_D)
+	await _notebook.page_changed
+	_check(_title() == "SORTING & CONTRABAND", "D flips the manual to the next discovered step")
+	var stored: ConfigFile = ConfigFile.new()
+	var loaded: Error = stored.load("user://settings.cfg")
+	var seen: Array = stored.get_value("tutorial", "seen_steps", [])
+	_check(loaded == OK and seen.has(&"jit_fines_and_streaks") and seen.has(&"close_case"),
+		"Discovered steps are saved in the profile")
+	_notebook.dismiss()
+
+
+func _check_alternative_exits() -> void:
+	await _new_shift()
+	var luggage: Suitcase = await _open_starter()
+	_extract_all(luggage)
+	_check(not _encountered(&"close_case"), "Emptying an open case leaves the practice card available")
+	_notebook.get_node("%ConfirmButton").pressed.emit()
+	_check(_completed(&"directives_and_tubes") and _title() == "CLOSE THE CASE",
+		"Clicking the confirm button hands off the pending archive lesson")
+	await _new_shift()
+	luggage = await _open_starter()
+	_press_key(KEY_ENTER)
+	_check(_completed(&"directives_and_tubes"), "Enter completes practice even before the bag is empty")
+	_extract_all(luggage)
+	_check(_title() == "CLOSE THE CASE", "Emptying the starter after Enter still introduces closing the lid")
+	await _new_shift()
+	luggage = await _open_starter()
+	_extract_all(luggage)
+	var player: CharacterBody3D = _world.get_node("%Player")
+	player._begin_inspection(luggage)
+	var closed: bool = await luggage.opening.auto_close(0.04)
+	_check(closed and _completed(&"directives_and_tubes") and _title() == "LEAVE THE BENCH",
+		"Shutting the lid in inspection introduces the exit key")
+	var view_tween: Tween = player.get("_view_tween")
+	if view_tween.is_running():
+		await view_tween.finished
+	_press_key(KEY_F)
+	_check(not player.is_inspecting() and _title() == "LOAD THE CAGE",
+		"F leaves the close-up and advances to loading")
+	_interaction.pick_up_direct(luggage)
+	_check(_interaction.held_item == luggage, "The closed empty starter can be carried to the cage")
+	await _new_shift()
+	luggage = await _dock_starter_for_test(false)
+	if luggage != null:
+		_check(not _notebook.visible, "Docking the case early does not skip the board requirement")
+		var opened: bool = await luggage.opening.auto_open(0.20, true)
+		_check(opened and _title() == "SORTING & CONTRABAND", "Opening the case early still leads to sorting")
+		_check(_settings.seen_tutorial_steps.has(&"inspection_basics"), "The skipped unpacking card remains available in the manual")
+
+
+func _check_early_archive() -> void:
+	await _new_shift()
+	_economy.balance = 210
+	_director.get_node("%StartupTimer").timeout.emit()
+	var starter: PileBag = _world.get_node("Baggage/StarterCase")
+	var luggage: Suitcase = _pick_up_starter(starter)
+	_check(is_instance_valid(luggage) and luggage.is_in_group(&"tutorial_starter"),
+		"Normal pickup keeps the starter's identity on the real suitcase")
+	if not is_instance_valid(luggage):
+		return
+	_interaction.carry_component.release_held_item()
+	var archive: ArchiveLiftSystem = _world.get_node("Hangar/Equipment/ArchiveLiftSystem")
+	var cage: Vector3 = archive.archive_cage.global_position
+	luggage.get_manifest()
+	luggage.place(Transform3D(Basis.IDENTITY, cage + Vector3(-0.38, 0.30, 0.0)))
+	var other: Suitcase = _make_case(METAL_CASE, &"latch")
+	other.get_compartment().contents_data.is_generated = true
+	other.place(Transform3D(Basis.IDENTITY, cage + Vector3(0.38, 0.30, 0.0)))
+	for tick: int in range(5):
+		await physics_frame
+	_check(archive.luggage_detector.overlaps_body(luggage) and archive.luggage_detector.overlaps_body(other),
+		"The production cage accepts more than one bag")
+	_check(_completed(&"directives_and_tubes"), "Putting the starter in the cage completes practice")
+	_check(_title() == "START THE LIFT", "A loaded cage introduces the red start button")
+	archive.animation_player.speed_scale = 18.0
+	archive.trigger_button.interact()
+	_check(_encountered(&"dossier_and_shop"), "The first lift cycle introduces the upgrade shop without an arrival event")
+	for step: StringName in [&"inspection_basics", &"directives_and_tubes", &"close_case", &"leave_bench", &"archive_lift", &"launch_lift"]:
+		_check(_completed(step), "Early launch completes " + String(step))
+	await create_timer(1.65).timeout
+	_check(not is_instance_valid(luggage) and not is_instance_valid(other), "One lift cycle archives the whole batch")
+	_check(_penalties.has([&"contraband_archived", 40, true]) and _encountered(&"jit_fines_and_streaks"),
+		"Contraband in the lift triggers the same first-fine lesson")
+
+
+func _check_affordability() -> void:
+	await _new_shift()
+	_economy.set_equipment_available(true)
+	_economy.balance = 120
+	var sealed_case: Suitcase = _make_case(METAL_CASE, &"seal")
+	_check(_bench.place_item(sealed_case), "The seal case can be docked")
+	_interaction.baggage_docked_on_workbench.emit(sealed_case)
+	_check(_encountered(&"jit_security_seal") and not _encountered(&"jit_defer_locked_bag"),
+		"A tool at the current balance does not trigger the deferral card")
+	_interaction.pick_up_direct(sealed_case)
+	_release_bag()
+	_economy.balance = 40
+	var expensive_case: Suitcase = _make_case(METAL_CASE, &"padlock")
+	_check(_bench.place_item(expensive_case), "The padlocked case can be docked")
+	_interaction.baggage_docked_on_workbench.emit(expensive_case)
+	_check(_encountered(&"jit_defer_locked_bag"), "Docking a case that exceeds the balance triggers deferral with the shop open")
+
+
+func _check_locks_and_shop(capture: bool = false) -> void:
+	await _new_shift()
+	if capture:
+		await create_timer(0.6).timeout
+		if paused:
+			_world.set_paused(false)
+	var dossier: TechTreeOverlay = _hud.get_node("%TechTreeOverlay")
+	var tab: Button = dossier.get_node("%TabCatalogButton")
+	var order: Button = dossier.get_node("%BuyButton")
+	var latch: Suitcase = _make_case(METAL_CASE, &"latch")
+	_check(_bench.place_item(latch), "Places a real latch case on the bench")
+	_interaction.baggage_docked_on_workbench.emit(latch)
+	_check(_encountered(&"jit_latch_cases") and is_instance_valid(_hints.get_active_latch_target()), "Latch case has its own lesson and target")
+	var first_target: Node3D = _hints.get_active_latch_target()
+	latch.opening.locks[0].force_release()
+	await create_timer(0.55).timeout
+	_check(_hints.get_active_latch_target() != first_target and not _completed(&"jit_latch_cases"),
+		"The first latch hands off to the second")
+	_bench.set("item", null)
+	latch.queue_free()
+	var dial: Suitcase = _make_case(TRUNK, &"dial")
+	_interaction.pick_up_direct(dial)
+	_check(_encountered(&"jit_dial_locks") and _hints.get_active_dial_target() != null and _hints.get_tool_hint() == &"",
+		"Visible-code locks have their own marker and no mandatory tool")
+	_release_bag()
+	_economy.balance = 650
+	var uv: Suitcase = _make_case(TRUNK, &"uv")
+	_interaction.pick_up_direct(uv)
+	_check(_encountered(&"jit_uv_ink") and _hints.get_tool_hint() == &"uv_light", "UV locks have their own tool and lesson")
+	_check(not _hints.must_defer(&"uv_light"),
+		"With enough CR, the open shop does not trigger deferral")
+	_release_bag()
+	var sealed: Suitcase = _make_case(METAL_CASE, &"seal")
+	_interaction.pick_up_direct(sealed)
+	_check(_encountered(&"jit_security_seal") and _hints.get_tool_hint() == &"seal_cutters", "Seals use their own lesson and tool")
+	_release_bag()
+	var padlocked: Suitcase = _make_case(METAL_CASE, &"padlock")
+	_interaction.pick_up_direct(padlocked)
+	_check(_encountered(&"jit_padlock") and _hints.get_tool_hint() == &"lockpick", "Padlocks use their own lesson and tool")
+	_check(_economy.equipment_available and not _encountered(&"dossier_and_shop"), "The shop is available before an arrival or tutorial")
+	_economy.balance = 40
+	_economy.balance_changed.emit(40)
+	_check(_hints.must_defer(&"lockpick"), "40 CR triggers deferral for the 200 CR tool")
+	await process_frame
+	await process_frame
+	var caption: RichTextLabel = _director.get_node("%TutorialMarkers/%SpotlightLabel")
+	_check(caption.text.contains("200 CR · HAVE 40"), "The HUD shows cost and balance (%s)" % caption.text)
+	_press_key(KEY_TAB)
+	_check(_hud.is_tech_tree_open(), "Tab opens the upgrade shop from gameplay")
+	_check(_encountered(&"dossier_and_shop"), "The very first Dossier visit adds the shop page to the manual")
+	_check(dossier.get_active_tab() == &"tree" and dossier.get_tutorial_product_target(&"lockpick") == tab,
+		"The first Dossier target is the tools tab")
+	tab.pressed.emit()
+	var card: Control = dossier.get_tutorial_product_target(&"lockpick")
+	_check(dossier.get_active_tab() == &"catalog" and card not in [tab, order], "The tools tab points at the product card")
+	dossier._on_node_selected(&"seal_cutters")
+	await process_frame
+	await process_frame
+	_check(caption.text.contains("SEAL CUTTERS") and caption.text.contains("NEED 80 MORE CR"),
+		"Selecting a different product moves the guide to that product and its current price")
+	dossier._on_node_selected(&"lockpick")
+	_check(order.disabled and dossier.get_tutorial_product_target(&"lockpick") == card, "The disabled order button is never highlighted")
+	_economy.balance = 200
+	_economy.balance_changed.emit(200)
+	_check(not _hints.must_defer(&"lockpick") and dossier.get_tutorial_product_target(&"lockpick") == order,
+		"Exact funds change the target to INSTALL")
+	await process_frame
+	await process_frame
+	_check(caption.text.contains("CLICK INSTALL") and _director.get_node("%TutorialMarkers/%SpotlightShade").visible,
+		"The live overlay highlights the actionable installation button")
+	if capture:
+		await create_timer(0.5).timeout
+		await RenderingServer.frame_post_draw
+		var shot: Error = root.get_texture().get_image().save_png("res://_DevTest/screenshots/verify_shop_install.png")
+		_check(shot == OK, "Saves a screenshot of the Dossier install step")
+	order.pressed.emit()
+	_check(_economy.owns_equipment(&"lockpick") and dossier.get_tutorial_product_target(&"lockpick") != order,
+		"An actual order buys the tool and clears the shop action")
+	_hud.close_tech_tree()
+	await dossier.closed
+	await process_frame
+	await process_frame
+	_check(caption.text.contains("key_3.svg"), "The purchased lockpick highlights slot 3 (%s)" % caption.text)
+	_release_bag()
+	var second_padlock: Suitcase = _make_case(METAL_CASE, &"padlock")
+	_interaction.pick_up_direct(second_padlock)
+	_check(_hints.get_tool_focus(&"lockpick") == second_padlock.puzzle.get_node("%Padlock").targets[0],
+		"A later bag receives a fresh marker on its own lock")
+	var lock: BaggageLock = second_padlock.puzzle.get_node("%Padlock")
+	lock.force_release()
+	await create_timer(0.75).timeout
+	_check(_hints.get_tool_hint() == &"", "The released padlock stops asking for its tool")
+
+
+func _check_automation_and_shelf() -> void:
+	await _new_shift()
+	_economy.set_equipment_available(true)
+	_economy.balance = 1000
+	_check(_economy.purchase_equipment(&"turtle") and _encountered(&"jit_automation"),
+		"The first automation purchase introduces the line")
+	_economy.record_archived_luggage(3, 10)
+	_check(_encountered(&"jit_shelf_comfort"), "The third cleared bag introduces the display shelf")
+	await _new_shift()
+	var rare: FindItem = FIND.instantiate() as FindItem
+	_world.add_child(rare)
+	rare.setup_item(FindItemRegistry.get_item_data(&"anomaly_detector"))
+	_interaction.pick_up_direct(rare)
+	_check(_encountered(&"jit_shelf_comfort") and not _director.get_node("%ShelfTimer").is_stopped(),
+		"A secret find can introduce the shelf before the third bag")
+	_release_bag()
+
+
+func _open_starter() -> Suitcase:
+	var luggage: Suitcase = await _dock_starter_for_test()
+	_check(is_instance_valid(_hints.get_starter_zipper()), "The first marker points at the actual zipper")
+	var opened: bool = await luggage.opening.auto_open(0.20, true)
+	_check(opened and _title() == "SORTING & CONTRABAND", "Opening the starter introduces sorting")
+	var matching: FindItem = _hints.get_board_match()
+	_check(is_instance_valid(matching) and matching.item_id == &"wristwatch", "The board matches the find in the case")
+	return luggage
+
+
+func _dock_starter_for_test(read_board: bool = true) -> Suitcase:
+	_director.get_node("%StartupTimer").timeout.emit()
+	var luggage: Suitcase = _pick_up_starter(_world.get_node("Baggage/StarterCase") as PileBag)
+	if not is_instance_valid(luggage):
+		_check(false, "The first bag is available to pick up")
+		return null
+	if read_board:
+		await _look_at_security_board()
+		_check(_title() == "BAGGAGE INSPECTION", "The book explains how to unpack after reading the board")
+	_interaction.carry_component.release_held_item()
+	if not _bench.place_item(luggage):
+		_check(false, "The production bench accepts the starter")
+		return null
+	_interaction.baggage_docked_on_workbench.emit(luggage)
+	return luggage
+
+
+func _look_at_security_board() -> void:
+	var player: CharacterBody3D = _world.get_node("%Player")
+	player.set_physics_process(false)
+	var camera: Camera3D = player.get_node("%Camera3D")
+	var board: ClaimsBoard = _world.get_node("Hangar/Equipment/ClaimsBoard")
+	var board_target: Vector3 = board.global_position + Vector3.UP * 1.6
+	camera.global_position = board_target + Vector3.BACK * 1.5
+	camera.look_at(board_target)
+	await create_timer(0.85).timeout
+
+
+func _pick_up_starter(starter: PileBag) -> Suitcase:
+	var target: Vector3 = starter.collision.global_position
+	_interaction.look_at_from_position(target + Vector3(0.0, 0.42, 1.15), target)
+	_interaction.interact()
+	return _interaction.held_item as Suitcase
+
+
+func _make_case(scene: PackedScene, kind: StringName) -> Suitcase:
+	for shipment_seed: int in range(96):
+		var luggage: Suitcase = scene.instantiate() as Suitcase
+		luggage.shipment_seed = shipment_seed
+		_world.add_child(luggage)
+		luggage.freeze = true
+		var padlock: Node3D = luggage.puzzle.get_node("%Padlock")
+		var seal: Node3D = luggage.puzzle.get_node("%Seal")
+		match kind:
+			&"latch":
+				if not padlock.visible and not seal.visible:
+					return luggage
+			&"seal":
+				if seal.visible:
+					return luggage
+			&"padlock":
+				if padlock.visible:
+					return luggage
+			&"dial":
+				if not luggage.puzzle.has_uv_clue():
+					return luggage
+			&"uv":
+				if luggage.puzzle.has_uv_clue():
+					return luggage
+		luggage.free()
+	_check(false, "Missing case fixture: " + String(kind))
+	return null
+
+
+func _extract_all(luggage: Suitcase) -> void:
+	var compartment: BaggageCompartment = luggage.get_compartment()
+	for item: FindItem in compartment.live_items.values():
+		compartment.put_item_outside(item, _world, item.global_transform.translated(Vector3.BACK * 2.0))
+
+
+func _sort(tube: SortingTube, item: FindItem) -> void:
+	var source: Suitcase = item.source_baggage as Suitcase
+	if is_instance_valid(source):
+		source.get_compartment().put_item_outside(item, _world, item.global_transform)
+	var accepted: bool = tube.suck_item(item)
+	_check(accepted, "The production tube accepts the find")
+	if accepted:
+		await tube.find_sorted
+
+
+func _release_bag() -> void:
+	var held: RigidBody3D = _interaction.carry_component.release_held_item()
+	if is_instance_valid(held):
+		held.queue_free()
+
+
+func _remember_penalty(reason: StringName, amount: int, prohibited: bool) -> void:
+	_penalties.append([reason, amount, prohibited])
+
+
+func _check_media() -> void:
+	var manual: TutorialNotebookData = load(MANUAL) as TutorialNotebookData
+	_check(manual != null and manual.pages.size() == 16, "The manual contains 16 steps")
+	var videos: Array[String] = []
+	var posters: Array[String] = []
+	for page: TutorialPageData in manual.pages:
+		_check(page.instructions_bbcode.split("\n").size() == 3, "%s has exactly three authored lines" % page.step_id)
+		_check(page.preview_video is VideoStreamTheora and page.preview_video.resource_path not in videos, "%s has a unique OGV" % page.step_id)
+		if page.preview_video != null:
+			videos.append(page.preview_video.resource_path)
+		_check(page.preview_texture != null and page.preview_texture.resource_path not in posters, "%s has a unique WebP" % page.step_id)
+		if page.preview_texture != null:
+			posters.append(page.preview_texture.resource_path)
+
+
+func _completed(step: StringName) -> bool:
+	return _director.get("_completed_steps").has(step)
+
+
+func _encountered(step: StringName) -> bool:
+	return _director.get("_encountered").has(step)
+
+
+func _title() -> String:
+	return _notebook.get_node("%StepTitleLabel").text if _notebook.visible else ""
 
 
 func _press_key(key: Key) -> void:
@@ -186,146 +576,6 @@ func _press_key(key: Key) -> void:
 	event.physical_keycode = key
 	event.pressed = true
 	root.push_input(event)
-
-
-func _check_arrival_intro(main_scene: PackedScene, visual_check: bool) -> void:
-	var world: Node3D
-	if visual_check:
-		var menu_scene: PackedScene = load("res://scenes/ui/main_menu.tscn")
-		var menu: Node = menu_scene.instantiate()
-		root.add_child(menu)
-		current_scene = menu
-		menu.get_node("%StartButton").pressed.emit()
-		await scene_changed
-		await process_frame
-		world = current_scene as Node3D
-	else:
-		world = main_scene.instantiate()
-		root.add_child(world)
-	_check(world.has_method(&"start_arrival_intro"), "The game entry provides the hangar intro")
-	if world.has_method(&"start_arrival_intro"):
-		var actor: CharacterBody3D = world.get_node("%Player")
-		var door: HangarDoor = world.get_node("Hangar/Architecture/Walls/RightFront")
-		var intro: Node = world.get_node("%ArrivalIntro")
-		if not visual_check:
-			world.start_arrival_intro()
-		_check(actor.global_position.x > door.global_position.x and not actor.is_physics_processing(),
-			"The intro starts outside with movement disabled")
-		var crossed_open_door: bool = false
-		var outside_captured: bool = false
-		while intro.is_running():
-			await process_frame
-			if visual_check and not outside_captured:
-				outside_captured = true
-				await _capture_visual_frame("arrival_outside")
-			if not crossed_open_door and door.is_fully_open() and actor.global_position.x < door.global_position.x:
-				crossed_open_door = true
-				if visual_check:
-					await _capture_visual_frame("arrival_crossing")
-		_check(crossed_open_door and not door.is_open and actor.is_physics_processing(),
-			"The player crosses the open door and regains controls once it shuts")
-		var camera: Camera3D = actor.get_node("%Camera3D")
-		var case: PileBag = world.get_node("Baggage/StarterCase")
-		_check((-camera.global_basis.z).dot(camera.global_position.direction_to(case.global_position)) > 0.9,
-			"The intro finishes facing the blue suitcase")
-		if visual_check:
-			await _capture_visual_frame("arrival_handoff")
-	world.queue_free()
-	await process_frame
-
-
-func _capture_visual_frame(filename: String) -> void:
-	await RenderingServer.frame_post_draw
-	var args: PackedStringArray = OS.get_cmdline_user_args()
-	var out_dir: String = args[args.find("--capture-notebook") + 1]
-	var result: Error = root.get_texture().get_image().save_png(out_dir.path_join(filename + ".png"))
-	_check(result == OK, "Saves a frame of the arrival intro")
-
-
-func _check_media(manual: TutorialNotebookData) -> void:
-	for page: TutorialPageData in manual.pages:
-		_check(page.preview_video is VideoStreamTheora, "%s has a playable clip" % page.step_id)
-		_check(page.preview_texture != null, "%s has a poster" % page.step_id)
-
-
-func _check_waypoint_motion(main: Node, starter: PileBag) -> void:
-	await process_frame
-	await process_frame
-	var arrow: Node2D = main.get_node("TutorialCoordinator/TutorialMarkers/%WaypointDirection")
-	var bounce: Node2D = arrow.get_node("Bounce")
-	var edge_rotation: float = arrow.rotation
-	var camera: Camera3D = main.get_node("Player/%Camera3D")
-	var original_pose: Transform3D = camera.global_transform
-	camera.look_at(starter.global_position + Vector3.UP * 0.8)
-	await process_frame
-	await process_frame
-	_check(arrow.visible and absf(angle_difference(edge_rotation, arrow.rotation)) > 0.2,
-		"The waypoint arrow turns toward the visible suitcase")
-	var first_offset: float = bounce.position.x
-	await create_timer(0.16).timeout
-	_check(not is_equal_approx(bounce.position.x, first_offset), "The waypoint arrow bounces")
-	await RenderingServer.frame_post_draw
-	var args: PackedStringArray = OS.get_cmdline_user_args()
-	var out_dir: String = args[args.find("--capture-notebook") + 1]
-	root.get_texture().get_image().save_png(out_dir.path_join("waypoint.png"))
-	camera.global_transform = original_pose
-
-
-func _check_lid_under_card(main: Node, notebook: TutorialNotebook, luggage: Suitcase) -> void:
-	await notebook.opened
-	var player: CharacterBody3D = main.get_node("Player")
-	var camera: Camera3D = player.get_node("%Camera3D")
-	var interaction: RayCast3D = player.get_node("%Interaction")
-	var grip: Area3D = luggage.opening.lid_grip
-	var open_point: Vector2 = camera.unproject_position(grip.global_position)
-	_check(notebook.get_node("%RightDock").get_global_rect().has_point(open_point),
-		"The archive card overlaps the lid grip in the test")
-	_push_lid_button(open_point, true)
-	_check(interaction.is_dragging(), "A click through the archive card grabs the lid")
-	if not interaction.is_dragging():
-		return
-	var shut_point: Vector2 = camera.unproject_position(luggage.opening._grip_arc[0])
-	var drag: InputEventMouseMotion = InputEventMouseMotion.new()
-	drag.position = shut_point
-	drag.relative = shut_point - open_point
-	root.push_input(drag)
-	_push_lid_button(shut_point, false)
-	_check(is_zero_approx(luggage.opening.get_lid_progress()), "Dragging through the notebook can shut the lid")
-
-
-func _push_lid_button(point: Vector2, pressed: bool) -> void:
-	var click: InputEventMouseButton = InputEventMouseButton.new()
-	click.button_index = MOUSE_BUTTON_LEFT
-	click.position = point
-	click.pressed = pressed
-	root.push_input(click)
-
-
-func _capture_pages(notebook: TutorialNotebook, manual: TutorialNotebookData) -> void:
-	var args: PackedStringArray = OS.get_cmdline_user_args()
-	var out_dir: String = args[args.find("--capture-notebook") + 1]
-	for page: TutorialPageData in manual.pages:
-		notebook.open_steps([page.step_id])
-		await notebook.opened
-		await RenderingServer.frame_post_draw
-		var video: VideoStreamPlayer = notebook.get_node("%PreviewVideo")
-		var progress: ProgressBar = notebook.get_node("%VideoProgress")
-		var instructions: RichTextLabel = notebook.get_node("%InstructionsRichText")
-		_check(video.is_playing() and progress.value > 0.0, "%s advances its video progress" % page.step_id)
-		_check(instructions.get_line_count() == 3 and instructions.get_content_height() <= instructions.size.y,
-			"%s fits in three lines without scrolling" % page.step_id)
-		var result: Error = root.get_texture().get_image().save_png(out_dir.path_join("%s.png" % page.step_id))
-		_check(result == OK, "Saves a screenshot of %s" % page.step_id)
-	var final_video: VideoStreamPlayer = notebook.get_node("%PreviewVideo")
-	var previous_position: float = final_video.stream_position
-	var looped: bool = false
-	for frame: int in range(300):
-		await process_frame
-		if final_video.stream_position < previous_position:
-			looped = true
-			break
-		previous_position = final_video.stream_position
-	_check(looped and final_video.is_playing(), "Video restarts at the end of its clip")
 
 
 func _check(condition: bool, message: String) -> void:

@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://bpbtock8123dq" path="res://assets/3d/props/wooden_pallet/wooden_pallet.glb" id="review_pallet"]
 [ext_resource type="Script" uid="uid://nt4k8fybpdyq" path="res://scripts/automation/manual_review_queue.gd" id="review_queue"]
 [ext_resource type="AudioStream" uid="uid://o6k2mkmt8qt8" path="res://assets/audio/automation/scanner_hold.wav" id="scanner_hold"]
-[ext_resource type="PackedScene" path="res://scenes/items/sorting_tube.tscn" id="sorting_tube"]
+[ext_resource type="PackedScene" uid="uid://cod53lyrvkexp" path="res://scenes/items/sorting_tube.tscn" id="sorting_tube"]
 [ext_resource type="PackedScene" uid="uid://bfcsksugb3v4d" path="res://scenes/automation/tape_deck.tscn" id="TapeDeck"]
 [ext_resource type="PackedScene" uid="uid://dpff04maguwql" path="res://scenes/automation/baggage_turtle.tscn" id="turtle"]
 [ext_resource type="PackedScene" uid="uid://c2bp5ctlam84t" path="res://scenes/automation/ground_vacuum.tscn" id="Vacuum"]

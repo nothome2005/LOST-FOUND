@@ -71,6 +71,7 @@ const TAB_ORDER: Dictionary[StringName, int] = {
 @onready var _insp_price: Label = %InspPrice
 @onready var _insp_status: Label = %InspStatus
 @onready var _reqs_head: Label = %ReqsHead
+@onready var _reqs_box: Control = %ReqsBox
 @onready var _req_row_0: HBoxContainer = %ReqRow0
 @onready var _req_icon_0: TextureRect = %ReqIcon0
 @onready var _req_label_0: Label = %ReqLabel0
@@ -107,6 +108,7 @@ var _toast_tween: Tween
 var _animated_cards: Array[Control] = []
 var _displayed_balance: int = -1
 var _active_tab: StringName = &"tree"
+var _tutorial_selection: StringName = &""
 var _is_closing: bool = false
 var _desk_rest_pos: Vector2 = Vector2.ZERO
 var _desk_rest_cached: bool = false
@@ -114,7 +116,34 @@ var _desk_rest_cached: bool = false
 
 ## Exposes the Catalog tab as the target of the shop tutorial.
 func get_catalog_tab() -> Control:
-	return _tab_catalog_btn if not _panel_catalog.visible else null
+	return _tab_catalog_btn
+
+
+## The page currently selected in the open Dossier.
+func get_active_tab() -> StringName:
+	return _active_tab
+
+
+## Follows the player's selected upgrade or suggests an affordable hand tool.
+func get_tutorial_browse_product(suggest_tool: bool = true) -> StringName:
+	var selected: TechTreeNode = _nodes_by_id.get(_tutorial_selection) as TechTreeNode
+	if selected != null and selected.is_visible_in_tree():
+		return _tutorial_selection
+	if not suggest_tool or _active_tab != &"catalog":
+		return &""
+	var cheapest: EquipmentProduct
+	for id: StringName in InspectionTools.TOOL_ORDER:
+		if _economy.owns_equipment(id):
+			continue
+		var product: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(id)
+		if product != null and (cheapest == null or product.price < cheapest.price):
+			cheapest = product
+	return cheapest.id if cheapest != null else &""
+
+
+## Finds the close control after a tutorial purchase.
+func get_tutorial_close_target() -> Control:
+	return _close_btn
 
 
 ## Points at a specific product or the tab containing it.
@@ -123,8 +152,24 @@ func get_tutorial_product_target(id: StringName) -> Control:
 	if card == null:
 		return get_catalog_tab()
 	if card.is_visible_in_tree():
-		return _buy_btn if id == _selected_id else card
+		if id == _selected_id and card.get_state_key() == &"locked":
+			return _reqs_box
+		if id == _selected_id and not _buy_btn.disabled:
+			var product: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(id)
+			if product != null and _economy.balance >= product.price and not _economy.owns_equipment(id):
+				return _buy_btn
+		return card
 	return _tab_catalog_btn if _panel_catalog.is_ancestor_of(card) else _tab_tree_btn
+
+
+## Identifies the current product spotlight for its action caption.
+func is_tutorial_order_target(target: Control) -> bool:
+	return target == _buy_btn
+
+
+## Identifies the requirements box when the selected upgrade is locked.
+func is_tutorial_requirement_target(target: Control) -> bool:
+	return target == _reqs_box
 
 
 func _ready() -> void:
@@ -170,6 +215,7 @@ func open() -> void:
 	if visible and not _is_closing:
 		return
 	_is_closing = false
+	_tutorial_selection = &""
 	visible = true
 	_refresh_all()
 	_queue_redraw_connectors()
@@ -319,6 +365,7 @@ func _apply_tab_style(btn: Button, selected: bool) -> void:
 
 
 func _on_node_selected(id: StringName) -> void:
+	_tutorial_selection = id
 	var changed: bool = _selected_id != id
 	_selected_id = id
 	_refresh_selection_and_inspector()
@@ -333,9 +380,6 @@ func _on_purchase_requested(id: StringName) -> void:
 
 func _attempt_purchase(id: StringName) -> void:
 	if _economy == null:
-		return
-	if not _economy.equipment_available:
-		_show_toast_log("> Orders open after the AN-225 arrives.", false)
 		return
 	var prod: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(id)
 	if prod == null:
@@ -580,12 +624,9 @@ func _refresh_selection_and_inspector() -> void:
 			lbl.add_theme_color_override(&"font_color", Color(0.11, 0.41, 0.22, 1.0) if met else Color(0.65, 0.18, 0.15, 1.0))
 
 	var balance: int = _economy.balance if _economy != null else 0
-	var shop_open: bool = _economy != null and _economy.equipment_available
-	var can_buy: bool = shop_open and state_key == &"ready" and balance >= prod.price
+	var can_buy: bool = _economy != null and state_key == &"ready" and balance >= prod.price
 	_buy_btn.disabled = not can_buy
-	if not shop_open:
-		_buy_btn.text = "AWAITING AIRCRAFT"
-	elif state_key == &"owned":
+	if state_key == &"owned":
 		_buy_btn.text = "INSTALLED"
 	elif state_key == &"dismantled":
 		_buy_btn.text = "DISMANTLED (VACUUM)"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c3mtv2ssw5v7x"]
 
 [ext_resource type="PackedScene" uid="uid://48ubiahgkwn4" path="res://assets/3d/environment/flagpole/flagpole.glb" id="1_model"]
-[ext_resource type="Material" path="res://resources/materials/world/japan_flag.tres" id="2_flag"]
+[ext_resource type="Material" uid="uid://pdvlsh8xofy7" path="res://resources/materials/world/japan_flag.tres" id="2_flag"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_flag"]
 material = ExtResource("2_flag")

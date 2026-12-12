@@ -10,9 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://b157e2ucj1hg4" path="res://assets/textures/ui/tutorial/scotch_tape.svg" id="9_tape"]
 [ext_resource type="Texture2D" uid="uid://bffnk2dcv6ybl" path="res://assets/textures/ui/tutorial/cover_emblem.svg" id="10_emblem"]
 [ext_resource type="Texture2D" uid="uid://okpv6yj10n38" path="res://assets/textures/ui/tutorial/video_placeholder.svg" id="11_video"]
-[ext_resource type="SystemFont" path="res://resources/ui/fonts/tutorial_heading_font.tres" id="12_font_head"]
-[ext_resource type="SystemFont" path="res://resources/ui/fonts/tutorial_body_font.tres" id="13_font_body"]
-[ext_resource type="SystemFont" path="res://resources/ui/fonts/tutorial_body_bold_font.tres" id="14_font_bold"]
+[ext_resource type="SystemFont" uid="uid://bn0ptf88b7ku5" path="res://resources/ui/fonts/tutorial_heading_font.tres" id="12_font_head"]
+[ext_resource type="SystemFont" uid="uid://by08i0k5g1dmg" path="res://resources/ui/fonts/tutorial_body_font.tres" id="13_font_body"]
+[ext_resource type="SystemFont" uid="uid://ditgk6hqoithn" path="res://resources/ui/fonts/tutorial_body_bold_font.tres" id="14_font_bold"]
 
 [sub_resource type="StyleBoxFlat" id="LeatherBoardStyle"]
 bg_color = Color(0.41, 0.28, 0.18, 1)
@@ -245,6 +245,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
 open_on_ready = true
+always_restart_tutorial = true
 
 [node name="RightDock" type="Control" parent="." unique_id=541459983]
 unique_name_in_owner = true
@@ -450,7 +451,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -22.0
+offset_top = -13.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -472,7 +473,7 @@ alignment = 1
 [node name="PlayIcon" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/PlayerBarBg/PlayerBarRow" unique_id=253433382]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.88, 0.76, 0.95)
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 9
 text = "▶"
 
 [node name="VideoProgress" type="ProgressBar" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack/PlayerBarBg/PlayerBarRow" unique_id=1743793028]
