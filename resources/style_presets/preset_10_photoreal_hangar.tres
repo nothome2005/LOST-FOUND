@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="VisualStylePreset" format=3]
+
+[ext_resource type="Script" uid="uid://cjr6uvwoey6lk" path="res://scripts/resources/visual_style_preset.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/style_presets/materials/photoreal_hangar.tres" id="2_mat"]
+[ext_resource type="Environment" path="res://resources/world/photoreal_hangar_environment.tres" id="3_interior_env"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"photoreal_hangar"
+display_name = "Photoreal Hangar"
+description = "Warm grounded PBR with deep contact shadows, glowing HDR windows and soft filmic contrast — no ink outlines."
+material = ExtResource("2_mat")
+interior_environment = ExtResource("3_interior_env")
+window_daylight_override = Color(1.65, 1.42, 1.12, 1)

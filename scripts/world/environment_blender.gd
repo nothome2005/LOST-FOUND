@@ -26,6 +26,8 @@ signal interior_changed(inside: bool)
 @export var sun_light: DirectionalLight3D
 ## Window shafts authored for the daytime sun.
 @export var daytime_window_rays: Node3D
+## Optional interior spot lights that cast shadows when Enhanced Lighting is enabled.
+@export var enhanced_shadow_lights: Array[SpotLight3D] = []
 ## Tight shadow range inside the hangar for higher texel density and fewer outdoor shadow casters.
 @export_range(10.0, 60.0, 1.0, "suffix:m") var interior_shadow_distance: float = 28.0
 ## Cascade split fractions inside the hangar.
@@ -38,15 +40,19 @@ signal interior_changed(inside: bool)
 const BLENDED_PROPERTIES: Array[StringName] = [
 	&"ambient_light_color", &"ambient_light_energy", &"ambient_light_sky_contribution",
 	&"tonemap_exposure", &"tonemap_agx_white", &"tonemap_agx_contrast",
-	&"ssao_radius", &"ssao_intensity", &"ssao_detail", &"ssao_light_affect",
+	&"ssao_radius", &"ssao_intensity", &"ssao_power", &"ssao_detail", &"ssao_light_affect",
 	&"ssil_radius", &"ssil_intensity",
 	&"glow_intensity", &"glow_bloom", &"glow_hdr_threshold",
-	&"fog_density", &"fog_light_energy", &"fog_sun_scatter", &"fog_aerial_perspective", &"fog_sky_affect",
+	&"fog_light_color", &"fog_density", &"fog_light_energy", &"fog_sun_scatter", &"fog_aerial_perspective", &"fog_sky_affect",
 ]
+const WINDOW_GLAZING_MAT: ShaderMaterial = preload("res://resources/materials/world/hangar_glazing.tres")
 
 @onready var interior_zone: Area3D = %InteriorZone
 
 var _daytime_environment: Environment
+var _default_interior_environment: Environment
+var _default_window_daylight: Color
+var _target_window_daylight: Color
 var _daytime_sun_visible: bool
 var _settings: GameSettings
 var _exterior: Environment
@@ -60,33 +66,73 @@ var _tween: Tween
 func _ready() -> void:
 	assert(interior_environment != null, "Interior environment must be assigned!")
 	_daytime_environment = environment
+	_default_interior_environment = interior_environment
+	_default_window_daylight = WINDOW_GLAZING_MAT.get_shader_parameter(&"daylight") as Color
+	_target_window_daylight = _default_window_daylight
 	_daytime_sun_visible = sun_light != null and sun_light.visible
 	_cache_interior_values()
 	_settings = get_node_or_null("/root/Settings") as GameSettings
 	if _settings != null:
 		_settings.visual_style_changed.connect(_on_visual_style_changed)
 		_settings.cloud_style_changed.connect(_on_cloud_style_changed)
+		_settings.enhanced_lighting_changed.connect(_on_enhanced_lighting_changed)
 	_on_visual_style_changed(_settings.visual_style_id if _settings != null else &"original")
+	_on_enhanced_lighting_changed(_settings.enhanced_lighting if _settings != null else false)
 	_snap_to_player.call_deferred()
 
 
-## Changes the exterior while preserving the current position in the indoor blend.
+## Changes the exterior and optional interior environment while preserving the indoor blend.
 func _on_visual_style_changed(style_id: StringName) -> void:
 	var preset: VisualStylePreset = _settings.get_visual_style_preset(style_id) if _settings != null else null
 	var next_environment: Environment = _daytime_environment
+	var next_interior: Environment = _default_interior_environment
 	var next_lighting: PackedScene
+	var next_daylight: Color = _default_window_daylight
 	if preset != null:
 		if preset.exterior_environment != null:
 			next_environment = preset.exterior_environment
+		if preset.interior_environment != null:
+			next_interior = preset.interior_environment
 		next_lighting = preset.exterior_lighting
+		if preset.window_daylight_override.a > 0.0:
+			next_daylight = preset.window_daylight_override
 
+	_target_window_daylight = next_daylight
 	_set_exterior_lights(next_lighting)
+
+	var interior_changed_env: bool = next_interior != interior_environment
+	if interior_changed_env:
+		interior_environment = next_interior
+		_cache_interior_values()
+
 	if next_environment != _exterior:
 		_exterior = next_environment
 		environment = _exterior.duplicate() as Environment
 		if _settings != null:
 			_on_cloud_style_changed(_settings.cloud_style)
+			_on_enhanced_lighting_changed(_settings.enhanced_lighting)
+		_sync_glow_profile()
 		_apply(_blend)
+	elif interior_changed_env:
+		_sync_glow_profile()
+		_apply(_blend)
+
+
+func _sync_glow_profile() -> void:
+	if environment == null or interior_environment == null:
+		return
+	environment.glow_blend_mode = interior_environment.glow_blend_mode
+	for level: int in range(7):
+		environment.set_glow_level(level, interior_environment.get_glow_level(level))
+
+
+## Toggles optional SSIL and hero interior light shadows without changing the default look.
+func _on_enhanced_lighting_changed(enabled: bool) -> void:
+	if environment != null:
+		environment.ssil_enabled = enabled
+	for light: SpotLight3D in enhanced_shadow_lights:
+		if light != null:
+			light.shadow_enabled = enabled
 
 
 ## Swaps the background on selection or when a visual style supplies a different sky.
@@ -193,3 +239,4 @@ func _apply(blend: float) -> void:
 		sun_light.directional_shadow_split_1 = lerpf(exterior_shadow_splits.x, interior_shadow_splits.x, blend)
 		sun_light.directional_shadow_split_2 = lerpf(exterior_shadow_splits.y, interior_shadow_splits.y, blend)
 		sun_light.directional_shadow_split_3 = lerpf(exterior_shadow_splits.z, interior_shadow_splits.z, blend)
+	WINDOW_GLAZING_MAT.set_shader_parameter(&"daylight", _default_window_daylight.lerp(_target_window_daylight, blend))

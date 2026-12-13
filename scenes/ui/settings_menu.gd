@@ -19,9 +19,11 @@ signal closed
 @onready var cloud_style_option: OptionButton = %CloudStyleOption
 @onready var vsync_check: CheckButton = %VSyncCheck
 @onready var fullscreen_check: CheckButton = %FullscreenCheck
+@onready var enhanced_lighting_check: CheckButton = %EnhancedLightingCheck
 @onready var tutorial_hints_check: CheckButton = %TutorialHintsCheck
 @onready var vsync_graphic: SwitchGraphic = %VSyncGraphic
 @onready var fullscreen_graphic: SwitchGraphic = %FullscreenGraphic
+@onready var enhanced_lighting_graphic: SwitchGraphic = %EnhancedLightingGraphic
 @onready var fps_value: Label = %FpsValue
 @onready var save_timer: Timer = %SaveTimer
 @onready var close_button: Button = %CloseButton
@@ -37,7 +39,7 @@ func _ready() -> void:
 	tabs.tab_changed.connect(_on_tab_changed)
 	for btn: Control in [close_button, frame_rate_option, visual_style_option, cloud_style_option]:
 		UiFeedback.attach_button(btn)
-	for sw: Control in [vsync_check, fullscreen_check]:
+	for sw: Control in [vsync_check, fullscreen_check, enhanced_lighting_check]:
 		_attach_hover_scale(sw, 1.06)
 	for sl: Control in [master_slider, music_slider, effects_slider, ambience_slider]:
 		_attach_hover_scale(sl, 1.02)
@@ -144,10 +146,13 @@ func _sync_controls() -> void:
 	cloud_style_option.select(cloud_style_option.get_item_index(Settings.cloud_style))
 	vsync_check.button_pressed = Settings.vsync_enabled
 	fullscreen_check.button_pressed = Settings.fullscreen_enabled
+	enhanced_lighting_check.button_pressed = Settings.enhanced_lighting
 	if vsync_graphic != null:
 		vsync_graphic.set_state(Settings.vsync_enabled, false)
 	if fullscreen_graphic != null:
 		fullscreen_graphic.set_state(Settings.fullscreen_enabled, false)
+	if enhanced_lighting_graphic != null:
+		enhanced_lighting_graphic.set_state(Settings.enhanced_lighting, false)
 	_syncing = false
 	for pair: Array in [[master_value, master_slider], [music_value, music_slider], [effects_value, effects_slider], [ambience_value, ambience_slider]]:
 		(pair[0] as Label).text = "%d%%" % roundi((pair[1] as HSlider).value * 100.0)
@@ -225,6 +230,7 @@ func _apply_switch(graphic: SwitchGraphic, check: CheckButton, setter: Callable,
 
 func _on_vsync_toggled(enabled: bool) -> void: _apply_switch(vsync_graphic, vsync_check, Settings.set_vsync, enabled)
 func _on_fullscreen_toggled(enabled: bool) -> void: _apply_switch(fullscreen_graphic, fullscreen_check, Settings.set_fullscreen, enabled)
+func _on_enhanced_lighting_toggled(enabled: bool) -> void: _apply_switch(enhanced_lighting_graphic, enhanced_lighting_check, Settings.set_enhanced_lighting, enabled)
 func _on_tutorial_hints_toggled(enabled: bool) -> void: Settings.set_show_tutorial_hints(enabled)
 func _on_save_timer_timeout() -> void: Settings.save_settings()
 func _on_fps_timer_timeout() -> void:

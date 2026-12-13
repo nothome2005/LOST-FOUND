@@ -18,6 +18,10 @@ extends Resource
 @export var requires_luggage_stencil: bool = false
 
 @export_group("World Environment")
+## Optional replacement for the hangar interior environment (null keeps the default hangar look).
+@export var interior_environment: Environment
+## Optional HDR daylight color override for hangar window glazing (alpha 0 keeps the default).
+@export var window_daylight_override: Color = Color(0.0, 0.0, 0.0, 0.0)
 ## Replaces the airfield environment, including the sky seen from the hangar.
 @export var exterior_environment: Environment
 ## Scene with a replacement for the daytime sun and any additional airfield lights.

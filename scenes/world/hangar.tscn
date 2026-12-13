@@ -338,7 +338,7 @@ texel_scale = 1.5
 generate_probes_subdiv = 3
 light_data = ExtResource("1_2sy7e")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1955949026 node_paths=PackedStringArray("exterior_light_anchor", "sun_light", "daytime_window_rays")]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1955949026 node_paths=PackedStringArray("exterior_light_anchor", "sun_light", "daytime_window_rays", "enhanced_shadow_lights")]
 environment = ExtResource("1_environment")
 script = ExtResource("2_env_blender")
 interior_environment = ExtResource("3_interior_environment")
@@ -346,6 +346,7 @@ exterior_light_anchor = NodePath("../Lighting")
 cloud_covers = Array[Texture2D]([ExtResource("cloud_cirrus"), ExtResource("cloud_cumulus"), ExtResource("cloud_overcast")])
 sun_light = NodePath("../Lighting/Sun")
 daytime_window_rays = NodePath("../Lighting/SunWindowRays")
+enhanced_shadow_lights = [NodePath("../Lighting/WorkbenchTaskLight"), NodePath("../Lighting/BayLightFront")]
 
 [node name="InteriorZone" type="Area3D" parent="." unique_id=1225779983]
 unique_name_in_owner = true
@@ -1162,6 +1163,13 @@ light_volumetric_fog_energy = 0.22
 light_size = 0.22
 light_specular = 0.45
 light_bake_mode = 1
+shadow_bias = 0.025
+shadow_normal_bias = 1.2
+shadow_blur = 1.8
+distance_fade_enabled = true
+distance_fade_begin = 11.0
+distance_fade_shadow = 10.0
+distance_fade_length = 4.0
 spot_range = 9.0
 spot_attenuation = 0.72
 spot_angle = 70.0
@@ -1188,6 +1196,12 @@ light_energy = 3.4
 light_volumetric_fog_energy = 0.22
 light_size = 0.14
 light_bake_mode = 1
+shadow_bias = 0.02
+shadow_blur = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_shadow = 8.0
+distance_fade_length = 3.0
 spot_range = 4.0
 spot_angle = 54.0
 spot_angle_attenuation = 0.65
@@ -1247,7 +1261,7 @@ omni_attenuation = 1.3
 
 [node name="SunWindowRays" parent="Lighting" unique_id=545403298 instance=ExtResource("sun_rays")]
 
-[node name="SunshaftMesh" parent="Lighting/SunWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(545403298, 954152747) index="0" unique_id=1252460939]
+[node name="SunshaftMesh" parent="Lighting/SunWindowRays/HangarSunshaft" parent_id_path=PackedInt32Array(545403298, 1916586779) index="0" unique_id=1400600728]
 material_override = ExtResource("sun_rays_material")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_46et5")

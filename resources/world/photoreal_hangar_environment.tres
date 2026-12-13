@@ -1,0 +1,49 @@
+[gd_resource type="Environment" format=3 uid="uid://bdjmecaeken3y"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_photoreal"]
+sky_top_color = Color(0.66, 0.59, 0.5, 1)
+sky_horizon_color = Color(0.95, 0.83, 0.65, 1)
+sky_curve = 0.24
+sky_energy_multiplier = 0.82
+ground_bottom_color = Color(0.28, 0.25, 0.21, 1)
+ground_horizon_color = Color(0.88, 0.76, 0.58, 1)
+ground_energy_multiplier = 0.55
+
+[sub_resource type="Sky" id="Sky_photoreal"]
+sky_material = SubResource("ProceduralSkyMaterial_photoreal")
+radiance_size = 2
+
+[resource]
+resource_name = "Photoreal Warm Hangar Interior"
+background_mode = 2
+sky = SubResource("Sky_photoreal")
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.75, 0.62, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.14
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.08
+tonemap_agx_white = 9.0
+tonemap_agx_contrast = 1.42
+ssao_enabled = true
+ssao_radius = 0.72
+ssao_intensity = 2.65
+ssao_power = 1.75
+ssao_detail = 0.88
+ssao_light_affect = 0.42
+ssil_radius = 2.4
+ssil_intensity = 0.55
+glow_enabled = true
+glow_levels/2 = 0.5
+glow_levels/3 = 0.9
+glow_levels/4 = 0.5
+glow_levels/5 = 0.22
+glow_levels/6 = 0.08
+glow_bloom = 0.07
+glow_hdr_threshold = 1.08
+fog_enabled = true
+fog_light_color = Color(0.84, 0.72, 0.56, 1)
+fog_light_energy = 0.48
+fog_density = 0.008
+fog_sky_affect = 0.0

@@ -9,6 +9,7 @@ signal vsync_changed(enabled: bool)
 signal fullscreen_changed(enabled: bool)
 signal visual_style_changed(style_id: StringName)
 signal cloud_style_changed(style: int)
+signal enhanced_lighting_changed(enabled: bool)
 signal secrets_changed
 signal tutorial_hints_changed(enabled: bool)
 
@@ -27,6 +28,7 @@ var vsync_enabled: bool = true
 var fullscreen_enabled: bool = false
 var visual_style_id: StringName = &"original"
 var cloud_style: int = CloudStyle.CLEAR
+var enhanced_lighting: bool = false
 var secrets_enabled: bool = true
 var secret_event_chances: Dictionary[StringName, float] = {}
 var _initialized: bool = false
@@ -110,6 +112,13 @@ func set_cloud_style(style: int) -> void:
 	cloud_style_changed.emit(cloud_style)
 
 
+func set_enhanced_lighting(enabled: bool) -> void:
+	if enhanced_lighting == enabled:
+		return
+	enhanced_lighting = enabled
+	enhanced_lighting_changed.emit(enhanced_lighting)
+
+
 func cycle_visual_style(step: int) -> VisualStylePreset:
 	var presets: Array[VisualStylePreset] = STYLE_CATALOG.presets
 	if presets.is_empty():
@@ -169,6 +178,7 @@ func save_settings() -> void:
 	config.set_value("video", "fullscreen", fullscreen_enabled)
 	config.set_value("video", "visual_style", String(visual_style_id))
 	config.set_value("video", "cloud_style", cloud_style)
+	config.set_value("video", "enhanced_lighting", enhanced_lighting)
 	config.set_value("tutorial", "show_hints", show_tutorial_hints)
 	config.set_value("tutorial", "seen_steps", seen_tutorial_steps)
 	config.set_value("secrets", "enabled", secrets_enabled)
@@ -186,6 +196,7 @@ func _load_settings() -> void:
 	fullscreen_enabled = PROFILE.default_fullscreen
 	visual_style_id = PROFILE.default_visual_style
 	cloud_style = CloudStyle.CLEAR
+	enhanced_lighting = PROFILE.default_enhanced_lighting
 	secrets_enabled = true
 	for bus_name: StringName in AUDIO_BUSES:
 		bus_volumes[bus_name] = _default_volume(bus_name)
@@ -212,6 +223,7 @@ func _load_settings() -> void:
 	var resolved_style: VisualStylePreset = STYLE_CATALOG.get_preset(StringName(String(config.get_value("video", "visual_style", String(PROFILE.default_visual_style)))))
 	visual_style_id = resolved_style.id if resolved_style != null else PROFILE.default_visual_style
 	cloud_style = _resolve_cloud_style(config.get_value("video", "cloud_style", CloudStyle.CLEAR))
+	enhanced_lighting = bool(config.get_value("video", "enhanced_lighting", PROFILE.default_enhanced_lighting))
 	secrets_enabled = bool(config.get_value("secrets", "enabled", true))
 	for def: Dictionary in PROFILE.secret_events:
 		var ev_id: StringName = def["id"] as StringName
