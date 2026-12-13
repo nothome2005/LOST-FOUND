@@ -93,6 +93,8 @@ func _run() -> void:
 		and zipper.global_position.is_equal_approx(zipper_start),
 		"Closing restores the original lid and zipper positions")
 	_check(_rows_at_progress(spinner_rows, 0.0, 0.01), "Closing reconnects the spinner's zipper teeth")
+	if bench.get("item") == starter:
+		starter.emit_signal(&"picked_up")
 	starter.queue_free()
 	await _frames(3)
 
@@ -126,6 +128,8 @@ func _run() -> void:
 	await _frames(4)
 	_check(lever.quaternion.is_equal_approx(lever_closed)
 		and latch.get_collision_layer_value(4), "Closing the case resets the latches")
+	if bench.get("item") == metal:
+		metal.emit_signal(&"picked_up")
 	metal.queue_free()
 	await _frames(3)
 
@@ -171,8 +175,13 @@ func _run() -> void:
 	var lid_angle: float = trunk_closed.angle_to(trunk_lid.quaternion)
 	_check(lid_angle > 0.02 and lid_angle < 0.07,
 		"The unlocked trunk lid softly pops ajar (%.1f degrees)" % rad_to_deg(lid_angle))
+	# Leave the dials and aim at the newly available lid before sampling its hint.
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.position = camera.unproject_position(trunk_opening.lid_grip.global_position)
+	root.push_input(motion, true)
+	await _frames(3)
 	var action: Label = world.get_node("%HUD").get_node("%Action")
-	_check(action.text.contains("Lock opened"), "Inspection confirms that the trunk lock opened")
+	_check(action.text.contains("Lock opened"), "Inspection confirms that the trunk lock opened (%s)" % action.text)
 	player.call("_end_inspection", false)
 	await _exercise_lid_grip(interaction, camera, trunk, trunk_lid, trunk_closed)
 	_move_lid(interaction, camera, trunk, 0.0)
@@ -180,6 +189,8 @@ func _run() -> void:
 	_check(trunk_lid.quaternion.is_equal_approx(trunk_closed) and combination_lock.targets[0].get_collision_layer_value(4)
 		and combination_lock.dials[0].quaternion.is_equal_approx(dial_at_rest),
 		"Closing the trunk restores its combination lock")
+	if bench.get("item") == trunk:
+		trunk.emit_signal(&"picked_up")
 	trunk.queue_free()
 	await _frames(3)
 
@@ -263,6 +274,8 @@ func _run() -> void:
 				q.margin = 0.008
 				print("DEBUG can_place hits: ", bag.get_world_3d().direct_space_state.intersect_shape(q, 4))
 			_check(can_put, "Live TravelDuffel can be placed back on the workbench slot")
+		if bench.get("item") == bag:
+			bag.emit_signal(&"picked_up")
 		bag.queue_free()
 		await _frames(3)
 	world.queue_free()

@@ -25,20 +25,37 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 
-## Counts the imported base geometry, including the hardware added in the item scenes.
+## Visibility must include ancestors even before the scene enters the tree.
+func _shown_by_default(node: Node) -> bool:
+	while node != null:
+		if node is Node3D and not (node as Node3D).visible:
+			return false
+		node = node.get_parent()
+	return true
+
+
+## Report all geometry separately from what the closed bag draws by default.
 func _run() -> void:
 	for index: int in range(ZIPPER_BAG_TRIANGLE_BUDGETS.size()):
 		var item: Node = ITEM_SCENES[index].instantiate()
 		var triangle_count: int = 0
+		var total: int = 0
 		var shadow_teeth: int = 0
 		for child: Node in item.find_children("*", "MeshInstance3D", true, false):
 			var geometry: MeshInstance3D = child as MeshInstance3D
+			var shown: bool = _shown_by_default(geometry)
 			var mesh: Mesh = geometry.mesh
 			for surface: int in range(mesh.get_surface_count()):
-				triangle_count += mesh.surface_get_arrays(surface)[Mesh.ARRAY_INDEX].size() / 3
+				var arrays: Array = mesh.surface_get_arrays(surface)
+				var indices: Variant = arrays[Mesh.ARRAY_INDEX]
+				var count: int = arrays[Mesh.ARRAY_VERTEX].size() if indices == null else indices.size()
+				total += count / 3
+				if shown:
+					triangle_count += count / 3
 			if child.name.match("Zipper*Row") and geometry.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 				shadow_teeth += 1
 		var budget: int = ZIPPER_BAG_TRIANGLE_BUDGETS[index]
+		print("%s total=%d hidden=%d" % [item.name, total, total - triangle_count])
 		if triangle_count > budget:
 			_failures += 1
 			printerr("FAIL: %s has %d triangles (budget %d)" % [item.name, triangle_count, budget])

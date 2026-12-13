@@ -133,9 +133,17 @@ def _details(kind, root, lid, front, w, d, h, seam, trim, metal, shell):
             rib["merge_name"] = "LidPaint"
         for x in (-w * .353, w * .353):
             for parent, y, z in ((root, -d / 2 - .020, .028), (lid, -.020, .053)):
-                box("CasterFork", (x, y + .020, z), (.046, .065, .043), trim, parent)
-                cylinder("CasterWheel", (x, y, z), .028, .026, trim, parent, axis="X")
-                cylinder("Hub", (x, y, z), .015, .029, metal, parent, axis="X")
+                # Follow the chamfer up into the base. Keep the other pair
+                # local to the moving lid so the mounts never span the seam.
+                if parent == root:
+                    box("CasterSaddle", (x, y + .052, z + .030), (.054, .080, .033),
+                        trim, parent, .006, rotation=(-.45, 0, 0))
+                box("CasterFork", (x, y + .035, z), (.042, .054, .040), trim, parent, .006)
+                for side in (-1, 1):
+                    box("AxlePlate", (x + side * .016, y + .009, z),
+                        (.006, .042, .027), trim, parent, .0025)
+                cylinder("CasterWheel", (x, y, z), .028, .025, trim, parent, axis="X", sides=16)
+                cylinder("Hub", (x, y, z), .009, .041, metal, parent, axis="X")
             box("RestFoot", (x, d / 2 - .101, .025), (.047, .071, .050), trim, root)
         for x in (-.074, .074):
             box("TrolleyRail", (x, -.013, .046), (.016, d * .70, .023), metal, root, .004)

@@ -23,8 +23,12 @@ def _save_curve(kind, route, origin):
         points.append(f"0, 0, 0, 0, 0, 0, {round(x, 6) + 0:g}, {round(z, 6) + 0:g}, {round(-y, 6) + 0:g}")
     point_data = ", ".join(points)
     tilts = ", ".join("0" for _ in route)
+    # Keep the Godot-assigned resource UID when regenerating an existing path.
+    header = '[gd_resource type="Curve3D" format=3]'
+    if resource.exists():
+        header = resource.read_text(encoding="utf-8").splitlines()[0]
     resource.write_text(
-        '[gd_resource type="Curve3D" format=3]\n\n[resource]\n'
+        f'{header}\n\n[resource]\n'
         'bake_interval = 0.002\n_data = {\n'
         f'"points": PackedVector3Array({point_data}),\n'
         f'"tilts": PackedFloat32Array({tilts})\n'

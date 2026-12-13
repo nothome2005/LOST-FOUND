@@ -1,0 +1,58 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+--- Running Baggage Contents & Packing Tests ---
+PASS: spinner_suitcase.tscn loads successfully
+PASS: Suitcase initializes BaggageCompartment component
+PASS: Compartment has BaggageContentsData resource
+PASS: Baggage contents are initially ungenerated
+PASS: No physical items exist inside baggage while off table
+PASS: Docking unopened bag does not populate until opened
+PASS: Unopened bag has 0 physical items on table before lid opens
+PASS: Suitcase has BaggageOpening
+PASS: Opening lid for the first time marks contents as generated
+PASS: Generated 1 to 4 items matching GDD specification (got 2)
+PASS: Physical FindItem nodes spawned inside compartment on the table (got 2)
+PASS: FindItem is valid instance
+PASS: FindItem belongs to group 'find_item'
+PASS: FindItem has localized display name: Orange Soda Bottle
+PASS: Item sits inside compartment bounding cavity
+PASS: All physical items inside the bag are despawned when carried away from table
+PASS: No child FindItem nodes remain in compartment while in hands/world
+PASS: Persistent data remembers that the bag has contents
+PASS: Persistent data retains all 2 item records
+PASS: Physical items respawn on table at saved layout when re-docked (got 2)
+PASS: Item is recorded as removed (taken out) in contents data
+PASS: Item removed from compartment live_items dictionary
+PASS: Removed item reparented to table/world
+PASS: Item sits at table position
+PASS: Removed item remains in the world even when bag leaves table
+PASS: Inside items despawned
+PASS: Re-docking only respawns items still inside, NOT removed items (got 1, expected 1)
+PASS: Removed item was not respawned inside
+PASS: New item layout position is recorded cleanly inside compartment in persistent data
+PASS: Repacked item respawned
+PASS: Item respawned at the EXACT newly arranged coordinates
+PASS: Item marked as no longer removed when put back inside
+PASS: Item registered back in live_items
+PASS: All original items are once again inside (count: 2)
+PASS: duck_bag scene loaded
+PASS: duck_bag has BaggageCompartment
+PASS: duck_bag generated contents on first open
+PASS: duck_bag spawned 1-4 items (got 2)
+PASS: travel_duffel scene loaded
+PASS: travel_duffel has BaggageCompartment
+PASS: travel_duffel generated contents on first open
+PASS: travel_duffel spawned 1-4 items (got 3)
+PASS: metal_case scene loaded
+PASS: metal_case has BaggageCompartment
+PASS: metal_case generated contents on first open
+PASS: metal_case spawned 1-4 items (got 2)
+PASS: leather_trunk scene loaded
+PASS: leather_trunk has BaggageCompartment
+PASS: leather_trunk generated contents on first open
+PASS: leather_trunk spawned 1-4 items (got 2)
+PASS: spinner_suitcase scene loaded
+PASS: spinner_suitcase has BaggageCompartment
+PASS: spinner_suitcase generated contents on first open
+PASS: spinner_suitcase spawned 1-4 items (got 2)
+--- Baggage Contents Tests Complete: PASS (Failures: 0) ---

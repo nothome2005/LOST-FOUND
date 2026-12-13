@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+duck_bag ZipperPull [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.2515, 0.1415, 0.08)]
+slider [X: (0.0, 1.0, 0.0), Y: (0.0, 0.0, -1.0), Z: (-1.0, 0.0, 0.0), O: (0.2515, 0.1415, 0.08)] tab [X: (0.0, 1.0, 0.0), Y: (0.0, 0.0, -1.0), Z: (-1.0, 0.0, 0.0), O: (0.2685, 0.1415, 0.079)]
+travel_duffel ZipperPull [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.2483, 0.266, 0.0)]
+slider [X: (0.0, 0.0, 1.0), Y: (-1.0, 0.0, 0.0), Z: (0.0, -1.0, 0.0), O: (0.2483, 0.266, 0.0)] tab [X: (0.0, 0.0, 1.0), Y: (-1.0, 0.0, 0.0), Z: (0.0, -1.0, 0.0), O: (0.2473, 0.283, 0.0)]
+spinner_suitcase ZipperPull [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-0.17825, 0.1985, -0.316251)]
+slider [X: (0.0, -1.0, 0.0), Y: (0.965926, 0.0, -0.258818), Z: (0.258818, 0.0, 0.965926), O: (-0.17825, 0.1985, -0.316251)] tab [X: (0.0, -1.0, 0.0), Y: (0.965926, 0.0, -0.258818), Z: (0.258818, 0.0, 0.965926), O: (-0.181684, 0.1985, -0.332931)]
+metal_case ToggleLatch [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-0.1643, 0.133, -0.18)]
+metal_case ToggleLatch [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.1643, 0.133, -0.18)]
+WARNING: Could not save settings to user://settings.cfg (error 12).
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] save_settings (res://scripts/settings/game_settings.gd:233)
+       [1] _exit_tree (res://scripts/settings/game_settings.gd:94)

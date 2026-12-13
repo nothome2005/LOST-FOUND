@@ -57,15 +57,15 @@ def build(root):
         ("Top", (0.0, 0.0, cz + 0.040), (0.0, 0.0, 0.0)),
         ("Bottom", (0.0, 0.0, cz - 0.040), (math.pi, 0.0, 0.0)),
         ("Front", (0.0, -0.040, cz), (math.pi / 2.0, 0.0, 0.0)),
-        ("Back", (0.0, 0.040, cz), (-math.pi / 2.0, 0.0, math.pi)),
+        ("Back", (0.0, 0.040, cz), (math.pi / 2.0, 0.0, math.pi)),
         ("Right", (0.040, 0.0, cz), (math.pi / 2.0, 0.0, math.pi / 2.0)),
         ("Left", (-0.040, 0.0, cz), (math.pi / 2.0, 0.0, -math.pi / 2.0)),
     ]
     disc_prof = [(0.0, 0.0), (0.0205, 0.0), (0.0205, 0.0028), (0.0182, 0.0042), (0.0, 0.0042)]
     for label, pos, rot in face_configs:
-        lathe(f"Disc_{label}", disc_prof, light_shell, root, pos=pos, segments=22, rotation=rot)
+        lathe(f"Disc_{label}", disc_prof, light_shell, root, pos=pos, segments=20, rotation=rot)
         torus(f"DiscRing_{label}", pos, 0.020, 0.0013, mid_trim, root,
-              major_seg=22, minor_seg=6, rotation=rot)
+              major_seg=20, minor_seg=5, rotation=rot)
         extrude_poly(f"Heart_{label}", heart_pts, 0.0034, 0.0026, pink_heart, root,
                      pos=pos, rotation=rot, bevel=0.0007, bevel_segs=2)
 

@@ -45,7 +45,7 @@ def build_moon_lamp(root, m):
 
     # Touch dimmer brass button & tiny recessed charge port on front/back of base
     lathe("TouchButton", [(0.0, 0.0), (0.0042, 0.0), (0.0042, 0.0025), (0.0032, 0.0035), (0.0, 0.0035)],
-          m["brass"], root, pos=(0.0, -0.0285, 0.008), segments=14, axis="Y")
+          m["brass"], root, pos=(0.0, -0.0285, 0.008), segments=14, rotation=(math.pi / 2, 0, 0))
     rounded_box("ChargePort", (0.0, 0.029, 0.007), (0.008, 0.003, 0.004), m["dark"], root, bevel=0.0008, segments=2)
 
     # Smooth sculpted lunar globe (radius 0.037m centered at z=0.056m -> top = 0.093m)
@@ -72,32 +72,58 @@ def build_moon_lamp(root, m):
         (0.55, 0.75, -0.36, 0.0072),
     ]
 
-    r_globe = 0.037
-    gz = 0.056
-    displaced_sphere(
-        "MoonGlobe", (0.0, 0.0, gz), r_globe, m["moon_glow"], root,
-        segments=36, rings_count=22,
-        displace_fn=lambda nx, ny, nz: 0.0003 * math.sin(nx * 13.0 + ny * 9.0) * math.cos(nz * 11.0),
-        smooth=True,
-    )
-
+    # Triangulate the highlands around circular boundaries, then replace the
+    # planar hull caps with recessed bowls. All rings share their seam vertices.
+    import bmesh
     from mathutils import Vector
-    for idx, (cx, cy, cz, cr) in enumerate(craters):
-        n = Vector((cx, cy, cz)).normalized()
-        rot = n.to_track_quat("Z", "Y").to_euler()
-        # Seat crater rim & bowl cleanly onto spherical chord depth so silhouette stays perfectly round
-        chord_d = math.sqrt(max(r_globe * r_globe - cr * cr, 0.0001))
-        pos_rim = (n.x * chord_d, n.y * chord_d, gz + n.z * chord_d)
-        torus(f"CraterRim_{idx}", pos_rim, cr * 0.88, cr * 0.13, m["moon_glow"], root,
-              major_seg=16, minor_seg=5, rotation=rot, split_angle=60.0)
-        pos_bowl = (n.x * (chord_d - 0.0002), n.y * (chord_d - 0.0002), gz + n.z * (chord_d - 0.0002))
-        bowl_h = (r_globe - chord_d) + 0.0004
-        hemisphere(f"CraterBowl_{idx}", pos_bowl, cr * 0.84, cr * 0.84, bowl_h, m["moon_crater"], root,
-                   segments=14, rings_count=3, upper=True, cap=False, rotation=rot, split_angle=60.0)
+    from find_mesh import _finish_bm
+
+    radius = 0.037
+    bm = bmesh.new()
+    rims = []
+    for x, y, z, size in craters:
+        axis = Vector((x, y, z)).normalized()
+        u = axis.orthogonal().normalized()
+        v = axis.cross(u)
+        r = size * 0.86
+        tangent = [u * math.cos(i * math.tau / 16) + v * math.sin(i * math.tau / 16)
+                   for i in range(16)]
+        height = math.sqrt(radius ** 2 - r ** 2)
+        ring = [bm.verts.new(axis * height + t * r) for t in tangent]
+        rims.append((axis, r, tangent, ring))
+
+    # Fibonacci sampling avoids extra pole density and long triangles.
+    count = 1200
+    for i in range(count):
+        z = (2 * i + 1) / count - 1
+        a = i * 2.39996323
+        scale = math.sqrt(1 - z * z)
+        p = Vector((math.cos(a) * scale, math.sin(a) * scale, z)) * radius
+        if all((p - axis * radius).length > r + 0.0016 for axis, r, _, _ in rims):
+            bm.verts.new(p)
+    bmesh.ops.convex_hull(bm, input=list(bm.verts))
+    for axis, r, tangent, ring in rims:
+        cap = {f for vert in ring for f in vert.link_faces if all(v in ring for v in f.verts)}
+        bmesh.ops.delete(bm, geom=list(cap), context="FACES")
+        for width, depth, shade in [(0.81, 0.065, 0), (0.61, -0.115, 1), (0.35, -0.175, 2)]:
+            h = math.sqrt(radius ** 2 - (width * r) ** 2) + depth * r
+            inner = [bm.verts.new(axis * h + t * (width * r)) for t in tangent]
+            for i in range(len(ring)):
+                bm.faces.new((ring[i-1], ring[i], inner[i], inner[i-1])).material_index = shade
+            ring = inner
+        bm.faces.new(ring).material_index = 2
+    assert all(e.is_manifold for e in bm.edges)
+    _finish_bm(bm, "MoonGlobe", m["moon_glow"], root, (0, 0, 0.056), split_angle=0,
+               mats=[m["moon_glow"], m["moon_maria"], m["moon_crater"]])
 
 
 def build_toy_duck(root, m):
     """Charming sculpted rubber duck wearing a vintage leather aviator pilot's cap and goggles."""
+    from modeling import paint_group
+    paint_group("Moulded rubber", [m[k] for k in ("yellow", "gold", "orange")], 0.34, coat=0.35)
+    paint_group("Leather trim", [m[k] for k in ("leather", "walnut", "dark")], 0.58)
+    paint_group("Eyes and glints", [m["gloss_black"], m["ivory_gloss"]], 0.14, coat=0.8)
+
     # Sculpted plump duck body via organic loft along Y (front = -Y, tail = +Y)
     body_specs = [
         # (y, z_center, rx, rz_top, rz_bot)
@@ -172,32 +198,36 @@ def build_toy_duck(root, m):
                    m["ivory_gloss"], root, segments=8, rings_count=4, upper=True,
                    rotation=(-math.pi / 2.0, 0.0, 0.0))
 
-    # Sculpted contoured folded wings with slight flare
+    # A raised teardrop follows the flank. The root is buried in the body
+    # while the outer face rounds off at both ends of the feather.
     for side in (-1, 1):
         wing_specs = [
-            (-0.018, 0.032, 0.006, 0.010),
-            (0.004, 0.031, 0.012, 0.015),
-            (0.026, 0.033, 0.011, 0.014),
-            (0.044, 0.037, 0.005, 0.008),
+            # y, x, z, thickness radius, vertical radius (mm)
+            (-22, 39, 30, 1.5, 2), (-19, 40, 30, 4.2, 8.5),
+            (-13, 41, 30, 6.6, 12.6), (-4, 41, 30, 8, 14.8),
+            (7, 40, 30.5, 8.5, 15), (18, 38, 31.5, 8, 13.7),
+            (28, 35, 33, 7.4, 11.6), (36, 32, 35, 6.1, 9.2),
+            (42, 29, 38, 4.9, 6.8), (46, 27, 40, 3.5, 4.7),
+            (48, 26, 41, 2.2, 3.1), (49, 25, 41.8, 1.2, 1.6),
+            (49.4, 24.8, 42, 0.35, 0.4),
         ]
         w_secs = []
-        for y, z, rx, rz in wing_specs:
-            cx = side * (0.038 - abs(y - 0.008) * 0.22)
-            sec = [(cx + side * rx * math.cos(i * math.tau / 14), y, z + rz * math.sin(i * math.tau / 14))
-                   for i in range(14)]
+        for y, x, z, rx, rz in wing_specs:
+            sec = [(side * (x + rx * math.cos(a)) * 0.001, y * 0.001, (z + rz * math.sin(a)) * 0.001)
+                   for a in (i * math.tau / 16 for i in range(16))]
             w_secs.append(sec)
-        loft(f"Wing_{side}", w_secs, m["gold"], root, smooth=True, split_angle=55.0)
+        loft(f"Wing_{side}", w_secs, m["gold"], root, smooth=True, split_angle=70.0)
 
     # Vintage leather aviator pilot's cap (matches lore!)
     cap_center = (0.0, -0.030, 0.068)
     hemisphere("AviatorCap", cap_center, 0.0275, 0.0275, 0.021, m["leather"], root,
                segments=24, rings_count=10, upper=True, cap=False, rotation=(-0.18, 0.0, 0.0))
     # Stitched center ridge along top of cap
-    seam_pts = [
-        (0.0, -0.030 + 0.027 * math.sin(a), 0.068 + 0.021 * math.cos(a))
-        for a in (-0.95, -0.5, 0.0, 0.5, 0.95)
-    ]
-    sweep_tube("CapSeam", seam_pts, 0.0018, m["walnut"], root, sides=8)
+    seam = [(0, 0.0275 * math.sin(a), 0.021 * math.cos(a))
+            for a in (-1.2 + 0.15 * i for i in range(18))]
+    ridge = sweep_tube("CapSeam", seam, 0.0011, m["walnut"], root, sides=8)
+    ridge.location = cap_center
+    ridge.rotation_euler.x = -0.18
     # Leather earflaps & brass chinstrap studs on both sides
     for side in (-1, 1):
         flap_pts = [
@@ -211,11 +241,15 @@ def build_toy_duck(root, m):
               m["brass"], root, pos=(side * 0.028, -0.029, 0.057), segments=10, axis="X")
 
     # Brass-rimmed pilot goggles pushed up on forehead
-    torus("GoggleStrap", (0.0, -0.030, 0.075), 0.0268, 0.0022, m["dark"], root,
-          major_seg=24, minor_seg=8, rotation=(-0.18, 0.0, 0.0))
+    # Stop at the two outer rims so the strap cannot cross the lenses.
+    strap = [(0.0268 * math.cos(a), 0.0268 * math.sin(a), 0.0)
+             for a in (-0.78 + (math.pi + 1.56) * i / 20 for i in range(21))]
+    band = sweep_tube("GoggleStrap", strap, 0.0022, m["dark"], root, sides=8)
+    band.location = (0, -0.030, 0.075)
+    band.rotation_euler.x = -0.18
     for side in (-1, 1):
         gx, gy, gz = side * 0.0115, -0.0525, 0.0785
-        g_rot = (math.radians(-68.0), 0.0, -side * 0.24)
+        g_rot = (math.radians(68.0), 0.0, side * 0.24)
         torus(f"GoggleRim_{side}", (gx, gy, gz), 0.0082, 0.0022, m["brass"], root,
               major_seg=18, minor_seg=8, rotation=g_rot)
         lathe(f"GoggleLens_{side}", [(0.0, -0.001), (0.0075, -0.001), (0.0075, 0.0015), (0.0, 0.0022)],
@@ -226,6 +260,32 @@ def build_toy_duck(root, m):
 
 def build_ceramic_cat(root, m):
     """Hand-painted glossy porcelain sleeping/nestled cat figurine with collar bell and price tag."""
+    from modeling import paint_group
+    paint_group("Enamel paint", [m[k] for k in ("porcelain", "cream", "rose", "brick", "dark")],
+                0.18, coat=0.85)
+
+    def calico(obj, spots):
+        # Evaluate the brush mask on the mould itself, including the forehead.
+        from mathutils import Vector
+        pigment = obj.data.color_attributes.new(name="Pigment", type="FLOAT_COLOR", domain="POINT")
+        for vertex in obj.data.vertices:
+            color = m["porcelain"].diffuse_color
+            for center, radii, shade in spots:
+                p = vertex.co - Vector(center)
+                d = sum((v / r) ** 2 for v, r in zip(p, radii))
+                # Feather the glaze over several vertices for a soft brush edge.
+                opacity = max(0.0, min(1.0, (1.58 - d) / 1.16))
+                color = [a + (b - a) * opacity for a, b in zip(color, m[shade].diffuse_color)]
+            pigment.data[vertex.index].color = color
+        # Keep the painted surface visible in the editable .blend, too.
+        glaze = m["porcelain"].copy()
+        glaze.name = obj.name + " painted glaze"
+        obj.data.materials[0] = glaze
+        nodes = glaze.node_tree.nodes
+        paint = nodes.new("ShaderNodeVertexColor")
+        paint.layer_name = pigment.name
+        glaze.node_tree.links.new(paint.outputs["Color"], nodes.get("Principled BSDF").inputs["Base Color"])
+
     # Curled porcelain body loft (compact height ~0.076m, facing -Y)
     body_specs = [
         (-0.032, 0.016, 0.012, 0.012, 0.012),
@@ -238,67 +298,71 @@ def build_ceramic_cat(root, m):
     b_secs = []
     for y, zc, rx, rzt, rzb in body_specs:
         sec = []
-        for i in range(22):
-            a = i * math.tau / 22
+        for i in range(16):
+            a = i * math.tau / 16
             ca, sa = math.cos(a), math.sin(a)
             z = max(0.0005, zc + (rzt if sa >= 0 else rzb) * sa)
             sec.append((rx * ca, y, z))
         b_secs.append(sec)
-    loft("CatBody", b_secs, m["porcelain"], root, smooth=True, split_angle=60.0)
+    body = loft("CatBody", b_secs, m["porcelain"], root, smooth=True, split_angle=0)
+    subdiv = body.modifiers.new("Round haunches", "SUBSURF")
+    subdiv.levels = subdiv.render_levels = 2
+    import bpy
+    bpy.context.view_layer.objects.active = body
+    bpy.ops.object.modifier_apply(modifier=subdiv.name)
+    calico(body, [
+        ((0.023, 0.014, 0.047), (0.016, 0.021, 0.017), "warm"),
+        ((-0.022, 0.028, 0.035), (0.016, 0.015, 0.019), "brick"),
+        ((-0.031, 0.007, 0.031), (0.010, 0.007, 0.008), "warm"),
+    ])
 
     # Flat glazed base with faded cream price tag underneath (matches lore!)
     lathe("BasePad", [(0.0, 0.0), (0.028, 0.0), (0.030, 0.003), (0.0, 0.003)],
           m["porcelain"], root, pos=(0.0, 0.006, 0.0), segments=24)
-    rounded_box("PriceTag", (0.003, 0.008, 0.0004), (0.018, 0.012, 0.0008), m["cream"], root, bevel=0.0002, segments=1)
-
-    # Painted warm calico/terracotta decorative patches on back & flank
-    hemisphere("CalicoPatchA", (0.020, 0.016, 0.043), 0.018, 0.020, 0.012, m["warm"], root,
-               segments=16, rings_count=8, upper=True, cap=False, rotation=(0.25, 0.55, 0.0))
-    hemisphere("CalicoPatchB", (-0.018, 0.025, 0.034), 0.015, 0.016, 0.010, m["brick"], root,
-               segments=14, rings_count=7, upper=True, cap=False, rotation=(-0.2, -0.6, 0.0))
+    rounded_box("PriceTag", (0.003, 0.008, -0.0001), (0.018, 0.012, 0.0004), m["cream"], root, bevel=0.0001, segments=1)
 
     # Gently tilted round cat head
-    head = empty("CatHeadGroup", (0.0, -0.020, 0.052), root)
+    head = empty("CatHeadGroup", (0.0, -0.020, 0.051), root)
     head.rotation_euler = (0.14, 0.08, 0.0)
-    displaced_sphere("Head", (0.0, 0.0, 0.0), 0.024, m["porcelain"], head,
-                     segments=24, rings_count=14,
-                     displace_fn=lambda x, y, z: 0.0025 * (x * x) - 0.002 * (z * z) + (0.002 if y < -0.5 and z < 0.0 else 0.0))
-    # Calico ear-patch on forehead
-    hemisphere("HeadSpot", (0.009, -0.004, 0.012), 0.014, 0.014, 0.010, m["warm"], head,
-               segments=14, rings_count=7, upper=True, cap=False, rotation=(0.1, 0.35, 0.0))
+    face = displaced_sphere("Head", (0, 0, 0), 0.024, m["porcelain"], head,
+                            segments=28, rings_count=16,
+                            displace_fn=lambda x, y, z: 0.0025 * x * x - 0.002 * z * z
+                            + 0.002 * max(0, -y) * max(0, -z))
+    calico(face, [((0.011, -0.005, 0.018), (0.012, 0.016, 0.012), "warm")])
 
-    # Sculpted pointed ears with recessed pink inner-ear shells
+    # Ray-cast the brush strokes onto the actual triangulated cheeks.
+    from mathutils.bvhtree import BVHTree
+    surface = BVHTree.FromPolygons([v.co for v in face.data.vertices],
+                                   [p.vertices[:] for p in face.data.polygons])
+
+    def cheek(x, z):
+        point, _, _, _ = surface.ray_cast((x, -0.04, z), (0, 1, 0))
+        return point
+
     for side in (-1, 1):
-        ear_secs = [
-            [(side * 0.013 + 0.009 * math.cos(a), -0.002 + 0.007 * math.sin(a), 0.015)
-             for a in (i * math.tau / 12 for i in range(12))],
-            [(side * 0.016 + 0.006 * math.cos(a), -0.003 + 0.005 * math.sin(a), 0.023)
-             for a in (i * math.tau / 12 for i in range(12))],
-            [(side * 0.018 + 0.0015 * math.cos(a), -0.004 + 0.0015 * math.sin(a), 0.030)
-             for a in (i * math.tau / 12 for i in range(12))],
-        ]
-        loft(f"Ear_{side}", ear_secs, m["porcelain"], head, smooth=True, split_angle=50.0)
-        # Inner pink ear triangle
-        extrude_poly(f"InnerEar_{side}", [(-0.004, 0.0), (0.004, 0.0), (0.0, 0.010)], 0.0, 0.0018,
-                     m["rose"], head, pos=(side * 0.015, -0.0085, 0.0175),
-                     rotation=(math.radians(82.0), side * 0.18, 0.0), smooth=True)
+        # Paint the middle sectors of the ear directly. White border on all sides.
+        ear_secs = []
+        for x, y, z, rx, ry in [(13, -2, 14, 9, 7), (14.5, -2.5, 18, 7.5, 6),
+                                (16, -3, 23, 6, 5), (17.5, -3.7, 28, 2.5, 2.5),
+                                (18, -4, 29.5, 1, 1)]:
+            ear_secs.append([((side*x + rx*math.cos(a)) * 0.001, (y + ry*math.sin(a)) * 0.001, z * 0.001)
+                             for a in (i * math.tau / 12 for i in range(12))])
+        ear = loft(f"Ear_{side}", ear_secs, m["porcelain"], head, smooth=True, split_angle=50.0)
+        ear.data.materials.append(m["rose"])
+        for poly in ear.data.polygons:
+            if 0.018 < poly.center.z < 0.028 and poly.center.y < -0.006:
+                poly.material_index = 1
 
-        # Serene sleeping curved closed eyes (hand-painted dark ink arcs)
-        eye_pts = [
-            (side * 0.006, -0.0225, 0.002),
-            (side * 0.010, -0.0232, 0.0005),
-            (side * 0.014, -0.0218, 0.0025),
-        ]
-        sweep_tube(f"SleepEye_{side}", eye_pts, 0.0012, m["dark"], head, sides=8)
-
-        # Painted whiskers (2 subtle strokes per cheek)
+        eye_pts = [cheek(side * (0.010 + 0.004 * t), 0.0006 + 0.0018 * t * t)
+                   for t in (-1, -0.5, 0, 0.5, 1)]
+        sweep_tube(f"SleepEye_{side}", eye_pts, [0.0006, 0.001, 0.0011, 0.001, 0.0006],
+                   m["dark"], head, sides=8)
         for wz in (-0.003, -0.006):
-            sweep_tube(f"Whisker_{side}_{wz}",
-                       [(side * 0.014, -0.020, wz), (side * 0.023, -0.015, wz - 0.001)],
-                       0.0006, m["dark"], head, sides=6)
-
+            strokes = [cheek(side * (0.013 + 0.008 * t), wz - 0.001 * t) for t in (0, 0.5, 1)]
+            sweep_tube(f"Whisker_{side}_{wz}", strokes, [0.00065, 0.00055, 0.0003],
+                       m["dark"], head, sides=6)
     # Tiny pink ceramic nose
-    hemisphere("Nose", (0.0, -0.0242, -0.0025), 0.0036, 0.0025, 0.0026, m["rose"], head,
+    hemisphere("Nose", (0.0, -0.0236, -0.0025), 0.0036, 0.0025, 0.0026, m["rose"], head,
                segments=12, rings_count=6, upper=True, rotation=(-math.pi / 2.0, 0.0, 0.0))
 
     # Red collar & tiny brass bell around neck
@@ -312,16 +376,15 @@ def build_ceramic_cat(root, m):
                    m["porcelain"], root, segments=16, rings_count=8, upper=True)
 
     # Gracefully curled smooth porcelain tail hugging the right flank
-    tail_pts = [
-        (0.0, 0.044, 0.012),
-        (0.020, 0.042, 0.010),
-        (0.034, 0.026, 0.009),
-        (0.037, 0.004, 0.009),
-        (0.030, -0.014, 0.010),
-        (0.019, -0.021, 0.011),
-    ]
-    sweep_tube("Tail", tail_pts, [0.0085, 0.0082, 0.0076, 0.0068, 0.0058, 0.0045],
-               m["porcelain"], root, sides=12)
+    tail_pts, radii = [], []
+    for i in range(27):
+        t = i / 26
+        a = math.pi / 2 - 2.71 * t
+        tail_pts.append((0.037 * math.cos(a), 0.009 + 0.035 * math.sin(a),
+                         0.009 + 0.003 * (2 * t - 1) ** 2))
+        radii.append(0.0085 - 0.004 * t * t)
+    sweep_tube("Tail", tail_pts, radii, m["porcelain"], root, sides=12)
+    displaced_sphere("TailTip", tail_pts[-1], radii[-1], m["porcelain"], root, segments=12, rings_count=6)
 
 
 def build_toy_train(root, m):
@@ -334,10 +397,10 @@ def build_toy_train(root, m):
     # Brass spring buffers front & back
     for side in (-1, 1):
         lathe(f"FrontBuffer_{side}", [(0.0, 0.0), (0.004, 0.0), (0.004, 0.007), (0.0065, 0.007), (0.0065, 0.009), (0.0, 0.009)],
-              m["brass"], root, pos=(side * 0.020, -0.072, 0.021), segments=14, axis="Y",
+              m["brass"], root, pos=(side * 0.020, -0.072, 0.021), segments=10, axis="Y",
               rotation=(math.pi / 2.0, 0.0, 0.0))
         lathe(f"RearBuffer_{side}", [(0.0, 0.0), (0.0035, 0.0), (0.0035, 0.005), (0.0055, 0.005), (0.0055, 0.007), (0.0, 0.007)],
-              m["brass"], root, pos=(side * 0.020, 0.075, 0.021), segments=12, axis="Y")
+              m["brass"], root, pos=(side * 0.020, 0.075, 0.021), segments=10, axis="Y")
 
     # Slanted ribbed front cowcatcher
     cc_pts = [(-0.026, -0.068), (0.026, -0.068), (0.0, -0.086)]
@@ -345,44 +408,44 @@ def build_toy_train(root, m):
     for i in range(-3, 4):
         x0 = i * 0.0075
         sweep_tube(f"CowBar_{i}", [(x0, -0.068, 0.017), (x0 * 0.35, -0.081, 0.008)],
-                   0.0014, m["steel"], root, sides=6)
+                   0.0014, m["dark"], root, sides=6)
 
     # Smooth enamel-red cylindrical boiler + black front smokebox + hinged smokebox door
     boiler_prof = [
         (0.0, -0.044), (0.022, -0.044), (0.0225, -0.042),
         (0.0225, 0.042), (0.022, 0.044), (0.0, 0.044),
     ]
-    lathe("Boiler", boiler_prof, m["brick"], root, pos=(0.0, -0.016, 0.047), segments=26, axis="Y")
+    lathe("Boiler", boiler_prof, m["brick"], root, pos=(0.0, -0.016, 0.047), segments=22, axis="Y")
     lathe("Smokebox", [(0.0, -0.014), (0.023, -0.014), (0.023, 0.014), (0.0, 0.014)],
-          m["dark"], root, pos=(0.0, -0.056, 0.047), segments=26, axis="Y")
+          m["dark"], root, pos=(0.0, -0.056, 0.047), segments=22, axis="Y")
     hemisphere("SmokeboxDoor", (0.0, -0.069, 0.047), 0.019, 0.019, 0.0055, m["dark"], root,
-               segments=22, rings_count=7, upper=True, rotation=(math.pi / 2.0, 0.0, 0.0))
+               segments=20, rings_count=5, upper=True, rotation=(math.pi / 2.0, 0.0, 0.0))
 
     # 3 raised brass boiler bands
     for by in (-0.040, -0.016, 0.008):
         torus(f"BoilerBand_{by}", (0.0, by, 0.047), 0.0226, 0.0014, m["brass"], root,
-              major_seg=26, minor_seg=8, axis="Y")
+              major_seg=22, minor_seg=5, axis="Y", split_angle=80)
 
     # Flared ribbed smokestack with brass rim
     stack_prof = [
         (0.010, 0.0), (0.008, 0.004), (0.0075, 0.014), (0.0115, 0.022),
         (0.012, 0.025), (0.0085, 0.025), (0.0065, 0.016), (0.0, 0.016),
     ]
-    lathe("Smokestack", stack_prof, m["dark"], root, pos=(0.0, -0.054, 0.064), segments=20)
-    torus("StackRim", (0.0, -0.054, 0.088), 0.0115, 0.0014, m["brass"], root, major_seg=20, minor_seg=8)
+    lathe("Smokestack", stack_prof, m["dark"], root, pos=(0.0, -0.054, 0.064), segments=16)
+    torus("StackRim", (0.0, -0.054, 0.088), 0.0115, 0.0014, m["brass"], root, major_seg=18, minor_seg=6, split_angle=70)
 
     # Brass steam dome & sand dome along boiler spine
     lathe("SteamDome", [(0.0, 0.0), (0.012, 0.0), (0.010, 0.004), (0.0095, 0.012), (0.0065, 0.016), (0.0, 0.017)],
-          m["brass"], root, pos=(0.0, -0.024, 0.067), segments=20)
+          m["brass"], root, pos=(0.0, -0.024, 0.067), segments=16)
     lathe("SandDome", [(0.0, 0.0), (0.0095, 0.0), (0.0085, 0.009), (0.0055, 0.012), (0.0, 0.0125)],
-          m["brass"], root, pos=(0.0, -0.002, 0.067), segments=18)
+          m["brass"], root, pos=(0.0, -0.002, 0.067), segments=14)
 
     # Brass headlamp with recessed glowing warm glass lens
     lathe("Headlamp", [(0.0, 0.0), (0.0075, 0.0), (0.0085, 0.008), (0.007, 0.010), (0.0, 0.010)],
-          m["brass"], root, pos=(0.0, -0.070, 0.062), segments=18,
+          m["brass"], root, pos=(0.0, -0.070, 0.062), segments=14,
           rotation=(math.pi / 2.0, 0.0, 0.0))
     lathe("HeadlampLens", [(0.0, 0.0), (0.0062, 0.0), (0.0058, 0.002), (0.0, 0.0025)],
-          m["moon_glow"], root, pos=(0.0, -0.0785, 0.062), segments=16,
+          m["cream"], root, pos=(0.0, -0.0785, 0.062), segments=12,
           rotation=(math.pi / 2.0, 0.0, 0.0))
 
     # Engineer cab with arched overhanging roof, recessed windows & brass frames
@@ -400,11 +463,27 @@ def build_toy_train(root, m):
         roof_secs.append(sec)
     loft("CabRoof", roof_secs, m["dark"], root, smooth=True, split_angle=35.0)
 
+    # Rear access door with a divided light, kick plate and brass latch.
+    rounded_box("DoorRebate", (0, 0.066, 0.052), (0.030, 0.002, 0.047),
+                m["dark"], root, bevel=0.0008, segments=1)
+    rounded_box("CabDoor", (0, 0.067, 0.052), (0.026, 0.002, 0.044),
+                m["green"], root, bevel=0.0007, segments=1)
+    rounded_box("RearFrame", (0, 0.068, 0.062), (0.022, 0.002, 0.019),
+                m["brass"], root, bevel=0.0008, segments=1)
+    for side in (-1, 1):
+        rounded_box("RearPane", (side * 0.005, 0.069, 0.062), (0.008, 0.001, 0.015),
+                    m["dark"], root, bevel=0)
+    rounded_box("KickPlate", (0, 0.068, 0.034), (0.023, 0.001, 0.004), m["brass"], root, bevel=0)
+    rounded_box("Latch", (-0.009, 0.069, 0.046), (0.006, 0.003, 0.002),
+                m["brass"], root, bevel=0.0006, segments=1)
+    torus("Coupling", (0, 0.077, 0.021), 0.0045, 0.0012, m["dark"], root,
+          major_seg=12, minor_seg=6, split_angle=70)
+
     for side in (-1, 1):
         rounded_box(f"WinFrame_{side}", (side * 0.029, 0.044, 0.063), (0.004, 0.024, 0.021),
-                    m["brass"], root, bevel=0.001, segments=2)
+                    m["brass"], root, bevel=0.001, segments=1)
         rounded_box(f"WinGlass_{side}", (side * 0.030, 0.044, 0.063), (0.003, 0.019, 0.016),
-                    m["glass_reflect"], root, bevel=0.0005, segments=1)
+                    m["dark"], root, bevel=0.0005, segments=1)
         # Brass handrail along boiler side
         sweep_tube(f"Handrail_{side}", [(side * 0.025, -0.058, 0.053), (side * 0.025, 0.022, 0.053)],
                    0.0013, m["brass"], root, sides=8)
@@ -416,17 +495,23 @@ def build_toy_train(root, m):
                 (0.0135, -0.0025), (0.0135, 0.0045), (0.0, 0.0045),
             ]
             lathe(f"Wheel_{side}_{wy}", w_prof, m["dark"], root, pos=(side * 0.028, wy, 0.0155),
-                  segments=22, axis="X")
+                  segments=18, rotation=(0, side * math.pi / 2, 0))
             lathe(f"WheelHub_{side}_{wy}", [(0.0, 0.0), (0.0095, 0.0), (0.0095, 0.0025), (0.0, 0.0025)],
-                  m["cream"], root, pos=(side * 0.032, wy, 0.0155), segments=18, axis="X")
+                  m["cream"], root, pos=(side * 0.032, wy, 0.0155), segments=14, rotation=(0, side * math.pi / 2, 0))
             lathe(f"AxlePin_{side}_{wy}", [(0.0, 0.0), (0.0032, 0.0), (0.0032, 0.0045), (0.0, 0.0045)],
-                  m["brass"], root, pos=(side * 0.0335, wy, 0.0155), segments=12, axis="X")
+                  m["brass"], root, pos=(side * 0.034, wy, 0.0155), segments=10, rotation=(0, side * math.pi / 2, 0))
         rounded_box(f"SideRod_{side}", (side * 0.0365, 0.0, 0.0155), (0.003, 0.096, 0.0045),
-                    m["steel"], root, bevel=0.0008, segments=2)
+                    m["brick"], root, bevel=0.0008, segments=1)
 
 
 def build_terminal_souvenir(root, m):
-    """Heavy beveled crystal glass cube on walnut/brass plinth with 3D laser-engraved airliner taking off."""
+    """Silver miniature airliner taking off inside a beveled crystal display."""
+    from instrument_print import Print, decal
+    from modeling import material
+
+    glass = material("Display crystal", "C8E9FF", .08, .06, alpha=.135, coat=.85)
+    glass.use_backface_culling = True
+    m = dict(m, laser_frost=m["steel"], crystal_glass=glass)
     # Stepped dark walnut display plinth (height 0.018m)
     rounded_box("PlinthBase", (0.0, 0.0, 0.006), (0.076, 0.076, 0.012), m["walnut"], root, bevel=0.0025, segments=3)
     rounded_box("PlinthStep", (0.0, 0.0, 0.014), (0.068, 0.068, 0.006), m["walnut"], root, bevel=0.0018, segments=2)
@@ -434,9 +519,16 @@ def build_terminal_souvenir(root, m):
     # Engraved brass nameplate on front (-Y)
     rounded_box("Plaque", (0.0, -0.038, 0.006), (0.036, 0.0025, 0.0075), m["brass"], root, bevel=0.0006, segments=2)
 
-    # 3D laser-engraved glowing frosted-white miniature airliner climbing at 25 deg takeoff inside the glass cube
+    plaque = Print(384, 64, "DBB567")
+    plaque.text(192, 11, "TERMINAL", 6, "41291F", centered=True)
+    for x in (12, 342):
+        for i in range(3):
+            plaque.rect(x + i*4, 19+i*11, 30-i*8, 6, "714429")
+    decal(root, "Engraving", plaque.ink("Etched brass", metallic=.55),
+          (0, -.03935, .006), .033, .0055, rotation=(math.pi/2, 0, 0))
+
     plane = empty("EngravedAirliner", (0.0, 0.0, 0.052), root)
-    plane.rotation_euler = (math.radians(24.0), 0.0, math.radians(-28.0))
+    plane.rotation_euler = (math.radians(-21.0), math.radians(19.0), math.radians(9.0))
 
     # Tapered fuselage along Y (nose = -Y)
     fuse_prof = [
@@ -444,6 +536,12 @@ def build_terminal_souvenir(root, m):
         (0.0045, 0.012), (0.0032, 0.021), (0.0014, 0.026), (0.0, 0.027),
     ]
     lathe("AirlinerFuselage", fuse_prof, m["laser_frost"], plane, segments=18, axis="Y")
+    lathe("CockpitVisor", [(.0032, -.020), (.00385, -.017)], m["walnut"], plane,
+          pos=(0, 0, .00045), segments=18, axis="Y")
+    for side in (-1, 1):
+        for i in range(8):
+            rounded_box("CabinWindow", (side*.0044, -.011+i*.003, .001),
+                        (.00065, .00155, .00125), m["walnut"], plane, bevel=.00024, segments=1)
 
     # Swept main wings
     wing_l = [(-0.003, -0.004), (-0.024, 0.008), (-0.023, 0.012), (-0.003, 0.005)]
@@ -454,7 +552,9 @@ def build_terminal_souvenir(root, m):
     # Twin underwing jet engines
     for side in (-1, 1):
         lathe(f"Engine_{side}", [(0.0, -0.004), (0.0022, -0.004), (0.0024, 0.0), (0.0018, 0.004), (0.0, 0.004)],
-              m["laser_frost"], plane, pos=(side * 0.011, 0.002, -0.0025), segments=12, axis="Y")
+              m["brass"], plane, pos=(side * 0.011, 0.002, -0.0025), segments=16, axis="Y")
+        lathe("Intake", [(.0016, -.0042), (.0016, -.003)], m["walnut"], plane,
+              pos=(side*.011, .002, -.0025), segments=14, axis="Y")
 
     # Horizontal stabilizers & vertical tailfin
     stab_l = [(-0.002, 0.018), (-0.011, 0.024), (-0.010, 0.0265), (-0.002, 0.024)]
@@ -462,16 +562,18 @@ def build_terminal_souvenir(root, m):
     extrude_poly("StabL", stab_l, 0.0, 0.0014, m["laser_frost"], plane)
     extrude_poly("StabR", stab_r, 0.0, 0.0014, m["laser_frost"], plane)
     fin_pts = [(0.015, 0.002), (0.025, 0.002), (0.027, 0.012), (0.022, 0.012)]
-    extrude_poly("TailFin", fin_pts, -0.0008, 0.0016, m["laser_frost"], plane,
+    extrude_poly("TailFin", fin_pts, -0.0008, 0.0016, m["brass"], plane,
                  rotation=(math.pi / 2.0, 0.0, math.pi / 2.0))
 
-    # Subtle laser-etched takeoff climb trail arc below the airliner
+    # Sweeping brass pedestal joins the plinth to the underside of the miniature.
     trail_pts = [
-        (0.014, 0.022, 0.028),
-        (0.008, 0.013, 0.034),
-        (0.003, 0.005, 0.041),
+        (-0.003, 0.019, 0.018),
+        (-0.003, 0.017, 0.030),
+        (-0.002, 0.013, 0.037),
+        (-0.001, 0.005, 0.045),
+        (0.000, 0.002, 0.050),
     ]
-    sweep_tube("ClimbTrail", trail_pts, [0.0008, 0.0011, 0.0014], m["laser_frost"], root, sides=8)
+    sweep_tube("ClimbTrail", trail_pts, [.0026, .0019, .0016, .0013, .0013], m["brass"], root, sides=10)
 
     # Heavy beveled crystal-clear glass cube (height 0.068m -> top at z = 0.087m)
     rounded_box("CrystalCube", (0.0, 0.0, 0.053), (0.066, 0.066, 0.068),

@@ -42,20 +42,25 @@ def build_water_bottle(root, m):
 
     # Silicone seal ring & ribbed leakproof twist cap
     torus("SealRing", (0.0, 0.0, 0.157), 0.021, 0.0018, m["orange"], root, major_seg=24, minor_seg=8)
-    knurled_cylinder("TwistCap", (0.0, 0.0, 0.171), 0.0225, 0.020, m["dark"], root, teeth=26, depth=0.0010)
+    knurled_cylinder("TwistCap", (0.0, 0.0, 0.171), 0.0225, 0.020, m["rubber_dark"], root, teeth=26, depth=0.0010)
     lathe("CapDome", [(0.0, 0.0), (0.021, 0.0), (0.0185, 0.004), (0.0, 0.0045)],
-          m["dark"], root, pos=(0.0, 0.0, 0.181), segments=24)
+          m["rubber_dark"], root, pos=(0.0, 0.0, 0.181), segments=24)
 
-    # Cap loop + D-shaped anodized orange climbing carabiner (matches lore!)
-    torus("CapLoop", (0.0, 0.0, 0.188), 0.0075, 0.0024, m["dark"], root,
-          major_seg=18, minor_seg=8, axis="Y", arc=math.pi * 1.2, start_angle=-0.3)
-    carabiner_pts = [
-        (0.0, 0.0, 0.193), (0.008, 0.0, 0.197), (0.013, 0.0, 0.207),
-        (0.009, 0.0, 0.217), (-0.007, 0.0, 0.218), (-0.012, 0.0, 0.210),
-        (-0.009, 0.0, 0.197), (0.0, 0.0, 0.193),
-    ]
-    sweep_tube("Carabiner", carabiner_pts, 0.0026, m["orange"], root, sides=10, closed=True)
-    sweep_tube("CarabinerGate", [(0.011, 0.0, 0.201), (0.011, 0.0, 0.213)], 0.0020, m["steel"], root, sides=8)
+    # Perpendicular loops interlock through the cap eye. The straight side
+    # of the clip is a separate hinged gate.
+    torus("CapLoop", (0, 0, 0.184), 0.008, 0.0024, m["rubber_dark"], root,
+          major_seg=20, minor_seg=10, arc=math.pi, rotation=(math.pi / 2, 0, math.pi / 2))
+    clip = []
+    for i in range(13):
+        a = math.pi * i / 12
+        clip.append((0.011 * math.cos(a), 0, 0.206 + 0.011 * math.sin(a)))
+    for i in range(11):
+        a = math.pi + math.pi * i / 10
+        clip.append((0.009 * math.cos(a), 0, 0.198 + 0.009 * math.sin(a)))
+    clip.append((0.010, 0, 0.200))
+    sweep_tube("Carabiner", clip, 0.0023, m["orange"], root, sides=12)
+    sweep_tube("CarabinerGate", [(0.010, 0, 0.199), (0.011, 0, 0.207)],
+               0.00255, m["rubber_dark"], root, sides=12)
 
 
 def build_travel_mug(root, m):
@@ -108,13 +113,18 @@ def build_travel_umbrella(root, m):
     cz = 0.027
     # 8-gore fluted pleated furled canopy lofted along Y (tip = -Y, handle = +Y)
     pleats = 8
-    n_pts = pleats * 2
+    n_pts = pleats * 6
     canopy_specs = [
         (-0.112, 0.006, 0.0055),
         (-0.095, 0.014, 0.0115),
         (-0.065, 0.024, 0.0195),
         (-0.020, 0.027, 0.0220),
-        (0.025, 0.027, 0.0225),
+        (-0.006, 0.025, 0.0225),
+        (0.000, 0.0238, 0.0220),
+        (0.008, 0.0234, 0.0215),
+        (0.016, 0.0238, 0.0220),
+        (0.023, 0.0260, 0.0220),
+        (0.034, 0.027, 0.0225),
         (0.056, 0.025, 0.0210),
         (0.064, 0.014, 0.0125),
     ]
@@ -122,8 +132,9 @@ def build_travel_umbrella(root, m):
     for y, r_out, r_in in canopy_specs:
         sec = []
         for i in range(n_pts):
-            ang = i * math.tau / n_pts
-            r = r_out if i % 2 == 0 else r_in
+            ang = i * math.tau / n_pts + 2.3 * y
+            fold = (1.0, 0.91, 0.63, 0.26, 0.0, 0.71)[i % 6]
+            r = r_in + fold * (r_out - r_in)
             sec.append((r * math.cos(ang), y, cz + r * math.sin(ang)))
         secs.append(sec)
     loft("PleatedCanopy", secs, m["brick"], root, smooth=True, split_angle=52.0)
@@ -136,10 +147,11 @@ def build_travel_umbrella(root, m):
     lathe("TipFerrule", tip_prof, m["steel"], root, pos=(0.0, 0.0, cz), segments=16, axis="Y")
 
     # Wrap-around dark velcro fastener strap with brass snap button
-    lathe("FastenerStrap", [(0.024, -0.008), (0.0278, -0.008), (0.0278, 0.008), (0.024, 0.008)],
+    lathe("FastenerStrap", [(0.0215, -0.008), (0.0242, -0.008),
+          (0.0248, -0.007), (0.0248, 0.007), (0.0242, 0.008), (0.0215, 0.008)],
           m["dark"], root, pos=(0.0, 0.008, cz), segments=24, axis="Y", cap_bottom=False, cap_top=False)
     lathe("SnapButton", [(0.0, 0.0), (0.0045, 0.0), (0.0042, 0.0022), (0.0, 0.0025)],
-          m["brass"], root, pos=(0.0, 0.008, cz + 0.0272), segments=14)
+          m["brass"], root, pos=(0.0, 0.008, cz + 0.0243), segments=14)
 
     # Telescopic metal collar & ergonomic matte-rubberized handle with auto-open button
     lathe("ShaftCollar", [(0.0, 0.060), (0.012, 0.060), (0.012, 0.078), (0.0, 0.078)],
@@ -153,10 +165,11 @@ def build_travel_umbrella(root, m):
     rounded_box("AutoOpenBezel", (0.0, 0.089, cz + 0.0142), (0.009, 0.013, 0.003), m["dark"], root, bevel=0.001, segments=2)
     rounded_box("AutoOpenBtn", (0.0, 0.089, cz + 0.0156), (0.0062, 0.0095, 0.0026), m["steel"], root, bevel=0.001, segments=2)
     # Looped wrist lanyard cord from handle end
-    cord_pts = [
-        (0.0, 0.129, cz), (0.010, 0.138, cz - 0.004), (0.024, 0.134, cz - 0.010),
-        (0.026, 0.118, cz - 0.014), (0.014, 0.112, cz - 0.014), (0.002, 0.126, cz - 0.003),
-    ]
+    cord_pts = []
+    for i in range(28):
+        a = math.tau * i / 28
+        cord_pts.append((0.014 - 0.014 * math.cos(a), 0.126 + 0.012 * math.sin(a),
+                         cz - 0.007 + 0.007 * math.cos(a) + 0.003 * math.sin(a)))
     sweep_tube("WristCord", cord_pts, 0.0018, m["dark"], root, sides=8, closed=True)
 
 
@@ -203,7 +216,10 @@ def build_pocket_notebook(root, m):
 
 
 def build_postcard_set(root, m):
-    """Fanned stack of 4 vintage airport postcards tied with twine, featuring a retro travel-poster top card."""
+    """Fanned postcards with vintage travel artwork and a continuous elastic loop."""
+    from modeling import paint_group
+    paint_group("Printed stock", [m[k] for k in ("cream", "brick", "teal", "blue", "orange",
+                                                 "yellow", "green", "dark")], 0.73)
     configs = [
         (-0.010, 0.006, 0.000, -0.22),
         (-0.004, 0.002, 0.0022, 0.14),
@@ -214,6 +230,20 @@ def build_postcard_set(root, m):
         card = empty(f"Card_{idx}", (cx, cy, cz), root)
         card.rotation_euler.z = yaw
         rounded_box("Paper", (0.0, 0.0, 0.0010), (0.130, 0.086, 0.0018), m["cream"], card, bevel=0.0004, segments=1)
+        if idx == 0:
+            # Address rules, perforated stamp border and postmark on the reverse.
+            def ink(name, x, y, w, h, color="blue"):
+                z = -0.0001 if name == "Perforation" else 0.0
+                rounded_box(name, (x, y, z), (w, h, 0.0003), m[color], card, bevel=0)
+            ink("Divider", 0.004, 0.0, 0.0008, 0.064)
+            for row in range(4):
+                ink(f"Address_{row}", 0.034, 0.002 - row * 0.009, 0.042, 0.0008)
+            ink("Postage", 0.046, 0.024, 0.017, 0.021, "brick")
+            for i in range(6):
+                for sign in (-1, 1):
+                    ink("Perforation", 0.046 + sign * 0.0084, 0.015 + 0.0035 * i, 0.0012, 0.0015, "cream")
+            torus("Cancellation", (0.036, 0.020, -0.00032), 0.009, 0.00034, m["dark"], card,
+                  major_seg=24, minor_seg=5)
         # Vintage postage stamp corner on lower fanned cards
         if idx < 3:
             rounded_box("Stamp", (0.048, 0.027, 0.0020), (0.015, 0.019, 0.0004),
@@ -237,74 +267,158 @@ def build_postcard_set(root, m):
                                  (-0.006, 0.014), (0.002, 0.007), (-0.004, 0.007)],
                  0.0026, 0.0005, m["cream"], top)
     # Bottom cream caption banner + red airmail stamp
-    rounded_box("CaptionBand", (0.0, -0.031, 0.0025), (0.114, 0.012, 0.0006), m["cream"], top, bevel=0.0, segments=1)
+    rounded_box("CaptionBand", (0.0, -0.031, 0.0027), (0.114, 0.012, 0.0006), m["cream"], top, bevel=0.0, segments=1)
     rounded_box("AirmailStamp", (-0.044, 0.025, 0.0026), (0.016, 0.012, 0.0005), m["brick"], top, bevel=0.0, segments=1)
 
-    # Thin cream twine band tying the stack together
-    twine_pts = [
-        (-0.028, -0.045, 0.0095), (-0.028, 0.045, 0.0095),
-        (-0.028, 0.046, 0.0045), (-0.028, 0.045, 0.0004),
-        (-0.028, -0.045, 0.0004), (-0.028, -0.046, 0.0045),
-    ]
-    sweep_tube("TwineBand", twine_pts, 0.0014, m["warm"], root, sides=6, closed=True)
+    for i in range(4):
+        rounded_box("Centerline", (-0.004 - i * 0.0004, -0.011 - i * 0.004, 0.0031),
+                    (0.00075 + i * 0.00032, 0.0022, 0.0003), m["cream"], top, bevel=0)
+
+    # Envelope of the rotated paper edges at the binding, inflated by the cord radius.
+    x = -0.023
+    radius = 0.00115
+    corners = sorted((cy + (x - cx) * math.tan(a) + sign * 0.043 / math.cos(a), z + height)
+                     for cx, cy, z, a in configs for sign in (-1, 1) for height in (0.0001, 0.0019))
+    # A taut loop follows the convex hull of the cross-section. Include the
+    # raised illustration where the cord crosses the face of the top card.
+    corners.extend([(-0.034, 0.0096), (0.031, 0.0096)])
+    corners.sort()
+
+    def chain(points):
+        result = []
+        for y, z in points:
+            while len(result) >= 2:
+                ay, az = result[-2]
+                by, bz = result[-1]
+                if (by - ay) * (z - az) > (bz - az) * (y - ay):
+                    break
+                result.pop()
+            result.append((y, z))
+        return result[:-1]
+
+    hull = chain(corners) + chain(reversed(corners))
+    twine_pts = []
+    for i, (y, z) in enumerate(hull):
+        ay, az = hull[i - 1]
+        by, bz = hull[(i + 1) % len(hull)]
+        start = math.atan2(ay - y, z - az)
+        span = (math.atan2(y - by, bz - z) - start) % math.tau
+        steps = max(1, math.ceil(span / 0.25))
+        for j in range(steps + 1):
+            a = start + j * span / steps
+            twine_pts.append((x, y + 0.0016 * math.cos(a), z + radius * math.sin(a)))
+    sweep_tube("TwineBand", twine_pts, radius, m["warm"], root, sides=12, closed=True)
+
+    # The stack is rigid, so all four cards can share one printed surface.
+    for group in root.children:
+        if group.type == "EMPTY":
+            for piece in group.children:
+                transform = group.matrix_basis @ piece.matrix_basis
+                piece.parent = root
+                piece.matrix_basis = transform
 
 
 def build_folded_scarf(root, m):
-    """Soft pillowy folded woolen scarf with organic rounded fold bends, tartan stripes, and yarn fringes."""
-    def pillow_layer(name, pos, yaw, w, d, h, mat):
-        # Smooth organic pillowed fabric slab via 4-ring loft with slightly rounded edges
-        secs = []
-        n = 20
-        profile = [(0.0, 0.88), (h * 0.25, 0.99), (h * 0.72, 1.0), (h, 0.86)]
-        for z, s in profile:
-            sec = []
-            for i in range(n):
-                a = i * math.tau / n
-                ca, sa = math.cos(a), math.sin(a)
-                # Superellipse for soft rectangular pillow silhouette
-                sx = math.copysign(abs(ca) ** 0.55, ca) * (w * 0.5 * s)
-                sy = math.copysign(abs(sa) ** 0.55, sa) * (d * 0.5 * s)
-                # Subtle organic cloth ripple
-                ripple = 0.0012 * math.sin(sx * 42.0 + sy * 35.0)
-                sec.append((sx, sy, z + ripple))
-            secs.append(sec)
-        obj = loft(name, secs, mat, root, pos=pos, smooth=True, split_angle=60.0)
-        obj.rotation_euler.z = yaw
-        return obj
+    """A single continuous S-fold with a packed twill repeat and draped yarn ends."""
+    import bpy
 
-    # 3 softly stacked folded woolen layers
-    pillow_layer("FoldBot", (0.0, -0.006, 0.000), 0.04, 0.136, 0.106, 0.016, m["purple"])
-    pillow_layer("FoldMid", (0.002, 0.005, 0.015), -0.06, 0.138, 0.108, 0.016, m["purple"])
-    pillow_layer("FoldTop", (-0.002, -0.003, 0.030), 0.10, 0.134, 0.104, 0.016, m["purple"])
+    # Interleave warp and weft in a two-over-two twill. Keep the tile in the
+    # blend and GLB so a fresh build needs no generated source files on disk.
+    wool = m["purple"]
+    tile = bpy.data.images.new("Plum tartan", width=128, height=128, alpha=False)
+    pixels = []
 
-    # Soft tucked U-bend fold spines connecting layers seamlessly on alternating sides
-    bend1_pts = [(-0.060, -0.040, 0.015), (-0.064, 0.0, 0.016), (-0.060, 0.040, 0.015)]
-    sweep_tube("FoldBendL", bend1_pts, 0.0095, m["purple"], root, sides=12, scale_y=0.72)
-    bend2_pts = [(0.060, -0.038, 0.030), (0.064, 0.0, 0.031), (0.060, 0.038, 0.030)]
-    sweep_tube("FoldBendR", bend2_pts, 0.0095, m["purple"], root, sides=12, scale_y=0.72)
+    def yarn(i):
+        d = abs(i - 64)
+        if d < 6 or 13 <= d <= 15:
+            return (0.95, 0.86, 0.72)
+        if 34 <= d <= 37:
+            return (0.89, 0.60, 0.24)
+        if d < 23 or d >= 53:
+            return (0.30, 0.19, 0.34)
+        return (0.56, 0.39, 0.55)
 
-    # Woven warm cream & gold tartan stripes conforming cleanly across the top layer
-    for sx, mat_key in ((-0.042, "cream"), (-0.028, "gold"), (0.016, "cream"), (0.028, "gold"), (0.042, "cream")):
-        rounded_box(f"Stripe_{sx}", (sx, -0.003, 0.0472), (0.0055, 0.090, 0.0018),
-                    m[mat_key], root, bevel=0.0006, segments=2, rotation=(0.0, 0.0, 0.10))
-    for sy in (-0.025, 0.021):
-        rounded_box(f"CrossStripe_{sy}", (-0.002, sy, 0.0468), (0.114, 0.0045, 0.0016),
-                    m["cream"], root, bevel=0.0005, segments=2, rotation=(0.0, 0.0, 0.10))
+    for j in range(128):
+        for i in range(128):
+            warp = 0.74 if (i - j) % 4 < 2 else 0.26
+            light = 0.96 + 0.04 * math.cos((i + j) * math.pi)
+            pixels.extend(light * (a * warp + b * (1 - warp)) for a, b in zip(yarn(i), yarn(j)))
+            pixels.append(1.0)
+    tile.pixels.foreach_set(pixels)
+    tile.pack()
+    tex = wool.node_tree.nodes.new("ShaderNodeTexImage")
+    tex.image = tile
+    tex.location = (-400, 300)
+    wool.node_tree.links.new(tex.outputs["Color"], wool.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
 
-    # 11 organically varied twisted yarn fringe tassels draping from the front/back edge
-    for i in range(11):
-        t = (i / 10.0) - 0.5
-        x0 = t * 0.108
-        wiggle = math.sin(i * 1.9) * 0.005
-        length_var = 0.006 * math.cos(i * 2.3)
-        pts = [
-            (x0, 0.046, 0.036),
-            (x0 + wiggle * 0.5, 0.060, 0.026),
-            (x0 + wiggle, 0.072 + length_var, 0.013),
-            (x0 + wiggle * 1.2, 0.078 + length_var, 0.004),
-        ]
-        sweep_tube(f"Fringe_{i}", pts, [0.0022, 0.0020, 0.0019, 0.0016],
-                   m["cream"] if i % 3 != 1 else m["gold"], root, sides=7)
+    # Centreline in millimetres. Cross-sections turn with the fabric so the
+    # pattern rolls over the outside bends instead of stretching up the sides.
+    path = []
+    for layer in range(3):
+        sign = 1 if layer != 1 else -1
+        for k in range(13):
+            path.append((sign * (k - 6) * 8, 8 + 16 * layer, layer * math.pi))
+        if layer < 2:
+            for k in range(1, 10):
+                a = math.pi * k / 10
+                path.append((sign * (48 + 8 * math.sin(a)), 16 + 16 * layer - 8 * math.cos(a),
+                             layer * math.pi + a))
+
+    path = [(-52, 8, 0), (-50, 8, 0)] + path + [(-50, 40, math.tau), (-52, 40, math.tau)]
+
+    # Rounded hems and a slightly crowned face, with the UV seam underneath.
+    section = [(x, -7.6) for x in range(-60, 61, 10)]
+    section += [(65, -6), (68, -3), (68, 2), (66, 5)]
+    section += [(x, 7.6) for x in range(60, -61, -10)]
+    section += [(-66, 5), (-68, 2), (-68, -3), (-65, -6)]
+    rings = []
+    for i, (y, z, angle) in enumerate(path):
+        ring = []
+        for x, depth in section:
+            turn = math.sin(angle)
+            end_distance = min(i, len(path) - i - 1)
+            if end_distance < 2:
+                depth *= (0.50, 0.88)[end_distance]
+            # Ease the ends into rounded folds, with small relaxed diagonal creases.
+            edge = (abs(x) / 68) ** 6
+            shift = 2.7 * math.sin(i * 0.13)
+            ripple = (0.9 * math.sin(0.14 * x + y * 0.08) + 0.6 * math.cos(0.18 * y - 0.05 * x))
+            py = y - depth * turn + 0.04 * x - 4 * edge * y / 48
+            pz = z + depth * math.cos(angle) + ripple * min(1, z / 38)
+            ring.append(((x + shift) / 1000, py / 1000, max(0, pz) / 1000))
+        rings.append(ring)
+    cloth = loft("FoldedWool", rings, wool, root, split_angle=65)
+    cloth["preserve_uvs"] = True
+    uv = cloth.data.uv_layers.new(name="UVMap")
+    n = len(section)
+    across = [0.0]
+    for k in range(n):
+        across.append(across[-1] + math.dist(section[k], section[(k + 1) % n]))
+    along = [0.0]
+    for prev, cur in zip(path, path[1:]):
+        along.append(along[-1] + math.dist(prev[:2], cur[:2]))
+    for face in cloth.data.polygons:
+        seam = any(v % n == n - 1 for v in face.vertices)
+        for loop in face.loop_indices:
+            row, col = divmod(cloth.data.loops[loop].vertex_index, n)
+            if len(face.vertices) == n:
+                u, v = section[col]
+            else:
+                u = across[n if seam and col == 0 else col]
+                v = along[row]
+            uv.data[loop].uv = (u / 49, v / 49)
+
+    for i in range(17):
+        x = (i - 8) * 0.0068
+        wave = 0.0026 * math.sin(i * 2.4)
+        tip = 0.080 + 0.003 * math.sin(i * 1.6)
+        strand = [(x + 0.0026, -0.042, 0.040), (x + 0.0025, -0.054, 0.040),
+                  (x + 0.002, -0.061, 0.035), (x + wave, -0.066, 0.023),
+                  (x + wave, -0.068, 0.010), (x, -0.072, 0.0038),
+                  (x - wave, -tip, 0.0016)]
+        sweep_tube(f"Fringe_{i}", strand, [0.0021, 0.0024, 0.0022, 0.002, 0.002, 0.0022, 0.0018],
+                   m[("cream", "purple_dark", "gold", "purple_dark")[i % 4]], root,
+                   sides=8, scale_y=0.70, split_angle=65)
 
 
 def build_ski_gloves(root, m):
@@ -314,20 +428,29 @@ def build_ski_gloves(root, m):
         g.rotation_euler.z = side * 0.14
 
         # Tapered insulated windproof gauntlet cuff (dark membrane)
+        # Start deep inside the sleeve, roll over the lip and return along
+        # the outer shell. The first cap sits 26 mm behind the opening.
         cuff_specs = [
-            (-0.068, 0.032, 0.018),
-            (-0.050, 0.034, 0.020),
-            (-0.032, 0.030, 0.017),
+            (-0.044, 0.022, 0.010), (-0.053, 0.025, 0.012),
+            (-0.066, 0.026, 0.012), (-0.069, 0.027, 0.013),
+            (-0.070, 0.030, 0.016), (-0.069, 0.033, 0.018),
+            (-0.065, 0.034, 0.019), (-0.050, 0.034, 0.020),
+            (-0.037, 0.030, 0.017), (-0.032, 0.030, 0.017),
         ]
-        c_secs = []
-        for y, rx, rz in cuff_specs:
-            sec = [(rx * math.cos(i * math.tau / 16), y, 0.020 + rz * math.sin(i * math.tau / 16)) for i in range(16)]
-            c_secs.append(sec)
-        loft("Cuff", c_secs, m["dark"], g, smooth=True, split_angle=55.0)
-        # Cinched wrist strap & bright orange reflective piping
-        torus("WristCinch", (0.0, -0.036, 0.020), 0.027, 0.0032, m["rubber_dark"], g,
-              major_seg=20, minor_seg=8, axis="Y")
-        rounded_box("ReflectPipe", (0.0, -0.048, 0.039), (0.050, 0.007, 0.0038), m["orange"], g, bevel=0.0014, segments=2)
+        def oval(y, rx, rz):
+            return [(rx * math.cos(i * math.tau / 24), y, 0.020 + rz * math.sin(i * math.tau / 24))
+                    for i in range(24)]
+
+        cuff = loft("Cuff", [oval(*spec) for spec in cuff_specs], m["dark"], g, split_angle=65)
+        cuff.data.materials.append(m["rubber_dark"])
+        for poly in cuff.data.polygons:
+            if poly.index < 3 * 24 or poly.index == (len(cuff_specs) - 1) * 24:
+                poly.material_index = 1
+        sweep_tube("WristCinch", oval(-0.037, 0.031, 0.0175), 0.0025,
+                   m["rubber_dark"], g, sides=8, closed=True)
+        pipe = [(0.034 * math.cos(a), -0.050, 0.020 + 0.020 * math.sin(a))
+                for a in (math.pi * (0.20 + k * 0.05) for k in range(13))]
+        sweep_tube("ReflectPipe", pipe, 0.0016, m["orange"], g, sides=8, scale_y=1.7)
 
         # Contoured padded blue palm & knuckle bolster
         palm_specs = [
@@ -369,7 +492,7 @@ def build_ski_gloves(root, m):
         ]
         sweep_tube("Thumb", t_pts, [0.011, 0.0095, 0.0075], m["blue"], g, sides=10)
         hemisphere("ThumbTip", (side * 0.050, 0.016, 0.018), 0.008, 0.008, 0.0075,
-                   m["dark"], g, segments=10, rings_count=5, upper=True)
+                   m["dark"], g, segments=10, rings_count=5, upper=True, rotation=(-math.pi / 2, 0.0, -side * 0.37))
 
     # Interlocking black plastic glove clip linking the two cuffs (matches lore!)
     rounded_box("GloveClip", (0.0, -0.056, 0.022), (0.024, 0.010, 0.008), m["rubber_dark"], root, bevel=0.002, segments=2)
@@ -463,34 +586,36 @@ def build_toilet_paper(root, m):
         (0.028, h - 0.0010), (r_mid, h - 0.0008),
         (r_mid, 0.0008),
     ]
-    lathe("PaperRoll", roll_prof, m["paper_white"], root, segments=36, cap_bottom=False, cap_top=False, split_angle=45.0)
+    roll = lathe("PaperRoll", roll_prof, m["paper_white"], root, segments=44,
+                 cap_bottom=False, cap_top=False, split_angle=45.0)
+    for vertex in roll.data.vertices:
+        p = vertex.co
+        if p.z > h / 2:
+            a = math.atan2(p.y, p.x)
+            p.z += 0.00031 * math.sin(5 * a + 480 * math.hypot(p.x, p.y))
 
-    # Loose trailing paper sheet peeling tangentially off the roll and draping onto the floor
-    flap_pts = [
-        (r_out - 0.0008, 0.0),
-        (r_out + 0.0006, -0.018),
-        (r_out - 0.0015, -0.038),
-        (r_out - 0.0110, -0.056),
-        (r_out - 0.0280, -0.068),
-    ]
-    thickness = 0.0016
-    flap_secs = []
-    for i, (px, py) in enumerate(flap_pts):
-        nx = 1.0 if i < 2 else 0.65
-        ny = 0.0 if i < 2 else -0.75
-        d = math.hypot(nx, ny)
-        nx, ny = nx / d, ny / d
-        flap_secs.append([
-            (px, py, 0.0015),
-            (px + nx * thickness, py + ny * thickness, 0.0015),
-            (px + nx * thickness, py + ny * thickness, h - 0.0015),
-            (px, py, h - 0.0015),
-        ])
-    loft("LooseSheet", flap_secs, m["paper_white"], root, closed_u=True, smooth=True, split_angle=50.0)
+    # The loose sheet starts buried in the roll and follows its cylindrical
+    # surface before curling away, with a softer corner and a scalloped edge.
+    def point(t, v, relief=0):
+        free = max(0.0, (t - 0.44) / 0.56)
+        a = -1.46 * t + 0.023 * t**6 * math.cos(v * math.tau * 5)
+        radius = r_out - 0.0016 + 0.0025 * min(1, t * 4)
+        radius += free**2 * (0.008 + 0.002 * math.sin(v * 9) + 0.003 * v) + relief
+        z = 0.0016 + (h - 0.0032) * v + 0.00045 * math.sin(t * 11)
+        return (radius * math.cos(a), radius * math.sin(a), z)
 
-    # Subtle perforated tear-line dashes across the loose sheet
-    px_tear, py_tear = flap_pts[2]
-    for k in range(7):
-        tz = 0.008 + k * ((h - 0.016) / 6.0)
-        rounded_box(f"PerfDash_{k}", (px_tear + 0.0009, py_tear, tz), (0.0008, 0.0010, 0.0065),
-                    m["cream"], root, bevel=0.0002, segments=1)
+    sections = [[point(i / 24, v / 21) for v in range(22)] for i in range(25)]
+    flap = loft("LooseSheet", sections, m["paper_white"], root, closed_u=False, split_angle=0)
+    mod = flap.modifiers.new("Two plies", "SOLIDIFY")
+    mod.thickness = 0.00072
+    mod.offset = 0
+    for k in range(10):
+        v = (k + 0.5) / 10
+        pts = [point(0.625, v + dv, 0.00032) for dv in (-0.029, 0, 0.029)]
+        sweep_tube(f"PerfDash_{k}", pts, 0.00047, m["cream"], root, sides=6)
+    # Shallow embossed lozenges on the attached part of the sheet.
+    for k in range(6):
+        v = (k + 0.5) / 6
+        pts = [point(0.42 + 0.07 * math.cos(a)**3, v + 0.06 * math.sin(a)**3, 0.00030)
+               for a in (i * math.tau / 12 for i in range(12))]
+        sweep_tube(f"Quilt_{k}", pts, 0.00054, m["paper_white"], root, sides=6, closed=True)

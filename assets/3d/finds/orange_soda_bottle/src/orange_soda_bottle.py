@@ -51,7 +51,7 @@ def build(root):
         (0.188, 0.0128, 0.0, 1.80),        # rolled glass lip collar
         (0.191, 0.0112, 0.0, 1.80),
     ]
-    glass_obj = _twisted_ribbed_loft("GlassShell", glass_specs, glass_mat, root, flutes=10, segs=36)
+    glass_obj = _twisted_ribbed_loft("GlassShell", glass_specs, glass_mat, root, flutes=10, segs=50)
     glass_obj["merge_name"] = "BottleGlass"
 
     # Subtle iconic glass grip ring just above the waist
@@ -74,7 +74,7 @@ def build(root):
         (0.0094, 0.168),
         (0.0, 0.168),
     ]
-    liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=28)
+    liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=36)
     liq_obj["merge_name"] = "BottleLiquid"
 
     # 3. Flat flush UV-mapped BottleLabel + orange crown cap

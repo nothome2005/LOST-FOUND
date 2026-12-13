@@ -63,6 +63,10 @@ def _build_grass_block(root):
     # Left (-X) -> Side B
     add_quad([(-h, h, 0.0), (-h, -h, 0.0), (-h, -h, size), (-h, h, size)], uv_side_b)
 
+    # Weld the geometry while keeping the atlas seams on the face corners.
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-6)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0018, segments=2, profile=0.5)
+
     mesh_data = bpy.data.meshes.new("GrassBlockMesh")
     bm.to_mesh(mesh_data)
     bm.free()

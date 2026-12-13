@@ -1,4 +1,4 @@
-"""Batch-build all 29 luggage find models in Blender 5.3 and sync Godot .tres collision bounds."""
+"""Build luggage finds and sync Godot bounds. Optionally pass -- item_id ... to Blender."""
 
 import json
 from pathlib import Path
@@ -75,6 +75,12 @@ def update_tres(tres_path, size, center):
 
 def main():
     find_dirs = sorted(p for p in FINDS_DIR.iterdir() if p.is_dir())
+    selected = set(sys.argv[sys.argv.index("--") + 1:]) if "--" in sys.argv else set()
+    if selected:
+        unknown = selected.difference(p.name for p in find_dirs)
+        if unknown:
+            raise ValueError(f"Unknown finds: {sorted(unknown)}")
+        find_dirs = [p for p in find_dirs if p.name in selected]
     report = {}
     warnings = []
 
@@ -121,7 +127,8 @@ def main():
                 update_tres(tres_path, report[target_name]["size"], report[target_name]["center"])
                 print(f"[ALIAS] {alias_name:18s} -> {target_name}")
 
-    out_json = ROOT / "_DevTest" / "screenshots" / "finds_build_report.json"
+    filename = "finds_selected_report.json" if selected else "finds_build_report.json"
+    out_json = ROOT / "_DevTest" / "screenshots" / filename
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
 

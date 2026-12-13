@@ -8,7 +8,7 @@ source = Path(__file__).resolve()
 sys.path.insert(0, str(source.parents[3] / "_shared" / "src"))
 sys.dont_write_bytecode = True
 
-from find_mesh import lathe, sweep_tube, torus
+from find_mesh import lathe, loft, torus
 from modeling import build_asset, material
 
 
@@ -48,25 +48,28 @@ def build(root):
     lathe("ClothKnot", [(0.0, 0.0), (0.0055, 0.0), (0.0072, 0.004), (0.0062, 0.009), (0.0, 0.010)],
           red_knot, root, pos=(-0.017, 0.011, cz), segments=14, axis="Y")
 
-    # Two organically flowing draped fluttering cloth ribbon tails (flattened swept curves!)
-    tail_a = [
-        (-0.018, 0.014, cz),
-        (-0.022, 0.028, cz - 0.003),
-        (-0.016, 0.044, cz - 0.009),
-        (-0.024, 0.058, cz - 0.013),
-        (-0.019, 0.068, cz - 0.014),
-    ]
-    sweep_tube("RibbonTailA", tail_a, [0.0055, 0.0068, 0.0072, 0.0066, 0.0052],
-               red_cloth, root, sides=10, scale_y=0.22, twist=0.35)
-
-    tail_b = [
-        (-0.014, 0.013, cz - 0.002),
-        (-0.004, 0.027, cz - 0.006),
-        (0.006, 0.041, cz - 0.011),
-        (0.014, 0.052, cz - 0.014),
-    ]
-    sweep_tube("RibbonTailB", tail_b, [0.0050, 0.0062, 0.0065, 0.0048],
-               red_cloth, root, sides=10, scale_y=0.22, twist=-0.28)
+    # Two thin folded strips with closed hems and uneven, split selvage.
+    for side in (-1, 1):
+        sections = []
+        for i in range(25):
+            t = i / 24
+            phase = 2 * math.pi * t
+            x = -17 + (31 * t + 2 * math.sin(phase) if side > 0 else -6 * t - 3 * math.sin(1.4 * phase))
+            y = 15 + (38 if side > 0 else 52) * t
+            z = 2.0 + 15 * (1 - t) ** 2 + 2 * math.sin(phase) ** 2
+            width = 3.2 + 3.5 * math.sin(math.pi * t) ** 0.7 + 1.3 * t
+            ring = []
+            for face in (1, -1):
+                for k in range(9):
+                    u = (k - 4) * face / 4
+                    fold = math.sin(5 * u + phase) * (1.15 - 0.65 * t)
+                    twist = side * u * (1.1 + 2.1 * math.sin(phase)) * (1 - t)
+                    fringe = (0, 1, 0, 2, 4, 1, 0, 1, 0)[k if face > 0 else 8 - k]
+                    ring.append(((x + u * width) / 1000,
+                                 (y - fringe * t ** 8 - u * t) / 1000,
+                                 (z + fold + twist + face * 0.32) / 1000))
+            sections.append(ring)
+        loft(f"RibbonTail_{side}", sections, red_cloth, root, split_angle=65)
 
 
 build_asset(source, build)

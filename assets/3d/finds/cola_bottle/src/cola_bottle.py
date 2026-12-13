@@ -51,7 +51,7 @@ def build(root):
         (0.188, 0.0128, 0.0),      # rolled glass collar
         (0.191, 0.0112, 0.0),
     ]
-    glass_obj = _fluted_contour_loft("GlassShell", glass_specs, glass_mat, root, flutes=12, segs=36)
+    glass_obj = _fluted_contour_loft("GlassShell", glass_specs, glass_mat, root, flutes=12, segs=48)
     glass_obj["merge_name"] = "BottleGlass"
 
     # 2. BottleLiquid — smooth closed inner cavity inset ~2.5mm from glass wall (z = 0.008..0.168)
@@ -70,7 +70,7 @@ def build(root):
         (0.0094, 0.168),
         (0.0, 0.168),
     ]
-    liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=28)
+    liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=36)
     liq_obj["merge_name"] = "BottleLiquid"
 
     # 3. Flat flush UV-mapped BottleLabel + crimped crown cap

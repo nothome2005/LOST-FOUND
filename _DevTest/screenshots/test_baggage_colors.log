@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+==================================================
+STARTING TEST: Baggage Procedural Color System
+==================================================
+
+--- TEST 1: Pile Bag Instantiation & Instance Uniform ---
+PASS: duck_bag instance uniform correctly set to (0.2, 0.7, 0.9, 1.0)
+PASS: leather_trunk instance uniform correctly set to (0.2, 0.7, 0.9, 1.0)
+PASS: metal_case instance uniform correctly set to (0.2, 0.7, 0.9, 1.0)
+PASS: spinner_suitcase instance uniform correctly set to (0.2, 0.7, 0.9, 1.0)
+PASS: travel_duffel instance uniform correctly set to (0.2, 0.7, 0.9, 1.0)
+
+--- TEST 2: Workbench Transition & Live Color Transfer ---
+PASS: duck_bag live bag received color (0.92, 0.46, 0.08, 1.0)
+PASS: leather_trunk live bag received color (0.92, 0.46, 0.08, 1.0)
+PASS: metal_case live bag received color (0.92, 0.46, 0.08, 1.0)
+PASS: spinner_suitcase live bag received color (0.92, 0.46, 0.08, 1.0)
+PASS: travel_duffel live bag received color (0.92, 0.46, 0.08, 1.0)
+
+--- TEST 3: Multi-Bag Pile & Minimum Perceptual Step ---
+Spawned 15 bags in pile. Checking pairwise distances...
+Minimum perceptual distance in pile: 0.1850
+PASS: All bags in same category exceed minimum perceptual distance (>= 0.18)!
+
+==================================================
+ALL BAGGAGE COLOR TESTS PASSED!
+==================================================

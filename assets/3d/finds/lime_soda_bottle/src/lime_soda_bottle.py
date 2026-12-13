@@ -36,7 +36,7 @@ def build(root):
         (0.0112, 0.191),
         (0.0, 0.191),
     ]
-    glass_obj = lathe("GlassShell", glass_prof, glass_mat, root, segments=32)
+    glass_obj = lathe("GlassShell", glass_prof, glass_mat, root, segments=48)
     glass_obj["merge_name"] = "BottleGlass"
 
     # 2 staggered rings of iconic Sprite shoulder glass bubble-dimples
@@ -68,7 +68,7 @@ def build(root):
         (0.0094, 0.168),
         (0.0, 0.168),
     ]
-    liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=28)
+    liq_obj = lathe("LiquidVolume", liquid_prof, liquid_mat, root, segments=36)
     liq_obj["merge_name"] = "BottleLiquid"
 
     # 3. Flat flush UV-mapped BottleLabel + crimped emerald crown cap

@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Verifies that ALL 32 find items (including orange_soda_bottle, cola_bottle, lime_soda_bottle)
+## Verifies that all regular and secret find items
 ## fit cleanly inside ALL 5 real suitcase scenes with:
 ## - flush floor contact (zero floating / sinking)
 ## - zero wall and rounded-corner clipping
@@ -45,14 +45,14 @@ func _run() -> void:
 		{
 			"kind": "leather_trunk",
 			"scene": "res://scenes/items/leather_trunk.tscn",
-			"pos": Vector3(-0.42, 0.0, 0.34),
+			"pos": Vector3(-0.55, 0.0, 0.43),
 			"items": [&"orange_soda_bottle", &"cola_bottle", &"moon_lamp", &"crowbar"],
 			"lid_inner_max_y": 0.243,
 		},
 		{
 			"kind": "spinner_suitcase",
 			"scene": "res://scenes/items/spinner_suitcase.tscn",
-			"pos": Vector3(0.42, 0.0, 0.34),
+			"pos": Vector3(0.54, 0.0, 0.43),
 			"items": [&"cola_bottle", &"lime_soda_bottle", &"travel_camera", &"headphones"],
 			"lid_inner_max_y": 0.222,
 		},
@@ -81,7 +81,7 @@ func _run() -> void:
 				continue
 			var poses: Array[Transform3D] = probe_comp._calculate_item_poses([data], floor_y)
 			var p: Transform3D = poses[0]
-			var ext: Vector3 = probe_comp._get_half_extents_in_basis(data, p.basis)
+			var ext: Vector3 = BaggagePacker.get_half_extents_in_basis(data, p.basis)
 			var geom_c: Vector3 = p.origin + p.basis * data.collision_center
 			var min_y: float = geom_c.y - ext.y
 			var max_y: float = geom_c.y + ext.y
@@ -118,7 +118,7 @@ func _run() -> void:
 			for i: int in range(pack.size()):
 				var d: FindItemData = pack[i]
 				var p: Transform3D = poses[i]
-				var e: Vector3 = probe_comp._get_half_extents_in_basis(d, p.basis)
+				var e: Vector3 = BaggagePacker.get_half_extents_in_basis(d, p.basis)
 				var gc: Vector3 = p.origin + p.basis * d.collision_center
 				centers_xz.append(Vector2(gc.x, gc.z))
 				exts.append(e)
@@ -135,7 +135,9 @@ func _run() -> void:
 					if ov_x > 0.005 and ov_z > 0.005:
 						overlap_warnings += 1
 	probe_comp.free()
-	print("[AUDIT] 32 items x 5 bags + 150 multi-item packs: failures=%d, tight_overlaps=%d" % [failures, overlap_warnings])
+	print("[AUDIT] %d items x %d bags + %d multi-item packs: failures=%d, tight_overlaps=%d" % [
+		all_ids.size(), bag_configs.size(), 30 * bag_configs.size(), failures, overlap_warnings
+	])
 
 	# 3. Render studio screenshot of ALL 5 REAL open suitcases with items packed inside
 	var vp: SubViewport = SubViewport.new()
@@ -197,7 +199,7 @@ func _run() -> void:
 			comp.contents_data.awaiting_first_open = false
 			for i: int in range(item_list.size()):
 				comp.contents_data.add_or_update_record(item_list[i].id, poses[i], false)
-				var ext: Vector3 = comp._get_half_extents_in_basis(item_list[i], poses[i].basis)
+				var ext: Vector3 = BaggagePacker.get_half_extents_in_basis(item_list[i], poses[i].basis)
 				var gc: Vector3 = poses[i].origin + poses[i].basis * item_list[i].collision_center
 				print("[SCENE] %-16s | %-20s | center=(%+.3f, %+.3f, %+.3f) | bottom=%.4f | top=%.4f" % [
 					cfg["kind"], String(item_list[i].id), gc.x, gc.y, gc.z, gc.y - ext.y, gc.y + ext.y
@@ -205,10 +207,11 @@ func _run() -> void:
 			comp.on_docked(false)
 
 	var cam: Camera3D = Camera3D.new()
-	cam.fov = 38.0
-	cam.position = Vector3(0.04, 1.85, 0.85)
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = 1.76
+	cam.position = Vector3(0.04, 2.2, 0.21)
 	vp.add_child(cam)
-	cam.look_at(Vector3(0.04, 0.05, 0.02), Vector3.UP)
+	cam.look_at(Vector3(0.04, 0.05, 0.07), Vector3.UP)
 
 	for _i: int in range(6):
 		await process_frame

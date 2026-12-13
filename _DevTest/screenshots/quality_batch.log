@@ -1,0 +1,272 @@
+00:01.313  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_972704fdc983da266cadb763a44faf12.png.png"
+Info: Saved as "alarm_clock.blend"
+INFO Draco is available, use library at G:\_Programs\Blender\stable\blender-5.3.1-stable.6dba84d904e6\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at G:\_Programs\Blender\stable\blender-5.3.1-stable.6dba84d904e6\blender.shared\bf_intern_meshopt_bridge.dll
+14:26:58 | INFO: Starting glTF 2.0 export
+14:26:58 | INFO: Extracting primitive: AlarmClockMesh
+14:26:58 | INFO: Primitives created: 5
+14:26:58 | INFO: Finished glTF 2.0 export in 0.09339261054992676 s
+00:02.578  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_0969b303494a5ea1e1495a5af16deef4.png.png"
+
+[OK] alarm_clock          | tris= 5510 | size=(0.1014, 0.1288, 0.0567) | center=(0.0000, 0.0627, -0.0033)
+Info: Saved as "anomaly_detector.blend"
+14:26:58 | INFO: Starting glTF 2.0 export
+14:26:58 | INFO: Extracting primitive: AnomalyDetectorMesh
+14:26:58 | INFO: Primitives created: 4
+14:26:58 | INFO: Extracting primitive: HoodMark
+14:26:58 | INFO: Primitives created: 1
+14:26:58 | INFO: Finished glTF 2.0 export in 0.02704930305480957 s
+00:02.844  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_812b722749cbacbdb4192433e720efab.png.png"
+
+[OK] anomaly_detector     | tris= 5244 | size=(0.0813, 0.0481, 0.1506) | center=(0.0022, 0.0241, -0.0143)
+Info: Saved as "ceramic_cat.blend"
+14:26:59 | INFO: Starting glTF 2.0 export
+14:26:59 | INFO: Extracting primitive: CatHeadGroupMesh
+14:26:59 | INFO: Primitives created: 1
+14:26:59 | INFO: Extracting primitive: CeramicCatMesh
+14:26:59 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+14:26:59 | INFO: Primitives created: 2
+14:26:59 | INFO: Finished glTF 2.0 export in 0.020868778228759766 s
+00:03.125  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_5243321caf5f8caf9725eb3cde464c23.png.png"
+
+[OK] ceramic_cat          | tris= 6326 | size=(0.0775, 0.0815, 0.0964) | center=(0.0054, 0.0404, -0.0043)
+Info: Saved as "cola_bottle.blend"
+14:26:59 | INFO: Starting glTF 2.0 export
+14:26:59 | INFO: Extracting primitive: BottleGlass
+14:26:59 | INFO: Primitives created: 1
+14:26:59 | INFO: Extracting primitive: BottleHardware
+14:26:59 | INFO: Primitives created: 2
+14:26:59 | INFO: Extracting primitive: BottleLabel
+14:26:59 | INFO: Primitives created: 1
+14:26:59 | INFO: Extracting primitive: BottleLiquid
+14:26:59 | INFO: Primitives created: 1
+14:26:59 | INFO: Finished glTF 2.0 export in 0.035886526107788086 s
+00:03.313  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_6166facac63c16def6ef1ecd15058f84.png.png"
+
+[OK] cola_bottle          | tris= 2936 | size=(0.0586, 0.1969, 0.0586) | center=(0.0000, 0.0984, 0.0000)
+Info: Saved as "companion_cube.blend"
+14:26:59 | INFO: Starting glTF 2.0 export
+14:26:59 | INFO: Extracting primitive: CompanionCubeMesh
+14:26:59 | INFO: Primitives created: 4
+14:26:59 | INFO: Finished glTF 2.0 export in 0.021095752716064453 s
+00:03.531  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_9fe4d98ed070a19a423521c5a8ed7408.png.png"
+
+[OK] companion_cube       | tris= 5608 | size=(0.0920, 0.0920, 0.0920) | center=(0.0000, 0.0450, 0.0000)
+Info: Saved as "crowbar.blend"
+14:26:59 | INFO: Starting glTF 2.0 export
+14:26:59 | INFO: Extracting primitive: CrowbarMesh
+14:26:59 | INFO: Primitives created: 4
+14:26:59 | INFO: Finished glTF 2.0 export in 0.01680302619934082 s
+00:03.781  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_9ebdb1b43c938118ec73c270c74f184c.png.png"
+
+[OK] crowbar              | tris= 1500 | size=(0.2480, 0.0152, 0.0712) | center=(-0.0130, 0.0076, -0.0264)
+Info: Saved as "folded_scarf.blend"
+14:26:59 | INFO: Starting glTF 2.0 export
+14:26:59 | INFO: Extracting primitive: FoldedScarfMesh
+14:26:59 | INFO: Primitives created: 3
+14:26:59 | INFO: Extracting primitive: FoldedWool
+14:26:59 | INFO: Primitives created: 1
+14:26:59 | INFO: Finished glTF 2.0 export in 0.02361130714416504 s
+G:\OWNProjects\Godot\4.8\lost&found\assets\3d\finds\grass_block\src\grass_block.py:22: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+00:03.953  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_26588d4867734843531645b1f5200481.png.png"
+
+[OK] folded_scarf         | tris= 5980 | size=(0.1414, 0.0490, 0.1484) | center=(0.0000, 0.0246, 0.0092)
+Info: Saved as "grass_block.blend"
+14:27:00 | INFO: Starting glTF 2.0 export
+14:27:00 | INFO: Extracting primitive: GrassBlockMesh
+14:27:00 | INFO: Primitives created: 1
+14:27:00 | INFO: Finished glTF 2.0 export in 0.012843847274780273 s
+00:04.125  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_8586d8648ee813c3102182268ef72231.png.png"
+
+[OK] grass_block          | tris=  108 | size=(0.0960, 0.0960, 0.0960) | center=(0.0000, 0.0480, 0.0000)
+Info: Saved as "headphones.blend"
+14:27:00 | INFO: Starting glTF 2.0 export
+14:27:00 | INFO: Extracting primitive: HeadphonesMesh
+14:27:00 | INFO: Primitives created: 5
+14:27:00 | INFO: Finished glTF 2.0 export in 0.026323318481445312 s
+00:04.344  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_6187228cd6d3d2b6e5c2e73ab0cdeaff.png.png"
+
+[OK] headphones           | tris= 5836 | size=(0.1770, 0.0483, 0.1702) | center=(0.0000, 0.0241, 0.0126)
+Info: Saved as "lime_soda_bottle.blend"
+14:27:00 | INFO: Starting glTF 2.0 export
+14:27:00 | INFO: Extracting primitive: BottleGlass
+14:27:00 | INFO: Primitives created: 1
+14:27:00 | INFO: Extracting primitive: BottleHardware
+14:27:00 | INFO: Primitives created: 2
+14:27:00 | INFO: Extracting primitive: BottleLabel
+14:27:00 | INFO: Primitives created: 1
+14:27:00 | INFO: Extracting primitive: BottleLiquid
+14:27:00 | INFO: Primitives created: 1
+14:27:00 | INFO: Finished glTF 2.0 export in 0.05271744728088379 s
+00:04.656  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_26aa0dfb2b99385c11136419301aa1eb.png.png"
+
+[OK] lime_soda_bottle     | tris= 3252 | size=(0.0574, 0.1969, 0.0574) | center=(0.0000, 0.0984, 0.0000)
+Info: Saved as "moon_lamp.blend"
+14:27:00 | INFO: Starting glTF 2.0 export
+14:27:00 | INFO: Extracting primitive: MoonLampMesh
+14:27:00 | INFO: Primitives created: 6
+14:27:00 | INFO: Finished glTF 2.0 export in 0.03317117691040039 s
+00:04.922  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_648d1352822c1aa4fcf32446bfe5f3b4.png.png"
+
+[OK] moon_lamp            | tris= 5070 | size=(0.0740, 0.0933, 0.0773) | center=(0.0000, 0.0466, 0.0016)
+Info: Saved as "nuka_flask.blend"
+14:27:01 | INFO: Starting glTF 2.0 export
+14:27:01 | INFO: Extracting primitive: BottleLabel
+14:27:01 | INFO: Primitives created: 1
+14:27:01 | INFO: Extracting primitive: NukaFlaskMesh
+14:27:01 | INFO: Primitives created: 4
+14:27:01 | INFO: Finished glTF 2.0 export in 0.041931867599487305 s
+00:05.219  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_45bf15baf3a49282dcae069c565b75f8.png.png"
+
+[OK] nuka_flask           | tris= 3420 | size=(0.0535, 0.0535, 0.1493) | center=(0.0000, 0.0280, -0.0027)
+Info: Saved as "orange_soda_bottle.blend"
+14:27:01 | INFO: Starting glTF 2.0 export
+14:27:01 | INFO: Extracting primitive: BottleGlass
+14:27:01 | INFO: Primitives created: 1
+14:27:01 | INFO: Extracting primitive: BottleHardware
+14:27:01 | INFO: Primitives created: 2
+14:27:01 | INFO: Extracting primitive: BottleLabel
+14:27:01 | INFO: Primitives created: 1
+14:27:01 | INFO: Extracting primitive: BottleLiquid
+14:27:01 | INFO: Primitives created: 1
+14:27:01 | INFO: Finished glTF 2.0 export in 0.045987844467163086 s
+00:05.500  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_e158a0fa02d05bd77b73822e07b78028.png.png"
+
+[OK] orange_soda_bottle   | tris= 3284 | size=(0.0595, 0.1969, 0.0590) | center=(0.0000, 0.0984, 0.0000)
+Info: Saved as "pip_wrist.blend"
+14:27:01 | INFO: Starting glTF 2.0 export
+14:27:01 | INFO: Extracting primitive: CRTScreen
+14:27:01 | INFO: Primitives created: 1
+14:27:01 | INFO: Extracting primitive: PipWristMesh
+14:27:01 | INFO: Primitives created: 4
+14:27:01 | INFO: Finished glTF 2.0 export in 0.03379487991333008 s
+00:05.735  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_45efeb6dd226478c7d869d8e6ad35b15.png.png"
+
+[OK] pip_wrist            | tris= 4386 | size=(0.0839, 0.0831, 0.0940) | center=(0.0008, 0.0375, 0.0000)
+Info: Saved as "pocket_ball.blend"
+14:27:01 | INFO: Starting glTF 2.0 export
+14:27:01 | INFO: Extracting primitive: PocketBallMesh
+14:27:01 | INFO: Primitives created: 4
+14:27:01 | INFO: Finished glTF 2.0 export in 0.021688222885131836 s
+00:05.985  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_062515490f1c7ec84387f54befb388fa.png.png"
+
+[OK] pocket_ball          | tris= 4428 | size=(0.0834, 0.0846, 0.0892) | center=(0.0000, 0.0423, 0.0021)
+Info: Saved as "postcard_set.blend"
+14:27:02 | INFO: Starting glTF 2.0 export
+14:27:02 | INFO: Extracting primitive: PostcardSetMesh
+14:27:02 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+14:27:02 | INFO: Primitives created: 2
+14:27:02 | INFO: Finished glTF 2.0 export in 0.014672279357910156 s
+00:06.281  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_d4e409e8f35ff0bc972ba7c0bf84736d.png.png"
+
+[OK] postcard_set         | tris= 1924 | size=(0.1590, 0.0141, 0.1138) | center=(-0.0032, 0.0049, -0.0052)
+Info: Saved as "retro_cartridge.blend"
+14:27:02 | INFO: Starting glTF 2.0 export
+14:27:02 | INFO: Extracting primitive: FrontLabel
+14:27:02 | INFO: Primitives created: 1
+14:27:02 | INFO: Extracting primitive: RetroCartridgeMesh
+14:27:02 | INFO: Primitives created: 4
+14:27:02 | INFO: Extracting primitive: ServiceLabel
+14:27:02 | INFO: Primitives created: 1
+14:27:02 | INFO: Finished glTF 2.0 export in 0.027176380157470703 s
+00:06.578  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_ee421038c3ef08f8a725c0e6f0e23d8a.png.png"
+
+[OK] retro_cartridge      | tris= 2940 | size=(0.1100, 0.0222, 0.1300) | center=(0.0000, 0.0106, -0.0020)
+Info: Saved as "ski_gloves.blend"
+14:27:02 | INFO: Starting glTF 2.0 export
+14:27:02 | INFO: Extracting primitive: Glove_1Mesh
+14:27:02 | INFO: Primitives created: 4
+14:27:02 | INFO: Extracting primitive: Glove_-1Mesh
+14:27:02 | INFO: Primitives created: 4
+14:27:02 | INFO: Extracting primitive: SkiGlovesMesh
+14:27:02 | INFO: Primitives created: 2
+14:27:02 | INFO: Finished glTF 2.0 export in 0.05159115791320801 s
+00:06.875  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_d55cca18fc4ad7f707b129c1ed1c3ae0.png.png"
+
+[OK] ski_gloves           | tris= 4312 | size=(0.2104, 0.0427, 0.1506) | center=(0.0000, 0.0214, -0.0018)
+Info: Saved as "stalker_bolt.blend"
+14:27:03 | INFO: Starting glTF 2.0 export
+14:27:03 | INFO: Extracting primitive: StalkerBoltMesh
+14:27:03 | INFO: Primitives created: 4
+14:27:03 | INFO: Finished glTF 2.0 export in 0.024001359939575195 s
+00:07.125  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_50eafc265d2a0dad42b78528090dc37e.png.png"
+
+[OK] stalker_bolt         | tris= 4838 | size=(0.1020, 0.0370, 0.0845) | center=(0.0010, 0.0175, -0.0258)
+Info: Saved as "sunglasses.blend"
+14:27:03 | INFO: Starting glTF 2.0 export
+14:27:03 | INFO: Extracting primitive: SunglassesMesh
+14:27:03 | INFO: Primitives created: 4
+14:27:03 | INFO: Finished glTF 2.0 export in 0.018942832946777344 s
+00:07.344  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_e5e0736af793dbb38b167364acd8f3b0.png.png"
+
+[OK] sunglasses           | tris= 2792 | size=(0.1319, 0.0143, 0.0488) | center=(0.0000, 0.0089, 0.0005)
+Info: Saved as "terminal_souvenir.blend"
+14:27:03 | INFO: Starting glTF 2.0 export
+14:27:03 | INFO: Extracting primitive: EngravedAirlinerMesh
+14:27:03 | INFO: Primitives created: 3
+14:27:03 | INFO: Extracting primitive: Engraving
+14:27:03 | INFO: Primitives created: 1
+14:27:03 | INFO: Extracting primitive: TerminalSouvenirMesh
+14:27:03 | INFO: Primitives created: 3
+14:27:03 | INFO: Finished glTF 2.0 export in 0.0335698127746582 s
+00:07.578  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_d4f19bfca0b5cdc8a889f0ca1cfdcd63.png.png"
+
+[OK] terminal_souvenir    | tris= 2142 | size=(0.0760, 0.0870, 0.0773) | center=(0.0000, 0.0435, 0.0007)
+Info: Saved as "toilet_paper.blend"
+14:27:03 | INFO: Starting glTF 2.0 export
+14:27:03 | INFO: Extracting primitive: ToiletPaperMesh
+14:27:03 | INFO: Primitives created: 4
+14:27:03 | INFO: Finished glTF 2.0 export in 0.025172710418701172 s
+00:07.875  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_9dd26830ab111049ed4ee5a80ccedcd3.png.png"
+
+[OK] toilet_paper         | tris= 5660 | size=(0.1050, 0.1000, 0.1186) | center=(0.0000, 0.0500, 0.0068)
+Info: Saved as "toy_duck.blend"
+14:27:04 | INFO: Starting glTF 2.0 export
+14:27:04 | INFO: Extracting primitive: ToyDuckMesh
+14:27:04 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+14:27:04 | INFO: Primitives created: 5
+14:27:04 | INFO: Finished glTF 2.0 export in 0.029797792434692383 s
+00:08.141  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_a3d656a843c906a0e82c44561e08003c.png.png"
+
+[OK] toy_duck             | tris= 4196 | size=(0.0980, 0.0890, 0.1450) | center=(0.0000, 0.0458, 0.0045)
+Info: Saved as "toy_train.blend"
+14:27:04 | INFO: Starting glTF 2.0 export
+14:27:04 | INFO: Extracting primitive: ToyTrainMesh
+14:27:04 | INFO: Primitives created: 5
+14:27:04 | INFO: Finished glTF 2.0 export in 0.020659446716308594 s
+00:08.391  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_eb41d9021114eadcfcbb47f2926cb0d5.png.png"
+
+[OK] toy_train            | tris= 5004 | size=(0.0770, 0.0892, 0.1687) | center=(0.0000, 0.0446, 0.0017)
+Info: Saved as "travel_camera.blend"
+14:27:04 | INFO: Starting glTF 2.0 export
+14:27:04 | INFO: Extracting primitive: FilmMemo
+14:27:04 | INFO: Primitives created: 1
+14:27:04 | INFO: Extracting primitive: TravelCameraMesh
+14:27:04 | INFO: Primitives created: 4
+14:27:04 | INFO: Finished glTF 2.0 export in 0.025938749313354492 s
+00:08.625  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_1087edc9979ecdf222476e8bf9b220a6.png.png"
+
+[OK] travel_camera        | tris= 5314 | size=(0.1478, 0.0880, 0.0830) | center=(0.0000, 0.0440, 0.0145)
+Info: Saved as "travel_umbrella.blend"
+14:27:04 | INFO: Starting glTF 2.0 export
+14:27:04 | INFO: Extracting primitive: TravelUmbrellaMesh
+14:27:04 | INFO: Primitives created: 5
+14:27:04 | INFO: Finished glTF 2.0 export in 0.018912315368652344 s
+00:08.797  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\andre\.thumbnails\large\blender_24244_6b7c1b55759b30247045691dd73ce057.png.png"
+
+[OK] travel_umbrella      | tris= 2496 | size=(0.0567, 0.0539, 0.2647) | center=(0.0014, 0.0270, -0.0074)
+Info: Saved as "water_bottle.blend"
+14:27:04 | INFO: Starting glTF 2.0 export
+14:27:04 | INFO: Extracting primitive: BottleLabel
+14:27:04 | INFO: Primitives created: 1
+14:27:04 | INFO: Extracting primitive: WaterBottleMesh
+14:27:04 | INFO: Primitives created: 3
+14:27:04 | INFO: Finished glTF 2.0 export in 0.036095380783081055 s
+
+[OK] water_bottle         | tris= 2536 | size=(0.0700, 0.2193, 0.0700) | center=(0.0000, 0.1096, 0.0000)
+
+Built 27 find models successfully.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

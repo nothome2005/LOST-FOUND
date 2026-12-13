@@ -1,0 +1,103 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: The opening action uses the left mouse button
+PASS: The pile starter case carries no lock, lid or audio rig
+PASS: The workbench accepts the pile starter case
+PASS: The workbench swaps the pile bag for the full interactive case
+PASS: The spinner zipper wraps around all three unhinged sides
+PASS: Placing the case on the mat enables its zipper target
+PASS: Pausing releases the grabbed mechanism
+PASS: A case cannot be picked up while its zipper is grabbed
+PASS: Holding the zipper still does not unlock it
+PASS: A partial pull moves the zipper and leaves the case closed
+PASS: Both rows split at the partially pulled slider
+PASS: Dragging backward joins the teeth again
+PASS: Unzipping the spinner does not lift its lid
+PASS: SpinnerSuitcase has a grabbable lid
+PASS: SpinnerSuitcase lid can be grabbed after unlocking
+PASS: SpinnerSuitcase lid stays still under a stationary grip
+PASS: SpinnerSuitcase holds the same point at the reticle
+PASS: SpinnerSuitcase lid stops partway on release
+PASS: SpinnerSuitcase holds the same point at the reticle
+PASS: SpinnerSuitcase can be grabbed again and opened fully
+PASS: The spinner's zipper stays on the body seam while the lid swings sideways
+PASS: Both rows stay fully apart while the lid is open
+PASS: The spinner slider stays seated on the lower zipper tape
+PASS: The spinner's zipper stays on the body seam with the lid fully open
+PASS: An open case cannot be picked up
+PASS: SpinnerSuitcase holds the same point at the reticle
+PASS: The slider reconnects the seam before the zipper can be grabbed again
+PASS: Closing restores the original lid and zipper positions
+PASS: Closing reconnects the spinner's zipper teeth
+PASS: The workbench accepts LooseMetal
+PASS: The two latch catches move with the metal lid
+PASS: Clicking a latch does not grab the mouse
+PASS: A click flicks the lever open without any mouse motion
+PASS: One released latch keeps the metal case closed
+PASS: Releasing both latches keeps the metal lid shut
+PASS: MetalCase has a grabbable lid
+PASS: MetalCase lid can be grabbed after unlocking
+PASS: MetalCase lid stays still under a stationary grip
+PASS: MetalCase holds the same point at the reticle
+PASS: MetalCase lid stops partway on release
+PASS: MetalCase holds the same point at the reticle
+PASS: MetalCase can be grabbed again and opened fully
+PASS: MetalCase holds the same point at the reticle
+PASS: Closing the case resets the latches
+PASS: The workbench accepts PileTrunkA
+PASS: The trunk enters workbench inspection through the input action
+PASS: The left dial begins its rotation without snapping
+PASS: The left dial turns visibly between detents
+PASS: Ten clicks on the left dial return it to zero even during a turn
+PASS: The incomplete code 120 keeps the trunk closed
+PASS: Reading 123 from left to right releases the trunk lock
+PASS: The unlocked trunk lid softly pops ajar (1.9 degrees)
+PASS: Inspection confirms that the trunk lock opened (Lock opened  ·  Hold LMB and pull lid   Esc  ·  Exit)
+PASS: LeatherTrunk has a grabbable lid
+PASS: LeatherTrunk lid can be grabbed after unlocking
+PASS: LeatherTrunk lid stays still under a stationary grip
+PASS: LeatherTrunk holds the same point at the reticle
+PASS: LeatherTrunk lid stops partway on release
+PASS: LeatherTrunk holds the same point at the reticle
+PASS: LeatherTrunk can be grabbed again and opened fully
+PASS: LeatherTrunk holds the same point at the reticle
+PASS: Closing the trunk restores its combination lock
+PASS: The workbench accepts PinkBag
+PASS: The duck bag zipper reaches the rear of both sides
+PASS: Unzipping PinkBag leaves its lid shut
+PASS: DuckBag has a grabbable lid
+PASS: DuckBag lid can be grabbed after unlocking
+PASS: DuckBag lid stays still under a stationary grip
+PASS: DuckBag holds the same point at the reticle
+PASS: DuckBag lid stops partway on release
+PASS: DuckBag holds the same point at the reticle
+PASS: DuckBag can be grabbed again and opened fully
+PASS: PinkBag opens both rows of zipper teeth
+PASS: The duck bag's zipper stays on the body seam with the lid fully open
+PASS: The duck bag slider stays seated on the lower zipper tape
+PASS: DuckBag holds the same point at the reticle
+PASS: Closing PinkBag restores the zipper's starting pose and interaction
+PASS: Closing PinkBag reconnects both rows
+PASS: The workbench accepts LooseDuffel
+PASS: The duffel zipper lies between the top flaps from end to end
+PASS: Unzipping LooseDuffel leaves its lid shut
+PASS: TravelDuffel has a grabbable lid
+PASS: TravelDuffel lid can be grabbed after unlocking
+PASS: TravelDuffel lid stays still under a stationary grip
+PASS: TravelDuffel holds the same point at the reticle
+PASS: TravelDuffel lid stops partway on release
+PASS: TravelDuffel holds the same point at the reticle
+PASS: TravelDuffel can be grabbed again and opened fully
+PASS: LooseDuffel opens both rows of zipper teeth
+PASS: The duffel slider stays seated on the rear flap's zipper tape
+PASS: TravelDuffel holds the same point at the reticle
+PASS: TravelDuffel has a grabbable front flap
+PASS: TravelDuffel front flap can be grabbed after unlocking
+PASS: TravelDuffel holds the same point at the reticle
+PASS: Pulling the front flap opens TravelDuffel fully
+PASS: TravelDuffel holds the same point at the reticle
+PASS: TravelDuffel holds the same point at the reticle
+PASS: Closing LooseDuffel restores the zipper's starting pose and interaction
+PASS: Closing LooseDuffel reconnects both rows
+PASS: Live TravelDuffel can be placed back on the workbench slot
+BAGGAGE OPENING: PASS

@@ -1,0 +1,1521 @@
+{
+  "items": [
+    {
+      "base_value": 45,
+      "category": "Electronics",
+      "collision_size": [
+        0.101300001144409,
+        0.128800004720688,
+        0.0590999983251095
+      ],
+      "display_name": "Alarm Clock",
+      "has_uv": true,
+      "id": "alarm_clock",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 6,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 6,
+      "tris": 3874,
+      "verts": 4327,
+      "visual_size": [
+        0.101340994238853,
+        0.128764018416405,
+        0.0590919032692909
+      ]
+    },
+    {
+      "base_value": 50,
+      "category": "Souvenirs",
+      "collision_size": [
+        0.0788000002503395,
+        0.0826999992132187,
+        0.0966999977827072
+      ],
+      "display_name": "Ceramic Cat",
+      "has_uv": true,
+      "id": "ceramic_cat",
+      "is_secret": false,
+      "material_type": "ceramic",
+      "materials": 7,
+      "meshes": 2,
+      "rarity": 2,
+      "surfaces": 9,
+      "tris": 3310,
+      "verts": 3186,
+      "visual_size": [
+        0.0787555873394012,
+        0.0870675295591354,
+        0.1016486287117
+      ]
+    },
+    {
+      "base_value": 25,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.0586000010371208,
+        0.196899995207787,
+        0.0586000010371208
+      ],
+      "display_name": "Glass Cola Bottle",
+      "has_uv": true,
+      "id": "cola_bottle",
+      "is_secret": false,
+      "material_type": "ceramic",
+      "materials": 5,
+      "meshes": 4,
+      "rarity": 1,
+      "surfaces": 5,
+      "tris": 2400,
+      "verts": 1755,
+      "visual_size": [
+        0.0586000010371208,
+        0.196899995207787,
+        0.0586000010371208
+      ]
+    },
+    {
+      "base_value": 40,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.0810000002384186,
+        0.0196000002324581,
+        0.092799998819828
+      ],
+      "display_name": "Compass",
+      "has_uv": true,
+      "id": "compass",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 6,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 6,
+      "tris": 3284,
+      "verts": 3907,
+      "visual_size": [
+        0.0810171365737915,
+        0.0195540431886911,
+        0.092799998819828
+      ]
+    },
+    {
+      "base_value": 45,
+      "category": "Electronics",
+      "collision_size": [
+        0.0516000017523766,
+        0.0511999987065792,
+        0.147499993443489
+      ],
+      "display_name": "Flashlight",
+      "has_uv": true,
+      "id": "flashlight",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 7,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 7,
+      "tris": 4220,
+      "verts": 4376,
+      "visual_size": [
+        0.0516000017523766,
+        0.0512237772345543,
+        0.14750000834465
+      ]
+    },
+    {
+      "base_value": 20,
+      "category": "Clothing & Accessories",
+      "collision_size": [
+        0.146999999880791,
+        0.0493000000715256,
+        0.144299998879433
+      ],
+      "display_name": "Folded Scarf",
+      "has_uv": true,
+      "id": "folded_scarf",
+      "is_secret": false,
+      "material_type": "cloth",
+      "materials": 3,
+      "meshes": 1,
+      "rarity": 1,
+      "surfaces": 3,
+      "tris": 1836,
+      "verts": 2402,
+      "visual_size": [
+        0.146999999880791,
+        0.0492997989058495,
+        0.144255504012108
+      ]
+    },
+    {
+      "base_value": 220,
+      "category": "Valuables",
+      "collision_size": [
+        0.160500004887581,
+        0.0461000017821789,
+        0.0724999979138374
+      ],
+      "display_name": "Gold Bar",
+      "has_uv": true,
+      "id": "gold_bar",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 2,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 2,
+      "tris": 596,
+      "verts": 696,
+      "visual_size": [
+        0.160500004887581,
+        0.0461000017821789,
+        0.0724999979138374
+      ]
+    },
+    {
+      "base_value": 64,
+      "category": "Souvenirs",
+      "collision_size": [
+        0.096000000834465,
+        0.096000000834465,
+        0.096000000834465
+      ],
+      "display_name": "Grass Block",
+      "has_uv": true,
+      "id": "grass_block",
+      "is_secret": false,
+      "material_type": "general",
+      "materials": 1,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 1,
+      "tris": 12,
+      "verts": 24,
+      "visual_size": [
+        0.096000000834465,
+        0.096000000834465,
+        0.096000000834465
+      ]
+    },
+    {
+      "base_value": 65,
+      "category": "Electronics",
+      "collision_size": [
+        0.177000001072884,
+        0.0590000003576279,
+        0.170200005173683
+      ],
+      "display_name": "Headphones",
+      "has_uv": true,
+      "id": "headphones",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 5,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 5,
+      "tris": 4200,
+      "verts": 4225,
+      "visual_size": [
+        0.176950111985207,
+        0.0590000003576279,
+        0.170170575380325
+      ]
+    },
+    {
+      "base_value": 25,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.0617999993264675,
+        0.196899995207787,
+        0.0625
+      ],
+      "display_name": "Citrus Soda Bottle",
+      "has_uv": true,
+      "id": "lime_soda_bottle",
+      "is_secret": false,
+      "material_type": "ceramic",
+      "materials": 5,
+      "meshes": 4,
+      "rarity": 1,
+      "surfaces": 5,
+      "tris": 2772,
+      "verts": 2495,
+      "visual_size": [
+        0.0573971159756184,
+        0.196899995207787,
+        0.0573971159756184
+      ]
+    },
+    {
+      "base_value": 140,
+      "category": "Souvenirs",
+      "collision_size": [
+        0.0744000002741814,
+        0.0939000025391579,
+        0.0778999999165535
+      ],
+      "display_name": "Moon Lamp",
+      "has_uv": true,
+      "id": "moon_lamp",
+      "is_secret": false,
+      "material_type": "ceramic",
+      "materials": 5,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 5,
+      "tris": 6622,
+      "verts": 6584,
+      "visual_size": [
+        0.0744108110666275,
+        0.0939085632562637,
+        0.077880784869194
+      ]
+    },
+    {
+      "base_value": 25,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.0590000003576279,
+        0.196899995207787,
+        0.0590999983251095
+      ],
+      "display_name": "Orange Soda Bottle",
+      "has_uv": true,
+      "id": "orange_soda_bottle",
+      "is_secret": false,
+      "material_type": "ceramic",
+      "materials": 5,
+      "meshes": 4,
+      "rarity": 1,
+      "surfaces": 5,
+      "tris": 2688,
+      "verts": 2132,
+      "visual_size": [
+        0.0589844807982445,
+        0.196899995207787,
+        0.0590882562100887
+      ]
+    },
+    {
+      "base_value": 15,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.114799998700619,
+        0.025900000706315,
+        0.175999999046326
+      ],
+      "display_name": "Pocket Notebook",
+      "has_uv": true,
+      "id": "pocket_notebook",
+      "is_secret": false,
+      "material_type": "paper",
+      "materials": 7,
+      "meshes": 1,
+      "rarity": 1,
+      "surfaces": 7,
+      "tris": 1448,
+      "verts": 1674,
+      "visual_size": [
+        0.114800006151199,
+        0.0259123705327511,
+        0.175995856523514
+      ]
+    },
+    {
+      "base_value": 12,
+      "category": "Souvenirs",
+      "collision_size": [
+        0.158999994397163,
+        0.0115000000223517,
+        0.112099997699261
+      ],
+      "display_name": "Postcard Set",
+      "has_uv": true,
+      "id": "postcard_set",
+      "is_secret": false,
+      "material_type": "paper",
+      "materials": 9,
+      "meshes": 5,
+      "rarity": 1,
+      "surfaces": 14,
+      "tris": 436,
+      "verts": 748,
+      "visual_size": [
+        0.159077763557434,
+        0.0115218162536621,
+        0.112297035753727
+      ]
+    },
+    {
+      "base_value": 25,
+      "category": "Clothing & Accessories",
+      "collision_size": [
+        0.210400000214577,
+        0.0604000017046928,
+        0.148900002241135
+      ],
+      "display_name": "Ski Gloves",
+      "has_uv": true,
+      "id": "ski_gloves",
+      "is_secret": false,
+      "material_type": "cloth",
+      "materials": 4,
+      "meshes": 3,
+      "rarity": 1,
+      "surfaces": 10,
+      "tris": 3224,
+      "verts": 3451,
+      "visual_size": [
+        0.233842939138412,
+        0.0604000017046928,
+        0.156744673848152
+      ]
+    },
+    {
+      "base_value": 20,
+      "category": "Clothing & Accessories",
+      "collision_size": [
+        0.132200002670288,
+        0.0143999997526407,
+        0.0493000000715256
+      ],
+      "display_name": "Sunglasses",
+      "has_uv": true,
+      "id": "sunglasses",
+      "is_secret": false,
+      "material_type": "plastic",
+      "materials": 4,
+      "meshes": 1,
+      "rarity": 1,
+      "surfaces": 4,
+      "tris": 1556,
+      "verts": 1881,
+      "visual_size": [
+        0.132244467735291,
+        0.0144112017005682,
+        0.0493163391947746
+      ]
+    },
+    {
+      "base_value": 55,
+      "category": "Souvenirs",
+      "collision_size": [
+        0.0759999975562096,
+        0.0869999974966049,
+        0.0772000029683113
+      ],
+      "display_name": "Terminal Souvenir",
+      "has_uv": true,
+      "id": "terminal_souvenir",
+      "is_secret": false,
+      "material_type": "ceramic",
+      "materials": 4,
+      "meshes": 2,
+      "rarity": 2,
+      "surfaces": 5,
+      "tris": 1164,
+      "verts": 1290,
+      "visual_size": [
+        0.0759999975562096,
+        0.0869999974966049,
+        0.0772499963641167
+      ]
+    },
+    {
+      "base_value": 12,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.107199996709824,
+        0.100000001490116,
+        0.121699996292591
+      ],
+      "display_name": "Toilet Paper",
+      "has_uv": true,
+      "id": "toilet_paper",
+      "is_secret": false,
+      "material_type": "paper",
+      "materials": 4,
+      "meshes": 1,
+      "rarity": 1,
+      "surfaces": 4,
+      "tris": 2304,
+      "verts": 2016,
+      "visual_size": [
+        0.107199996709824,
+        0.100000001490116,
+        0.1217090934515
+      ]
+    },
+    {
+      "base_value": 45,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.198100000619888,
+        0.086499996483326,
+        0.101499997079372
+      ],
+      "display_name": "Toiletry Pouch",
+      "has_uv": true,
+      "id": "toiletry_pouch",
+      "is_secret": false,
+      "material_type": "cloth",
+      "materials": 7,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 7,
+      "tris": 1520,
+      "verts": 1567,
+      "visual_size": [
+        0.19805434346199,
+        0.086499996483326,
+        0.101499997079372
+      ]
+    },
+    {
+      "base_value": 60,
+      "category": "Toys",
+      "collision_size": [
+        0.0982000008225441,
+        0.0895000025629997,
+        0.144999995827675
+      ],
+      "display_name": "Rubber Duck",
+      "has_uv": true,
+      "id": "toy_duck",
+      "is_secret": false,
+      "material_type": "plastic",
+      "materials": 10,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 10,
+      "tris": 3432,
+      "verts": 3465,
+      "visual_size": [
+        0.098240002989769,
+        0.0895455405116081,
+        0.145000010728836
+      ]
+    },
+    {
+      "base_value": 160,
+      "category": "Toys",
+      "collision_size": [
+        0.0759999975562096,
+        0.0894000008702278,
+        0.167999997735024
+      ],
+      "display_name": "Toy Train",
+      "has_uv": true,
+      "id": "toy_train",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 8,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 8,
+      "tris": 6336,
+      "verts": 6964,
+      "visual_size": [
+        0.0760000050067902,
+        0.0894000008702278,
+        0.167999997735024
+      ]
+    },
+    {
+      "base_value": 180,
+      "category": "Electronics",
+      "collision_size": [
+        0.147799998521805,
+        0.0879999995231628,
+        0.0815000012516975
+      ],
+      "display_name": "Travel Camera",
+      "has_uv": true,
+      "id": "travel_camera",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 7,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 7,
+      "tris": 3844,
+      "verts": 4013,
+      "visual_size": [
+        0.147800013422966,
+        0.0879999995231628,
+        0.0815000012516975
+      ]
+    },
+    {
+      "base_value": 22,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.0843999981880188,
+        0.133499994874001,
+        0.0843999981880188
+      ],
+      "display_name": "Travel Mug",
+      "has_uv": true,
+      "id": "travel_mug",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 6,
+      "meshes": 1,
+      "rarity": 1,
+      "surfaces": 6,
+      "tris": 2884,
+      "verts": 3013,
+      "visual_size": [
+        0.0843999981880188,
+        0.133500009775162,
+        0.0843999981880188
+      ]
+    },
+    {
+      "base_value": 25,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.0555999986827374,
+        0.0575000010430813,
+        0.264699995517731
+      ],
+      "display_name": "Travel Umbrella",
+      "has_uv": true,
+      "id": "travel_umbrella",
+      "is_secret": false,
+      "material_type": "plastic",
+      "materials": 5,
+      "meshes": 1,
+      "rarity": 1,
+      "surfaces": 5,
+      "tris": 1120,
+      "verts": 1199,
+      "visual_size": [
+        0.0555999986827374,
+        0.0575000010430813,
+        0.264659821987152
+      ]
+    },
+    {
+      "base_value": 15,
+      "category": "Travel Gear",
+      "collision_size": [
+        0.0700000002980232,
+        0.220300003886223,
+        0.0700000002980232
+      ],
+      "display_name": "Water Bottle",
+      "has_uv": true,
+      "id": "water_bottle",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 6,
+      "meshes": 2,
+      "rarity": 1,
+      "surfaces": 6,
+      "tris": 1964,
+      "verts": 2224,
+      "visual_size": [
+        0.0700000002980232,
+        0.220345854759216,
+        0.0700000002980232
+      ]
+    },
+    {
+      "base_value": 120,
+      "category": "Clothing & Accessories",
+      "collision_size": [
+        0.0518000014126301,
+        0.0157999992370605,
+        0.19370000064373
+      ],
+      "display_name": "Wristwatch",
+      "has_uv": true,
+      "id": "wristwatch",
+      "is_secret": false,
+      "material_type": "metal",
+      "materials": 7,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 7,
+      "tris": 2892,
+      "verts": 3444,
+      "visual_size": [
+        0.0517500005662441,
+        0.0157999992370605,
+        0.193727552890778
+      ]
+    },
+    {
+      "base_value": 140,
+      "category": "Anomalies",
+      "collision_size": [
+        0.209499999880791,
+        0.0243999995291233,
+        0.0746999979019165
+      ],
+      "display_name": "Red Crowbar",
+      "has_uv": true,
+      "id": "crowbar",
+      "is_secret": true,
+      "material_type": "metal",
+      "materials": 4,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 4,
+      "tris": 280,
+      "verts": 416,
+      "visual_size": [
+        0.209480911493301,
+        0.0244125686585903,
+        0.0746999979019165
+      ]
+    },
+    {
+      "base_value": 160,
+      "category": "Anomalies",
+      "collision_size": [
+        0.0920000001788139,
+        0.0920000001788139,
+        0.0900000035762787
+      ],
+      "display_name": "Weighted Mini-Cube",
+      "has_uv": true,
+      "id": "companion_cube",
+      "is_secret": true,
+      "material_type": "metal",
+      "materials": 4,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 4,
+      "tris": 6064,
+      "verts": 5936,
+      "visual_size": [
+        0.0920000001788139,
+        0.0920000001788139,
+        0.0899999961256981
+      ]
+    },
+    {
+      "base_value": 210,
+      "category": "Anomalies",
+      "collision_size": [
+        0.194000005722046,
+        0.0768000036478043,
+        0.0834000036120415
+      ],
+      "display_name": "Mini Portal Device",
+      "has_uv": true,
+      "id": "portal_device",
+      "is_secret": true,
+      "material_type": "metal",
+      "materials": 5,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 5,
+      "tris": 3516,
+      "verts": 3153,
+      "visual_size": [
+        0.19403350353241,
+        0.0768000036478043,
+        0.0834097191691399
+      ]
+    },
+    {
+      "base_value": 175,
+      "category": "Anomalies",
+      "collision_size": [
+        0.0821999981999397,
+        0.0826999992132187,
+        0.0939999967813492
+      ],
+      "display_name": "Pip-Wrist Computer",
+      "has_uv": true,
+      "id": "pip_wrist",
+      "is_secret": true,
+      "material_type": "metal",
+      "materials": 7,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 7,
+      "tris": 3168,
+      "verts": 3030,
+      "visual_size": [
+        0.0822499990463257,
+        0.0827500000596046,
+        0.0939888805150986
+      ]
+    },
+    {
+      "base_value": 150,
+      "category": "Anomalies",
+      "collision_size": [
+        0.0804999992251396,
+        0.0480999983847141,
+        0.150600001215935
+      ],
+      "display_name": "Echo Detector",
+      "has_uv": true,
+      "id": "anomaly_detector",
+      "is_secret": true,
+      "material_type": "plastic",
+      "materials": 6,
+      "meshes": 1,
+      "rarity": 3,
+      "surfaces": 6,
+      "tris": 1954,
+      "verts": 1853,
+      "visual_size": [
+        0.0804999992251396,
+        0.0480974018573761,
+        0.150578707456589
+      ]
+    },
+    {
+      "base_value": 95,
+      "category": "Anomalies",
+      "collision_size": [
+        0.0564000010490417,
+        0.0564000010490417,
+        0.149299994111061
+      ],
+      "display_name": "Nuka Quantum Flask",
+      "has_uv": true,
+      "id": "nuka_flask",
+      "is_secret": true,
+      "material_type": "ceramic",
+      "materials": 5,
+      "meshes": 2,
+      "rarity": 2,
+      "surfaces": 5,
+      "tris": 1540,
+      "verts": 1452,
+      "visual_size": [
+        0.0535200014710426,
+        0.0535200014710426,
+        0.149300009012222
+      ]
+    },
+    {
+      "base_value": 65,
+      "category": "Anomalies",
+      "collision_size": [
+        0.101999998092651,
+        0.0370000004768372,
+        0.0866999998688698
+      ],
+      "display_name": "Navigation Bolt",
+      "has_uv": true,
+      "id": "stalker_bolt",
+      "is_secret": true,
+      "material_type": "metal",
+      "materials": 4,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 4,
+      "tris": 3218,
+      "verts": 3125,
+      "visual_size": [
+        0.101999998092651,
+        0.0370000004768372,
+        0.0866751074790955
+      ]
+    },
+    {
+      "base_value": 110,
+      "category": "Toys",
+      "collision_size": [
+        0.0834000036120415,
+        0.0851999968290329,
+        0.0943000018596649
+      ],
+      "display_name": "Pocket Ball Container",
+      "has_uv": true,
+      "id": "pocket_ball",
+      "is_secret": true,
+      "material_type": "plastic",
+      "materials": 4,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 4,
+      "tris": 4262,
+      "verts": 3161,
+      "visual_size": [
+        0.0834000036120415,
+        0.0851999968290329,
+        0.0943000018596649
+      ]
+    },
+    {
+      "base_value": 75,
+      "category": "Electronics",
+      "collision_size": [
+        0.109999999403954,
+        0.0207000002264977,
+        0.129999995231628
+      ],
+      "display_name": "9999-in-1 Cartridge",
+      "has_uv": true,
+      "id": "retro_cartridge",
+      "is_secret": true,
+      "material_type": "plastic",
+      "materials": 6,
+      "meshes": 1,
+      "rarity": 2,
+      "surfaces": 6,
+      "tris": 1652,
+      "verts": 1856,
+      "visual_size": [
+        0.109999999403954,
+        0.0207000002264977,
+        0.129999995231628
+      ]
+    }
+  ],
+  "projections": {
+    "all_35_3q": [
+      {
+        "id": "alarm_clock",
+        "x": 635.72509765625,
+        "y": 523.567993164063
+      },
+      {
+        "id": "ceramic_cat",
+        "x": 823.816772460938,
+        "y": 523.567993164063
+      },
+      {
+        "id": "cola_bottle",
+        "x": 1011.90838623047,
+        "y": 523.567993164063
+      },
+      {
+        "id": "compass",
+        "x": 1200.0,
+        "y": 523.567993164063
+      },
+      {
+        "id": "flashlight",
+        "x": 1388.09167480469,
+        "y": 523.567993164063
+      },
+      {
+        "id": "folded_scarf",
+        "x": 1576.18322753906,
+        "y": 523.567993164063
+      },
+      {
+        "id": "gold_bar",
+        "x": 1764.27490234375,
+        "y": 523.567993164063
+      },
+      {
+        "id": "grass_block",
+        "x": 607.922302246094,
+        "y": 661.884704589844
+      },
+      {
+        "id": "headphones",
+        "x": 805.281555175781,
+        "y": 661.884704589844
+      },
+      {
+        "id": "lime_soda_bottle",
+        "x": 1002.64074707031,
+        "y": 661.884704589844
+      },
+      {
+        "id": "moon_lamp",
+        "x": 1200.0,
+        "y": 661.884704589844
+      },
+      {
+        "id": "orange_soda_bottle",
+        "x": 1397.35925292969,
+        "y": 661.884704589844
+      },
+      {
+        "id": "pocket_notebook",
+        "x": 1594.71850585938,
+        "y": 661.884704589844
+      },
+      {
+        "id": "postcard_set",
+        "x": 1792.07775878906,
+        "y": 661.884704589844
+      },
+      {
+        "id": "ski_gloves",
+        "x": 577.237609863281,
+        "y": 814.5380859375
+      },
+      {
+        "id": "sunglasses",
+        "x": 784.825134277344,
+        "y": 814.5380859375
+      },
+      {
+        "id": "terminal_souvenir",
+        "x": 992.412536621094,
+        "y": 814.5380859375
+      },
+      {
+        "id": "toilet_paper",
+        "x": 1200.0,
+        "y": 814.5380859375
+      },
+      {
+        "id": "toiletry_pouch",
+        "x": 1407.58740234375,
+        "y": 814.5380859375
+      },
+      {
+        "id": "toy_duck",
+        "x": 1615.17492675781,
+        "y": 814.5380859375
+      },
+      {
+        "id": "toy_train",
+        "x": 1822.76232910156,
+        "y": 814.5380859375
+      },
+      {
+        "id": "travel_camera",
+        "x": 543.198669433594,
+        "y": 983.87890625
+      },
+      {
+        "id": "travel_mug",
+        "x": 762.132507324219,
+        "y": 983.87890625
+      },
+      {
+        "id": "travel_umbrella",
+        "x": 981.066223144531,
+        "y": 983.87890625
+      },
+      {
+        "id": "water_bottle",
+        "x": 1200.0,
+        "y": 983.87890625
+      },
+      {
+        "id": "wristwatch",
+        "x": 1418.93371582031,
+        "y": 983.87890625
+      },
+      {
+        "id": "crowbar",
+        "x": 1637.86755371094,
+        "y": 983.87890625
+      },
+      {
+        "id": "companion_cube",
+        "x": 1856.80126953125,
+        "y": 983.87890625
+      },
+      {
+        "id": "portal_device",
+        "x": 505.223602294922,
+        "y": 1172.8017578125
+      },
+      {
+        "id": "pip_wrist",
+        "x": 736.815734863281,
+        "y": 1172.8017578125
+      },
+      {
+        "id": "anomaly_detector",
+        "x": 968.407897949219,
+        "y": 1172.8017578125
+      },
+      {
+        "id": "nuka_flask",
+        "x": 1200.0,
+        "y": 1172.8017578125
+      },
+      {
+        "id": "stalker_bolt",
+        "x": 1431.59216308594,
+        "y": 1172.8017578125
+      },
+      {
+        "id": "pocket_ball",
+        "x": 1663.18420410156,
+        "y": 1172.8017578125
+      },
+      {
+        "id": "retro_cartridge",
+        "x": 1894.7763671875,
+        "y": 1172.8017578125
+      }
+    ],
+    "all_35_top": [
+      {
+        "id": "alarm_clock",
+        "x": 509.523803710938,
+        "y": 385.555419921875
+      },
+      {
+        "id": "ceramic_cat",
+        "x": 739.682495117188,
+        "y": 385.555419921875
+      },
+      {
+        "id": "cola_bottle",
+        "x": 969.841247558594,
+        "y": 385.555419921875
+      },
+      {
+        "id": "compass",
+        "x": 1200.0,
+        "y": 385.555419921875
+      },
+      {
+        "id": "flashlight",
+        "x": 1430.15869140625,
+        "y": 385.555419921875
+      },
+      {
+        "id": "folded_scarf",
+        "x": 1660.31750488281,
+        "y": 385.555419921875
+      },
+      {
+        "id": "gold_bar",
+        "x": 1890.47619628906,
+        "y": 385.555419921875
+      },
+      {
+        "id": "grass_block",
+        "x": 509.523803710938,
+        "y": 615.714172363281
+      },
+      {
+        "id": "headphones",
+        "x": 739.682495117188,
+        "y": 615.714172363281
+      },
+      {
+        "id": "lime_soda_bottle",
+        "x": 969.841247558594,
+        "y": 615.714172363281
+      },
+      {
+        "id": "moon_lamp",
+        "x": 1200.0,
+        "y": 615.714172363281
+      },
+      {
+        "id": "orange_soda_bottle",
+        "x": 1430.15869140625,
+        "y": 615.714172363281
+      },
+      {
+        "id": "pocket_notebook",
+        "x": 1660.31750488281,
+        "y": 615.714172363281
+      },
+      {
+        "id": "postcard_set",
+        "x": 1890.47619628906,
+        "y": 615.714172363281
+      },
+      {
+        "id": "ski_gloves",
+        "x": 509.523803710938,
+        "y": 845.872863769531
+      },
+      {
+        "id": "sunglasses",
+        "x": 739.682495117188,
+        "y": 845.872863769531
+      },
+      {
+        "id": "terminal_souvenir",
+        "x": 969.841247558594,
+        "y": 845.872863769531
+      },
+      {
+        "id": "toilet_paper",
+        "x": 1200.0,
+        "y": 845.872863769531
+      },
+      {
+        "id": "toiletry_pouch",
+        "x": 1430.15869140625,
+        "y": 845.872863769531
+      },
+      {
+        "id": "toy_duck",
+        "x": 1660.31750488281,
+        "y": 845.872863769531
+      },
+      {
+        "id": "toy_train",
+        "x": 1890.47619628906,
+        "y": 845.872863769531
+      },
+      {
+        "id": "travel_camera",
+        "x": 509.523803710938,
+        "y": 1076.03161621094
+      },
+      {
+        "id": "travel_mug",
+        "x": 739.682495117188,
+        "y": 1076.03161621094
+      },
+      {
+        "id": "travel_umbrella",
+        "x": 969.841247558594,
+        "y": 1076.03161621094
+      },
+      {
+        "id": "water_bottle",
+        "x": 1200.0,
+        "y": 1076.03161621094
+      },
+      {
+        "id": "wristwatch",
+        "x": 1430.15869140625,
+        "y": 1076.03161621094
+      },
+      {
+        "id": "crowbar",
+        "x": 1660.31750488281,
+        "y": 1076.03161621094
+      },
+      {
+        "id": "companion_cube",
+        "x": 1890.47619628906,
+        "y": 1076.03161621094
+      },
+      {
+        "id": "portal_device",
+        "x": 509.523803710938,
+        "y": 1306.19030761719
+      },
+      {
+        "id": "pip_wrist",
+        "x": 739.682495117188,
+        "y": 1306.19030761719
+      },
+      {
+        "id": "anomaly_detector",
+        "x": 969.841247558594,
+        "y": 1306.19030761719
+      },
+      {
+        "id": "nuka_flask",
+        "x": 1200.0,
+        "y": 1306.19030761719
+      },
+      {
+        "id": "stalker_bolt",
+        "x": 1430.15869140625,
+        "y": 1306.19030761719
+      },
+      {
+        "id": "pocket_ball",
+        "x": 1660.31750488281,
+        "y": 1306.19030761719
+      },
+      {
+        "id": "retro_cartridge",
+        "x": 1890.47619628906,
+        "y": 1306.19030761719
+      }
+    ],
+    "regular_26_3q": [
+      {
+        "id": "alarm_clock",
+        "x": 604.321594238281,
+        "y": 513.570007324219
+      },
+      {
+        "id": "ceramic_cat",
+        "x": 769.547668457031,
+        "y": 513.570007324219
+      },
+      {
+        "id": "cola_bottle",
+        "x": 934.773864746094,
+        "y": 513.570007324219
+      },
+      {
+        "id": "compass",
+        "x": 1100.0,
+        "y": 513.570007324219
+      },
+      {
+        "id": "flashlight",
+        "x": 1265.22619628906,
+        "y": 513.570007324219
+      },
+      {
+        "id": "folded_scarf",
+        "x": 1430.45227050781,
+        "y": 513.570007324219
+      },
+      {
+        "id": "gold_bar",
+        "x": 1595.67846679688,
+        "y": 513.570007324219
+      },
+      {
+        "id": "grass_block",
+        "x": 579.551513671875,
+        "y": 638.146545410156
+      },
+      {
+        "id": "headphones",
+        "x": 753.034301757813,
+        "y": 638.146545410156
+      },
+      {
+        "id": "lime_soda_bottle",
+        "x": 926.517150878906,
+        "y": 638.146545410156
+      },
+      {
+        "id": "moon_lamp",
+        "x": 1100.0,
+        "y": 638.146545410156
+      },
+      {
+        "id": "orange_soda_bottle",
+        "x": 1273.48278808594,
+        "y": 638.146545410156
+      },
+      {
+        "id": "pocket_notebook",
+        "x": 1446.96569824219,
+        "y": 638.146545410156
+      },
+      {
+        "id": "postcard_set",
+        "x": 1620.44848632813,
+        "y": 638.146545410156
+      },
+      {
+        "id": "ski_gloves",
+        "x": 552.175537109375,
+        "y": 775.828735351563
+      },
+      {
+        "id": "sunglasses",
+        "x": 734.783630371094,
+        "y": 775.828735351563
+      },
+      {
+        "id": "terminal_souvenir",
+        "x": 917.391845703125,
+        "y": 775.828735351563
+      },
+      {
+        "id": "toilet_paper",
+        "x": 1100.0,
+        "y": 775.828735351563
+      },
+      {
+        "id": "toiletry_pouch",
+        "x": 1282.60815429688,
+        "y": 775.828735351563
+      },
+      {
+        "id": "toy_duck",
+        "x": 1465.21630859375,
+        "y": 775.828735351563
+      },
+      {
+        "id": "toy_train",
+        "x": 1647.82446289063,
+        "y": 775.828735351563
+      },
+      {
+        "id": "travel_camera",
+        "x": 521.759704589844,
+        "y": 928.799377441406
+      },
+      {
+        "id": "travel_mug",
+        "x": 714.506469726563,
+        "y": 928.799377441406
+      },
+      {
+        "id": "travel_umbrella",
+        "x": 907.253234863281,
+        "y": 928.799377441406
+      },
+      {
+        "id": "water_bottle",
+        "x": 1100.0,
+        "y": 928.799377441406
+      },
+      {
+        "id": "wristwatch",
+        "x": 1292.74682617188,
+        "y": 928.799377441406
+      }
+    ],
+    "secret_9_3q": [
+      {
+        "id": "crowbar",
+        "x": 506.034759521484,
+        "y": 468.511322021484
+      },
+      {
+        "id": "companion_cube",
+        "x": 800.0,
+        "y": 468.511322021484
+      },
+      {
+        "id": "portal_device",
+        "x": 1093.96520996094,
+        "y": 468.511322021484
+      },
+      {
+        "id": "pip_wrist",
+        "x": 476.365936279297,
+        "y": 700.4765625
+      },
+      {
+        "id": "anomaly_detector",
+        "x": 800.0,
+        "y": 700.4765625
+      },
+      {
+        "id": "nuka_flask",
+        "x": 1123.63403320313,
+        "y": 700.4765625
+      },
+      {
+        "id": "stalker_bolt",
+        "x": 440.036163330078,
+        "y": 984.520935058594
+      },
+      {
+        "id": "pocket_ball",
+        "x": 800.0,
+        "y": 984.520935058594
+      },
+      {
+        "id": "retro_cartridge",
+        "x": 1159.9638671875,
+        "y": 984.520935058594
+      }
+    ],
+    "suitcases_all_35": [
+      {
+        "bag": "duck_bag #1",
+        "items": [
+          "alarm_clock",
+          "ceramic_cat",
+          "cola_bottle",
+          "compass"
+        ],
+        "x": 42.3799133300781,
+        "y": 639.495239257813
+      },
+      {
+        "bag": "travel_duffel #1",
+        "items": [
+          "flashlight",
+          "folded_scarf",
+          "gold_bar",
+          "grass_block"
+        ],
+        "x": 661.18994140625,
+        "y": 639.495239257813
+      },
+      {
+        "bag": "metal_case #1",
+        "items": [
+          "headphones",
+          "lime_soda_bottle",
+          "moon_lamp",
+          "orange_soda_bottle"
+        ],
+        "x": 1280.0,
+        "y": 639.495239257813
+      },
+      {
+        "bag": "leather_trunk #1",
+        "items": [
+          "pocket_notebook",
+          "postcard_set",
+          "ski_gloves",
+          "sunglasses"
+        ],
+        "x": 1898.81005859375,
+        "y": 639.495239257813
+      },
+      {
+        "bag": "spinner_suitcase #1",
+        "items": [
+          "terminal_souvenir",
+          "toilet_paper",
+          "toiletry_pouch",
+          "toy_duck"
+        ],
+        "x": 2517.6201171875,
+        "y": 639.495239257813
+      },
+      {
+        "bag": "duck_bag #2",
+        "items": [
+          "toy_train",
+          "travel_camera",
+          "travel_mug"
+        ],
+        "x": -180.065307617188,
+        "y": 1248.80834960938
+      },
+      {
+        "bag": "travel_duffel #2",
+        "items": [
+          "travel_umbrella",
+          "water_bottle",
+          "wristwatch"
+        ],
+        "x": 549.967346191406,
+        "y": 1248.80834960938
+      },
+      {
+        "bag": "metal_case #2",
+        "items": [
+          "crowbar",
+          "companion_cube",
+          "portal_device"
+        ],
+        "x": 1280.0,
+        "y": 1248.80834960938
+      },
+      {
+        "bag": "leather_trunk #2",
+        "items": [
+          "pip_wrist",
+          "anomaly_detector",
+          "nuka_flask"
+        ],
+        "x": 2010.03271484375,
+        "y": 1248.80834960938
+      },
+      {
+        "bag": "spinner_suitcase #2",
+        "items": [
+          "stalker_bolt",
+          "pocket_ball",
+          "retro_cartridge"
+        ],
+        "x": 2740.0654296875,
+        "y": 1248.80834960938
+      }
+    ]
+  }
+}

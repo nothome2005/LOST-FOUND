@@ -186,6 +186,17 @@ def panel(name, points, z, thickness, mat, parent):
     return mesh(name, vertices, faces, mat, (0, 0, 0), parent)
 
 
+def paint_group(name, pigments, roughness, *, coat=0.0):
+    """Batch opaque colors with identical finish using glTF vertex color."""
+    finish = material(name, "FFFFFF", roughness, coat=coat)
+    nodes = finish.node_tree.nodes
+    paint = nodes.new("ShaderNodeVertexColor")
+    paint.layer_name = "Paint"
+    finish.node_tree.links.new(paint.outputs["Color"], nodes.get("Principled BSDF").inputs["Base Color"])
+    for pigment in pigments:
+        pigment["paint_group"] = finish.name
+
+
 def _merge_export_meshes(scene):
     """Bake rigid pieces into one mesh per moving part for the game export."""
     groups = {}
@@ -196,6 +207,7 @@ def _merge_export_meshes(scene):
     batches = []
     for (parent, merge_name), pieces in groups.items():
         vertices, faces, face_materials, face_smooth, materials = [], [], [], [], []
+        colors = []
         for piece in pieces:
             evaluated = piece.evaluated_get(depsgraph)
             baked = evaluated.to_mesh()
@@ -204,14 +216,21 @@ def _merge_export_meshes(scene):
             for polygon in baked.polygons:
                 faces.append(tuple(offset + i for i in polygon.vertices))
                 mat = piece.data.materials[polygon.material_index]
+                if "paint_group" in mat:
+                    layers = baked.color_attributes.get("Pigment")
+                    colors.append([layers.data[i].color[:] if layers else mat.diffuse_color[:]
+                                   for i in polygon.vertices])
+                    mat = bpy.data.materials[mat["paint_group"]]
+                else:
+                    colors.append(None)
                 if mat not in materials:
                     materials.append(mat)
                 face_materials.append(materials.index(mat))
                 face_smooth.append(bool(polygon.use_smooth))
             evaluated.to_mesh_clear()
-        batches.append((parent, merge_name, pieces, vertices, faces, face_materials, face_smooth, materials))
+        batches.append((parent, merge_name, pieces, vertices, faces, face_materials, face_smooth, materials, colors))
 
-    for parent, merge_name, pieces, vertices, faces, face_materials, face_smooth, materials in batches:
+    for parent, merge_name, pieces, vertices, faces, face_materials, face_smooth, materials, colors in batches:
         name = merge_name or (pieces[0].name if len(pieces) == 1 else parent.name + "Mesh")
         for piece in pieces:
             bpy.data.objects.remove(piece, do_unlink=True)
@@ -221,6 +240,11 @@ def _merge_export_meshes(scene):
         for polygon, index, is_smooth in zip(combined.data.polygons, face_materials, face_smooth):
             polygon.material_index = index
             polygon.use_smooth = is_smooth
+        if any(colors):
+            paint = combined.data.color_attributes.new(name="Paint", type="FLOAT_COLOR", domain="CORNER")
+            for polygon, values in zip(combined.data.polygons, colors):
+                for j, loop in enumerate(polygon.loop_indices):
+                    paint.data[loop].color = values[j] if values else (1, 1, 1, 1)
         if not combined.data.uv_layers:
             bpy.context.view_layer.objects.active = combined
             combined.select_set(True)
@@ -255,10 +279,13 @@ def build_asset(source, builder, *, animation_mode="ACTIONS"):
 
     def export(suffix=""):
         target = source.parents[1] / (source.stem + suffix + ".glb")
-        bpy.ops.export_scene.gltf(filepath=str(target), export_format="GLB",
+        # Stage inside the ignored source directory so Godot never reads a partial GLB.
+        staged = source.parent / target.name
+        bpy.ops.export_scene.gltf(filepath=str(staged), export_format="GLB",
                                   export_yup=True, export_apply=True,
                                   export_animations=True, export_animation_mode=animation_mode,
                                   export_texcoords=has_uvs)
+        staged.replace(target)
 
     export()
     for suffix, (original, replacement) in variants.items():
