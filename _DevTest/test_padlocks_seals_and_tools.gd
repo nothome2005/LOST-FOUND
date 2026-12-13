@@ -130,12 +130,12 @@ func _run() -> void:
 	await _frames(2)
 	_check(skill_check.is_active(), "Skill check opens on clicking Padlock with Lockpick")
 	_check(skill_check._total_checks >= 2 and skill_check._total_checks <= 5, "Skill check count is between 2 and 5 inclusive (got %d)" % skill_check._total_checks)
-	skill_check._needle_deg = skill_check._zone_start_deg + skill_check.zone_span_deg * 0.5
+	skill_check._needle_deg = skill_check._zone_start_deg + skill_check._current_zone_span_deg * 0.5
 	skill_check.attempt_hit()
 	await _frames(2)
 	_check(skill_check.is_active() and not pad2.is_released(), "Hitting 1/%d keeps skill check active and Padlock locked" % skill_check._total_checks)
 	await _frames(20)
-	skill_check._needle_deg = 10.0
+	skill_check._needle_deg = skill_check._zone_start_deg + 180.0
 	skill_check.attempt_hit()
 	await _frames(20)
 	_check(not pad2.is_released() and not skill_check.is_active(), "Missing subsequent check keeps Padlock locked and closes overlay")
@@ -148,7 +148,7 @@ func _run() -> void:
 	var total_checks: int = skill_check._total_checks
 	_check(total_checks >= 2 and total_checks <= 5, "Retry skill check count is between 2 and 5 inclusive (got %d)" % total_checks)
 	for i: int in range(total_checks):
-		skill_check._needle_deg = skill_check._zone_start_deg + skill_check.zone_span_deg * 0.5
+		skill_check._needle_deg = skill_check._zone_start_deg + skill_check._current_zone_span_deg * 0.5
 		skill_check.attempt_hit()
 		if i < total_checks - 1:
 			await _frames(20)

@@ -1,8 +1,8 @@
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
-SpinnerSuitcase total=12268 hidden=3624
-PASS: SpinnerSuitcase has 8644 triangles (budget 10000)
-DuckBag total=10126 hidden=3624
-PASS: DuckBag has 6502 triangles (budget 8000)
-TravelDuffel total=8450 hidden=3790
-PASS: TravelDuffel has 4660 triangles (budget 5000)
+SpinnerSuitcase total=10820 hidden=2088
+PASS: SpinnerSuitcase has 8732 triangles (budget 10000)
+DuckBag total=8678 hidden=2088
+PASS: DuckBag has 6590 triangles (budget 8000)
+TravelDuffel total=7002 hidden=2254
+PASS: TravelDuffel has 4748 triangles (budget 5000)

@@ -12,6 +12,8 @@ def _zipper(root, dark, metal, highlight):
     box("Bridge", (0, .011, .002), (.014, .011, .011), dark, root, .002)
     hinge = empty("PullTab", (0, .017, .001), root)
     cylinder("PullPin", (0, 0, 0), .003, .016, highlight, hinge, sides=8, axis="X")
+    for x in (-.007, .007):
+        box("PinLink", (x, 0, -.003), (.004, .004, .007), metal, hinge, .001)
     tube("PullLoop", [(-.008, 0, -.006), (-.010, .005, -.023), (-.006, .008, -.032),
                       (.006, .008, -.032), (.010, .005, -.023), (.008, 0, -.006)],
          .0025, metal, hinge, closed=True)
@@ -25,6 +27,10 @@ def _toggle(root, dark, metal, highlight):
     lever = empty("Lever", (0, .022, -.035), root)
     cylinder("HingePin", (0, 0, 0), .006, .053, highlight, lever, sides=10, axis="X")
     box("ToggleLever", (0, .007, .019), (.037, .012, .046), metal, lever, .005)
+    # Closed eye on the moving lever, with a clear opening for both fittings.
+    tube("LatchEye", [(0, .011, .010), (0, .024, .010), (0, .028, .012),
+                      (0, .029, .015), (0, .029, .023), (0, .027, .027),
+                      (0, .024, .028), (0, .011, .028)], .0022, highlight, lever, sides=10)
     tube("Hook", [(-.013, .006, .032), (-.013, .002, .052), (.013, .002, .052), (.013, .006, .032)],
          .0031, highlight, lever)
     for frame, angle in ((1, 0), (5, 12), (12, -79), (15, -71)):
@@ -117,15 +123,11 @@ def _padlock(root, dark, metal, highlight):
 
     # Origin (0, 0, 0) sits at the shackle hook center so the lock hangs naturally from a zipper/latch.
     shackle_pivot = empty("Shackle", (-.0095, 0, -.005), root)
-    tube("ShackleArc", [
-        (0, 0, -.004),
-        (0, 0, .009),
-        (.0025, 0, .0155),
-        (.0095, 0, .0180),
-        (.0165, 0, .0155),
-        (.0190, 0, .009),
-        (.0190, 0, -.004),
-    ], .0027, steel, shackle_pivot, sides=10)
+    from find_mesh import sweep_tube
+    arch = [(.0095 * (1 - math.cos(theta)), 0, .0085 + .0095 * math.sin(theta))
+            for theta in (i * math.pi / 16 for i in range(17))]
+    sweep_tube("ShackleArc", [(0, 0, -.004), *arch, (.019, 0, -.004)],
+               .0027, steel, shackle_pivot, sides=10)
 
     # Lock body hanging below the shackle arch
     body_z = -.025

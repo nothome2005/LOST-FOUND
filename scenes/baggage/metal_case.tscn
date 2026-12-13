@@ -11,11 +11,12 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lid_grip"]
 size = Vector3(0.3, 0.082, 0.092)
 
-[node name="MetalCase" type="Node3D" unique_id=1977674780 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "lid_air_seam", "open_audio", "lid_tag", "handle_tag")]
+[node name="MetalCase" type="Node3D" unique_id=1977674780 node_paths=PackedStringArray("lid_animation", "lid_grip", "locks", "attachment_host", "lid_air_seam", "open_audio", "lid_tag", "handle_tag")]
 script = ExtResource("3_opening")
 lid_animation = NodePath("Model/AnimationPlayer")
 lid_grip = NodePath("Model/MetalCase/Lid/LidGrip")
 locks = [NodePath("Model/MetalCase/LockMountLeft/ToggleLatch"), NodePath("Model/MetalCase/LockMountRight/ToggleLatch")]
+attachment_host = NodePath("Model/MetalCase/LockMountRight/ToggleLatch")
 lid_air_seam = NodePath("LidAirSeam")
 open_audio = NodePath("OpenAudio")
 lid_tag = NodePath("Model/MetalCase/Lid/DynamicTag")

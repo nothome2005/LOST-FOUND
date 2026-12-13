@@ -1,0 +1,32 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: Found test seeds for padlock (3) and seal (10)
+PASS: Entered workbench inspection on duck_bag
+PASS: ZipperPull is blocked while Padlock is locked
+PASS: Blocked ZipperPull cannot be operated
+PASS: Hovering Padlock detects it and shows latch cursor (got cursor=latch, name=Padlock)
+PASS: Clicking Padlock without Lockpick keeps it locked
+PASS: Padlock shows Lockpick equip hint (got 'Press Q / 3 for Lockpick (or use bench opener)   Esc  ·  Exit')
+PASS: Lockpick equipped
+PASS: Context prompt updates immediately on tool equip (got 'LMB  ·  Pick padlock   Esc  ·  Exit')
+PASS: Lockpick grip is inside inspection camera frustum
+PASS: LockpickSkillCheck HUD overlay exists
+PASS: Skill check opens on clicking Padlock with Lockpick
+PASS: Skill check count is between 2 and 5 inclusive (got 3)
+PASS: Hitting 1/3 keeps skill check active and Padlock locked
+PASS: Missing subsequent check keeps Padlock locked and closes overlay
+PASS: Skill check opens on retry
+PASS: Retry skill check count is between 2 and 5 inclusive (got 2)
+PASS: Check 1/2 succeeded, continuing to next check
+PASS: Passing all 2 skill checks unlocks Padlock
+PASS: ZipperPull unblocks immediately when Padlock releases
+PASS: ZipperPull is blocked while Security Seal is intact
+PASS: Hovering Security Seal detects it (got cursor=latch, name=Security Seal)
+PASS: Seal Cutters equipped
+PASS: Seal prompt updates immediately to Cut security seal (got 'LMB  ·  Cut security seal   Esc  ·  Exit')
+PASS: SealCutters grip is inside inspection camera frustum
+PASS: Seal Cutters cut the Security Seal
+PASS: ZipperPull unblocks immediately after Security Seal is cut
+PASS: TravelDuffel Security Seal is reachable in inspection view
+PASS: TravelDuffel Security Seal cuts cleanly
+PADLOCK & SEAL TESTS: PASS

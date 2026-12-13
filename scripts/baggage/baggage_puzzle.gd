@@ -8,9 +8,6 @@ enum Clue { FLIGHT, SEAT, ARITHMETIC, ULTRAVIOLET, WEAR }
 const CARRIER_CODES: Array[String] = ["PS", "LO", "LH", "KL", "AF", "OS", "SK", "AY"]
 
 @export var clue_position: Vector3 = Vector3(0.0, 0.32, 0.12)
-@export var hardware_position: Vector3 = Vector3(0.14, 0.20, 0.26)
-## Orientation of attached padlock / security seal in bag-local space.
-@export var hardware_rotation_degrees: Vector3 = Vector3.ZERO
 ## Uniform planar scale factor for fitting inscriptions cleanly inside narrow case panels.
 @export_range(0.4, 1.4, 0.05) var clue_scale: float = 1.0
 ## Safe random planar jitter (X, Z) around clue_position in metres.
@@ -91,10 +88,6 @@ func configure(opening: BaggageOpening, seed_value: int) -> void:
 		special_find = &"sealed_dispatch"
 	elif shipment == 1:
 		special_find = &"prototype_compass"
-	_padlock.position = hardware_position
-	_padlock.rotation_degrees = hardware_rotation_degrees
-	_seal.position = hardware_position
-	_seal.rotation_degrees = hardware_rotation_degrees
 	var dial_found: bool = false
 	for lock: BaggageLock in opening.locks:
 		if lock.dials.is_empty():

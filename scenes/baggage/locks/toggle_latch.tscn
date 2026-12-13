@@ -8,13 +8,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
 size = Vector3(0.063, 0.08, 0.072)
 
-[node name="ToggleLatch" type="Node3D" unique_id=1246400587 node_paths=PackedStringArray("targets", "release_animation", "unlock_audio")]
+[node name="ToggleLatch" type="Node3D" unique_id=1246400587 node_paths=PackedStringArray("targets", "release_animation", "unlock_audio", "attachment_mounts")]
 script = ExtResource("2_lock")
 display_name = "Latch"
+attachment_mounts = [NodePath("Eye")]
 targets = [NodePath("PickArea")]
 interaction_layer = 8
 release_animation = NodePath("Model/AnimationPlayer")
 unlock_audio = NodePath("UnlockAudio")
+
+[node name="Eye" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0258, -0.043)
 
 [node name="Model" parent="." unique_id=751431668 instance=ExtResource("1_model")]
 
