@@ -30,16 +30,26 @@ _data = {
 &"Release": SubResource("Animation_release")
 }
 
-[node name="ZipperPull" type="Node3D" unique_id=1430530039 node_paths=PackedStringArray("targets", "release_animation", "slider", "slide_audio")]
+[node name="ZipperPull" type="Node3D" unique_id=1430530039 node_paths=PackedStringArray("targets", "release_animation", "slider", "slide_audio", "attachment_mounts")]
 script = ExtResource("2_lock")
 display_name = "Zipper Pull"
 targets = [NodePath("Slider/PickArea")]
 interaction_layer = 8
 release_animation = NodePath("ReleaseAnimation")
 slider = NodePath("Slider")
+attachment_mounts = [NodePath("Slider/Tip"), NodePath("Slider/LowerLeft"), NodePath("Slider/LowerRight")]
 slide_audio = NodePath("SlideAudio")
 
 [node name="Slider" type="Node3D" parent="." unique_id=1500467817]
+
+[node name="Tip" type="Marker3D" parent="Slider"]
+transform = Transform3D(0, 0, -1, 0.7880108, 0.6156615, 0, 0.6156615, -0.7880108, 0, 0, -0.0285155, -0.026694)
+
+[node name="LowerLeft" type="Marker3D" parent="Slider"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, -0.0103, -0.015, -0.01994)
+
+[node name="LowerRight" type="Marker3D" parent="Slider"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 0.0100, -0.015, -0.01994)
 
 [node name="Model" parent="Slider" unique_id=1696026899 instance=ExtResource("1_model")]
 

@@ -35,7 +35,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.025)
 
 [node name="InspectionPuzzle" parent="." unique_id=1180956259 instance=ExtResource("inspection_puzzle")]
 clue_position = Vector3(0.068, 0.28, 0.042)
-hardware_position = Vector3(0.2, 0.24, 0.23)
 clue_jitter = Vector2(0.045, 0.035)
 
 [node name="BaggageCompartment" type="Node3D" parent="." unique_id=738642531]

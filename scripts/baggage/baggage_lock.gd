@@ -26,6 +26,10 @@ signal released
 @export var attachment: Attachment = Attachment.STANDARD
 ## Visible attachment removed once it has been used.
 @export var attachment_model: Node3D
+## Closed mounting points in ZipperFace order, or one point for a latch.
+@export var attachment_mounts: Array[Marker3D] = []
+## Local centre of the empty space enclosed by this attachment's loop.
+@export var loop_center: Vector3
 ## Finish used on the frequently selected digits of an old lock.
 @export var dial_wear_material: Material
 ## Time for a combination dial to settle into the next detent.

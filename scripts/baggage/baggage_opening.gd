@@ -19,6 +19,8 @@ const GRIP_END_TOLERANCE: float = 0.003
 @export var extra_lid_grips: Array[Area3D] = []
 ## Every mechanism that must release before the lid can move.
 @export var locks: Array[BaggageLock]
+## Selects the latch carrying the optional fitting when a case has multiple latches.
+@export var attachment_host: BaggageLock
 ## Initial lift as a fraction of the Open clip when the final lock releases.
 @export_range(0.0, 0.25, 0.01) var lid_pop_progress: float = 0.0
 ## Time for the lid to pop ajar.
@@ -95,25 +97,12 @@ func register_attachment(lock: BaggageLock) -> void:
 	_update_targets()
 
 
+## The host stays closed until the attachment disappears, so one alignment suffices.
 func _attach_blocker_to_hardware(blocker: BaggageLock) -> void:
-	var standard: Array[BaggageLock] = []
-	for lock: BaggageLock in locks:
-		if lock != null and lock.attachment == BaggageLock.Attachment.STANDARD:
-			standard.append(lock)
-	if standard.is_empty():
-		return
-	if standard.size() == 1 or not is_inside_tree() or not blocker.is_inside_tree():
-		for lock: BaggageLock in standard:
-			lock.add_blocker(blocker)
-		return
-	var best: BaggageLock = standard[0]
-	var best_dist: float = best.global_position.distance_squared_to(blocker.global_position)
-	for i: int in range(1, standard.size()):
-		var dist: float = standard[i].global_position.distance_squared_to(blocker.global_position)
-		if dist < best_dist:
-			best_dist = dist
-			best = standard[i]
-	best.add_blocker(blocker)
+	var host: BaggageLock = attachment_host if attachment_host != null else locks[0]
+	var mount: Marker3D = host.attachment_mounts[host.zipper_face]
+	blocker.global_transform = mount.global_transform.translated_local(-blocker.loop_center)
+	host.add_blocker(blocker)
 
 
 ## Checks whether the press can run without interfering with manual inspection.

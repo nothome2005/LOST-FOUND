@@ -15,6 +15,7 @@ display_name = "Padlock"
 targets = [NodePath("Target")]
 interaction_layer = 8
 attachment = 1
+loop_center = Vector3(0, 0.0072, 0)
 attachment_model = NodePath("Model")
 dial_audio = NodePath("RattleAudio")
 unlock_audio = NodePath("ReleaseAudio")

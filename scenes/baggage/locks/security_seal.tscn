@@ -60,6 +60,7 @@ targets = [NodePath("Target")]
 interaction_layer = 8
 release_animation = NodePath("ReleaseAnimation")
 attachment = 2
+loop_center = Vector3(0, 0.0136, -0.001)
 attachment_model = NodePath("Model")
 unlock_audio = NodePath("ReleaseAudio")
 
