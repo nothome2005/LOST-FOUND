@@ -44,8 +44,8 @@ _subresources={
 "materials": {
 "concrete_dark": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://resources/materials/world/hangar_concrete.tres",
-"use_external/path": "uid://vb5k0dbeftnp"
+"use_external/fallback_path": "res://resources/materials/world/exterior_concrete.tres",
+"use_external/path": "uid://bcvkg2spn6jym"
 },
 "roof_grey": {
 "use_external/enabled": true,

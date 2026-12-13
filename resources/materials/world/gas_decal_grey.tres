@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/world/gas_decal_grey.png" id="1_albedo"]
+
+[resource]
+resource_name = "Gas decal grey"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.3
+albedo_texture = ExtResource("1_albedo")
+metallic = 0.04
+roughness = 0.58

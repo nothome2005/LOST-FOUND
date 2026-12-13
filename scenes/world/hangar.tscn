@@ -330,6 +330,7 @@ size = Vector2(0.016, 0.016)
 [node name="Hangar" type="Node3D" unique_id=591060251]
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=1878055460]
+quality = 3
 supersampling = true
 bounce_indirect_energy = 1.15
 directional = true
@@ -798,7 +799,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.553, 0)
 shape = SubResource("Box_flight_board")
 
 [node name="Pegboard" type="Node3D" parent="Equipment" unique_id=395589382]
-transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.88, 1.12, -0.18)
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 3.88, 1.055, -0.18)
 
 [node name="Model" parent="Equipment/Pegboard" unique_id=1118714946 instance=ExtResource("25_pegboard")]
 

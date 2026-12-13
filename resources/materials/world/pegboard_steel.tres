@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bm1e5t3dhciaa"]
+
+[ext_resource type="Shader" uid="uid://b5unpvwh75gxf" path="res://resources/materials/world/weathered_surface.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://c2q56uc1rm2bt" path="res://resources/materials/world/weathering_noise.tres" id="2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/wear_noise = ExtResource("2")
+shader_parameter/surface_color = Color(0.68, 0.75, 0.79, 1)
+shader_parameter/worn_color = Color(0.6, 0.66, 0.7, 1)
+shader_parameter/patch_scale = Vector2(0.4, 0.4)
+shader_parameter/grain_scale = Vector2(19, 1.5)
+shader_parameter/roughness = 0.29
+shader_parameter/worn_roughness = 0.55
+shader_parameter/metallic = 0.67
+shader_parameter/grain_relief = 4.5e-05
+shader_parameter/world_projection = false

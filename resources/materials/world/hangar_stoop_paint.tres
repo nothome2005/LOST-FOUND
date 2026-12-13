@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://drksprrmqoxei"]
+
+[ext_resource type="Shader" uid="uid://bvjtdxbqvsq00" path="res://resources/materials/world/yard_paint.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://dfseg5ctwiw6w" path="res://assets/textures/world/airfield_asphalt_albedo.png" id="2_wear"]
+
+[resource]
+resource_name = "Stoop hazard paint"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/paint_color = Color(0.7, 0.52, 0.17, 1)
+shader_parameter/wear_texture = ExtResource("2_wear")
