@@ -4,3 +4,29 @@
 
 [resource]
 script = ExtResource("1_script")
+secret_events = Array[Dictionary]([{
+"default_chance": 0.15,
+"id": &"black_mesa",
+"items": [&"crowbar", &"companion_cube", &"portal_device"],
+"title": "Black Mesa Transit (Half-Life / Portal)"
+}, {
+"default_chance": 0.15,
+"id": &"wasteland_courier",
+"items": [&"pip_wrist", &"nuka_flask"],
+"title": "Vault-Tec Parcel (Fallout)"
+}, {
+"default_chance": 0.15,
+"id": &"zone_artifact",
+"items": [&"anomaly_detector", &"stalker_bolt"],
+"title": "Zone Contraband (S.T.A.L.K.E.R.)"
+}, {
+"default_chance": 0.18,
+"id": &"retro_arcade",
+"items": [&"pocket_ball", &"retro_cartridge"],
+"title": "Pocket & 8-Bit (Pokemon / Dendy)"
+}, {
+"default_chance": 0.25,
+"id": &"secret_directive",
+"items": [],
+"title": "Classified SB Directives"
+}])

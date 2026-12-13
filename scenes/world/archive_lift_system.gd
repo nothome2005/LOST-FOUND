@@ -2,32 +2,22 @@ class_name ArchiveLiftSystem
 extends Node3D
 
 ## Automated archive lift descent system into the shaft.
-## Includes sliding floor hatch, descending cage, crane mechanism and baggage archival cleanup.
 
 const MOTOR_FADE_S: float = 0.12
 const MOTOR_FADE_DB: float = -30.0
 
-# 1. Signals
 signal cycle_started
 signal luggage_archived(count: int)
 signal cycle_completed
 
-# 2. Exported parameters
 @export_group("Components")
-## Wall start button (if bound)
 @export var trigger_button: RedButton
-## Shaft floor hatch
 @export var hatch: ArchiveHatch
-
 @export_group("Audio")
-## Winch motor / cable movement sound
 @export var motor_audio: AudioStreamPlayer3D
-## Baggage archival / processing sound at bottom of shaft
 @export var archive_audio: AudioStreamPlayer3D
-## Service credit for processed and verified luggage.
 @export_range(0, 100, 1, "suffix:CR") var processing_credit: int = 10
 
-# 3. @onready node references
 @onready var _economy: DirectiveEconomy = get_node("/root/Directives") as DirectiveEconomy
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var archive_cage: AnimatableBody3D = %ArchiveCage
@@ -37,11 +27,10 @@ signal cycle_completed
 @onready var _receiver: ArchiveReceiver = %AutomaticReceiver
 @onready var _auto_cycle_timer: Timer = %AutoCycleTimer
 
-# 4. State variables
 var is_active: bool = false
 var _descending_luggage: Array[RigidBody3D] = []
 var _motor_volume_db: float = -4.0
-var _motor_tween: Tween = null
+var _motor_tween: Tween
 var _receiver_requested: bool = false
 
 
@@ -67,25 +56,19 @@ func _physics_process(_delta: float) -> void:
 			set_physics_process(false)
 
 
-## Starts full automatic descent, archival, and ascent cycle.
 func start_cycle() -> void:
 	if is_active or _receiver.visible or has_player_in_cage():
 		return
 	is_active = true
 	_descending_luggage.clear()
-	
 	if trigger_button != null:
 		trigger_button.set_busy(true)
-	
 	_set_shaft_barrier(true)
-	
 	cycle_started.emit()
-	
 	if animation_player != null:
 		animation_player.play(&"lift_cycle")
 
 
-## Called by AnimationPlayer when cage descent begins.
 func _on_descent_started() -> void:
 	_descending_luggage.clear()
 	if luggage_detector != null:
@@ -97,32 +80,27 @@ func _on_descent_started() -> void:
 	_play_motor()
 
 
-## Called by AnimationPlayer when cage reaches shaft bottom.
-func _on_descent_finished() -> void:
-	_stop_motor()
+func _on_descent_finished() -> void: _stop_motor()
+func _on_ascent_started() -> void: _play_motor()
+func _on_ascent_finished() -> void: _stop_motor()
+func _request_close_hatch() -> void:
+	if hatch != null:
+		hatch.close_hatch()
 
 
-## Called by AnimationPlayer when cage reaches bottom to clear archived luggage.
 func _archive_contents() -> void:
-	var count: int = 0
-	var credited: int = 0
 	var to_archive: Array[Node3D] = []
-	
-	# Collect from cage detector
 	if luggage_detector != null:
-		var bodies: Array[Node3D] = luggage_detector.get_overlapping_bodies()
-		for body: Node3D in bodies:
+		for body: Node3D in luggage_detector.get_overlapping_bodies():
 			if _is_archivable(body) and not to_archive.has(body):
 				to_archive.append(body)
-	
-	# Collect from descent-tracked objects
 	for item: RigidBody3D in _descending_luggage:
 		if is_instance_valid(item) and not to_archive.has(item):
 			to_archive.append(item)
-	
+
+	var credited: int = 0
 	var leaked_contraband: int = 0
 	for body: Node3D in to_archive:
-		count += 1
 		if body is Suitcase:
 			var suitcase: Suitcase = body as Suitcase
 			if suitcase.is_archivable_for_credit():
@@ -131,24 +109,19 @@ func _archive_contents() -> void:
 				for record: BaggageSlotRecord in suitcase.get_manifest().get_active_records():
 					if _economy.is_item_prohibited(record.item_id):
 						leaked_contraband += 1
-		elif body is FindItem:
-			var find_item: FindItem = body as FindItem
-			if _economy.is_item_prohibited(find_item.item_id):
-				leaked_contraband += 1
+		elif body is FindItem and _economy.is_item_prohibited((body as FindItem).item_id):
+			leaked_contraband += 1
 		body.queue_free()
-	
+
 	_descending_luggage.clear()
-	
-	if count > 0 and archive_audio != null:
+	if not to_archive.is_empty() and archive_audio != null:
 		archive_audio.play()
-	
-	luggage_archived.emit(count)
+	luggage_archived.emit(to_archive.size())
 	_economy.record_archived_luggage(credited, processing_credit)
 	if leaked_contraband > 0:
 		_economy.record_contraband_archived_penalty(leaked_contraband)
 
 
-## Requests the receiver installation without interrupting an occupied manual lift.
 func set_automatic_intake(enabled: bool, has_main: bool = true, has_auto: bool = false, has_chute: bool = false) -> void:
 	_receiver_requested = enabled
 	_receiver.configure_branches(has_main, has_auto, has_chute)
@@ -176,28 +149,22 @@ func _refresh_receiver() -> void:
 	_receiver.set_installed(_receiver_requested)
 
 
-## Scales automatic receiver throughput when High-Speed Conveyor Motor overdrive is active.
 func set_overdrive(enabled: bool) -> void:
 	if _receiver != null:
 		_receiver.set_overdrive(enabled)
 
 
-## Returns whether the manual cage can receive an express-delivered empty or cleared bag.
 func can_accept_manual_cage_delivery() -> bool:
 	return not _receiver_requested and not _receiver.visible and not is_active and not has_player_in_cage()
 
 
-## Places an archivable case into the manual lift cage and schedules a batched descent cycle.
 func receive_manual_cage_delivery(luggage: Suitcase) -> bool:
-	if not can_accept_manual_cage_delivery() or not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
-		return false
-	if not luggage.is_archivable_for_credit():
+	if not can_accept_manual_cage_delivery() or not is_instance_valid(luggage) or luggage.is_queued_for_deletion() or not luggage.is_archivable_for_credit():
 		return false
 	if luggage.opening != null:
 		luggage.opening.close_for_archive()
 	luggage.set_meta(&"archive_in_transit", true)
-	var drop_pos: Vector3 = global_position + Vector3(randf_range(-0.28, 0.28), 0.35, randf_range(-0.28, 0.28))
-	luggage.place(Transform3D(Basis.IDENTITY, drop_pos))
+	luggage.place(Transform3D(Basis.IDENTITY, global_position + Vector3(randf_range(-0.28, 0.28), 0.35, randf_range(-0.28, 0.28))))
 	if _auto_cycle_timer != null:
 		_auto_cycle_timer.start()
 	return true
@@ -208,16 +175,12 @@ func _on_auto_cycle_timeout() -> void:
 		start_cycle()
 
 
-## Returns whether the shaft receiver is currently ready to accept cases.
 func is_automatic_intake_ready() -> bool:
 	return _receiver_requested and _receiver.visible
 
 
-## Routes approved cases through the installed receiver before issuing credit.
 func receive_automation_delivery(luggage: Suitcase, branch: int = ArchiveReceiver.IntakeBranch.CHUTE) -> bool:
-	if not _receiver_requested or not _receiver.visible:
-		return false
-	return _receiver.enqueue(luggage, branch)
+	return is_automatic_intake_ready() and _receiver.enqueue(luggage, branch)
 
 
 func _on_case_stored(luggage: Suitcase) -> void:
@@ -231,28 +194,10 @@ func _on_case_stored(luggage: Suitcase) -> void:
 	_economy.record_archived_luggage(1, processing_credit)
 
 
-## Checks if object is luggage/item to archive (not player).
 func _is_archivable(node: Node) -> bool:
-	if node == null or not is_instance_valid(node):
-		return false
-	if node.is_in_group("player") or node is CharacterBody3D:
-		return false
-	if node == archive_cage or node.is_ancestor_of(archive_cage):
-		return false
-	return node is RigidBody3D and (node.is_in_group(&"luggage") or node.is_in_group(&"find_item"))
+	return is_instance_valid(node) and not node.is_in_group("player") and not (node is CharacterBody3D) and node != archive_cage and not node.is_ancestor_of(archive_cage) and node is RigidBody3D and (node.is_in_group(&"luggage") or node.is_in_group(&"find_item"))
 
 
-## Called by AnimationPlayer when cage ascent begins.
-func _on_ascent_started() -> void:
-	_play_motor()
-
-
-## Called by AnimationPlayer when cage returns to loading level.
-func _on_ascent_finished() -> void:
-	_stop_motor()
-
-
-## Starts winch motor loop with fade in.
 func _play_motor() -> void:
 	if motor_audio == null:
 		return
@@ -263,7 +208,6 @@ func _play_motor() -> void:
 	_motor_tween.tween_property(motor_audio, "volume_db", _motor_volume_db, MOTOR_FADE_S)
 
 
-## Smoothly fades out winch motor to prevent audio clicks.
 func _stop_motor() -> void:
 	if motor_audio == null or not motor_audio.playing:
 		return
@@ -280,26 +224,20 @@ func _kill_motor_tween() -> void:
 	_motor_tween = null
 
 
-## Called by animation to signal hatch closing.
-func _request_close_hatch() -> void:
-	if hatch != null:
-		hatch.close_hatch()
-
-
 func _on_animation_finished(anim_name: StringName) -> void:
-	if anim_name == &"lift_cycle":
-		is_active = false
-		_set_shaft_barrier(false)
-		_stop_motor()
-		if trigger_button != null:
-			trigger_button.set_busy(false)
-		_update_player_in_cage()
-		_refresh_receiver()
-		set_physics_process(_receiver.visible != _receiver_requested)
-		cycle_completed.emit()
+	if anim_name != &"lift_cycle":
+		return
+	is_active = false
+	_set_shaft_barrier(false)
+	_stop_motor()
+	if trigger_button != null:
+		trigger_button.set_busy(false)
+	_update_player_in_cage()
+	_refresh_receiver()
+	set_physics_process(_receiver.visible != _receiver_requested)
+	cycle_completed.emit()
 
 
-## Controls protective floor collider around shaft during cage movement.
 func _set_shaft_barrier(closed: bool) -> void:
 	if entrance_barrier != null:
 		var col: CollisionShape3D = entrance_barrier.get_node_or_null("CollisionShape3D") as CollisionShape3D
@@ -307,7 +245,6 @@ func _set_shaft_barrier(closed: bool) -> void:
 			col.disabled = not closed
 
 
-## Checks if player is inside the cage.
 func has_player_in_cage() -> bool:
 	if luggage_detector == null:
 		return false
@@ -321,8 +258,6 @@ func _on_luggage_detector_body_changed(_body: Node3D) -> void:
 	_update_player_in_cage()
 
 
-## Syncs button lockout with player presence inside cage.
 func _update_player_in_cage() -> void:
-	var in_cage: bool = has_player_in_cage()
 	if trigger_button != null:
-		trigger_button.set_locked_by_cage(in_cage)
+		trigger_button.set_locked_by_cage(has_player_in_cage())

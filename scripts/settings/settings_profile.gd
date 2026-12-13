@@ -26,3 +26,7 @@ extends Resource
 @export_group("Visual Style")
 ## Default post-process visual style preset ID applied on first launch.
 @export var default_visual_style: StringName = &"original"
+
+@export_group("Secrets")
+## Configured secret Easter-egg event definitions.
+@export var secret_events: Array[Dictionary] = []

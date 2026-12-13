@@ -3,11 +3,8 @@ extends Node3D
 
 ## Connects the menu overlays and flies the camera into the vortex when a shift starts.
 
-## Scene entered after the vortex transition.
 @export_file("*.tscn") var main_scene_path: String = "res://scenes/world/main.tscn"
-
 @export_group("Debug")
-## Если включено, главное меню пропускается и игра сразу переходит в игровой мир.
 @export var skip_menu: bool = false
 
 @onready var camera: Camera3D = %Camera3D
@@ -40,6 +37,7 @@ extends Node3D
 @onready var fade_rect: ColorRect = %FadeRect
 @onready var transition_sfx: AudioStreamPlayer = %TransitionSFX
 @onready var music_player: AudioStreamPlayer = %MusicPlayer
+@onready var _settings: GameSettings = get_node_or_null("/root/Settings") as GameSettings
 
 var _is_transitioning: bool = false
 var _fade_in: Tween
@@ -53,23 +51,16 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred(main_scene_path)
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-	UiFeedback.attach_button(start_button, 1.04, 0.95, 0.12)
-	UiFeedback.attach_button(settings_button, 1.03, 0.95, 0.12)
-	UiFeedback.attach_button(quit_button, 1.03, 0.95, 0.12)
-	UiFeedback.attach_button(about_button, 1.05, 0.95, 0.12)
-	UiFeedback.attach_button(about_close_button, 1.04, 0.95, 0.12)
-	UiFeedback.attach_button(secrets_close_button, 1.04, 0.95, 0.12)
+	for pair: Array in [[start_button, 1.04], [settings_button, 1.03], [quit_button, 1.03], [about_button, 1.05], [about_close_button, 1.04], [secrets_close_button, 1.04]]:
+		UiFeedback.attach_button(pair[0] as Control, float(pair[1]), 0.95, 0.12)
 	if secrets_close_button != null:
 		secrets_close_button.pressed.connect(_on_secrets_closed)
 	if secrets_enabled_check != null:
 		secrets_enabled_check.toggled.connect(_on_secrets_enabled_toggled)
 	_populate_secrets_ui()
-
 	if button_anchor != null:
 		_button_anchor_base_y = button_anchor.position.y
 		_start_idle_sway()
-
 	start_button.grab_focus()
 	fade_rect.show()
 	_start_fade_in()
@@ -89,21 +80,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		get_viewport().set_input_as_handled()
 		return
-	if not settings_layer.visible and not about_layer.visible and not secrets_layer.visible:
-		if event is InputEventMouseMotion:
-			var hovered: bool = _raycast_unlock_secrets((event as InputEventMouseMotion).position)
-			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if hovered else Input.CURSOR_ARROW)
-		elif event is InputEventMouseButton:
-			var mb: InputEventMouseButton = event as InputEventMouseButton
-			if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed and _raycast_unlock_secrets(mb.position):
-				Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-				_on_secrets_opened()
-				get_viewport().set_input_as_handled()
+	if settings_layer.visible or about_layer.visible or secrets_layer.visible:
+		return
+	if event is InputEventMouseMotion:
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if _raycast_unlock_secrets((event as InputEventMouseMotion).position) else Input.CURSOR_ARROW)
+	elif event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed and _raycast_unlock_secrets(mb.position):
+			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+			_on_secrets_opened()
+			get_viewport().set_input_as_handled()
 
 
 func _start_idle_sway() -> void:
-	if _idle_tween and _idle_tween.is_valid():
-		_idle_tween.kill()
+	_kill_tween(_idle_tween)
 	if button_anchor == null:
 		return
 	_idle_tween = create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -111,30 +101,26 @@ func _start_idle_sway() -> void:
 	_idle_tween.tween_property(button_anchor, "position:y", _button_anchor_base_y + 3.5, 2.4)
 
 
-## Opens the menu from black with staggered reveals and also restores it if the world cannot load.
 func _start_fade_in() -> void:
-	if _fade_in and _fade_in.is_valid():
-		_fade_in.kill()
+	_kill_tween(_fade_in)
 	_fade_in = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 	_fade_in.tween_property(fade_rect, "modulate:a", 0.0, 0.55)
-
-	if not _is_transitioning:
-		if title_anchor != null:
-			title_anchor.modulate.a = 0.0
-			var title_y: float = title_anchor.position.y
-			title_anchor.position.y = title_y - 14.0
-			_fade_in.tween_property(title_anchor, "modulate:a", 1.0, 0.45).set_delay(0.06)
-			_fade_in.tween_property(title_anchor, "position:y", title_y, 0.50).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(0.06)
-
-		if button_anchor != null:
-			button_anchor.modulate.a = 0.0
-			button_anchor.scale = Vector2(0.92, 0.92)
-			_fade_in.tween_property(button_anchor, "modulate:a", 1.0, 0.42).set_delay(0.14)
-			_fade_in.tween_property(button_anchor, "scale", Vector2.ONE, 0.46).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(0.14)
-
-		if footer != null:
-			footer.modulate.a = 0.0
-			_fade_in.tween_property(footer, "modulate:a", 1.0, 0.35).set_delay(0.25)
+	if _is_transitioning:
+		return
+	if title_anchor != null:
+		var title_y: float = title_anchor.position.y
+		title_anchor.modulate.a = 0.0
+		title_anchor.position.y = title_y - 14.0
+		_fade_in.tween_property(title_anchor, "modulate:a", 1.0, 0.45).set_delay(0.06)
+		_fade_in.tween_property(title_anchor, "position:y", title_y, 0.50).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(0.06)
+	if button_anchor != null:
+		button_anchor.modulate.a = 0.0
+		button_anchor.scale = Vector2(0.92, 0.92)
+		_fade_in.tween_property(button_anchor, "modulate:a", 1.0, 0.42).set_delay(0.14)
+		_fade_in.tween_property(button_anchor, "scale", Vector2.ONE, 0.46).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(0.14)
+	if footer != null:
+		footer.modulate.a = 0.0
+		_fade_in.tween_property(footer, "modulate:a", 1.0, 0.35).set_delay(0.25)
 
 
 func _on_start_shift() -> void:
@@ -142,40 +128,32 @@ func _on_start_shift() -> void:
 		return
 	_is_transitioning = true
 	var load_error: Error = ResourceLoader.load_threaded_request(main_scene_path, "PackedScene")
-	if _fade_in and _fade_in.is_valid():
-		_fade_in.kill()
-	if _idle_tween and _idle_tween.is_valid():
-		_idle_tween.kill()
-
+	_kill_tween(_fade_in)
+	_kill_tween(_idle_tween)
 	transition_sfx.pitch_scale = randf_range(0.9, 1.1)
 	transition_sfx.play()
-
 	UiFeedback.tween_scale(start_button, Vector2(0.92, 0.92), 0.12)
 
-	var tween: Tween = create_tween().set_parallel(true)
-	tween.tween_property(front_menu, "modulate:a", 0.0, 0.25)
+	var tw: Tween = create_tween().set_parallel(true)
+	tw.tween_property(front_menu, "modulate:a", 0.0, 0.25)
 	if button_anchor != null:
-		tween.tween_property(button_anchor, "scale", Vector2(0.85, 0.85), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_property(vortex_items, "speed_multiplier", 3.4, 1.0)
-	tween.tween_property(camera, "position", dive_target.global_position, 1.45) \
-		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tween.tween_property(camera, "rotation:z", 0.22, 1.45)
-	tween.tween_property(camera, "fov", 58.0, 1.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		tw.tween_property(button_anchor, "scale", Vector2(0.85, 0.85), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(vortex_items, "speed_multiplier", 3.4, 1.0)
+	tw.tween_property(camera, "position", dive_target.global_position, 1.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_property(camera, "rotation:z", 0.22, 1.45)
+	tw.tween_property(camera, "fov", 58.0, 1.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	if music_player != null and music_player.playing:
-		tween.tween_property(music_player, "volume_db", -45.0, 1.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_property(fade_rect, "modulate:a", 1.0, 0.5).set_delay(0.95)
-	tween.chain().tween_callback(_enter_world.bind(load_error))
+		tw.tween_property(music_player, "volume_db", -45.0, 1.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(fade_rect, "modulate:a", 1.0, 0.5).set_delay(0.95)
+	tw.chain().tween_callback(_enter_world.bind(load_error))
 	start_button.disabled = true
 
 
-## Finishes loading underneath the fully opaque fade before activating the world.
 func _enter_world(load_error: Error) -> void:
 	var error: Error = load_error
 	if error == OK:
-		# Give the black frame a chance to render before waiting for any remaining work.
 		await get_tree().process_frame
-		var world: PackedScene = ResourceLoader.load_threaded_get(main_scene_path) as PackedScene
-		error = fade_canvas.change_to_scene(world)
+		error = fade_canvas.change_to_scene(ResourceLoader.load_threaded_get(main_scene_path) as PackedScene)
 		if error == OK:
 			return
 	push_error("Unable to enter the game scene: %s" % error_string(error))
@@ -194,86 +172,55 @@ func _enter_world(load_error: Error) -> void:
 	start_button.grab_focus()
 
 
-func _on_settings_opened() -> void:
+func _open_overlay(layer: CanvasLayer, backdrop: ColorRect, panel: Control) -> void:
 	if _is_transitioning:
 		return
-	if _layer_tween and _layer_tween.is_valid():
-		_layer_tween.kill()
+	_kill_tween(_layer_tween)
 	front_menu.hide()
-	settings_layer.show()
-	settings_menu.show_menu()
-
-	if settings_backdrop != null:
-		settings_backdrop.modulate.a = 0.0
-	if settings_folder_wrapper != null:
-		settings_folder_wrapper.pivot_offset = settings_folder_wrapper.size * 0.5
-		settings_folder_wrapper.scale = Vector2(0.92, 0.92)
-		settings_folder_wrapper.modulate.a = 0.0
-
+	layer.show()
 	_layer_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
-	if settings_backdrop != null:
-		_layer_tween.tween_property(settings_backdrop, "modulate:a", 1.0, 0.18)
-	if settings_folder_wrapper != null:
-		_layer_tween.tween_property(settings_folder_wrapper, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		_layer_tween.tween_property(settings_folder_wrapper, "modulate:a", 1.0, 0.18)
+	if backdrop != null:
+		backdrop.modulate.a = 0.0
+		_layer_tween.tween_property(backdrop, "modulate:a", 1.0, 0.18)
+	if panel != null:
+		panel.pivot_offset = panel.size * 0.5
+		panel.scale = Vector2(0.92, 0.92)
+		panel.modulate.a = 0.0
+		_layer_tween.tween_property(panel, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_layer_tween.tween_property(panel, "modulate:a", 1.0, 0.18)
+
+
+func _close_overlay(layer: CanvasLayer, focus_btn: Control, animate_front: bool = true) -> void:
+	_kill_tween(_layer_tween)
+	layer.hide()
+	front_menu.show()
+	focus_btn.grab_focus()
+	if not animate_front:
+		return
+	front_menu.modulate.a = 0.0
+	_layer_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_layer_tween.tween_property(front_menu, "modulate:a", 1.0, 0.18)
+	if button_anchor != null:
+		button_anchor.scale = Vector2(0.96, 0.96)
+		_layer_tween.tween_property(button_anchor, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _on_settings_opened() -> void:
+	_open_overlay(settings_layer, settings_backdrop, settings_folder_wrapper)
+	settings_menu.show_menu()
 
 
 func _on_settings_closed() -> void:
-	if _layer_tween and _layer_tween.is_valid():
-		_layer_tween.kill()
-	settings_layer.hide()
-	front_menu.show()
-	settings_button.grab_focus()
-
-	front_menu.modulate.a = 0.0
-	if button_anchor != null:
-		button_anchor.scale = Vector2(0.96, 0.96)
-
-	_layer_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_layer_tween.tween_property(front_menu, "modulate:a", 1.0, 0.18)
-	if button_anchor != null:
-		_layer_tween.tween_property(button_anchor, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_close_overlay(settings_layer, settings_button)
 
 
 func _on_about_opened() -> void:
-	if _is_transitioning:
-		return
-	if _layer_tween and _layer_tween.is_valid():
-		_layer_tween.kill()
-	front_menu.hide()
-	about_layer.show()
+	_open_overlay(about_layer, about_backdrop, about_panel)
 	about_close_button.grab_focus()
-
-	if about_backdrop != null:
-		about_backdrop.modulate.a = 0.0
-	if about_panel != null:
-		about_panel.pivot_offset = about_panel.size * 0.5
-		about_panel.scale = Vector2(0.92, 0.92)
-		about_panel.modulate.a = 0.0
-
-	_layer_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
-	if about_backdrop != null:
-		_layer_tween.tween_property(about_backdrop, "modulate:a", 1.0, 0.18)
-	if about_panel != null:
-		_layer_tween.tween_property(about_panel, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		_layer_tween.tween_property(about_panel, "modulate:a", 1.0, 0.18)
 
 
 func _on_about_closed() -> void:
-	if _layer_tween and _layer_tween.is_valid():
-		_layer_tween.kill()
-	about_layer.hide()
-	front_menu.show()
-	about_button.grab_focus()
-
-	front_menu.modulate.a = 0.0
-	if button_anchor != null:
-		button_anchor.scale = Vector2(0.96, 0.96)
-
-	_layer_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_layer_tween.tween_property(front_menu, "modulate:a", 1.0, 0.18)
-	if button_anchor != null:
-		_layer_tween.tween_property(button_anchor, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_close_overlay(about_layer, about_button)
 
 
 func _on_quit() -> void:
@@ -287,57 +234,48 @@ func _raycast_unlock_secrets(screen_pos: Vector2) -> bool:
 	if camera == null or unlock_secrets_3d == null or not unlock_secrets_3d.visible:
 		return false
 	var origin: Vector3 = camera.project_ray_origin(screen_pos)
-	var dir: Vector3 = camera.project_ray_normal(screen_pos)
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(origin, origin + dir * 20.0, 16)
-	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen_pos) * 20.0, 16))
 	return not hit.is_empty() and hit.get("collider") == unlock_secrets_3d
 
 
 func _populate_secrets_ui() -> void:
-	var settings: GameSettings = get_node_or_null("/root/Settings") as GameSettings
-	if settings == null or secrets_list == null:
+	if _settings == null or secrets_list == null:
 		return
 	if secrets_enabled_check != null:
-		secrets_enabled_check.set_pressed_no_signal(settings.is_secrets_enabled())
+		secrets_enabled_check.set_pressed_no_signal(_settings.is_secrets_enabled())
 	for child: Node in secrets_list.get_children():
 		child.queue_free()
-	for def: Dictionary in settings.get_secret_event_definitions():
+	for def: Dictionary in _settings.get_secret_event_definitions():
 		var ev_id: StringName = def["id"] as StringName
-		var row: HBoxContainer = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 12)
-		var label: Label = Label.new()
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 12)
+		var label := Label.new()
 		label.text = String(def["title"])
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		label.add_theme_color_override("font_color", Color(0.18, 0.14, 0.10, 1.0))
-		row.add_child(label)
-
-		var pct_label: Label = Label.new()
+		label.add_theme_color_override(&"font_color", Color(0.18, 0.14, 0.10, 1.0))
+		var pct_label := Label.new()
 		pct_label.custom_minimum_size = Vector2(52, 0)
 		pct_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		pct_label.add_theme_color_override("font_color", Color(0.25, 0.18, 0.12, 1.0))
-
-		var slider: HSlider = HSlider.new()
-		slider.min_value = 0.0
+		pct_label.add_theme_color_override(&"font_color", Color(0.25, 0.18, 0.12, 1.0))
+		var slider := HSlider.new()
 		slider.max_value = 100.0
 		slider.step = 5.0
 		slider.custom_minimum_size = Vector2(180, 24)
-		var init_pct: float = roundf(settings.get_secret_chance(ev_id) * 100.0)
+		var init_pct: float = roundf(_settings.get_secret_chance(ev_id) * 100.0)
 		slider.value = init_pct
 		pct_label.text = "%d%%" % int(init_pct)
-		slider.editable = settings.is_secrets_enabled()
+		slider.editable = _settings.is_secrets_enabled()
 		slider.value_changed.connect(func(val: float) -> void:
 			pct_label.text = "%d%%" % int(val)
-			settings.set_secret_chance(ev_id, val / 100.0)
-		)
-		row.add_child(slider)
-		row.add_child(pct_label)
+			_settings.set_secret_chance(ev_id, val / 100.0))
+		for n: Control in [label, slider, pct_label]:
+			row.add_child(n)
 		secrets_list.add_child(row)
 
 
 func _on_secrets_enabled_toggled(enabled: bool) -> void:
-	var settings: GameSettings = get_node_or_null("/root/Settings") as GameSettings
-	if settings != null:
-		settings.set_secrets_enabled(enabled)
+	if _settings != null:
+		_settings.set_secrets_enabled(enabled)
 	if secrets_list != null:
 		for row: Node in secrets_list.get_children():
 			for child: Node in row.get_children():
@@ -346,34 +284,17 @@ func _on_secrets_enabled_toggled(enabled: bool) -> void:
 
 
 func _on_secrets_opened() -> void:
-	if _is_transitioning:
-		return
 	_populate_secrets_ui()
-	if _layer_tween and _layer_tween.is_valid():
-		_layer_tween.kill()
-	front_menu.hide()
-	secrets_layer.show()
+	_open_overlay(secrets_layer, secrets_backdrop, secrets_panel)
 	secrets_close_button.grab_focus()
-	if secrets_backdrop != null:
-		secrets_backdrop.modulate.a = 0.0
-	if secrets_panel != null:
-		secrets_panel.pivot_offset = secrets_panel.size * 0.5
-		secrets_panel.scale = Vector2(0.92, 0.92)
-		secrets_panel.modulate.a = 0.0
-	_layer_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
-	if secrets_backdrop != null:
-		_layer_tween.tween_property(secrets_backdrop, "modulate:a", 1.0, 0.18)
-	if secrets_panel != null:
-		_layer_tween.tween_property(secrets_panel, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		_layer_tween.tween_property(secrets_panel, "modulate:a", 1.0, 0.18)
 
 
 func _on_secrets_closed() -> void:
-	var settings: GameSettings = get_node_or_null("/root/Settings") as GameSettings
-	if settings != null:
-		settings.save_settings()
-	if _layer_tween and _layer_tween.is_valid():
-		_layer_tween.kill()
-	secrets_layer.hide()
-	front_menu.show()
-	start_button.grab_focus()
+	if _settings != null:
+		_settings.save_settings()
+	_close_overlay(secrets_layer, start_button, false)
+
+
+func _kill_tween(tw: Tween) -> void:
+	if tw != null and tw.is_valid():
+		tw.kill()
