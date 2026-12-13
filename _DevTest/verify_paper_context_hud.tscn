@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://_DevTest/verify_paper_context_hud.gd" id="1"]
+
+[node name="VerifyPaperContextHud" type="Node"]
+script = ExtResource("1")

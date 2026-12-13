@@ -19,9 +19,9 @@ one_shot = true
 [node name="TickAudio" type="AudioStreamPlayer3D" parent="." unique_id=607128051]
 unique_name_in_owner = true
 stream = ExtResource("3_ticks")
-volume_db = -10.0
-unit_size = 2.0
-max_distance = 20.0
+volume_db = -15.5
+unit_size = 1.6
+max_distance = 16.0
 bus = &"Ambience"
 
 [connection signal="timeout" from="UpdateTimer" to="." method="_on_update_timer_timeout"]

@@ -12,7 +12,9 @@ class Shipment:
 	var tag: int
 	var tag_mount: int
 
-const MAX_STACK_BAGS: int = 12
+const MAX_STACK_BAGS: int = 8
+const SLOT_SPACING_X: float = 0.58
+const SLOT_SPACING_Z: float = 0.54
 
 @onready var _rack_slot: Marker3D = %RackSlot
 
@@ -21,15 +23,22 @@ var _stacked_bags: Array[Suitcase] = []
 var _pending: Array[Shipment] = []
 
 
+## Returns world transform of the next available slot on the exclusive hold pallet.
+func get_slot_transform(luggage: Suitcase = null) -> Transform3D:
+	_prune_invalid_stack()
+	return _slot_transform_for(_stacked_bags.size(), luggage)
+
+
 ## Returns world position of the next available slot on the exclusive hold pallet.
-func get_slot_position() -> Vector3:
-	return _slot_transform(_stacked_bags.size()).origin
+func get_slot_position(luggage: Suitcase = null) -> Vector3:
+	return get_slot_transform(luggage).origin
 
 
-## Stacks exclusive/protected suitcases visibly on the pallet (2x2x3) and queues overflow.
+## Stacks exclusive/protected suitcases visibly on the pallet (2x2x2) and queues overflow.
 func enqueue(luggage: Suitcase) -> bool:
 	if luggage == null or not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
 		return false
+	_prune_invalid_stack()
 	visible = true
 	collision_layer = 1
 	if _stacked_bags.size() < MAX_STACK_BAGS:
@@ -91,20 +100,37 @@ func toggle_door() -> void:
 	_promote_next_pending()
 
 
-func _slot_transform(index: int) -> Transform3D:
+func _bag_vertical_bounds(luggage: Suitcase) -> Vector2:
+	# Returns Vector2(bottom_offset_from_origin, height) in local space.
+	if luggage != null and is_instance_valid(luggage) and luggage.collision != null:
+		var box: BoxShape3D = luggage.collision.shape as BoxShape3D
+		if box != null:
+			var bottom: float = luggage.collision.position.y - box.size.y * 0.5
+			return Vector2(bottom, box.size.y)
+	return Vector2(-0.12, 0.24)
+
+
+func _slot_transform_for(index: int, luggage: Suitcase = null) -> Transform3D:
 	var slot_idx: int = index % MAX_STACK_BAGS
 	var pile_slot: int = slot_idx % 4
 	var col: int = pile_slot % 2
 	var row: int = pile_slot / 2
-	var tier: int = slot_idx / 4
 	var base: Transform3D = _rack_slot.global_transform if is_instance_valid(_rack_slot) else global_transform.translated(Vector3(0.0, 0.16, 0.0))
-	base.origin += Vector3((float(col) - 0.5) * 0.56, 0.04 + float(tier) * 0.36, (float(row) - 0.5) * 0.56)
+	var stack_y: float = 0.0
+	for existing_idx: int in range(mini(index, _stacked_bags.size())):
+		if existing_idx % 4 == pile_slot:
+			var below: Suitcase = _stacked_bags[existing_idx]
+			if is_instance_valid(below):
+				stack_y += _bag_vertical_bounds(below).y + 0.008
+	var bounds: Vector2 = _bag_vertical_bounds(luggage)
+	var origin_y: float = stack_y - bounds.x
+	base.origin += Vector3((float(col) - 0.5) * SLOT_SPACING_X, origin_y, (float(row) - 0.5) * SLOT_SPACING_Z)
 	return base
 
 
 func _seat_stack_bag(luggage: Suitcase) -> void:
 	_prune_invalid_stack()
-	var slot_xf: Transform3D = _slot_transform(_stacked_bags.size())
+	var slot_xf: Transform3D = _slot_transform_for(_stacked_bags.size(), luggage)
 	_stacked_bags.append(luggage)
 	luggage.begin_automatic_transfer(_rack_slot if is_instance_valid(_rack_slot) else self)
 	luggage.global_transform = slot_xf
@@ -116,8 +142,21 @@ func _seat_stack_bag(luggage: Suitcase) -> void:
 		luggage.picked_up.connect(_on_stack_bag_picked_up.bind(luggage), CONNECT_ONE_SHOT)
 
 
+func _restack_visible_bags() -> void:
+	_prune_invalid_stack()
+	for idx: int in range(_stacked_bags.size()):
+		var bag: Suitcase = _stacked_bags[idx]
+		if not is_instance_valid(bag):
+			continue
+		var target_xf: Transform3D = _slot_transform_for(idx, bag)
+		if bag.global_position.distance_squared_to(target_xf.origin) > 0.0004:
+			var settle: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+			settle.tween_property(bag, "global_transform", target_xf, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
 func _on_stack_bag_picked_up(luggage: Suitcase) -> void:
 	_stacked_bags.erase(luggage)
+	_restack_visible_bags.call_deferred()
 	_promote_next_pending.call_deferred()
 
 

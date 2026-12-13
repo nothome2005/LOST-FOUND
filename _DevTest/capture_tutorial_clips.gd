@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## Records staged tutorials using the hangar, its props, and the production interaction effects.
-## Run with --write-movie <path.avi> --fixed-fps 30 -- <clip number 1–16>.
+## Run with --write-movie <path.avi> --fixed-fps 30 -- <clip number 1–20>.
 
 const FIND: PackedScene = preload("res://scenes/items/find_item.tscn")
 const METAL_CASE: PackedScene = preload("res://scenes/items/metal_case.tscn")
@@ -75,7 +75,11 @@ func _record() -> void:
 		14: await _close_case()
 		15: await _leave_bench()
 		16: await _launch_lift()
-		_: _check(false, "Clip number must be 1 through 16.")
+		17: await _unzip_case()
+		18: await _lift_lid()
+		19: await _decode_dials()
+		20: await _manual_review()
+		_: _check(false, "Clip number must be 1 through 20.")
 	quit(1 if _failed else 0)
 
 
@@ -90,12 +94,14 @@ func _inspection() -> void:
 	await _wait(0.54)
 	await _move(luggage, slot.global_position, 0.65)
 	_dock(luggage)
-	var inspection: Marker3D = luggage.inspection_view
-	var settle: Tween = _world.create_tween().set_parallel()
-	var inspection_pose: Transform3D = inspection.global_transform.looking_at(luggage.global_position + Vector3.UP * 0.16)
-	settle.tween_property(_camera, "global_transform", inspection_pose, 0.42).set_trans(Tween.TRANS_SINE)
-	settle.tween_property(_camera, "fov", 31.0, 0.42)
-	await settle.finished
+	_badge("CASE DOCKED", Color.PALE_GREEN)
+	await _wait(1.15)
+
+
+func _unzip_case() -> void:
+	var luggage: Suitcase = _starter_luggage()
+	_dock(luggage)
+	_view(luggage.inspection_view.global_position, luggage.global_position + Vector3.UP * 0.16, 34.0)
 	var zipper: BaggageLock = luggage.opening.locks[0]
 	_cue("LMB", "DRAG ZIPPER")
 	_point_at(zipper.slider, &"zipper_held")
@@ -104,6 +110,15 @@ func _inspection() -> void:
 	await unzip.finished
 	zipper.force_release()
 	await _wait(0.22)
+	_badge("ZIPPER OPEN", Color.PALE_GREEN)
+	await _wait(0.95)
+
+
+func _lift_lid() -> void:
+	var luggage: Suitcase = _starter_luggage()
+	_dock(luggage)
+	_view(luggage.inspection_view.global_position, luggage.global_position + Vector3.UP * 0.16, 34.0)
+	luggage.opening.locks[0].force_release()
 	var grip: Area3D = luggage.opening._get_all_lid_grips()[0]
 	_cue("LMB", "LIFT THE LID")
 	_point_at(grip, &"lid_held")
@@ -285,11 +300,7 @@ func _dossier() -> void:
 	_economy.balance = 840
 	_economy.balance_changed.emit(_economy.balance)
 	_view(Vector3(1.0, 1.61, 2.3), Vector3(3.2, 1.1, 0.25), 60.0)
-	await _shop_order(&"uv_light", true)
-	_tools.select_slot(0)
-	_focus_ui(_hud.get_tutorial_target(&"uv_light"))
-	_cue("1 / Q", "EQUIP YOUR TOOL")
-	await _wait(1.45)
+	await _shop_order(&"lockpick", true)
 
 
 func _shop_order(tool: StringName, explain_tabs: bool = false) -> void:
@@ -305,8 +316,6 @@ func _shop_order(tool: StringName, explain_tabs: bool = false) -> void:
 	var tab: Button = overlay.get_node("%TabCatalogButton")
 	_focus_ui(tab)
 	_cue("02", "TOOLS & AMENITIES")
-	if explain_tabs:
-		_badge("01 · AUTOMATION TREE")
 	await _wait(1.12 if explain_tabs else 0.34)
 	_badge("")
 	tab.pressed.emit()
@@ -351,43 +360,7 @@ func _fines() -> void:
 	var before: int = _economy.balance
 	await _sort_find(banned, green, 0.29)
 	_badge("✗ -%d CR · STREAK RESET" % (before - _economy.balance), Color.LIGHT_SALMON)
-	await _wait(0.48)
-	before = _economy.balance
-	var again: FindItem = _new_find(&"wristwatch")
-	again.global_position = green.global_position + Vector3(0.0, 0.43, 0.24)
-	await _sort_find(again, green, 0.21)
-	_badge("✗ -%d CR · REPEAT FINE" % (before - _economy.balance), Color.LIGHT_SALMON)
-	await _wait(0.37)
-	var archive: ArchiveLiftSystem = _archive_lift()
-	var cage: Vector3 = archive.archive_cage.global_position
-	var leaking: Suitcase = _starter_luggage()
-	leaking.global_position = cage + Vector3.UP * 0.42
-	leaking.freeze = false
-	leaking.get_manifest()
-	_view(cage + Vector3(-0.28, 1.54, 2.40), cage + Vector3.UP * 0.31, 48.0)
-	_point_at(leaking)
-	_cue("E", "CHECK BAGS BEFORE ARCHIVING")
-	await _wait(0.21)
-	before = _economy.balance
-	archive.animation_player.speed_scale = 18.0
-	archive.trigger_button.interact()
-	for frame: int in range(20):
-		if _economy.balance < before:
-			break
-		await process_frame
-	_check(before - _economy.balance == 40, "The lift fined the leaked starter contraband.")
-	_badge("✗ -%d CR · ARCHIVE FINE" % (before - _economy.balance), Color.LIGHT_SALMON)
-	await _wait(0.35)
-	_economy.sorting_streak = 11
-	_view(eyes, green.global_position + Vector3.UP * 0.23, 43.0)
-	var legal: FindItem = _new_find(&"travel_mug")
-	legal.global_position = green.global_position + Vector3(0.0, 0.48, 0.28)
-	_cue("E", "REBUILD WITH CLEAN SORTS")
-	_badge("")
-	await _sort_find(legal, green, 0.24)
-	_badge("✓ ×%.1f STREAK" % _economy.get_sorting_streak_multiplier(), Color.PALE_GREEN)
-	_point_at(green.get_intake_target())
-	await _wait(0.65)
+	await _wait(1.75)
 
 
 func _latches() -> void:
@@ -402,66 +375,58 @@ func _latches() -> void:
 		await _wait(0.63)
 		lock.operate(lock.targets[0])
 		await _wait(0.54)
-	var grip: Area3D = luggage.opening.lid_grip
-	_point_at(grip, &"lid_held")
-	_cue("LMB", "PULL LID OPEN")
-	var lift: Tween = _world.create_tween()
-	lift.tween_method(luggage.opening._set_lid_progress, luggage.opening.get_lid_progress(), 1.0, 0.64)
-	await lift.finished
+	_point_at(null)
 	_badge("✓ BOTH LATCHES RELEASED", Color.PALE_GREEN)
 	await _wait(1.31)
 
 
 func _dials() -> void:
-	var puzzles: Array[StringName] = [&"tag", &"math", &"wear"]
-	var labels: Array[String] = ["READ THE TAG", "SOLVE THE MATH", "LOOK FOR WORN DIGITS"]
-	for i: int in range(puzzles.size()):
-		var luggage: Suitcase = _find_case(TRUNK, puzzles[i])
-		_dock(luggage)
-		var lock: BaggageLock = _dial_lock(luggage)
-		var clue: Label3D = luggage.puzzle.get_node("%Clue")
-		var focus: Node3D = lock if i == 2 else clue
-		_view(luggage.inspection_view.global_position, focus.global_position, 24.0)
-		_point_at(focus)
-		_cue("LMB", labels[i])
-		_badge(clue.text.replace("\n", " · ") if i < 2 else "")
-		await _wait(0.73)
-		if i < 2:
-			luggage.picked_up.emit()
-			luggage.free()
-			continue
-		await _enter_dials(lock)
-		_badge("✓ CODE ACCEPTED", Color.PALE_GREEN)
-		await _wait(0.31)
-		_install([&"decoder"])
-		_tools.select_slot(3)
-		_hud.show()
-		_focus_ui(_hud.get_tutorial_target(&"decoder"))
-		_cue("4", "DIAL DECODER · 420 CR")
-		await _wait(1.02)
+	var luggage: Suitcase = _find_case(TRUNK, &"tag")
+	_dock(luggage)
+	var lock: BaggageLock = _dial_lock(luggage)
+	_view(luggage.inspection_view.global_position, lock.global_position, 20.0)
+	_badge("ENTER %d%d%d" % [lock.combination.x, lock.combination.y, lock.combination.z])
+	await _enter_dials(lock)
+	_badge("CODE ACCEPTED", Color.PALE_GREEN)
+	await _wait(1.5)
 
 
-func _uv() -> void:
-	_economy.balance = 360
+func _decode_dials() -> void:
+	_install([&"decoder"])
 	var luggage: Suitcase = _find_case(TRUNK, &"uv")
 	_dock(luggage)
 	var lock: BaggageLock = _dial_lock(luggage)
+	_view(luggage.inspection_view.global_position, lock.global_position, 23.0)
+	_point_at(lock.targets[1], &"dial_held")
+	_cue("4", "EQUIP DIAL DECODER")
+	await _wait(0.55)
+	_tools.select_slot(3)
+	_tools.aim_uv_at(lock.global_position)
+	_cue("LMB", "CLICK THE CODE WHEELS")
+	await _wait(0.55)
+	_check(lock.apply_inspection_tool(&"decoder", lock.targets[1]), "Decoder accepted.")
+	_tools.play_tool_action(&"decoder")
+	await _wait(1.6)
+	_check(lock.is_released(), "The decoder opened the lock.")
+	_badge("LOCK DECODED", Color.PALE_GREEN)
+	await _wait(0.8)
+
+
+func _uv() -> void:
+	_install([&"uv_light"])
+	var luggage: Suitcase = _find_case(TRUNK, &"uv")
+	_dock(luggage)
 	var clue: Node3D = luggage.puzzle.get_uv_clue_target()
-	var eyes: Vector3 = luggage.inspection_view.global_position
-	_view(eyes, clue.global_position, 27.0)
-	_cue("TAB", "UV LAMP · 160 CR")
-	await _wait(0.24)
-	await _shop_order(&"uv_light")
+	_view(luggage.inspection_view.global_position, clue.global_position, 27.0)
 	_point_at(clue)
-	_cue("V / 1", "REVEAL THE HIDDEN CODE")
+	_cue("V", "SHINE UV ON THE INK PATCH")
+	await _wait(0.65)
 	_tools.toggle_uv()
 	_tools.aim_uv_at(clue.global_position)
 	await _wait(0.66)
-	_check(luggage.puzzle.has_revealed_uv_clue(), "The UV beam made the clue visible.")
-	await _pan(eyes, lock.global_position, 0.18)
-	await _enter_dials(lock)
-	_badge("✓ LOCK OPEN", Color.PALE_GREEN)
-	await _wait(0.55)
+	_check(luggage.puzzle.has_revealed_uv_clue(), "The beam revealed the UV clue.")
+	_badge("CODE REVEALED", Color.PALE_GREEN)
+	await _wait(1.25)
 
 
 func _enter_dials(lock: BaggageLock) -> void:
@@ -486,15 +451,12 @@ func _dial_lock(luggage: Suitcase) -> BaggageLock:
 
 
 func _seal() -> void:
-	_economy.balance = 360
+	_install([&"seal_cutters"])
 	var luggage: Suitcase = _find_case(METAL_CASE, &"seal")
 	_dock(luggage)
 	var seal: BaggageLock = luggage.puzzle.get_node("%Seal")
 	_view(luggage.inspection_view.global_position, seal.global_position, 25.0)
 	_point_at(seal.targets[0], &"latch")
-	_cue("TAB", "SEAL CUTTERS · 120 CR")
-	await _wait(0.32)
-	await _shop_order(&"seal_cutters")
 	_tools.select_slot(1)
 	_tools.aim_uv_at(seal.global_position)
 	_point_at(seal.targets[0], &"latch")
@@ -510,15 +472,12 @@ func _seal() -> void:
 
 
 func _padlock() -> void:
-	_economy.balance = 360
+	_install([&"lockpick"])
 	var luggage: Suitcase = _find_case(METAL_CASE, &"padlock")
 	_dock(luggage)
 	var lock: BaggageLock = luggage.puzzle.get_node("%Padlock")
 	_view(luggage.inspection_view.global_position, lock.global_position, 25.0)
 	_point_at(lock.targets[0], &"latch")
-	_cue("TAB", "LOCKPICK · 200 CR")
-	await _wait(0.29)
-	await _shop_order(&"lockpick")
 	await _pick_lock(lock)
 	await _wait(0.67)
 
@@ -560,7 +519,6 @@ func _defer_bag() -> void:
 	_economy.balance_changed.emit(40)
 	_hud.show()
 	var luggage: Suitcase = _find_case(METAL_CASE, &"padlock")
-	var slot: Marker3D = _bench.get("slot")
 	var eyes: Vector3 = Vector3(1.14, 1.66, 0.58)
 	var aside: Vector3 = Vector3(0.80, 0.17, -0.15)
 	_view(eyes, aside + Vector3.UP * 0.41, 48.0)
@@ -578,48 +536,13 @@ func _defer_bag() -> void:
 	interaction.carry_component.release_held_item()
 	luggage.throw((aside - luggage.global_position) / 0.35 + Vector3.UP, Vector3.ZERO)
 	await _pan(eyes, aside, 0.35)
-	var simple: Suitcase = _starter_luggage()
-	_dock(simple)
-	await simple.opening.auto_open(0.01, true)
-	var green: SortingTube = _bench.get_node("GreenSortingTube")
-	_view(eyes, slot.global_position.lerp(green.global_position, 0.5) + Vector3.UP * 0.19, 53.0)
-	_badge("")
-	_cue("E", "SORT EASY BAGS FOR CR")
-	var legal: FindItem = simple.get_compartment().live_items.get(&"travel_mug")
-	await _sort_find(legal, green, 0.31)
-	_badge("✓ +%d CR" % (_economy.balance - 40), Color.PALE_GREEN)
-	await _wait(0.20)
-	# Jump ahead to the same shift after several more easy bags.
-	_economy.balance = 215
-	_economy.balance_changed.emit(215)
-	await _shop_order(&"lockpick")
-	_view(eyes, luggage.global_position + Vector3.UP * 0.14, 47.0)
-	_point_at(lock)
-	_badge("✓ LOCKPICK READY", Color.PALE_GREEN)
-	_cue("E", "RETURN TO THE SAME BAG")
-	await _wait(0.67)
+	_badge("CASE SET ASIDE", Color.PALE_GREEN)
+	await _wait(1.3)
 
 
 func _automation() -> void:
-	_install([&"turtle", &"conveyor", &"scanner", &"fast_motor"])
+	_install([&"turtle", &"conveyor"])
 	_operation.get_node("DispatchTimer").stop()
-	var turtle: BaggageTurtle = _operation.get_node("%BaggageTurtle")
-	var drop: Marker3D = _operation.get_node("%TurtleConveyorDrop")
-	var bag: Suitcase = _new_case(SPINNER)
-	turtle.global_position = drop.global_position
-	bag.global_position = turtle.global_position + Vector3.UP * 0.70
-	turtle.load_bag(bag)
-	var eyes: Vector3 = Vector3(0.65, 1.85, 2.40)
-	_view(eyes, Vector3(-1.50, 0.66, 1.25), 63.0)
-	_point_at(turtle)
-	_cue("01", "TURTLE LOADS THE CONVEYOR")
-	await _wait(0.63)
-	_operation._on_turtle_unload()
-	await _wait(0.29)
-	_point_at(bag)
-	_cue("01", "ANALYZER SCANS BAGS")
-	await _pan(eyes, Vector3(-2.18, 0.98, -0.88), 0.55)
-	await _wait(0.65)
 	var slot: Marker3D = _bench.get("slot")
 	_view(Vector3(1.12, 1.65, 0.28), slot.global_position, 58.0)
 	var tray: IntakeTray = get_first_node_in_group(&"intake_tray")
@@ -630,14 +553,25 @@ func _automation() -> void:
 	await _wait(0.36)
 	_check(_operation.summon_next_bag_to_workbench(), "A staged conveyor bag was summoned.")
 	await _wait(0.61)
-	_operation._review(staged, "Suspect shipment")
-	_badge("! MANUAL REVIEW", Color.LIGHT_SALMON)
-	_cue("F", "INSPECT THE SUSPECT BAG")
-	await _wait(1.25)
+	_badge("BAG AT WORKBENCH", Color.PALE_GREEN)
+	await _wait(1.45)
+
+
+func _manual_review() -> void:
+	var luggage: Suitcase = _new_case(METAL_CASE)
+	_dock(luggage)
+	_operation._review(luggage, "Suspect shipment")
+	var player: CharacterBody3D = _world.get_node("%Player")
+	_view(Vector3(1.12, 1.65, 0.28), luggage.global_position + Vector3.UP * 0.1, 53.0)
+	_point_at(luggage)
+	_badge("MANUAL REVIEW", Color.LIGHT_SALMON)
+	_cue("F", "INSPECT THE FLAGGED BAG")
+	await _wait(0.70)
+	player._begin_inspection(luggage)
+	await _wait(1.6)
 
 
 func _comfort() -> void:
-	_install([&"coffee_maker", &"tape_player"])
 	var shelf: DisplayShelf = _world.get_node("Hangar/Equipment/DisplayShelf")
 	var item: FindItem = _new_find(&"anomaly_detector")
 	var eyes: Vector3 = shelf.global_position + Vector3(0.20, 1.50, 1.46)
@@ -651,31 +585,7 @@ func _comfort() -> void:
 	_check(shelf.place_item(item, Transform3D(Basis.IDENTITY, target)), "The rare find fit on the shelf.")
 	_badge("✓ ON DISPLAY", Color.PALE_GREEN)
 	await _wait(0.45)
-	_hud.show()
-	_hud.open_tech_tree()
-	var dossier: TechTreeOverlay = _hud.get("tech_tree_overlay")
-	dossier._switch_tab(&"bestiary", false)
-	_focus_ui(dossier.get_node("%TabBestiaryButton"))
-	_cue("TAB", "FIRST LEGAL SORT · +20 CR")
-	_badge("BESTIARY")
-	await _wait(0.78)
-	_hud.close_tech_tree()
-	await dossier.closed
-	_hud.hide()
-	var coffee: AutomationStation = _operation.get_node("CoffeeMaker")
-	var tape: AutomationStation = _operation.get_node("TapeDeck")
-	_view(coffee.global_position + Vector3(-1.12, 1.32, 0.65), coffee.global_position + Vector3.UP * 0.65, 51.0)
-	_point_at(coffee)
-	_cue("E", "BREW A COFFEE")
-	_badge("✓ +30% SPEED", Color.PALE_GREEN)
-	coffee.toggle_door()
-	await _wait(0.70)
-	_view(tape.global_position + Vector3(-0.81, 0.55, 0.47), tape.global_position + Vector3.UP * 0.07, 47.0)
-	_point_at(tape)
-	_cue("E", "PLAY A CASSETTE")
-	_badge("")
-	tape.toggle_door()
-	await _wait(0.68)
+	await _wait(0.90)
 
 
 func _starter_luggage() -> Suitcase:

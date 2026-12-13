@@ -1055,11 +1055,7 @@ def opener_inline():
         rod("CFrameGusset", (x, 0.42, 0.42), (x, 0.12, 0.62), 0.026, "cast_iron", 10)
         box("CFrameTrim", (x, 0.54, 0.37), (0.040, 0.020, 0.68), "ochre", 0.003)
 
-    # South-East steel tube-mount cradle + exhaust standpipe supporting AutoRedTube at (X=+0.45, Y=+0.48)
-    box("TubeCradleArm", (0.45, 0.475, -0.14), (0.16, 0.18, 0.065), "cast_iron", 0.004)
-    flange_collar("TubeMountCollar", (0.45, 0.48, -0.095), 0.125, 0.045, "Z", "ochre", 8)
-    drum("TubeExhaustRiser", (0.45, 0.48, -0.445), 0.068, 0.69, "steel", "Z", 18)
-    flange_collar("TubeFloorFlange", (0.45, 0.48, -0.78), 0.115, 0.036, "Z", "cast_iron", 6)
+    # AutoRedTube stands free-standing alongside AutoConfiscatorMount with its own floor pipe & flange.
 
     _opener_bridge_and_head()
 

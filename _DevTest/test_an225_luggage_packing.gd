@@ -167,16 +167,7 @@ func _run() -> void:
 				# Tint visible bags near ramp and top/edges without overflowing buffer
 				if colored_count < MAX_COLOR_OVERRIDES and (cur_z < HOLD_Z_MIN + 3.0 or row >= rows_y - 1 or col == 0 or col == cols_x - 1):
 					var cat: BaggagePalette.Category = spec["category"]
-					var pal: Array[Color]
-					match cat:
-						BaggagePalette.Category.POLYMER:
-							pal = BaggagePalette.PALETTE_POLYMER
-						BaggagePalette.Category.LEATHER:
-							pal = BaggagePalette.PALETTE_LEATHER
-						BaggagePalette.Category.METAL:
-							pal = BaggagePalette.PALETTE_METAL
-						_:
-							pal = BaggagePalette.PALETTE_FABRIC
+					var pal: Array[Color] = BaggagePalette.get_palette(cat)
 					var chosen_color: Color = pal[(colored_count + col + row) % pal.size()]
 					colored_count += 1
 					if bag is PileBag:

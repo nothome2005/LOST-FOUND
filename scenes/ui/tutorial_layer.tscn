@@ -38,16 +38,16 @@ process_mode = 1
 wait_time = 0.65
 one_shot = true
 
-[node name="ShelfTimer" type="Timer" parent="." unique_id=1812727003]
-unique_name_in_owner = true
-process_mode = 1
-wait_time = 10.0
-one_shot = true
-
 [node name="BoardMatchTimer" type="Timer" parent="." unique_id=68125207]
 unique_name_in_owner = true
 process_mode = 1
 wait_time = 3.0
+one_shot = true
+
+[node name="ContextTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+process_mode = 1
+wait_time = 0.65
 one_shot = true
 
 [connection signal="closed" from="TutorialNotebook" to="." method="_on_notebook_closed"]
@@ -59,3 +59,4 @@ one_shot = true
 [connection signal="starter_closed_empty" from="BenchHints" to="." method="_finish_starter_sorting"]
 [connection signal="timeout" from="StartupTimer" to="." method="_on_start_timer"]
 [connection signal="timeout" from="BoardTimer" to="." method="_on_board_done"]
+[connection signal="timeout" from="ContextTimer" to="." method="_on_context_timeout"]

@@ -119,22 +119,20 @@ func get_prompt(_target: Area3D) -> String:
 			if equipped_tool == &"lockpick":
 				return "LMB  ·  Pick padlock"
 			if directives != null and directives.call("is_equipment_active", &"lockpick"):
-				return "Press Q / 3 for Lockpick (or use bench opener)"
-			return "Order Lockpick (200 CR) or use Bench Opener"
+				return "3 · Equip Lockpick"
+			return "Tab · Order Lockpick"
 		Attachment.SEAL:
 			if equipped_tool == &"seal_cutters":
 				return "LMB  ·  Cut security seal"
 			if directives != null and directives.call("is_equipment_active", &"seal_cutters"):
-				return "Press Q / 2 for Seal Cutters (or use bench opener)"
-			return "Order Seal Cutters (120 CR) or use Bench Opener"
+				return "2 · Equip Seal Cutters"
+			return "Tab · Order Seal Cutters"
 	if drag_path != null:
 		return "Hold LMB and pull"
 	if dials.is_empty():
 		return "LMB  ·  Release latch"
 	if equipped_tool == &"decoder":
 		return "LMB  ·  Decode combination (1.5s)"
-	if directives != null and directives.call("is_equipment_active", &"decoder"):
-		return "LMB  ·  Turn dial   |   Q · Dial Decoder"
 	var digits: Vector3i = _current_combination()
 	if not _clue_hint.is_empty():
 		return "LMB  ·  Rotate dial  ·  Entered %d%d%d\n%s" % [digits.x, digits.y, digits.z, _clue_hint]
