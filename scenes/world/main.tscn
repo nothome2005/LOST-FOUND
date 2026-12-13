@@ -364,7 +364,7 @@ unit_size = 36.0
 max_distance = 500.0
 bus = &"SFX"
 
-[node name="TutorialCoordinator" parent="." unique_id=1936725625 node_paths=PackedStringArray("player", "hud", "starter_case", "workbench", "board", "red_tube", "green_tube", "archive", "lift_button", "shelf") instance=ExtResource("23_tutorial")]
+[node name="TutorialCoordinator" parent="." unique_id=1936725625 node_paths=PackedStringArray("player", "hud", "starter_case", "workbench", "board", "red_tube", "green_tube", "archive", "lift_button", "shelf", "sorting_operation") instance=ExtResource("23_tutorial")]
 unique_name_in_owner = true
 player = NodePath("../Player")
 hud = NodePath("../HUD")
@@ -376,6 +376,7 @@ green_tube = NodePath("../Hangar/Equipment/Workbench/GreenSortingTube")
 archive = NodePath("../Hangar/Equipment/ArchiveLiftSystem")
 lift_button = NodePath("../Hangar/Equipment/RedButton")
 shelf = NodePath("../Hangar/Equipment/DisplayShelf")
+sorting_operation = NodePath("../SortingOperation")
 
 [node name="BenchHints" parent="TutorialCoordinator" index="2" unique_id=939268374 node_paths=PackedStringArray("interaction", "workbench")]
 interaction = NodePath("../../Player/ShakePivot/Camera3D/Interaction")
@@ -422,7 +423,6 @@ wait_time = 0.42
 [connection signal="tool_slot_pressed" from="HUD" to="Player/ShakePivot/Camera3D/InspectionTools" method="select_tool"]
 [connection signal="manual_review_requested" from="SortingOperation" to="TutorialCoordinator" method="_on_review_requested"]
 [connection signal="source_bag_collected" from="SortingOperation" to="LandingSequence" method="_on_item_picked_up"]
-[connection signal="source_bag_collected" from="SortingOperation" to="TutorialCoordinator" method="_on_turtle_collected_bag"]
 [connection signal="workbench_bag_summoned" from="SortingOperation" to="TutorialCoordinator" method="_on_summoned"]
 [connection signal="sequence_finished" from="LandingSequence" to="SortingOperation" method="_on_aircraft_unloaded"]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]

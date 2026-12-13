@@ -33,7 +33,6 @@ func watch_case(body: RigidBody3D) -> void:
 	var luggage: Suitcase = body as Suitcase
 	if luggage == null or luggage.opening == null:
 		return
-	_check_locks(luggage)
 	if luggage.is_in_group(&"tutorial_starter") and luggage != _starter:
 		_starter = luggage
 		_lid_access_reported = false
@@ -42,21 +41,50 @@ func watch_case(body: RigidBody3D) -> void:
 		_on_lid_progress_changed(luggage.opening.get_lid_progress())
 
 
-## Returns the tool for the current obstacle, including an owned optional decoder.
-func get_tool_hint() -> StringName:
+## Returns the next lock the player can actually operate on the bench.
+func get_active_lock() -> BaggageLock:
 	var luggage: Suitcase = _active_case()
 	if not is_instance_valid(luggage) or luggage.opening == null:
-		return &""
-	var optional_tool: StringName = &""
+		return null
+	var closure: BaggageLock
 	for lock: BaggageLock in luggage.opening.locks:
-		if lock.is_released():
+		if lock.is_released() or lock.is_blocked():
 			continue
-		var tool: StringName = _required_tool(luggage, lock)
-		if tool != &"":
-			return tool
-		if not lock.dials.is_empty() and _economy.is_equipment_active(&"decoder"):
-			optional_tool = &"decoder"
-	return optional_tool
+		if lock.attachment != BaggageLock.Attachment.STANDARD:
+			return lock
+		if closure == null:
+			closure = lock
+	return closure
+
+
+## Chooses a tool only if it solves the current obstacle.
+func get_tool_hint(equipped: StringName = &"") -> StringName:
+	var lock: BaggageLock = get_active_lock()
+	if lock == null or lock.is_releasing():
+		return &""
+	return _required_tool(_active_case(), lock, equipped)
+
+
+## Returns one lesson for the live mechanism and the player's current tools.
+func get_lock_step(equipped: StringName) -> StringName:
+	var lock: BaggageLock = get_active_lock()
+	if lock == null or lock.is_releasing():
+		return &""
+	var tool: StringName = _required_tool(_active_case(), lock, equipped)
+	if tool != &"" and not _economy.is_equipment_active(tool):
+		return &"jit_defer_locked_bag" if must_defer(tool) else &""
+	match tool:
+		&"seal_cutters": return &"jit_security_seal"
+		&"lockpick": return &"jit_padlock"
+		&"uv_light": return &"jit_uv_ink"
+		&"decoder": return &"jit_dial_decoder"
+	if not lock.dials.is_empty():
+		return &"jit_dial_locks"
+	if _is_latch(lock):
+		return &"jit_latch_cases"
+	if lock.slider != null:
+		return &"unzip_case"
+	return &""
 
 
 ## Checks the live catalog state used by both discovery and the Dossier spotlight.
@@ -87,52 +115,32 @@ func get_board_match() -> FindItem:
 
 ## Locates the next unreleased toggle latch.
 func get_active_latch_target() -> Node3D:
-	var luggage: Suitcase = _active_case()
-	if not is_instance_valid(luggage) or luggage.opening == null:
-		return null
-	for lock: BaggageLock in luggage.opening.locks:
-		if not lock.is_released() and _is_latch(lock):
-			return _lock_target(lock)
-	return null
+	var lock: BaggageLock = get_active_lock()
+	return _lock_target(lock) if lock != null and _is_latch(lock) else null
 
 
 ## Locates the dial housing so the frame can cover all three wheels.
 func get_active_dial_target() -> Node3D:
-	var luggage: Suitcase = _active_case()
-	if not is_instance_valid(luggage) or luggage.opening == null:
-		return null
-	for lock: BaggageLock in luggage.opening.locks:
-		if not lock.is_released() and not lock.dials.is_empty():
-			return lock
-	return null
+	var lock: BaggageLock = get_active_lock()
+	return lock if lock != null and not lock.dials.is_empty() else null
 
 
 ## Locates a tool's physical target on the current case.
 func get_tool_focus(tool: StringName) -> Node3D:
-	var luggage: Suitcase = _active_case()
-	if not is_instance_valid(luggage) or luggage.opening == null:
-		return null
-	for lock: BaggageLock in luggage.opening.locks:
-		if lock.is_released() or _required_tool(luggage, lock) != tool:
-			continue
-		if tool == &"uv_light":
-			return null if luggage.puzzle.has_revealed_uv_clue() else luggage.puzzle.get_uv_clue_target()
-		return _lock_target(lock)
-	return null
+	if tool == &"uv_light":
+		var luggage: Suitcase = _active_case()
+		return luggage.puzzle.get_uv_clue_target() if is_instance_valid(luggage) and luggage.puzzle != null else null
+	var lock: BaggageLock = get_active_lock()
+	return _lock_target(lock) if lock != null else null
 
 
 func _active_case() -> Suitcase:
-	var held_item: RigidBody3D = interaction.get("held_item") as RigidBody3D
-	if held_item is Suitcase:
-		return held_item as Suitcase
 	return workbench.get("item") as Suitcase
 
 
 func _on_item_picked_up(body: RigidBody3D) -> void:
 	if body is FindItem:
 		_check_secret(body as FindItem)
-	elif body is Suitcase:
-		_check_locks(body as Suitcase)
 
 
 func _on_lid_progress_changed(progress: float) -> void:
@@ -156,59 +164,21 @@ func _on_find_moved(item: FindItem) -> void:
 
 func _check_secret(item: FindItem) -> void:
 	if FindItemRegistry.SECRET_ITEM_IDS.has(item.item_id):
-		step_discovered.emit(&"jit_shelf_comfort")
 		secret_found.emit(item)
 
 
-func _check_locks(luggage: Suitcase) -> void:
-	if luggage.opening == null:
-		return
-	var has_attachment: bool = false
-	for lock: BaggageLock in luggage.opening.locks:
-		has_attachment = has_attachment or lock.attachment != BaggageLock.Attachment.STANDARD
-		if lock.is_released():
-			continue
-		var tool: StringName = _required_tool(luggage, lock)
-		var step: StringName = &""
-		match tool:
-			&"seal_cutters": step = &"jit_security_seal"
-			&"lockpick": step = &"jit_padlock"
-			&"uv_light": step = &"jit_uv_ink"
-			_:
-				if not lock.dials.is_empty():
-					step = &"jit_dial_locks"
-		if step != &"":
-			_discover_lock(lock, step)
-		if tool != &"" and must_defer(tool):
-			step_discovered.emit(&"jit_defer_locked_bag")
-	if not has_attachment:
-		for lock: BaggageLock in luggage.opening.locks:
-			if not lock.is_released() and _is_latch(lock):
-				_discover_lock(lock, &"jit_latch_cases")
-
-
-func _discover_lock(lock: BaggageLock, step: StringName) -> void:
-	step_discovered.emit(step)
-	var complete: Callable = _on_lock_released.bind(lock, step)
-	if not lock.released.is_connected(complete):
-		lock.released.connect(complete, CONNECT_ONE_SHOT)
-
-
-func _on_lock_released(lock: BaggageLock, step: StringName) -> void:
-	if step == &"jit_latch_cases":
-		var luggage: Suitcase = _active_case()
-		if is_instance_valid(luggage) and luggage.opening.locks.has(lock) and get_active_latch_target() != null:
-			return
-	step_completed.emit(step)
-
-
-func _required_tool(luggage: Suitcase, lock: BaggageLock) -> StringName:
+func _required_tool(luggage: Suitcase, lock: BaggageLock, equipped: StringName) -> StringName:
 	match lock.attachment:
 		BaggageLock.Attachment.SEAL:
 			return &"seal_cutters"
 		BaggageLock.Attachment.PADLOCK:
 			return &"lockpick"
-	if not lock.dials.is_empty() and luggage.puzzle != null and luggage.puzzle.has_uv_clue():
+	if lock.dials.is_empty():
+		return &""
+	var hidden_code: bool = luggage.puzzle != null and luggage.puzzle.has_uv_clue() and not luggage.puzzle.has_revealed_uv_clue()
+	if _economy.is_equipment_active(&"decoder") and (equipped == &"decoder" or (hidden_code and equipped != &"uv_light")):
+		return &"decoder"
+	if hidden_code:
 		return &"uv_light"
 	return &""
 

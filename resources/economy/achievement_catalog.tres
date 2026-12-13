@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="AchievementCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/achievement_catalog.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+entries = Array[Dictionary]([{
+"cond": "Archive 1 bag",
+"desc": "Archive your first piece of luggage.",
+"id": &"first_bag",
+"target": 1,
+"title": "First Shift"
+}, {
+"cond": "Archive 10 bags",
+"desc": "Process 10 bags through the hangar.",
+"id": &"luggage_10",
+"target": 10,
+"title": "Cargo Handler"
+}, {
+"cond": "Archive 25 bags",
+"desc": "Process 25 bags through the hangar.",
+"id": &"luggage_25",
+"target": 25,
+"title": "Hangar Veteran"
+}, {
+"cond": "Confiscate 1 item",
+"desc": "Seize your first prohibited item.",
+"id": &"first_confiscate",
+"target": 1,
+"title": "Contraband Hunter"
+}, {
+"cond": "Confiscate 10 items",
+"desc": "Seize 10 prohibited items for security.",
+"id": &"confiscate_10",
+"target": 10,
+"title": "Zero Tolerance"
+}, {
+"cond": "Complete 1 directive",
+"desc": "Fulfill a complete AN-225 security circular.",
+"id": &"first_directive",
+"target": 1,
+"title": "By the Book"
+}, {
+"cond": "Reach 500 CR",
+"desc": "Hold at least 500 CR in hangar funds.",
+"id": &"credits_500",
+"target": 500,
+"title": "High Roller"
+}, {
+"cond": "Own 1 upgrade",
+"desc": "Install your first piece of hangar equipment.",
+"id": &"first_equip",
+"target": 1,
+"title": "Automation Begins"
+}, {
+"cond": "Own 5 upgrades",
+"desc": "Install 5 different equipment upgrades.",
+"id": &"equip_5",
+"target": 5,
+"title": "Full Workshop"
+}, {
+"cond": "Discover 10 items",
+"desc": "Catalog 10 unique items in the Bestiary.",
+"id": &"bestiary_10",
+"target": 10,
+"title": "Lost & Found Curator"
+}, {
+"cond": "Discover 23 standard items",
+"desc": "Catalog all 23 standard passenger items.",
+"id": &"bestiary_all",
+"target": 23,
+"title": "Master Archivist"
+}, {
+"cond": "Discover 1 secret item",
+"desc": "Discover a classified crossover item.",
+"id": &"secret_item",
+"target": 1,
+"title": "Classified Anomaly"
+}])

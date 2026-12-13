@@ -23,22 +23,8 @@ const ContrabandDirectiveData = preload("res://scripts/resources/contraband_dire
 const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd")
 const EQUIPMENT_CATALOG = preload("res://resources/economy/equipment_catalog.tres")
 const ARRIVAL_DIRECTIVES = preload("res://resources/economy/arrival_directives.tres")
+const ACHIEVEMENT_CATALOG = preload("res://resources/economy/achievement_catalog.tres")
 const MAX_LOOSE_FINDS: int = 12
-
-const ACHIEVEMENT_DEFS: Array[Dictionary] = [
-	{"id": &"first_bag", "title": "First Shift", "desc": "Archive your first piece of luggage.", "cond": "Archive 1 bag", "target": 1},
-	{"id": &"luggage_10", "title": "Cargo Handler", "desc": "Process 10 bags through the hangar.", "cond": "Archive 10 bags", "target": 10},
-	{"id": &"luggage_25", "title": "Hangar Veteran", "desc": "Process 25 bags through the hangar.", "cond": "Archive 25 bags", "target": 25},
-	{"id": &"first_confiscate", "title": "Contraband Hunter", "desc": "Seize your first prohibited item.", "cond": "Confiscate 1 item", "target": 1},
-	{"id": &"confiscate_10", "title": "Zero Tolerance", "desc": "Seize 10 prohibited items for security.", "cond": "Confiscate 10 items", "target": 10},
-	{"id": &"first_directive", "title": "By the Book", "desc": "Fulfill a complete AN-225 security circular.", "cond": "Complete 1 directive", "target": 1},
-	{"id": &"credits_500", "title": "High Roller", "desc": "Hold at least 500 CR in hangar funds.", "cond": "Reach 500 CR", "target": 500},
-	{"id": &"first_equip", "title": "Automation Begins", "desc": "Install your first piece of hangar equipment.", "cond": "Own 1 upgrade", "target": 1},
-	{"id": &"equip_5", "title": "Full Workshop", "desc": "Install 5 different equipment upgrades.", "cond": "Own 5 upgrades", "target": 5},
-	{"id": &"bestiary_10", "title": "Lost & Found Curator", "desc": "Catalog 10 unique items in the Bestiary.", "cond": "Discover 10 items", "target": 10},
-	{"id": &"bestiary_all", "title": "Master Archivist", "desc": "Catalog all 23 standard passenger items.", "cond": "Discover 23 standard items", "target": 23},
-	{"id": &"secret_item", "title": "Classified Anomaly", "desc": "Discover a classified crossover item.", "cond": "Discover 1 secret item", "target": 1},
-]
 
 var balance: int = 40
 var peak_balance: int = 40
@@ -533,7 +519,7 @@ func _is_protected_find(item: Node) -> bool:
 ## Returns achievement definitions enriched with live progress and unlock state.
 func get_achievement_entries() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for def: Dictionary in ACHIEVEMENT_DEFS:
+	for def: Dictionary in ACHIEVEMENT_CATALOG.entries:
 		var aid: StringName = def["id"]
 		var target: int = int(def["target"])
 		var prog: int = mini(target, _get_achievement_progress(aid))
@@ -584,7 +570,7 @@ func _get_achievement_progress(aid: StringName) -> int:
 
 
 func _evaluate_achievements() -> void:
-	for def: Dictionary in ACHIEVEMENT_DEFS:
+	for def: Dictionary in ACHIEVEMENT_CATALOG.entries:
 		var aid: StringName = def["id"]
 		if unlocked_achievements.has(aid):
 			continue

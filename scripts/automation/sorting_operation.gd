@@ -406,15 +406,47 @@ func _slide_to_review(luggage: Suitcase, reason: String) -> void:
 	_routing_to_bench = true
 	if _flipper.installed:
 		_flipper.run_cycle()
-	var slide: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	var target_pos: Vector3 = _review_queue.get_slot_position()
-	var duration: float = 0.16 if _fast_motor_active else 0.24
-	slide.tween_property(luggage, "global_position", target_pos, duration).set_delay(0.04).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	await slide.finished
+	await _arc_bag_to_review_pallet(luggage)
 	if is_instance_valid(luggage) and not luggage.is_queued_for_deletion():
-		if _queue_for_review(luggage, reason):
+		if _queue_for_review(luggage, reason, false):
 			_line.release()
 	_routing_to_bench = false
+
+
+func _on_automation_rejected(luggage: Suitcase, reason: String) -> void:
+	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+		return
+	await _arc_bag_to_review_pallet(luggage)
+	if is_instance_valid(luggage) and not luggage.is_queued_for_deletion():
+		_queue_for_review(luggage, reason, false)
+
+
+func _arc_bag_to_review_pallet(luggage: Suitcase) -> void:
+	if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+		return
+	luggage.begin_automatic_transfer(self)
+	var start_pos: Vector3 = luggage.global_position
+	var start_rot: Quaternion = luggage.global_transform.basis.get_rotation_quaternion()
+	var target_xf: Transform3D = _review_queue.get_slot_transform(luggage)
+	var target_pos: Vector3 = target_xf.origin
+	var target_rot: Quaternion = target_xf.basis.get_rotation_quaternion()
+	var arc_height: float = clampf(start_pos.distance_to(target_pos) * 0.16, 0.25, 0.72)
+	var duration: float = 0.42 if _fast_motor_active else 0.56
+	var arc: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	arc.tween_method(
+		func(t: float) -> void:
+			if not is_instance_valid(luggage) or luggage.is_queued_for_deletion():
+				return
+			var eased: float = ease(t, -1.6)
+			var pos: Vector3 = start_pos.lerp(target_pos, eased)
+			pos.y += sin(t * PI) * arc_height
+			var rot: Quaternion = start_rot.slerp(target_rot, eased)
+			luggage.global_transform = Transform3D(Basis(rot), pos),
+		0.0,
+		1.0,
+		duration
+	).set_delay(0.04)
+	await arc.finished
 
 
 func _push_to_bench(luggage: Suitcase, manual_review: bool, automatic: bool = false) -> void:
@@ -537,10 +569,10 @@ func _review(luggage: Suitcase, reason: String) -> void:
 	manual_review_requested.emit()
 
 
-func _queue_for_review(luggage: Suitcase, reason: String) -> bool:
+func _queue_for_review(luggage: Suitcase, reason: String, trigger_flipper: bool = true) -> bool:
 	if not _review_queue.enqueue(luggage):
 		return false
-	if _flipper.installed:
+	if trigger_flipper and _flipper.installed:
 		_flipper.run_cycle()
 	_alarm.pitch_scale = randf_range(0.9, 1.1)
 	_alarm.play()

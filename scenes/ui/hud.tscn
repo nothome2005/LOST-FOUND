@@ -31,30 +31,37 @@
 [ext_resource type="PackedScene" uid="uid://tqcfkibbeivb" path="res://scenes/ui/tech_tree_overlay.tscn" id="30_tech_tree"]
 [ext_resource type="Texture2D" uid="uid://d23py1kb8eh0w" path="res://assets/textures/ui/tech_tree/tech_tree_hud_icon.svg" id="31_tech_hud_icon"]
 [ext_resource type="Texture2D" uid="uid://ctnfm4j4y8aj6" path="res://assets/textures/ui/credits_emblem.svg" id="32_credits_emblem"]
+[ext_resource type="Theme" uid="uid://cogngo83k7lby" path="res://resources/ui/tech_tree_theme.tres" id="33_paper_theme"]
+[ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="34_mono"]
+[ext_resource type="Texture2D" uid="uid://67usf3afnei5" path="res://assets/textures/ui/tech_tree/torn_notebook_sheet.png" id="35_torn_sheet"]
+[ext_resource type="Texture2D" uid="uid://b1cn3lje4oet8" path="res://assets/textures/ui/tech_tree/masking_tape.png" id="36_tape"]
+[ext_resource type="Texture2D" uid="uid://bve58kx8s3g12" path="res://assets/textures/ui/tech_tree/ink_splatter.png" id="37_ink_splatter"]
+[ext_resource type="Texture2D" uid="uid://dwcoljb51mjyf" path="res://assets/textures/ui/tech_tree/torn_header_strip.png" id="38_torn_strip"]
+[ext_resource type="Texture2D" uid="uid://b0bonid154aab" path="res://assets/textures/ui/tech_tree/kraft_board_albedo.png" id="39_kraft"]
 
 [sub_resource type="StyleBoxFlat" id="ToolSlotNormalStyle"]
-bg_color = Color(0.085, 0.105, 0.118, 0.92)
+bg_color = Color(0.11, 0.095, 0.08, 0.9)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.36, 0.42, 0.4, 0.42)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+border_width_bottom = 2
+border_color = Color(0.44, 0.36, 0.26, 0.52)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="ToolSlotActiveStyle"]
-bg_color = Color(0.14, 0.185, 0.15, 0.98)
+bg_color = Color(0.18, 0.155, 0.11, 0.98)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.94, 0.76, 0.36, 0.98)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+border_color = Color(0.86, 0.67, 0.32, 0.95)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="ToolSlotUvOnStyle"]
 bg_color = Color(0.15, 0.1, 0.25, 0.98)
@@ -63,10 +70,10 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.62, 0.44, 1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="ToastPillStyle"]
 content_margin_left = 10.0
@@ -97,90 +104,133 @@ shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 14
 shadow_offset = Vector2(0, 4)
 
+[sub_resource type="StyleBoxTexture" id="PaperNoteStyle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("35_torn_sheet")
+texture_margin_left = 26.0
+texture_margin_top = 14.0
+texture_margin_right = 16.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="PaperTagStyle"]
+content_margin_left = 11.0
+content_margin_top = 5.0
+content_margin_right = 16.0
+content_margin_bottom = 5.0
+texture = ExtResource("38_torn_strip")
+texture_margin_left = 10.0
+texture_margin_top = 6.0
+texture_margin_right = 20.0
+texture_margin_bottom = 6.0
+
 [sub_resource type="StyleBoxFlat" id="ToolBarPanelStyle"]
 content_margin_left = 8.0
 content_margin_top = 6.0
 content_margin_right = 8.0
 content_margin_bottom = 6.0
-bg_color = Color(0.055, 0.068, 0.078, 0.86)
+bg_color = Color(0.13, 0.105, 0.082, 0.9)
 border_width_left = 1
 border_width_top = 1
-border_width_right = 1
+border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.56, 0.48, 0.3, 0.48)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 12
-shadow_offset = Vector2(0, 3)
+border_color = Color(0.46, 0.37, 0.25, 0.62)
+corner_radius_top_left = 3
+corner_radius_top_right = 2
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 2
+shadow_color = Color(0.03, 0.02, 0.01, 0.46)
+shadow_size = 10
+shadow_offset = Vector2(2, 4)
 
 [sub_resource type="StyleBoxFlat" id="ToolSlotHoverStyle"]
-bg_color = Color(0.135, 0.172, 0.19, 0.96)
+bg_color = Color(0.19, 0.16, 0.125, 0.96)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.84, 0.67, 0.36, 0.78)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+border_width_bottom = 2
+border_color = Color(0.78, 0.61, 0.32, 0.82)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="DossierBadgePanelStyle"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0.075, 0.118, 0.11, 0.95)
-border_width_left = 2
-border_width_top = 2
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.84, 0.74, 0.56, 0.97)
+border_width_left = 1
+border_width_top = 1
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.92, 0.72, 0.34, 0.96)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0.03, 0.05, 0.04, 0.5)
-shadow_size = 8
-shadow_offset = Vector2(0, 3)
+border_color = Color(0.36, 0.27, 0.17, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 6
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 3
+shadow_color = Color(0.05, 0.03, 0.015, 0.42)
+shadow_size = 7
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="StyleBoxFlat" id="DossierBtnNormalStyle"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 5
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="DossierBtnHoverStyle"]
+bg_color = Color(0.95, 0.89, 0.74, 0.32)
+corner_radius_top_left = 2
+corner_radius_top_right = 5
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="DossierBtnPressedStyle"]
+bg_color = Color(0.28, 0.2, 0.12, 0.16)
+corner_radius_top_left = 2
+corner_radius_top_right = 5
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="DossierKeycapStyle"]
-content_margin_left = 7.0
-content_margin_top = 3.0
-content_margin_right = 7.0
-content_margin_bottom = 3.0
-bg_color = Color(0.94, 0.76, 0.36, 1)
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.95, 0.91, 0.82, 0.95)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 2
-border_color = Color(0.55, 0.38, 0.12, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+border_color = Color(0.38, 0.29, 0.19, 0.88)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="BalanceCardStyle"]
-content_margin_left = 12.0
+content_margin_left = 11.0
 content_margin_top = 6.0
-content_margin_right = 14.0
+content_margin_right = 13.0
 content_margin_bottom = 6.0
-bg_color = Color(0.075, 0.118, 0.11, 0.95)
-border_width_left = 2
-border_width_top = 2
+bg_color = Color(0.945, 0.91, 0.835, 0.97)
+border_width_left = 1
+border_width_top = 1
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.92, 0.72, 0.34, 0.96)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0.03, 0.05, 0.04, 0.5)
-shadow_size = 8
-shadow_offset = Vector2(0, 3)
+border_color = Color(0.45, 0.36, 0.24, 0.88)
+corner_radius_top_left = 1
+corner_radius_top_right = 2
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 1
+shadow_color = Color(0.05, 0.03, 0.015, 0.38)
+shadow_size = 7
+shadow_offset = Vector2(2, 3)
 
 [sub_resource type="StyleBoxFlat" id="AchievementToastStyle"]
 content_margin_left = 14.0
@@ -403,59 +453,134 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 4
+size_flags_vertical = 8
 mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="ContextPanel" type="PanelContainer" parent="Layout/Rows/BodyArea/ContextDock" unique_id=1511144487]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(246, 0)
+layout_mode = 2
+rotation = -0.021
+mouse_filter = 2
+theme = ExtResource("33_paper_theme")
+theme_override_styles/panel = SubResource("PaperNoteStyle")
+
+[node name="DecorLayer" type="Control" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel" unique_id=2002400103]
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("DossierPanelStyle")
 
-[node name="Context" type="VBoxContainer" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel" unique_id=1673873686]
+[node name="InkBlot" type="TextureRect" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/DecorLayer" unique_id=2002400107]
+modulate = Color(0.18, 0.14, 0.1, 0.14)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -38.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = -0.18
+mouse_filter = 2
+texture = ExtResource("37_ink_splatter")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TapeTop" type="TextureRect" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/DecorLayer" unique_id=2002400108]
+modulate = Color(0.95, 0.91, 0.8, 0.88)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -74.0
+offset_top = -10.0
+offset_right = -8.0
+offset_bottom = 12.0
+grow_horizontal = 0
+rotation = 0.095
+mouse_filter = 2
+texture = ExtResource("36_tape")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NotePad" type="MarginContainer" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel" unique_id=2002400104]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 12
 
-[node name="ItemBadge" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/Context" unique_id=1336546145]
+[node name="Context" type="VBoxContainer" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/NotePad" unique_id=1673873686]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="ItemBadge" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/NotePad/Context" unique_id=1336546145]
 unique_name_in_owner = true
 visible = false
+custom_minimum_size = Vector2(204, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.75, 0.48, 1)
-theme_override_font_sizes/font_size = 11
-text = "[ CATEGORY ]"
+theme_override_colors/font_color = Color(0.52, 0.24, 0.15, 0.88)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 9
+text = "CATEGORY"
+autowrap_mode = 3
 
-[node name="ItemName" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/Context" unique_id=1966917191]
+[node name="ItemName" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/NotePad/Context" unique_id=1966917191]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(204, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.95, 0.93, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.1, 0.08, 0.06, 0.96)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 14
 text = "Luggage"
+autowrap_mode = 3
 
-[node name="ItemDescription" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/Context" unique_id=937523700]
+[node name="DescRule" type="ColorRect" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/NotePad/Context" unique_id=2002400105]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(248, 0)
+custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.74, 0.8, 0.78, 1)
-theme_override_font_sizes/font_size = 12
+mouse_filter = 2
+color = Color(0.45, 0.34, 0.24, 0.32)
+
+[node name="ItemDescription" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/NotePad/Context" unique_id=937523700]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(204, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.15, 0.12, 0.9)
+theme_override_constants/line_spacing = 1
+theme_override_fonts/font = ExtResource("34_mono")
+theme_override_font_sizes/font_size = 11
 text = "Description"
 autowrap_mode = 3
 
-[node name="Action" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/Context" unique_id=1311356455]
+[node name="ActionStrip" type="MarginContainer" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/NotePad/Context" unique_id=2002400106]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
-theme_override_font_sizes/font_size = 13
+mouse_filter = 2
+theme_override_constants/margin_top = 4
+
+[node name="Action" type="Label" parent="Layout/Rows/BodyArea/ContextDock/ContextPanel/NotePad/Context/ActionStrip" unique_id=1311356455]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(204, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.38, 0.21, 0.92)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 10
 text = "E  ·  Take"
+autowrap_mode = 3
 
 [node name="ContextClearance" type="Control" parent="Layout/Rows/BodyArea/ContextDock" unique_id=2002400102]
 unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 
@@ -503,9 +628,19 @@ offset_right = 130.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
+rotation = -0.006
+pivot_offset = Vector2(130, 34)
 mouse_filter = 2
 theme = ExtResource("2_theme")
 theme_override_styles/panel = SubResource("ToolBarPanelStyle")
+
+[node name="TrayGrain" type="TextureRect" parent="ToolHotbar" unique_id=1745201999]
+modulate = Color(0.9, 0.82, 0.7, 0.24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("17_cardboard")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="ToolSlots" type="HBoxContainer" parent="ToolHotbar" unique_id=1745201903]
 unique_name_in_owner = true
@@ -732,13 +867,40 @@ text = "4"
 
 [node name="TechTreeHudBadge" type="PanelContainer" parent="." unique_id=68233267]
 unique_name_in_owner = true
-offset_left = 28.0
+offset_left = 26.0
 offset_top = 24.0
-offset_right = 216.0
+offset_right = 214.0
 offset_bottom = 78.0
+rotation = -0.015
+pivot_offset = Vector2(94, 27)
 mouse_filter = 1
-theme = ExtResource("2_theme")
+theme = ExtResource("33_paper_theme")
 theme_override_styles/panel = SubResource("DossierBadgePanelStyle")
+
+[node name="KraftGrain" type="TextureRect" parent="TechTreeHudBadge" unique_id=68233268]
+modulate = Color(1, 0.96, 0.88, 0.42)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("39_kraft")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BadgeDecor" type="Control" parent="TechTreeHudBadge" unique_id=68233269]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Paperclip" type="TextureRect" parent="TechTreeHudBadge/BadgeDecor" unique_id=68233270]
+modulate = Color(0.88, 0.85, 0.8, 0.95)
+layout_mode = 0
+offset_left = 10.0
+offset_top = -12.0
+offset_right = 24.0
+offset_bottom = 18.0
+rotation = -0.11
+mouse_filter = 2
+texture = ExtResource("15_paperclip")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TechTreeHudBtn" type="Button" parent="TechTreeHudBadge" unique_id=971638583]
 unique_name_in_owner = true
@@ -746,9 +908,9 @@ custom_minimum_size = Vector2(180, 48)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("ToolSlotNormalStyle")
-theme_override_styles/pressed = SubResource("ToolSlotActiveStyle")
-theme_override_styles/hover = SubResource("ToolSlotHoverStyle")
+theme_override_styles/normal = SubResource("DossierBtnNormalStyle")
+theme_override_styles/pressed = SubResource("DossierBtnPressedStyle")
+theme_override_styles/hover = SubResource("DossierBtnHoverStyle")
 
 [node name="ContentPad" type="MarginContainer" parent="TechTreeHudBadge/TechTreeHudBtn" unique_id=880169333]
 layout_mode = 1
@@ -758,7 +920,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 13
 theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
@@ -766,12 +928,12 @@ theme_override_constants/margin_bottom = 6
 [node name="Row" type="HBoxContainer" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad" unique_id=336753632]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 9
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Icon" type="TextureRect" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row" unique_id=1705331322]
-modulate = Color(0.96, 0.93, 0.85, 1)
-custom_minimum_size = Vector2(24, 24)
+modulate = Color(0.22, 0.16, 0.1, 0.95)
+custom_minimum_size = Vector2(23, 23)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -788,14 +950,14 @@ theme_override_constants/separation = -2
 
 [node name="TitleLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row/Labels" unique_id=2057053999]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_colors/font_color = Color(0.11, 0.08, 0.055, 1)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "DOSSIER"
 
 [node name="SubLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row/Labels" unique_id=678494284]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.75, 0.44, 0.95)
+theme_override_colors/font_color = Color(0.36, 0.24, 0.14, 0.92)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 9
 text = "BUY UPGRADES"
@@ -808,9 +970,9 @@ theme_override_styles/panel = SubResource("DossierKeycapStyle")
 
 [node name="KeyLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row/Keycap" unique_id=1227274654]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.11, 0.08, 0.04, 1)
+theme_override_colors/font_color = Color(0.16, 0.12, 0.08, 1)
 theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 10
 text = "TAB"
 
 [node name="TechTreeNotifyDot" type="ColorRect" parent="TechTreeHudBadge/TechTreeHudBtn" unique_id=1775003981]
@@ -826,28 +988,65 @@ offset_right = -4.0
 offset_bottom = 10.0
 grow_horizontal = 0
 mouse_filter = 2
-color = Color(0.38, 0.96, 0.56, 1)
+color = Color(0.14, 0.52, 0.26, 1)
 
 [node name="BalanceCard" type="PanelContainer" parent="." unique_id=671028728]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(148, 54)
+custom_minimum_size = Vector2(148, 52)
 offset_left = 228.0
-offset_top = 24.0
+offset_top = 26.0
 offset_right = 380.0
 offset_bottom = 78.0
+rotation = 0.013
+pivot_offset = Vector2(76, 26)
 mouse_filter = 2
-theme = ExtResource("2_theme")
+theme = ExtResource("33_paper_theme")
 theme_override_styles/panel = SubResource("BalanceCardStyle")
+
+[node name="BalanceDecor" type="Control" parent="BalanceCard" unique_id=671028729]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PaperGrain" type="TextureRect" parent="BalanceCard/BalanceDecor" unique_id=671028730]
+modulate = Color(1, 0.96, 0.88, 0.24)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -6.0
+offset_right = 13.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("39_kraft")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TapeBit" type="TextureRect" parent="BalanceCard/BalanceDecor" unique_id=671028731]
+modulate = Color(0.95, 0.91, 0.8, 0.85)
+layout_mode = 0
+offset_left = -16.0
+offset_top = -13.0
+offset_right = 24.0
+offset_bottom = 2.0
+rotation = -0.14
+mouse_filter = 2
+texture = ExtResource("36_tape")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Row" type="HBoxContainer" parent="BalanceCard" unique_id=81591985]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 9
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="CreditsIcon" type="TextureRect" parent="BalanceCard/Row" unique_id=1780168821]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(28, 28)
+modulate = Color(0.32, 0.22, 0.12, 0.95)
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -864,7 +1063,7 @@ theme_override_constants/separation = -2
 
 [node name="BalanceTitle" type="Label" parent="BalanceCard/Row/Labels" unique_id=1686878783]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.75, 0.44, 0.95)
+theme_override_colors/font_color = Color(0.45, 0.3, 0.17, 0.92)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 9
 text = "SHIFT FUNDS"
@@ -872,7 +1071,7 @@ text = "SHIFT FUNDS"
 [node name="HudBalanceLabel" type="Label" parent="BalanceCard/Row/Labels" unique_id=1168577740]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.95, 0.91, 1)
+theme_override_colors/font_color = Color(0.1, 0.08, 0.055, 1)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 17
 text = "40 CR"
@@ -958,27 +1157,31 @@ text = "[TAB]"
 [node name="FocusTag" type="PanelContainer" parent="." unique_id=2137038807]
 unique_name_in_owner = true
 visible = false
+rotation = -0.016
 mouse_filter = 2
-theme = ExtResource("2_theme")
+theme = ExtResource("33_paper_theme")
+theme_override_styles/panel = SubResource("PaperTagStyle")
 
 [node name="Content" type="VBoxContainer" parent="FocusTag" unique_id=713716777]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 1
 
 [node name="FocusName" type="Label" parent="FocusTag/Content" unique_id=489434346]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.84, 0.8, 1)
-theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.1, 0.08, 0.06, 1)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 11
 text = "Luggage"
 horizontal_alignment = 1
 
 [node name="FocusAction" type="Label" parent="FocusTag/Content" unique_id=22309827]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.94, 0.78, 0.45, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.11, 0.38, 0.21, 1)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 11
 text = "E · Take"
 horizontal_alignment = 1
 

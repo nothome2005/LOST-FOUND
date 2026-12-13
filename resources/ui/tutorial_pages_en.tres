@@ -18,37 +18,55 @@
 [ext_resource type="Texture2D" uid="uid://cnbgnewpkw82j" path="res://assets/textures/ui/tutorial/clip_14_close_case.webp" id="poster_14"]
 [ext_resource type="Texture2D" uid="uid://deilm0rpmd4s7" path="res://assets/textures/ui/tutorial/clip_15_leave_bench.webp" id="poster_15"]
 [ext_resource type="Texture2D" uid="uid://m6ehflqmpuox" path="res://assets/textures/ui/tutorial/clip_16_launch_lift.webp" id="poster_16"]
-[ext_resource type="VideoStream" uid="uid://ctkbb305i547v" path="res://assets/video/tutorial/clip_01_inspection.ogv" id="video_1"]
-[ext_resource type="VideoStream" uid="uid://7kscco3f54sb" path="res://assets/video/tutorial/clip_02_sorting.ogv" id="video_2"]
-[ext_resource type="VideoStream" uid="uid://3nomjuagokxs" path="res://assets/video/tutorial/clip_03_archive.ogv" id="video_3"]
-[ext_resource type="VideoStream" uid="uid://cg2xxci6v6n0n" path="res://assets/video/tutorial/clip_04_dossier.ogv" id="video_4"]
-[ext_resource type="VideoStream" uid="uid://cf1nhnb1q61jp" path="res://assets/video/tutorial/clip_05_fines.ogv" id="video_5"]
-[ext_resource type="VideoStream" uid="uid://bs8kthm0vshgv" path="res://assets/video/tutorial/clip_06_latches.ogv" id="video_6"]
-[ext_resource type="VideoStream" uid="uid://umtjibw63dr2" path="res://assets/video/tutorial/clip_07_dial_locks.ogv" id="video_7"]
-[ext_resource type="VideoStream" uid="uid://chy4887svwa3n" path="res://assets/video/tutorial/clip_08_uv_ink.ogv" id="video_8"]
-[ext_resource type="VideoStream" uid="uid://dd458mpc5n2f3" path="res://assets/video/tutorial/clip_09_seal.ogv" id="video_9"]
-[ext_resource type="VideoStream" uid="uid://c3vrudiskiv8w" path="res://assets/video/tutorial/clip_10_padlock.ogv" id="video_10"]
-[ext_resource type="VideoStream" uid="uid://dpw3fvmeujqs" path="res://assets/video/tutorial/clip_11_defer.ogv" id="video_11"]
-[ext_resource type="VideoStream" uid="uid://cns11c3ay4spa" path="res://assets/video/tutorial/clip_12_automation.ogv" id="video_12"]
-[ext_resource type="VideoStream" uid="uid://cc4pwautwefvp" path="res://assets/video/tutorial/clip_13_comfort.ogv" id="video_13"]
-[ext_resource type="VideoStream" uid="uid://cv4xwdm674npl" path="res://assets/video/tutorial/clip_14_close_case.ogv" id="video_14"]
-[ext_resource type="VideoStream" uid="uid://be42u6c72axjx" path="res://assets/video/tutorial/clip_15_leave_bench.ogv" id="video_15"]
-[ext_resource type="VideoStream" uid="uid://tdo1mc2g6m08" path="res://assets/video/tutorial/clip_16_launch_lift.ogv" id="video_16"]
+[ext_resource type="Texture2D" uid="uid://bk78jpjj20x2q" path="res://assets/textures/ui/tutorial/clip_17_unzip_case.webp" id="poster_17"]
+[ext_resource type="Texture2D" uid="uid://c6s86swos4ba2" path="res://assets/textures/ui/tutorial/clip_18_open_case.webp" id="poster_18"]
+[ext_resource type="Texture2D" uid="uid://dmmle2ytft2gm" path="res://assets/textures/ui/tutorial/clip_19_dial_decoder.webp" id="poster_19"]
+[ext_resource type="Texture2D" uid="uid://dfxwmdhsejk74" path="res://assets/textures/ui/tutorial/clip_20_manual_review.webp" id="poster_20"]
 
 [sub_resource type="Resource" id="Page_1"]
 script = ExtResource("2_page")
 step_id = &"inspection_basics"
-step_title = "BAGGAGE INSPECTION"
-step_subtitle = "DOCK, UNZIP & OPEN"
+step_title = "DOCK THE CASE"
+step_subtitle = "SET THE BAG ON THE BENCH"
 section_tag = "01. WORKBENCH"
 preview_texture = ExtResource("poster_1")
-preview_video = ExtResource("video_1")
+preview_video_path = "res://assets/video/tutorial/clip_01_inspection.ogv"
 media_badge = "REC 01"
-instructions_heading = "FIRST BAG:"
-instructions_bbcode = "1. [E] Set the case on the [b]workbench[/b].
-2. [LMB] Drag the [b]zipper[/b] all the way open.
-3. [LMB] Pull up the [b]lid[/b]."
-tip_text = "TIP: [F] switches the bench view."
+instructions_heading = "DOCK YOUR BAG:"
+instructions_bbcode = "1. Face the clear workbench.
+2. [E] Place the case on the bench.
+3. The camera moves in for inspection."
+tip_text = "TIP: [F] returns to the inspection view."
+
+[sub_resource type="Resource" id="Page_17"]
+script = ExtResource("2_page")
+step_id = &"unzip_case"
+step_title = "UNZIP THE CASE"
+step_subtitle = "PULL THE ZIPPER ALONG THE SEAM"
+section_tag = "WORKBENCH"
+preview_texture = ExtResource("poster_17")
+preview_video_path = "res://assets/video/tutorial/clip_17_unzip_case.ogv"
+media_badge = "CLIP"
+instructions_heading = "OPEN THE ZIPPER:"
+instructions_bbcode = "1. Aim at the zipper pull.
+2. Hold [LMB] and follow the seam.
+3. Release when the zipper is open."
+tip_text = "TIP: Follow the seam around each corner."
+
+[sub_resource type="Resource" id="Page_18"]
+script = ExtResource("2_page")
+step_id = &"open_case"
+step_title = "LIFT THE LID"
+step_subtitle = "OPEN THE UNLOCKED CASE"
+section_tag = "WORKBENCH"
+preview_texture = ExtResource("poster_18")
+preview_video_path = "res://assets/video/tutorial/clip_18_open_case.ogv"
+media_badge = "CLIP"
+instructions_heading = "OPEN THE LID:"
+instructions_bbcode = "1. Aim at the free edge of the lid.
+2. Hold [LMB] and pull the lid up.
+3. Release the lid once it stays open."
+tip_text = "TIP: The lid moves after all locks release."
 
 [sub_resource type="Resource" id="Page_2"]
 script = ExtResource("2_page")
@@ -57,7 +75,7 @@ step_title = "SORTING & CONTRABAND"
 step_subtitle = "MATCH FINDS TO THE BOARD"
 section_tag = "02. SORTING"
 preview_texture = ExtResource("poster_2")
-preview_video = ExtResource("video_2")
+preview_video_path = "res://assets/video/tutorial/clip_02_sorting.ogv"
 media_badge = "REC 02"
 instructions_heading = "SORT FINDS:"
 instructions_bbcode = "1. Check each find against the [b]board[/b].
@@ -72,7 +90,7 @@ step_title = "CLOSE THE CASE"
 step_subtitle = "SHUT THE EMPTY SUITCASE"
 section_tag = "03. CLOSE LID"
 preview_texture = ExtResource("poster_14")
-preview_video = ExtResource("video_14")
+preview_video_path = "res://assets/video/tutorial/clip_14_close_case.ogv"
 preview_duration = 6.0
 media_badge = "CLIP"
 instructions_heading = "CLOSE THE LID:"
@@ -88,7 +106,7 @@ step_title = "LEAVE THE BENCH"
 step_subtitle = "RETURN TO THE WALKING VIEW"
 section_tag = "04. BENCH VIEW"
 preview_texture = ExtResource("poster_15")
-preview_video = ExtResource("video_15")
+preview_video_path = "res://assets/video/tutorial/clip_15_leave_bench.ogv"
 preview_duration = 6.0
 media_badge = "CLIP"
 instructions_heading = "STEP BACK:"
@@ -104,7 +122,7 @@ step_title = "LOAD THE CAGE"
 step_subtitle = "STACK CLEARED BAGS"
 section_tag = "05. LOAD CAGE"
 preview_texture = ExtResource("poster_3")
-preview_video = ExtResource("video_3")
+preview_video_path = "res://assets/video/tutorial/clip_03_archive.ogv"
 preview_duration = 6.0
 media_badge = "REC 03"
 instructions_heading = "LOAD THE CAGE:"
@@ -120,7 +138,7 @@ step_title = "START THE LIFT"
 step_subtitle = "SEND THE LOADED CAGE DOWN"
 section_tag = "06. LIFT"
 preview_texture = ExtResource("poster_16")
-preview_video = ExtResource("video_16")
+preview_video_path = "res://assets/video/tutorial/clip_16_launch_lift.ogv"
 preview_duration = 6.0
 media_badge = "CLIP"
 instructions_heading = "SEND THE BAGS:"
@@ -132,33 +150,33 @@ tip_text = "TIP: [color=#9e6300][b]+10 CR[/b][/color] per cleared bag."
 [sub_resource type="Resource" id="Page_4"]
 script = ExtResource("2_page")
 step_id = &"dossier_and_shop"
-step_title = "DOSSIER & SHOP"
-step_subtitle = "TOOLS AND AUTOMATION UPGRADES"
+step_title = "INSTALL A TOOL"
+step_subtitle = "USE THE TOOLS CATALOG"
 section_tag = "07. DOSSIER"
 preview_texture = ExtResource("poster_4")
-preview_video = ExtResource("video_4")
+preview_video_path = "res://assets/video/tutorial/clip_04_dossier.ogv"
 preview_duration = 7.5
 media_badge = "REC 04"
-instructions_heading = "BUY AN UPGRADE:"
-instructions_bbcode = "1. [TAB] Open the shop. [b]01[/b] is automation.
-2. [b]02 Tools[/b]: choose a card, then [b]INSTALL[/b].
-3. [TAB] Close. [1–4] / [Q] Equip your tool."
-tip_text = "TIP: You can buy upgrades from the start."
+instructions_heading = "ORDER A TOOL:"
+instructions_bbcode = "1. [TAB] Open the Dossier.
+2. Open [b]Tools[/b] and choose a product.
+3. Click [b]INSTALL[/b] on that product."
+tip_text = "TIP: The product card shows its price."
 
 [sub_resource type="Resource" id="Page_5"]
 script = ExtResource("2_page")
 step_id = &"jit_fines_and_streaks"
-step_title = "FINES & STREAKS"
-step_subtitle = "KEEP YOUR SORTING STREAK"
+step_title = "SORTING FINE"
+step_subtitle = "CHECK THE BOARD BEFORE SORTING"
 section_tag = "08. FINES"
 preview_texture = ExtResource("poster_5")
-preview_video = ExtResource("video_5")
+preview_video_path = "res://assets/video/tutorial/clip_05_fines.ogv"
 media_badge = "REC 05"
-instructions_heading = "PROTECT YOUR CR:"
-instructions_bbcode = "1. Wrong tube or banned cargo? [color=#b3261e][b]Pay a fine.[/b][/color]
-2. Repeat tube errors [color=#b3261e][b]raise the fine[/b][/color].
-3. Clean green sorts rebuild up to [color=#9e6300][b]2× CR[/b][/color]."
-tip_text = "TIP: Any fine resets your streak."
+instructions_heading = "AFTER A FINE:"
+instructions_bbcode = "1. A wrong tube costs credits.
+2. The fine resets your sorting streak.
+3. Check the board before the next sort."
+tip_text = "TIP: Banned items belong in the red tube."
 
 [sub_resource type="Resource" id="Page_6"]
 script = ExtResource("2_page")
@@ -167,28 +185,28 @@ step_title = "TOGGLE LATCHES"
 step_subtitle = "RELEASE BOTH METAL CLASPS"
 section_tag = "09. LATCHES"
 preview_texture = ExtResource("poster_6")
-preview_video = ExtResource("video_6")
+preview_video_path = "res://assets/video/tutorial/clip_06_latches.ogv"
 media_badge = "REC 06"
-instructions_heading = "OPEN THE CASE:"
-instructions_bbcode = "1. [LMB] Release the [b]left latch[/b].
-2. [LMB] Release the [b]right latch[/b].
-3. [LMB] Drag the lid open."
-tip_text = "TIP: Tree · Hydraulic Cutters [color=#9e6300][b]800 CR[/b][/color]."
+instructions_heading = "RELEASE THE LATCHES:"
+instructions_bbcode = "1. Aim at a closed latch.
+2. [LMB] Click the latch to release it.
+3. Repeat on the second latch."
+tip_text = "TIP: The lid moves once both latches are open."
 
 [sub_resource type="Resource" id="Page_7"]
 script = ExtResource("2_page")
 step_id = &"jit_dial_locks"
-step_title = "COMBINATION LOCKS"
-step_subtitle = "FIND THE THREE-DIGIT CODE"
+step_title = "ENTER A CODE"
+step_subtitle = "TURN THE THREE WHEELS"
 section_tag = "10. DIALS"
 preview_texture = ExtResource("poster_7")
-preview_video = ExtResource("video_7")
+preview_video_path = "res://assets/video/tutorial/clip_07_dial_locks.ogv"
 media_badge = "REC 07"
 instructions_heading = "ENTER THE CODE:"
-instructions_bbcode = "1. Read the [b]tag[/b], math or worn digits.
-2. [LMB] Spin each wheel to its digit.
-3. [TAB] Tools: [color=#9e6300][b]Decoder 420 CR[/b][/color]. Equip [4]."
-tip_text = "TIP: Tree · Laser Cutter [color=#9e6300][b]650 CR[/b][/color]."
+instructions_bbcode = "1. Check the lock prompt for the clue.
+2. [LMB] Click a wheel to turn it.
+3. Set all three wheels to the code."
+tip_text = "TIP: A click confirms the correct code."
 
 [sub_resource type="Resource" id="Page_8"]
 script = ExtResource("2_page")
@@ -197,92 +215,122 @@ step_title = "UV INVISIBLE INK"
 step_subtitle = "REVEAL THE HIDDEN CODE"
 section_tag = "11. UV INK"
 preview_texture = ExtResource("poster_8")
-preview_video = ExtResource("video_8")
+preview_video_path = "res://assets/video/tutorial/clip_08_uv_ink.ogv"
 media_badge = "REC 08"
 instructions_heading = "LIGHT THE CLUE:"
-instructions_bbcode = "1. [TAB] Tools: buy [color=#9e6300][b]UV Lamp · 160 CR[/b][/color].
-2. [V] / [1] Shine the lamp on the clue.
-3. [LMB] Spin the dials to the revealed code."
-tip_text = "TIP: Look for an ink patch on the lid."
+instructions_bbcode = "1. [V] Switch on the UV lamp.
+2. Aim the beam at the ink patch.
+3. Read the digits that appear."
+tip_text = "TIP: Keep the beam on the patch to read it."
+
+[sub_resource type="Resource" id="Page_19"]
+script = ExtResource("2_page")
+step_id = &"jit_dial_decoder"
+step_title = "USE THE DIAL DECODER"
+step_subtitle = "OPEN A CODE LOCK WITH SLOT 4"
+section_tag = "DIALS"
+preview_texture = ExtResource("poster_19")
+preview_video_path = "res://assets/video/tutorial/clip_19_dial_decoder.ogv"
+media_badge = "CLIP"
+instructions_heading = "DECODE THE LOCK:"
+instructions_bbcode = "1. [4] Equip the [b]Dial Decoder[/b].
+2. Aim at one of the code wheels.
+3. [LMB] Click and wait for the release."
+tip_text = "TIP: Keep the case on the bench while it runs."
 
 [sub_resource type="Resource" id="Page_9"]
 script = ExtResource("2_page")
 step_id = &"jit_security_seal"
-step_title = "SECURITY SEALS"
+step_title = "SECURITY SEAL"
 step_subtitle = "CUT THE SEAL WITH ONE CLICK"
 section_tag = "12. SEALS"
 preview_texture = ExtResource("poster_9")
-preview_video = ExtResource("video_9")
+preview_video_path = "res://assets/video/tutorial/clip_09_seal.ogv"
 media_badge = "REC 09"
 instructions_heading = "CUT THE SEAL:"
-instructions_bbcode = "1. [TAB] Tools: [color=#9e6300][b]Seal Cutters · 120 CR[/b][/color].
-2. [2] / [Q] Equip the cutters.
-3. [LMB] Click the seal to cut it."
-tip_text = "TIP: Tree · Bench Opener [color=#9e6300][b]950 CR[/b][/color]."
+instructions_bbcode = "1. [2] Equip the [b]Seal Cutters[/b].
+2. Aim at the seal over the closure.
+3. [LMB] Click to cut the seal."
+tip_text = "TIP: The seal falls away when cut."
 
 [sub_resource type="Resource" id="Page_10"]
 script = ExtResource("2_page")
 step_id = &"jit_padlock"
-step_title = "PADLOCKS"
+step_title = "PADLOCK"
 step_subtitle = "TIME THE LOCKPICK CHECK"
 section_tag = "13. PADLOCKS"
 preview_texture = ExtResource("poster_10")
-preview_video = ExtResource("video_10")
+preview_video_path = "res://assets/video/tutorial/clip_10_padlock.ogv"
 media_badge = "REC 10"
 instructions_heading = "PICK THE LOCK:"
-instructions_bbcode = "1. [TAB] Tools: buy [color=#9e6300][b]Lockpick · 200 CR[/b][/color].
-2. [3] / [Q] Equip. [LMB] Click the padlock.
+instructions_bbcode = "1. [3] Equip the [b]Lockpick[/b].
+2. [LMB] Click the padlock.
 3. [SPACE] Hit inside the bright sector."
-tip_text = "TIP: Tree · Hydraulic Cutters [color=#9e6300][b]800 CR[/b][/color]."
+tip_text = "TIP: Missed the sector? Click the lock to retry."
 
 [sub_resource type="Resource" id="Page_11"]
 script = ExtResource("2_page")
 step_id = &"jit_defer_locked_bag"
-step_title = "SET LOCKED BAG ASIDE"
-step_subtitle = "RETURN WHEN YOU HAVE THE TOOL"
+step_title = "SET THE BAG ASIDE"
+step_subtitle = "KEEP WORKING WHILE YOU SAVE"
 section_tag = "14. SET ASIDE"
 preview_texture = ExtResource("poster_11")
-preview_video = ExtResource("video_11")
+preview_video_path = "res://assets/video/tutorial/clip_11_defer.ogv"
 media_badge = "REC 11"
-instructions_heading = "KEEP WORKING:"
-instructions_bbcode = "1. Short on [color=#9e6300][b]CR[/b][/color] for the tool? Set it aside.
-2. [RMB] Toss or [E] place it out of the way.
-3. Sort easy bags, buy the tool, then return."
-tip_text = "TIP: The [TAB] hint shows the tool cost."
+instructions_heading = "SET THE BAG ASIDE:"
+instructions_bbcode = "1. [F] Leave inspection.
+2. [E] Pick up the locked bag.
+3. [RMB] Toss it somewhere safe."
+tip_text = "TIP: Return when you can afford the tool."
 
 [sub_resource type="Resource" id="Page_12"]
 script = ExtResource("2_page")
 step_id = &"jit_automation"
-step_title = "AUTOMATION & ALERTS"
-step_subtitle = "LET MACHINES HAUL THE BAGS"
+step_title = "SUMMON A BAG"
+step_subtitle = "BRING IT TO AN EMPTY BENCH"
 section_tag = "15. AUTOMATION"
 preview_texture = ExtResource("poster_12")
-preview_video = ExtResource("video_12")
+preview_video_path = "res://assets/video/tutorial/clip_12_automation.ogv"
 media_badge = "REC 12"
-instructions_heading = "RUN THE LINE:"
-instructions_bbcode = "1. [TAB] Tree: Turtle, Conveyor, Analyzer.
-2. [E] Summon a bag at the empty bench.
-3. [color=#b3261e][b]Siren[/b][/color]? Inspect the suspect bag yourself."
-tip_text = "TIP: Flipper and Bench Opener need mastery."
+instructions_heading = "CALL THE NEXT BAG:"
+instructions_bbcode = "1. Clear the workbench.
+2. Look at the empty bench.
+3. [E] Summon a waiting bag."
+tip_text = "TIP: The bench prompt shows what's waiting."
+
+[sub_resource type="Resource" id="Page_20"]
+script = ExtResource("2_page")
+step_id = &"jit_manual_review"
+step_title = "FLAGGED SHIPMENT"
+step_subtitle = "INSPECT THE FLAGGED BAG"
+section_tag = "REVIEW"
+preview_texture = ExtResource("poster_20")
+preview_video_path = "res://assets/video/tutorial/clip_20_manual_review.ogv"
+media_badge = "CLIP"
+instructions_heading = "CHECK THE BAG:"
+instructions_bbcode = "1. Watch for the manual review alert.
+2. Bring the flagged case to the bench.
+3. [F] Inspect the case up close."
+tip_text = "TIP: An empty bench can summon flagged bags."
 
 [sub_resource type="Resource" id="Page_13"]
 script = ExtResource("2_page")
 step_id = &"jit_shelf_comfort"
-step_title = "TROPHIES & COMFORT"
-step_subtitle = "DISPLAY FINDS · BOOST YOUR SHIFT"
+step_title = "DISPLAY A RARE FIND"
+step_subtitle = "PLACE THE FIND ON THE SHELF"
 section_tag = "16. HANGAR"
 preview_texture = ExtResource("poster_13")
-preview_video = ExtResource("video_13")
+preview_video_path = "res://assets/video/tutorial/clip_13_comfort.ogv"
 media_badge = "REC 13"
-instructions_heading = "MAKE IT YOURS:"
-instructions_bbcode = "1. [E] Put rare finds on the [b]Display Shelf[/b].
-2. [TAB] Bestiary: track your discoveries.
-3. Coffee: [color=#1e7a3c][b]+30% speed[/b][/color]. Tape Deck: music."
-tip_text = "TIP: First legal sort of a find pays [color=#9e6300][b]+20 CR[/b][/color]."
+instructions_heading = "EXHIBIT THE FIND:"
+instructions_bbcode = "1. Carry the rare find to the shelf.
+2. Aim at a free spot on the shelf.
+3. [E] Place the find on display."
+tip_text = "TIP: You can pick it up again."
 
 [resource]
 script = ExtResource("1_notebook")
 cover_title = "FIELD MANUAL"
 cover_subtitle = "BAGGAGE OPS BRIEFING"
-pages = Array[ExtResource("2_page")]([SubResource("Page_1"), SubResource("Page_2"), SubResource("Page_14"), SubResource("Page_15"), SubResource("Page_3"), SubResource("Page_16"), SubResource("Page_4"), SubResource("Page_5"), SubResource("Page_6"), SubResource("Page_7"), SubResource("Page_8"), SubResource("Page_9"), SubResource("Page_10"), SubResource("Page_11"), SubResource("Page_12"), SubResource("Page_13")])
+pages = Array[ExtResource("2_page")]([SubResource("Page_1"), SubResource("Page_17"), SubResource("Page_18"), SubResource("Page_2"), SubResource("Page_14"), SubResource("Page_15"), SubResource("Page_3"), SubResource("Page_16"), SubResource("Page_4"), SubResource("Page_5"), SubResource("Page_6"), SubResource("Page_7"), SubResource("Page_8"), SubResource("Page_19"), SubResource("Page_9"), SubResource("Page_10"), SubResource("Page_11"), SubResource("Page_12"), SubResource("Page_20"), SubResource("Page_13")])
 confirm_label = "[ENTER] GOT IT"

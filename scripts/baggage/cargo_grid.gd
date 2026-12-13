@@ -151,12 +151,9 @@ static func pick_color(scene_index: int, rng: RandomNumberGenerator) -> Color:
 		3: category = BaggagePalette.Category.LEATHER
 		4: category = BaggagePalette.Category.METAL
 
-	var palette: Array[Color]
-	match category:
-		BaggagePalette.Category.FABRIC: palette = BaggagePalette.PALETTE_FABRIC
-		BaggagePalette.Category.LEATHER: palette = BaggagePalette.PALETTE_LEATHER
-		BaggagePalette.Category.POLYMER: palette = BaggagePalette.PALETTE_POLYMER
-		BaggagePalette.Category.METAL: palette = BaggagePalette.PALETTE_LEATHER
+	var palette: Array[Color] = BaggagePalette.get_palette(
+		BaggagePalette.Category.LEATHER if category == BaggagePalette.Category.METAL else category
+	)
 
 	if palette.is_empty():
 		return Color.WHITE

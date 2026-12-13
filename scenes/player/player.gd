@@ -153,9 +153,9 @@ func _handle_mouse_motion(event: InputEventMouseMotion) -> void:
 		interaction.apply_camera_sway(event.relative)
 
 
-## Returns whether the player is working on a docked case.
-func is_inspecting() -> bool:
-	return _in_inspection_view and is_instance_valid(_inspection_item)
+## Returns whether the player is working on the specified case or in any inspection view.
+func is_inspecting(target: RigidBody3D = null) -> bool:
+	return _in_inspection_view and is_instance_valid(_inspection_item) and (target == null or target == _inspection_item)
 
 
 func _on_baggage_docked_on_workbench(item: RigidBody3D) -> void:

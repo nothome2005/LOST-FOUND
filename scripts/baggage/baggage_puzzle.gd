@@ -148,7 +148,7 @@ func _write_clue(lock: BaggageLock, rng: RandomNumberGenerator, is_dark: bool = 
 			hint = "The answer is scratched on the case"
 		Clue.ULTRAVIOLET:
 			_needs_uv = true
-			hint = "Invisible ink · V to illuminate with the UV lamp"
+			hint = "The code is written in invisible ink"
 		Clue.WEAR:
 			hint = "Find the stained digit on each wheel"
 	var digits: Vector3i = Vector3i(floori(code / 100.0), floori(code / 10.0) % 10, code % 10)

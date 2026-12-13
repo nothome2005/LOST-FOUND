@@ -15,8 +15,8 @@ signal page_changed(page_index: int)
 
 # 2. Exported parameters
 @export_group("Data")
-## Resource holding cover titles and ordered placeholder/tutorial pages.
-@export var notebook_data: TutorialNotebookData = preload("res://resources/ui/tutorial_placeholder_pages.tres")
+## Resource holding cover titles and ordered tutorial pages.
+@export var notebook_data: TutorialNotebookData
 ## Automatically plays the slide-down and unfold animation on _ready().
 @export var open_on_ready: bool = false
 ## Handles A/D page navigation and Enter confirmation while open.
@@ -106,9 +106,9 @@ func _ready() -> void:
 	_apply_cover_data()
 	if notebook_data != null:
 		_visible_pages.assign(notebook_data.pages)
-	_apply_page_data(0)
 
 	if open_on_ready:
+		_apply_page_data(0)
 		open_notebook(0)
 	else:
 		_set_instant_hidden()
@@ -456,7 +456,7 @@ func _apply_page_data(index: int) -> void:
 	_media_badge_label.text = page.media_badge
 	_preview_texture.texture = page.preview_texture
 	_stop_preview()
-	_preview_video.stream = page.preview_video
+	_preview_video.stream = page.get_preview_video()
 	_preview_duration = page.preview_duration
 	_instructions_heading.text = TutorialKeycaps.format_bbcode(page.instructions_heading, 17)
 	_instructions_body.text = TutorialKeycaps.format_bbcode(page.instructions_bbcode, 17)

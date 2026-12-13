@@ -96,7 +96,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
 
 [node name="AutoRedTube" parent="." unique_id=289016018 instance=ExtResource("sorting_tube")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 0.72, -1.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.72, -1.28)
 visible = false
 collision_layer = 0
 mode = 1
@@ -117,6 +117,7 @@ wait_time = 23.0
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 1.46, -0.69)
 stream = ExtResource("quality_alarm")
+volume_db = -6.0
 max_distance = 22.0
 bus = &"SFX"
 
@@ -246,7 +247,7 @@ bus = &"Music"
 [connection signal="operated" from="CassetteSet" to="Amenities" method="_on_appliance_operated"]
 [connection signal="operated" from="CoffeeMaker" to="Amenities" method="_on_appliance_operated"]
 [connection signal="operated" from="DeskFan" to="Amenities" method="_on_appliance_operated"]
-[connection signal="automation_rejected" from="BenchAutomation" to="." method="_queue_for_review"]
+[connection signal="automation_rejected" from="BenchAutomation" to="." method="_on_automation_rejected"]
 [connection signal="cleared" from="BenchAutomation" to="." method="receive_auto_delivery"]
 [connection signal="review_requested" from="BenchAutomation" to="." method="_review"]
 [connection signal="timeout" from="BenchAutomation/WorkTimer" to="BenchAutomation" method="_on_work_timeout"]
