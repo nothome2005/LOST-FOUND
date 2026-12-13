@@ -1,0 +1,110 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+====================================================
+--- STARTING ARCHIVE LIFT SYSTEM QA & VERIFICATION ---
+====================================================
+
+--- [Step 1] Verifying System Setup & Node Hierarchy ---
+[PASS] ArchiveLiftSystem instance is present
+[PASS] RedButton instance is present
+[PASS] ArchiveHatch is linked to lift system
+[PASS] ArchiveCage is present in lift system
+[PASS] AnimationPlayer is present in lift system
+[PASS] LuggageDetector Area3D is present in cage
+[PASS] RedButton is wired as trigger_button on lift system
+[PASS] Both wire ropes run from their drum exits into the spreader sockets at rest
+[PASS] The winch motor is wired to the looping crane take
+[PASS] The motor loop is cut from the provided chain-motor recording
+
+--- [Step 2] Verifying Red Button Interactivity Interface ---
+[PASS] RedButton is in group 'door'
+[PASS] RedButton contains child collider in group 'door_leaf'
+[PASS] get_door_name() returns 'Archive Lift Button'
+[PASS] get_door_prompt() in idle state returns 'E  ·  Start Lift'
+[PASS] RedButton is not busy at startup
+[PASS] ArchiveLiftSystem is not active at startup
+[PASS] ArchiveHatch is initially closed
+[SCREENSHOT] Headless mode: skipping visual pixel capture for: archive_lift_01_idle_button.png
+
+--- [Step 3] Spawning Luggage in Archive Cage ---
+[PASS] Loaded metal_case.tscn successfully
+[PASS] Luggage settled properly on cage floor (Y=0.11)
+[PASS] LuggageDetector Area3D detected the luggage inside cage
+[SCREENSHOT] Headless mode: skipping visual pixel capture for: archive_lift_02_luggage_in_cage.png
+
+--- [Step 4] Interacting with Red Button to Start Lift Cycle ---
+[PASS] RedButton state changed to busy
+[PASS] get_door_prompt() changed to 'Archive in motion'
+[PASS] ArchiveLiftSystem activated
+[PASS] The winch motor stays silent while the hatch opens
+
+--- [Step 5] Verifying Hatch Opens Smoothly ---
+[PASS] ArchiveHatch entered open state
+[PASS] The hatch slide sound starts with the opening leaves
+[PASS] The hatch slide matches the 2.25 s leaf animation
+[PASS] The hatch slide stops when the leaves settle
+[PASS] DoorLeft slid open (X=-1.30 < -0.8)
+[PASS] DoorRight slid open (X=1.30 > 0.8)
+[PASS] Both sliding leaves retract below the surrounding concrete
+[SCREENSHOT] Headless mode: skipping visual pixel capture for: archive_lift_03_hatch_opened_descending.png
+
+--- [Step 6] Verifying Cage Descends into Shaft with Luggage ---
+[PASS] Cage descended smoothly into shaft
+[PASS] The winch motor runs while the cage descends
+[PASS] Luggage was carried down into shaft with cage
+[PASS] Cage descends more than eight meters (Y=-8.10)
+[PASS] Both wire ropes still reach their spreader sockets near the bottom
+[PASS] The cage leaves the loading level slowly and runs faster mid-shaft
+[PASS] The cage slows down before coming to rest at the bottom
+[PASS] Open hatch leaves clear the shaft
+[SCREENSHOT] Headless mode: skipping visual pixel capture for: archive_lift_04_bottom_archived.png
+
+--- [Step 7] Verifying Luggage Cleared at Shaft Bottom ---
+[EVENT] luggage_archived signal received with count: 2
+[PASS] luggage_archived signal emitted by lift system
+[PASS] The lift archives both cases from inside the cage
+[PASS] The winch motor stops when the cage reaches the shaft bottom
+[PASS] Luggage was removed/cleared from the world at shaft bottom
+[PASS] The second case was also cleared
+[PASS] Luggage outside the cage stays in the hangar
+
+--- [Step 8] Verifying Cage Ascent & Flush Floor Alignment ---
+[PASS] Lift cycle completed and system returned to idle
+[PASS] The winch motor runs again while the cage climbs
+[PASS] The winch motor is off after the cage returns
+[PASS] Cage returned to Y=0 exactly flush with floor (Y=0.0000)
+[PASS] RedButton reset to idle state
+[PASS] RedButton prompt restored to 'E  ·  Start Lift'
+
+--- [Step 9] Verifying Hatch Closes & Door Collision Holds ---
+[PASS] ArchiveHatch entered closed state
+[PASS] Closed hatch leaves physically seal the opening below the cage
+[PASS] Closed hatch collision holds: test body landed at Y=0.258 (>0.05) and did not fall through
+[SCREENSHOT] Headless mode: skipping visual pixel capture for: archive_lift_05_flush_and_closed_collision.png
+
+--- [Step 10] Verifying the F5 startup scene: res://scenes/ui/main_menu.tscn ---
+[PASS] The configured startup scene loads
+[PASS] The shift scene loads
+[PASS] The button is wired in the shift scene
+[PASS] A player can place luggage through the open cage entrance
+[PASS] Luggage placed with E registers inside the cage
+[PASS] A second piece of luggage can be loaded with E
+[PASS] Cage-side archive control is reachable by the real player ray
+[PASS] Both hatch leaves are exposed in the aisle from the button position
+[PASS] E starts the lift from the real player controller
+[PASS] The leaves are visibly partway open before the cage descends
+[PASS] The open shaft is clear in the full scene (hit: <null>)
+[PASS] Both loaded bags descend below the hangar floor before being archived
+[PASS] Both wire ropes remain connected while lowering luggage in the startup scene
+[PASS] The drums turn as the wire ropes pay out
+[SCREENSHOT] Headless mode: skipping visual pixel capture for: archive_lift_main_winch_descent.png
+[PASS] The hatch slides closed after the cage returns to loading height
+[PASS] The cage returns after archiving both bags loaded by the player
+[PASS] The player can start another cycle after the lift resets
+
+====================================================
+--- ARCHIVE LIFT SYSTEM QA RESULTS ---
+Passed checks: 71
+Failed checks: 0
+RESULT: PASS
+====================================================

@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+--- Running ArchiveCage Physics & Structure Test ---
+PASS: FloorCollision found with size: (2.4, 0.12, 1.86)
+PASS: ArchiveCage model loaded successfully.
+Drop body final Y relative to cage: 0.19904889166355
+PASS: Dynamic body successfully landed on cage floor! final_y = 0.19904889166355
+--- All tests PASSED! ---

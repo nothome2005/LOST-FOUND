@@ -1,0 +1,922 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+Loading resource: res://default_bus_layout.tres remapped: res://default_bus_layout.tres
+Completed load for: 'res://default_bus_layout.tres' remapped 'res://default_bus_layout.tres' at thread -1
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+Loading resource: res://_DevTest/test_cage_physics.gd remapped: res://_DevTest/test_cage_physics.gd
+Loading resource: res://resources/economy/equipment_catalog.tres remapped: res://resources/economy/equipment_catalog.tres
+Loading resource: res://scripts/resources/equipment_product.gd remapped: res://scripts/resources/equipment_product.gd
+Completed load for: 'res://scripts/resources/equipment_product.gd' remapped 'res://scripts/resources/equipment_product.gd' at thread -1
+Loading resource: res://scripts/resources/equipment_catalog.gd remapped: res://scripts/resources/equipment_catalog.gd
+Completed load for: 'res://scripts/resources/equipment_catalog.gd' remapped 'res://scripts/resources/equipment_catalog.gd' at thread -1
+Completed load for: 'res://resources/economy/equipment_catalog.tres' remapped 'res://resources/economy/equipment_catalog.tres' at thread -1
+Loading resource: res://resources/economy/arrival_directives.tres remapped: res://resources/economy/arrival_directives.tres
+Loading resource: res://scripts/resources/arrival_directives_data.gd remapped: res://scripts/resources/arrival_directives_data.gd
+Completed load for: 'res://scripts/resources/arrival_directives_data.gd' remapped 'res://scripts/resources/arrival_directives_data.gd' at thread -1
+Completed load for: 'res://resources/economy/arrival_directives.tres' remapped 'res://resources/economy/arrival_directives.tres' at thread -1
+Loading resource: res://resources/economy/achievement_catalog.tres remapped: res://resources/economy/achievement_catalog.tres
+Loading resource: res://scripts/resources/achievement_catalog.gd remapped: res://scripts/resources/achievement_catalog.gd
+Completed load for: 'res://scripts/resources/achievement_catalog.gd' remapped 'res://scripts/resources/achievement_catalog.gd' at thread -1
+Completed load for: 'res://resources/economy/achievement_catalog.tres' remapped 'res://resources/economy/achievement_catalog.tres' at thread -1
+Loading resource: res://resources/settings/settings_profile.tres remapped: res://resources/settings/settings_profile.tres
+Loading resource: res://scripts/settings/settings_profile.gd remapped: res://scripts/settings/settings_profile.gd
+Completed load for: 'res://scripts/settings/settings_profile.gd' remapped 'res://scripts/settings/settings_profile.gd' at thread -1
+Completed load for: 'res://resources/settings/settings_profile.tres' remapped 'res://resources/settings/settings_profile.tres' at thread -1
+Loading resource: res://resources/style_presets/visual_style_catalog.tres remapped: res://resources/style_presets/visual_style_catalog.tres
+Loading resource: res://scripts/resources/visual_style_catalog.gd remapped: res://scripts/resources/visual_style_catalog.gd
+Completed load for: 'res://scripts/resources/visual_style_catalog.gd' remapped 'res://scripts/resources/visual_style_catalog.gd' at thread -1
+Loading resource: res://resources/style_presets/preset_00_original.tres remapped: res://resources/style_presets/preset_00_original.tres
+Loading resource: res://resources/materials/world/warehouse_style.tres remapped: res://resources/materials/world/warehouse_style.tres
+Loading resource: res://resources/materials/world/warehouse_style.gdshader remapped: res://resources/materials/world/warehouse_style.gdshader
+Completed load for: 'res://resources/materials/world/warehouse_style.gdshader' remapped 'res://resources/materials/world/warehouse_style.gdshader' at thread -1
+Completed load for: 'res://resources/materials/world/warehouse_style.tres' remapped 'res://resources/materials/world/warehouse_style.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_00_original.tres' remapped 'res://resources/style_presets/preset_00_original.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_01_raw_pbr.tres remapped: res://resources/style_presets/preset_01_raw_pbr.tres
+Completed load for: 'res://resources/style_presets/preset_01_raw_pbr.tres' remapped 'res://resources/style_presets/preset_01_raw_pbr.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_02_realistic_cinematic.tres remapped: res://resources/style_presets/preset_02_realistic_cinematic.tres
+Loading resource: res://resources/style_presets/materials/realistic_cinematic.tres remapped: res://resources/style_presets/materials/realistic_cinematic.tres
+Loading resource: res://resources/style_presets/visual_style_post.gdshader remapped: res://resources/style_presets/visual_style_post.gdshader
+Completed load for: 'res://resources/style_presets/visual_style_post.gdshader' remapped 'res://resources/style_presets/visual_style_post.gdshader' at thread -1
+Completed load for: 'res://resources/style_presets/materials/realistic_cinematic.tres' remapped 'res://resources/style_presets/materials/realistic_cinematic.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_02_realistic_cinematic.tres' remapped 'res://resources/style_presets/preset_02_realistic_cinematic.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_03_painterly_ghibli.tres remapped: res://resources/style_presets/preset_03_painterly_ghibli.tres
+Loading resource: res://resources/style_presets/materials/painterly_ghibli.tres remapped: res://resources/style_presets/materials/painterly_ghibli.tres
+Completed load for: 'res://resources/style_presets/materials/painterly_ghibli.tres' remapped 'res://resources/style_presets/materials/painterly_ghibli.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_03_painterly_ghibli.tres' remapped 'res://resources/style_presets/preset_03_painterly_ghibli.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_04_anime_cel.tres remapped: res://resources/style_presets/preset_04_anime_cel.tres
+Loading resource: res://resources/style_presets/materials/anime_cel.tres remapped: res://resources/style_presets/materials/anime_cel.tres
+Completed load for: 'res://resources/style_presets/materials/anime_cel.tres' remapped 'res://resources/style_presets/materials/anime_cel.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_04_anime_cel.tres' remapped 'res://resources/style_presets/preset_04_anime_cel.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_05_cartoon_toon.tres remapped: res://resources/style_presets/preset_05_cartoon_toon.tres
+Loading resource: res://resources/style_presets/materials/cartoon_toon.tres remapped: res://resources/style_presets/materials/cartoon_toon.tres
+Completed load for: 'res://resources/style_presets/materials/cartoon_toon.tres' remapped 'res://resources/style_presets/materials/cartoon_toon.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_05_cartoon_toon.tres' remapped 'res://resources/style_presets/preset_05_cartoon_toon.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_06_realistic_luggage_outline.tres remapped: res://resources/style_presets/preset_06_realistic_luggage_outline.tres
+Loading resource: res://resources/style_presets/materials/realistic_luggage_outline.tres remapped: res://resources/style_presets/materials/realistic_luggage_outline.tres
+Loading resource: res://resources/style_presets/materials/luggage_stencil_outline.tres remapped: res://resources/style_presets/materials/luggage_stencil_outline.tres
+Loading resource: res://resources/style_presets/luggage_stencil_outline.gdshader remapped: res://resources/style_presets/luggage_stencil_outline.gdshader
+Completed load for: 'res://resources/style_presets/luggage_stencil_outline.gdshader' remapped 'res://resources/style_presets/luggage_stencil_outline.gdshader' at thread -1
+Completed load for: 'res://resources/style_presets/materials/luggage_stencil_outline.tres' remapped 'res://resources/style_presets/materials/luggage_stencil_outline.tres' at thread -1
+Completed load for: 'res://resources/style_presets/materials/realistic_luggage_outline.tres' remapped 'res://resources/style_presets/materials/realistic_luggage_outline.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_06_realistic_luggage_outline.tres' remapped 'res://resources/style_presets/preset_06_realistic_luggage_outline.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_07_grounded_pbr.tres remapped: res://resources/style_presets/preset_07_grounded_pbr.tres
+Loading resource: res://resources/style_presets/materials/grounded_pbr.tres remapped: res://resources/style_presets/materials/grounded_pbr.tres
+Completed load for: 'res://resources/style_presets/materials/grounded_pbr.tres' remapped 'res://resources/style_presets/materials/grounded_pbr.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_07_grounded_pbr.tres' remapped 'res://resources/style_presets/preset_07_grounded_pbr.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_08_painted_animation.tres remapped: res://resources/style_presets/preset_08_painted_animation.tres
+Loading resource: res://resources/style_presets/materials/painted_animation.tres remapped: res://resources/style_presets/materials/painted_animation.tres
+Completed load for: 'res://resources/style_presets/materials/painted_animation.tres' remapped 'res://resources/style_presets/materials/painted_animation.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_08_painted_animation.tres' remapped 'res://resources/style_presets/preset_08_painted_animation.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_09_aviation_cyanotype.tres remapped: res://resources/style_presets/preset_09_aviation_cyanotype.tres
+Loading resource: res://resources/style_presets/materials/aviation_cyanotype.tres remapped: res://resources/style_presets/materials/aviation_cyanotype.tres
+Loading resource: res://resources/style_presets/aviation_cyanotype.gdshader remapped: res://resources/style_presets/aviation_cyanotype.gdshader
+Completed load for: 'res://resources/style_presets/aviation_cyanotype.gdshader' remapped 'res://resources/style_presets/aviation_cyanotype.gdshader' at thread -1
+Completed load for: 'res://resources/style_presets/materials/aviation_cyanotype.tres' remapped 'res://resources/style_presets/materials/aviation_cyanotype.tres' at thread -1
+Loading resource: res://resources/world/cyanotype_airfield_environment.tres remapped: res://resources/world/cyanotype_airfield_environment.tres
+Loading resource: res://resources/world/cyanotype_night_sky.tres remapped: res://resources/world/cyanotype_night_sky.tres
+Loading resource: res://resources/world/cyanotype_night_sky.gdshader remapped: res://resources/world/cyanotype_night_sky.gdshader
+Completed load for: 'res://resources/world/cyanotype_night_sky.gdshader' remapped 'res://resources/world/cyanotype_night_sky.gdshader' at thread -1
+Loading resource: res://assets/textures/world/cyanotype_moon_full.png remapped: res://assets/textures/world/cyanotype_moon_full.png
+Loading resource: res://.godot/imported/cyanotype_moon_full.png-053b88d5bb9d563fc1e6db534bbce76f.ctex remapped: res://.godot/imported/cyanotype_moon_full.png-053b88d5bb9d563fc1e6db534bbce76f.ctex
+Completed load for: 'res://assets/textures/world/cyanotype_moon_full.png' remapped 'res://assets/textures/world/cyanotype_moon_full.png' at thread -1
+Loading resource: res://assets/textures/world/cyanotype_moon_shaded.png remapped: res://assets/textures/world/cyanotype_moon_shaded.png
+Loading resource: res://.godot/imported/cyanotype_moon_shaded.png-62003db429f507fc86bd0513037b4bfc.ctex remapped: res://.godot/imported/cyanotype_moon_shaded.png-62003db429f507fc86bd0513037b4bfc.ctex
+Completed load for: 'res://assets/textures/world/cyanotype_moon_shaded.png' remapped 'res://assets/textures/world/cyanotype_moon_shaded.png' at thread -1
+Completed load for: 'res://resources/world/cyanotype_night_sky.tres' remapped 'res://resources/world/cyanotype_night_sky.tres' at thread -1
+Completed load for: 'res://resources/world/cyanotype_airfield_environment.tres' remapped 'res://resources/world/cyanotype_airfield_environment.tres' at thread -1
+Loading resource: res://scenes/world/cyanotype_airfield_lighting.tscn remapped: res://scenes/world/cyanotype_airfield_lighting.tscn
+Loading resource: res://assets/3d/environment/hangar_sunshaft/hangar_sunshaft.glb remapped: res://assets/3d/environment/hangar_sunshaft/hangar_sunshaft.glb
+Loading resource: res://.godot/imported/hangar_sunshaft.glb-8aec077b2e391cc5dac7c516a43a3d90.scn remapped: res://.godot/imported/hangar_sunshaft.glb-8aec077b2e391cc5dac7c516a43a3d90.scn
+Loading resource: res://resources/materials/world/sunshaft.tres remapped: res://resources/materials/world/sunshaft.tres
+Loading resource: res://resources/materials/world/sunshaft.gdshader remapped: res://resources/materials/world/sunshaft.gdshader
+Completed load for: 'res://resources/materials/world/sunshaft.gdshader' remapped 'res://resources/materials/world/sunshaft.gdshader' at thread -1
+Completed load for: 'res://resources/materials/world/sunshaft.tres' remapped 'res://resources/materials/world/sunshaft.tres' at thread -1
+Completed load for: 'res://assets/3d/environment/hangar_sunshaft/hangar_sunshaft.glb' remapped 'res://assets/3d/environment/hangar_sunshaft/hangar_sunshaft.glb' at thread -1
+Loading resource: res://resources/materials/world/moonshaft.tres remapped: res://resources/materials/world/moonshaft.tres
+Completed load for: 'res://resources/materials/world/moonshaft.tres' remapped 'res://resources/materials/world/moonshaft.tres' at thread -1
+Completed load for: 'res://scenes/world/cyanotype_airfield_lighting.tscn' remapped 'res://scenes/world/cyanotype_airfield_lighting.tscn' at thread -1
+Completed load for: 'res://resources/style_presets/preset_09_aviation_cyanotype.tres' remapped 'res://resources/style_presets/preset_09_aviation_cyanotype.tres' at thread -1
+Loading resource: res://resources/style_presets/preset_10_photoreal_hangar.tres remapped: res://resources/style_presets/preset_10_photoreal_hangar.tres
+Loading resource: res://resources/style_presets/materials/photoreal_hangar.tres remapped: res://resources/style_presets/materials/photoreal_hangar.tres
+Completed load for: 'res://resources/style_presets/materials/photoreal_hangar.tres' remapped 'res://resources/style_presets/materials/photoreal_hangar.tres' at thread -1
+Loading resource: res://resources/world/photoreal_hangar_environment.tres remapped: res://resources/world/photoreal_hangar_environment.tres
+Completed load for: 'res://resources/world/photoreal_hangar_environment.tres' remapped 'res://resources/world/photoreal_hangar_environment.tres' at thread -1
+Completed load for: 'res://resources/style_presets/preset_10_photoreal_hangar.tres' remapped 'res://resources/style_presets/preset_10_photoreal_hangar.tres' at thread -1
+Completed load for: 'res://resources/style_presets/visual_style_catalog.tres' remapped 'res://resources/style_presets/visual_style_catalog.tres' at thread -1
+Loading resource: res://resources/style_presets/materials/luggage_stencil_write.tres remapped: res://resources/style_presets/materials/luggage_stencil_write.tres
+Loading resource: res://resources/style_presets/luggage_stencil_write.gdshader remapped: res://resources/style_presets/luggage_stencil_write.gdshader
+Completed load for: 'res://resources/style_presets/luggage_stencil_write.gdshader' remapped 'res://resources/style_presets/luggage_stencil_write.gdshader' at thread -1
+Completed load for: 'res://resources/style_presets/materials/luggage_stencil_write.tres' remapped 'res://resources/style_presets/materials/luggage_stencil_write.tres' at thread -1
+Loading resource: res://scenes/items/find_item.tscn remapped: res://scenes/items/find_item.tscn
+Loading resource: res://scenes/items/find_item.gd remapped: res://scenes/items/find_item.gd
+Completed load for: 'res://scenes/items/find_item.gd' remapped 'res://scenes/items/find_item.gd' at thread -1
+Loading resource: res://resources/audio/cloth_rustles.tres remapped: res://resources/audio/cloth_rustles.tres
+Loading resource: res://assets/audio/cloth_rustle_1.wav remapped: res://assets/audio/cloth_rustle_1.wav
+Loading resource: res://.godot/imported/cloth_rustle_1.wav-f6d3329fdab393ce022894a454ca726e.sample remapped: res://.godot/imported/cloth_rustle_1.wav-f6d3329fdab393ce022894a454ca726e.sample
+Completed load for: 'res://assets/audio/cloth_rustle_1.wav' remapped 'res://assets/audio/cloth_rustle_1.wav' at thread -1
+Loading resource: res://assets/audio/cloth_rustle_2.wav remapped: res://assets/audio/cloth_rustle_2.wav
+Loading resource: res://.godot/imported/cloth_rustle_2.wav-7d0a984481bfc1e029e547cad1f369fc.sample remapped: res://.godot/imported/cloth_rustle_2.wav-7d0a984481bfc1e029e547cad1f369fc.sample
+Completed load for: 'res://assets/audio/cloth_rustle_2.wav' remapped 'res://assets/audio/cloth_rustle_2.wav' at thread -1
+Loading resource: res://assets/audio/cloth_rustle_3.wav remapped: res://assets/audio/cloth_rustle_3.wav
+Loading resource: res://.godot/imported/cloth_rustle_3.wav-df7a2526bafcf50b5994c7c661b0312d.sample remapped: res://.godot/imported/cloth_rustle_3.wav-df7a2526bafcf50b5994c7c661b0312d.sample
+Completed load for: 'res://assets/audio/cloth_rustle_3.wav' remapped 'res://assets/audio/cloth_rustle_3.wav' at thread -1
+Loading resource: res://assets/audio/cloth_rustle_4.wav remapped: res://assets/audio/cloth_rustle_4.wav
+Loading resource: res://.godot/imported/cloth_rustle_4.wav-1a9d8f285f04caf8b699fe052dba7d9f.sample remapped: res://.godot/imported/cloth_rustle_4.wav-1a9d8f285f04caf8b699fe052dba7d9f.sample
+Completed load for: 'res://assets/audio/cloth_rustle_4.wav' remapped 'res://assets/audio/cloth_rustle_4.wav' at thread -1
+Completed load for: 'res://resources/audio/cloth_rustles.tres' remapped 'res://resources/audio/cloth_rustles.tres' at thread -1
+Loading resource: res://resources/audio/bag_drops.tres remapped: res://resources/audio/bag_drops.tres
+Loading resource: res://assets/audio/bag_drop_1.wav remapped: res://assets/audio/bag_drop_1.wav
+Loading resource: res://.godot/imported/bag_drop_1.wav-039fa17ed756779cbc09f1426ba7404d.sample remapped: res://.godot/imported/bag_drop_1.wav-039fa17ed756779cbc09f1426ba7404d.sample
+Completed load for: 'res://assets/audio/bag_drop_1.wav' remapped 'res://assets/audio/bag_drop_1.wav' at thread -1
+Loading resource: res://assets/audio/bag_drop_2.wav remapped: res://assets/audio/bag_drop_2.wav
+Loading resource: res://.godot/imported/bag_drop_2.wav-b09beb5eaf96a89d0b887c9e99c1a5f0.sample remapped: res://.godot/imported/bag_drop_2.wav-b09beb5eaf96a89d0b887c9e99c1a5f0.sample
+Completed load for: 'res://assets/audio/bag_drop_2.wav' remapped 'res://assets/audio/bag_drop_2.wav' at thread -1
+Loading resource: res://assets/audio/bag_drop_3.wav remapped: res://assets/audio/bag_drop_3.wav
+Loading resource: res://.godot/imported/bag_drop_3.wav-a1c776b7e39cc25e5c95e3c99539073a.sample remapped: res://.godot/imported/bag_drop_3.wav-a1c776b7e39cc25e5c95e3c99539073a.sample
+Completed load for: 'res://assets/audio/bag_drop_3.wav' remapped 'res://assets/audio/bag_drop_3.wav' at thread -1
+Completed load for: 'res://resources/audio/bag_drops.tres' remapped 'res://resources/audio/bag_drops.tres' at thread -1
+Loading resource: res://assets/audio/soda_fizz.wav remapped: res://assets/audio/soda_fizz.wav
+Loading resource: res://.godot/imported/soda_fizz.wav-62238e186d9a9331fd9988153326f910.sample remapped: res://.godot/imported/soda_fizz.wav-62238e186d9a9331fd9988153326f910.sample
+Completed load for: 'res://assets/audio/soda_fizz.wav' remapped 'res://assets/audio/soda_fizz.wav' at thread -1
+Completed load for: 'res://scenes/items/find_item.tscn' remapped 'res://scenes/items/find_item.tscn' at thread -1
+Loading resource: res://resources/fonts/font_chalk.tres remapped: res://resources/fonts/font_chalk.tres
+Completed load for: 'res://resources/fonts/font_chalk.tres' remapped 'res://resources/fonts/font_chalk.tres' at thread -1
+Loading resource: res://resources/fonts/font_marker.tres remapped: res://resources/fonts/font_marker.tres
+Completed load for: 'res://resources/fonts/font_marker.tres' remapped 'res://resources/fonts/font_marker.tres' at thread -1
+Completed load for: 'res://_DevTest/test_cage_physics.gd' remapped 'res://_DevTest/test_cage_physics.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+--- Running ArchiveCage Physics & Structure Test ---
+Loading resource: res://scenes/world/hangar.tscn remapped: res://scenes/world/hangar.tscn
+Loading resource: res://scenes/world/hangar.lmbake remapped: res://scenes/world/hangar.lmbake
+Loading resource: res://scenes/world/hangar.exr remapped: res://scenes/world/hangar.exr
+Loading resource: res://.godot/imported/hangar.exr-5d51e31ea19a237a4583067b40d50852.bptc.ctexarray remapped: res://.godot/imported/hangar.exr-5d51e31ea19a237a4583067b40d50852.bptc.ctexarray
+Completed load for: 'res://scenes/world/hangar.exr' remapped 'res://scenes/world/hangar.exr' at thread -1
+Completed load for: 'res://scenes/world/hangar.lmbake' remapped 'res://scenes/world/hangar.lmbake' at thread -1
+Loading resource: res://resources/world/airfield_environment.tres remapped: res://resources/world/airfield_environment.tres
+Loading resource: res://resources/world/morning_sky.tres remapped: res://resources/world/morning_sky.tres
+Completed load for: 'res://resources/world/morning_sky.tres' remapped 'res://resources/world/morning_sky.tres' at thread -1
+Completed load for: 'res://resources/world/airfield_environment.tres' remapped 'res://resources/world/airfield_environment.tres' at thread -1
+Loading resource: res://scripts/world/environment_blender.gd remapped: res://scripts/world/environment_blender.gd
+Loading resource: res://resources/materials/world/hangar_glazing.tres remapped: res://resources/materials/world/hangar_glazing.tres
+Loading resource: res://resources/materials/world/hangar_glazing.gdshader remapped: res://resources/materials/world/hangar_glazing.gdshader
+Completed load for: 'res://resources/materials/world/hangar_glazing.gdshader' remapped 'res://resources/materials/world/hangar_glazing.gdshader' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_glazing.tres' remapped 'res://resources/materials/world/hangar_glazing.tres' at thread -1
+Completed load for: 'res://scripts/world/environment_blender.gd' remapped 'res://scripts/world/environment_blender.gd' at thread -1
+Loading resource: res://assets/3d/environment/hangar_floor/hangar_floor.glb remapped: res://assets/3d/environment/hangar_floor/hangar_floor.glb
+Loading resource: res://.godot/imported/hangar_floor.glb-df3bf6e9b60c75182636ab8507ca7630.scn remapped: res://.godot/imported/hangar_floor.glb-df3bf6e9b60c75182636ab8507ca7630.scn
+Loading resource: res://resources/materials/world/hangar_concrete.tres remapped: res://resources/materials/world/hangar_concrete.tres
+Loading resource: res://resources/materials/world/scanned_concrete.gdshader remapped: res://resources/materials/world/scanned_concrete.gdshader
+Completed load for: 'res://resources/materials/world/scanned_concrete.gdshader' remapped 'res://resources/materials/world/scanned_concrete.gdshader' at thread -1
+Loading resource: res://assets/textures/world/hangar_scans/concrete_floor_worn_001_diff_4k.jpg remapped: res://assets/textures/world/hangar_scans/concrete_floor_worn_001_diff_4k.jpg
+Loading resource: res://.godot/imported/concrete_floor_worn_001_diff_4k.jpg-1e33ecc68b15fc2f8c8faedc0dab219e.bptc.ctex remapped: res://.godot/imported/concrete_floor_worn_001_diff_4k.jpg-1e33ecc68b15fc2f8c8faedc0dab219e.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_scans/concrete_floor_worn_001_diff_4k.jpg' remapped 'res://assets/textures/world/hangar_scans/concrete_floor_worn_001_diff_4k.jpg' at thread -1
+Loading resource: res://assets/textures/world/hangar_scans/concrete_floor_worn_001_nor_gl_4k.jpg remapped: res://assets/textures/world/hangar_scans/concrete_floor_worn_001_nor_gl_4k.jpg
+Loading resource: res://.godot/imported/concrete_floor_worn_001_nor_gl_4k.jpg-c003e1d8608880e35407522556863bac.s3tc.ctex remapped: res://.godot/imported/concrete_floor_worn_001_nor_gl_4k.jpg-c003e1d8608880e35407522556863bac.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_scans/concrete_floor_worn_001_nor_gl_4k.jpg' remapped 'res://assets/textures/world/hangar_scans/concrete_floor_worn_001_nor_gl_4k.jpg' at thread -1
+Loading resource: res://assets/textures/world/hangar_scans/concrete_floor_worn_001_arm_2k.jpg remapped: res://assets/textures/world/hangar_scans/concrete_floor_worn_001_arm_2k.jpg
+Loading resource: res://.godot/imported/concrete_floor_worn_001_arm_2k.jpg-4ff1351034d47a7b2d63c428166200be.s3tc.ctex remapped: res://.godot/imported/concrete_floor_worn_001_arm_2k.jpg-4ff1351034d47a7b2d63c428166200be.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_scans/concrete_floor_worn_001_arm_2k.jpg' remapped 'res://assets/textures/world/hangar_scans/concrete_floor_worn_001_arm_2k.jpg' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_concrete.tres' remapped 'res://resources/materials/world/hangar_concrete.tres' at thread -1
+Loading resource: res://resources/materials/world/hangar_steel.tres remapped: res://resources/materials/world/hangar_steel.tres
+Loading resource: res://resources/materials/world/hangar_surface.gdshader remapped: res://resources/materials/world/hangar_surface.gdshader
+Completed load for: 'res://resources/materials/world/hangar_surface.gdshader' remapped 'res://resources/materials/world/hangar_surface.gdshader' at thread -1
+Loading resource: res://assets/textures/world/hangar_steel_albedo.png remapped: res://assets/textures/world/hangar_steel_albedo.png
+Loading resource: res://.godot/imported/hangar_steel_albedo.png-ded7f5d6ea48d39a4d6028f0fea76584.bptc.ctex remapped: res://.godot/imported/hangar_steel_albedo.png-ded7f5d6ea48d39a4d6028f0fea76584.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_steel_albedo.png' remapped 'res://assets/textures/world/hangar_steel_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_steel_orm.png remapped: res://assets/textures/world/hangar_steel_orm.png
+Loading resource: res://.godot/imported/hangar_steel_orm.png-970dc982c6766962a7ca86d99f3b6ea9.s3tc.ctex remapped: res://.godot/imported/hangar_steel_orm.png-970dc982c6766962a7ca86d99f3b6ea9.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_steel_orm.png' remapped 'res://assets/textures/world/hangar_steel_orm.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_steel_normal.png remapped: res://assets/textures/world/hangar_steel_normal.png
+Loading resource: res://.godot/imported/hangar_steel_normal.png-0bc7115c709154128ad3dcd0efa4c846.s3tc.ctex remapped: res://.godot/imported/hangar_steel_normal.png-0bc7115c709154128ad3dcd0efa4c846.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_steel_normal.png' remapped 'res://assets/textures/world/hangar_steel_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_steel.tres' remapped 'res://resources/materials/world/hangar_steel.tres' at thread -1
+Loading resource: res://resources/materials/world/hangar_lane_paint.tres remapped: res://resources/materials/world/hangar_lane_paint.tres
+Loading resource: res://assets/textures/world/hangar_lane_paint_albedo.png remapped: res://assets/textures/world/hangar_lane_paint_albedo.png
+Loading resource: res://.godot/imported/hangar_lane_paint_albedo.png-68df9fb5f11760bcc5fe03655a18d899.bptc.ctex remapped: res://.godot/imported/hangar_lane_paint_albedo.png-68df9fb5f11760bcc5fe03655a18d899.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_lane_paint_albedo.png' remapped 'res://assets/textures/world/hangar_lane_paint_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_lane_paint_orm.png remapped: res://assets/textures/world/hangar_lane_paint_orm.png
+Loading resource: res://.godot/imported/hangar_lane_paint_orm.png-1a2bba5d56fe7310035fedc66187a7a2.s3tc.ctex remapped: res://.godot/imported/hangar_lane_paint_orm.png-1a2bba5d56fe7310035fedc66187a7a2.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_lane_paint_orm.png' remapped 'res://assets/textures/world/hangar_lane_paint_orm.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_lane_paint_normal.png remapped: res://assets/textures/world/hangar_lane_paint_normal.png
+Loading resource: res://.godot/imported/hangar_lane_paint_normal.png-fe31981e35445b4e22c7d1bdf807c597.s3tc.ctex remapped: res://.godot/imported/hangar_lane_paint_normal.png-fe31981e35445b4e22c7d1bdf807c597.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_lane_paint_normal.png' remapped 'res://assets/textures/world/hangar_lane_paint_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_lane_paint.tres' remapped 'res://resources/materials/world/hangar_lane_paint.tres' at thread -1
+Completed load for: 'res://assets/3d/environment/hangar_floor/hangar_floor.glb' remapped 'res://assets/3d/environment/hangar_floor/hangar_floor.glb' at thread -1
+Loading resource: res://resources/world/hangar_environment.tres remapped: res://resources/world/hangar_environment.tres
+Completed load for: 'res://resources/world/hangar_environment.tres' remapped 'res://resources/world/hangar_environment.tres' at thread -1
+Loading resource: res://assets/3d/environment/hangar_wall/hangar_wall.glb remapped: res://assets/3d/environment/hangar_wall/hangar_wall.glb
+Loading resource: res://.godot/imported/hangar_wall.glb-b17a5029661a55b8097d3f34ed302568.scn remapped: res://.godot/imported/hangar_wall.glb-b17a5029661a55b8097d3f34ed302568.scn
+Loading resource: res://resources/materials/world/hangar_plinth.tres remapped: res://resources/materials/world/hangar_plinth.tres
+Loading resource: res://assets/textures/world/hangar_scans/concrete_wall_007_diff_2k.jpg remapped: res://assets/textures/world/hangar_scans/concrete_wall_007_diff_2k.jpg
+Loading resource: res://.godot/imported/concrete_wall_007_diff_2k.jpg-6892132d3cb84e6f6d5b550b7ddad388.bptc.ctex remapped: res://.godot/imported/concrete_wall_007_diff_2k.jpg-6892132d3cb84e6f6d5b550b7ddad388.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_scans/concrete_wall_007_diff_2k.jpg' remapped 'res://assets/textures/world/hangar_scans/concrete_wall_007_diff_2k.jpg' at thread -1
+Loading resource: res://assets/textures/world/hangar_scans/concrete_wall_007_nor_gl_2k.jpg remapped: res://assets/textures/world/hangar_scans/concrete_wall_007_nor_gl_2k.jpg
+Loading resource: res://.godot/imported/concrete_wall_007_nor_gl_2k.jpg-8b4a4acd0892d40625eab5cc647a0600.s3tc.ctex remapped: res://.godot/imported/concrete_wall_007_nor_gl_2k.jpg-8b4a4acd0892d40625eab5cc647a0600.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_scans/concrete_wall_007_nor_gl_2k.jpg' remapped 'res://assets/textures/world/hangar_scans/concrete_wall_007_nor_gl_2k.jpg' at thread -1
+Loading resource: res://assets/textures/world/hangar_scans/concrete_wall_007_arm_2k.jpg remapped: res://assets/textures/world/hangar_scans/concrete_wall_007_arm_2k.jpg
+Loading resource: res://.godot/imported/concrete_wall_007_arm_2k.jpg-4a6b88ddd3b72ecd4a9d2251d641ee49.s3tc.ctex remapped: res://.godot/imported/concrete_wall_007_arm_2k.jpg-4a6b88ddd3b72ecd4a9d2251d641ee49.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_scans/concrete_wall_007_arm_2k.jpg' remapped 'res://assets/textures/world/hangar_scans/concrete_wall_007_arm_2k.jpg' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_plinth.tres' remapped 'res://resources/materials/world/hangar_plinth.tres' at thread -1
+Loading resource: res://resources/materials/world/hangar_wall_panels.tres remapped: res://resources/materials/world/hangar_wall_panels.tres
+Loading resource: res://assets/textures/world/hangar_wall_panels_albedo.png remapped: res://assets/textures/world/hangar_wall_panels_albedo.png
+Loading resource: res://.godot/imported/hangar_wall_panels_albedo.png-0d431d5070fc1d547437b0534d83b79f.s3tc.ctex remapped: res://.godot/imported/hangar_wall_panels_albedo.png-0d431d5070fc1d547437b0534d83b79f.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_wall_panels_albedo.png' remapped 'res://assets/textures/world/hangar_wall_panels_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_wall_panels_orm.png remapped: res://assets/textures/world/hangar_wall_panels_orm.png
+Loading resource: res://.godot/imported/hangar_wall_panels_orm.png-fcc1c7844af7dfd890ffcde4c78b180a.s3tc.ctex remapped: res://.godot/imported/hangar_wall_panels_orm.png-fcc1c7844af7dfd890ffcde4c78b180a.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_wall_panels_orm.png' remapped 'res://assets/textures/world/hangar_wall_panels_orm.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_wall_panels_normal.png remapped: res://assets/textures/world/hangar_wall_panels_normal.png
+Loading resource: res://.godot/imported/hangar_wall_panels_normal.png-ec0df4ea0817f11732924e17ee30b307.s3tc.ctex remapped: res://.godot/imported/hangar_wall_panels_normal.png-ec0df4ea0817f11732924e17ee30b307.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_wall_panels_normal.png' remapped 'res://assets/textures/world/hangar_wall_panels_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_wall_panels.tres' remapped 'res://resources/materials/world/hangar_wall_panels.tres' at thread -1
+Completed load for: 'res://assets/3d/environment/hangar_wall/hangar_wall.glb' remapped 'res://assets/3d/environment/hangar_wall/hangar_wall.glb' at thread -1
+Loading resource: res://assets/3d/environment/hangar_frame/hangar_frame.glb remapped: res://assets/3d/environment/hangar_frame/hangar_frame.glb
+Loading resource: res://.godot/imported/hangar_frame.glb-3c6ad3eafc1492f40ca56f70b94c1549.scn remapped: res://.godot/imported/hangar_frame.glb-3c6ad3eafc1492f40ca56f70b94c1549.scn
+Loading resource: res://resources/materials/world/hangar_steel_graphite.tres remapped: res://resources/materials/world/hangar_steel_graphite.tres
+Completed load for: 'res://resources/materials/world/hangar_steel_graphite.tres' remapped 'res://resources/materials/world/hangar_steel_graphite.tres' at thread -1
+Completed load for: 'res://assets/3d/environment/hangar_frame/hangar_frame.glb' remapped 'res://assets/3d/environment/hangar_frame/hangar_frame.glb' at thread -1
+Loading resource: res://assets/3d/environment/hangar_roof/hangar_roof.glb remapped: res://assets/3d/environment/hangar_roof/hangar_roof.glb
+Loading resource: res://.godot/imported/hangar_roof.glb-b911630a025415e594e8e20d32c20227.scn remapped: res://.godot/imported/hangar_roof.glb-b911630a025415e594e8e20d32c20227.scn
+Loading resource: res://resources/materials/world/hangar_roof_rust.tres remapped: res://resources/materials/world/hangar_roof_rust.tres
+Loading resource: res://assets/textures/world/hangar_roof_rust_albedo.png remapped: res://assets/textures/world/hangar_roof_rust_albedo.png
+Loading resource: res://.godot/imported/hangar_roof_rust_albedo.png-0c8311158472b8574559212c86530a27.s3tc.ctex remapped: res://.godot/imported/hangar_roof_rust_albedo.png-0c8311158472b8574559212c86530a27.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_roof_rust_albedo.png' remapped 'res://assets/textures/world/hangar_roof_rust_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_roof_rust_orm.png remapped: res://assets/textures/world/hangar_roof_rust_orm.png
+Loading resource: res://.godot/imported/hangar_roof_rust_orm.png-2ccd01b0fb8fb8c8d115bd4101d4aaf3.s3tc.ctex remapped: res://.godot/imported/hangar_roof_rust_orm.png-2ccd01b0fb8fb8c8d115bd4101d4aaf3.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_roof_rust_orm.png' remapped 'res://assets/textures/world/hangar_roof_rust_orm.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_roof_rust_normal.png remapped: res://assets/textures/world/hangar_roof_rust_normal.png
+Loading resource: res://.godot/imported/hangar_roof_rust_normal.png-7635b1e680ead0c644a047346b73bdc8.s3tc.ctex remapped: res://.godot/imported/hangar_roof_rust_normal.png-7635b1e680ead0c644a047346b73bdc8.s3tc.ctex
+Completed load for: 'res://assets/textures/world/hangar_roof_rust_normal.png' remapped 'res://assets/textures/world/hangar_roof_rust_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_roof_rust.tres' remapped 'res://resources/materials/world/hangar_roof_rust.tres' at thread -1
+Completed load for: 'res://assets/3d/environment/hangar_roof/hangar_roof.glb' remapped 'res://assets/3d/environment/hangar_roof/hangar_roof.glb' at thread -1
+Loading resource: res://assets/3d/equipment/workbench/workbench.glb remapped: res://assets/3d/equipment/workbench/workbench.glb
+Loading resource: res://.godot/imported/workbench.glb-d2df78b20c976f1eb737fc5cb8182ab4.scn remapped: res://.godot/imported/workbench.glb-d2df78b20c976f1eb737fc5cb8182ab4.scn
+Loading resource: res://resources/materials/world/workbench_coated_steel.tres remapped: res://resources/materials/world/workbench_coated_steel.tres
+Loading resource: res://assets/textures/world/workbench_coated_steel_albedo.png remapped: res://assets/textures/world/workbench_coated_steel_albedo.png
+Loading resource: res://.godot/imported/workbench_coated_steel_albedo.png-68744d524028714b38c465367a96298d.s3tc.ctex remapped: res://.godot/imported/workbench_coated_steel_albedo.png-68744d524028714b38c465367a96298d.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_coated_steel_albedo.png' remapped 'res://assets/textures/world/workbench_coated_steel_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/workbench_coated_steel_orm.png remapped: res://assets/textures/world/workbench_coated_steel_orm.png
+Loading resource: res://.godot/imported/workbench_coated_steel_orm.png-4ffb0aaa222083eba6fcc23958410b74.s3tc.ctex remapped: res://.godot/imported/workbench_coated_steel_orm.png-4ffb0aaa222083eba6fcc23958410b74.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_coated_steel_orm.png' remapped 'res://assets/textures/world/workbench_coated_steel_orm.png' at thread -1
+Loading resource: res://assets/textures/world/workbench_coated_steel_normal.png remapped: res://assets/textures/world/workbench_coated_steel_normal.png
+Loading resource: res://.godot/imported/workbench_coated_steel_normal.png-097f51092d89e419fc14b00df3a95a14.s3tc.ctex remapped: res://.godot/imported/workbench_coated_steel_normal.png-097f51092d89e419fc14b00df3a95a14.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_coated_steel_normal.png' remapped 'res://assets/textures/world/workbench_coated_steel_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/workbench_coated_steel.tres' remapped 'res://resources/materials/world/workbench_coated_steel.tres' at thread -1
+Loading resource: res://resources/materials/world/workbench_rubber.tres remapped: res://resources/materials/world/workbench_rubber.tres
+Loading resource: res://assets/textures/world/workbench_rubber_albedo.png remapped: res://assets/textures/world/workbench_rubber_albedo.png
+Loading resource: res://.godot/imported/workbench_rubber_albedo.png-b17a451e628bc39a1aee8b70666a4f27.s3tc.ctex remapped: res://.godot/imported/workbench_rubber_albedo.png-b17a451e628bc39a1aee8b70666a4f27.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_rubber_albedo.png' remapped 'res://assets/textures/world/workbench_rubber_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/workbench_rubber_orm.png remapped: res://assets/textures/world/workbench_rubber_orm.png
+Loading resource: res://.godot/imported/workbench_rubber_orm.png-163a0a82a9fb4f926c304446da126dc2.s3tc.ctex remapped: res://.godot/imported/workbench_rubber_orm.png-163a0a82a9fb4f926c304446da126dc2.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_rubber_orm.png' remapped 'res://assets/textures/world/workbench_rubber_orm.png' at thread -1
+Loading resource: res://assets/textures/world/workbench_rubber_normal.png remapped: res://assets/textures/world/workbench_rubber_normal.png
+Loading resource: res://.godot/imported/workbench_rubber_normal.png-c612dd88f96be57a36277cc3d7d33ae4.s3tc.ctex remapped: res://.godot/imported/workbench_rubber_normal.png-c612dd88f96be57a36277cc3d7d33ae4.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_rubber_normal.png' remapped 'res://assets/textures/world/workbench_rubber_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/workbench_rubber.tres' remapped 'res://resources/materials/world/workbench_rubber.tres' at thread -1
+Loading resource: res://resources/materials/world/workbench_laminate.tres remapped: res://resources/materials/world/workbench_laminate.tres
+Loading resource: res://assets/textures/world/workbench_laminate_albedo.png remapped: res://assets/textures/world/workbench_laminate_albedo.png
+Loading resource: res://.godot/imported/workbench_laminate_albedo.png-979bd833b80ccd9cdd429f67520ecf42.s3tc.ctex remapped: res://.godot/imported/workbench_laminate_albedo.png-979bd833b80ccd9cdd429f67520ecf42.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_laminate_albedo.png' remapped 'res://assets/textures/world/workbench_laminate_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/workbench_laminate_orm.png remapped: res://assets/textures/world/workbench_laminate_orm.png
+Loading resource: res://.godot/imported/workbench_laminate_orm.png-18351d0bc20a4e4b383cccd995f95784.s3tc.ctex remapped: res://.godot/imported/workbench_laminate_orm.png-18351d0bc20a4e4b383cccd995f95784.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_laminate_orm.png' remapped 'res://assets/textures/world/workbench_laminate_orm.png' at thread -1
+Loading resource: res://assets/textures/world/workbench_laminate_normal.png remapped: res://assets/textures/world/workbench_laminate_normal.png
+Loading resource: res://.godot/imported/workbench_laminate_normal.png-4d8c8d1195f54fe7063e639b61795736.s3tc.ctex remapped: res://.godot/imported/workbench_laminate_normal.png-4d8c8d1195f54fe7063e639b61795736.s3tc.ctex
+Completed load for: 'res://assets/textures/world/workbench_laminate_normal.png' remapped 'res://assets/textures/world/workbench_laminate_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/workbench_laminate.tres' remapped 'res://resources/materials/world/workbench_laminate.tres' at thread -1
+Completed load for: 'res://assets/3d/equipment/workbench/workbench.glb' remapped 'res://assets/3d/equipment/workbench/workbench.glb' at thread -1
+Loading resource: res://assets/3d/equipment/intake_tray/intake_tray.glb remapped: res://assets/3d/equipment/intake_tray/intake_tray.glb
+Loading resource: res://.godot/imported/intake_tray.glb-b5f2fbcf7df6511cd39d150beeb5fd05.scn remapped: res://.godot/imported/intake_tray.glb-b5f2fbcf7df6511cd39d150beeb5fd05.scn
+Completed load for: 'res://assets/3d/equipment/intake_tray/intake_tray.glb' remapped 'res://assets/3d/equipment/intake_tray/intake_tray.glb' at thread -1
+Loading resource: res://assets/3d/equipment/claims_board/claims_board.glb remapped: res://assets/3d/equipment/claims_board/claims_board.glb
+Loading resource: res://.godot/imported/claims_board.glb-477bf096f0ab9445f1745c0d51cc8b8d.scn remapped: res://.godot/imported/claims_board.glb-477bf096f0ab9445f1745c0d51cc8b8d.scn
+Loading resource: res://resources/materials/world/claims_board_cork.tres remapped: res://resources/materials/world/claims_board_cork.tres
+Loading resource: res://assets/textures/world/claims_board_cork_albedo.png remapped: res://assets/textures/world/claims_board_cork_albedo.png
+Loading resource: res://.godot/imported/claims_board_cork_albedo.png-267216c2dc2a0dd06f094f1b96c90548.s3tc.ctex remapped: res://.godot/imported/claims_board_cork_albedo.png-267216c2dc2a0dd06f094f1b96c90548.s3tc.ctex
+Completed load for: 'res://assets/textures/world/claims_board_cork_albedo.png' remapped 'res://assets/textures/world/claims_board_cork_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/claims_board_cork_orm.png remapped: res://assets/textures/world/claims_board_cork_orm.png
+Loading resource: res://.godot/imported/claims_board_cork_orm.png-df5ac554e83900819fc593458b62868d.s3tc.ctex remapped: res://.godot/imported/claims_board_cork_orm.png-df5ac554e83900819fc593458b62868d.s3tc.ctex
+Completed load for: 'res://assets/textures/world/claims_board_cork_orm.png' remapped 'res://assets/textures/world/claims_board_cork_orm.png' at thread -1
+Loading resource: res://assets/textures/world/claims_board_cork_normal.png remapped: res://assets/textures/world/claims_board_cork_normal.png
+Loading resource: res://.godot/imported/claims_board_cork_normal.png-82f418a57f3144e428656542d851b6de.s3tc.ctex remapped: res://.godot/imported/claims_board_cork_normal.png-82f418a57f3144e428656542d851b6de.s3tc.ctex
+Completed load for: 'res://assets/textures/world/claims_board_cork_normal.png' remapped 'res://assets/textures/world/claims_board_cork_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/claims_board_cork.tres' remapped 'res://resources/materials/world/claims_board_cork.tres' at thread -1
+Completed load for: 'res://assets/3d/equipment/claims_board/claims_board.glb' remapped 'res://assets/3d/equipment/claims_board/claims_board.glb' at thread -1
+Loading resource: res://scenes/world/display_shelf.tscn remapped: res://scenes/world/display_shelf.tscn
+Loading resource: res://scenes/world/display_shelf.gd remapped: res://scenes/world/display_shelf.gd
+Completed load for: 'res://scenes/world/display_shelf.gd' remapped 'res://scenes/world/display_shelf.gd' at thread -1
+Loading resource: res://assets/3d/archive/display_shelf/display_shelf.glb remapped: res://assets/3d/archive/display_shelf/display_shelf.glb
+Loading resource: res://.godot/imported/display_shelf.glb-807b1fe6d2836a6d3337fb272d2ef5f7.scn remapped: res://.godot/imported/display_shelf.glb-807b1fe6d2836a6d3337fb272d2ef5f7.scn
+Completed load for: 'res://assets/3d/archive/display_shelf/display_shelf.glb' remapped 'res://assets/3d/archive/display_shelf/display_shelf.glb' at thread -1
+Completed load for: 'res://scenes/world/display_shelf.tscn' remapped 'res://scenes/world/display_shelf.tscn' at thread -1
+Loading resource: res://assets/3d/archive/flight_board/flight_board.glb remapped: res://assets/3d/archive/flight_board/flight_board.glb
+Loading resource: res://.godot/imported/flight_board.glb-f9b42254bc71e28f88d807476a0efb06.scn remapped: res://.godot/imported/flight_board.glb-f9b42254bc71e28f88d807476a0efb06.scn
+Completed load for: 'res://assets/3d/archive/flight_board/flight_board.glb' remapped 'res://assets/3d/archive/flight_board/flight_board.glb' at thread -1
+Loading resource: res://scenes/world/workbench.gd remapped: res://scenes/world/workbench.gd
+Completed load for: 'res://scenes/world/workbench.gd' remapped 'res://scenes/world/workbench.gd' at thread -1
+Loading resource: res://assets/3d/environment/hangar_window/hangar_window.glb remapped: res://assets/3d/environment/hangar_window/hangar_window.glb
+Loading resource: res://.godot/imported/hangar_window.glb-ab2fbb79aa18d5a0e63aafb85d2dad45.scn remapped: res://.godot/imported/hangar_window.glb-ab2fbb79aa18d5a0e63aafb85d2dad45.scn
+Loading resource: res://resources/materials/world/hangar_galvanized.tres remapped: res://resources/materials/world/hangar_galvanized.tres
+Completed load for: 'res://resources/materials/world/hangar_galvanized.tres' remapped 'res://resources/materials/world/hangar_galvanized.tres' at thread -1
+Completed load for: 'res://assets/3d/environment/hangar_window/hangar_window.glb' remapped 'res://assets/3d/environment/hangar_window/hangar_window.glb' at thread -1
+Loading resource: res://assets/3d/equipment/pegboard/pegboard.glb remapped: res://assets/3d/equipment/pegboard/pegboard.glb
+Loading resource: res://.godot/imported/pegboard.glb-9b6644a9872cbde27624ab983a3f2cd2.scn remapped: res://.godot/imported/pegboard.glb-9b6644a9872cbde27624ab983a3f2cd2.scn
+Completed load for: 'res://assets/3d/equipment/pegboard/pegboard.glb' remapped 'res://assets/3d/equipment/pegboard/pegboard.glb' at thread -1
+Loading resource: res://assets/3d/equipment/baggage_cart/baggage_cart.glb remapped: res://assets/3d/equipment/baggage_cart/baggage_cart.glb
+Loading resource: res://.godot/imported/baggage_cart.glb-7b93effb75d111856d3affeca25a9db0.scn remapped: res://.godot/imported/baggage_cart.glb-7b93effb75d111856d3affeca25a9db0.scn
+Completed load for: 'res://assets/3d/equipment/baggage_cart/baggage_cart.glb' remapped 'res://assets/3d/equipment/baggage_cart/baggage_cart.glb' at thread -1
+Loading resource: res://assets/3d/environment/hangar_gable/hangar_gable.glb remapped: res://assets/3d/environment/hangar_gable/hangar_gable.glb
+Loading resource: res://.godot/imported/hangar_gable.glb-9e90689e51ed551968c55087e9ff0177.scn remapped: res://.godot/imported/hangar_gable.glb-9e90689e51ed551968c55087e9ff0177.scn
+Completed load for: 'res://assets/3d/environment/hangar_gable/hangar_gable.glb' remapped 'res://assets/3d/environment/hangar_gable/hangar_gable.glb' at thread -1
+Loading resource: res://assets/3d/environment/ceiling_duct/ceiling_duct.glb remapped: res://assets/3d/environment/ceiling_duct/ceiling_duct.glb
+Loading resource: res://.godot/imported/ceiling_duct.glb-835d26cf6161799d5b27c599e73405d3.scn remapped: res://.godot/imported/ceiling_duct.glb-835d26cf6161799d5b27c599e73405d3.scn
+Completed load for: 'res://assets/3d/environment/ceiling_duct/ceiling_duct.glb' remapped 'res://assets/3d/environment/ceiling_duct/ceiling_duct.glb' at thread -1
+Loading resource: res://assets/3d/environment/wall_conduit/wall_conduit.glb remapped: res://assets/3d/environment/wall_conduit/wall_conduit.glb
+Loading resource: res://.godot/imported/wall_conduit.glb-f46f8b0f9cb37fec3647d1042a8d0059.scn remapped: res://.godot/imported/wall_conduit.glb-f46f8b0f9cb37fec3647d1042a8d0059.scn
+Completed load for: 'res://assets/3d/environment/wall_conduit/wall_conduit.glb' remapped 'res://assets/3d/environment/wall_conduit/wall_conduit.glb' at thread -1
+Loading resource: res://assets/3d/environment/electrical_panel/electrical_panel.glb remapped: res://assets/3d/environment/electrical_panel/electrical_panel.glb
+Loading resource: res://.godot/imported/electrical_panel.glb-25b642574bee08302b07aa99cfc5afca.scn remapped: res://.godot/imported/electrical_panel.glb-25b642574bee08302b07aa99cfc5afca.scn
+Completed load for: 'res://assets/3d/environment/electrical_panel/electrical_panel.glb' remapped 'res://assets/3d/environment/electrical_panel/electrical_panel.glb' at thread -1
+Loading resource: res://assets/3d/environment/fire_extinguisher/fire_extinguisher.glb remapped: res://assets/3d/environment/fire_extinguisher/fire_extinguisher.glb
+Loading resource: res://.godot/imported/fire_extinguisher.glb-a41e8f134fb2f24c4c20ccc2fb6b731e.scn remapped: res://.godot/imported/fire_extinguisher.glb-a41e8f134fb2f24c4c20ccc2fb6b731e.scn
+Completed load for: 'res://assets/3d/environment/fire_extinguisher/fire_extinguisher.glb' remapped 'res://assets/3d/environment/fire_extinguisher/fire_extinguisher.glb' at thread -1
+Loading resource: res://scenes/world/wall_clock.tscn remapped: res://scenes/world/wall_clock.tscn
+Loading resource: res://assets/3d/environment/wall_clock/wall_clock.glb remapped: res://assets/3d/environment/wall_clock/wall_clock.glb
+Loading resource: res://.godot/imported/wall_clock.glb-71aeed9fb4a77cf694975a2449600864.scn remapped: res://.godot/imported/wall_clock.glb-71aeed9fb4a77cf694975a2449600864.scn
+Completed load for: 'res://assets/3d/environment/wall_clock/wall_clock.glb' remapped 'res://assets/3d/environment/wall_clock/wall_clock.glb' at thread -1
+Loading resource: res://scenes/world/wall_clock.gd remapped: res://scenes/world/wall_clock.gd
+Completed load for: 'res://scenes/world/wall_clock.gd' remapped 'res://scenes/world/wall_clock.gd' at thread -1
+Loading resource: res://resources/audio/clock_ticks.tres remapped: res://resources/audio/clock_ticks.tres
+Loading resource: res://assets/audio/clock_tick.wav remapped: res://assets/audio/clock_tick.wav
+Loading resource: res://.godot/imported/clock_tick.wav-ccb7d0301c366c26ac87fdbf46a107df.sample remapped: res://.godot/imported/clock_tick.wav-ccb7d0301c366c26ac87fdbf46a107df.sample
+Completed load for: 'res://assets/audio/clock_tick.wav' remapped 'res://assets/audio/clock_tick.wav' at thread -1
+Loading resource: res://assets/audio/clock_tock.wav remapped: res://assets/audio/clock_tock.wav
+Loading resource: res://.godot/imported/clock_tock.wav-32121f2fa4d7db9572f8adea94707956.sample remapped: res://.godot/imported/clock_tock.wav-32121f2fa4d7db9572f8adea94707956.sample
+Completed load for: 'res://assets/audio/clock_tock.wav' remapped 'res://assets/audio/clock_tock.wav' at thread -1
+Completed load for: 'res://resources/audio/clock_ticks.tres' remapped 'res://resources/audio/clock_ticks.tres' at thread -1
+Completed load for: 'res://scenes/world/wall_clock.tscn' remapped 'res://scenes/world/wall_clock.tscn' at thread -1
+Loading resource: res://assets/3d/environment/pendant_lamp/pendant_lamp.glb remapped: res://assets/3d/environment/pendant_lamp/pendant_lamp.glb
+Loading resource: res://.godot/imported/pendant_lamp.glb-a8d6c31279c1827fabc3e998b9906bc3.scn remapped: res://.godot/imported/pendant_lamp.glb-a8d6c31279c1827fabc3e998b9906bc3.scn
+Completed load for: 'res://assets/3d/environment/pendant_lamp/pendant_lamp.glb' remapped 'res://assets/3d/environment/pendant_lamp/pendant_lamp.glb' at thread -1
+Loading resource: res://assets/3d/equipment/shelving_rack/shelving_rack.glb remapped: res://assets/3d/equipment/shelving_rack/shelving_rack.glb
+Loading resource: res://.godot/imported/shelving_rack.glb-712632a39b05697776d13e7fc5ca0b55.scn remapped: res://.godot/imported/shelving_rack.glb-712632a39b05697776d13e7fc5ca0b55.scn
+Completed load for: 'res://assets/3d/equipment/shelving_rack/shelving_rack.glb' remapped 'res://assets/3d/equipment/shelving_rack/shelving_rack.glb' at thread -1
+Loading resource: res://assets/3d/props/cardboard_box/cardboard_box.glb remapped: res://assets/3d/props/cardboard_box/cardboard_box.glb
+Loading resource: res://.godot/imported/cardboard_box.glb-38fb9c4726f4eeded360a00d11142132.scn remapped: res://.godot/imported/cardboard_box.glb-38fb9c4726f4eeded360a00d11142132.scn
+Completed load for: 'res://assets/3d/props/cardboard_box/cardboard_box.glb' remapped 'res://assets/3d/props/cardboard_box/cardboard_box.glb' at thread -1
+Loading resource: res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb remapped: res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb
+Loading resource: res://.godot/imported/cardboard_box_open.glb-b0e29634edcf33c8b0a6e09abcda1e88.scn remapped: res://.godot/imported/cardboard_box_open.glb-b0e29634edcf33c8b0a6e09abcda1e88.scn
+Completed load for: 'res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb' remapped 'res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb' at thread -1
+Loading resource: res://assets/3d/props/wooden_pallet/wooden_pallet.glb remapped: res://assets/3d/props/wooden_pallet/wooden_pallet.glb
+Loading resource: res://.godot/imported/wooden_pallet.glb-75e962ad9d183b88870441008c9968b4.scn remapped: res://.godot/imported/wooden_pallet.glb-75e962ad9d183b88870441008c9968b4.scn
+Completed load for: 'res://assets/3d/props/wooden_pallet/wooden_pallet.glb' remapped 'res://assets/3d/props/wooden_pallet/wooden_pallet.glb' at thread -1
+Loading resource: res://assets/3d/props/steel_drum/steel_drum.glb remapped: res://assets/3d/props/steel_drum/steel_drum.glb
+Loading resource: res://.godot/imported/steel_drum.glb-85936e1a7ed5a7a4eba6705b1d693b50.scn remapped: res://.godot/imported/steel_drum.glb-85936e1a7ed5a7a4eba6705b1d693b50.scn
+Loading resource: res://resources/materials/world/steel_drum_enamel.tres remapped: res://resources/materials/world/steel_drum_enamel.tres
+Completed load for: 'res://resources/materials/world/steel_drum_enamel.tres' remapped 'res://resources/materials/world/steel_drum_enamel.tres' at thread -1
+Loading resource: res://resources/materials/world/steel_drum_band.tres remapped: res://resources/materials/world/steel_drum_band.tres
+Completed load for: 'res://resources/materials/world/steel_drum_band.tres' remapped 'res://resources/materials/world/steel_drum_band.tres' at thread -1
+Loading resource: res://resources/materials/world/steel_drum_rim.tres remapped: res://resources/materials/world/steel_drum_rim.tres
+Completed load for: 'res://resources/materials/world/steel_drum_rim.tres' remapped 'res://resources/materials/world/steel_drum_rim.tres' at thread -1
+Completed load for: 'res://assets/3d/props/steel_drum/steel_drum.glb' remapped 'res://assets/3d/props/steel_drum/steel_drum.glb' at thread -1
+Loading resource: res://assets/3d/props/trash_bin/trash_bin.glb remapped: res://assets/3d/props/trash_bin/trash_bin.glb
+Loading resource: res://.godot/imported/trash_bin.glb-6dbb043e0b9453eba53da41b3f2795e3.scn remapped: res://.godot/imported/trash_bin.glb-6dbb043e0b9453eba53da41b3f2795e3.scn
+Completed load for: 'res://assets/3d/props/trash_bin/trash_bin.glb' remapped 'res://assets/3d/props/trash_bin/trash_bin.glb' at thread -1
+Loading resource: res://assets/3d/environment/fire_hose_reel/fire_hose_reel.glb remapped: res://assets/3d/environment/fire_hose_reel/fire_hose_reel.glb
+Loading resource: res://.godot/imported/fire_hose_reel.glb-c5bf496845f2820192c32e2bbea2277c.scn remapped: res://.godot/imported/fire_hose_reel.glb-c5bf496845f2820192c32e2bbea2277c.scn
+Completed load for: 'res://assets/3d/environment/fire_hose_reel/fire_hose_reel.glb' remapped 'res://assets/3d/environment/fire_hose_reel/fire_hose_reel.glb' at thread -1
+Loading resource: res://assets/3d/environment/wall_speaker/wall_speaker.glb remapped: res://assets/3d/environment/wall_speaker/wall_speaker.glb
+Loading resource: res://.godot/imported/wall_speaker.glb-533bb7e10b8e861984ba3adf4e2eb666.scn remapped: res://.godot/imported/wall_speaker.glb-533bb7e10b8e861984ba3adf4e2eb666.scn
+Completed load for: 'res://assets/3d/environment/wall_speaker/wall_speaker.glb' remapped 'res://assets/3d/environment/wall_speaker/wall_speaker.glb' at thread -1
+Loading resource: res://assets/3d/environment/security_camera/security_camera.glb remapped: res://assets/3d/environment/security_camera/security_camera.glb
+Loading resource: res://.godot/imported/security_camera.glb-0e3632f2d8f4b791750e3e8ca6969323.scn remapped: res://.godot/imported/security_camera.glb-0e3632f2d8f4b791750e3e8ca6969323.scn
+Completed load for: 'res://assets/3d/environment/security_camera/security_camera.glb' remapped 'res://assets/3d/environment/security_camera/security_camera.glb' at thread -1
+Loading resource: res://scenes/world/hangar_door.tscn remapped: res://scenes/world/hangar_door.tscn
+Loading resource: res://assets/3d/environment/hangar_door/hangar_door.glb remapped: res://assets/3d/environment/hangar_door/hangar_door.glb
+Loading resource: res://.godot/imported/hangar_door.glb-c592ea4187899cefbd32f97d085f5f9c.scn remapped: res://.godot/imported/hangar_door.glb-c592ea4187899cefbd32f97d085f5f9c.scn
+Loading resource: res://resources/materials/world/hangar_door_paint.tres remapped: res://resources/materials/world/hangar_door_paint.tres
+Loading resource: res://assets/textures/world/hangar_door_paint_albedo.png remapped: res://assets/textures/world/hangar_door_paint_albedo.png
+Loading resource: res://.godot/imported/hangar_door_paint_albedo.png-ef7c6ac8bc1b8d44da8d5afcfcd63b42.bptc.ctex remapped: res://.godot/imported/hangar_door_paint_albedo.png-ef7c6ac8bc1b8d44da8d5afcfcd63b42.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_door_paint_albedo.png' remapped 'res://assets/textures/world/hangar_door_paint_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_door_paint_orm.png remapped: res://assets/textures/world/hangar_door_paint_orm.png
+Loading resource: res://.godot/imported/hangar_door_paint_orm.png-6c306dbb6af50d8a4eebce15aad3635d.bptc.ctex remapped: res://.godot/imported/hangar_door_paint_orm.png-6c306dbb6af50d8a4eebce15aad3635d.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_door_paint_orm.png' remapped 'res://assets/textures/world/hangar_door_paint_orm.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_door_paint_normal.png remapped: res://assets/textures/world/hangar_door_paint_normal.png
+Loading resource: res://.godot/imported/hangar_door_paint_normal.png-af08596de011363308978c5c745feaa2.bptc.ctex remapped: res://.godot/imported/hangar_door_paint_normal.png-af08596de011363308978c5c745feaa2.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_door_paint_normal.png' remapped 'res://assets/textures/world/hangar_door_paint_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_door_paint.tres' remapped 'res://resources/materials/world/hangar_door_paint.tres' at thread -1
+Loading resource: res://resources/materials/world/hangar_door_steel.tres remapped: res://resources/materials/world/hangar_door_steel.tres
+Loading resource: res://assets/textures/world/hangar_door_steel_albedo.png remapped: res://assets/textures/world/hangar_door_steel_albedo.png
+Loading resource: res://.godot/imported/hangar_door_steel_albedo.png-add3f5383db2d53a292a90b67f7a18f2.bptc.ctex remapped: res://.godot/imported/hangar_door_steel_albedo.png-add3f5383db2d53a292a90b67f7a18f2.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_door_steel_albedo.png' remapped 'res://assets/textures/world/hangar_door_steel_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_door_steel_orm.png remapped: res://assets/textures/world/hangar_door_steel_orm.png
+Loading resource: res://.godot/imported/hangar_door_steel_orm.png-f93cca7e7be8c33d671c170572bba992.bptc.ctex remapped: res://.godot/imported/hangar_door_steel_orm.png-f93cca7e7be8c33d671c170572bba992.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_door_steel_orm.png' remapped 'res://assets/textures/world/hangar_door_steel_orm.png' at thread -1
+Loading resource: res://assets/textures/world/hangar_door_steel_normal.png remapped: res://assets/textures/world/hangar_door_steel_normal.png
+Loading resource: res://.godot/imported/hangar_door_steel_normal.png-40fda4e710a00984d9a3ed02478fa63c.bptc.ctex remapped: res://.godot/imported/hangar_door_steel_normal.png-40fda4e710a00984d9a3ed02478fa63c.bptc.ctex
+Completed load for: 'res://assets/textures/world/hangar_door_steel_normal.png' remapped 'res://assets/textures/world/hangar_door_steel_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/hangar_door_steel.tres' remapped 'res://resources/materials/world/hangar_door_steel.tres' at thread -1
+Loading resource: res://resources/materials/world/hangar_door_glass.tres remapped: res://resources/materials/world/hangar_door_glass.tres
+Completed load for: 'res://resources/materials/world/hangar_door_glass.tres' remapped 'res://resources/materials/world/hangar_door_glass.tres' at thread -1
+Loading resource: res://resources/materials/world/hangar_door_exit_sign.tres remapped: res://resources/materials/world/hangar_door_exit_sign.tres
+Completed load for: 'res://resources/materials/world/hangar_door_exit_sign.tres' remapped 'res://resources/materials/world/hangar_door_exit_sign.tres' at thread -1
+Loading resource: res://resources/materials/world/hangar_door_exit_letters.tres remapped: res://resources/materials/world/hangar_door_exit_letters.tres
+Completed load for: 'res://resources/materials/world/hangar_door_exit_letters.tres' remapped 'res://resources/materials/world/hangar_door_exit_letters.tres' at thread -1
+Loading resource: res://resources/materials/world/hangar_door_lamp_glass.tres remapped: res://resources/materials/world/hangar_door_lamp_glass.tres
+Completed load for: 'res://resources/materials/world/hangar_door_lamp_glass.tres' remapped 'res://resources/materials/world/hangar_door_lamp_glass.tres' at thread -1
+Completed load for: 'res://assets/3d/environment/hangar_door/hangar_door.glb' remapped 'res://assets/3d/environment/hangar_door/hangar_door.glb' at thread -1
+Loading resource: res://scenes/world/hangar_door.gd remapped: res://scenes/world/hangar_door.gd
+Completed load for: 'res://scenes/world/hangar_door.gd' remapped 'res://scenes/world/hangar_door.gd' at thread -1
+Loading resource: res://resources/audio/door_hinges.tres remapped: res://resources/audio/door_hinges.tres
+Loading resource: res://assets/audio/door_hinge_1.wav remapped: res://assets/audio/door_hinge_1.wav
+Loading resource: res://.godot/imported/door_hinge_1.wav-8dc0490dfa260d0d5921c83a50c4693e.sample remapped: res://.godot/imported/door_hinge_1.wav-8dc0490dfa260d0d5921c83a50c4693e.sample
+Completed load for: 'res://assets/audio/door_hinge_1.wav' remapped 'res://assets/audio/door_hinge_1.wav' at thread -1
+Loading resource: res://assets/audio/door_hinge_2.wav remapped: res://assets/audio/door_hinge_2.wav
+Loading resource: res://.godot/imported/door_hinge_2.wav-e70d85d861329273fe45ed3b4824a71d.sample remapped: res://.godot/imported/door_hinge_2.wav-e70d85d861329273fe45ed3b4824a71d.sample
+Completed load for: 'res://assets/audio/door_hinge_2.wav' remapped 'res://assets/audio/door_hinge_2.wav' at thread -1
+Completed load for: 'res://resources/audio/door_hinges.tres' remapped 'res://resources/audio/door_hinges.tres' at thread -1
+Loading resource: res://resources/audio/door_closes.tres remapped: res://resources/audio/door_closes.tres
+Loading resource: res://assets/audio/door_close_1.wav remapped: res://assets/audio/door_close_1.wav
+Loading resource: res://.godot/imported/door_close_1.wav-22ae7bca0b844a8dfc4a6d3fc24a7d9e.sample remapped: res://.godot/imported/door_close_1.wav-22ae7bca0b844a8dfc4a6d3fc24a7d9e.sample
+Completed load for: 'res://assets/audio/door_close_1.wav' remapped 'res://assets/audio/door_close_1.wav' at thread -1
+Loading resource: res://assets/audio/door_close_2.wav remapped: res://assets/audio/door_close_2.wav
+Loading resource: res://.godot/imported/door_close_2.wav-804e2aa97fe06ba250e16360eab43a61.sample remapped: res://.godot/imported/door_close_2.wav-804e2aa97fe06ba250e16360eab43a61.sample
+Completed load for: 'res://assets/audio/door_close_2.wav' remapped 'res://assets/audio/door_close_2.wav' at thread -1
+Completed load for: 'res://resources/audio/door_closes.tres' remapped 'res://resources/audio/door_closes.tres' at thread -1
+Completed load for: 'res://scenes/world/hangar_door.tscn' remapped 'res://scenes/world/hangar_door.tscn' at thread -1
+Loading resource: res://scenes/world/archive_lift_system.tscn remapped: res://scenes/world/archive_lift_system.tscn
+Loading resource: res://scenes/world/archive_hatch.tscn remapped: res://scenes/world/archive_hatch.tscn
+Loading resource: res://assets/audio/hatch_slide.wav remapped: res://assets/audio/hatch_slide.wav
+Loading resource: res://.godot/imported/hatch_slide.wav-60374f08f96ed0e7e735f68e497c438d.sample remapped: res://.godot/imported/hatch_slide.wav-60374f08f96ed0e7e735f68e497c438d.sample
+Completed load for: 'res://assets/audio/hatch_slide.wav' remapped 'res://assets/audio/hatch_slide.wav' at thread -1
+Loading resource: res://assets/3d/archive/archive_hatch/archive_hatch.glb remapped: res://assets/3d/archive/archive_hatch/archive_hatch.glb
+Loading resource: res://.godot/imported/archive_hatch.glb-c7f4beb0221c3f92bfa306e9cd08092a.scn remapped: res://.godot/imported/archive_hatch.glb-c7f4beb0221c3f92bfa306e9cd08092a.scn
+Loading resource: res://resources/materials/world/archive_hatch_steel.tres remapped: res://resources/materials/world/archive_hatch_steel.tres
+Loading resource: res://assets/textures/world/archive_hatch_steel_albedo.png remapped: res://assets/textures/world/archive_hatch_steel_albedo.png
+Loading resource: res://.godot/imported/archive_hatch_steel_albedo.png-6a910a9353401e08e997656517ae2803.s3tc.ctex remapped: res://.godot/imported/archive_hatch_steel_albedo.png-6a910a9353401e08e997656517ae2803.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_hatch_steel_albedo.png' remapped 'res://assets/textures/world/archive_hatch_steel_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/archive_hatch_steel_orm.png remapped: res://assets/textures/world/archive_hatch_steel_orm.png
+Loading resource: res://.godot/imported/archive_hatch_steel_orm.png-23d3595df05d77aed457b0cd03c3c066.s3tc.ctex remapped: res://.godot/imported/archive_hatch_steel_orm.png-23d3595df05d77aed457b0cd03c3c066.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_hatch_steel_orm.png' remapped 'res://assets/textures/world/archive_hatch_steel_orm.png' at thread -1
+Loading resource: res://assets/textures/world/archive_hatch_steel_normal.png remapped: res://assets/textures/world/archive_hatch_steel_normal.png
+Loading resource: res://.godot/imported/archive_hatch_steel_normal.png-ec3282e469b576203384ba22a3d5daa6.s3tc.ctex remapped: res://.godot/imported/archive_hatch_steel_normal.png-ec3282e469b576203384ba22a3d5daa6.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_hatch_steel_normal.png' remapped 'res://assets/textures/world/archive_hatch_steel_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/archive_hatch_steel.tres' remapped 'res://resources/materials/world/archive_hatch_steel.tres' at thread -1
+Loading resource: res://resources/materials/world/archive_crane_paint.tres remapped: res://resources/materials/world/archive_crane_paint.tres
+Loading resource: res://assets/textures/world/archive_crane_paint_albedo.png remapped: res://assets/textures/world/archive_crane_paint_albedo.png
+Loading resource: res://.godot/imported/archive_crane_paint_albedo.png-234d64c6beef5d599422f5fc211f13fb.s3tc.ctex remapped: res://.godot/imported/archive_crane_paint_albedo.png-234d64c6beef5d599422f5fc211f13fb.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_paint_albedo.png' remapped 'res://assets/textures/world/archive_crane_paint_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/archive_crane_paint_orm.png remapped: res://assets/textures/world/archive_crane_paint_orm.png
+Loading resource: res://.godot/imported/archive_crane_paint_orm.png-c91d3bec10d7502ff7038dccdd0b9a41.s3tc.ctex remapped: res://.godot/imported/archive_crane_paint_orm.png-c91d3bec10d7502ff7038dccdd0b9a41.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_paint_orm.png' remapped 'res://assets/textures/world/archive_crane_paint_orm.png' at thread -1
+Loading resource: res://assets/textures/world/archive_crane_paint_normal.png remapped: res://assets/textures/world/archive_crane_paint_normal.png
+Loading resource: res://.godot/imported/archive_crane_paint_normal.png-eefa0e12101ddd61c047c5275e309c43.s3tc.ctex remapped: res://.godot/imported/archive_crane_paint_normal.png-eefa0e12101ddd61c047c5275e309c43.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_paint_normal.png' remapped 'res://assets/textures/world/archive_crane_paint_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/archive_crane_paint.tres' remapped 'res://resources/materials/world/archive_crane_paint.tres' at thread -1
+Loading resource: res://resources/materials/world/archive_machined_steel.tres remapped: res://resources/materials/world/archive_machined_steel.tres
+Loading resource: res://assets/textures/world/archive_machined_steel_albedo.png remapped: res://assets/textures/world/archive_machined_steel_albedo.png
+Loading resource: res://.godot/imported/archive_machined_steel_albedo.png-6d47913a29c0ca78cf045dab456b547f.s3tc.ctex remapped: res://.godot/imported/archive_machined_steel_albedo.png-6d47913a29c0ca78cf045dab456b547f.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_machined_steel_albedo.png' remapped 'res://assets/textures/world/archive_machined_steel_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/archive_machined_steel_orm.png remapped: res://assets/textures/world/archive_machined_steel_orm.png
+Loading resource: res://.godot/imported/archive_machined_steel_orm.png-62c6d4a0637aa431bc04a4419f9124b3.s3tc.ctex remapped: res://.godot/imported/archive_machined_steel_orm.png-62c6d4a0637aa431bc04a4419f9124b3.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_machined_steel_orm.png' remapped 'res://assets/textures/world/archive_machined_steel_orm.png' at thread -1
+Loading resource: res://assets/textures/world/archive_machined_steel_normal.png remapped: res://assets/textures/world/archive_machined_steel_normal.png
+Loading resource: res://.godot/imported/archive_machined_steel_normal.png-06fd67e7c50b0c57b0b786587320a485.s3tc.ctex remapped: res://.godot/imported/archive_machined_steel_normal.png-06fd67e7c50b0c57b0b786587320a485.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_machined_steel_normal.png' remapped 'res://assets/textures/world/archive_machined_steel_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/archive_machined_steel.tres' remapped 'res://resources/materials/world/archive_machined_steel.tres' at thread -1
+Loading resource: res://resources/materials/world/archive_hazard_stripes.tres remapped: res://resources/materials/world/archive_hazard_stripes.tres
+Loading resource: res://assets/textures/world/archive_hazard_stripes_albedo.png remapped: res://assets/textures/world/archive_hazard_stripes_albedo.png
+Loading resource: res://.godot/imported/archive_hazard_stripes_albedo.png-293433d92f3ed17405242e768624fd4b.s3tc.ctex remapped: res://.godot/imported/archive_hazard_stripes_albedo.png-293433d92f3ed17405242e768624fd4b.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_hazard_stripes_albedo.png' remapped 'res://assets/textures/world/archive_hazard_stripes_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/archive_hazard_stripes_orm.png remapped: res://assets/textures/world/archive_hazard_stripes_orm.png
+Loading resource: res://.godot/imported/archive_hazard_stripes_orm.png-8443ff402c18227d7ced48980bc45375.s3tc.ctex remapped: res://.godot/imported/archive_hazard_stripes_orm.png-8443ff402c18227d7ced48980bc45375.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_hazard_stripes_orm.png' remapped 'res://assets/textures/world/archive_hazard_stripes_orm.png' at thread -1
+Loading resource: res://assets/textures/world/archive_hazard_stripes_normal.png remapped: res://assets/textures/world/archive_hazard_stripes_normal.png
+Loading resource: res://.godot/imported/archive_hazard_stripes_normal.png-385cd6ac46c8d0dde9b4c79fedd6d5ed.s3tc.ctex remapped: res://.godot/imported/archive_hazard_stripes_normal.png-385cd6ac46c8d0dde9b4c79fedd6d5ed.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_hazard_stripes_normal.png' remapped 'res://assets/textures/world/archive_hazard_stripes_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/archive_hazard_stripes.tres' remapped 'res://resources/materials/world/archive_hazard_stripes.tres' at thread -1
+Completed load for: 'res://assets/3d/archive/archive_hatch/archive_hatch.glb' remapped 'res://assets/3d/archive/archive_hatch/archive_hatch.glb' at thread -1
+Completed load for: 'res://scenes/world/archive_hatch.tscn' remapped 'res://scenes/world/archive_hatch.tscn' at thread -1
+Loading resource: res://assets/3d/archive/archive_cage/archive_cage.glb remapped: res://assets/3d/archive/archive_cage/archive_cage.glb
+Loading resource: res://.godot/imported/archive_cage.glb-54af2f9ec1134af4c7c5ec9740f12963.scn remapped: res://.godot/imported/archive_cage.glb-54af2f9ec1134af4c7c5ec9740f12963.scn
+Completed load for: 'res://assets/3d/archive/archive_cage/archive_cage.glb' remapped 'res://assets/3d/archive/archive_cage/archive_cage.glb' at thread -1
+Loading resource: res://assets/audio/crane_motor_loop.wav remapped: res://assets/audio/crane_motor_loop.wav
+Loading resource: res://.godot/imported/crane_motor_loop.wav-8795e27c1e83d97ba7a9c4e0dc7daeef.sample remapped: res://.godot/imported/crane_motor_loop.wav-8795e27c1e83d97ba7a9c4e0dc7daeef.sample
+Completed load for: 'res://assets/audio/crane_motor_loop.wav' remapped 'res://assets/audio/crane_motor_loop.wav' at thread -1
+Loading resource: res://assets/3d/archive/archive_crane/archive_crane.glb remapped: res://assets/3d/archive/archive_crane/archive_crane.glb
+Loading resource: res://.godot/imported/archive_crane.glb-3b5e7d707c76bbaac7864f0168d85c9e.scn remapped: res://.godot/imported/archive_crane.glb-3b5e7d707c76bbaac7864f0168d85c9e.scn
+Loading resource: res://resources/materials/world/archive_crane_cable.tres remapped: res://resources/materials/world/archive_crane_cable.tres
+Loading resource: res://assets/textures/world/archive_crane_cable_albedo.png remapped: res://assets/textures/world/archive_crane_cable_albedo.png
+Loading resource: res://.godot/imported/archive_crane_cable_albedo.png-054b3de20ebb5b2ce253243390c19a85.s3tc.ctex remapped: res://.godot/imported/archive_crane_cable_albedo.png-054b3de20ebb5b2ce253243390c19a85.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_cable_albedo.png' remapped 'res://assets/textures/world/archive_crane_cable_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/archive_crane_cable_orm.png remapped: res://assets/textures/world/archive_crane_cable_orm.png
+Loading resource: res://.godot/imported/archive_crane_cable_orm.png-aae57511fb62f2fc949f39e9b0b476d3.s3tc.ctex remapped: res://.godot/imported/archive_crane_cable_orm.png-aae57511fb62f2fc949f39e9b0b476d3.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_cable_orm.png' remapped 'res://assets/textures/world/archive_crane_cable_orm.png' at thread -1
+Loading resource: res://assets/textures/world/archive_crane_cable_normal.png remapped: res://assets/textures/world/archive_crane_cable_normal.png
+Loading resource: res://.godot/imported/archive_crane_cable_normal.png-8cf8edf777f545c5b8beb4d618c403db.s3tc.ctex remapped: res://.godot/imported/archive_crane_cable_normal.png-8cf8edf777f545c5b8beb4d618c403db.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_cable_normal.png' remapped 'res://assets/textures/world/archive_crane_cable_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/archive_crane_cable.tres' remapped 'res://resources/materials/world/archive_crane_cable.tres' at thread -1
+Loading resource: res://resources/materials/world/archive_crane_cast_iron.tres remapped: res://resources/materials/world/archive_crane_cast_iron.tres
+Loading resource: res://assets/textures/world/archive_crane_cast_iron_albedo.png remapped: res://assets/textures/world/archive_crane_cast_iron_albedo.png
+Loading resource: res://.godot/imported/archive_crane_cast_iron_albedo.png-8ede3b6618604e3ac0976f213a372208.s3tc.ctex remapped: res://.godot/imported/archive_crane_cast_iron_albedo.png-8ede3b6618604e3ac0976f213a372208.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_cast_iron_albedo.png' remapped 'res://assets/textures/world/archive_crane_cast_iron_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/archive_crane_cast_iron_orm.png remapped: res://assets/textures/world/archive_crane_cast_iron_orm.png
+Loading resource: res://.godot/imported/archive_crane_cast_iron_orm.png-eec32ceec2b9e19188237a70678d7928.s3tc.ctex remapped: res://.godot/imported/archive_crane_cast_iron_orm.png-eec32ceec2b9e19188237a70678d7928.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_cast_iron_orm.png' remapped 'res://assets/textures/world/archive_crane_cast_iron_orm.png' at thread -1
+Loading resource: res://assets/textures/world/archive_crane_cast_iron_normal.png remapped: res://assets/textures/world/archive_crane_cast_iron_normal.png
+Loading resource: res://.godot/imported/archive_crane_cast_iron_normal.png-4d25692d92ca3745ca2dc70777733f19.s3tc.ctex remapped: res://.godot/imported/archive_crane_cast_iron_normal.png-4d25692d92ca3745ca2dc70777733f19.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_cast_iron_normal.png' remapped 'res://assets/textures/world/archive_crane_cast_iron_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/archive_crane_cast_iron.tres' remapped 'res://resources/materials/world/archive_crane_cast_iron.tres' at thread -1
+Loading resource: res://resources/materials/world/archive_crane_enamel.tres remapped: res://resources/materials/world/archive_crane_enamel.tres
+Loading resource: res://assets/textures/world/archive_crane_enamel_albedo.png remapped: res://assets/textures/world/archive_crane_enamel_albedo.png
+Loading resource: res://.godot/imported/archive_crane_enamel_albedo.png-de447e9f867fcf394ae55752cb085af2.s3tc.ctex remapped: res://.godot/imported/archive_crane_enamel_albedo.png-de447e9f867fcf394ae55752cb085af2.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_enamel_albedo.png' remapped 'res://assets/textures/world/archive_crane_enamel_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/archive_crane_enamel_orm.png remapped: res://assets/textures/world/archive_crane_enamel_orm.png
+Loading resource: res://.godot/imported/archive_crane_enamel_orm.png-1c54ba6b521f08b8d35bcc159f7afff5.s3tc.ctex remapped: res://.godot/imported/archive_crane_enamel_orm.png-1c54ba6b521f08b8d35bcc159f7afff5.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_enamel_orm.png' remapped 'res://assets/textures/world/archive_crane_enamel_orm.png' at thread -1
+Loading resource: res://assets/textures/world/archive_crane_enamel_normal.png remapped: res://assets/textures/world/archive_crane_enamel_normal.png
+Loading resource: res://.godot/imported/archive_crane_enamel_normal.png-0f7d22e3eac16856283a0a26b527f287.s3tc.ctex remapped: res://.godot/imported/archive_crane_enamel_normal.png-0f7d22e3eac16856283a0a26b527f287.s3tc.ctex
+Completed load for: 'res://assets/textures/world/archive_crane_enamel_normal.png' remapped 'res://assets/textures/world/archive_crane_enamel_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/archive_crane_enamel.tres' remapped 'res://resources/materials/world/archive_crane_enamel.tres' at thread -1
+Completed load for: 'res://assets/3d/archive/archive_crane/archive_crane.glb' remapped 'res://assets/3d/archive/archive_crane/archive_crane.glb' at thread -1
+Loading resource: res://scenes/automation/archive_receiver.tscn remapped: res://scenes/automation/archive_receiver.tscn
+Loading resource: res://assets/3d/automation/archive_receiver/archive_receiver.glb remapped: res://assets/3d/automation/archive_receiver/archive_receiver.glb
+Loading resource: res://.godot/imported/archive_receiver.glb-d1de092b871ee7893cc3a4f2d2482082.scn remapped: res://.godot/imported/archive_receiver.glb-d1de092b871ee7893cc3a4f2d2482082.scn
+Loading resource: res://resources/materials/automation/equipment_enamel.tres remapped: res://resources/materials/automation/equipment_enamel.tres
+Loading resource: res://assets/textures/automation/equipment_enamel_albedo.png remapped: res://assets/textures/automation/equipment_enamel_albedo.png
+Loading resource: res://.godot/imported/equipment_enamel_albedo.png-a38c4bce432f6747d5641009f15fc8fa.s3tc.ctex remapped: res://.godot/imported/equipment_enamel_albedo.png-a38c4bce432f6747d5641009f15fc8fa.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_enamel_albedo.png' remapped 'res://assets/textures/automation/equipment_enamel_albedo.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_enamel_orm.png remapped: res://assets/textures/automation/equipment_enamel_orm.png
+Loading resource: res://.godot/imported/equipment_enamel_orm.png-bb9a72c9d628408deb491732818a77c1.s3tc.ctex remapped: res://.godot/imported/equipment_enamel_orm.png-bb9a72c9d628408deb491732818a77c1.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_enamel_orm.png' remapped 'res://assets/textures/automation/equipment_enamel_orm.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_enamel_normal.png remapped: res://assets/textures/automation/equipment_enamel_normal.png
+Loading resource: res://.godot/imported/equipment_enamel_normal.png-3d49e7db431484c0cf9d96338b91ddc4.s3tc.ctex remapped: res://.godot/imported/equipment_enamel_normal.png-3d49e7db431484c0cf9d96338b91ddc4.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_enamel_normal.png' remapped 'res://assets/textures/automation/equipment_enamel_normal.png' at thread -1
+Completed load for: 'res://resources/materials/automation/equipment_enamel.tres' remapped 'res://resources/materials/automation/equipment_enamel.tres' at thread -1
+Loading resource: res://resources/materials/automation/equipment_ochre.tres remapped: res://resources/materials/automation/equipment_ochre.tres
+Loading resource: res://assets/textures/automation/equipment_ochre_albedo.png remapped: res://assets/textures/automation/equipment_ochre_albedo.png
+Loading resource: res://.godot/imported/equipment_ochre_albedo.png-a66bcc41c7eb411413bc5a5bbb14c5ed.s3tc.ctex remapped: res://.godot/imported/equipment_ochre_albedo.png-a66bcc41c7eb411413bc5a5bbb14c5ed.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_ochre_albedo.png' remapped 'res://assets/textures/automation/equipment_ochre_albedo.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_ochre_orm.png remapped: res://assets/textures/automation/equipment_ochre_orm.png
+Loading resource: res://.godot/imported/equipment_ochre_orm.png-4ed9809cc89bd9bfffb4b1dc5299530f.s3tc.ctex remapped: res://.godot/imported/equipment_ochre_orm.png-4ed9809cc89bd9bfffb4b1dc5299530f.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_ochre_orm.png' remapped 'res://assets/textures/automation/equipment_ochre_orm.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_ochre_normal.png remapped: res://assets/textures/automation/equipment_ochre_normal.png
+Loading resource: res://.godot/imported/equipment_ochre_normal.png-67e4dcac095d0c92f4ed6cbe7d25699e.s3tc.ctex remapped: res://.godot/imported/equipment_ochre_normal.png-67e4dcac095d0c92f4ed6cbe7d25699e.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_ochre_normal.png' remapped 'res://assets/textures/automation/equipment_ochre_normal.png' at thread -1
+Completed load for: 'res://resources/materials/automation/equipment_ochre.tres' remapped 'res://resources/materials/automation/equipment_ochre.tres' at thread -1
+Loading resource: res://resources/materials/automation/equipment_rubber.tres remapped: res://resources/materials/automation/equipment_rubber.tres
+Loading resource: res://assets/textures/automation/equipment_rubber_albedo.png remapped: res://assets/textures/automation/equipment_rubber_albedo.png
+Loading resource: res://.godot/imported/equipment_rubber_albedo.png-4ba5cb6078e797cd9ef2e5fc983de677.s3tc.ctex remapped: res://.godot/imported/equipment_rubber_albedo.png-4ba5cb6078e797cd9ef2e5fc983de677.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_rubber_albedo.png' remapped 'res://assets/textures/automation/equipment_rubber_albedo.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_rubber_orm.png remapped: res://assets/textures/automation/equipment_rubber_orm.png
+Loading resource: res://.godot/imported/equipment_rubber_orm.png-d165614275bd0db27acf458112b9986c.s3tc.ctex remapped: res://.godot/imported/equipment_rubber_orm.png-d165614275bd0db27acf458112b9986c.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_rubber_orm.png' remapped 'res://assets/textures/automation/equipment_rubber_orm.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_rubber_normal.png remapped: res://assets/textures/automation/equipment_rubber_normal.png
+Loading resource: res://.godot/imported/equipment_rubber_normal.png-9007a1152710175090105794343cd50b.s3tc.ctex remapped: res://.godot/imported/equipment_rubber_normal.png-9007a1152710175090105794343cd50b.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_rubber_normal.png' remapped 'res://assets/textures/automation/equipment_rubber_normal.png' at thread -1
+Completed load for: 'res://resources/materials/automation/equipment_rubber.tres' remapped 'res://resources/materials/automation/equipment_rubber.tres' at thread -1
+Loading resource: res://resources/materials/automation/equipment_steel.tres remapped: res://resources/materials/automation/equipment_steel.tres
+Loading resource: res://assets/textures/automation/equipment_steel_albedo.png remapped: res://assets/textures/automation/equipment_steel_albedo.png
+Loading resource: res://.godot/imported/equipment_steel_albedo.png-57e65bddea7a2a2228501ecb68bf21fc.s3tc.ctex remapped: res://.godot/imported/equipment_steel_albedo.png-57e65bddea7a2a2228501ecb68bf21fc.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_steel_albedo.png' remapped 'res://assets/textures/automation/equipment_steel_albedo.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_steel_orm.png remapped: res://assets/textures/automation/equipment_steel_orm.png
+Loading resource: res://.godot/imported/equipment_steel_orm.png-3de0a692503cb6ad5fbccc31cf8e2b52.s3tc.ctex remapped: res://.godot/imported/equipment_steel_orm.png-3de0a692503cb6ad5fbccc31cf8e2b52.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_steel_orm.png' remapped 'res://assets/textures/automation/equipment_steel_orm.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_steel_normal.png remapped: res://assets/textures/automation/equipment_steel_normal.png
+Loading resource: res://.godot/imported/equipment_steel_normal.png-46d73f648dbd02c464eab47ed6c21572.s3tc.ctex remapped: res://.godot/imported/equipment_steel_normal.png-46d73f648dbd02c464eab47ed6c21572.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_steel_normal.png' remapped 'res://assets/textures/automation/equipment_steel_normal.png' at thread -1
+Completed load for: 'res://resources/materials/automation/equipment_steel.tres' remapped 'res://resources/materials/automation/equipment_steel.tres' at thread -1
+Loading resource: res://resources/materials/automation/equipment_ceramic.tres remapped: res://resources/materials/automation/equipment_ceramic.tres
+Loading resource: res://assets/textures/automation/equipment_ceramic_albedo.png remapped: res://assets/textures/automation/equipment_ceramic_albedo.png
+Loading resource: res://.godot/imported/equipment_ceramic_albedo.png-96d364c00c42a6ca65e6a141d5e35601.s3tc.ctex remapped: res://.godot/imported/equipment_ceramic_albedo.png-96d364c00c42a6ca65e6a141d5e35601.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_ceramic_albedo.png' remapped 'res://assets/textures/automation/equipment_ceramic_albedo.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_ceramic_orm.png remapped: res://assets/textures/automation/equipment_ceramic_orm.png
+Loading resource: res://.godot/imported/equipment_ceramic_orm.png-00f76824843448e4380e46d15a30db79.s3tc.ctex remapped: res://.godot/imported/equipment_ceramic_orm.png-00f76824843448e4380e46d15a30db79.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_ceramic_orm.png' remapped 'res://assets/textures/automation/equipment_ceramic_orm.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_ceramic_normal.png remapped: res://assets/textures/automation/equipment_ceramic_normal.png
+Loading resource: res://.godot/imported/equipment_ceramic_normal.png-4962a729f7647f28f357c3e3cc661e8a.s3tc.ctex remapped: res://.godot/imported/equipment_ceramic_normal.png-4962a729f7647f28f357c3e3cc661e8a.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_ceramic_normal.png' remapped 'res://assets/textures/automation/equipment_ceramic_normal.png' at thread -1
+Completed load for: 'res://resources/materials/automation/equipment_ceramic.tres' remapped 'res://resources/materials/automation/equipment_ceramic.tres' at thread -1
+Completed load for: 'res://assets/3d/automation/archive_receiver/archive_receiver.glb' remapped 'res://assets/3d/automation/archive_receiver/archive_receiver.glb' at thread -1
+Loading resource: res://assets/3d/automation/archive_receiver_main/archive_receiver_main.glb remapped: res://assets/3d/automation/archive_receiver_main/archive_receiver_main.glb
+Loading resource: res://.godot/imported/archive_receiver_main.glb-70d6f3d7173c69881bd6418222c95d41.scn remapped: res://.godot/imported/archive_receiver_main.glb-70d6f3d7173c69881bd6418222c95d41.scn
+Completed load for: 'res://assets/3d/automation/archive_receiver_main/archive_receiver_main.glb' remapped 'res://assets/3d/automation/archive_receiver_main/archive_receiver_main.glb' at thread -1
+Loading resource: res://assets/3d/automation/archive_receiver_workshop_full/archive_receiver_workshop_full.glb remapped: res://assets/3d/automation/archive_receiver_workshop_full/archive_receiver_workshop_full.glb
+Loading resource: res://.godot/imported/archive_receiver_workshop_full.glb-b98119983a2bfe11c94facb3a9b6fe60.scn remapped: res://.godot/imported/archive_receiver_workshop_full.glb-b98119983a2bfe11c94facb3a9b6fe60.scn
+Completed load for: 'res://assets/3d/automation/archive_receiver_workshop_full/archive_receiver_workshop_full.glb' remapped 'res://assets/3d/automation/archive_receiver_workshop_full/archive_receiver_workshop_full.glb' at thread -1
+Loading resource: res://assets/3d/automation/archive_receiver_workshop_press/archive_receiver_workshop_press.glb remapped: res://assets/3d/automation/archive_receiver_workshop_press/archive_receiver_workshop_press.glb
+Loading resource: res://.godot/imported/archive_receiver_workshop_press.glb-5a4c12fe31ce303f7f28eec0fba82949.scn remapped: res://.godot/imported/archive_receiver_workshop_press.glb-5a4c12fe31ce303f7f28eec0fba82949.scn
+Completed load for: 'res://assets/3d/automation/archive_receiver_workshop_press/archive_receiver_workshop_press.glb' remapped 'res://assets/3d/automation/archive_receiver_workshop_press/archive_receiver_workshop_press.glb' at thread -1
+Loading resource: res://assets/3d/automation/archive_receiver_cap_main/archive_receiver_cap_main.glb remapped: res://assets/3d/automation/archive_receiver_cap_main/archive_receiver_cap_main.glb
+Loading resource: res://.godot/imported/archive_receiver_cap_main.glb-6c98094f23bc1781ab3e0b9450da5ab0.scn remapped: res://.godot/imported/archive_receiver_cap_main.glb-6c98094f23bc1781ab3e0b9450da5ab0.scn
+Completed load for: 'res://assets/3d/automation/archive_receiver_cap_main/archive_receiver_cap_main.glb' remapped 'res://assets/3d/automation/archive_receiver_cap_main/archive_receiver_cap_main.glb' at thread -1
+Loading resource: res://assets/3d/automation/archive_receiver_cap_workshop/archive_receiver_cap_workshop.glb remapped: res://assets/3d/automation/archive_receiver_cap_workshop/archive_receiver_cap_workshop.glb
+Loading resource: res://.godot/imported/archive_receiver_cap_workshop.glb-43d179a0aa9a1f774222e332859dd0bb.scn remapped: res://.godot/imported/archive_receiver_cap_workshop.glb-43d179a0aa9a1f774222e332859dd0bb.scn
+Completed load for: 'res://assets/3d/automation/archive_receiver_cap_workshop/archive_receiver_cap_workshop.glb' remapped 'res://assets/3d/automation/archive_receiver_cap_workshop/archive_receiver_cap_workshop.glb' at thread -1
+Loading resource: res://assets/3d/automation/archive_receiver_auto/archive_receiver_auto.glb remapped: res://assets/3d/automation/archive_receiver_auto/archive_receiver_auto.glb
+Loading resource: res://.godot/imported/archive_receiver_auto.glb-24621879b979ce592cd1443ad42e633f.scn remapped: res://.godot/imported/archive_receiver_auto.glb-24621879b979ce592cd1443ad42e633f.scn
+Completed load for: 'res://assets/3d/automation/archive_receiver_auto/archive_receiver_auto.glb' remapped 'res://assets/3d/automation/archive_receiver_auto/archive_receiver_auto.glb' at thread -1
+Loading resource: res://assets/3d/automation/archive_receiver_cap_auto/archive_receiver_cap_auto.glb remapped: res://assets/3d/automation/archive_receiver_cap_auto/archive_receiver_cap_auto.glb
+Loading resource: res://.godot/imported/archive_receiver_cap_auto.glb-6dbbc63647918776728a5961066da141.scn remapped: res://.godot/imported/archive_receiver_cap_auto.glb-6dbbc63647918776728a5961066da141.scn
+Completed load for: 'res://assets/3d/automation/archive_receiver_cap_auto/archive_receiver_cap_auto.glb' remapped 'res://assets/3d/automation/archive_receiver_cap_auto/archive_receiver_cap_auto.glb' at thread -1
+Completed load for: 'res://scenes/automation/archive_receiver.tscn' remapped 'res://scenes/automation/archive_receiver.tscn' at thread -1
+Completed load for: 'res://scenes/world/archive_lift_system.tscn' remapped 'res://scenes/world/archive_lift_system.tscn' at thread -1
+Loading resource: res://scenes/world/red_button.tscn remapped: res://scenes/world/red_button.tscn
+Loading resource: res://resources/audio/latch_clicks.tres remapped: res://resources/audio/latch_clicks.tres
+Loading resource: res://assets/audio/latch_click_1.wav remapped: res://assets/audio/latch_click_1.wav
+Loading resource: res://.godot/imported/latch_click_1.wav-a2f29247b6e11c0a5d3775abf8c584ef.sample remapped: res://.godot/imported/latch_click_1.wav-a2f29247b6e11c0a5d3775abf8c584ef.sample
+Completed load for: 'res://assets/audio/latch_click_1.wav' remapped 'res://assets/audio/latch_click_1.wav' at thread -1
+Loading resource: res://assets/audio/latch_click_2.wav remapped: res://assets/audio/latch_click_2.wav
+Loading resource: res://.godot/imported/latch_click_2.wav-637316b794d50e018b4bc7102d11f257.sample remapped: res://.godot/imported/latch_click_2.wav-637316b794d50e018b4bc7102d11f257.sample
+Completed load for: 'res://assets/audio/latch_click_2.wav' remapped 'res://assets/audio/latch_click_2.wav' at thread -1
+Completed load for: 'res://resources/audio/latch_clicks.tres' remapped 'res://resources/audio/latch_clicks.tres' at thread -1
+Loading resource: res://assets/3d/equipment/red_button/red_button.glb remapped: res://assets/3d/equipment/red_button/red_button.glb
+Loading resource: res://.godot/imported/red_button.glb-a4aafcbc3ae1b720d56ff112af748798.scn remapped: res://.godot/imported/red_button.glb-a4aafcbc3ae1b720d56ff112af748798.scn
+Loading resource: res://resources/materials/world/red_button_housing.tres remapped: res://resources/materials/world/red_button_housing.tres
+Loading resource: res://assets/textures/world/red_button_housing_albedo.png remapped: res://assets/textures/world/red_button_housing_albedo.png
+Loading resource: res://.godot/imported/red_button_housing_albedo.png-c3dce8ad37288ecb15aa9afb4d74f267.s3tc.ctex remapped: res://.godot/imported/red_button_housing_albedo.png-c3dce8ad37288ecb15aa9afb4d74f267.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_housing_albedo.png' remapped 'res://assets/textures/world/red_button_housing_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/red_button_housing_orm.png remapped: res://assets/textures/world/red_button_housing_orm.png
+Loading resource: res://.godot/imported/red_button_housing_orm.png-08c50d912a83e1127c53a1b8871ff07c.s3tc.ctex remapped: res://.godot/imported/red_button_housing_orm.png-08c50d912a83e1127c53a1b8871ff07c.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_housing_orm.png' remapped 'res://assets/textures/world/red_button_housing_orm.png' at thread -1
+Loading resource: res://assets/textures/world/red_button_housing_normal.png remapped: res://assets/textures/world/red_button_housing_normal.png
+Loading resource: res://.godot/imported/red_button_housing_normal.png-13a7eb3323e9add7d19853cb44fb7a78.s3tc.ctex remapped: res://.godot/imported/red_button_housing_normal.png-13a7eb3323e9add7d19853cb44fb7a78.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_housing_normal.png' remapped 'res://assets/textures/world/red_button_housing_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/red_button_housing.tres' remapped 'res://resources/materials/world/red_button_housing.tres' at thread -1
+Loading resource: res://resources/materials/world/red_button_cap.tres remapped: res://resources/materials/world/red_button_cap.tres
+Loading resource: res://assets/textures/world/red_button_cap_albedo.png remapped: res://assets/textures/world/red_button_cap_albedo.png
+Loading resource: res://.godot/imported/red_button_cap_albedo.png-622ef505e60ed1af84a9bc73bc529363.s3tc.ctex remapped: res://.godot/imported/red_button_cap_albedo.png-622ef505e60ed1af84a9bc73bc529363.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_cap_albedo.png' remapped 'res://assets/textures/world/red_button_cap_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/red_button_cap_orm.png remapped: res://assets/textures/world/red_button_cap_orm.png
+Loading resource: res://.godot/imported/red_button_cap_orm.png-315c6359d391a98f9181fe90d550db27.s3tc.ctex remapped: res://.godot/imported/red_button_cap_orm.png-315c6359d391a98f9181fe90d550db27.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_cap_orm.png' remapped 'res://assets/textures/world/red_button_cap_orm.png' at thread -1
+Loading resource: res://assets/textures/world/red_button_cap_normal.png remapped: res://assets/textures/world/red_button_cap_normal.png
+Loading resource: res://.godot/imported/red_button_cap_normal.png-4fc328f1be6e0b488fe35be27844ed46.s3tc.ctex remapped: res://.godot/imported/red_button_cap_normal.png-4fc328f1be6e0b488fe35be27844ed46.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_cap_normal.png' remapped 'res://assets/textures/world/red_button_cap_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/red_button_cap.tres' remapped 'res://resources/materials/world/red_button_cap.tres' at thread -1
+Loading resource: res://resources/materials/world/red_button_lamp.tres remapped: res://resources/materials/world/red_button_lamp.tres
+Loading resource: res://assets/textures/world/red_button_lamp_albedo.png remapped: res://assets/textures/world/red_button_lamp_albedo.png
+Loading resource: res://.godot/imported/red_button_lamp_albedo.png-733ecea314d5329573c6f369c4f786a9.s3tc.ctex remapped: res://.godot/imported/red_button_lamp_albedo.png-733ecea314d5329573c6f369c4f786a9.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_lamp_albedo.png' remapped 'res://assets/textures/world/red_button_lamp_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/red_button_lamp_orm.png remapped: res://assets/textures/world/red_button_lamp_orm.png
+Loading resource: res://.godot/imported/red_button_lamp_orm.png-55ac460894aa6425ba59e1be503498d3.s3tc.ctex remapped: res://.godot/imported/red_button_lamp_orm.png-55ac460894aa6425ba59e1be503498d3.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_lamp_orm.png' remapped 'res://assets/textures/world/red_button_lamp_orm.png' at thread -1
+Loading resource: res://assets/textures/world/red_button_lamp_normal.png remapped: res://assets/textures/world/red_button_lamp_normal.png
+Loading resource: res://.godot/imported/red_button_lamp_normal.png-6b637e9d43213b1fedfd706a9b9e1439.s3tc.ctex remapped: res://.godot/imported/red_button_lamp_normal.png-6b637e9d43213b1fedfd706a9b9e1439.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_lamp_normal.png' remapped 'res://assets/textures/world/red_button_lamp_normal.png' at thread -1
+Loading resource: res://assets/textures/world/red_button_lamp_emission.png remapped: res://assets/textures/world/red_button_lamp_emission.png
+Loading resource: res://.godot/imported/red_button_lamp_emission.png-99f054647ca097f6d6abbad37af573c9.s3tc.ctex remapped: res://.godot/imported/red_button_lamp_emission.png-99f054647ca097f6d6abbad37af573c9.s3tc.ctex
+Completed load for: 'res://assets/textures/world/red_button_lamp_emission.png' remapped 'res://assets/textures/world/red_button_lamp_emission.png' at thread -1
+Completed load for: 'res://resources/materials/world/red_button_lamp.tres' remapped 'res://resources/materials/world/red_button_lamp.tres' at thread -1
+Completed load for: 'res://assets/3d/equipment/red_button/red_button.glb' remapped 'res://assets/3d/equipment/red_button/red_button.glb' at thread -1
+Loading resource: res://assets/textures/effects/button_ripple.svg remapped: res://assets/textures/effects/button_ripple.svg
+Loading resource: res://.godot/imported/button_ripple.svg-a599568298a621b9de80dfb27fe9f980.s3tc.ctex remapped: res://.godot/imported/button_ripple.svg-a599568298a621b9de80dfb27fe9f980.s3tc.ctex
+Completed load for: 'res://assets/textures/effects/button_ripple.svg' remapped 'res://assets/textures/effects/button_ripple.svg' at thread -1
+Completed load for: 'res://scenes/world/red_button.tscn' remapped 'res://scenes/world/red_button.tscn' at thread -1
+Loading resource: res://scenes/world/claims_board.gd remapped: res://scenes/world/claims_board.gd
+Loading resource: res://scenes/world/claims_board_sheet.tscn remapped: res://scenes/world/claims_board_sheet.tscn
+Loading resource: res://scenes/world/claims_board_sheet.gd remapped: res://scenes/world/claims_board_sheet.gd
+Completed load for: 'res://scenes/world/claims_board_sheet.gd' remapped 'res://scenes/world/claims_board_sheet.gd' at thread -1
+Loading resource: res://resources/materials/world/claims_sheet.gdshader remapped: res://resources/materials/world/claims_sheet.gdshader
+Completed load for: 'res://resources/materials/world/claims_sheet.gdshader' remapped 'res://resources/materials/world/claims_sheet.gdshader' at thread -1
+Loading resource: res://assets/textures/world/claims_sheet_paper_albedo.png remapped: res://assets/textures/world/claims_sheet_paper_albedo.png
+Loading resource: res://.godot/imported/claims_sheet_paper_albedo.png-c524b7f107b2f69f3e350449371a053b.ctex remapped: res://.godot/imported/claims_sheet_paper_albedo.png-c524b7f107b2f69f3e350449371a053b.ctex
+Completed load for: 'res://assets/textures/world/claims_sheet_paper_albedo.png' remapped 'res://assets/textures/world/claims_sheet_paper_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/claims_sheet_paper_orm.png remapped: res://assets/textures/world/claims_sheet_paper_orm.png
+Loading resource: res://.godot/imported/claims_sheet_paper_orm.png-625a254a87ed7f540e0de06d934af528.ctex remapped: res://.godot/imported/claims_sheet_paper_orm.png-625a254a87ed7f540e0de06d934af528.ctex
+Completed load for: 'res://assets/textures/world/claims_sheet_paper_orm.png' remapped 'res://assets/textures/world/claims_sheet_paper_orm.png' at thread -1
+Loading resource: res://assets/textures/world/claims_sheet_paper_normal.png remapped: res://assets/textures/world/claims_sheet_paper_normal.png
+Loading resource: res://.godot/imported/claims_sheet_paper_normal.png-cd1ad5fd3559418462985966b1205c57.ctex remapped: res://.godot/imported/claims_sheet_paper_normal.png-cd1ad5fd3559418462985966b1205c57.ctex
+Completed load for: 'res://assets/textures/world/claims_sheet_paper_normal.png' remapped 'res://assets/textures/world/claims_sheet_paper_normal.png' at thread -1
+Completed load for: 'res://scenes/world/claims_board_sheet.tscn' remapped 'res://scenes/world/claims_board_sheet.tscn' at thread -1
+Loading resource: res://assets/audio/automation/scanner_hold.wav remapped: res://assets/audio/automation/scanner_hold.wav
+Loading resource: res://.godot/imported/scanner_hold.wav-fb9982dbd5f0e301ca2b9df1cf891eae.sample remapped: res://.godot/imported/scanner_hold.wav-fb9982dbd5f0e301ca2b9df1cf891eae.sample
+Completed load for: 'res://assets/audio/automation/scanner_hold.wav' remapped 'res://assets/audio/automation/scanner_hold.wav' at thread -1
+Completed load for: 'res://scenes/world/claims_board.gd' remapped 'res://scenes/world/claims_board.gd' at thread -1
+Loading resource: res://scenes/world/terminal_pc.tscn remapped: res://scenes/world/terminal_pc.tscn
+Loading resource: res://scenes/world/terminal_pc.gd remapped: res://scenes/world/terminal_pc.gd
+Completed load for: 'res://scenes/world/terminal_pc.gd' remapped 'res://scenes/world/terminal_pc.gd' at thread -1
+Loading resource: res://assets/3d/equipment/terminal_pc/terminal_pc.glb remapped: res://assets/3d/equipment/terminal_pc/terminal_pc.glb
+Loading resource: res://.godot/imported/terminal_pc.glb-d28b59dedc794642f555091cc4f12f86.scn remapped: res://.godot/imported/terminal_pc.glb-d28b59dedc794642f555091cc4f12f86.scn
+Loading resource: res://resources/materials/automation/equipment_bakelite.tres remapped: res://resources/materials/automation/equipment_bakelite.tres
+Loading resource: res://assets/textures/automation/equipment_bakelite_albedo.png remapped: res://assets/textures/automation/equipment_bakelite_albedo.png
+Loading resource: res://.godot/imported/equipment_bakelite_albedo.png-fc69fbb5a9064efda7bc92c2210f7560.s3tc.ctex remapped: res://.godot/imported/equipment_bakelite_albedo.png-fc69fbb5a9064efda7bc92c2210f7560.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_bakelite_albedo.png' remapped 'res://assets/textures/automation/equipment_bakelite_albedo.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_bakelite_orm.png remapped: res://assets/textures/automation/equipment_bakelite_orm.png
+Loading resource: res://.godot/imported/equipment_bakelite_orm.png-3172fcf69543a76b076ec2f4f7959870.s3tc.ctex remapped: res://.godot/imported/equipment_bakelite_orm.png-3172fcf69543a76b076ec2f4f7959870.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_bakelite_orm.png' remapped 'res://assets/textures/automation/equipment_bakelite_orm.png' at thread -1
+Loading resource: res://assets/textures/automation/equipment_bakelite_normal.png remapped: res://assets/textures/automation/equipment_bakelite_normal.png
+Loading resource: res://.godot/imported/equipment_bakelite_normal.png-9abc2d2e6531904a3dc84fff035ce6d2.s3tc.ctex remapped: res://.godot/imported/equipment_bakelite_normal.png-9abc2d2e6531904a3dc84fff035ce6d2.s3tc.ctex
+Completed load for: 'res://assets/textures/automation/equipment_bakelite_normal.png' remapped 'res://assets/textures/automation/equipment_bakelite_normal.png' at thread -1
+Completed load for: 'res://resources/materials/automation/equipment_bakelite.tres' remapped 'res://resources/materials/automation/equipment_bakelite.tres' at thread -1
+Completed load for: 'res://assets/3d/equipment/terminal_pc/terminal_pc.glb' remapped 'res://assets/3d/equipment/terminal_pc/terminal_pc.glb' at thread -1
+Completed load for: 'res://scenes/world/terminal_pc.tscn' remapped 'res://scenes/world/terminal_pc.tscn' at thread -1
+Loading resource: res://assets/3d/environment/ceiling_bay_lamp/ceiling_bay_lamp.glb remapped: res://assets/3d/environment/ceiling_bay_lamp/ceiling_bay_lamp.glb
+Loading resource: res://.godot/imported/ceiling_bay_lamp.glb-72955167640c7508e2a0713680430310.scn remapped: res://.godot/imported/ceiling_bay_lamp.glb-72955167640c7508e2a0713680430310.scn
+Completed load for: 'res://assets/3d/environment/ceiling_bay_lamp/ceiling_bay_lamp.glb' remapped 'res://assets/3d/environment/ceiling_bay_lamp/ceiling_bay_lamp.glb' at thread -1
+Loading resource: res://resources/materials/world/floor_marking_chevrons.tres remapped: res://resources/materials/world/floor_marking_chevrons.tres
+Loading resource: res://assets/textures/world/floor_marking_chevrons.png remapped: res://assets/textures/world/floor_marking_chevrons.png
+Loading resource: res://.godot/imported/floor_marking_chevrons.png-0d1a2f13c43ad755a360e563560afdbe.s3tc.ctex remapped: res://.godot/imported/floor_marking_chevrons.png-0d1a2f13c43ad755a360e563560afdbe.s3tc.ctex
+Completed load for: 'res://assets/textures/world/floor_marking_chevrons.png' remapped 'res://assets/textures/world/floor_marking_chevrons.png' at thread -1
+Completed load for: 'res://resources/materials/world/floor_marking_chevrons.tres' remapped 'res://resources/materials/world/floor_marking_chevrons.tres' at thread -1
+Loading resource: res://resources/materials/world/floor_marking_intake.tres remapped: res://resources/materials/world/floor_marking_intake.tres
+Loading resource: res://assets/textures/world/floor_marking_intake.png remapped: res://assets/textures/world/floor_marking_intake.png
+Loading resource: res://.godot/imported/floor_marking_intake.png-aeeeaa3c29f2b4298f0f49b7ee6be285.s3tc.ctex remapped: res://.godot/imported/floor_marking_intake.png-aeeeaa3c29f2b4298f0f49b7ee6be285.s3tc.ctex
+Completed load for: 'res://assets/textures/world/floor_marking_intake.png' remapped 'res://assets/textures/world/floor_marking_intake.png' at thread -1
+Completed load for: 'res://resources/materials/world/floor_marking_intake.tres' remapped 'res://resources/materials/world/floor_marking_intake.tres' at thread -1
+Loading resource: res://resources/materials/world/floor_marking_workbench.tres remapped: res://resources/materials/world/floor_marking_workbench.tres
+Loading resource: res://assets/textures/world/floor_marking_workbench.png remapped: res://assets/textures/world/floor_marking_workbench.png
+Loading resource: res://.godot/imported/floor_marking_workbench.png-9813fbab47d36504164d2d5230656615.s3tc.ctex remapped: res://.godot/imported/floor_marking_workbench.png-9813fbab47d36504164d2d5230656615.s3tc.ctex
+Completed load for: 'res://assets/textures/world/floor_marking_workbench.png' remapped 'res://assets/textures/world/floor_marking_workbench.png' at thread -1
+Completed load for: 'res://resources/materials/world/floor_marking_workbench.tres' remapped 'res://resources/materials/world/floor_marking_workbench.tres' at thread -1
+Loading resource: res://resources/materials/world/sign_incoming_baggage.tres remapped: res://resources/materials/world/sign_incoming_baggage.tres
+Loading resource: res://assets/textures/world/sign_incoming_baggage.png remapped: res://assets/textures/world/sign_incoming_baggage.png
+Loading resource: res://.godot/imported/sign_incoming_baggage.png-f83fa32ce410a37064edd1700364239e.s3tc.ctex remapped: res://.godot/imported/sign_incoming_baggage.png-f83fa32ce410a37064edd1700364239e.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sign_incoming_baggage.png' remapped 'res://assets/textures/world/sign_incoming_baggage.png' at thread -1
+Completed load for: 'res://resources/materials/world/sign_incoming_baggage.tres' remapped 'res://resources/materials/world/sign_incoming_baggage.tres' at thread -1
+Loading resource: res://resources/materials/world/sign_archive.tres remapped: res://resources/materials/world/sign_archive.tres
+Loading resource: res://assets/textures/world/sign_archive.png remapped: res://assets/textures/world/sign_archive.png
+Loading resource: res://.godot/imported/sign_archive.png-18374ab0fea8220635342dade68c7462.s3tc.ctex remapped: res://.godot/imported/sign_archive.png-18374ab0fea8220635342dade68c7462.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sign_archive.png' remapped 'res://assets/textures/world/sign_archive.png' at thread -1
+Completed load for: 'res://resources/materials/world/sign_archive.tres' remapped 'res://resources/materials/world/sign_archive.tres' at thread -1
+Loading resource: res://resources/materials/world/sign_claims.tres remapped: res://resources/materials/world/sign_claims.tres
+Loading resource: res://assets/textures/world/sign_claims.png remapped: res://assets/textures/world/sign_claims.png
+Loading resource: res://.godot/imported/sign_claims.png-880691c8530555298d51d2329d71fbac.s3tc.ctex remapped: res://.godot/imported/sign_claims.png-880691c8530555298d51d2329d71fbac.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sign_claims.png' remapped 'res://assets/textures/world/sign_claims.png' at thread -1
+Completed load for: 'res://resources/materials/world/sign_claims.tres' remapped 'res://resources/materials/world/sign_claims.tres' at thread -1
+Loading resource: res://assets/3d/props/potted_plant/potted_plant.glb remapped: res://assets/3d/props/potted_plant/potted_plant.glb
+Loading resource: res://.godot/imported/potted_plant.glb-d920d4a37308b2700571c36f0018c54d.scn remapped: res://.godot/imported/potted_plant.glb-d920d4a37308b2700571c36f0018c54d.scn
+Completed load for: 'res://assets/3d/props/potted_plant/potted_plant.glb' remapped 'res://assets/3d/props/potted_plant/potted_plant.glb' at thread -1
+Loading resource: res://assets/3d/props/desk_lamp/desk_lamp.glb remapped: res://assets/3d/props/desk_lamp/desk_lamp.glb
+Loading resource: res://.godot/imported/desk_lamp.glb-d42a7d8c4db34e35e765362ed2e36af7.scn remapped: res://.godot/imported/desk_lamp.glb-d42a7d8c4db34e35e765362ed2e36af7.scn
+Completed load for: 'res://assets/3d/props/desk_lamp/desk_lamp.glb' remapped 'res://assets/3d/props/desk_lamp/desk_lamp.glb' at thread -1
+Loading resource: res://assets/3d/props/workshop_stool/workshop_stool.glb remapped: res://assets/3d/props/workshop_stool/workshop_stool.glb
+Loading resource: res://.godot/imported/workshop_stool.glb-b53a9842238f864775e1f9c9506191da.scn remapped: res://.godot/imported/workshop_stool.glb-b53a9842238f864775e1f9c9506191da.scn
+Completed load for: 'res://assets/3d/props/workshop_stool/workshop_stool.glb' remapped 'res://assets/3d/props/workshop_stool/workshop_stool.glb' at thread -1
+Loading resource: res://assets/3d/props/pallet_jack/pallet_jack.glb remapped: res://assets/3d/props/pallet_jack/pallet_jack.glb
+Loading resource: res://.godot/imported/pallet_jack.glb-d8ed66ed6df750116bd687d0298f44c7.scn remapped: res://.godot/imported/pallet_jack.glb-d8ed66ed6df750116bd687d0298f44c7.scn
+Completed load for: 'res://assets/3d/props/pallet_jack/pallet_jack.glb' remapped 'res://assets/3d/props/pallet_jack/pallet_jack.glb' at thread -1
+Loading resource: res://assets/3d/props/wire_cage_cart/wire_cage_cart.glb remapped: res://assets/3d/props/wire_cage_cart/wire_cage_cart.glb
+Loading resource: res://.godot/imported/wire_cage_cart.glb-1da0fba828d8cf716df3c14a89e2dd13.scn remapped: res://.godot/imported/wire_cage_cart.glb-1da0fba828d8cf716df3c14a89e2dd13.scn
+Completed load for: 'res://assets/3d/props/wire_cage_cart/wire_cage_cart.glb' remapped 'res://assets/3d/props/wire_cage_cart/wire_cage_cart.glb' at thread -1
+Loading resource: res://assets/3d/props/incoming_shelf_set/incoming_shelf_set.glb remapped: res://assets/3d/props/incoming_shelf_set/incoming_shelf_set.glb
+Loading resource: res://.godot/imported/incoming_shelf_set.glb-3ac3ccd17d4e639e0b71c13e9c6329ce.scn remapped: res://.godot/imported/incoming_shelf_set.glb-3ac3ccd17d4e639e0b71c13e9c6329ce.scn
+Completed load for: 'res://assets/3d/props/incoming_shelf_set/incoming_shelf_set.glb' remapped 'res://assets/3d/props/incoming_shelf_set/incoming_shelf_set.glb' at thread -1
+Loading resource: res://assets/3d/props/archive_binders/archive_binders.glb remapped: res://assets/3d/props/archive_binders/archive_binders.glb
+Loading resource: res://.godot/imported/archive_binders.glb-25306a655d114d6af926ad5f1d544669.scn remapped: res://.godot/imported/archive_binders.glb-25306a655d114d6af926ad5f1d544669.scn
+Completed load for: 'res://assets/3d/props/archive_binders/archive_binders.glb' remapped 'res://assets/3d/props/archive_binders/archive_binders.glb' at thread -1
+Loading resource: res://assets/3d/props/under_bench_bins/under_bench_bins.glb remapped: res://assets/3d/props/under_bench_bins/under_bench_bins.glb
+Loading resource: res://.godot/imported/under_bench_bins.glb-206c9fbe3b4eee8732dfa699059fe7b8.scn remapped: res://.godot/imported/under_bench_bins.glb-206c9fbe3b4eee8732dfa699059fe7b8.scn
+Completed load for: 'res://assets/3d/props/under_bench_bins/under_bench_bins.glb' remapped 'res://assets/3d/props/under_bench_bins/under_bench_bins.glb' at thread -1
+Loading resource: res://assets/3d/props/workbench_clutter/workbench_clutter.glb remapped: res://assets/3d/props/workbench_clutter/workbench_clutter.glb
+Loading resource: res://.godot/imported/workbench_clutter.glb-100859012d774c1bea953279d01d5660.scn remapped: res://.godot/imported/workbench_clutter.glb-100859012d774c1bea953279d01d5660.scn
+Completed load for: 'res://assets/3d/props/workbench_clutter/workbench_clutter.glb' remapped 'res://assets/3d/props/workbench_clutter/workbench_clutter.glb' at thread -1
+Loading resource: res://assets/3d/props/coffee_mug/coffee_mug.glb remapped: res://assets/3d/props/coffee_mug/coffee_mug.glb
+Loading resource: res://.godot/imported/coffee_mug.glb-71292d810a714dddc35474616c759b0a.scn remapped: res://.godot/imported/coffee_mug.glb-71292d810a714dddc35474616c759b0a.scn
+Completed load for: 'res://assets/3d/props/coffee_mug/coffee_mug.glb' remapped 'res://assets/3d/props/coffee_mug/coffee_mug.glb' at thread -1
+Loading resource: res://assets/3d/props/yellow_luggage_cart/yellow_luggage_cart.glb remapped: res://assets/3d/props/yellow_luggage_cart/yellow_luggage_cart.glb
+Loading resource: res://.godot/imported/yellow_luggage_cart.glb-cc0bfd43cff08f2967dc25e813d28c94.scn remapped: res://.godot/imported/yellow_luggage_cart.glb-cc0bfd43cff08f2967dc25e813d28c94.scn
+Completed load for: 'res://assets/3d/props/yellow_luggage_cart/yellow_luggage_cart.glb' remapped 'res://assets/3d/props/yellow_luggage_cart/yellow_luggage_cart.glb' at thread -1
+Loading resource: res://assets/3d/props/wall_sign_frame/wall_sign_frame.glb remapped: res://assets/3d/props/wall_sign_frame/wall_sign_frame.glb
+Loading resource: res://.godot/imported/wall_sign_frame.glb-f463fd09608ee90c6b733d49cd9eb728.scn remapped: res://.godot/imported/wall_sign_frame.glb-f463fd09608ee90c6b733d49cd9eb728.scn
+Completed load for: 'res://assets/3d/props/wall_sign_frame/wall_sign_frame.glb' remapped 'res://assets/3d/props/wall_sign_frame/wall_sign_frame.glb' at thread -1
+Loading resource: res://assets/textures/world/sky_cirrus.png remapped: res://assets/textures/world/sky_cirrus.png
+Loading resource: res://.godot/imported/sky_cirrus.png-72caf25c0e2c8f3a6293ba9626c8e190.bptc.ctex remapped: res://.godot/imported/sky_cirrus.png-72caf25c0e2c8f3a6293ba9626c8e190.bptc.ctex
+Completed load for: 'res://assets/textures/world/sky_cirrus.png' remapped 'res://assets/textures/world/sky_cirrus.png' at thread -1
+Loading resource: res://assets/textures/world/sky_cumulus.png remapped: res://assets/textures/world/sky_cumulus.png
+Loading resource: res://.godot/imported/sky_cumulus.png-d6dbec14701819228007e104224f8905.bptc.ctex remapped: res://.godot/imported/sky_cumulus.png-d6dbec14701819228007e104224f8905.bptc.ctex
+Completed load for: 'res://assets/textures/world/sky_cumulus.png' remapped 'res://assets/textures/world/sky_cumulus.png' at thread -1
+Loading resource: res://assets/textures/world/sky_overcast.png remapped: res://assets/textures/world/sky_overcast.png
+Loading resource: res://.godot/imported/sky_overcast.png-6b79dd79e9f1a7826983a9f72bcda6a6.bptc.ctex remapped: res://.godot/imported/sky_overcast.png-6b79dd79e9f1a7826983a9f72bcda6a6.bptc.ctex
+Completed load for: 'res://assets/textures/world/sky_overcast.png' remapped 'res://assets/textures/world/sky_overcast.png' at thread -1
+Loading resource: res://scripts/automation/intake_tray.gd remapped: res://scripts/automation/intake_tray.gd
+Completed load for: 'res://scripts/automation/intake_tray.gd' remapped 'res://scripts/automation/intake_tray.gd' at thread -1
+Loading resource: res://scenes/items/sorting_tube.tscn remapped: res://scenes/items/sorting_tube.tscn
+Loading resource: res://assets/3d/equipment/sorting_tube/sorting_tube.glb remapped: res://assets/3d/equipment/sorting_tube/sorting_tube.glb
+Loading resource: res://.godot/imported/sorting_tube.glb-a0ee289753837aac20c68297731be4cc.scn remapped: res://.godot/imported/sorting_tube.glb-a0ee289753837aac20c68297731be4cc.scn
+Completed load for: 'res://assets/3d/equipment/sorting_tube/sorting_tube.glb' remapped 'res://assets/3d/equipment/sorting_tube/sorting_tube.glb' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_rim_green.tres remapped: res://resources/materials/world/sorting_tube_rim_green.tres
+Completed load for: 'res://resources/materials/world/sorting_tube_rim_green.tres' remapped 'res://resources/materials/world/sorting_tube_rim_green.tres' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_rim_red.tres remapped: res://resources/materials/world/sorting_tube_rim_red.tres
+Completed load for: 'res://resources/materials/world/sorting_tube_rim_red.tres' remapped 'res://resources/materials/world/sorting_tube_rim_red.tres' at thread -1
+Loading resource: res://assets/audio/automation/vacuum_intake.wav remapped: res://assets/audio/automation/vacuum_intake.wav
+Loading resource: res://.godot/imported/vacuum_intake.wav-b8c9f106f5bc57a7f5397f1be52962c1.sample remapped: res://.godot/imported/vacuum_intake.wav-b8c9f106f5bc57a7f5397f1be52962c1.sample
+Completed load for: 'res://assets/audio/automation/vacuum_intake.wav' remapped 'res://assets/audio/automation/vacuum_intake.wav' at thread -1
+Loading resource: res://assets/textures/effects/sort_accepted.svg remapped: res://assets/textures/effects/sort_accepted.svg
+Loading resource: res://.godot/imported/sort_accepted.svg-60a6514b341f74b378e9af7e7ce65f39.s3tc.ctex remapped: res://.godot/imported/sort_accepted.svg-60a6514b341f74b378e9af7e7ce65f39.s3tc.ctex
+Completed load for: 'res://assets/textures/effects/sort_accepted.svg' remapped 'res://assets/textures/effects/sort_accepted.svg' at thread -1
+Loading resource: res://assets/textures/effects/sort_rejected.svg remapped: res://assets/textures/effects/sort_rejected.svg
+Loading resource: res://.godot/imported/sort_rejected.svg-639e6571e63b406eaa4bd09fb616cd94.s3tc.ctex remapped: res://.godot/imported/sort_rejected.svg-639e6571e63b406eaa4bd09fb616cd94.s3tc.ctex
+Completed load for: 'res://assets/textures/effects/sort_rejected.svg' remapped 'res://assets/textures/effects/sort_rejected.svg' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_housing.tres remapped: res://resources/materials/world/sorting_tube_housing.tres
+Loading resource: res://assets/textures/world/sorting_tube_housing_albedo.png remapped: res://assets/textures/world/sorting_tube_housing_albedo.png
+Loading resource: res://.godot/imported/sorting_tube_housing_albedo.png-fe0f6380f405e54f6c27cf15f0c2430d.s3tc.ctex remapped: res://.godot/imported/sorting_tube_housing_albedo.png-fe0f6380f405e54f6c27cf15f0c2430d.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_housing_albedo.png' remapped 'res://assets/textures/world/sorting_tube_housing_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_housing_orm.png remapped: res://assets/textures/world/sorting_tube_housing_orm.png
+Loading resource: res://.godot/imported/sorting_tube_housing_orm.png-503f2fcece7585fdd8a1cb4b7f732c9f.s3tc.ctex remapped: res://.godot/imported/sorting_tube_housing_orm.png-503f2fcece7585fdd8a1cb4b7f732c9f.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_housing_orm.png' remapped 'res://assets/textures/world/sorting_tube_housing_orm.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_housing_normal.png remapped: res://assets/textures/world/sorting_tube_housing_normal.png
+Loading resource: res://.godot/imported/sorting_tube_housing_normal.png-af295f68795b0dc9b816689a52ead418.s3tc.ctex remapped: res://.godot/imported/sorting_tube_housing_normal.png-af295f68795b0dc9b816689a52ead418.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_housing_normal.png' remapped 'res://assets/textures/world/sorting_tube_housing_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/sorting_tube_housing.tres' remapped 'res://resources/materials/world/sorting_tube_housing.tres' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_blades.tres remapped: res://resources/materials/world/sorting_tube_blades.tres
+Loading resource: res://assets/textures/world/sorting_tube_blades_albedo.png remapped: res://assets/textures/world/sorting_tube_blades_albedo.png
+Loading resource: res://.godot/imported/sorting_tube_blades_albedo.png-696a2f6edddf591b32641ea8aef7fdd3.s3tc.ctex remapped: res://.godot/imported/sorting_tube_blades_albedo.png-696a2f6edddf591b32641ea8aef7fdd3.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_blades_albedo.png' remapped 'res://assets/textures/world/sorting_tube_blades_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_blades_orm.png remapped: res://assets/textures/world/sorting_tube_blades_orm.png
+Loading resource: res://.godot/imported/sorting_tube_blades_orm.png-4e61849a0006c4786acdf35fd6fede32.s3tc.ctex remapped: res://.godot/imported/sorting_tube_blades_orm.png-4e61849a0006c4786acdf35fd6fede32.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_blades_orm.png' remapped 'res://assets/textures/world/sorting_tube_blades_orm.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_blades_normal.png remapped: res://assets/textures/world/sorting_tube_blades_normal.png
+Loading resource: res://.godot/imported/sorting_tube_blades_normal.png-7462866dbbce37c47d28b4322433b401.s3tc.ctex remapped: res://.godot/imported/sorting_tube_blades_normal.png-7462866dbbce37c47d28b4322433b401.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_blades_normal.png' remapped 'res://assets/textures/world/sorting_tube_blades_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/sorting_tube_blades.tres' remapped 'res://resources/materials/world/sorting_tube_blades.tres' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_collar.tres remapped: res://resources/materials/world/sorting_tube_collar.tres
+Loading resource: res://assets/textures/world/sorting_tube_collar_albedo.png remapped: res://assets/textures/world/sorting_tube_collar_albedo.png
+Loading resource: res://.godot/imported/sorting_tube_collar_albedo.png-0b868ec1ca882bb1d02bacabbbcbed07.s3tc.ctex remapped: res://.godot/imported/sorting_tube_collar_albedo.png-0b868ec1ca882bb1d02bacabbbcbed07.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_collar_albedo.png' remapped 'res://assets/textures/world/sorting_tube_collar_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_collar_orm.png remapped: res://assets/textures/world/sorting_tube_collar_orm.png
+Loading resource: res://.godot/imported/sorting_tube_collar_orm.png-0aad28049467099261f225e4f2fe0a5b.s3tc.ctex remapped: res://.godot/imported/sorting_tube_collar_orm.png-0aad28049467099261f225e4f2fe0a5b.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_collar_orm.png' remapped 'res://assets/textures/world/sorting_tube_collar_orm.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_collar_normal.png remapped: res://assets/textures/world/sorting_tube_collar_normal.png
+Loading resource: res://.godot/imported/sorting_tube_collar_normal.png-d0aba8d118656796b253d8fc8d4dbefd.s3tc.ctex remapped: res://.godot/imported/sorting_tube_collar_normal.png-d0aba8d118656796b253d8fc8d4dbefd.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_collar_normal.png' remapped 'res://assets/textures/world/sorting_tube_collar_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/sorting_tube_collar.tres' remapped 'res://resources/materials/world/sorting_tube_collar.tres' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_label_accept.tres remapped: res://resources/materials/world/sorting_tube_label_accept.tres
+Loading resource: res://assets/textures/world/sorting_tube_label_accept_albedo.png remapped: res://assets/textures/world/sorting_tube_label_accept_albedo.png
+Loading resource: res://.godot/imported/sorting_tube_label_accept_albedo.png-f702c4098514d76b6093b575fcfd0e8f.s3tc.ctex remapped: res://.godot/imported/sorting_tube_label_accept_albedo.png-f702c4098514d76b6093b575fcfd0e8f.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_label_accept_albedo.png' remapped 'res://assets/textures/world/sorting_tube_label_accept_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_label_accept_orm.png remapped: res://assets/textures/world/sorting_tube_label_accept_orm.png
+Loading resource: res://.godot/imported/sorting_tube_label_accept_orm.png-72feb109e2efa645c943b9bf41e440c6.s3tc.ctex remapped: res://.godot/imported/sorting_tube_label_accept_orm.png-72feb109e2efa645c943b9bf41e440c6.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_label_accept_orm.png' remapped 'res://assets/textures/world/sorting_tube_label_accept_orm.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_label_accept_normal.png remapped: res://assets/textures/world/sorting_tube_label_accept_normal.png
+Loading resource: res://.godot/imported/sorting_tube_label_accept_normal.png-4137f24721a0ac5b630676a3d8f2337c.s3tc.ctex remapped: res://.godot/imported/sorting_tube_label_accept_normal.png-4137f24721a0ac5b630676a3d8f2337c.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_label_accept_normal.png' remapped 'res://assets/textures/world/sorting_tube_label_accept_normal.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_label_accept_emission.png remapped: res://assets/textures/world/sorting_tube_label_accept_emission.png
+Loading resource: res://.godot/imported/sorting_tube_label_accept_emission.png-bb979342bec2e8a1b4acf6ebddcaf833.s3tc.ctex remapped: res://.godot/imported/sorting_tube_label_accept_emission.png-bb979342bec2e8a1b4acf6ebddcaf833.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_label_accept_emission.png' remapped 'res://assets/textures/world/sorting_tube_label_accept_emission.png' at thread -1
+Completed load for: 'res://resources/materials/world/sorting_tube_label_accept.tres' remapped 'res://resources/materials/world/sorting_tube_label_accept.tres' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_label_reject.tres remapped: res://resources/materials/world/sorting_tube_label_reject.tres
+Loading resource: res://assets/textures/world/sorting_tube_label_reject_albedo.png remapped: res://assets/textures/world/sorting_tube_label_reject_albedo.png
+Loading resource: res://.godot/imported/sorting_tube_label_reject_albedo.png-9cd8527ebfb814045b63efbd007afa07.s3tc.ctex remapped: res://.godot/imported/sorting_tube_label_reject_albedo.png-9cd8527ebfb814045b63efbd007afa07.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_label_reject_albedo.png' remapped 'res://assets/textures/world/sorting_tube_label_reject_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_label_reject_orm.png remapped: res://assets/textures/world/sorting_tube_label_reject_orm.png
+Loading resource: res://.godot/imported/sorting_tube_label_reject_orm.png-89cab67a19c51e4206224e1b69e609c0.s3tc.ctex remapped: res://.godot/imported/sorting_tube_label_reject_orm.png-89cab67a19c51e4206224e1b69e609c0.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_label_reject_orm.png' remapped 'res://assets/textures/world/sorting_tube_label_reject_orm.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_label_reject_normal.png remapped: res://assets/textures/world/sorting_tube_label_reject_normal.png
+Loading resource: res://.godot/imported/sorting_tube_label_reject_normal.png-d6fac74706cfaabe8a850936ce7c506a.s3tc.ctex remapped: res://.godot/imported/sorting_tube_label_reject_normal.png-d6fac74706cfaabe8a850936ce7c506a.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_label_reject_normal.png' remapped 'res://assets/textures/world/sorting_tube_label_reject_normal.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_label_reject_emission.png remapped: res://assets/textures/world/sorting_tube_label_reject_emission.png
+Loading resource: res://.godot/imported/sorting_tube_label_reject_emission.png-0a65a3f179b68200aea5ffec122a707f.s3tc.ctex remapped: res://.godot/imported/sorting_tube_label_reject_emission.png-0a65a3f179b68200aea5ffec122a707f.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_label_reject_emission.png' remapped 'res://assets/textures/world/sorting_tube_label_reject_emission.png' at thread -1
+Completed load for: 'res://resources/materials/world/sorting_tube_label_reject.tres' remapped 'res://resources/materials/world/sorting_tube_label_reject.tres' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_enamel_green.tres remapped: res://resources/materials/world/sorting_tube_enamel_green.tres
+Loading resource: res://assets/textures/world/sorting_tube_enamel_green_albedo.png remapped: res://assets/textures/world/sorting_tube_enamel_green_albedo.png
+Loading resource: res://.godot/imported/sorting_tube_enamel_green_albedo.png-e40d9eabc6615e5a18fbb1a4524369fc.s3tc.ctex remapped: res://.godot/imported/sorting_tube_enamel_green_albedo.png-e40d9eabc6615e5a18fbb1a4524369fc.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_enamel_green_albedo.png' remapped 'res://assets/textures/world/sorting_tube_enamel_green_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_enamel_green_orm.png remapped: res://assets/textures/world/sorting_tube_enamel_green_orm.png
+Loading resource: res://.godot/imported/sorting_tube_enamel_green_orm.png-ebe6241e0d15f624e9e1c730591d6083.s3tc.ctex remapped: res://.godot/imported/sorting_tube_enamel_green_orm.png-ebe6241e0d15f624e9e1c730591d6083.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_enamel_green_orm.png' remapped 'res://assets/textures/world/sorting_tube_enamel_green_orm.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_enamel_green_normal.png remapped: res://assets/textures/world/sorting_tube_enamel_green_normal.png
+Loading resource: res://.godot/imported/sorting_tube_enamel_green_normal.png-2dfafd127be6745056e65d13b5e7095b.s3tc.ctex remapped: res://.godot/imported/sorting_tube_enamel_green_normal.png-2dfafd127be6745056e65d13b5e7095b.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_enamel_green_normal.png' remapped 'res://assets/textures/world/sorting_tube_enamel_green_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/sorting_tube_enamel_green.tres' remapped 'res://resources/materials/world/sorting_tube_enamel_green.tres' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_enamel_red.tres remapped: res://resources/materials/world/sorting_tube_enamel_red.tres
+Loading resource: res://assets/textures/world/sorting_tube_enamel_red_albedo.png remapped: res://assets/textures/world/sorting_tube_enamel_red_albedo.png
+Loading resource: res://.godot/imported/sorting_tube_enamel_red_albedo.png-8c6f274b477eed8ef5be49fb23ba22d8.s3tc.ctex remapped: res://.godot/imported/sorting_tube_enamel_red_albedo.png-8c6f274b477eed8ef5be49fb23ba22d8.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_enamel_red_albedo.png' remapped 'res://assets/textures/world/sorting_tube_enamel_red_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_enamel_red_orm.png remapped: res://assets/textures/world/sorting_tube_enamel_red_orm.png
+Loading resource: res://.godot/imported/sorting_tube_enamel_red_orm.png-7bace90bf8dfef098585b84d067bc1c7.s3tc.ctex remapped: res://.godot/imported/sorting_tube_enamel_red_orm.png-7bace90bf8dfef098585b84d067bc1c7.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_enamel_red_orm.png' remapped 'res://assets/textures/world/sorting_tube_enamel_red_orm.png' at thread -1
+Loading resource: res://assets/textures/world/sorting_tube_enamel_red_normal.png remapped: res://assets/textures/world/sorting_tube_enamel_red_normal.png
+Loading resource: res://.godot/imported/sorting_tube_enamel_red_normal.png-e089ec87b74505278fb98dd0427a4fb6.s3tc.ctex remapped: res://.godot/imported/sorting_tube_enamel_red_normal.png-e089ec87b74505278fb98dd0427a4fb6.s3tc.ctex
+Completed load for: 'res://assets/textures/world/sorting_tube_enamel_red_normal.png' remapped 'res://assets/textures/world/sorting_tube_enamel_red_normal.png' at thread -1
+Completed load for: 'res://resources/materials/world/sorting_tube_enamel_red.tres' remapped 'res://resources/materials/world/sorting_tube_enamel_red.tres' at thread -1
+Loading resource: res://resources/materials/world/sorting_tube_throat.tres remapped: res://resources/materials/world/sorting_tube_throat.tres
+Completed load for: 'res://resources/materials/world/sorting_tube_throat.tres' remapped 'res://resources/materials/world/sorting_tube_throat.tres' at thread -1
+Completed load for: 'res://scenes/items/sorting_tube.tscn' remapped 'res://scenes/items/sorting_tube.tscn' at thread -1
+Loading resource: res://assets/textures/world/yard_crack_albedo.png remapped: res://assets/textures/world/yard_crack_albedo.png
+Loading resource: res://.godot/imported/yard_crack_albedo.png-84dc505cfe0c157d1035bcfd6a3d893e.s3tc.ctex remapped: res://.godot/imported/yard_crack_albedo.png-84dc505cfe0c157d1035bcfd6a3d893e.s3tc.ctex
+Completed load for: 'res://assets/textures/world/yard_crack_albedo.png' remapped 'res://assets/textures/world/yard_crack_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/yard_stain_albedo.png remapped: res://assets/textures/world/yard_stain_albedo.png
+Loading resource: res://.godot/imported/yard_stain_albedo.png-284c10fff95ac69e32689aca42c5eec7.s3tc.ctex remapped: res://.godot/imported/yard_stain_albedo.png-284c10fff95ac69e32689aca42c5eec7.s3tc.ctex
+Completed load for: 'res://assets/textures/world/yard_stain_albedo.png' remapped 'res://assets/textures/world/yard_stain_albedo.png' at thread -1
+Loading resource: res://assets/textures/world/yard_stain_orm.png remapped: res://assets/textures/world/yard_stain_orm.png
+Loading resource: res://.godot/imported/yard_stain_orm.png-6361f3582a42063fba003301b1f3385f.s3tc.ctex remapped: res://.godot/imported/yard_stain_orm.png-6361f3582a42063fba003301b1f3385f.s3tc.ctex
+Completed load for: 'res://assets/textures/world/yard_stain_orm.png' remapped 'res://assets/textures/world/yard_stain_orm.png' at thread -1
+Completed load for: 'res://scenes/world/hangar.tscn' remapped 'res://scenes/world/hangar.tscn' at thread -1
+Loading resource: res://resources/finds/wristwatch.tres remapped: res://resources/finds/wristwatch.tres
+Completed load for: 'res://resources/finds/wristwatch.tres' remapped 'res://resources/finds/wristwatch.tres' at thread -1
+Loading resource: res://assets/3d/finds/wristwatch/wristwatch.glb remapped: res://assets/3d/finds/wristwatch/wristwatch.glb
+Loading resource: res://.godot/imported/wristwatch.glb-32e483a95484d98ab63602a79ebf2702.scn remapped: res://.godot/imported/wristwatch.glb-32e483a95484d98ab63602a79ebf2702.scn
+Completed load for: 'res://assets/3d/finds/wristwatch/wristwatch.glb' remapped 'res://assets/3d/finds/wristwatch/wristwatch.glb' at thread -1
+PASS: FloorCollision found with size: (2.4, 0.12, 1.86)
+PASS: ArchiveCage model loaded successfully.
+Drop body final Y relative to cage: 0.19904889166355
+PASS: Dynamic body successfully landed on cage floor! final_y = 0.19904889166355
+--- All tests PASSED! ---

@@ -378,4 +378,11 @@ def build_lane_paint():
     g.link(metallic, 0, "Material", 1)
     g.link(roughness, 0, "Material", 2)
     g.link(normal, 0, "Material", 4)
-    g.link(occlusion,
+    g.link(occlusion, 0, "Material", 5)
+    g.link(height, 0, "Material", 6)
+    g.save()
+
+
+if __name__ == "__main__":
+    build_concrete()
+    build_lane_paint()

@@ -42,10 +42,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"Brushed steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/archive_machined_steel.tres",
+"use_external/path": "uid://qrk76mrkxysg"
+},
+"Camera housing": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/security_camera_body.tres",
+"use_external/path": "res://resources/materials/world/security_camera_body.tres"
+},
 "Concrete": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://resources/materials/world/hangar_concrete.tres",
-"use_external/path": "uid://vb5k0dbeftnp"
+"use_external/fallback_path": "res://resources/materials/world/hangar_plinth.tres",
+"use_external/path": "uid://cqu7an1k6v8nw"
 },
 "Door glass": {
 "use_external/enabled": true,
@@ -77,6 +87,16 @@ _subresources={
 "use_external/fallback_path": "res://resources/materials/world/hangar_door_exit_sign.tres",
 "use_external/path": "uid://dqptbp1yi85l5"
 },
+"Exterior wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_exterior_wall.tres",
+"use_external/path": "res://resources/materials/world/hangar_exterior_wall.tres"
+},
+"Galvanized steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_galvanized.tres",
+"use_external/path": "uid://drv20mkn4f7e2"
+},
 "Metal cladding": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_wall_panels.tres",
@@ -86,6 +106,21 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_steel.tres",
 "use_external/path": "uid://brjkuq4hlgbag"
+},
+"Safety yellow steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_safety_yellow.tres",
+"use_external/path": "res://resources/materials/world/hangar_safety_yellow.tres"
+},
+"Stoop concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_apron.tres",
+"use_external/path": "uid://dxv4qod1ywodq"
+},
+"Stoop hazard paint": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_stoop_paint.tres",
+"use_external/path": "res://resources/materials/world/hangar_stoop_paint.tres"
 }
 }
 }

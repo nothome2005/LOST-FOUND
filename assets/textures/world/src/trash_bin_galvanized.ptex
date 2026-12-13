@@ -1,0 +1,138 @@
+{
+  "connections": [
+    {
+      "from": "comp",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    },
+    {
+      "from": "comp",
+      "from_port": 1,
+      "to": "Material",
+      "to_port": 1
+    },
+    {
+      "from": "comp",
+      "from_port": 2,
+      "to": "Material",
+      "to_port": 2
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "norm",
+      "to_port": 0
+    },
+    {
+      "from": "norm",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    },
+    {
+      "from": "comp",
+      "from_port": 4,
+      "to": "Material",
+      "to_port": 5
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "Material",
+      "to_port": 6
+    }
+  ],
+  "label": "Graph",
+  "name": "trash_bin_galvanized",
+  "node_position": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "parameters": {},
+  "type": "graph",
+  "nodes": [
+    {
+      "name": "comp",
+      "node_position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "parameters": {},
+      "seed_int": 42,
+      "shader_model": {
+        "code": "\n        // Sage-green-grey painted/galvanized outdoor metal bin with zinc spangle, scratches and wear.\n        float spangle = arch_noise(uv * 48.0) * 0.6 + arch_noise(uv * 96.0) * 0.4;\n        float mottle = arch_fbm(uv * 6.0 + 3.4);\n        float fine = arch_noise(uv * 180.0);\n        float scratches = smoothstep(0.72, 0.91, arch_noise(vec2(uv.x * 84.0, uv.y * 12.0 + arch_fbm(uv * 10.0))));\n        float rust_speck = smoothstep(0.72, 0.84, arch_fbm(uv * 22.0 + 8.7));\n\n        vec3 sage_dark = vec3(0.34, 0.40, 0.34);\n        vec3 sage_light = vec3(0.47, 0.54, 0.46);\n        vec3 galv_shine = vec3(0.60, 0.65, 0.60);\n        vec3 rust_col = vec3(0.36, 0.25, 0.16);\n\n        vec3 albedo = mix(sage_dark, sage_light, mottle * 0.6 + spangle * 0.4);\n        albedo = mix(albedo, galv_shine, scratches * 0.45);\n        albedo = mix(albedo, rust_col, rust_speck * 0.55);\n        albedo *= 0.96 + fine * 0.07;\n\n        float metallic = clamp(0.40 + scratches * 0.35 - rust_speck * 0.28, 0.10, 0.85);\n        float roughness = clamp(0.46 + (1.0 - spangle) * 0.16 + rust_speck * 0.28 - scratches * 0.14, 0.28, 0.86);\n        float h = 0.5 + fine * 0.010 + rust_speck * 0.016 - scratches * 0.018;\n        float ao = clamp(1.0 - rust_speck * 0.18 - scratches * 0.08, 0.6, 1.0);\n    ",
+        "global": "\nfloat arch_hash(vec2 p) {\n    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);\n}\nfloat arch_noise(vec2 p) {\n    vec2 i = floor(p);\n    vec2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    float a = arch_hash(i);\n    float b = arch_hash(i + vec2(1.0, 0.0));\n    float c = arch_hash(i + vec2(0.0, 1.0));\n    float d = arch_hash(i + vec2(1.0, 1.0));\n    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat arch_fbm(vec2 p) {\n    float v = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 4; i++) {\n        v += a * arch_noise(p);\n        p *= 2.0;\n        a *= 0.5;\n    }\n    return v;\n}\n",
+        "inputs": [],
+        "instance": "",
+        "name": "trash_bin_galvanized",
+        "outputs": [
+          {
+            "rgb": "albedo",
+            "type": "rgb"
+          },
+          {
+            "f": "metallic",
+            "type": "f"
+          },
+          {
+            "f": "roughness",
+            "type": "f"
+          },
+          {
+            "f": "h",
+            "type": "f"
+          },
+          {
+            "f": "ao",
+            "type": "f"
+          }
+        ],
+        "parameters": []
+      },
+      "type": "shader"
+    },
+    {
+      "name": "norm",
+      "node_position": {
+        "x": 300.0,
+        "y": 150.0
+      },
+      "parameters": {
+        "buffer": 1,
+        "param2": 0,
+        "size": 10,
+        "strength": 1.0
+      },
+      "seed_int": 0,
+      "type": "normal_map2"
+    },
+    {
+      "name": "Material",
+      "node_position": {
+        "x": 650.0,
+        "y": 0.0
+      },
+      "parameters": {
+        "albedo_color": {
+          "a": 1.0,
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "type": "Color"
+        },
+        "ao": 1.0,
+        "depth_scale": 0.5,
+        "emission_energy": 1.0,
+        "flags_transparent": false,
+        "metallic": 1.0,
+        "normal": 1.0,
+        "roughness": 1.0,
+        "size": 10.0,
+        "sss": 1.0
+      },
+      "seed_int": 0,
+      "type": "material"
+    }
+  ]
+}

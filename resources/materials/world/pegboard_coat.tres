@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://resources/materials/world/pegboard_coat.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_coated_steel_orm.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/world/workbench_coated_steel_normal.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/surface_orm = ExtResource("2")
+shader_parameter/surface_normal = ExtResource("3")

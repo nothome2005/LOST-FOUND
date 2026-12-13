@@ -1,0 +1,37 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ca8wjwacbklv0"]
+
+[ext_resource type="Shader" uid="uid://bolb3dmn1vmps" path="res://resources/materials/world/hangar_surface.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://cspf8ffhnvlh7" path="res://assets/textures/world/trash_bin_galvanized_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://bc7bhjuwkjkqx" path="res://assets/textures/world/trash_bin_galvanized_orm.png" id="3_orm"]
+[ext_resource type="Texture2D" uid="uid://l26hhx3lulsk" path="res://assets/textures/world/trash_bin_galvanized_normal.png" id="4_normal"]
+
+[resource]
+resource_name = "Trash bin galvanized"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/albedo_texture = ExtResource("2_albedo")
+shader_parameter/orm_texture = ExtResource("3_orm")
+shader_parameter/normal_texture = ExtResource("4_normal")
+shader_parameter/tint = Color(1.06, 1.07, 0.98, 1)
+shader_parameter/tile_scale = Vector2(1.5, 1.5)
+shader_parameter/macro_scale = Vector2(0.45, 0.45)
+shader_parameter/macro_strength = 0.22
+shader_parameter/macro_roughness = 0.14
+shader_parameter/normal_strength = 0.85
+shader_parameter/roughness_scale = 0.96
+shader_parameter/metallic_scale = 0.78
+shader_parameter/ao_strength = 0.88
+shader_parameter/triplanar_sharpness = 6.0
+shader_parameter/object_space = true
+shader_parameter/macro_warm_tint = Color(1.06, 0.96, 0.84, 1)
+shader_parameter/macro_cool_tint = Color(0.84, 0.92, 0.96, 1)
+shader_parameter/macro_color_mix = 0.35
+shader_parameter/base_grime_strength = 0.5
+shader_parameter/base_grime_height = 0.22
+shader_parameter/base_grime_color = Color(0.18, 0.16, 0.13, 1)
+shader_parameter/upper_shade_strength = 0.0
+shader_parameter/upper_shade_start = 3.2
+shader_parameter/upper_shade_end = 4.6
+shader_parameter/upper_shade_color = Color(0.32, 0.28, 0.24, 1)
+shader_parameter/cavity_tint = Color(0.22, 0.16, 0.12, 1)
+shader_parameter/cavity_tint_strength = 0.45

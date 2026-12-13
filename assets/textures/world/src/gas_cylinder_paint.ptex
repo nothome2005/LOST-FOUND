@@ -1,0 +1,138 @@
+{
+  "connections": [
+    {
+      "from": "comp",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    },
+    {
+      "from": "comp",
+      "from_port": 1,
+      "to": "Material",
+      "to_port": 1
+    },
+    {
+      "from": "comp",
+      "from_port": 2,
+      "to": "Material",
+      "to_port": 2
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "norm",
+      "to_port": 0
+    },
+    {
+      "from": "norm",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    },
+    {
+      "from": "comp",
+      "from_port": 4,
+      "to": "Material",
+      "to_port": 5
+    },
+    {
+      "from": "comp",
+      "from_port": 3,
+      "to": "Material",
+      "to_port": 6
+    }
+  ],
+  "label": "Graph",
+  "name": "gas_cylinder_paint",
+  "node_position": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "parameters": {},
+  "type": "graph",
+  "nodes": [
+    {
+      "name": "comp",
+      "node_position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "parameters": {},
+      "seed_int": 42,
+      "shader_model": {
+        "code": "\n        // Neutral grayscale painted tank steel (tinted red or grey in ShaderMaterial) with powder-coat grain & scuffs.\n        float coat = arch_fbm(uv * 5.0 + 1.2);\n        float pebble = arch_noise(uv * 180.0);\n        float scuffs = smoothstep(0.66, 0.86, arch_noise(vec2(uv.x * 16.0, uv.y * 74.0 + arch_fbm(uv * 12.0))));\n        float chip = smoothstep(0.74, 0.84, arch_fbm(uv * 28.0 + 9.4));\n\n        vec3 base = mix(vec3(0.76), vec3(0.95), coat);\n        base *= 0.97 + pebble * 0.06;\n        base = mix(base, vec3(0.98), scuffs * 0.22);\n        base = mix(base, vec3(0.46), chip * 0.72);\n\n        vec3 albedo = base;\n        float metallic = mix(0.14, 0.82, chip);\n        float roughness = clamp(mix(0.42 + coat * 0.12 - scuffs * 0.08, 0.30, chip), 0.25, 0.75);\n        float h = 0.5 + pebble * 0.010 - chip * 0.025 - scuffs * 0.008;\n        float ao = clamp(1.0 - chip * 0.20, 0.65, 1.0);\n    ",
+        "global": "\nfloat arch_hash(vec2 p) {\n    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);\n}\nfloat arch_noise(vec2 p) {\n    vec2 i = floor(p);\n    vec2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    float a = arch_hash(i);\n    float b = arch_hash(i + vec2(1.0, 0.0));\n    float c = arch_hash(i + vec2(0.0, 1.0));\n    float d = arch_hash(i + vec2(1.0, 1.0));\n    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat arch_fbm(vec2 p) {\n    float v = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 4; i++) {\n        v += a * arch_noise(p);\n        p *= 2.0;\n        a *= 0.5;\n    }\n    return v;\n}\n",
+        "inputs": [],
+        "instance": "",
+        "name": "gas_cylinder_paint",
+        "outputs": [
+          {
+            "rgb": "albedo",
+            "type": "rgb"
+          },
+          {
+            "f": "metallic",
+            "type": "f"
+          },
+          {
+            "f": "roughness",
+            "type": "f"
+          },
+          {
+            "f": "h",
+            "type": "f"
+          },
+          {
+            "f": "ao",
+            "type": "f"
+          }
+        ],
+        "parameters": []
+      },
+      "type": "shader"
+    },
+    {
+      "name": "norm",
+      "node_position": {
+        "x": 300.0,
+        "y": 150.0
+      },
+      "parameters": {
+        "buffer": 1,
+        "param2": 0,
+        "size": 10,
+        "strength": 1.0
+      },
+      "seed_int": 0,
+      "type": "normal_map2"
+    },
+    {
+      "name": "Material",
+      "node_position": {
+        "x": 650.0,
+        "y": 0.0
+      },
+      "parameters": {
+        "albedo_color": {
+          "a": 1.0,
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "type": "Color"
+        },
+        "ao": 1.0,
+        "depth_scale": 0.5,
+        "emission_energy": 1.0,
+        "flags_transparent": false,
+        "metallic": 1.0,
+        "normal": 1.0,
+        "roughness": 1.0,
+        "size": 10.0,
+        "sss": 1.0
+      },
+      "seed_int": 0,
+      "type": "material"
+    }
+  ]
+}

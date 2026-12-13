@@ -5,6 +5,12 @@ import math
 from modeling import box, cylinder, empty, material, mesh, panel, sphere, tube
 
 
+def _smooth_obj(obj):
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = True
+    return obj
+
+
 BELT_TOP = .900
 BELT_WIDTH = .760
 MODULE_LENGTH = 2.0
@@ -238,15 +244,17 @@ def _hangar_floor(root, m):
 
 
 def _hangar_wall(root, m):
-    box("ConcreteKickwall", (0, 0, .52), (4.0, .22, 1.04), m["concrete"], root, .012)
-    box("WallCladding", (0, 0, 2.59), (4.0, .129, 3.13), m["wall"], root, .010)
+    box("ConcreteKickwall", (0, -.005, .52), (4.0, .20, 1.04), m["concrete"], root, .012)
+    box("PlinthCap", (0, -.105, 1.042), (4.0, .035, .042), m["concrete"], root, .006)
+    box("ExteriorWall", (0, -.058, 2.59), (4.0, .032, 3.13), m["exterior_wall"], root, .004)
+    box("WallCladding", (0, .016, 2.59), (4.0, .097, 3.13), m["wall"], root, .010)
     for i in range(20):
         x = -1.9 + .20 * i
         box("Corrugation", (x, .072, 2.59), (.067, .042, 3.13), m["wall"], root, .008)
     for z in (1.01, 2.09, 4.13):
         box("HorizontalRail", (0, .129, z), (4.0, .071, .088), m["steel_dark"], root, .004)
     for x in (-1.943, 1.943):
-        box("WallPost", (x, .112, 2.08), (.114, .154, 4.16), m["steel_dark"], root, .009)
+        box("WallPost", (x, .125, 2.08), (.114, .128, 4.16), m["steel_dark"], root, .009)
 
 
 def _profile_prism(name, profile, y_min, y_max, mat, parent):
@@ -340,20 +348,23 @@ def _hangar_roof(root, m):
 
 
 def _hangar_window(root, m):
-    box("ConcreteKickwall", (0, 0, .52), (4.0, .22, 1.04), m["concrete"], root, .012)
-    box("LowerCladding", (0, 0, 1.57), (4.0, .129, 1.06), m["wall"], root, .010)
+    box("ConcreteKickwall", (0, -.005, .52), (4.0, .20, 1.04), m["concrete"], root, .012)
+    box("PlinthCap", (0, -.105, 1.042), (4.0, .035, .042), m["concrete"], root, .006)
+    box("ExteriorWallBelow", (0, -.058, 1.56), (4.0, .032, 1.04), m["exterior_wall_sill"], root, .004)
+    box("LowerCladding", (0, .016, 1.57), (4.0, .097, 1.06), m["wall"], root, .010)
     for i in range(20):
         x = -1.9 + .20 * i
         box("Corrugation", (x, .072, 1.57), (.067, .042, 1.06), m["wall"], root, .008)
-    box("SillRail", (0, .10, 2.12), (4.0, .16, .10), m["steel_dark"], root, .006)
-    box("HeaderRail", (0, .10, 4.10), (4.0, .16, .12), m["steel_dark"], root, .006)
-    for x in (-1.943, 1.943):
-        box("WindowPost", (x, .08, 3.11), (.114, .154, 2.06), m["steel_dark"], root, .009)
-    box("Glazing", (0, .02, 3.11), (3.78, .03, 1.90), m["glass_lit"], root, 0)
-    for i in range(1, 8):
-        box("Mullion", (-1.943 + .4858 * i, .06, 3.11), (.045, .07, 1.90), m["steel_dark"], root, .003)
-    box("Transom", (0, .06, 3.11), (3.78, .07, .045), m["steel_dark"], root, .003)
-    box("InteriorSill", (0, .14, 2.19), (3.9, .10, .05), m["steel"], root, .004)
+    box("ExteriorSill", (0, -.092, 2.070), (4.0, .112, .062), m["exterior_wall"], root, .008)
+    box("SillRail", (0, .02, 2.125), (4.0, .165, .075), m["window_steel"], root, .006)
+    box("HeaderRail", (0, .02, 4.095), (4.0, .165, .11), m["window_steel"], root, .006)
+    for x in (-1.945, 1.945):
+        box("WindowPost", (x, .025, 3.11), (.11, .165, 2.05), m["window_steel"], root, .009)
+    box("Glazing", (0, .004, 3.11), (3.78, .016, 1.90), m["glass_lit"], root, 0)
+    for i in range(1, 6):
+        box("Mullion", (-1.945 + 3.89 * i / 6.0, .005, 3.11), (.048, .105, 1.90), m["window_steel"], root, .003)
+    box("Transom", (0, .005, 3.20), (3.78, .105, .052), m["window_steel"], root, .003)
+    box("InteriorSill", (0, .135, 2.18), (3.9, .10, .05), m["steel"], root, .004)
 
 
 _PIXEL_FONT = {
@@ -385,11 +396,14 @@ def _hangar_door(root, m):
     # Wall module with a recessed exit doorway at its centre.
     for side in (-1, 1):
         x = side * 1.31
-        box("ConcreteKickwall", (x, 0, .52), (1.38, .22, 1.04), m["concrete"], root, .012)
-        box("WallCladding", (x, 0, 2.59), (1.38, .129, 3.13), m["wall"], root, .010)
+        box("ConcreteKickwall", (x, -.005, .52), (1.38, .20, 1.04), m["concrete"], root, .012)
+        box("PlinthCap", (x, -.105, 1.042), (1.38, .035, .042), m["concrete"], root, .006)
+        box("ExteriorWall", (x, -.058, 2.59), (1.38, .032, 3.13), m["exterior_wall"], root, .004)
+        box("WallCladding", (x, .016, 2.59), (1.38, .097, 3.13), m["wall"], root, .010)
         for z in (1.01, 2.09):
             box("HorizontalRail", (x, .129, z), (1.38, .071, .088), m["steel_dark"], root, .004)
-    box("WallCladding", (0, 0, 3.2075), (1.24, .129, 1.895), m["wall"], root, .010)
+    box("ExteriorWall", (0, -.058, 3.2075), (1.24, .032, 1.895), m["exterior_wall"], root, .004)
+    box("WallCladding", (0, .016, 3.2075), (1.24, .097, 1.895), m["wall"], root, .010)
     for i in range(20):
         x = -1.9 + .20 * i
         if abs(x) <= .5:
@@ -398,77 +412,117 @@ def _hangar_door(root, m):
             box("Corrugation", (x, .072, 2.59), (.067, .042, 3.13), m["wall"], root, .008)
     box("HorizontalRail", (0, .129, 4.13), (4.0, .071, .088), m["steel_dark"], root, .004)
     for x in (-1.943, 1.943):
-        box("WallPost", (x, .112, 2.08), (.114, .154, 4.16), m["steel_dark"], root, .009)
+        box("WallPost", (x, .125, 2.08), (.114, .128, 4.16), m["steel_dark"], root, .009)
     for x in (-.675, .675):
-        box("DoorPost", (x, .112, 2.08), (.11, .154, 4.16), m["steel_dark"], root, .009)
+        box("DoorPost", (x, .125, 2.08), (.11, .128, 4.16), m["steel_dark"], root, .009)
 
     # Steel frame around the structural opening.
     for x in (-.575, .575):
-        box("DoorJamb", (x, .015, 1.10), (.09, .23, 2.20), m["door_steel"], root, .004)
-    box("DoorHead", (0, .015, 2.205), (1.24, .23, .11), m["door_steel"], root, .004)
-    box("DoorThreshold", (0, .015, .02), (1.24, .23, .04), m["door_steel"], root, .002)
+        box("DoorJamb", (x, .012, 1.10), (.09, .22, 2.20), m["steel_dark"], root, .004)
+    box("DoorHead", (0, .012, 2.205), (1.24, .22, .11), m["steel_dark"], root, .004)
+    box("DoorThreshold", (0, .012, .02), (1.24, .22, .04), m["steel_dark"], root, .002)
     for x in (-.60, .60):
-        box("OuterCasing", (x, -.118, 1.15), (.051, .025, 2.30), m["door_steel"], root, .003)
-    box("OuterCasingTop", (0, -.118, 2.245), (1.25, .025, .051), m["door_steel"], root, .003)
+        box("OuterCasing", (x, -.092, 1.13), (.062, .036, 2.26), m["steel_dark"], root, .004)
+    box("OuterCasingTop", (0, -.092, 2.245), (1.262, .036, .062), m["steel_dark"], root, .004)
 
     # Hinge barrels stay on the frame while the leaf swings out.
     for z in (.35, 1.10, 1.85):
-        cylinder("HingeBarrel", (-.54, -.055, z), .028, .16, m["door_steel"], root, sides=10)
-        cylinder("HingeCap", (-.54, -.055, z + .085), .034, .012, m["steel_dark"], root, sides=10)
+        _smooth_obj(cylinder("HingeBarrel", (-.54, -.055, z), .028, .16, m["door_steel"], root, sides=14))
+        _smooth_obj(cylinder("HingeCap", (-.54, -.055, z + .085), .034, .012, m["steel_dark"], root, sides=14))
 
     leaf = empty("DoorLeaf", (-.54, 0, 0), root)
     box("LeafBottom", (.53, .015, .66), (1.06, .06, 1.24), m["door_paint"], leaf, .005)
     box("LeafTop", (.53, .015, 1.97), (1.06, .06, .38), m["door_paint"], leaf, .005)
     box("LeafLeft", (.11, .015, 1.53), (.22, .06, .50), m["door_paint"], leaf, .005)
     box("LeafRight", (.89, .015, 1.53), (.34, .06, .50), m["door_paint"], leaf, .005)
-    # Frame lips run 6 mm into the opening and the glass tucks under them, so
-    # no frame, leaf or glass face shares a plane (z-fighting in the reveal).
     for z in (1.263, 1.797):
-        box("VisionFrame", (.47, .015, z), (.58, .09, .046), m["door_steel"], leaf, .003)
+        box("VisionFrame", (.47, .015, z), (.58, .092, .048), m["door_steel"], leaf, .004)
     for x in (.203, .737):
-        box("VisionFrame", (x, .015, 1.53), (.046, .09, .58), m["door_steel"], leaf, .003)
+        box("VisionFrame", (x, .015, 1.53), (.048, .092, .58), m["door_steel"], leaf, .004)
+    for vx in (.205, .735):
+        for vz in (1.265, 1.795):
+            cylinder("FrameBolt", (vx, .063, vz), .007, .008, m["chrome"], leaf, axis="Y", sides=6)
     box("VisionGlass", (.47, .015, 1.53), (.56, .02, .54), m["door_glass"], leaf, 0)
-    for z in (1.40, 1.53, 1.66):
-        box("GlassWire", (.47, .027, z), (.49, .004, .008), m["door_steel"], leaf, 0)
-    for x in (.385, .47, .555):
-        box("GlassWire", (x, .027, 1.53), (.008, .004, .49), m["door_steel"], leaf, 0)
+    for z in (1.39, 1.53, 1.67):
+        box("GlassWire", (.47, .027, z), (.49, .006, .009), m["steel_dark"], leaf, 0)
+    for x in (.34, .47, .60):
+        box("GlassWire", (x, .027, 1.53), (.009, .006, .49), m["steel_dark"], leaf, 0)
     for z in (.35, 1.10, 1.85):
         box("HingeStrap", (.075, -.037, z), (.15, .012, .09), m["door_steel"], leaf, .003)
-    box("KickPlateIn", (.53, .050, .20), (1.00, .008, .30), m["door_steel"], leaf, .002)
-    box("KickPlateOut", (.53, -.020, .20), (1.00, .008, .30), m["door_steel"], leaf, .002)
+    box("KickPlateIn", (.53, .050, .20), (1.00, .010, .32), m["door_steel"], leaf, .003)
+    box("KickPlateOut", (.53, -.020, .20), (1.00, .010, .32), m["door_steel"], leaf, .003)
+    for kx in (.06, .98):
+        for kz in (.06, .34):
+            cylinder("KickRivet", (kx, .057, kz), .006, .006, m["steel_dark"], leaf, axis="Y", sides=6)
 
-    # Panic push bar inside, lever handle outside.
-    tube("PanicBar", [(.12, .088, 1.02), (.94, .088, 1.02)], .021, m["door_steel"], leaf, sides=8)
-    for x in (.18, .88):
-        box("PanicBracket", (x, .060, 1.02), (.06, .056, .09), m["door_steel"], leaf, .003)
-    box("PanicPlate", (.53, .0465, 1.02), (.30, .009, .14), m["door_steel"], leaf, .002)
+    # Hydraulic door closer and articulated arm at top hinge corner (+Y side, visible when door opens).
+    box("CloserPlate", (.21, .050, 2.02), (.28, .012, .085), m["door_steel"], leaf, .003)
+    box("CloserBody", (.22, .078, 2.02), (.22, .048, .058), m["steel_dark"], leaf, .006)
+    _smooth_obj(cylinder("CloserCap", (.12, .078, 2.02), .030, .022, m["door_steel"], leaf, axis="X", sides=14))
+    _smooth_obj(cylinder("CloserPinion", (.14, .078, 2.06), .016, .036, m["chrome"], leaf, sides=12))
+    _smooth_obj(tube("CloserArmA", [(.14, .078, 2.08), (.03, .145, 2.13)], .010, m["door_steel"], leaf, sides=8))
+    _smooth_obj(tube("CloserArmB", [(.03, .145, 2.13), (.26, .052, 2.16)], .009, m["steel_dark"], leaf, sides=8))
+
+    # Heavy industrial panic crash bar (+Y side, clearly silhouetted when open) and exterior lever.
+    box("PanicChassis", (.53, .058, 1.00), (.86, .024, .082), m["steel_dark"], leaf, .004)
+    box("PanicTouchBar", (.53, .084, 1.00), (.74, .034, .062), m["chrome"], leaf, .006)
+    box("PanicLatchLeft", (.105, .068, 1.00), (.095, .054, .148), m["door_steel"], leaf, .006)
+    box("PanicLatchRight", (.965, .068, 1.00), (.105, .060, .156), m["door_steel"], leaf, .006)
+    box("PanicLatchNose", (1.022, .068, 1.00), (.028, .028, .046), m["dark"], leaf, .003)
     box("OutsidePlate", (.93, -.032, 1.02), (.11, .014, .24), m["door_steel"], leaf, .003)
-    cylinder("LeverSpindle", (.93, -.063, 1.02), .014, .075, m["door_steel"], leaf, axis="Y", sides=8)
-    tube("LeverHandle", [(.93, -.098, 1.02), (.86, -.098, 1.02), (.80, -.082, 1.02)],
-         .016, m["door_steel"], leaf, sides=8)
+    _smooth_obj(cylinder("LeverSpindle", (.93, -.063, 1.02), .014, .075, m["door_steel"], leaf, axis="Y", sides=12))
+    _smooth_obj(tube("LeverHandle", [(.93, -.098, 1.02), (.86, -.098, 1.02), (.80, -.082, 1.02)],
+         .016, m["door_steel"], leaf, sides=10))
 
     # Illuminated EXIT sign over the door on the interior face.
     box("ExitHousing", (0, .105, 2.52), (.62, .05, .24), m["exit_sign"], root, .004)
     _pixel_text(root, "EXIT", 0, 2.52, .0215, .134, m["exit_letters"], flip_x=True)
 
-    # Bulkhead lamp over the exterior side.
-    box("LampMount", (0, -.115, 2.60), (.30, .03, .16), m["door_steel"], root, .003)
-    box("LampHousing", (0, -.165, 2.58), (.24, .13, .10), m["steel_dark"], root, .006)
-    box("LampHood", (0, -.19, 2.65), (.34, .20, .03), m["steel_dark"], root, .004,
-        rotation=(math.radians(16), 0, 0))
-    box("LampGlass", (0, -.228, 2.56), (.19, .02, .075), m["door_lamp"], root, .002)
+    # Industrial floodlight above exterior door + galvanized conduits, junction boxes, and wall switch.
+    box("LampMount", (0, -.092, 2.58), (.28, .034, .12), m["dark"], root, .004)
+    for sx in (-.13, .13):
+        box("LampBracketArm", (sx, -.130, 2.58), (.022, .078, .045), m["steel_dark"], root, .003)
+    box("LampHousing", (0, -.168, 2.58), (.35, .135, .125), m["dark"], root, .007,
+        rotation=(math.radians(22), 0, 0))
+    box("LampBezel", (0, -.212, 2.562), (.32, .025, .105), m["steel_dark"], root, .003,
+        rotation=(math.radians(22), 0, 0))
+    box("LampGlass", (0, -.222, 2.558), (.27, .018, .080), m["door_lamp"], root, .002,
+        rotation=(math.radians(22), 0, 0))
 
-    # Concrete stoop and guard rails outside the door.
-    box("StoopSlab", (0, -.94, -.15), (2.10, 1.92, .30), m["concrete"], root, .006)
+    # Upper-left wall junction boxes (next to downspout corner).
+    box("JunctionBoxA", (-1.62, -.096, 2.94), (.14, .048, .14), m["steel"], root, .005)
+    box("JunctionCoverA", (-1.62, -.122, 2.94), (.125, .008, .125), m["door_steel"], root, .002)
+    box("JunctionBoxB", (-1.38, -.094, 2.95), (.10, .042, .11), m["steel_dark"], root, .004)
+    _smooth_obj(tube("ConduitCornerBridge", [(-1.95, -.088, 2.95), (-1.69, -.088, 2.95)], .012, m["steel"], root, sides=10))
+    _smooth_obj(tube("ConduitBoxBridge", [(-1.55, -.088, 2.95), (-1.43, -.088, 2.95)], .012, m["steel"], root, sides=10))
+    _smooth_obj(tube("ConduitDropLoop", [(-1.62, -.088, 2.87), (-1.62, -.098, 2.66), (-1.75, -.098, 2.56), (-1.94, -.092, 2.64)],
+         .009, m["dark"], root, sides=8))
+    _smooth_obj(tube("ConduitUpFeed", [(-1.38, -.088, 3.005), (-1.38, -.088, 3.98)],
+         .012, m["steel"], root, sides=10))
+
+    # Right conduit run from floodlight to wall light switch box beside the doorway.
+    _smooth_obj(tube("DoorConduit", [(.16, -.090, 2.58), (.80, -.090, 2.58), (.85, -.090, 2.53), (.86, -.090, 1.38)],
+         .016, m["steel"], root, sides=10))
+    for cx, cz in ((.48, 2.58), (.86, 2.25), (.86, 1.75)):
+        box("ConduitClamp", (cx, -.084, cz), (.042, .024, .024), m["steel_dark"], root, .002)
+    box("WallSwitchBox", (.86, -.098, 1.32), (.098, .046, .148), m["camera_body"], root, .005)
+    box("WallSwitchPlate", (.86, -.123, 1.32), (.078, .008, .122), m["steel"], root, .002)
+    box("WallSwitchToggle", (.86, -.131, 1.32), (.024, .014, .038), m["dark"], root, .002)
+
+    # Concrete stoop and safety-yellow guard rails outside the door.
+    box("StoopSlab", (0, -.94, -.15), (2.10, 1.92, .30), m["stoop_concrete"], root, .006)
     box("StoopNosing", (0, -1.895, -.10), (2.10, .03, .20), m["steel_dark"], root, .002)
-    box("HazardStripe", (0, -1.80, .0015), (2.04, .09, .003), m["yellow"], root, 0)
+    box("HazardStripe", (0, -1.80, .0015), (2.04, .09, .003), m["stoop_paint"], root, 0)
     for x in (-.99, .99):
         for y in (-.22, -1.82):
-            box("RailPost", (x, y, .51), (.06, .06, 1.02), m["yellow"], root, .004)
+            box("RailPost", (x, y, .51), (.06, .06, 1.02), m["safety_yellow"], root, .005)
             box("RailFoot", (x, y, .012), (.14, .14, .024), m["steel_dark"], root, .003)
-        box("RailTop", (x, -1.02, 1.00), (.055, 1.66, .055), m["yellow"], root, .004)
-        box("RailMid", (x, -1.02, .55), (.045, 1.66, .045), m["yellow"], root, .004)
-    box("StepNosing", (0, -1.86, -.02), (2.04, .10, .04), m["concrete"], root, .008)
+            for bx in (-1, 1):
+                for by in (-1, 1):
+                    cylinder("RailBolt", (x + bx * .048, y + by * .048, .028), .008, .012, m["door_steel"], root, sides=6)
+        box("RailTop", (x, -1.02, 1.00), (.055, 1.66, .055), m["safety_yellow"], root, .005)
+        box("RailMid", (x, -1.02, .55), (.045, 1.66, .045), m["safety_yellow"], root, .005)
+    box("StepNosing", (0, -1.86, -.02), (2.04, .10, .04), m["stoop_concrete"], root, .008)
 
 
 def _wrench(root, m, x, z, length):
@@ -882,44 +936,52 @@ def _steel_drum(root, m):
 
 
 def _traffic_cone(root, m):
-    box("Base", (0, 0, .016), (.34, .34, .032), m["dark"], root, .006)
-    cylinder("Cone", (0, 0, .285), .145, .51, m["cone"], root, upper=.022, sides=14)
-    cylinder("Band", (0, 0, .335), .088, .075, m["reflective"], root, upper=.069, sides=14)
-    cylinder("Tip", (0, 0, .548), .022, .02, m["cone"], root, sides=10)
+    box("Base", (0, 0, .012), (.36, .36, .024), m["rubber"], root, .006)
+    box("BaseStep", (0, 0, .026), (.31, .31, .014), m["rubber"], root, .004)
+    _smooth_obj(cylinder("ConeLower", (0, 0, .145), .145, .24, m["cone_pvc"], root, upper=.094, sides=28))
+    _smooth_obj(cylinder("Band", (0, 0, .302), .095, .078, m["reflective"], root, upper=.077, sides=28))
+    _smooth_obj(cylinder("ConeUpper", (0, 0, .438), .076, .195, m["cone_pvc"], root, upper=.024, sides=28))
+    _smooth_obj(cylinder("Tip", (0, 0, .544), .024, .02, m["cone_pvc"], root, upper=.020, sides=24))
 
 
 def _trash_bin(root, m):
-    # Tapered ribbed industrial workshop trash bin with swing-top dome hood (no stray spheres!)
-    cylinder("BaseBumper", (0, 0, .022), .224, .044, m["rubber"], root, sides=24)
-    cylinder("Body", (0, 0, .285), .216, .49, m["bin"], root, upper=.248, sides=24)
-    # 12 vertical stiffening flutes around the drum
-    for i in range(12):
-        ang = i * math.tau / 12
+    # Classic corrugated sage-green galvanized metal garbage can with fluted domed lid.
+    _smooth_obj(cylinder("BaseSkirt", (0, 0, .024), .224, .048, m["bin_galv"], root, upper=.220, sides=48))
+    _smooth_obj(tube("BottomBead", [(math.cos(a * math.tau / 40) * .224, math.sin(a * math.tau / 40) * .224, .012)
+                                    for a in range(40)], .010, m["bin_galv"], root, sides=10, closed=True))
+    _smooth_obj(cylinder("Body", (0, 0, .308), .218, .53, m["bin_galv"], root, upper=.254, sides=48))
+    tilt = math.atan2(.036, .53)
+    for i in range(24):
+        ang = i * math.tau / 24
         r = .235
-        box("Rib", (math.cos(ang) * r, math.sin(ang) * r, .285),
-            (.014, .018, .41), m["drum_dark"], root, .002, rotation=(0, 0, ang))
-    # Side steel carry handles
+        _smooth_obj(cylinder("Flute", (math.cos(ang) * r, math.sin(ang) * r, .305),
+                             .0125, .44, m["bin_galv"], root, sides=10,
+                             upper=.0115)).rotation_euler = (0, -tilt, ang)
+    for z, r_band in ((.090, .221), (.515, .251)):
+        _smooth_obj(tube("SwageRing", [(math.cos(a * math.tau / 40) * r_band, math.sin(a * math.tau / 40) * r_band, z)
+                                       for a in range(40)], .008, m["bin_galv"], root, sides=8, closed=True))
+    _smooth_obj(tube("TopRolledRim", [(math.cos(a * math.tau / 48) * .258, math.sin(a * math.tau / 48) * .258, .572)
+                                      for a in range(48)], .013, m["bin_galv"], root, sides=12, closed=True))
+    # Riveted side carry handles
     for sx in (-1, 1):
-        tube("SideHandle", [
-            (sx * .246, -.055, .44),
-            (sx * .278, -.050, .435),
-            (sx * .278, .050, .435),
-            (sx * .246, .055, .44),
-        ], .008, m["chrome"], root, sides=6)
-    # Folded dark plastic trash liner overhanging upper rim
-    cylinder("LinerCollar", (0, 0, .520), .256, .062, m["liner"], root, upper=.254, sides=24)
-    cylinder("TopRim", (0, 0, .555), .260, .026, m["dark"], root, sides=24)
-    # Industrial dome swing-top hood with stainless push flap
-    cylinder("DomeLower", (0, 0, .600), .254, .068, m["bin"], root, upper=.218, sides=24)
-    cylinder("DomeUpper", (0, 0, .654), .218, .042, m["bin"], root, upper=.145, sides=24)
-    cylinder("DomeCap", (0, 0, .682), .145, .016, m["dark"], root, sides=20)
-    # Front swing-door frame + recessed stainless push flap
-    box("FlapFrame", (0, -.215, .615), (.23, .042, .11), m["dark"], root, .005,
-        rotation=(math.radians(24), 0, 0))
-    box("PushFlap", (0, -.232, .615), (.19, .012, .085), m["chrome"], root, .002,
-        rotation=(math.radians(24), 0, 0))
-    box("PushLabel", (0, -.239, .615), (.085, .004, .016), m["dark"], root, 0,
-        rotation=(math.radians(24), 0, 0))
+        box("HandlePlate", (sx * .252, 0, .465), (.012, .095, .046), m["steel_dark"], root, .003)
+        _smooth_obj(tube("SideHandle", [
+            (sx * .250, -.042, .462),
+            (sx * .288, -.036, .442),
+            (sx * .288, .036, .442),
+            (sx * .250, .042, .462),
+        ], .009, m["steel"], root, sides=10))
+    # Stepped fluted galvanized dome lid with top center loop handle
+    _smooth_obj(cylinder("LidSkirt", (0, 0, .590), .266, .042, m["bin_galv"], root, upper=.262, sides=48))
+    _smooth_obj(cylinder("LidCone", (0, 0, .632), .262, .046, m["bin_galv"], root, upper=.195, sides=48))
+    for i in range(18):
+        ang = i * math.tau / 18
+        box("LidFlute", (math.cos(ang) * .228, math.sin(ang) * .228, .635),
+            (.068, .016, .012), m["bin_galv"], root, .003, rotation=(0, -.58, ang))
+    _smooth_obj(cylinder("LidStep", (0, 0, .666), .192, .024, m["bin_galv"], root, upper=.135, sides=48))
+    _smooth_obj(cylinder("LidCrown", (0, 0, .684), .136, .014, m["bin_galv"], root, upper=.122, sides=48))
+    _smooth_obj(tube("LidHandle", [(-.064, 0, .688), (-.056, 0, .732), (.056, 0, .732), (.064, 0, .688)],
+                     .009, m["steel_dark"], root, sides=10))
 
 
 def _canvas_sack(root, m):
@@ -990,15 +1052,22 @@ def _wall_speaker(root, m):
 
 
 def _security_camera(root, m):
-    box("MountPlate", (0, .012, 0), (.16, .024, .20), m["steel_dark"], root, .003)
-    tube("Arm", [(0, .03, 0), (0, .17, .05)], .022, m["steel_dark"], root, sides=6)
-    camera = empty("Camera", (0, .21, .06), root)
-    camera.rotation_euler.x = math.radians(-25)
-    box("Housing", (0, 0, 0), (.14, .26, .13), m["machine"], camera, .010)
-    box("Visor", (0, .12, .045), (.16, .09, .022), m["dark"], camera, .003)
-    cylinder("Lens", (0, .14, -.005), .045, .03, m["dark"], camera, axis="Y", sides=12)
-    cylinder("LensGlass", (0, .157, -.005), .028, .008, m["screen"], camera, axis="Y", sides=10)
-    box("StatusLED", (-.045, .138, .055), (.02, .006, .012), m["red_lit"], camera, .001)
+    box("MountPlate", (0, -.035, 0), (.135, .105, .165), m["steel_dark"], root, .004)
+    for bx in (-.046, .046):
+        for bz in (-.062, .062):
+            cylinder("MountBolt", (bx, .022, bz), .006, .008, m["steel"], root, axis="Y", sides=6)
+    _smooth_obj(tube("Arm", [(0, .015, -.01), (0, .155, .055)], .019, m["steel_dark"], root, sides=12))
+    box("ArmYoke", (0, .165, .062), (.065, .045, .048), m["dark"], root, .004)
+    _smooth_obj(tube("CoaxLoop", [(0, .02, -.045), (.038, .085, -.068), (.035, .145, -.015), (0, .145, .035)],
+                     .0065, m["dark"], root, sides=8))
+    camera = empty("Camera", (0, .205, .065), root)
+    camera.rotation_euler.x = math.radians(-22)
+    box("Housing", (0, 0, 0), (.13, .235, .115), m["camera_body"], camera, .010)
+    box("Visor", (0, .030, .058), (.145, .265, .024), m["camera_body"], camera, .004)
+    box("FrontFace", (0, .120, -.002), (.11, .014, .095), m["dark"], camera, .003)
+    _smooth_obj(cylinder("LensBarrel", (0, .135, -.004), .036, .032, m["dark"], camera, axis="Y", sides=20))
+    _smooth_obj(cylinder("LensGlass", (0, .152, -.004), .024, .008, m["screen"], camera, axis="Y", sides=18))
+    box("StatusLED", (-.040, .128, .036), (.014, .005, .008), m["red_lit"], camera, .001)
 
 
 BUILDERS = {
@@ -1034,10 +1103,19 @@ def build_warehouse_model(root, kind):
         "concrete": material("Concrete", "8D8579", .91), "wall": material("Metal cladding", "716C5F", .74, .16),
         "roof": material("Rusted roof steel", "6B6053", .76, .18),
         "cork": material("Cork", "A3825F", .89), "screen": material("Screen glass", "365C6B", .25, .2),
-        "lamp": material("Diffuser", "E8EEDE", .64, emission=.32),
+        "lamp": material("Diffuser", "FFFCE6", .42, emission=3.2),
+        "window_steel": material("Window steel", "464B4E", .55, .35),
         "wood": material("Worn wood top", "9C7A50", .78), "wood_dark": material("Stained wood", "6E5138", .80),
         "machine": material("Machine cream", "C7C0AE", .55, .10),
         "red": material("Toolbox red", "B03A2E", .62),
+        "exterior_wall": material("Exterior wall", "DED6C6", .85, .0),
+        "exterior_wall_sill": material("Exterior wall sill", "DED6C6", .85, .0),
+        "stoop_concrete": material("Stoop concrete", "9B9589", .90, .0),
+        "stoop_paint": material("Stoop hazard paint", "D69F34", .72, .0),
+        "safety_yellow": material("Safety yellow steel", "DE9E2C", .52, .35),
+        "bin_galv": material("Trash bin galvanized", "687A6D", .46, .48),
+        "cone_pvc": material("Traffic cone PVC", "CC4E28", .58, .0),
+        "camera_body": material("Camera housing", "D8D2C4", .52, .12),
         "red_gloss": material("Safety red enamel", "C42F25", .32, .12, coat=.35),
         "brass": material("Machined brass", "C89D46", .32, .85),
         "chrome": material("Brushed steel", "C8CDC9", .28, .88),

@@ -2,7 +2,7 @@
 
 import math
 
-from modeling import box, cylinder, empty, material, panel, tube
+from modeling import box, cylinder, empty, material, mesh, outline, paint_group, panel, tube
 
 
 def _forklift(root, m):
@@ -63,14 +63,112 @@ def _mesh_panel(root, m, width, depth, height, posts=(True, True)):
             cylinder("Wire", (0, 0, z), .008, width - .050, m["metal"], root, sides=6, axis="X")
 
 
+def _gate_pull(door, m):
+    # Fixed X across every ring keeps the section upright at both elbows.
+    x = -1.646
+    box("LatchBacking", (-1.679, .064, 1.047), (.227, .022, .355), m["dark"], door, .008)
+    for z in (.921, 1.173):
+        cylinder("PullFoot", (x, .084, z), .041, .019, m["steel"], door, sides=20, axis="Y")
+        cylinder("Ferrule", (x, .102, z), .027, .019, m["metal"], door, sides=16, axis="Y")
+        for bx in (-1.763, -1.588):
+            cylinder("Bolt", (bx, .08, z), .012, .012, m["metal"], door, sides=6, axis="Y")
+    rings = [(.098, .921, 0)]
+    for center, start in ((.959, 0), (1.135, 5)):
+        for step in range(6):
+            a = math.pi * (start + step) / 10
+            rings.append((.142 + .038 * math.sin(a), center - .038 * math.cos(a), a))
+    rings.append((.098, 1.173, math.pi))
+    vertices, faces = [], []
+    sides = 16
+    for i, (y, z, angle) in enumerate(rings):
+        for j in range(sides):
+            phi = math.tau * j / sides
+            r = .018 * math.sin(phi)
+            vertices.append((x + .018 * math.cos(phi), y + r * math.sin(angle),
+                             z - r * math.cos(angle)))
+            if i:
+                p = (i-1)*sides + j
+                q = (i-1)*sides + (j+1) % sides
+                faces.append((p, q, q+sides, p+sides))
+    faces.append(tuple(reversed(range(sides))))
+    faces.append(tuple(range(len(vertices) - sides, len(vertices))))
+    mesh("GatePull", vertices, faces, m["yellow"], (0, 0, 0), door)
+    box("LatchPlate", (-1.737, .092, 1.047), (.086, .035, .17), m["steel"], door, .007)
+    cylinder("Lock", (-1.737, .116, 1.047), .026, .016, m["metal"], door, sides=16, axis="Y")
+    box("KeySlot", (-1.737, .125, 1.047), (.007, .003, .029), m["dark"], door, .001)
+
+
+def _flying_case(root, m):
+    # Enamel carrier with a die-cut winged suitcase in aviator goggles.
+    for z in (1.67, 1.906):
+        box("SignBracket", (-.916, .948, z), (.438, .024, .032), m["steel"], root, .003)
+    box("SignRim", (-.916, .972, 1.788), (.475, .026, .31), m["dark"], root, .01)
+    box("SignPlate", (-.916, .988, 1.788), (.46, .012, .295),
+        material("Oxide enamel", "983F31", .36, .15), root, .005)
+    for x in (-1.12, -.712):
+        for z in (1.67, 1.906):
+            cylinder("PlateRivet", (x, .996, z), .009, .008, m["metal"], root, axis="Y")
+
+    cream, ink, gold, teal, orange = [material("Flight " + key, color) for key, color in (
+        ("Ivory", "FFF0C7"), ("Ink", "172736"), ("Gold", "FFB526"),
+        ("Lens", "43C4CA"), ("Trim", "CF5523"))]
+    paint_group("Flying case vinyl", [cream, ink, gold, teal, orange], .52)
+
+    def print_shape(name, points, layer, pigment):
+        # Millimetres in the sign plane, with positive X to the viewer's right.
+        area = sum(a*b2 - b*a2 for (a,b), (a2,b2) in zip(points, points[1:]+points[:1]))
+        points = points if area > 0 else points[::-1]
+        verts = [(-.916-u*.001, .995+layer*.00045, 1.788+v*.001) for u, v in points]
+        mesh(name, verts, [tuple(range(len(verts)))], pigment, (0, 0, 0), root)
+
+    def badge(x, z, width, height, radius, layer, pigment):
+        print_shape("Decal", [(x+a, z+b) for a, b in outline(width, height, radius, 5)], layer, pigment)
+
+    for sign in (-1, 1):
+        wing = [(60, 39), (205, 85), (199, 50), (180, 34), (183, 21),
+                (157, 4), (155, -9), (124, -29), (64, -44)]
+        print_shape("Wing", [(sign*u, v) for u, v in wing], 0, cream)
+        for i in range(3):
+            tip = 192 - 23*i
+            top = 70 - 36*i
+            print_shape("Pinion", [(sign*u, v) for u, v in
+                        [(77, 27-23*i), (tip, top), (tip-6, top-14),
+                         (tip-21, top-23), (77, 10-23*i)]], 1, ink)
+        badge(sign*54, -84, 38, 46, 15, 1, cream)
+        badge(sign*54, -84, 26, 34, 11, 2, ink)
+    badge(0, 86, 89, 66, 19, 0, cream)
+    badge(0, 85, 74, 54, 13, 1, ink)
+    badge(0, 83, 43, 27, 6, 2, cream)
+    badge(0, -4, 180, 167, 31, 3, cream)
+    badge(0, -4, 166, 153, 26, 4, ink)
+    badge(0, -4, 145, 133, 18, 5, orange)
+    badge(0, 1, 145, 120, 18, 6, gold)
+    badge(0, 16, 158, 19, 4, 7, ink)
+    for sign in (-1, 1):
+        cx = sign*34
+        badge(cx, 13, 67, 64, 29, 8, ink)
+        badge(cx, 13, 48, 45, 21, 9, teal)
+        print_shape("Glint", [(cx-19, 14), (cx-8, 29), (cx+5, 29), (cx-14, 5)], 10, cream)
+    print_shape("Grin", [(-34,-25), (-5,-32), (34,-22), (23,-47), (5,-55), (-13,-52)], 7, ink)
+    print_shape("Tooth", [(-18,-31), (-4,-34), (20,-29), (15,-37), (-10,-40)], 8, cream)
+
+
 def _archive_cage(root, m):
     width, depth, total_height = 2.40, 1.86, 2.20
     base_height = 0.12
     panel_height = total_height - base_height
 
     # --- Industrial Pallet Platform with Forklift Pockets ---
-    # Solid steel floor deck
-    box("FloorDeck", (0, 0, .111), (width, depth, .018), m["steel"], root, .004)
+    # Keep the tread at the same pitch along both axes, including the edges.
+    tread = material("archive_hatch_steel", "64696A", roughness=.58, metallic=.65)
+    deck = box("FloorDeck", (0, 0, .111), (width, depth, .018), tread, root, .004)
+    deck["preserve_uvs"] = True
+    uv = deck.data.uv_layers.new()
+    for face in deck.data.polygons:
+        axes = [i for i in range(3) if abs(face.normal[i]) < .5]
+        for loop in face.loop_indices:
+            co = deck.data.vertices[deck.data.loops[loop].vertex_index].co
+            uv.data[loop].uv = tuple(.5 + co[i] / 1.5 for i in axes)
 
     # Outer and center longitudinal skids (support rails)
     box("SkidL", (-1.16, 0, .051), (.08, depth, .102), m["steel"], root, .004)
@@ -118,17 +216,12 @@ def _archive_cage(root, m):
     _mesh_panel(leaf, m, 1.77, .062, gate_height)
     for z in (.25, 1.75):
         cylinder("Hinge", (0, 0, z), .035, .158, m["dark"], door)
-    tube("GatePull", [(-1.633, .037, .95), (-1.633, .101, .985),
-                      (-1.633, .101, 1.152), (-1.633, .037, 1.187)], .018, m["yellow"], door)
-    box("LatchPlate", (-1.724, .060, 1.07), (.124, .040, .173), m["dark"], door)
+    _gate_pull(door, m)
     empty("SealMount", (-1.741, .075, 1.025), door)
 
     # --- Roof & Signage ---
     box("RoofRail", (0, 0, 2.19), (.081, depth, .087), m["steel"], root, .006)
-    stamped = material("Archive enamel", "875B5C")
-    box("SignPlate", (-.916, .983, 1.788), (.427, .038, .280), stamped, root, .012)
-    for z in (1.736, 1.793, 1.850):
-        box("SignRule", (-.916, 1.005, z), (.310, .010, .014), m["paper"], root, .002)
+    _flying_case(root, m)
 
     # Case placement marker resting directly on the steel deck
     empty("CasePlace", (0, -.20, base_height + 0.002), root)

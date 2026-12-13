@@ -44,8 +44,18 @@ _subresources={
 "materials": {
 "Concrete": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://resources/materials/world/hangar_concrete.tres",
-"use_external/path": "uid://vb5k0dbeftnp"
+"use_external/fallback_path": "res://resources/materials/world/hangar_plinth.tres",
+"use_external/path": "uid://cqu7an1k6v8nw"
+},
+"Exterior wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_exterior_wall.tres",
+"use_external/path": "res://resources/materials/world/hangar_exterior_wall.tres"
+},
+"Exterior wall sill": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_exterior_wall_sill.tres",
+"use_external/path": "res://resources/materials/world/hangar_exterior_wall_sill.tres"
 },
 "Galvanized steel": {
 "use_external/enabled": true,
@@ -66,6 +76,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_glazing.tres",
 "use_external/path": "uid://bprmphwthvhcy"
+},
+"Window steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_window_frame.tres",
+"use_external/path": "res://resources/materials/world/hangar_window_frame.tres"
 }
 }
 }

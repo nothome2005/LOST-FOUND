@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/world/gas_gauge_dial.png" id="1_albedo"]
+
+[resource]
+resource_name = "Gas gauge dial"
+albedo_texture = ExtResource("1_albedo")
+metallic = 0.05
+roughness = 0.08
+clearcoat_enabled = true
+clearcoat_roughness = 0.05

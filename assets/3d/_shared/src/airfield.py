@@ -6,6 +6,12 @@ from airliner_model import build_airliner
 from modeling import box, cylinder, empty, material, mesh, panel, rings, sphere, tube
 
 
+def _smooth_airfield(obj):
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = True
+    return obj
+
+
 def _colors():
     return {
         "steel": "8e9492",
@@ -596,16 +602,48 @@ def _taxiway_sign(root, m):
 
 
 def _wooden_bench(root, m):
+    bench_wood = material("Bench wood", "8F6A44", .72, 0.0)
+    bench_iron = material("Bench cast iron", "2A2D2C", .56, .68)
+    # Open cast-iron end frames with floor bolt plates and curved armrests.
     for x in (-.72, .72):
-        box("Leg", (x, 0, .23), (.07, .46, .46), m["steel_dark"], root, .006)
-        box("Foot", (x, 0, .025), (.10, .58, .05), m["steel_dark"], root, .006)
-        box("BackPost", (x, -.20, .62), (.07, .07, .70), m["steel_dark"], root, .004)
-        box("Armrest", (x, 0, .58), (.06, .50, .06), m["steel_dark"], root, .004)
-    for y in (-.16, -.02, .14):
-        box("SeatSlat", (0, y, .44), (1.72, .11, .045), m["wood"], root, .006)
-    for z in (.72, .86):
-        box("BackSlat", (0, -.245, z), (1.72, .04, .10), m["wood"], root, .006)
-    box("SeatRail", (0, 0, .40), (1.60, .46, .05), m["wood_dark"], root, .004)
+        # Floor runner with front/rear bolting pads leaving open air under seat.
+        box("FootBar", (x, .01, .020), (.054, .46, .034), bench_iron, root, .005)
+        for fy in (-.19, .20):
+            box("FootPad", (x, fy, .014), (.092, .095, .026), bench_iron, root, .004)
+            for bx in (-1, 1):
+                cylinder("FootBolt", (x + bx * .028, fy, .030), .007, .009, m["steel"], root, sides=6)
+        # Front vertical post & rear slightly angled leg + backrest spine.
+        box("FrontPost", (x, .185, .285), (.046, .052, .51), bench_iron, root, .005)
+        box("RearPostLower", (x, -.175, .218), (.046, .054, .40), bench_iron, root, .005)
+        box("BackSpine", (x, -.215, .655), (.046, .052, .52), bench_iron, root, .005,
+            rotation=(math.radians(8.5), 0, 0))
+        # Open horizontal seat beam + under-seat gusset struts.
+        box("SeatBeam", (x, .005, .395), (.050, .38, .042), bench_iron, root, .004)
+        _smooth_airfield(tube("UnderStrutFront", [(x, .185, .28), (x, .08, .395)], .014, bench_iron, root, sides=8))
+        _smooth_airfield(tube("UnderStrutRear", [(x, -.175, .28), (x, -.07, .395)], .014, bench_iron, root, sides=8))
+        # Sloped cast-iron armrest sweeping smoothly from backrest post down to front post.
+        _smooth_airfield(tube("Armrest", [
+            (x, -.205, .605),
+            (x, -.08, .585),
+            (x, .10, .555),
+            (x, .20, .540),
+        ], .027, bench_iron, root, sides=10))
+        box("ArmCap", (x, .195, .540), (.052, .058, .034), bench_iron, root, .006)
+    # Cross stretcher tying the two iron end frames together behind the rear legs.
+    _smooth_airfield(tube("CrossTie", [(-.72, -.175, .17), (.72, -.175, .17)], .013, bench_iron, root, sides=10))
+
+    # Chamfered weathered oak seat & backrest planks with carriage bolts.
+    for y in (-.135, .012, .162):
+        box("SeatSlat", (0, y, .436), (1.72, .122, .040), bench_wood, root, .006)
+        for bx in (-.72, .72):
+            for by in (y - .03, y + .03):
+                cylinder("CarriageBolt", (bx, by, .458), .007, .005, m["steel_dark"], root, sides=8)
+    for z, y in ((.655, -.245), (.805, -.267)):
+        box("BackSlat", (0, y, z), (1.72, .040, .118), bench_wood, root, .006,
+            rotation=(math.radians(8.5), 0, 0))
+        for bx in (-.72, .72):
+            for bz in (z - .028, z + .028):
+                cylinder("BackBolt", (bx, y - .022, bz), .007, .005, m["steel_dark"], root, axis="Y", sides=8)
 
 
 def _fan_duct(name, pos, outer_back, outer_front, inner_back, inner_front, depth, sides, mat, parent):
@@ -675,22 +713,26 @@ def _hangar_vent_fan(root, m):
 
 
 def _hangar_trim(root, m):
-    box("Fascia", (0, .02, 4.08), (4.0, .05, .24), m["galvanized"], root, .006)
+    downpipe_mat = material("Downpipe metal", "9A9E9E", .42, .80)
+    box("Fascia", (0, .02, 4.08), (4.0, .05, .24), downpipe_mat, root, .006)
     box("FasciaLip", (0, .02, 3.96), (4.0, .06, .04), m["steel_dark"], root, .004)
-    cylinder("Gutter", (0, .14, 3.98), .065, 3.98, m["galvanized"], root, axis="X", sides=10)
+    _smooth_airfield(cylinder("Gutter", (0, .14, 3.98), .065, 3.98, downpipe_mat, root, axis="X", sides=18))
     for x in (-1.8, -.6, .6, 1.8):
         box("GutterBracket", (x, .095, 3.99), (.04, .12, .08), m["steel_dark"], root, .003)
         box("FasciaBolt", (x, .05, 4.08), (.06, .02, .06), m["steel_dark"], root, 0)
+    return downpipe_mat
 
 
 def _hangar_trim_mirror(root, m):
-    _hangar_trim(root, m)
-    tube("DownPipe", [(1.82, .14, 3.92), (1.82, .16, 3.80), (1.82, .14, .42),
-                      (1.88, .26, .30), (1.94, .42, .12)],
-         .052, m["galvanized"], root, sides=8)
+    downpipe_mat = _hangar_trim(root, m)
+    _smooth_airfield(cylinder("HopperOutlet", (1.82, .14, 3.91), .088, .12, downpipe_mat, root, upper=.105, sides=18))
+    _smooth_airfield(tube("DownPipe", [(1.82, .14, 3.86), (1.82, .16, 3.74), (1.82, .14, .42),
+                                       (1.88, .26, .30), (1.94, .42, .12)],
+                          .052, downpipe_mat, root, sides=20))
     for z in (.7, 1.7, 2.7, 3.5):
-        box("PipeClamp", (1.82, .09, z), (.11, .10, .05), m["steel_dark"], root, .003)
-    box("PipeShoe", (1.94, .44, .06), (.24, .30, .12), m["concrete"], root, .008)
+        _smooth_airfield(cylinder("PipeCollar", (1.82, .14, z), .058, .038, m["steel_dark"], root, sides=20))
+        box("PipeStrap", (1.82, .082, z), (.125, .048, .036), m["steel_dark"], root, .003)
+    box("PipeShoe", (1.94, .44, .06), (.24, .30, .12), m["concrete"], root, .010)
 
 
 def _hangar_roof_ladder(root, m):

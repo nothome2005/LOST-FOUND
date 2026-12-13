@@ -1,0 +1,30 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: LightmapGI couldn't find previously baked nodes and needs a rebake (missing nodes: ../Equipment/Pegboard/Model/Pegboard/PegboardMesh, ../SetDressing/WorkbenchClutter/WorkbenchClutter/WorkbenchClutterMesh).
+   at: _assign_lightmaps (scene/3d/lightmap_gi.cpp:1772)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://_DevTest/test_workbench.gd:23)
+PASS: Workbench accepts carried luggage
+PASS: The workbench swaps the pile bag for the full interactive case
+PASS: Bag snaps to the dedicated mat position, not the crosshair
+PASS: Bag faces the operator regardless of approach angle
+PASS: Docked bag stays fixed instead of falling or sliding
+PASS: Physics impulses cannot dislodge docked luggage
+FAIL: Inspecting docked luggage moves to a fixed view
+FAIL: Empty space shows the inspection pointer
+FAIL: Hovering the zipper shows its pull cursor
+FAIL: The held zipper cursor survives leaving the hitbox
+FAIL: The free cursor opens the entire zipper from the inspection view
+FAIL: Releasing the zipper restores hover feedback
+FAIL: Hovering an unlocked lid shows the open hand
+FAIL: Holding a lid shows the closed hand
+FAIL: Clicking off-centre on the lid grabs it
+FAIL: The lid follows the cursor while the camera stays fixed
+FAIL: Escape leaves inspection and restores the walking view
+PASS: Leaving inspection clears the custom cursor
+FAIL: Occupied workbench refuses a second suitcase, including at the edge
+SCRIPT ERROR: Invalid access to property or key 'name' on a base object of type 'Nil'.
+   at: _run (res://_DevTest/test_workbench.gd:92)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://_DevTest/test_workbench.gd:92)
+       [1] _frames (res://_DevTest/test_workbench.gd:18)

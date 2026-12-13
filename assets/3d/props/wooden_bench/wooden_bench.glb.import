@@ -40,7 +40,30 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Bench cast iron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/archive_crane_cast_iron.tres",
+"use_external/path": "uid://c7vgkq1vxq6ut"
+},
+"Bench wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/bench_wood.tres",
+"use_external/path": "res://resources/materials/world/bench_wood.tres"
+},
+"steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_galvanized.tres",
+"use_external/path": "uid://drv20mkn4f7e2"
+},
+"steel_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://resources/materials/world/hangar_steel_graphite.tres",
+"use_external/path": "uid://c62ktnecnsftx"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1
