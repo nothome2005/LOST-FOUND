@@ -206,33 +206,27 @@ def build_concrete():
     aggregate_src = fbm(g, "aggregate_src", 15, 330, 330, iterations=2, persistence=0.6)
     aggregate = remap(g, "aggregate", aggregate_src, 0.62, 0.74, 0.0, 0.45)
 
-    crack_cells = g.node(
-        "crack_cells", "voronoi2",
-        {"intensity": 0.7, "randomness": 0.9, "scale_x": 4, "scale_y": 5,
-         "stretch_x": 1, "stretch_y": 1},
-        seed=16,
-    )
-    crack_inv = math(g, "crack_inv", OP_SUB, None, crack_cells, default_a=1.0)
-    # The voronoi borders output is black on gray cells; take the thin bright rim.
-    crack_line = remap(g, "crack_line", crack_inv, 0.94, 0.99)
-    crack_break = remap(g, "crack_break", fbm(g, "crack_noise", 17, 9, 8, iterations=3),
-                        0.42, 0.58)
-    crack = math(g, "crack", OP_MUL, crack_line, crack_break, default_b=0.5)
-
     pores_src = fbm(g, "pores_src", 18, 420, 420, iterations=2, persistence=0.55)
     pores = remap(g, "pores", pores_src, 0.69, 0.79, 0.0, 0.2)
 
     scuff_src = scratches(g, "scuff_src", 19)
     scuffs = remap(g, "scuffs", scuff_src, 0.04, 0.13, 0.0, 0.3)
 
-    drag_src = fbm(g, "drag_src", 20, 40, 3, iterations=4, persistence=0.55)
-    drag = remap(g, "drag", drag_src, 0.66, 0.74, 0.0, 0.3)
+    # Dirt collects in broken patches at three scales. Keep the same texel
+    # density in both directions and leave the height of the cement intact.
+    dust = fbm(g, "dust", 16, 5, 5, iterations=5, persistence=0.61)
+    breakup = fbm(g, "breakup", 17, 23, 23, iterations=4, persistence=0.57)
+    dust_w = math(g, "dust_w", OP_MUL, dust, default_b=0.52)
+    breakup_w = math(g, "breakup_w", OP_MUL, breakup, default_b=0.32)
+    grit_w = math(g, "grit_w", OP_MUL, grain, default_b=0.16)
+    deposits = math(g, "deposits", OP_ADD, dust_w, breakup_w)
+    deposits = math(g, "deposits_grit", OP_ADD, deposits, grit_w)
+    stain = remap(g, "stain", deposits, 0.50, 0.68, 0.0, 0.34)
 
-    stain_src = fbm(g, "stain_src", 21, 4.5, 4.5, iterations=5, persistence=0.6)
-    stain = remap(g, "stain", stain_src, 0.62, 0.72, 0.0, 0.3)
-
-    oil_src = perlin(g, "oil_src", 22, 2.2, 2.2, iterations=4, persistence=0.6)
-    oil = remap(g, "oil", oil_src, 0.49, 0.57, 0.0, 0.38)
+    # Irregular darker residue in the denser parts of the deposits.
+    oil_src = perlin(g, "oil_src", 22, 3, 3, iterations=5, persistence=0.62)
+    oil_mask = remap(g, "oil_mask", oil_src, 0.36, 0.63)
+    oil = math(g, "oil", OP_MUL, oil_mask, stain)
 
     # Shared tonal field drives albedo and the roughness base.
     tone_w = math(g, "tone_w", OP_MUL, tone, default_b=0.45)
@@ -253,10 +247,6 @@ def build_concrete():
     specks = uniform(g, "specks", "#938b7c")
     albedo = blend(g, "albedo_specks", BLEND_SCREEN, albedo, specks, aggregate)
 
-    drag_col = colorize(g, "drag_col", [(0.0, "#8b8a83"), (1.0, "#706f69")])
-    g.link(drag, 0, drag_col, 0)
-    albedo = blend(g, "albedo_drag", BLEND_MULTIPLY, albedo, drag_col, drag)
-
     stain_col = colorize(g, "stain_col", [(0.0, "#5d5c55"), (1.0, "#3d3c37")])
     g.link(stain, 0, stain_col, 0)
     albedo = blend(g, "albedo_stain", BLEND_NORMAL, albedo, stain_col, stain)
@@ -265,10 +255,6 @@ def build_concrete():
     g.link(oil, 0, oil_col, 0)
     albedo = blend(g, "albedo_oil", BLEND_NORMAL, albedo, oil_col, oil)
 
-    crack_col = colorize(g, "crack_col", [(0.0, "#3b362f"), (1.0, "#262220")])
-    g.link(crack, 0, crack_col, 0)
-    albedo = blend(g, "albedo_crack", BLEND_NORMAL, albedo, crack_col, crack)
-
     pore_col = colorize(g, "pore_col", [(0.0, "#565550"), (1.0, "#41403b")])
     g.link(pores, 0, pore_col, 0)
     albedo = blend(g, "albedo_pores", BLEND_NORMAL, albedo, pore_col, pores)
@@ -276,12 +262,10 @@ def build_concrete():
     scuff_col = uniform(g, "scuff_col", "#a49b8c")
     albedo = blend(g, "albedo_scuffs", BLEND_SCREEN, albedo, scuff_col, scuffs)
 
-    # Roughness: damp oil patches and dragged paths polish the concrete.
+    # Roughness: residue catches grazing light without cutting into the surface.
     roughness = remap(g, "rough_base", tone_norm, 0.0, 1.0, 0.74, 0.86)
     rough_oil = math(g, "rough_oil", OP_MUL, oil, default_b=0.14)
     roughness = math(g, "rough_1", OP_SUB, roughness, rough_oil)
-    rough_drag = math(g, "rough_drag", OP_MUL, drag, default_b=0.04)
-    roughness = math(g, "rough_2", OP_SUB, roughness, rough_drag)
     rough_pores = math(g, "rough_pores", OP_MUL, pores, default_b=0.05)
     roughness = math(g, "rough_3", OP_ADD, roughness, rough_pores)
     rough_scuffs = math(g, "rough_scuffs", OP_MUL, scuffs, default_b=0.03)
@@ -296,18 +280,14 @@ def build_concrete():
     h_aggregate = math(g, "h_aggregate", OP_MUL, aggregate, default_b=0.02)
     height = math(g, "h_3", OP_ADD, height, h_aggregate)
     height = math(g, "h_4", OP_ADD, height, default_b=0.35)
-    h_crack = math(g, "h_crack", OP_MUL, crack, default_b=0.4)
-    height = math(g, "h_5", OP_SUB, height, h_crack)
     h_pores = math(g, "h_pores", OP_MUL, pores, default_b=0.08)
     height = math(g, "h_6", OP_SUB, height, h_pores)
 
     normal = normal_map(g, "normal", height, 1.0)
 
-    ao_crack = math(g, "ao_crack", OP_MUL, crack, default_b=0.18)
     ao_pores = math(g, "ao_pores", OP_MUL, pores, default_b=0.05)
     ao_stain = math(g, "ao_stain", OP_MUL, stain, default_b=0.06)
-    occlusion = math(g, "occlusion", OP_ADD, ao_crack, ao_pores)
-    occlusion = math(g, "occlusion_2", OP_ADD, occlusion, ao_stain)
+    occlusion = math(g, "occlusion", OP_ADD, ao_pores, ao_stain)
     occlusion = math(g, "occlusion_inv", OP_SUB, None, occlusion, default_a=1.0)
 
     metallic = uniform(g, "metallic", "#000000")
@@ -398,11 +378,4 @@ def build_lane_paint():
     g.link(metallic, 0, "Material", 1)
     g.link(roughness, 0, "Material", 2)
     g.link(normal, 0, "Material", 4)
-    g.link(occlusion, 0, "Material", 5)
-    g.link(height, 0, "Material", 6)
-    g.save()
-
-
-if __name__ == "__main__":
-    build_concrete()
-    build_lane_paint()
+    g.link(occlusion,

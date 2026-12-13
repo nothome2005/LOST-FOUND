@@ -75,14 +75,22 @@ func _run() -> void:
 	_check(not gear_hit.is_empty() and (gear_hit.position as Vector3).y > 3.0, "main gear block missing")
 	_report("aircraft gear collision")
 
-	ramp_animation.stop()
-	aircraft.is_ramp_open = false
+	# Keep the arrival signal for the actual landing beat below.
+	ramp_animation.stop(true)
+	aircraft.close_ramp()
+	_check(not aircraft.cargo_accessible, "cargo still accessible during retraction")
+	_check(ramp_animation.current_animation == &"close_ramp", "ramp did not retract")
+	for fraction: float in [0.25, 0.5, 0.75, 1.0]:
+		ramp_animation.seek(ramp_animation.current_animation_length * fraction, true)
+		_check(hinge.global_transform.is_equal_approx(ramp_body.global_transform), "ramp collision drift")
+	ramp_animation.advance(0.1)
+	_check(absf(hinge.rotation.x - deg_to_rad(15.0)) < 0.001, "ramp did not seal")
 	aircraft.hide()
 
 	door.toggle_door()
 	await _wait(1.4)
 	_check(door.is_open, "door did not open for the test")
-	sequence.lock_duration = 0.5
+	sequence.lock_duration = 2.0
 	for index: int in range(31):
 		sequence._on_item_picked_up(bags[index])
 	_check(not aircraft.visible and not door.is_locked, "sequence fired too early")
@@ -93,9 +101,11 @@ func _run() -> void:
 	_check(sequence._started, "sequence did not start")
 	sequence._on_item_picked_up(bags[32])
 	_check(sequence._picked_ids.size() == 32, "last bag must not retrigger the beat")
-	await _wait(0.9)
+	await _wait(sequence.lock_duration + 0.4)
 	_check(not door.is_locked, "door stayed locked after the timer")
 	_check(aircraft.is_ramp_open, "ramp did not open after the unlock")
+	ramp_animation.advance(ramp_animation.current_animation_length)
+	_check(aircraft.cargo_accessible, "cargo not released after lowering")
 	_report("landing sequence")
 
 	print("LANDING PIPELINE ", "PASS" if _failures == 0 else "FAIL", " (", _failures, " failures)")

@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GATE WALK END: (32.49842, -0.003516, 10.5)
+WALK END: (53.51044, 4.995483, 8.0)
+AN225 REVIEW PASS (0 failures)
+WARNING: Could not save settings to user://settings.cfg (error 12).
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] save_settings (res://scripts/settings/game_settings.gd:190)
+       [1] _exit_tree (res://scripts/settings/game_settings.gd:50)

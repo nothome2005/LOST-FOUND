@@ -1,0 +1,22 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+==================================================
+STARTING TEST: Aircraft 5000 Baggage Dynamic Shell
+==================================================
+PASS: Zero background spawning lag! (is_spawning_background = false)
+PASS: CargoVolume total slots = 5040, manifested nodes = 84, virtual MultiMesh = 4956
+PASS: Total active scene nodes = 84 (98.3% reduction from 5000 nodes!)
+PASS: Full 5000-bag capacity met (5040 slots)!
+PASS: Manifested node count strictly within budget (84 <= 90)!
+PASS: 100% of the 5000 luggage volume is visually rendered in 3D!
+Status overlay line: Aircraft: on apron, cargo 5000 pcs (active nodes: 84, 3-Tier Shell, 1 FPS), ramp open, engines
+PASS: Status overlay correctly reports 3-Tier Shell!
+
+==================================================
+AIRCRAFT DYNAMIC SHELL TEST: PASS
+==================================================
+WARNING: Could not save settings to user://settings.cfg (error 12).
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] save_settings (res://scripts/settings/game_settings.gd:190)
+       [1] _exit_tree (res://scripts/settings/game_settings.gd:50)

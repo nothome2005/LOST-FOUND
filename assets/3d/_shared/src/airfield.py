@@ -197,14 +197,117 @@ def _cable_reel(root, m):
          .035, m["rubber"], root, sides=8)
 
 
+def _build_yard_tire(name, pos, yaw, mats, parent):
+    """Build one smooth hollow utility tire with bulging sidewalls and staggered tread lugs."""
+    import bmesh
+    import bpy
+    from mathutils import Vector
+
+    tread_mat, sidewall_mat, groove_mat = mats
+    bm = bmesh.new()
+
+    # Closed CCW (r, z) carcass profile -> smooth hollow center, bulging sidewalls, rounded shoulders
+    profile = [
+        (0.176, -0.072, 2), (0.196, -0.088, 1), (0.258, -0.105, 1), (0.312, -0.106, 1),
+        (0.331, -0.092, 0), (0.336, -0.066, 2), (0.337, 0.000, 2), (0.336, 0.066, 2),
+        (0.331, 0.092, 0), (0.312, 0.106, 1), (0.258, 0.105, 1), (0.196, 0.088, 1),
+        (0.176, 0.072, 2), (0.179, 0.036, 2), (0.180, 0.000, 2), (0.179, -0.036, 2),
+    ]
+    segs = 28
+    n_prof = len(profile)
+    rings_bm = [
+        [bm.verts.new((r * math.cos(i * math.tau / segs), r * math.sin(i * math.tau / segs), z))
+         for i in range(segs)]
+        for r, z, _ in profile
+    ]
+    for p_idx in range(n_prof):
+        r0 = rings_bm[p_idx]
+        r1 = rings_bm[(p_idx + 1) % n_prof]
+        mat_i = profile[p_idx][2]
+        for i in range(segs):
+            j = (i + 1) % segs
+            f = bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+            f.material_index = mat_i
+            f.smooth = True
+
+    # Raised molded sidewall bead rings on upper & lower faces
+    for z_sign in (-1.0, 1.0):
+        maj_r, min_r = 0.236, 0.0075
+        ring_segs, tube_segs = 24, 6
+        t_rings = []
+        for i in range(ring_segs):
+            th = i * math.tau / ring_segs
+            ct, st = math.cos(th), math.sin(th)
+            t_rings.append([
+                bm.verts.new(((maj_r + min_r * math.cos(j * math.tau / tube_segs)) * ct,
+                              (maj_r + min_r * math.cos(j * math.tau / tube_segs)) * st,
+                              z_sign * 0.103 + min_r * math.sin(j * math.tau / tube_segs)))
+                for j in range(tube_segs)
+            ])
+        for i in range(ring_segs):
+            r0, r1 = t_rings[i], t_rings[(i + 1) % ring_segs]
+            for j in range(tube_segs):
+                k = (j + 1) % tube_segs
+                f = bm.faces.new((r0[j], r0[k], r1[k], r1[j]))
+                f.material_index = 1
+                f.smooth = True
+
+    # Staggered 3-row chamfered industrial tread lugs (20 pitches around circumference)
+    def add_lug(ang, z_off, skew, arc_len, width_z, proud=0.011):
+        rad = Vector((math.cos(ang), math.sin(ang), 0.0))
+        tan = Vector((-math.sin(ang), math.cos(ang), 0.0))
+        side = Vector((0.0, 0.0, 1.0))
+        cs, sn = math.cos(skew), math.sin(skew)
+        u_dir = tan * cs + side * sn
+        v_dir = -tan * sn + side * cs
+        base_c = rad * 0.333 + side * z_off
+        top_c = rad * (0.336 + proud) + side * z_off
+        ht, hw = arc_len * 0.5, width_z * 0.5
+        b_pts = [base_c - u_dir * ht - v_dir * hw, base_c + u_dir * ht - v_dir * hw,
+                 base_c + u_dir * ht + v_dir * hw, base_c - u_dir * ht + v_dir * hw]
+        t_pts = [top_c - u_dir * (ht * 0.78) - v_dir * (hw * 0.80),
+                 top_c + u_dir * (ht * 0.78) - v_dir * (hw * 0.80),
+                 top_c + u_dir * (ht * 0.78) + v_dir * (hw * 0.80),
+                 top_c - u_dir * (ht * 0.78) + v_dir * (hw * 0.80)]
+        bv = [bm.verts.new(p) for p in b_pts]
+        tv = [bm.verts.new(p) for p in t_pts]
+        bm.faces.new(tuple(tv)).material_index = 0
+        for idx in range(4):
+            nxt = (idx + 1) % 4
+            bm.faces.new((bv[idx], bv[nxt], tv[nxt], tv[idx])).material_index = 0
+
+    lug_pitches = 20
+    for i in range(lug_pitches):
+        a0 = i * math.tau / lug_pitches
+        a1 = (i + 0.5) * math.tau / lug_pitches
+        add_lug(a0, -0.056, -0.32, 0.068, 0.058, 0.011)
+        add_lug(a1, 0.056, 0.32, 0.068, 0.058, 0.011)
+        add_lug(a0 + math.tau / (lug_pitches * 4), 0.0, 0.0, 0.058, 0.036, 0.011)
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    data = bpy.data.meshes.new(name)
+    bm.to_mesh(data)
+    bm.free()
+    for mat in mats:
+        data.materials.append(mat)
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.collection.objects.link(obj)
+    obj.parent = parent
+    obj.location = pos
+    obj.rotation_euler.z = yaw
+    mod = obj.modifiers.new("EdgeSplit", "EDGE_SPLIT")
+    mod.use_edge_angle = True
+    mod.split_angle = math.radians(44.0)
+    return obj
+
+
 def _tyre_stack(root, m):
-    for i, (x, y, rot) in enumerate(((0, 0, 0), (.03, -.02, .3), (-.02, .03, .8))):
-        z = .11 + i * .215
-        tire = empty("TireUnit", (x, y, z), root)
-        tire.rotation_euler.z = rot
-        cylinder("Tire", (0, 0, 0), .34, .22, m["rubber"], tire, sides=18)
-        cylinder("TireInner", (0, 0, 0), .19, .22, m["dark"], tire, sides=14)
-    cylinder("TopHub", (-.02, .03, .65), .20, .03, m["steel_dark"], root, sides=12)
+    tread_mat = material("TireTread", "222426", 0.88, 0.0)
+    sidewall_mat = material("TireSidewall", "2c2f33", 0.72, 0.0)
+    groove_mat = material("TireGroove", "141516", 0.96, 0.0)
+    mats = (tread_mat, sidewall_mat, groove_mat)
+    for i, (x, y, rot) in enumerate(((0.0, 0.0, 0.0), (0.028, -0.018, 0.42), (-0.018, 0.026, 1.05))):
+        _build_yard_tire(f"Tire_{i}", (x, y, 0.106 + i * 0.211), rot, mats, root)
 
 
 def _wheel_chocks(root, m):

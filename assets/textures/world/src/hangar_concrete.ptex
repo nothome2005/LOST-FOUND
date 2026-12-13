@@ -25,72 +25,6 @@
    "to_port": 0
   },
   {
-   "from": "crack_cells",
-   "from_port": 0,
-   "to": "crack_inv",
-   "to_port": 1
-  },
-  {
-   "from": "crack_inv",
-   "from_port": 0,
-   "to": "crack_line_shift",
-   "to_port": 0
-  },
-  {
-   "from": "crack_line_shift",
-   "from_port": 0,
-   "to": "crack_line_norm",
-   "to_port": 0
-  },
-  {
-   "from": "crack_line_norm",
-   "from_port": 0,
-   "to": "crack_line_scale",
-   "to_port": 0
-  },
-  {
-   "from": "crack_line_scale",
-   "from_port": 0,
-   "to": "crack_line",
-   "to_port": 0
-  },
-  {
-   "from": "crack_noise",
-   "from_port": 0,
-   "to": "crack_break_shift",
-   "to_port": 0
-  },
-  {
-   "from": "crack_break_shift",
-   "from_port": 0,
-   "to": "crack_break_norm",
-   "to_port": 0
-  },
-  {
-   "from": "crack_break_norm",
-   "from_port": 0,
-   "to": "crack_break_scale",
-   "to_port": 0
-  },
-  {
-   "from": "crack_break_scale",
-   "from_port": 0,
-   "to": "crack_break",
-   "to_port": 0
-  },
-  {
-   "from": "crack_line",
-   "from_port": 0,
-   "to": "crack",
-   "to_port": 0
-  },
-  {
-   "from": "crack_break",
-   "from_port": 0,
-   "to": "crack",
-   "to_port": 1
-  },
-  {
    "from": "pores_src",
    "from_port": 0,
    "to": "pores_shift",
@@ -139,31 +73,49 @@
    "to_port": 0
   },
   {
-   "from": "drag_src",
+   "from": "dust",
    "from_port": 0,
-   "to": "drag_shift",
+   "to": "dust_w",
    "to_port": 0
   },
   {
-   "from": "drag_shift",
+   "from": "breakup",
    "from_port": 0,
-   "to": "drag_norm",
+   "to": "breakup_w",
    "to_port": 0
   },
   {
-   "from": "drag_norm",
+   "from": "grain",
    "from_port": 0,
-   "to": "drag_scale",
+   "to": "grit_w",
    "to_port": 0
   },
   {
-   "from": "drag_scale",
+   "from": "dust_w",
    "from_port": 0,
-   "to": "drag",
+   "to": "deposits",
    "to_port": 0
   },
   {
-   "from": "stain_src",
+   "from": "breakup_w",
+   "from_port": 0,
+   "to": "deposits",
+   "to_port": 1
+  },
+  {
+   "from": "deposits",
+   "from_port": 0,
+   "to": "deposits_grit",
+   "to_port": 0
+  },
+  {
+   "from": "grit_w",
+   "from_port": 0,
+   "to": "deposits_grit",
+   "to_port": 1
+  },
+  {
+   "from": "deposits_grit",
    "from_port": 0,
    "to": "stain_shift",
    "to_port": 0
@@ -189,26 +141,38 @@
   {
    "from": "oil_src",
    "from_port": 0,
-   "to": "oil_shift",
+   "to": "oil_mask_shift",
    "to_port": 0
   },
   {
-   "from": "oil_shift",
+   "from": "oil_mask_shift",
    "from_port": 0,
-   "to": "oil_norm",
+   "to": "oil_mask_norm",
    "to_port": 0
   },
   {
-   "from": "oil_norm",
+   "from": "oil_mask_norm",
    "from_port": 0,
-   "to": "oil_scale",
+   "to": "oil_mask_scale",
    "to_port": 0
   },
   {
-   "from": "oil_scale",
+   "from": "oil_mask_scale",
+   "from_port": 0,
+   "to": "oil_mask",
+   "to_port": 0
+  },
+  {
+   "from": "oil_mask",
    "from_port": 0,
    "to": "oil",
    "to_port": 0
+  },
+  {
+   "from": "stain",
+   "from_port": 0,
+   "to": "oil",
+   "to_port": 1
   },
   {
    "from": "tone",
@@ -301,30 +265,6 @@
    "to_port": 2
   },
   {
-   "from": "drag",
-   "from_port": 0,
-   "to": "drag_col",
-   "to_port": 0
-  },
-  {
-   "from": "drag_col",
-   "from_port": 0,
-   "to": "albedo_drag",
-   "to_port": 0
-  },
-  {
-   "from": "albedo_specks",
-   "from_port": 0,
-   "to": "albedo_drag",
-   "to_port": 1
-  },
-  {
-   "from": "drag",
-   "from_port": 0,
-   "to": "albedo_drag",
-   "to_port": 2
-  },
-  {
    "from": "stain",
    "from_port": 0,
    "to": "stain_col",
@@ -337,7 +277,7 @@
    "to_port": 0
   },
   {
-   "from": "albedo_drag",
+   "from": "albedo_specks",
    "from_port": 0,
    "to": "albedo_stain",
    "to_port": 1
@@ -373,30 +313,6 @@
    "to_port": 2
   },
   {
-   "from": "crack",
-   "from_port": 0,
-   "to": "crack_col",
-   "to_port": 0
-  },
-  {
-   "from": "crack_col",
-   "from_port": 0,
-   "to": "albedo_crack",
-   "to_port": 0
-  },
-  {
-   "from": "albedo_oil",
-   "from_port": 0,
-   "to": "albedo_crack",
-   "to_port": 1
-  },
-  {
-   "from": "crack",
-   "from_port": 0,
-   "to": "albedo_crack",
-   "to_port": 2
-  },
-  {
    "from": "pores",
    "from_port": 0,
    "to": "pore_col",
@@ -409,7 +325,7 @@
    "to_port": 0
   },
   {
-   "from": "albedo_crack",
+   "from": "albedo_oil",
    "from_port": 0,
    "to": "albedo_pores",
    "to_port": 1
@@ -481,31 +397,13 @@
    "to_port": 1
   },
   {
-   "from": "drag",
-   "from_port": 0,
-   "to": "rough_drag",
-   "to_port": 0
-  },
-  {
-   "from": "rough_1",
-   "from_port": 0,
-   "to": "rough_2",
-   "to_port": 0
-  },
-  {
-   "from": "rough_drag",
-   "from_port": 0,
-   "to": "rough_2",
-   "to_port": 1
-  },
-  {
    "from": "pores",
    "from_port": 0,
    "to": "rough_pores",
    "to_port": 0
   },
   {
-   "from": "rough_2",
+   "from": "rough_1",
    "from_port": 0,
    "to": "rough_3",
    "to_port": 0
@@ -601,31 +499,13 @@
    "to_port": 0
   },
   {
-   "from": "crack",
-   "from_port": 0,
-   "to": "h_crack",
-   "to_port": 0
-  },
-  {
-   "from": "h_4",
-   "from_port": 0,
-   "to": "h_5",
-   "to_port": 0
-  },
-  {
-   "from": "h_crack",
-   "from_port": 0,
-   "to": "h_5",
-   "to_port": 1
-  },
-  {
    "from": "pores",
    "from_port": 0,
    "to": "h_pores",
    "to_port": 0
   },
   {
-   "from": "h_5",
+   "from": "h_4",
    "from_port": 0,
    "to": "h_6",
    "to_port": 0
@@ -643,12 +523,6 @@
    "to_port": 0
   },
   {
-   "from": "crack",
-   "from_port": 0,
-   "to": "ao_crack",
-   "to_port": 0
-  },
-  {
    "from": "pores",
    "from_port": 0,
    "to": "ao_pores",
@@ -661,31 +535,19 @@
    "to_port": 0
   },
   {
-   "from": "ao_crack",
+   "from": "ao_pores",
    "from_port": 0,
    "to": "occlusion",
    "to_port": 0
   },
   {
-   "from": "ao_pores",
+   "from": "ao_stain",
    "from_port": 0,
    "to": "occlusion",
    "to_port": 1
   },
   {
    "from": "occlusion",
-   "from_port": 0,
-   "to": "occlusion_2",
-   "to_port": 0
-  },
-  {
-   "from": "ao_stain",
-   "from_port": 0,
-   "to": "occlusion_2",
-   "to_port": 1
-  },
-  {
-   "from": "occlusion_2",
    "from_port": 0,
    "to": "occlusion_inv",
    "to_port": 1
@@ -884,186 +746,10 @@
    "type": "math"
   },
   {
-   "name": "crack_cells",
+   "name": "pores_src",
    "node_position": {
     "x": 1620,
     "y": 0
-   },
-   "parameters": {
-    "intensity": 0.7,
-    "randomness": 0.9,
-    "scale_x": 4,
-    "scale_y": 5,
-    "stretch_x": 1,
-    "stretch_y": 1
-   },
-   "type": "voronoi2",
-   "seed_int": 16
-  },
-  {
-   "name": "crack_inv",
-   "node_position": {
-    "x": 1800,
-    "y": 140
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 1.0,
-    "default_in2": 0.0,
-    "op": 1
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack_line_shift",
-   "node_position": {
-    "x": 1980,
-    "y": 280
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.94,
-    "op": 1
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack_line_norm",
-   "node_position": {
-    "x": 2160,
-    "y": 420
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 19.999999999999982,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack_line_scale",
-   "node_position": {
-    "x": 2340,
-    "y": 560
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 1.0,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack_line",
-   "node_position": {
-    "x": 2520,
-    "y": 700
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.0,
-    "op": 0
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack_noise",
-   "node_position": {
-    "x": 2700,
-    "y": 840
-   },
-   "parameters": {
-    "folds": 0,
-    "iterations": 3,
-    "lacunarity": 2,
-    "noise": 2,
-    "offset": 0,
-    "persistence": 0.55,
-    "scale_x": 9,
-    "scale_y": 8
-   },
-   "type": "fbm4",
-   "seed_int": 17
-  },
-  {
-   "name": "crack_break_shift",
-   "node_position": {
-    "x": 2880,
-    "y": 980
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.42,
-    "op": 1
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack_break_norm",
-   "node_position": {
-    "x": 3060,
-    "y": 1120
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 6.250000000000001,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack_break_scale",
-   "node_position": {
-    "x": 3240,
-    "y": 0
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 1.0,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack_break",
-   "node_position": {
-    "x": 3420,
-    "y": 140
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.0,
-    "op": 0
-   },
-   "type": "math"
-  },
-  {
-   "name": "crack",
-   "node_position": {
-    "x": 3600,
-    "y": 280
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.5,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "pores_src",
-   "node_position": {
-    "x": 3780,
-    "y": 420
    },
    "parameters": {
     "folds": 0,
@@ -1081,8 +767,8 @@
   {
    "name": "pores_shift",
    "node_position": {
-    "x": 3960,
-    "y": 560
+    "x": 1800,
+    "y": 140
    },
    "parameters": {
     "clamp": true,
@@ -1095,8 +781,8 @@
   {
    "name": "pores_norm",
    "node_position": {
-    "x": 4140,
-    "y": 700
+    "x": 1980,
+    "y": 280
    },
    "parameters": {
     "clamp": true,
@@ -1109,8 +795,8 @@
   {
    "name": "pores_scale",
    "node_position": {
-    "x": 4320,
-    "y": 840
+    "x": 2160,
+    "y": 420
    },
    "parameters": {
     "clamp": true,
@@ -1123,8 +809,8 @@
   {
    "name": "pores",
    "node_position": {
-    "x": 4500,
-    "y": 980
+    "x": 2340,
+    "y": 560
    },
    "parameters": {
     "clamp": true,
@@ -1137,8 +823,8 @@
   {
    "name": "scuff_src",
    "node_position": {
-    "x": 4680,
-    "y": 1120
+    "x": 2520,
+    "y": 700
    },
    "parameters": {
     "angle": -1,
@@ -1154,8 +840,8 @@
   {
    "name": "scuffs_shift",
    "node_position": {
-    "x": 4860,
-    "y": 0
+    "x": 2700,
+    "y": 840
    },
    "parameters": {
     "clamp": true,
@@ -1168,8 +854,8 @@
   {
    "name": "scuffs_norm",
    "node_position": {
-    "x": 5040,
-    "y": 140
+    "x": 2880,
+    "y": 980
    },
    "parameters": {
     "clamp": true,
@@ -1182,8 +868,8 @@
   {
    "name": "scuffs_scale",
    "node_position": {
-    "x": 5220,
-    "y": 280
+    "x": 3060,
+    "y": 1120
    },
    "parameters": {
     "clamp": true,
@@ -1196,8 +882,8 @@
   {
    "name": "scuffs",
    "node_position": {
-    "x": 5400,
-    "y": 420
+    "x": 3240,
+    "y": 0
    },
    "parameters": {
     "clamp": true,
@@ -1208,10 +894,29 @@
    "type": "math"
   },
   {
-   "name": "drag_src",
+   "name": "dust",
    "node_position": {
-    "x": 5580,
-    "y": 560
+    "x": 3420,
+    "y": 140
+   },
+   "parameters": {
+    "folds": 0,
+    "iterations": 5,
+    "lacunarity": 2,
+    "noise": 2,
+    "offset": 0,
+    "persistence": 0.61,
+    "scale_x": 5,
+    "scale_y": 5
+   },
+   "type": "fbm4",
+   "seed_int": 16
+  },
+  {
+   "name": "breakup",
+   "node_position": {
+    "x": 3600,
+    "y": 280
    },
    "parameters": {
     "folds": 0,
@@ -1219,15 +924,170 @@
     "lacunarity": 2,
     "noise": 2,
     "offset": 0,
-    "persistence": 0.55,
-    "scale_x": 40,
-    "scale_y": 3
+    "persistence": 0.57,
+    "scale_x": 23,
+    "scale_y": 23
    },
    "type": "fbm4",
-   "seed_int": 20
+   "seed_int": 17
   },
   {
-   "name": "drag_shift",
+   "name": "dust_w",
+   "node_position": {
+    "x": 3780,
+    "y": 420
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.52,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "breakup_w",
+   "node_position": {
+    "x": 3960,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.32,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "grit_w",
+   "node_position": {
+    "x": 4140,
+    "y": 700
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.16,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "deposits",
+   "node_position": {
+    "x": 4320,
+    "y": 840
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "deposits_grit",
+   "node_position": {
+    "x": 4500,
+    "y": 980
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_shift",
+   "node_position": {
+    "x": 4680,
+    "y": 1120
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.5,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_norm",
+   "node_position": {
+    "x": 4860,
+    "y": 0
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 5.5555555555555545,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain_scale",
+   "node_position": {
+    "x": 5040,
+    "y": 140
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.34,
+    "op": 2
+   },
+   "type": "math"
+  },
+  {
+   "name": "stain",
+   "node_position": {
+    "x": 5220,
+    "y": 280
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.0,
+    "op": 0
+   },
+   "type": "math"
+  },
+  {
+   "name": "oil_src",
+   "node_position": {
+    "x": 5400,
+    "y": 420
+   },
+   "parameters": {
+    "iterations": 5,
+    "persistence": 0.62,
+    "scale_x": 3,
+    "scale_y": 3
+   },
+   "type": "perlin",
+   "seed_int": 22
+  },
+  {
+   "name": "oil_mask_shift",
+   "node_position": {
+    "x": 5580,
+    "y": 560
+   },
+   "parameters": {
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.36,
+    "op": 1
+   },
+   "type": "math"
+  },
+  {
+   "name": "oil_mask_norm",
    "node_position": {
     "x": 5760,
     "y": 700
@@ -1235,13 +1095,13 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 0.66,
-    "op": 1
+    "default_in2": 3.7037037037037033,
+    "op": 2
    },
    "type": "math"
   },
   {
-   "name": "drag_norm",
+   "name": "oil_mask_scale",
    "node_position": {
     "x": 5940,
     "y": 840
@@ -1249,13 +1109,13 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 12.500000000000007,
+    "default_in2": 1.0,
     "op": 2
    },
    "type": "math"
   },
   {
-   "name": "drag_scale",
+   "name": "oil_mask",
    "node_position": {
     "x": 6120,
     "y": 980
@@ -1263,13 +1123,13 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 0.3,
-    "op": 2
+    "default_in2": 0.0,
+    "op": 0
    },
    "type": "math"
   },
   {
-   "name": "drag",
+   "name": "oil",
    "node_position": {
     "x": 6300,
     "y": 1120
@@ -1278,31 +1138,26 @@
     "clamp": true,
     "default_in1": 0.0,
     "default_in2": 0.0,
-    "op": 0
+    "op": 2
    },
    "type": "math"
   },
   {
-   "name": "stain_src",
+   "name": "tone_w",
    "node_position": {
     "x": 6480,
     "y": 0
    },
    "parameters": {
-    "folds": 0,
-    "iterations": 5,
-    "lacunarity": 2,
-    "noise": 2,
-    "offset": 0,
-    "persistence": 0.6,
-    "scale_x": 4.5,
-    "scale_y": 4.5
+    "clamp": true,
+    "default_in1": 0.0,
+    "default_in2": 0.45,
+    "op": 2
    },
-   "type": "fbm4",
-   "seed_int": 21
+   "type": "math"
   },
   {
-   "name": "stain_shift",
+   "name": "patch_w",
    "node_position": {
     "x": 6660,
     "y": 140
@@ -1310,13 +1165,13 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 0.62,
-    "op": 1
+    "default_in2": 0.35,
+    "op": 2
    },
    "type": "math"
   },
   {
-   "name": "stain_norm",
+   "name": "grain_w",
    "node_position": {
     "x": 6840,
     "y": 280
@@ -1324,13 +1179,13 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 10.000000000000002,
+    "default_in2": 0.2,
     "op": 2
    },
    "type": "math"
   },
   {
-   "name": "stain_scale",
+   "name": "tone_sum",
    "node_position": {
     "x": 7020,
     "y": 420
@@ -1338,13 +1193,13 @@
    "parameters": {
     "clamp": true,
     "default_in1": 0.0,
-    "default_in2": 0.3,
-    "op": 2
+    "default_in2": 0.0,
+    "op": 0
    },
    "type": "math"
   },
   {
-   "name": "stain",
+   "name": "tone_sum2",
    "node_position": {
     "x": 7200,
     "y": 560
@@ -1358,151 +1213,10 @@
    "type": "math"
   },
   {
-   "name": "oil_src",
+   "name": "tone_norm_shift",
    "node_position": {
     "x": 7380,
     "y": 700
-   },
-   "parameters": {
-    "iterations": 4,
-    "persistence": 0.6,
-    "scale_x": 2.2,
-    "scale_y": 2.2
-   },
-   "type": "perlin",
-   "seed_int": 22
-  },
-  {
-   "name": "oil_shift",
-   "node_position": {
-    "x": 7560,
-    "y": 840
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.49,
-    "op": 1
-   },
-   "type": "math"
-  },
-  {
-   "name": "oil_norm",
-   "node_position": {
-    "x": 7740,
-    "y": 980
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 12.500000000000007,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "oil_scale",
-   "node_position": {
-    "x": 7920,
-    "y": 1120
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.38,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "oil",
-   "node_position": {
-    "x": 8100,
-    "y": 0
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.0,
-    "op": 0
-   },
-   "type": "math"
-  },
-  {
-   "name": "tone_w",
-   "node_position": {
-    "x": 8280,
-    "y": 140
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.45,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "patch_w",
-   "node_position": {
-    "x": 8460,
-    "y": 280
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.35,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "grain_w",
-   "node_position": {
-    "x": 8640,
-    "y": 420
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.2,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "tone_sum",
-   "node_position": {
-    "x": 8820,
-    "y": 560
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.0,
-    "op": 0
-   },
-   "type": "math"
-  },
-  {
-   "name": "tone_sum2",
-   "node_position": {
-    "x": 9000,
-    "y": 700
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.0,
-    "op": 0
-   },
-   "type": "math"
-  },
-  {
-   "name": "tone_norm_shift",
-   "node_position": {
-    "x": 9180,
-    "y": 840
    },
    "parameters": {
     "clamp": true,
@@ -1515,8 +1229,8 @@
   {
    "name": "tone_norm_norm",
    "node_position": {
-    "x": 9360,
-    "y": 980
+    "x": 7560,
+    "y": 840
    },
    "parameters": {
     "clamp": true,
@@ -1529,8 +1243,8 @@
   {
    "name": "tone_norm_scale",
    "node_position": {
-    "x": 9540,
-    "y": 1120
+    "x": 7740,
+    "y": 980
    },
    "parameters": {
     "clamp": true,
@@ -1543,8 +1257,8 @@
   {
    "name": "tone_norm",
    "node_position": {
-    "x": 9720,
-    "y": 0
+    "x": 7920,
+    "y": 1120
    },
    "parameters": {
     "clamp": true,
@@ -1557,8 +1271,8 @@
   {
    "name": "albedo_base",
    "node_position": {
-    "x": 9900,
-    "y": 140
+    "x": 8100,
+    "y": 0
    },
    "parameters": {
     "gradient": {
@@ -1594,8 +1308,8 @@
   {
    "name": "specks",
    "node_position": {
-    "x": 10080,
-    "y": 280
+    "x": 8280,
+    "y": 140
    },
    "parameters": {
     "color": {
@@ -1611,8 +1325,8 @@
   {
    "name": "albedo_specks",
    "node_position": {
-    "x": 10260,
-    "y": 420
+    "x": 8460,
+    "y": 280
    },
    "parameters": {
     "amount": 1.0,
@@ -1621,52 +1335,10 @@
    "type": "blend"
   },
   {
-   "name": "drag_col",
-   "node_position": {
-    "x": 10440,
-    "y": 560
-   },
-   "parameters": {
-    "gradient": {
-     "interpolation": 1,
-     "points": [
-      {
-       "pos": 0.0,
-       "a": 1,
-       "r": 0.5450980392156862,
-       "g": 0.5411764705882353,
-       "b": 0.5137254901960784
-      },
-      {
-       "pos": 1.0,
-       "a": 1,
-       "r": 0.4392156862745098,
-       "g": 0.43529411764705883,
-       "b": 0.4117647058823529
-      }
-     ],
-     "type": "Gradient"
-    }
-   },
-   "type": "colorize"
-  },
-  {
-   "name": "albedo_drag",
-   "node_position": {
-    "x": 10620,
-    "y": 700
-   },
-   "parameters": {
-    "amount": 1.0,
-    "blend_type": 2
-   },
-   "type": "blend"
-  },
-  {
    "name": "stain_col",
    "node_position": {
-    "x": 10800,
-    "y": 840
+    "x": 8640,
+    "y": 420
    },
    "parameters": {
     "gradient": {
@@ -1695,8 +1367,8 @@
   {
    "name": "albedo_stain",
    "node_position": {
-    "x": 10980,
-    "y": 980
+    "x": 8820,
+    "y": 560
    },
    "parameters": {
     "amount": 1.0,
@@ -1707,8 +1379,8 @@
   {
    "name": "oil_col",
    "node_position": {
-    "x": 11160,
-    "y": 1120
+    "x": 9000,
+    "y": 700
    },
    "parameters": {
     "gradient": {
@@ -1737,50 +1409,8 @@
   {
    "name": "albedo_oil",
    "node_position": {
-    "x": 11340,
-    "y": 0
-   },
-   "parameters": {
-    "amount": 1.0,
-    "blend_type": 0
-   },
-   "type": "blend"
-  },
-  {
-   "name": "crack_col",
-   "node_position": {
-    "x": 11520,
-    "y": 140
-   },
-   "parameters": {
-    "gradient": {
-     "interpolation": 1,
-     "points": [
-      {
-       "pos": 0.0,
-       "a": 1,
-       "r": 0.23137254901960785,
-       "g": 0.21176470588235294,
-       "b": 0.1843137254901961
-      },
-      {
-       "pos": 1.0,
-       "a": 1,
-       "r": 0.14901960784313725,
-       "g": 0.13333333333333333,
-       "b": 0.12549019607843137
-      }
-     ],
-     "type": "Gradient"
-    }
-   },
-   "type": "colorize"
-  },
-  {
-   "name": "albedo_crack",
-   "node_position": {
-    "x": 11700,
-    "y": 280
+    "x": 9180,
+    "y": 840
    },
    "parameters": {
     "amount": 1.0,
@@ -1791,8 +1421,8 @@
   {
    "name": "pore_col",
    "node_position": {
-    "x": 11880,
-    "y": 420
+    "x": 9360,
+    "y": 980
    },
    "parameters": {
     "gradient": {
@@ -1821,8 +1451,8 @@
   {
    "name": "albedo_pores",
    "node_position": {
-    "x": 12060,
-    "y": 560
+    "x": 9540,
+    "y": 1120
    },
    "parameters": {
     "amount": 1.0,
@@ -1833,8 +1463,8 @@
   {
    "name": "scuff_col",
    "node_position": {
-    "x": 12240,
-    "y": 700
+    "x": 9720,
+    "y": 0
    },
    "parameters": {
     "color": {
@@ -1850,8 +1480,8 @@
   {
    "name": "albedo_scuffs",
    "node_position": {
-    "x": 12420,
-    "y": 840
+    "x": 9900,
+    "y": 140
    },
    "parameters": {
     "amount": 1.0,
@@ -1862,8 +1492,8 @@
   {
    "name": "rough_base_shift",
    "node_position": {
-    "x": 12600,
-    "y": 980
+    "x": 10080,
+    "y": 280
    },
    "parameters": {
     "clamp": true,
@@ -1876,8 +1506,8 @@
   {
    "name": "rough_base_norm",
    "node_position": {
-    "x": 12780,
-    "y": 1120
+    "x": 10260,
+    "y": 420
    },
    "parameters": {
     "clamp": true,
@@ -1890,8 +1520,8 @@
   {
    "name": "rough_base_scale",
    "node_position": {
-    "x": 12960,
-    "y": 0
+    "x": 10440,
+    "y": 560
    },
    "parameters": {
     "clamp": true,
@@ -1904,8 +1534,8 @@
   {
    "name": "rough_base",
    "node_position": {
-    "x": 13140,
-    "y": 140
+    "x": 10620,
+    "y": 700
    },
    "parameters": {
     "clamp": true,
@@ -1918,8 +1548,8 @@
   {
    "name": "rough_oil",
    "node_position": {
-    "x": 13320,
-    "y": 280
+    "x": 10800,
+    "y": 840
    },
    "parameters": {
     "clamp": true,
@@ -1932,36 +1562,8 @@
   {
    "name": "rough_1",
    "node_position": {
-    "x": 13500,
-    "y": 420
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.0,
-    "op": 1
-   },
-   "type": "math"
-  },
-  {
-   "name": "rough_drag",
-   "node_position": {
-    "x": 13680,
-    "y": 560
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.04,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "rough_2",
-   "node_position": {
-    "x": 13860,
-    "y": 700
+    "x": 10980,
+    "y": 980
    },
    "parameters": {
     "clamp": true,
@@ -1974,8 +1576,8 @@
   {
    "name": "rough_pores",
    "node_position": {
-    "x": 14040,
-    "y": 840
+    "x": 11160,
+    "y": 1120
    },
    "parameters": {
     "clamp": true,
@@ -1988,8 +1590,8 @@
   {
    "name": "rough_3",
    "node_position": {
-    "x": 14220,
-    "y": 980
+    "x": 11340,
+    "y": 0
    },
    "parameters": {
     "clamp": true,
@@ -2002,8 +1604,8 @@
   {
    "name": "rough_scuffs",
    "node_position": {
-    "x": 14400,
-    "y": 1120
+    "x": 11520,
+    "y": 140
    },
    "parameters": {
     "clamp": true,
@@ -2016,8 +1618,8 @@
   {
    "name": "rough_4",
    "node_position": {
-    "x": 14580,
-    "y": 0
+    "x": 11700,
+    "y": 280
    },
    "parameters": {
     "clamp": true,
@@ -2030,8 +1632,8 @@
   {
    "name": "h_base",
    "node_position": {
-    "x": 14760,
-    "y": 140
+    "x": 11880,
+    "y": 420
    },
    "parameters": {
     "clamp": true,
@@ -2044,8 +1646,8 @@
   {
    "name": "h_patch",
    "node_position": {
-    "x": 14940,
-    "y": 280
+    "x": 12060,
+    "y": 560
    },
    "parameters": {
     "clamp": true,
@@ -2058,8 +1660,8 @@
   {
    "name": "h_1",
    "node_position": {
-    "x": 15120,
-    "y": 420
+    "x": 12240,
+    "y": 700
    },
    "parameters": {
     "clamp": true,
@@ -2072,8 +1674,8 @@
   {
    "name": "h_micro",
    "node_position": {
-    "x": 15300,
-    "y": 560
+    "x": 12420,
+    "y": 840
    },
    "parameters": {
     "clamp": true,
@@ -2086,8 +1688,8 @@
   {
    "name": "h_2",
    "node_position": {
-    "x": 15480,
-    "y": 700
+    "x": 12600,
+    "y": 980
    },
    "parameters": {
     "clamp": true,
@@ -2100,8 +1702,8 @@
   {
    "name": "h_aggregate",
    "node_position": {
-    "x": 15660,
-    "y": 840
+    "x": 12780,
+    "y": 1120
    },
    "parameters": {
     "clamp": true,
@@ -2114,8 +1716,8 @@
   {
    "name": "h_3",
    "node_position": {
-    "x": 15840,
-    "y": 980
+    "x": 12960,
+    "y": 0
    },
    "parameters": {
     "clamp": true,
@@ -2128,8 +1730,8 @@
   {
    "name": "h_4",
    "node_position": {
-    "x": 16020,
-    "y": 1120
+    "x": 13140,
+    "y": 140
    },
    "parameters": {
     "clamp": true,
@@ -2140,37 +1742,9 @@
    "type": "math"
   },
   {
-   "name": "h_crack",
-   "node_position": {
-    "x": 16200,
-    "y": 0
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.4,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
-   "name": "h_5",
-   "node_position": {
-    "x": 16380,
-    "y": 140
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.0,
-    "op": 1
-   },
-   "type": "math"
-  },
-  {
    "name": "h_pores",
    "node_position": {
-    "x": 16560,
+    "x": 13320,
     "y": 280
    },
    "parameters": {
@@ -2184,7 +1758,7 @@
   {
    "name": "h_6",
    "node_position": {
-    "x": 16740,
+    "x": 13500,
     "y": 420
    },
    "parameters": {
@@ -2198,7 +1772,7 @@
   {
    "name": "normal",
    "node_position": {
-    "x": 16920,
+    "x": 13680,
     "y": 560
    },
    "parameters": {
@@ -2210,24 +1784,10 @@
    "type": "normal_map2"
   },
   {
-   "name": "ao_crack",
-   "node_position": {
-    "x": 17100,
-    "y": 700
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.18,
-    "op": 2
-   },
-   "type": "math"
-  },
-  {
    "name": "ao_pores",
    "node_position": {
-    "x": 17280,
-    "y": 840
+    "x": 13860,
+    "y": 700
    },
    "parameters": {
     "clamp": true,
@@ -2240,8 +1800,8 @@
   {
    "name": "ao_stain",
    "node_position": {
-    "x": 17460,
-    "y": 980
+    "x": 14040,
+    "y": 840
    },
    "parameters": {
     "clamp": true,
@@ -2254,22 +1814,8 @@
   {
    "name": "occlusion",
    "node_position": {
-    "x": 17640,
-    "y": 1120
-   },
-   "parameters": {
-    "clamp": true,
-    "default_in1": 0.0,
-    "default_in2": 0.0,
-    "op": 0
-   },
-   "type": "math"
-  },
-  {
-   "name": "occlusion_2",
-   "node_position": {
-    "x": 17820,
-    "y": 0
+    "x": 14220,
+    "y": 980
    },
    "parameters": {
     "clamp": true,
@@ -2282,8 +1828,8 @@
   {
    "name": "occlusion_inv",
    "node_position": {
-    "x": 18000,
-    "y": 140
+    "x": 14400,
+    "y": 1120
    },
    "parameters": {
     "clamp": true,
@@ -2296,8 +1842,8 @@
   {
    "name": "metallic",
    "node_position": {
-    "x": 18180,
-    "y": 280
+    "x": 14580,
+    "y": 0
    },
    "parameters": {
     "color": {
@@ -2313,8 +1859,8 @@
   {
    "name": "Material",
    "node_position": {
-    "x": 18360,
-    "y": 420
+    "x": 14760,
+    "y": 140
    },
    "parameters": {
     "albedo_color": {

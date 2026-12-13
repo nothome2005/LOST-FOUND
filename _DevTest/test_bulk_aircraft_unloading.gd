@@ -19,6 +19,9 @@ func _run() -> void:
 	var economy: DirectiveEconomy = root.get_node("Directives") as DirectiveEconomy
 	economy.balance = 60000
 	for product: EquipmentProduct in DirectiveEconomy.EQUIPMENT_CATALOG.products:
+		# Start this throughput benchmark with the required manual tool practice.
+		if not economy.is_mastery_met(product.id):
+			economy.record_tool_experience(product.required_stat_key, product.required_stat_count)
 		if not economy.purchase_equipment(product.id):
 			printerr("FAIL: could not purchase ", product.id)
 			quit(1)

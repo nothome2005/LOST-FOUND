@@ -14,7 +14,10 @@
 
 [node name="DebugSandbox" type="Node3D" unique_id=1937627623]
 script = ExtResource("1_lpiiy")
+apply_door = true
+apply_player = true
 starting_money = 999999
+unlock_apron_feed = true
 
 [node name="Main" parent="." unique_id=1231748632 instance=ExtResource("2_22gmi")]
 
@@ -25,6 +28,7 @@ script = ExtResource("3_i3gml")
 
 [node name="Aircraft" type="Node" parent="Modules" unique_id=275317623]
 script = ExtResource("4_icous")
+reveal = true
 ramp_open = true
 engine_idle = true
 max_aircraft_baggage = 5000
@@ -35,6 +39,8 @@ script = ExtResource("5_ha253")
 
 [node name="Door" type="Node" parent="Modules" unique_id=814664664]
 script = ExtResource("6_3mn7y")
+open = true
+yard_gate_open = true
 
 [node name="Player" type="Node" parent="Modules" unique_id=1451031775]
 script = ExtResource("7_os7vj")
@@ -45,6 +51,7 @@ starting_money = 35710
 
 [node name="Upgrades" type="Node" parent="Modules" unique_id=1717238775]
 script = ExtResource("9_upgr")
+unlock_apron_feed = true
 
 [node name="DebugUI" type="CanvasLayer" parent="." unique_id=1174572648]
 

@@ -274,14 +274,14 @@ func _shot04_unzip_finds() -> void:
 	bench.call("place_item", bag)
 	await _ticks(10)
 
-	# Spawn curated recognizable 3D finds seated neatly inside the open suitcase interior.
+	# Spawn curated recognizable 3D finds (including upgraded glass bottles & devices) inside the suitcase.
 	var find_scene: PackedScene = load("res://scenes/items/find_item.tscn") as PackedScene
 	var interior_items: Array = [
 		[&"toy_duck", Vector3(-0.12, 0.06, -0.10), Vector3(0, 0.6, 0)],
 		[&"travel_camera", Vector3(0.10, 0.055, -0.10), Vector3(0, -0.4, 0)],
 		[&"crowbar", Vector3(0.0, 0.045, 0.02), Vector3(0, 0.25, 0)],
-		[&"headphones", Vector3(-0.10, 0.05, 0.13), Vector3(0, 0.4, 0)],
-		[&"cola_bottle", Vector3(0.11, 0.055, 0.12), Vector3(0, -0.2, PI * 0.5)],
+		[&"nuka_flask", Vector3(-0.10, 0.055, 0.12), Vector3(0, 0.4, PI * 0.5)],
+		[&"lime_soda_bottle", Vector3(0.11, 0.055, 0.12), Vector3(0, -0.2, PI * 0.5)],
 	]
 	var spawned_finds: Array[FindItem] = []
 	for spec: Array in interior_items:
@@ -345,13 +345,32 @@ func _shot05_contraband() -> void:
 	var game: Node3D = await _load_main(true)
 	await _ticks(14)
 
-	# Stage the 3 WANTED contraband items neatly on the right workbench mat beside the red/green tubes.
+	# Stage iconic finds on the workbench mat beside the upgraded PBR sorting tubes,
+	# and vacuum one legal item into the Green Tube + one contraband item into the Red Tube live on camera.
+	var bench: StaticBody3D = game.get_node("Hangar/%Workbench") as StaticBody3D
+	var red_tube: SortingTube = bench.call("get_red_sorting_tube") as SortingTube if bench.has_method("get_red_sorting_tube") else null
+	var green_tube: SortingTube = null
+	for node: Node in get_nodes_in_group(&"sorting_tube"):
+		var t_node: SortingTube = node as SortingTube
+		if t_node != null and t_node != red_tube and t_node.mode == SortingTube.TubeMode.PERMITTED and bench.is_ancestor_of(t_node):
+			green_tube = t_node
+			break
+
 	var find_scene: PackedScene = load("res://scenes/items/find_item.tscn") as PackedScene
+	var directives: DirectiveEconomy = root.get_node("Directives") as DirectiveEconomy
+	var banned_id: StringName = &"wristwatch"
+	if directives != null:
+		var board_entries: Array[ContrabandEntry] = directives.get_board_entries(1)
+		if not board_entries.is_empty():
+			banned_id = board_entries[0].item_id
+	var legal_id: StringName = &"travel_mug" if (directives == null or not directives.is_item_prohibited(&"travel_mug")) else &"folded_scarf"
+
 	var staged_specs: Array = [
 		[&"toy_duck", Vector3(2.50, 0.96, 0.42), Vector3(0, -1.2, 0)],
-		[&"wristwatch", Vector3(2.58, 0.95, 0.62), Vector3(0, -0.7, 0)],
-		[&"moon_lamp", Vector3(2.52, 0.98, 0.84), Vector3(0, -1.5, 0)],
+		[banned_id, Vector3(2.58, 0.95, 0.62), Vector3(0, -0.7, 0)],
+		[legal_id, Vector3(2.52, 0.96, 0.82), Vector3(0, -1.5, 0)],
 	]
+	var staged_items: Array[FindItem] = []
 	for spec: Array in staged_specs:
 		var item: FindItem = find_scene.instantiate() as FindItem
 		item.item_data = FindItemRegistry.get_item_data(spec[0])
@@ -359,17 +378,23 @@ func _shot05_contraband() -> void:
 		game.add_child(item)
 		item.global_position = spec[1]
 		item.rotation = spec[2]
+		staged_items.append(item)
 	await _ticks(6)
 
 	var cam: Camera3D = _make_camera(game, 52.0, 200.0)
-	# NoticeBoard is at (3.88, 1.15, 1.7) facing -X; TerminalPC is at (3.4, 0, 1.7); Workbench is at (2.65, 0, 0).
 	var cam_start := Vector3(1.85, 1.62, 1.85)
-	var cam_end := Vector3(1.25, 1.50, 0.65)
+	var cam_end := Vector3(1.25, 1.48, 0.55)
 	var look_start := Vector3(3.85, 1.55, 1.75)
-	var look_end := Vector3(2.85, 1.02, 0.52)
+	var look_end := Vector3(2.80, 1.04, 0.48)
 
 	const FRAMES: int = 120
 	for i: int in range(FRAMES):
+		if i == 54 and green_tube != null and is_instance_valid(staged_items[2]):
+			staged_items[2].global_position = green_tube.get_intake_target().global_position + Vector3(0.0, 0.08, 0.0)
+			green_tube.suck_item(staged_items[2])
+		elif i == 78 and red_tube != null and is_instance_valid(staged_items[1]):
+			staged_items[1].global_position = red_tube.get_intake_target().global_position + Vector3(0.0, 0.08, 0.0)
+			red_tube.suck_item(staged_items[1])
 		var t: float = _smoothstep(float(i) / float(FRAMES - 1))
 		cam.position = cam_start.lerp(cam_end, t)
 		cam.look_at(look_start.lerp(look_end, t))
@@ -393,25 +418,31 @@ func _shot06_tech_tree() -> void:
 	var directives: Node = root.get_node("Directives")
 	directives.set("balance", 50000)
 	directives.call("set_equipment_available", true)
+	for disc_id: StringName in [&"toy_duck", &"travel_camera", &"alarm_clock", &"nuka_flask", &"crowbar", &"companion_cube", &"pip_wrist", &"anomaly_detector"]:
+		directives.call("record_item_discovered", disc_id)
 	await _ticks(6)
 
 	var hud: CanvasLayer = game.find_child("HUD", true, false) as CanvasLayer
 	hud.call("open_tech_tree")
 	await _ticks(15)
+	var overlay: TechTreeOverlay = hud.get_node_or_null("%TechTreeOverlay") as TechTreeOverlay
 
 	var purchases: Dictionary = {
-		16: &"turtle",
-		30: &"conveyor",
-		44: &"scanner",
-		58: &"flipper",
-		72: &"opener",
-		86: &"confiscator",
+		12: &"turtle",
+		22: &"conveyor",
+		32: &"scanner",
+		42: &"flipper",
+		52: &"opener",
+		62: &"confiscator",
 	}
 
 	const FRAMES: int = 105
 	for i: int in range(FRAMES):
 		if purchases.has(i):
 			directives.call("purchase_equipment", purchases[i])
+		elif i == 74 and overlay != null:
+			overlay.call("_switch_tab", &"bestiary", true)
+			overlay.call("_on_bestiary_selected", &"travel_camera")
 		await _step_and_save(out_dir, i)
 
 	await _cleanup_world(game)
@@ -558,9 +589,9 @@ func _shot09_archive_and_shelf() -> void:
 	var shelf: Node3D = hangar.get_node("Equipment/DisplayShelf") as Node3D
 	var find_scene: PackedScene = load("res://scenes/items/find_item.tscn") as PackedScene
 	var trophy_ids: Array[StringName] = [
-		&"crowbar", &"companion_cube", &"toy_duck",
-		&"moon_lamp", &"travel_camera", &"alarm_clock",
-		&"ceramic_cat", &"headphones", &"portal_device",
+		&"crowbar", &"companion_cube", &"nuka_flask",
+		&"pip_wrist", &"travel_camera", &"anomaly_detector",
+		&"retro_cartridge", &"toy_duck", &"moon_lamp",
 	]
 	for item_id: StringName in trophy_ids:
 		var item: FindItem = find_scene.instantiate() as FindItem
@@ -636,6 +667,11 @@ func _load_main(hide_hud: bool) -> Node3D:
 	root.add_child(game)
 	current_scene = game
 	await _ticks(8)
+	var tutorial: CanvasLayer = game.get_node_or_null("%TutorialCoordinator") as CanvasLayer
+	if tutorial != null:
+		tutorial.visible = false
+		tutorial.set_process(false)
+		tutorial.set_process_input(false)
 	if hide_hud:
 		var hud: CanvasLayer = game.find_child("HUD", true, false) as CanvasLayer
 		if hud != null:

@@ -26,6 +26,8 @@ extends Resource
 @export_group("Visual Style")
 ## Default post-process visual style preset ID applied on first launch.
 @export var default_visual_style: StringName = &"original"
+## Optional enhanced lighting (SSIL + interior spot shadows), off by default for maximum FPS.
+@export var default_enhanced_lighting: bool = false
 
 @export_group("Secrets")
 ## Configured secret Easter-egg event definitions.

@@ -91,7 +91,10 @@ func _shot(position: Vector3, target: Vector3, name: String) -> void:
 	await _shot_current(name)
 
 
+## Keep the walk-through checks available without a rendering device.
 func _shot_current(name: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	await RenderingServer.frame_post_draw
 	var image: Image = root.get_texture().get_image()
 	image.save_png("res://_DevTest/screenshots/" + name + ".png")

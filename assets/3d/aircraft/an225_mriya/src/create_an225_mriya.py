@@ -27,7 +27,8 @@ SOURCE = SCRIPT_DIR / "an225_mriya.blend"
 EXPORT = PROJECT / "assets" / "3d" / "aircraft" / "an225_mriya" / "an225_mriya.glb"
 PREVIEW = PROJECT / "_DevTest" / "screenshots"
 
-RAMP_LENGTH = 11.0
+RAMP_LENGTH = 11.57
+RAMP_END = 36.24
 RAMP_CLOSED = math.radians(15.0)
 RAMP_OPEN = math.radians(-25.5)
 HOLD_FLOOR = 5.0
@@ -52,10 +53,12 @@ def init_clean_scene():
 init_clean_scene()
 
 MATERIAL_SPECS = {
-    "Mriya Paint": dict(color=(0.88, 0.89, 0.87, 1), metallic=0.02, roughness=0.36),
-    "Mriya Paint Grey": dict(color=(0.55, 0.57, 0.60, 1), metallic=0.08, roughness=0.44),
-    "Mriya Paint Blue": dict(color=(0.05, 0.11, 0.45, 1), metallic=0.04, roughness=0.35),
-    "Mriya Paint Yellow": dict(color=(0.86, 0.44, 0.02, 1), metallic=0.03, roughness=0.40),
+    "Mriya Red": dict(color=(0.78, 0.047, 0.025, 1), roughness=0.38),
+    "Mriya Seam": dict(color=(0.19, 0.24, 0.30, 1), roughness=0.54),
+    "Mriya Paint": dict(color=(0.94, 0.915, 0.85, 1), metallic=0.02, roughness=0.36),
+    "Mriya Paint Grey": dict(color=(0.48, 0.53, 0.60, 1), metallic=0.08, roughness=0.44),
+    "Mriya Paint Blue": dict(color=(0.014, 0.124, 0.36, 1), metallic=0.04, roughness=0.35),
+    "Mriya Paint Yellow": dict(color=(1.0, 0.66, 0.012, 1), metallic=0.03, roughness=0.40),
     "Mriya Paint Dark": dict(color=(0.035, 0.040, 0.055, 1), metallic=0.05, roughness=0.45),
     "Mriya Metal": dict(color=(0.56, 0.58, 0.63, 1), metallic=1.0, roughness=0.30),
     "Mriya Dark Metal": dict(color=(0.09, 0.095, 0.11, 1), metallic=0.85, roughness=0.48),
@@ -96,6 +99,8 @@ def make_materials():
 MATERIALS = make_materials()
 
 MATERIAL_FOR = {
+    "RED": "Mriya Red",
+    "SEAM": "Mriya Seam",
     "WHITE": "Mriya Paint",
     "LIGHT_GREY": "Mriya Paint Grey",
     "BLUE": "Mriya Paint Blue",
@@ -152,12 +157,6 @@ def ensure_slot(mesh, key):
             return index
     mesh.materials.append(mat)
     return len(mesh.materials) - 1
-
-
-def set_face_key(obj, key, indices):
-    index = ensure_slot(obj.data, key)
-    for polygon_index in indices:
-        obj.data.polygons[polygon_index].material_index = index
 
 
 def mesh_object(name, vertices, faces, colors, parent=None, smooth=False,
@@ -340,151 +339,118 @@ def append_ceiling(verts, faces, colors, y0, y1, w0, w1, z0, z1, key):
     colors.extend([key] * 6)
 
 
-def taper_width(y, y0, y1, w0, w1):
-    t = (y - y0) / (y1 - y0)
-    return w0 + (w1 - w0) * t
-
-
 # ---------------------------------------------------------------------------
 # Fuselage
 # ---------------------------------------------------------------------------
 
-ANGLES = [math.radians(i * 5.0) for i in range(72)]
-
+# Longitudinal stations: distance, half beam, keel, crown, cheatline,
+# gold and blue stripe widths. The keel rises into the existing ramp opening.
 FUSELAGE = [
-    (-42.0, 0.55, 0.45, 7.6),
-    (-41.9, 1.05, 0.86, 7.6),
-    (-41.68, 1.50, 1.24, 7.6),
-    (-41.3, 2.35, 1.95, 7.6),
-    (-40.8, 3.15, 2.60, 7.6),
-    (-40.1, 3.75, 3.15, 7.6),
-    (-39.1, 4.05, 3.50, 7.6),
-    (-38.25, 4.20, 4.00, 8.0),
-    (-37.95, 4.20, 4.05, 8.03),
-    (-36.55, 4.17, 4.05, 8.05),
-    (-36.3, 4.15, 4.02, 8.03),
-    (-34.95, 4.08, 3.97, 7.98),
-    (-32.5, 3.96, 3.88, 7.82),
-    (-29.0, 3.87, 3.72, 7.62),
-    (-25.0, 3.76, 3.60, 7.50),
-    (-23.0, 3.74, 3.60, 7.50),
-    (-12.0, 3.70, 3.60, 7.50),
-    (0.0, 3.70, 3.60, 7.50),
-    (12.0, 3.70, 3.60, 7.50),
-    (13.0, 3.68, 3.58, 7.52),
-    (20.0, 3.55, 3.45, 7.65),
-    (25.0, 3.10, 3.15, 8.05),
-    (26.5, 2.89, 3.00, 8.23),
-    (28.0, 2.68, 2.85, 8.41),
-    (30.0, 2.40, 2.65, 8.65),
-    (32.0, 2.04, 2.31, 8.89),
-    (34.0, 1.68, 1.97, 9.13),
-    (35.6, 1.376, 1.658, 9.338),
-    (36.0, 1.30, 1.58, 9.39),
-    (37.5, 1.00, 1.28, 9.59),
-    (39.0, 0.70, 0.90, 9.80),
-    (42.0, 0.34, 0.32, 10.10),
+    (-42, .29, 4.94, 6.03, 5.40, .55, .435),
+    (-41.88, .83, 4.83, 6.18, 5.40, .57, .53),
+    (-41.50, 1.42, 4.55, 6.50, 5.38, .63, .65),
+    (-40.70, 2.04, 4.05, 7.19, 5.41, .67, .76),
+    (-39.50, 2.63, 3.62, 7.99, 5.52, .77, .86),
+    (-38, 3.09, 3.22, 8.83, 5.68, .82, .87),
+    (-36, 3.51, 2.88, 9.64, 5.87, .84, .84),
+    (-34, 3.78, 2.64, 10.22, 6.02, .83, .80),
+    (-32, 3.97, 2.48, 10.87, 6.13, .80, .78),
+    (-30, 4.08, 2.39, 11.47, 6.20, .76, .76),
+    (-28, 4.14, 2.32, 11.82, 6.22, .73, .73),
+    (-25, 4.18, 2.28, 11.98, 6.20, .70, .70),
+    (-20, 4.20, 2.25, 12.02, 6.02, .68, .67),
+    (-13, 4.20, 2.25, 12.02, 5.64, .63, .65),
+    (-5, 4.20, 2.25, 12.02, 5.26, .56, .64),
+    (3, 4.20, 2.25, 12.02, 5.00, .49, .62),
+    (10, 4.19, 2.32, 12.02, 5.04, .39, .58),
+    (15, 4.13, 2.71, 11.99, 5.45, .30, .57),
+    (20, 3.95, 3.45, 11.93, 6.21, .22, .56),
+    (23, 3.72, 4.19, 11.89, 6.85, .16, .53),
+    (25, 3.52, 4.76, 11.86, 7.31, .11, .50),
+    (26.5, 3.32, 5.22, 11.83, 7.65, .08, .45),
+    (28, 3.10, 5.63, 11.80, 7.98, .06, .39),
+    (30, 2.98, 6.19, 11.74, 8.42, .04, .33),
+    (32, 2.85, 6.74, 11.65, 8.86, .03, .26),
+    (34, 2.73, 7.28, 11.53, 9.30, .02, .17),
+    (RAMP_END, 2.61, 7.78, 11.43, 9.65, .01, .09),
+    (37, 2.34, 8.05, 11.31, 9.92, .01, .05),
+    (39, 1.55, 8.67, 11.11, 10.13, .01, .04),
+    (41, .78, 9.32, 10.77, 10.16, .01, .03),
+    (42, .32, 9.78, 10.42, 10.10, .01, .02),
 ]
 
-CUTOUT = (25.0, 35.6, 24, 48)
+
+def half_ring(y, width, bottom, top, line, gold, blue):
+    center = (top + bottom) / 2
+    radius = (top - bottom) / 2
+    def angle(z):
+        return math.acos((z - center) / radius)
+    upper = angle(line + gold)
+    lower = angle(line - blue)
+    lip = max(math.radians(120), lower + .12)
+    angles = [upper * i / 14 for i in range(15)]
+    angles += [angle(line + .065 * gold), angle(line - .055 * blue), lower]
+    angles += [(lower + lip) / 2, lip]
+    angles += [lip + (math.pi - lip) * i / 9 for i in range(1, 10)]
+    ring = [(width * math.sin(a), y, center + radius * math.cos(a)) for a in angles]
+    if HOLD_Y1 <= y <= RAMP_END:
+        # The sill wraps the full-width deck. The last two rings close the
+        # underside fore and aft without spanning the opening itself.
+        deck = HOLD_FLOOR + (y - HOLD_Y1) * math.tan(RAMP_CLOSED)
+        ring[18] = (ring[17][0] * .984, y, (ring[17][2] + deck) / 2)
+        ring[19] = (2.41, y, deck + .035)
+        for k in range(1, 10):
+            ring[19+k] = (2.41*(1-k/9), y, deck - .215 - .07*math.sin(k*math.pi/18))
+    return ring
 
 
-def fuselage_section(y):
-    for start, end in zip(FUSELAGE, FUSELAGE[1:]):
-        if start[0] <= y <= end[0]:
-            t = (y - start[0]) / (end[0] - start[0])
-            return tuple(a + t * (b - a) for a, b in zip(start[1:], end[1:]))
-    return FUSELAGE[0][1:] if y < FUSELAGE[0][0] else FUSELAGE[-1][1:]
+RINGS = [half_ring(*station) for station in FUSELAGE]
 
 
 def fuselage_surface(y, z):
-    rx, rz, center = fuselage_section(y)
-    return rx * math.sqrt(max(0.0, 1.0 - ((z - center) / rz) ** 2))
+    # Intersect the actual faceted skin so the decals follow even the tapered nose.
+    for a, b in zip(RINGS, RINGS[1:]):
+        if a[0][1] <= y <= b[0][1]:
+            t = (y - a[0][1]) / (b[0][1] - a[0][1])
+            row = [Vector(p).lerp(Vector(q), t) for p, q in zip(a, b)]
+            for p, q in zip(row, row[1:]):
+                if p.z >= z >= q.z:
+                    return p.lerp(q, (p.z - z) / (p.z - q.z)).x
+    raise ValueError(f"Mark outside skin at {y}, {z}")
 
 
-def fuselage_color(height):
-    if 7.8 <= height < 8.8:
-        return "YELLOW"
-    if 5.7 <= height < 7.8:
-        return "BLUE"
-    return "LIGHT_GREY" if height < 5.7 else "WHITE"
-
-
-def loft(name, stations, parent, color_at, smooth=True, angles=ANGLES,
-         bands=(), band_color=None, cutout=None):
-    vertices = []
-    for y, rx, rz, center in stations:
-        for angle in angles:
-            vertices.append((rx * math.sin(angle), y, center + rz * math.cos(angle)))
-    faces = []
-    colors = []
-    count = len(angles)
-    for station in range(len(stations) - 1):
-        y0 = stations[station][0]
-        y1 = stations[station + 1][0]
-        for sector in range(count):
-            if cutout is not None:
-                cut_y0, cut_y1, cut_s0, cut_s1 = cutout
-                if (y0 >= cut_y0 - 1e-6 and y1 <= cut_y1 + 1e-6
-                        and cut_s0 <= sector < cut_s1):
-                    continue
-            following = (sector + 1) % count
-            faces.append((station * count + sector,
-                          station * count + following,
-                          (station + 1) * count + following,
-                          (station + 1) * count + sector))
-            angle_end = angles[following] if following else TAU
-            angle = (angles[sector] + angle_end) / 2
-            colors.append(color_at(station, angle))
-    faces.extend([tuple(reversed(range(count))),
-                  tuple((len(stations) - 1) * count + i for i in range(count))])
-    colors.extend(["LIGHT_GREY", "WHITE"])
-    obj = mesh_object(name, vertices, faces, colors, parent, smooth,
-                      recalc_normals=(cutout is None))
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=0.000001)
-    bmesh.ops.dissolve_degenerate(bm, edges=list(bm.edges), dist=0.000001)
-    if cutout is None:
-        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
-    else:
-        for face in bm.faces:
-            fc = face.calc_center_median()
-            if abs(fc.y - stations[0][0]) < 1e-4:
-                if face.normal.y > 0:
-                    face.normal_flip()
-            elif abs(fc.y - stations[-1][0]) < 1e-4:
-                if face.normal.y < 0:
-                    face.normal_flip()
-            else:
-                _, _, cy = fuselage_section(fc.y)
-                radial = Vector((fc.x, 0.0, fc.z - cy))
-                if radial.length > 1e-4 and radial.dot(face.normal) < 0:
-                    face.normal_flip()
-    if bands:
-        for height in bands:
-            bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges)
-                                   + list(bm.faces), plane_co=(0, 0, height),
-                                   plane_no=(0, 0, 1))
-    bm.to_mesh(obj.data)
-    bm.free()
-    obj.data.update()
-    if bands:
-        groups = {}
-        for polygon in obj.data.polygons:
-            if (abs(polygon.center.y - stations[0][0]) < 1e-6
-                    or abs(polygon.center.y - stations[-1][0]) < 1e-6):
+def build_skin(parent):
+    rows = [ring + [(-x, y, z) for x, y, z in ring[-2:0:-1]] for ring in RINGS]
+    count = len(rows[0])
+    faces, colors = [], []
+    for i, (a, b) in enumerate(zip(rows, rows[1:])):
+        y = a[0][1]
+        for j in range(count):
+            edge = min(j, count - 1 - j)
+            if HOLD_Y1 <= y < RAMP_END and edge >= 19:
                 continue
-            groups.setdefault(band_color(polygon.center.z), []).append(polygon.index)
-        for key, indices in groups.items():
-            set_face_key(obj, key, indices)
-    return obj
+            k = (j + 1) % count
+            faces.append((i*count+j, i*count+k, (i+1)*count+k, (i+1)*count+j))
+            color = "WHITE"
+            if edge == 14 and y < 32:
+                color = "YELLOW"
+            elif edge == 16 and y < 37:
+                color = "BLUE"
+            elif edge >= 17:
+                color = "LIGHT_GREY"
+            colors.append(color)
+    # Carry both colours and their white separator right across the radome.
+    for j in range(count // 2):
+        corners = (j, -j % count, (-j-1) % count, j+1)
+        faces.append(tuple(dict.fromkeys(corners)))
+        colors.append(colors[j])
+    faces.append(tuple(range((len(rows)-1)*count, len(rows)*count)))
+    colors.append("LIGHT_GREY")
+    mesh_object("CargoFuselage", [v for row in rows for v in row], faces, colors,
+                parent, smooth=False, recalc_normals=False)
 
 
-# ---------------------------------------------------------------------------
 # Cargo hold and rear ramp
-# ---------------------------------------------------------------------------
-
 def build_cargo_hold(parent_group):
     verts = []
     faces = []
@@ -548,17 +514,19 @@ def build_cargo_hold(parent_group):
                (5.00, 0.30, 0.06), "DARK_GREY")
 
     tunnel_y0 = y1 + 0.2
-    tunnel_y1 = 35.7
+    tunnel_y1 = RAMP_END
+    w = 2.34
     wall_bottom0 = floor_top + 0.02
     wall_bottom1 = floor_top + (tunnel_y1 - y1) * math.tan(RAMP_CLOSED) + 0.02
     for side in (-1, 1):
         append_tapered_wall(verts, faces, colors, side, tunnel_y0, tunnel_y1,
-                            2.60, 1.12, 0.06, wall_bottom0, wall_bottom1,
+                            w, w, 0.06, wall_bottom0, wall_bottom1,
                             HOLD_CEILING, "INTERIOR", "WHITE", "YELLOW")
     append_ceiling(verts, faces, colors, tunnel_y0, tunnel_y1,
-                   2.70, 1.22, HOLD_CEILING, HOLD_CEILING + 0.12, "INTERIOR")
-    for rib_y in (28.0, 32.0):
-        w = taper_width(rib_y, tunnel_y0, tunnel_y1, 2.60, 1.12)
+                   2.37, 2.37, HOLD_CEILING, HOLD_CEILING + 0.12, "INTERIOR")
+    append_box(verts, faces, colors, (0, tunnel_y1, (HOLD_CEILING + wall_bottom1)/2),
+               (4.78, .12, HOLD_CEILING - wall_bottom1 + .13), "INTERIOR")
+    for rib_y in (26.5, 28.5, 30.5, 32.5, 34.5):
         rib_bottom = floor_top + (rib_y - y1) * math.tan(RAMP_CLOSED) + 0.02
         rib_height = HOLD_CEILING - rib_bottom
         for side in (-1, 1):
@@ -568,7 +536,6 @@ def build_cargo_hold(parent_group):
         append_box(verts, faces, colors, (0, rib_y, HOLD_CEILING - 0.05),
                    (w * 2.0 - 0.06, 0.14, 0.12), "INTERIOR_DARK")
     for lamp_y in (27.5, 31.5, 34.6):
-        w = taper_width(lamp_y, tunnel_y0, tunnel_y1, 2.60, 1.12)
         append_box(verts, faces, colors, (0, lamp_y, HOLD_CEILING - 0.04),
                    (min(0.40, w * 1.4), 1.6, 0.08), "LIGHT")
 
@@ -584,13 +551,13 @@ def build_cargo_ramp():
     verts = []
     faces = []
     colors = []
-    w0, w1 = 2.45, 1.02
+    width = 2.25
     thickness = 0.22
     base = len(verts)
-    verts.extend([(-w0, 0.0, 0.0), (w0, 0.0, 0.0),
-                  (w1, RAMP_LENGTH, 0.0), (-w1, RAMP_LENGTH, 0.0),
-                  (-w0, 0.0, -thickness), (w0, 0.0, -thickness),
-                  (w1, RAMP_LENGTH, -thickness), (-w1, RAMP_LENGTH, -thickness)])
+    verts.extend([(-width, 0.0, 0.0), (width, 0.0, 0.0),
+                  (width, RAMP_LENGTH, 0.0), (-width, RAMP_LENGTH, 0.0),
+                  (-width, 0.0, -thickness), (width, 0.0, -thickness),
+                  (width, RAMP_LENGTH, -thickness), (-width, RAMP_LENGTH, -thickness)])
     faces.extend([(base + 0, base + 1, base + 2, base + 3),
                   (base + 7, base + 6, base + 5, base + 4),
                   (base + 0, base + 3, base + 7, base + 4),
@@ -601,32 +568,36 @@ def build_cargo_ramp():
                    "RAMP_PAINT", "RAMP_PAINT", "RAMP_PAINT"])
 
     for side in (-1, 1):
-        wall_w0 = taper_width(0.25, 0.0, RAMP_LENGTH, w0, w1)
-        wall_w1 = taper_width(10.85, 0.0, RAMP_LENGTH, w0, w1)
-        append_wall(verts, faces, colors, side, 0.25, 10.85,
-                    wall_w0, wall_w1, 0.06, 0.0, 0.90,
-                    "RAMP_DECK", "RAMP_PAINT", "YELLOW")
+        append_wall(verts, faces, colors, side, .15, RAMP_LENGTH-.22,
+                    2.15, 2.15, .14, 0.0, .96, "RAMP_DECK", "RAMP_PAINT", "YELLOW")
+        for i in range(8):
+            y = .74 + i*1.38
+            append_box(verts, faces, colors, (side*2.143, y, .48),
+                       (.05, .09, .89), "STEEL")
+            append_box(verts, faces, colors, (side*2.30, y, .46),
+                       (.04, .085, .88), "LIGHT_GREY")
+        append_box(verts, faces, colors, (side*1.92, RAMP_LENGTH/2, .009),
+                   (.062, RAMP_LENGTH-.25, .018), "YELLOW")
+        append_box(verts, faces, colors, (side*2.30, RAMP_LENGTH/2, .17),
+                   (.045, RAMP_LENGTH-.55, .11), "BLUE")
 
-    for tread_idx in range(9):
-        tread_y = 0.75 + tread_idx * 1.10
-        tread_w = taper_width(tread_y, 0.0, RAMP_LENGTH, w0, w1) * 2.0 - 0.34
-        append_box(verts, faces, colors, (0, tread_y, 0.07),
-                   (tread_w, 0.18, 0.06), "STEEL")
+    for tread_idx in range(19):
+        tread_y = 0.48 + tread_idx * .57
+        append_box(verts, faces, colors, (0, tread_y, .012),
+                   (2*width - .98, .09, .024), "SEAM")
 
-    append_box(verts, faces, colors, (0, RAMP_LENGTH - 0.08, 0.08),
-               (w1 * 2.0 - 0.10, 0.18, 0.10), "YELLOW")
-    append_box(verts, faces, colors, (0, RAMP_LENGTH - 0.72, 0.13),
-               (0.62, 0.36, 0.14), "DARK_GREY")
+    append_box(verts, faces, colors, (0, RAMP_LENGTH - 0.08, .012),
+               (width * 2.0 - 0.10, 0.16, 0.024), "YELLOW")
+    append_box(verts, faces, colors, (0, RAMP_LENGTH - 0.72, .01),
+               (0.62, 0.36, 0.02), "DARK_GREY")
     for side in (-1, 1):
         for lamp_y in (2.2, 5.6, 9.0):
-            width = taper_width(lamp_y, 0.0, RAMP_LENGTH, w0, w1) + 0.03
             append_box(verts, faces, colors,
-                       (side * width, lamp_y, 0.93), (0.08, 0.26, 0.06), "LIGHT")
+                       (side * 2.22, lamp_y, .982), (0.08, 0.26, 0.06), "LIGHT")
     for side in (-1, 1):
         for y_anchor in (1.8, 4.3, 6.8, 9.3):
-            width = taper_width(y_anchor, 0.0, RAMP_LENGTH, w0, w1)
             append_box(verts, faces, colors,
-                       (side * (width - 0.28), y_anchor, 0.03),
+                       (side * (width - 0.28), y_anchor, .015),
                        (0.16, 0.16, 0.03), "DARK_GREY")
 
     ramp = mesh_object("RearCargoRamp", verts, faces, colors, None,
@@ -651,16 +622,15 @@ def build_cutout_trim(parent_group):
         verts = []
         faces = []
         colors = []
-        stations = [station for station in FUSELAGE
-                    if 25.0 - 1e-6 <= station[0] <= 35.6 + 1e-6]
+        stations = [ring[19] for ring in RINGS if HOLD_Y1 <= ring[0][1] <= RAMP_END]
         angle = math.radians(angle_deg)
         radial = Vector((math.sin(angle), 0.0, math.cos(angle))).normalized()
         tangential = Vector((math.cos(angle), 0.0, -math.sin(angle))).normalized()
-        for y, rx, rz, center in stations:
-            point = Vector((rx * math.sin(angle), y, center + rz * math.cos(angle)))
+        for x, y, z in stations:
+            point = Vector((math.copysign(x, radial.x), y, z))
             point += radial * 0.035
             for r_off, t_off in [(-0.075, -0.065), (-0.075, 0.065),
-                                 (0.075, -0.065), (0.075, 0.065)]:
+                                 (0.075, 0.065), (0.075, -0.065)]:
                 corner = point + radial * r_off + tangential * t_off
                 verts.append(tuple(corner))
         for index in range(len(stations) - 1):
@@ -679,9 +649,7 @@ def build_cutout_trim(parent_group):
 # ---------------------------------------------------------------------------
 
 body_group = group("Fuselage")
-loft("CargoFuselage_IntegratedCockpit", FUSELAGE, body_group,
-     lambda station, angle: "WHITE", bands=(8.8, 7.8, 5.7),
-     band_color=fuselage_color, cutout=CUTOUT)
+build_skin(body_group)
 build_cargo_hold(body_group)
 build_cutout_trim(body_group)
 build_ramp_frame(body_group)
@@ -698,6 +666,7 @@ font = bpy.data.fonts.load(str(font_path)) if font_path.exists() else None
 def lettering(text, side, y, z, size, name, key="BLUE"):
     curve = bpy.data.curves.new(name, "FONT")
     curve.body = text
+    curve.align_x = "CENTER"
     curve.size = size
     curve.align_y = "BOTTOM_BASELINE"
     curve.resolution_u = 3
@@ -713,107 +682,147 @@ def lettering(text, side, y, z, size, name, key="BLUE"):
     bpy.ops.object.convert(target="MESH")
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     for vertex in obj.data.vertices:
-        vertex.co.x = side * (fuselage_surface(vertex.co.y, vertex.co.z) + 0.025)
+        vertex.co.x = side * (fuselage_surface(vertex.co.y, vertex.co.z) + 0.034)
     obj.data.materials.clear()
     obj.data.materials.append(MATERIALS[MATERIAL_FOR[key]])
     for polygon in obj.data.polygons:
         polygon.material_index = 0
-    add_solidify(obj, 0.015)
     obj.parent = markings
     return obj
 
 
-for side, label in [(1, "Starboard"), (-1, "Port")]:
-    lettering("ANTONOV 225", side, -31.0 if side == 1 else -23.6,
-              9.15, 0.85, f"{label}_Antonov225")
-    lettering("INTERNATIONAL CARGO", side, -29.9 if side == 1 else -24.3,
-              10.12, 0.38, f"{label}_Cargo")
-    lettering("МРІЯ", side, -37.0 if side == 1 else -34.4,
-              8.98, 0.56, f"{label}_Mriya")
-    lettering("UR-82060", side, 18.0 if side == 1 else 23.3,
-              9.05, 0.75, f"{label}_Registration", "DARK_SLATE")
-
-cockpit_group = group("CockpitGlazing", body_group)
+def paint_patch(name, side, corners, key):
+    # Corners in longitudinal / vertical coordinates, counterclockwise on starboard.
+    verts = [(side * (fuselage_surface(y, z) + .026), y, z) for y, z in corners]
+    face = tuple(range(len(verts)))
+    mesh_object(name, verts, [face if side > 0 else face[::-1]], [key], markings,
+                recalc_normals=False)
 
 
-def glazing(name, side, y0, y1, a0, a1, rake, offset, key):
-    stations = [y0, *(station[0] for station in FUSELAGE if y0 < station[0] < y1), y1]
-    sample_y = []
-    for start, end in zip(stations, stations[1:]):
-        steps = math.ceil((end - start) / 0.22)
-        sample_y.extend(start + (end - start) * step / steps for step in range(steps))
-    sample_y.append(y1)
-    steps_a = 6
-    row = steps_a + 1
-    vertices = []
-    for y in sample_y:
-        rx, rz, center = fuselage_section(y)
-        sweep = rake * (y - y0) / (y1 - y0)
-        for ia in range(row):
-            angle = math.radians(a0 + (a1 - a0) * ia / steps_a + sweep)
-            nx, nz = math.sin(angle) / rx, math.cos(angle) / rz
-            length = math.hypot(nx, nz)
-            vertices.append((side * (rx * math.sin(angle) + nx / length * offset), y,
-                             center + rz * math.cos(angle) + nz / length * offset))
-    faces = [(iy * row + ia, iy * row + ia + 1,
-              (iy + 1) * row + ia + 1, (iy + 1) * row + ia)
-             for iy in range(len(sample_y) - 1) for ia in range(steps_a)]
-    if side < 0:
-        faces = [face[::-1] for face in faces]
-    mesh_object(name, vertices, faces, [key] * len(faces), cockpit_group,
-                smooth=True, recalc_normals=False)
+def badge(name, side, y, z, width, height, key):
+    paint_patch(name, side, [(y + i*width/2, z + j*height/2)
+                             for i, j in [(-1,-1), (1,-1), (1,1), (-1,1)]], key)
+
+
+def hatch(side, y, z, width, height):
+    # Rounded access panel projected onto the hull, with a recessed handle.
+    verts, faces = [], []
+    for i in range(32):
+        angle = TAU * i / 32
+        c, s = math.cos(angle), math.sin(angle)
+        for inset in (0, .045):
+            u = y + (width/2 - inset) * math.copysign(abs(c)**.32, c)
+            v = z + (height/2 - inset) * math.copysign(abs(s)**.32, s)
+            verts.append((side * (fuselage_surface(u, v) + .035), u, v))
+        j = (2*i + 2) % 64
+        face = (2*i, j, j+1, 2*i+1)
+        faces.append(face if side > 0 else face[::-1])
+    mesh_object("AccessSeal", verts, faces, ["SEAM"] * 32, markings, recalc_normals=False)
+    badge("Latch", side, y + .21, z + .16, .19, .067, "DARK_SLATE")
 
 
 for side, label in [(1, "Starboard"), (-1, "Port")]:
-    for name, y0, y1, a0, a1, rake in [
-        ("Windshield_1", -40.42, -39.0, 18.0, 34.0, 3.0),
-        ("Windshield_2", -40.28, -38.82, 36.4, 51.0, 3.0),
-        ("SideWindow_1", -38.72, -37.4, 54.0, 67.0, -1.5),
-        ("SideWindow_2", -37.3, -36.03, 53.0, 65.0, -2.0),
-    ]:
-        glazing(f"{label}_{name}Seal", side, y0, y1, a0, a1, rake, 0.027, "DARK_SLATE")
-        glazing(f"{label}_{name}", side, y0 + 0.035, y1 - 0.035, a0 + 0.6, a1 - 0.6,
-                rake, 0.038, "GLASS")
+    lettering("ANTONOV 225", side, -35.75, 7.03, .87, f"{label}_Antonov225")
+    lettering("INTERNATIONAL CARGO", side, -28.2, 9.60, .55, f"{label}_Cargo")
+    lettering("TRANSPORTER", side, -28.2, 9.08, .52, f"{label}_Carrier")
+    lettering("МРІЯ", side, -28.9, 7.51, 1.16, f"{label}_Mriya")
+    lettering("UR-82060", side, 18.8, 8.40, .81, f"{label}_Registration")
+    for z, key in [(7.72, "YELLOW"), (8.03, "BLUE")]:
+        badge("Flag", side, -26.58, z, 1.04, .31, key)
+    hatch(side, -32.22, 6.26, 1.06, 2.38)
+    hatch(side, -29.84, 5.12, 1.18, 2.06)
+    hatch(side, 14.6, 9.1, .81, 1.18)
+    badge("ServiceVent", side, -22.9, 8.85, .49, .39, "DARK_SLATE")
+    badge("Warning", side, -22.10, 8.85, .74, .43, "YELLOW")
+    for i in range(3):
+        badge("Stencil", side, -22.1, 8.74 + i*.10, .55, .029, "SEAM")
 
 
-# ---------------------------------------------------------------------------
+def flight_deck():
+    # Wrap the panes around the pitched front, sharing edges with the white posts.
+    # Each row specifies height, half-width and the leading edge of the roof.
+    levels = [(7.45, 2.64, -37.63), (9.35, 2.50, -36.58),
+              (10.25, 2.31, -35.56), (10.44, 2.23, -35.30),
+              (11.18, 1.99, -34.53), (11.33, 1.94, -34.28),
+              (11.71, 1.59, -33.34), (11.96, 1.08, -31.48),
+              (12.035, .54, -29.22)]
+    arc = [(0, 0), (.022, .004), (.55, .16), (.59, .19), (.86, .72),
+           (.89, .79), (.986, 1.56), (.994, 1.66), (1, 2.44),
+           (1, 2.58), (.99, 3.29), (.96, 4.2)]
+    rows = []
+    for z, width, nose in levels:
+        half = [(width*x, nose + dy, z) for x, dy in arc]
+        half += [(width*.52, -23, z - .75)]
+        rows.append(half + [(-x, y, h) for x, y, h in half[:0:-1]])
+    def pane(row, sector):
+        edge = min(sector, len(rows[0])-1-sector)
+        return "GLASS" if row == 3 and edge in (1, 3, 5, 7, 9) else "WHITE"
+    deck = section_mesh("FlightDeck", rows, pane, body_group)
+    for polygon in deck.data.polygons:
+        polygon.use_smooth = False
+
+
+flight_deck()
+
+
 # Wings, tail, engines and gear
-# ---------------------------------------------------------------------------
-
 wings_group = group("Wings")
 AIRFOIL = [(0.0, 0.0), (0.025, 0.21), (0.085, 0.39), (0.20, 0.50),
            (0.34, 0.52), (0.52, 0.41), (0.71, 0.27), (0.86, 0.13),
            (0.97, 0.045), (1.0, 0.0), (0.97, -0.032), (0.83, -0.085),
            (0.63, -0.145), (0.42, -0.21), (0.23, -0.24), (0.09, -0.175),
            (0.025, -0.085)]
-MAIN_WING = [(0.0, -12.5, 9.0, 10.5, 2.05),
-             (3.5, -12.0, 8.8, 10.5, 1.9),
-             (10.5, -9.7, 9.0, 10.65, 1.6),
-             (21.5, -3.8, 11.0, 10.85, 1.15),
-             (33.0, 3.8, 13.6, 11.2, 0.68),
-             (41.6, 9.65, 15.3, 11.6, 0.36),
-             (43.0, 10.7, 15.8, 11.7, 0.25),
-             (44.0, 11.6, 15.75, 11.77, 0.15),
-             (44.2, 12.0, 15.45, 11.77, 0.07)]
-TAIL_WING = [(0.0, 24.5, 35.2, 10.2, 1.0),
-             (5.0, 25.5, 36.2, 10.35, 0.9),
-             (13.0, 29.0, 38.1, 10.5, 0.67),
-             (15.6, 30.5, 38.6, 10.68, 0.58),
-             (16.0, 31.0, 38.4, 10.7, 0.31)]
+MAIN_WING = [(0, -19.5, 1.8, 10.86, 3.25),
+             (4, -19.5, 1.8, 10.86, 3.20),
+             (6.5, -18.5, 1.8, 10.94, 3.08),
+             (11, -15.62, 2.22, 10.62, 2.69),
+             (19, -10.52, 4.48, 9.76, 2.15),
+             (27, -5.42, 6.75, 8.90, 1.56),
+             (35, -.32, 9.02, 8.04, 1.05),
+             (41.2, 3.64, 10.78, 7.38, .71),
+             (43, 4.78, 11.29, 7.19, .57),
+             (44, 5.61, 11.45, 7.08, .40),
+             (44.2, 6.37, 11.30, 7.06, .25)]
+TAIL_WING = [(0, 24.8, 34.4, 10.68, 1.55),
+             (3, 25.5, 35.1, 10.78, 1.30),
+             (12, 30.3, 38.1, 11.03, .94),
+             (15.6, 32.22, 39.3, 11.13, .75),
+             (16, 32.44, 39.43, 11.14, .68)]
 
 
 def wing(name, stations, side, parent, trim=False):
-    sections = [[(side * span, leading + fraction * (trailing - leading),
-                  z + height * thickness)
-                 for fraction, height in AIRFOIL]
-                for span, leading, trailing, z, thickness in stations]
+    # Inset hinge lines at the slat and flap boundaries, with transverse breaks.
+    profile = AIRFOIL.copy()
+    for k in (6, 2):
+        f, h = profile[k]
+        f1, h1 = profile[k + 1]
+        profile.insert(k + 1, (f + .004, h + .004*(h1-h)/(f1-f)))
+    ribs = []
+    for i, station in enumerate(stations):
+        if 1 < i < len(stations)-1:
+            prev = stations[i-1]
+            ribs.append([v + (w-v)*.045/(station[0]-prev[0]) for v, w in zip(station, prev)])
+        ribs.append(station)
+    sections = [[(side * span, leading + f * (trailing - leading), z + h * thickness)
+                 for f, h in profile] for span, leading, trailing, z, thickness in ribs]
 
     def material_at(section, sector):
-        if trim and section >= len(stations) - 3:
-            return "BLUE" if section == len(stations) - 3 else "YELLOW"
-        return "WHITE" if sector < 9 else "LIGHT_GREY"
+        span = ribs[section][0]
+        if trim and span >= 43:
+            return "RED"
+        if sector >= 11:
+            return "LIGHT_GREY"
+        if span > 3 and (sector in (2, 7) or
+                         (sector >= 8 and ribs[section+1][0]-span < .06)):
+            return "SEAM"
+        if trim and sector < 2 and 11 <= span < 41.2:
+            return "STEEL"
+        return "WHITE"
 
-    return section_mesh(name, sections, material_at, parent)
+    obj = section_mesh(name, sections, material_at, parent)
+    for polygon in obj.data.polygons:
+        polygon.use_smooth = False
+    return obj
 
 
 def wing_station(span):
@@ -847,23 +856,55 @@ for side, label in [(1, "Starboard"), (-1, "Port")]:
         ], wings_group)
 
 tail_group = group("TwinTail")
-FIN_STATIONS = [
-    (10.50, 30.55, 38.30, 15.62, 0.96, "WHITE"),
-    (11.25, 30.92, 38.44, 15.66, 0.92, "BLUE"),
-    (12.55, 31.63, 38.37, 15.72, 0.81, "YELLOW"),
-    (13.18, 31.96, 38.30, 15.75, 0.73, "WHITE"),
-    (15.50, 33.10, 38.02, 15.86, 0.58, "WHITE"),
-    (17.76, 34.22, 37.74, 15.97, 0.31, "WHITE"),
-    (18.08, 34.58, 37.51, 15.98, 0.15, "WHITE"),
-    (18.10, 34.78, 37.31, 15.98, 0.08, "WHITE"),
-]
+
+
+def vertical_fin(side, label):
+    # The lower lobe extends below the stabilizer. Two tapered stripes sweep
+    # towards the rudder, cut directly into the profile on both sides.
+    profile = [(0, .04), (.05, .27), (.19, .46), (.32, .50), (.52, .43),
+               (.74, .29), (.746, .29), (.91, .14), (1, .032)]
+    outline = profile + [(f, -h) for f, h in reversed(profile)]
+    levels = [(7.52, 34.05, 39.34, .42), (7.72, 33.40, 39.56, .78),
+              (8.12, 33.00, 39.62, .89), (10.92, 30.53, 39.94, 1.12),
+              (11.42, 30.81, 40.0, 1.12), (18.86, 36.66, 40.76, .54),
+              (19.26, 37.25, 40.77, .43), (19.39, 37.91, 40.61, .31)]
+    def vertex(z, f, h):
+        for a, b in zip(levels, levels[1:]):
+            if a[0] <= z <= b[0]:
+                t = (z-a[0])/(b[0]-a[0])
+                lead, trail, width = [u+(v-u)*t for u, v in zip(a[1:], b[1:])]
+                return (side*(15.61 + .045*(z-11) + h*width), lead+f*(trail-lead), z)
+    rows = [[vertex(z, f, h) for f, h in outline] for z, *_ in levels[:3]]
+    for slope in (2.45, 3.35, 5.52):
+        rows.append([vertex(9.40 + .7*f + slope*max(.005,(f-.19)/.81), f, h) for f, h in outline])
+    rows += [[vertex(z, f, h) for f, h in outline] for z, *_ in levels[-3:]]
+    # Keep the leading edge at the stabilizer junction, independent of paint.
+    for i in (3, 4, 5):
+        for j, (f, h) in enumerate(outline):
+            if f <= .05:
+                rows[i][j] = vertex(10.92 + (i-4)*.24, f, h)
+    def paint(row, sector):
+        edge = min(sector, len(outline)-2-sector)
+        if row in (3, 4) and edge >= 2:
+            return "YELLOW" if row == 3 else "BLUE"
+        return "SEAM" if edge == 5 else "WHITE"
+    fin = section_mesh(label + "_VerticalFin", rows, paint, tail_group)
+    for poly in fin.data.polygons:
+        poly.use_smooth = False
+
+
 for side, label in [(1, "Starboard"), (-1, "Port")]:
     wing(f"{label}_HorizontalStabilizer", TAIL_WING, side, tail_group)
-    sections = [[(side * (x + height * thickness), leading + fraction * (trailing - leading), z)
-                 for fraction, height in AIRFOIL]
-                for z, leading, trailing, x, thickness, _ in FIN_STATIONS]
-    section_mesh(f"{label}_VerticalFin", sections,
-                 lambda section, sector: FIN_STATIONS[section][-1], tail_group)
+    vertical_fin(side, label)
+    for index, (start, end, height, span) in enumerate([
+            (-22, -19.5, .49, 1.78), (-18.7, -7.3, 2.19, 1.84),
+            (-3.1, -.9, .48, 1.68), (7, 9.3, .36, 1.38), (16, 18.2, .36, 1.07)]):
+        base = 11.98 - span**2 * .14
+        fairing(f"{label}_DorsalMount_{index}", [
+            (start + t*(end-start), side*span, base, w*min(.86, height), height*h)
+            for t, w, h in [(0,.14,.05), (.06,.63,.56), (.16,.94,.89),
+                             (.31,1,1), (.55,.97,.99), (.72,.81,.77),
+                             (.94,.41,.26), (1,.08,.06)]], body_group, "WHITE")
 
 engines_group = group("SixEngines")
 # The cross section returns through the exhaust and intake to give both lips thickness.
@@ -882,17 +923,25 @@ def engine(side, slot, span, z, label):
     parent = group(f"{label}_Engine_{slot}", engines_group)
     x = side * span
     leading, trailing, wing_z, _ = wing_station(span)
-    y = leading - 2.60
-    sectors = 48
-    angles = [TAU * sector / sectors for sector in range(sectors)]
-    sections = [[(x + radius * math.sin(angle), y + distance, z + radius * math.cos(angle))
-                 for angle in angles] for distance, radius, _ in NACELLE_PROFILE]
+    y = leading - 1.82
+    sectors = 32
+    sections = []
+    for distance, radius, _ in NACELLE_PROFILE:
+        # Both sides of the cowl carry a two-colour tapered flash.
+        t = max(0, min(1, (distance + 3.31) / 5.76))
+        mid = 86 + 12*t
+        half = [i*10 for i in range(7)] + [mid-2-6*t, mid, mid+2+12*math.sin(math.pi*t)]
+        half += [125, 136, 146, 156, 165, 173, 180]
+        angles = [math.radians(v) for v in half + [-v for v in half[-2:0:-1]]]
+        sections.append([(x + radius * math.sin(a), y + distance, z + radius * math.cos(a))
+                         for a in angles])
 
     def nacelle_material(section, sector):
-        angle = (sector + 0.5) * 360 / sectors
-        angle = min(angle, 360 - angle)
-        if 3 <= section <= 6 and 75 <= angle < 112.5:
-            return "YELLOW" if angle < 90 else "BLUE"
+        edge = min(sector, sectors-1-sector)
+        if 3 <= section <= 8 and edge in (7, 8):
+            return "YELLOW" if edge == 7 else "BLUE"
+        if 3 <= section <= 8 and edge >= 10:
+            return "LIGHT_GREY"
         return NACELLE_PROFILE[section][2]
 
     shell = section_mesh("Nacelle", sections, nacelle_material, parent, closed=True)
@@ -950,14 +999,14 @@ def engine(side, slot, span, z, label):
 
 
 for side, label in [(-1, "Port"), (1, "Starboard")]:
-    for slot, (span, z) in enumerate([(10.5, 7.35), (21.5, 7.58), (33.0, 7.93)], start=1):
+    for slot, (span, z) in enumerate([(11, 6.92), (19, 6.32), (27, 5.68)], start=1):
         engine(side, slot, span, z, label)
 
 gear_group = group("LandingGear_Extended")
 main_gear = group("MainGear_28Wheels", gear_group)
 nose_gear = group("NoseGear_4Wheels", gear_group)
-MAIN_TIRE_RADIUS = 0.90
-NOSE_TIRE_RADIUS = 0.74
+MAIN_TIRE_RADIUS = 0.82
+NOSE_TIRE_RADIUS = 0.78
 TIRE_DEFLECTION = 0.047
 wheel_meshes = {}
 
@@ -1006,14 +1055,14 @@ def gear_link(name, start, end, radius, key, parent):
 
 for side, label in [(-1, "Port"), (1, "Starboard")]:
     fairing(f"{label}_MainGearSponson", [
-        (-4.7, side * 2.64, 4.91, 0.05, 0.09),
-        (-3.5, side * 2.87, 4.65, 0.49, 0.43),
-        (-1.8, side * 3.15, 4.52, 0.90, 0.84),
-        (0.4, side * 3.33, 4.45, 1.02, 1.02),
-        (8.8, side * 3.33, 4.45, 1.02, 1.02),
-        (11.0, side * 3.19, 4.60, 0.81, 0.84),
-        (12.6, side * 2.89, 4.81, 0.48, 0.50),
-        (14.0, side * 2.69, 4.94, 0.05, 0.08),
+        (-4.7, side * 2.64, 3.92, 0.05, 0.09),
+        (-3.5, side * 2.87, 3.66, 0.49, 0.43),
+        (-1.8, side * 3.15, 3.53, 0.90, 0.84),
+        (0.4, side * 3.33, 3.46, 1.02, 1.02),
+        (8.8, side * 3.33, 3.46, 1.02, 1.02),
+        (11.0, side * 3.19, 3.61, 0.81, 0.84),
+        (12.6, side * 2.89, 3.82, 0.48, 0.50),
+        (14.0, side * 2.69, 3.95, 0.05, 0.08),
     ], main_gear)
     for axle in range(7):
         y = -0.8 + axle * 1.70
@@ -1030,8 +1079,8 @@ for side, label in [(-1, "Port"), (1, "Starboard")]:
                   (side * 2.82, y + 0.047, 5.15), 0.29, "DARK_GREY", main_gear)
         gear_link(f"{name}Brace_{axle_index}", (side * 3.14, y, 1.44),
                   (side * 3.61, y + 0.53, 3.64), 0.095, "STEEL", main_gear)
-    add_beveled_box(f"{label}_GearBayDoor", (side * 4.10, 4.29, 3.38),
-                    (0.16, 12.05, 0.80), "LIGHT_GREY", bevel_width=0.075,
+    add_beveled_box(f"{label}_GearBayDoor", (side * 4.27, 4.29, 2.39),
+                    (0.16, 12.05, 1.00), "LIGHT_GREY", bevel_width=0.075,
                     rotation=(0, side * math.radians(13), 0), parent=main_gear)
 
 for strut, x in enumerate((-0.90, 0.90), start=1):
@@ -1046,7 +1095,7 @@ for strut, x in enumerate((-0.90, 0.90), start=1):
               0.25, "DARK_GREY", nose_gear)
     gear_link(f"NoseDragBrace_{strut}", (x, -28.90, 1.82), (x, -26.90, 4.25),
               0.10, "STEEL", nose_gear)
-    add_beveled_box(f"NoseDoor_{strut}", (x * 1.60, -29.0, 3.92),
+    add_beveled_box(f"NoseDoor_{strut}", (x * 1.60, -29.0, 2.53),
                     (0.22, 3.12, 0.94), "LIGHT_GREY", bevel_width=0.09,
                     rotation=(0, math.radians(-12 if x < 0 else 12), 0), parent=nose_gear)
 
@@ -1071,7 +1120,7 @@ floor_nodes = floor_mat.node_tree.nodes
 floor_nodes.clear()
 floor_output = floor_nodes.new("ShaderNodeOutputMaterial")
 floor_bsdf = floor_nodes.new("ShaderNodeBsdfPrincipled")
-floor_bsdf.inputs["Base Color"].default_value = (0.18, 0.23, 0.24, 1)
+floor_bsdf.inputs["Base Color"].default_value = (0.23, 0.246, 0.26, 1)
 floor_bsdf.inputs["Roughness"].default_value = 0.82
 floor_mat.node_tree.links.new(floor_bsdf.outputs["BSDF"], floor_output.inputs["Surface"])
 floor_mesh = bpy.data.meshes.new("PreviewGround")
@@ -1082,7 +1131,7 @@ floor_mesh.materials.append(floor_mat)
 
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 24
+scene.cycles.samples = 10
 scene.cycles.use_denoising = True
 scene.render.resolution_x = 1600
 scene.render.resolution_y = 1000
@@ -1100,12 +1149,12 @@ background.inputs["Strength"].default_value = 0.55
 scene.world.node_tree.links.new(background.outputs["Background"],
                                 world_output.inputs["Surface"])
 sun_data = bpy.data.lights.new("PreviewSun", "SUN")
-sun_data.energy = 2.8
+sun_data.energy = 3.45
 sun_data.angle = math.radians(8)
 sun = studio_object("PreviewSun", sun_data, (-60, -70, 100))
 sun.rotation_euler = Vector((60, 70, -100)).to_track_quat("-Z", "Y").to_euler()
 fill_data = bpy.data.lights.new("PreviewFill", "AREA")
-fill_data.energy = 95000
+fill_data.energy = 135000
 fill_data.shape = "DISK"
 fill_data.size = 80
 fill = studio_object("PreviewFill", fill_data, (70, -70, 90))
@@ -1127,7 +1176,7 @@ def set_view(location, scale, target=(0, 0, 7), ortho=True, lens=32.0):
         camera_data.lens = lens
 
 
-set_view((115, -140, 76), 121)
+set_view((105, -144, 68), 97, (0, -3, 7))
 for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type == "VIEW_3D":
@@ -1179,22 +1228,23 @@ def _merge_aircraft_meshes():
     _join_into(ramp_meshes, "RampMesh", ramp_hinge)
     _join_into(airframe_meshes, "AirframeMesh", root)
 
-    # Remove now-empty intermediate group Empties (keep root and RearCargoRampHinge)
+    # Only the hinge is animated by the Godot scene.
     keep = {root, ramp_hinge}
     for obj in list(model_collection.objects):
-        if obj.type == "EMPTY" and obj not in keep and len(obj.children) == 0:
+        if obj.type == "EMPTY" and obj not in keep:
             bpy.data.objects.remove(obj, do_unlink=True)
 
 
-_merge_aircraft_meshes()
 bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
+_merge_aircraft_meshes()
 
 EXPORT.parent.mkdir(parents=True, exist_ok=True)
 bpy.ops.object.select_all(action="DESELECT")
 for obj in model_collection.objects:
     obj.select_set(True)
 bpy.context.view_layer.objects.active = root
-bpy.ops.export_scene.gltf(filepath=str(EXPORT), export_format="GLB",
+staged = SCRIPT_DIR / EXPORT.name
+bpy.ops.export_scene.gltf(filepath=str(staged), export_format="GLB",
                           use_selection=True, export_apply=True, export_yup=True,
                           export_cameras=False, export_lights=False,
                           export_extras=True, export_animations=False,
@@ -1207,10 +1257,16 @@ for obj in model_collection.objects:
         obj.data.calc_loop_triangles()
         triangle_count += len(obj.data.loop_triangles)
 
-with open(EXPORT, "rb") as handle:
+with open(staged, "rb") as handle:
     glb = handle.read()
 chunk_length = struct.unpack_from("<I", glb, 12)[0]
 document = json.loads(glb[20:20 + chunk_length])
+nodes = document["nodes"]
+by_name = {node["name"]: i for i, node in enumerate(nodes)}
+assert by_name["RearCargoRampHinge"] in nodes[by_name["AN225_Mriya"]]["children"]
+assert by_name["RampMesh"] in nodes[by_name["RearCargoRampHinge"]]["children"]
+assert by_name["AirframeMesh"] in nodes[by_name["AN225_Mriya"]]["children"]
+staged.replace(EXPORT)
 print("GLB_MATERIALS:", [material.get("name") for material in document.get("materials", [])])
 print("GLB_NODES:")
 for node_index, node in enumerate(document.get("nodes", [])):
@@ -1222,41 +1278,20 @@ for node_index, node in enumerate(document.get("nodes", [])):
 if "--render-previews" in sys.argv:
     PREVIEW.mkdir(parents=True, exist_ok=True)
     for name, location, scale, target in [
-        ("hero", (115, -140, 76), 121, (0, 0, 7)),
-        ("side", (145, -8, 30), 101, (0, 0, 7)),
-        ("top", (0, -0.01, 180), 149, (0, 0, 7)),
-        ("tail", (-95, 155, 60), 125, (0, 4, 8)),
-        ("nose", (18, -63, 17), 22, (0, -36, 8.6)),
+        ("hero", (105, -144, 68), 97, (0, -3, 7)),
+        ("side", (145, 0, 10), 94, (0, 0, 9)),
+        ("front", (0, -155, 9), 94, (0, 0, 7)),
+        ("nose", (34, -62, 16), 26, (0, -32, 7)),
+        ("closed", (36, 78, 10), 43, (0, 30, 9)),
+        ("three_quarter", (152, -115, 60), 89, (0, 1, 7)),
+        ("rear", (4, 62, 9), 20, (0, 30, 5)),
     ]:
+        hinge = bpy.data.objects["RearCargoRampHinge"]
+        hinge.rotation_euler.x = RAMP_OPEN if name == "rear" else RAMP_CLOSED
         set_view(location, scale, target)
-        scene.render.filepath = str(PREVIEW / f"an225_preview_{name}.png")
+        scene.render.filepath = str(PREVIEW / f"mriya_{name}.png")
         bpy.ops.render.render(write_still=True)
-
-    # Temporary open-ramp and hold renders.
-    ramp_hinge = bpy.data.objects.get("RearCargoRampHinge")
-    if ramp_hinge:
-        ramp_hinge.rotation_euler.x = RAMP_OPEN
-        interior_light_data = bpy.data.lights.new("PreviewHoldLight", "AREA")
-        interior_light_data.energy = 1200
-        interior_light_data.shape = "DISK"
-        interior_light_data.size = 3.0
-        interior_light = studio_object("PreviewHoldLight", interior_light_data, (0, 10, 8.0))
-        interior_light.rotation_euler = (Vector((0, 20, 5.5)) - interior_light.location)\
-            .to_track_quat("-Z", "Y").to_euler()
-
-        floor.hide_render = False
-        set_view((84, 150, 35), 55, (0, 12, 5.5))
-        scene.render.filepath = str(PREVIEW / "an225_preview_ramp_open.png")
-        bpy.ops.render.render(write_still=True)
-
-        floor.hide_render = True
-        set_view((0, 8.0, 7.0), 18, (0, 28.0, 6.3), ortho=False, lens=18.0)
-        scene.render.filepath = str(PREVIEW / "an225_preview_hold.png")
-        bpy.ops.render.render(write_still=True)
-
-        floor.hide_render = False
-        ramp_hinge.rotation_euler.x = RAMP_CLOSED
-        bpy.data.objects.remove(interior_light, do_unlink=True)
+    hinge.rotation_euler.x = RAMP_CLOSED
     print(f"PREVIEWS: {PREVIEW}")
 
 print(f"AN225_COMPLETE: {triangle_count} triangles, {EXPORT.stat().st_size} GLB bytes")

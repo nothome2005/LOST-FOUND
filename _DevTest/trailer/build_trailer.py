@@ -87,8 +87,8 @@ SHOTS = [
         "overlay": {
             "style": "stamp",
             "pos": "bottom_left",
-            "title": "CONTRABAND",
-            "sub": "FOLLOW SECURITY DIRECTIVES",
+            "title": "CONFISCATE!",
+            "sub": "PNEUMATIC TUBES  ·  SECURITY DIRECTIVES",
             "in": 0.35,
             "out": 3.55,
         },
@@ -100,8 +100,8 @@ SHOTS = [
         "overlay": {
             "style": "dossier",
             "pos": "bottom_left",
-            "title": "REINVEST & UPGRADE",
-            "sub": "15+ MODULAR AUTOMATION MACHINES",
+            "title": "UPGRADE & CATALOG",
+            "sub": "AUTOMATION TREE  ·  TOOLS  ·  BESTIARY",
             "in": 0.3,
             "out": 3.1,
         },

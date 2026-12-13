@@ -367,7 +367,7 @@ func _animate_tab_cards(tab_key: StringName, base_delay: float = 0.0) -> void:
 		cards.sort_custom(func(a: Control, b: Control) -> bool:
 			return a.position.y < b.position.y if is_equal_approx(a.position.x, b.position.x) else a.position.x < b.position.x)
 	else:
-		var grids: Array[Node] = [_bestiary_std_grid, _bestiary_sec_grid] if tab_key == &"bestiary" else [_achievements_grid]
+		var grids: Array = [_bestiary_std_grid, _bestiary_sec_grid] if tab_key == &"bestiary" else [_achievements_grid]
 		for grid: Node in grids:
 			for child: Node in grid.get_children():
 				if child is Control and (child as Control).visible:

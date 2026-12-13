@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Processed 270 shipments, archived 258, queued 12, peak on belt 5 in 60 seconds.
+BULK AIRCRAFT UNLOADING PASS
+WARNING: Could not save settings to user://settings.cfg (error 12).
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] save_settings (res://scripts/settings/game_settings.gd:190)
+       [1] _exit_tree (res://scripts/settings/game_settings.gd:50)

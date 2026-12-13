@@ -69,6 +69,9 @@ size = Vector3(3, 0.86, 0.3)
 [sub_resource type="BoxShape3D" id="BoxShape_terminal"]
 size = Vector3(18, 4.35, 8.3)
 
+[sub_resource type="BoxShape3D" id="BoxShape_service_apron_sign"]
+size = Vector3(1.85, 1, 0.14)
+
 [sub_resource type="MultiMesh" id="MultiMesh_roadside_grass"]
 transform_format = 1
 instance_count = 860
@@ -386,6 +389,10 @@ shape = SubResource("BoxShape_guardrail")
 [node name="ServiceAnnex" type="CollisionShape3D" parent="RoadsideCollision" unique_id=1796866756]
 transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 35.5, 2.182, -48)
 shape = SubResource("BoxShape_terminal")
+
+[node name="ServiceApronSign" type="CollisionShape3D" parent="RoadsideCollision" unique_id=2140000107]
+transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, 29.04, 0.5, -4.8)
+shape = SubResource("BoxShape_service_apron_sign")
 
 [node name="HorizonRidges" type="Node3D" parent="." unique_id=1046100120]
 

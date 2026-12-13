@@ -67,34 +67,34 @@ $recordingProfile = Join-Path $env:TEMP ('lost_found_tutorial_recording_' + [gui
 New-Item -ItemType Directory -Path $recordingProfile | Out-Null
 $godot = 'E:\Godot\Godot_v4.8-stable_win64_console.exe'
 $names = @(
-    'inspection', 'sorting', 'archive', 'dossier', 'fines', 'latches',
-    'dial_locks', 'uv_ink', 'seal', 'padlock', 'defer', 'automation', 'comfort',
-    'close_case', 'leave_bench', 'launch_lift', 'unzip_case', 'open_case', 'dial_decoder', 'manual_review'
+	'inspection', 'sorting', 'archive', 'dossier', 'fines', 'latches',
+	'dial_locks', 'uv_ink', 'seal', 'padlock', 'defer', 'automation', 'comfort',
+	'close_case', 'leave_bench', 'launch_lift', 'unzip_case', 'open_case', 'dial_decoder', 'manual_review'
 )
 $posterSeconds = @(1.0, 1.82, 2.74, 1.45, 1.45, 1.45, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.55)
 $previousAppData = $env:APPDATA
 try {
-    $env:APPDATA = $recordingProfile
-    for ($clip = 1; $clip -le $names.Count; $clip++) {
-        $name = 'clip_{0:00}_{1}' -f $clip, $names[$clip - 1]
-        $raw = Join-Path $recordingProfile "$name.avi"
-        & $godot --path . --resolution 1280x800 --fixed-fps 30 --write-movie $raw --script res://_DevTest/capture_tutorial_clips.gd -- $clip
-        if ($LASTEXITCODE) { throw "Godot capture failed for $name" }
-        $frame = if ($clip -in 4, 5, 10, 11) {
+	$env:APPDATA = $recordingProfile
+	for ($clip = 1; $clip -le $names.Count; $clip++) {
+		$name = 'clip_{0:00}_{1}' -f $clip, $names[$clip - 1]
+		$raw = Join-Path $recordingProfile "$name.avi"
+		& $godot --path . --resolution 1280x800 --fixed-fps 30 --write-movie $raw --script res://_DevTest/capture_tutorial_clips.gd -- $clip
+		if ($LASTEXITCODE) { throw "Godot capture failed for $name" }
+		$frame = if ($clip -in 4, 5, 10, 11) {
             'scale=600:316:force_original_aspect_ratio=decrease,pad=600:316:(ow-iw)/2:(oh-ih)/2:color=0x201713'
-        } else {
+		} else {
             'scale=600:316:force_original_aspect_ratio=increase,crop=600:316'
-        }
-        $duration = if ($clip -eq 4) { 7.5 } elseif ($clip -in 3, 14, 15, 16) { 6.0 } else { 4.5 }
-        $seek = if ($clip -eq 15) { 1.20 } else { 0.23 }
-        $video = "assets/video/tutorial/$name.ogv"
-        & ffmpeg -y -ss $seek -i $raw -an -vf "$frame,tpad=stop_mode=clone:stop_duration=4,fps=30,setsar=1" -t $duration -pix_fmt yuv420p -c:v libtheora -q:v 8 $video
-        if ($LASTEXITCODE) { throw "Video encoding failed for $name" }
-        & ffmpeg -y -ss $posterSeconds[$clip - 1] -i $video -frames:v 1 -c:v libwebp -quality 91 "assets/textures/ui/tutorial/$name.webp"
-        if ($LASTEXITCODE) { throw "Poster encoding failed for $name" }
-    }
+		}
+		$duration = if ($clip -eq 4) { 7.5 } elseif ($clip -in 3, 14, 15, 16) { 6.0 } else { 4.5 }
+		$seek = if ($clip -eq 15) { 1.20 } else { 0.23 }
+		$video = "assets/video/tutorial/$name.ogv"
+		& ffmpeg -y -ss $seek -i $raw -an -vf "$frame,tpad=stop_mode=clone:stop_duration=4,fps=30,setsar=1" -t $duration -pix_fmt yuv420p -c:v libtheora -q:v 8 $video
+		if ($LASTEXITCODE) { throw "Video encoding failed for $name" }
+		& ffmpeg -y -ss $posterSeconds[$clip - 1] -i $video -frames:v 1 -c:v libwebp -quality 91 "assets/textures/ui/tutorial/$name.webp"
+		if ($LASTEXITCODE) { throw "Poster encoding failed for $name" }
+	}
 } finally {
-    $env:APPDATA = $previousAppData
+	$env:APPDATA = $previousAppData
 }
 ```
 
@@ -108,17 +108,17 @@ try {
 $godot = 'E:\Godot\Godot_v4.8-stable_win64_console.exe'
 $previousAppData = $env:APPDATA
 try {
-    $env:APPDATA = Join-Path $env:TEMP ('lost_found_tutorial_test_' + [guid]::NewGuid().ToString('N'))
-    New-Item -ItemType Directory -Path $env:APPDATA | Out-Null
-    & $godot --headless --path . --script res://_DevTest/test_tutorial_pipeline.gd
-    if ($LASTEXITCODE) { throw 'Tutorial gameplay test failed' }
+	$env:APPDATA = Join-Path $env:TEMP ('lost_found_tutorial_test_' + [guid]::NewGuid().ToString('N'))
+	New-Item -ItemType Directory -Path $env:APPDATA | Out-Null
+	& $godot --headless --path . --script res://_DevTest/test_tutorial_pipeline.gd
+	if ($LASTEXITCODE) { throw 'Tutorial gameplay test failed' }
 
-    $env:APPDATA = Join-Path $env:TEMP ('lost_found_tutorial_layout_' + [guid]::NewGuid().ToString('N'))
-    New-Item -ItemType Directory -Path $env:APPDATA | Out-Null
-    & $godot --path . --resolution 1280x800 --script res://_DevTest/verify_tutorial_pages.gd
-    if ($LASTEXITCODE) { throw 'Tutorial layout test failed' }
+	$env:APPDATA = Join-Path $env:TEMP ('lost_found_tutorial_layout_' + [guid]::NewGuid().ToString('N'))
+	New-Item -ItemType Directory -Path $env:APPDATA | Out-Null
+	& $godot --path . --resolution 1280x800 --script res://_DevTest/verify_tutorial_pages.gd
+	if ($LASTEXITCODE) { throw 'Tutorial layout test failed' }
 } finally {
-    $env:APPDATA = $previousAppData
+	$env:APPDATA = $previousAppData
 }
 ```
 

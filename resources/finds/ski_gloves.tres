@@ -35,13 +35,13 @@ wall_margin = Vector2(0.01, 0.01)
 [resource]
 script = ExtResource("1_wsh7i")
 id = &"ski_gloves"
-display_name = "Ski Gloves"
+display_name = "Ski Mittens"
 category = "Clothing & Accessories"
-description = "Heavy membrane winter gloves with windproof cuffs and a clip."
+description = "Heavy membrane winter mittens with windproof cuffs and a clip."
 base_value = 25
 model_path = "res://assets/3d/finds/ski_gloves/ski_gloves.glb"
-collision_size = Vector3(0.2104, 0.0427, 0.1506)
-collision_center = Vector3(0.0, 0.0214, -0.0018)
+collision_size = Vector3(0.193, 0.044, 0.1579)
+collision_center = Vector3(-0.0004, 0.0222, 0.0039)
 shelf_rotation_deg = Vector3(0, 20, 0)
 material_type = "cloth"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])
