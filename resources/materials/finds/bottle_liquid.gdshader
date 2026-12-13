@@ -42,8 +42,9 @@ void fragment() {
 	float b2 = sin(bp2.x * 2.1 - bp2.z * 1.45) * sin(bp2.y * 1.6) * sin(bp2.z * 2.3 + bp2.x);
 	float bubbles = clamp((smoothstep(0.66, 0.92, b1) + smoothstep(0.72, 0.94, b2) * 0.85) * bubble_density, 0.0, 1.0);
 
-	// Crisp frothy meniscus band directly beneath the waterline
-	float meniscus = smoothstep(-0.0065, -0.0005, dist_to_surface);
+	// Keep the resting meniscus translucent in color, with more froth during motion.
+	float meniscus = smoothstep(-0.0035, 0.0, dist_to_surface);
+	float agitation = smoothstep(0.0, 0.24, length(wobble));
 
 	if (FRONT_FACING) {
 		float ndotv = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
@@ -60,7 +61,7 @@ void fragment() {
 			base_col = mix(base_col, refracted, clarity * (1.0 - fresnel * 0.45));
 		}
 
-		vec3 col = mix(base_col, foam_color.rgb, meniscus * 0.65);
+		vec3 col = mix(base_col, foam_color.rgb, meniscus * mix(0.18, 0.45, agitation));
 		col = mix(col, foam_color.rgb * 1.15, bubbles * 0.72);
 
 		ALBEDO = col;
@@ -72,13 +73,15 @@ void fragment() {
 		// Visible top surface of the sloshing liquid when viewed from above or tilted
 		vec3 up_view = normalize((VIEW_MATRIX * vec4(-wobble.x, 1.0, -wobble.y, 0.0)).xyz);
 		NORMAL = up_view;
-		float edge_foam = smoothstep(-0.008, -0.001, dist_to_surface);
+		float edge_foam = meniscus * mix(0.25, 0.65, agitation);
 		float ripple_glint = 0.5 + 0.5 * sin(v_rel_world.x * 130.0 + v_rel_world.z * 110.0 + t * 5.0);
-		vec3 top_col = mix(surface_color.rgb, foam_color.rgb, edge_foam * 0.75 + bubbles * 0.45);
-		top_col += foam_color.rgb * ripple_glint * 0.08;
+		vec3 top_col = mix(mix(liquid_color.rgb, surface_color.rgb, 0.68), foam_color.rgb, edge_foam + bubbles * 0.3);
+		top_col += foam_color.rgb * ripple_glint * 0.035;
 
-		ALBEDO = top_col;
-		EMISSION = surface_color.rgb * 0.15 + foam_color.rgb * (edge_foam * 0.12);
+		// Leave room for direct light on pale sodas without darkening cola.
+		float peak = max(top_col.r, max(top_col.g, top_col.b));
+		ALBEDO = top_col / (1.0 + 1.25 * peak);
+		EMISSION = surface_color.rgb * 0.06 + foam_color.rgb * (edge_foam * 0.12);
 		ROUGHNESS = 0.16;
 		SPECULAR = 0.85;
 		METALLIC = 0.0;
