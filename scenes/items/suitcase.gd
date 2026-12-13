@@ -1,16 +1,12 @@
 class_name Suitcase
 extends BaggageBase
 
-## Live interactive suitcase equipped with opening mechanisms (zippers/locks/latches)
-## and an internal BaggageCompartment for items on the workbench.
+## Live interactive suitcase equipped with opening mechanisms and an internal BaggageCompartment.
 
 const BaggageCompartment = preload("res://scripts/baggage/baggage_compartment.gd")
 
-## The assembled body's locks and lid grip.
 @export var opening: BaggageOpening
-## Manages packing and physical items inside this baggage.
 @export var compartment: BaggageCompartment
-## Provides one physical clue and optional hardware for this shipment.
 @export var puzzle: BaggagePuzzle
 
 
@@ -39,11 +35,10 @@ func _apply_sticker() -> void:
 		var mi: MeshInstance3D = node as MeshInstance3D
 		if mi == null:
 			continue
-		if not has_sticker or sticker_index < 0:
-			mi.set_instance_shader_parameter("sticker_visible", 0.0)
-		else:
-			mi.set_instance_shader_parameter("sticker_visible", 1.0)
-			mi.set_instance_shader_parameter("sticker_index", sticker_index)
+		var show_sticker: bool = has_sticker and sticker_index >= 0
+		mi.set_instance_shader_parameter(&"sticker_visible", 1.0 if show_sticker else 0.0)
+		if show_sticker:
+			mi.set_instance_shader_parameter(&"sticker_index", sticker_index)
 
 
 func _apply_bag_color() -> void:
@@ -51,9 +46,8 @@ func _apply_bag_color() -> void:
 		var mi: MeshInstance3D = node as MeshInstance3D
 		if mi == null:
 			continue
-		mi.set_instance_shader_parameter("bag_color", bag_color)
-		var surface_count: int = mi.mesh.get_surface_count() if mi.mesh != null else 0
-		for s: int in range(surface_count):
+		mi.set_instance_shader_parameter(&"bag_color", bag_color)
+		for s: int in range(mi.mesh.get_surface_count() if mi.mesh != null else 0):
 			var mat: Material = mi.get_active_material(s)
 			if mat is BaseMaterial3D:
 				var dup: BaseMaterial3D = mat.duplicate() as BaseMaterial3D
@@ -61,33 +55,22 @@ func _apply_bag_color() -> void:
 				mi.set_surface_override_material(s, dup)
 
 
-func can_pick_up() -> bool:
-	return opening.can_carry() if opening != null else true
+func can_pick_up() -> bool: return opening.can_carry() if opening != null else true
+func mark_conveyor_checked() -> void: set_meta(&"conveyor_checked", true)
+func is_archivable_for_credit() -> bool: return is_empty_for_archive() or is_cleared_by_scanner() or is_cleared_by_arm()
+func get_special_find() -> StringName: return puzzle.special_find if puzzle != null else &""
 
 
 func get_opening_prompt() -> String:
 	var base: String = opening.get_prompt() if opening != null else "E  ·  Take"
-	if has_meta(&"scanner_hold"):
-		return base + "  [SCANNER: HOLD]"
-	if is_cleared_by_scanner():
-		return base + "  [SCANNER: CLEAR]"
-	if has_meta(&"scanner_cleared"):
-		return base + "  [RE-SCAN NEEDED]"
-	if is_cleared_by_arm():
-		return base + "  [ARM: CLEAR]"
-	if has_meta(&"arm_cleared"):
-		return base + "  [RE-CHECK NEEDED]"
-	if has_meta(&"conveyor_checked"):
-		return base + "  " + get_conveyor_summary()
-	return base
+	if has_meta(&"scanner_hold"): return base + "  [SCANNER: HOLD]"
+	if is_cleared_by_scanner(): return base + "  [SCANNER: CLEAR]"
+	if has_meta(&"scanner_cleared"): return base + "  [RE-SCAN NEEDED]"
+	if is_cleared_by_arm(): return base + "  [ARM: CLEAR]"
+	if has_meta(&"arm_cleared"): return base + "  [RE-CHECK NEEDED]"
+	return (base + "  " + get_conveyor_summary()) if has_meta(&"conveyor_checked") else base
 
 
-## Stamps a basic weight/hardware readout when a case crosses the base conveyor.
-func mark_conveyor_checked() -> void:
-	set_meta(&"conveyor_checked", true)
-
-
-## Returns a short non-contraband hardware & item-count badge for conveyor-staged cases.
 func get_conveyor_summary() -> String:
 	if is_empty_for_archive():
 		return "[EMPTY · ARCHIVE READY]"
@@ -100,62 +83,39 @@ func get_conveyor_summary() -> String:
 		hardware = "DIAL"
 	elif opening != null:
 		for lock: BaggageLock in opening.locks:
-			if lock == null or lock.is_released():
-				continue
-			if lock.attachment == BaggageLock.Attachment.PADLOCK:
-				hardware = "PADLOCK"
-				break
-			if lock.attachment == BaggageLock.Attachment.SEAL:
-				hardware = "SEAL"
-				break
-	if hardware.is_empty():
-		return "[%s]" % item_label
-	return "[%s · %s]" % [item_label, hardware]
+			if lock != null and not lock.is_released():
+				if lock.attachment == BaggageLock.Attachment.PADLOCK:
+					hardware = "PADLOCK"; break
+				if lock.attachment == BaggageLock.Attachment.SEAL:
+					hardware = "SEAL"; break
+	return "[%s]" % item_label if hardware.is_empty() else "[%s · %s]" % [item_label, hardware]
 
 
-## Records the analyzer's directive check for later prompt and archive checks.
 func mark_scanner_result(inspected: bool) -> void:
-	if inspected:
-		remove_meta(&"scanner_cleared")
-		set_meta(&"scanner_hold", true)
-	else:
-		remove_meta(&"scanner_hold")
-		set_meta(&"scanner_cleared", true)
+	remove_meta(&"scanner_cleared" if inspected else &"scanner_hold")
+	set_meta(&"scanner_hold" if inspected else &"scanner_cleared", true)
 
 
-## Records that the standalone Magnetic Confiscator Arm verified zero prohibited items remain.
 func mark_arm_cleared() -> void:
 	remove_meta(&"scanner_hold")
 	set_meta(&"arm_cleared", true)
 
 
-## Returns whether the analyzer cleared this bag with no active directive contraband inside.
+func _has_no_prohibited_items() -> bool:
+	var directives: Node = get_node_or_null("/root/Directives")
+	if directives != null:
+		for record: BaggageSlotRecord in get_manifest().get_active_records():
+			if directives.call("is_item_prohibited", record.item_id):
+				return false
+	return true
+
+
 func is_cleared_by_scanner() -> bool:
-	if not has_meta(&"scanner_cleared") or has_meta(&"scanner_hold") or requires_manual_review():
-		return false
-	var directives: Node = get_node_or_null("/root/Directives")
-	if directives != null:
-		for record: BaggageSlotRecord in get_manifest().get_active_records():
-			if directives.call("is_item_prohibited", record.item_id):
-				return false
-	return true
+	return has_meta(&"scanner_cleared") and not has_meta(&"scanner_hold") and not requires_manual_review() and _has_no_prohibited_items()
 
 
-## Returns whether the confiscator arm cleared this bag with no active directive contraband inside.
 func is_cleared_by_arm() -> bool:
-	if not has_meta(&"arm_cleared") or requires_manual_review():
-		return false
-	var directives: Node = get_node_or_null("/root/Directives")
-	if directives != null:
-		for record: BaggageSlotRecord in get_manifest().get_active_records():
-			if directives.call("is_item_prohibited", record.item_id):
-				return false
-	return true
-
-
-## Unified check for archive credit eligibility (empty, scanner-cleared, or arm-cleared).
-func is_archivable_for_credit() -> bool:
-	return is_empty_for_archive() or is_cleared_by_scanner() or is_cleared_by_arm()
+	return has_meta(&"arm_cleared") and not requires_manual_review() and _has_no_prohibited_items()
 
 
 func pick_up(anchor: Node3D) -> void:
@@ -175,7 +135,6 @@ func dock(slot: Marker3D, view: Marker3D) -> void:
 	_prepare_docked_baggage(true)
 
 
-## Seats a shipment in the machine fixture and disables manual lock interaction.
 func dock_automatically(slot: Marker3D) -> void:
 	begin_automatic_transfer(slot)
 	global_transform = slot.global_transform
@@ -200,16 +159,8 @@ func _init_compartment() -> void:
 		compartment = BaggageCompartment.new()
 		compartment.name = "BaggageCompartment"
 		add_child(compartment)
-	var kind: String = "spinner_suitcase"
 	var lower_name: String = (name + " " + display_name).to_lower()
-	if "duck" in lower_name:
-		kind = "duck_bag"
-	elif "duffel" in lower_name:
-		kind = "travel_duffel"
-	elif "metal" in lower_name:
-		kind = "metal_case"
-	elif "leather" in lower_name or "trunk" in lower_name:
-		kind = "leather_trunk"
+	var kind: String = "duck_bag" if "duck" in lower_name else ("travel_duffel" if "duffel" in lower_name else ("metal_case" if "metal" in lower_name else ("leather_trunk" if ("leather" in lower_name or "trunk" in lower_name) else "spinner_suitcase")))
 	if not compartment.use_scene_bounds or compartment.bag_kind != kind:
 		compartment.set_bag_kind(kind)
 	if contents_data != null:
@@ -234,30 +185,21 @@ func get_compartment() -> BaggageCompartment:
 	return compartment
 
 
-## Returns a rare shipment payload that overrides one normal baggage find.
-func get_special_find() -> StringName:
-	return puzzle.special_find if puzzle != null else &""
-
-
-## Returns the contents without physically opening the baggage.
 func get_manifest() -> BaggageContentsData:
 	contents_data = get_compartment().ensure_manifest()
 	return contents_data
 
 
-## Undiscovered protected shipments are diverted to manual inspection; once seen, automation handles them.
 func requires_manual_review() -> bool:
 	if puzzle != null and puzzle.requires_review:
 		return true
 	var economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
 	for record: BaggageSlotRecord in get_manifest().get_active_records():
-		if FindItemRegistry.get_item_data(record.item_id).protected_shipment:
-			if economy == null or not economy.is_item_discovered(record.item_id):
-				return true
+		if FindItemRegistry.get_item_data(record.item_id).protected_shipment and (economy == null or not economy.is_item_discovered(record.item_id)):
+			return true
 	return false
 
 
-## Loose uninspected bags are never accepted by the bench chute.
 func is_empty_for_archive() -> bool:
 	var data: BaggageContentsData = get_compartment().contents_data
 	return data != null and data.is_generated and data.get_active_records().is_empty()
