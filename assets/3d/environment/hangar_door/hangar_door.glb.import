@@ -110,7 +110,7 @@ _subresources={
 "Safety yellow steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_safety_yellow.tres",
-"use_external/path": "res://resources/materials/world/hangar_safety_yellow.tres"
+"use_external/path": "uid://xg0vbn734x31"
 },
 "Stoop concrete": {
 "use_external/enabled": true,
@@ -120,7 +120,7 @@ _subresources={
 "Stoop hazard paint": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_stoop_paint.tres",
-"use_external/path": "res://resources/materials/world/hangar_stoop_paint.tres"
+"use_external/path": "uid://drksprrmqoxei"
 }
 }
 }

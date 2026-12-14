@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="LOST&FOUND"
+config/version="0.9.0"
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0.0941176, 0.0745098, 0.0627451, 1)
@@ -18,6 +19,10 @@ boot_splash/stretch_mode=0
 boot_splash/image="res://lost_and_found_lf.png"
 config/icon="res://lost_and_found_lf.svg"
 config/windows_native_icon="res://icon.ico"
+
+[audio]
+
+buses/gui_theme_bus=&"SFX"
 
 [autoload]
 
@@ -34,6 +39,8 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [gui]
+
+theme/custom="res://resources/ui/interface_sounds.tres"
 
 common/auto_focus_strategy=1
 

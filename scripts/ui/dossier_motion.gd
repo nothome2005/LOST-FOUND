@@ -10,19 +10,26 @@ extends TextureRect
 
 ## Original logo and GameTitle label.
 @onready var title_row: HBoxContainer = %TitleRow
+## Game version printed inside the tilted archive stamp.
+@onready var version_stamp: Label = %VersionStamp
 ## Tags in entrance order.
 @onready var tabs: Array[Button] = [%StartButton, %SettingsButton, %QuitButton, %AboutButton]
 
 ## Each tag can reverse its movement independently.
 var _motion: Dictionary[Button, Tween] = {}
+## Preserve the original tilt of the printed labels.
+var _rest_angle: Dictionary[Button, float] = {}
 
 
 ## Let the aspect container finish layout before measuring the title.
 func _ready() -> void:
+	version_stamp.text = str(ProjectSettings.get_setting("application/config/version"))
+	version_stamp.resized.connect(_fit_title)
 	resized.connect(_fit_title)
 	title_row.resized.connect(_fit_title)
 	title_row.modulate.a = 0.0
 	for tab: Button in tabs:
+		_rest_angle[tab] = tab.rotation
 		tab.modulate.a = 0.0
 		tab.mouse_entered.connect(_lift.bind(tab, true))
 		tab.mouse_exited.connect(_lower.bind(tab))
@@ -35,6 +42,10 @@ func _ready() -> void:
 
 ## Keep the original glyph proportions and outline at any aspect ratio.
 func _fit_title() -> void:
+	if version_stamp.size.x > 0.0:
+		version_stamp.scale = Vector2.ONE * minf(size.x * 0.041 / version_stamp.size.x, size.y * 0.031 / version_stamp.size.y)
+	for tab: Button in tabs:
+		tab.pivot_offset = tab.size * 0.5
 	if title_row.size.x > 0.0:
 		title_row.scale = Vector2.ONE * size.x * title_width / title_row.size.x
 
@@ -64,6 +75,6 @@ func _lift(tab: Button, raised: bool) -> void:
 		_motion[tab].kill()
 	var tween: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_motion[tab] = tween
-	tween.tween_property(tab, "rotation", -0.029 if raised else 0.0, 0.18)
-	tween.tween_property(tab, "modulate:r", 1.13 if raised else 1.0, 0.16)
-	tween.tween_property(tab, "modulate:g", 1.09 if raised else 1.0, 0.16)
+	tween.tween_property(tab, "rotation", _rest_angle[tab] - (0.018 if raised else 0.0), 0.18)
+	tween.tween_property(tab, "modulate:r", 1.065 if raised else 1.0, 0.16)
+	tween.tween_property(tab, "modulate:g", 1.045 if raised else 1.0, 0.16)

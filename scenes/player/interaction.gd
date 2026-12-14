@@ -54,6 +54,8 @@ var _shelf: Node
 var _sorting_tube: Node
 var _hovered_sorting_tube: Node
 var _door: Node3D
+var _cart: Node
+var _pushed_cart: Node
 var _placement: Transform3D
 var _can_place: bool = false
 var _drop_gravity: bool = false
@@ -128,7 +130,21 @@ func pick_up_direct(pickup_item: RigidBody3D) -> void:
 	_update_context()
 
 
+func is_pushing_cart() -> bool:
+	return is_instance_valid(_pushed_cart) and bool(_pushed_cart.call(&"is_pushed"))
+
+
+func stop_pushing_cart() -> void:
+	if is_instance_valid(_pushed_cart) and _pushed_cart.has_method(&"stop_push"):
+		_pushed_cart.call(&"stop_push")
+	_pushed_cart = null
+	_update_context()
+
+
 func throw_item() -> void:
+	if is_pushing_cart():
+		stop_pushing_cart()
+		return
 	if held_item == null or is_dragging() or carry_component == null:
 		return
 	if _sorting_tube != null and held_item is FindItem and not held_item.is_in_group("intake_bin"):
@@ -299,6 +315,13 @@ func interact() -> void:
 	if is_dragging():
 		return
 	_refresh_rays()
+	if is_pushing_cart():
+		if _door != null:
+			_door.call("toggle_door")
+		else:
+			stop_pushing_cart()
+		_update_context()
+		return
 	if held_item != null:
 		if _can_place and carry_component != null:
 			var item: RigidBody3D = held_item
@@ -322,6 +345,9 @@ func interact() -> void:
 					var docked: RigidBody3D = _workbench.get("item") as RigidBody3D
 					if is_instance_valid(docked) and is_instance_valid(docked.get("inspection_view")):
 						docked_on_workbench = docked
+				elif _cart != null and not (item is FindItem):
+					if not _cart.call(&"load_bag", item):
+						return
 				elif _shelf != null and (item is FindItem):
 					if not _shelf.call("place_item", item, _placement):
 						return
@@ -360,6 +386,9 @@ func interact() -> void:
 		pick_up_direct(_aimed_find_item())
 	elif _target is Suitcase:
 		report_lid_blocks_pickup(_target as Suitcase)
+	elif _cart != null:
+		if _cart.call(&"start_push", _get_carrier()):
+			_pushed_cart = _cart
 	elif _door != null:
 		_door.call("toggle_door")
 	_update_context()
@@ -503,9 +532,14 @@ func _update_context() -> void:
 	_shelf = null
 	_sorting_tube = null
 	_door = null
+	_cart = null
 
-	var result: Dictionary = _build_held_context(collider) if held_item != null \
-		else _build_idle_context(collider, inspecting, inspecting_item, aimed_find)
+	if not is_pushing_cart():
+		_pushed_cart = null
+
+	var result: Dictionary = _build_pushing_context(collider) if is_pushing_cart() \
+		else (_build_held_context(collider) if held_item != null \
+		else _build_idle_context(collider, inspecting, inspecting_item, aimed_find))
 	var item_name: String = result["item_name"]
 	var action: String = result["action"]
 	var cursor: StringName = result["cursor"]
@@ -550,13 +584,27 @@ func _update_context() -> void:
 	_emit_focus_target(collider, inspecting, aimed_find)
 
 
+func _build_pushing_context(collider: Object) -> Dictionary:
+	_door = _aimed_door(collider)
+	var count: int = int(_pushed_cart.call(&"get_bag_count"))
+	var cap: int = int(_pushed_cart.call(&"get_capacity"))
+	var item_name: String = "%s (%d/%d)" % [str(_pushed_cart.get("display_name")), count, cap]
+	var action: String = ("%s   RMB  ·  Release Cart" % str(_door.call("get_door_prompt"))) if _door != null else "E  ·  Release Cart"
+	return {"item_name": item_name, "action": action, "cursor": &"pointer"}
+
+
 func _build_held_context(collider: Object) -> Dictionary:
 	if carry_component != null:
 		carry_component.update_carry_position()
 	var item_name: String = held_item.display_name
 	var action: String = ""
 	_can_place = false
-	if is_colliding() and not _is_frozen_luggage(collider):
+	if is_colliding() and not (held_item is FindItem):
+		var cart: Node = _find_ancestor(collider as Node, func(n: Node) -> bool: return n.is_in_group(&"luggage_cart"))
+		if cart != null:
+			_cart = cart
+			_can_place = bool(cart.call(&"can_accept_bag", held_item))
+	if _cart == null and is_colliding() and not _is_frozen_luggage(collider):
 		if held_item is FindItem:
 			action = _evaluate_find_placement(collider)
 		elif (collider is StaticBody3D and collider.has_method("get_placement_prompt")) or get_collision_normal().dot(Vector3.UP) > 0.7:
@@ -579,6 +627,8 @@ func _build_held_context(collider: Object) -> Dictionary:
 		var prompt: String = (action + "   " + drop_label + "   LMB  ·  Inspect") if _can_place \
 			else ((action + "   " + drop_label) if _shelf != null else (drop_label + "   LMB  ·  Inspect"))
 		action = _format_find_action(find_held, prompt)
+	elif _cart != null:
+		action = str(_cart.call(&"get_load_prompt")) + "   RMB  ·  Drop"
 	elif _workbench != null:
 		if _workbench.has_method("get_placement_prompt"):
 			action = _workbench.call("get_placement_prompt", held_item) + "   RMB  ·  Drop"
@@ -713,16 +763,21 @@ func _build_idle_context(collider: Object, inspecting: bool, inspecting_item: Ri
 				item_name = _format_find_title(aimed_find)
 				action = _format_find_action(aimed_find, "E  ·  Take Container" if aimed_find.is_in_group("intake_bin") else "E  ·  Take")
 			else:
-				_door = _aimed_door(collider)
-				if _door != null:
-					item_name = _door.call("get_door_name")
-					action = _door.call("get_door_prompt")
+				_cart = _find_ancestor(collider as Node, func(n: Node) -> bool: return n.is_in_group(&"luggage_cart"))
+				if _cart != null:
+					item_name = str(_cart.get("display_name"))
+					action = str(_cart.call(&"get_cart_prompt"))
+				else:
+					_door = _aimed_door(collider)
+					if _door != null:
+						item_name = _door.call("get_door_name")
+						action = _door.call("get_door_prompt")
 	return {"item_name": item_name, "action": action, "cursor": cursor}
 
 
 func _emit_focus_target(collider: Object, inspecting: bool, aimed_find: FindItem) -> void:
 	var focus_target: RigidBody3D = null
-	if not inspecting:
+	if not inspecting and not is_pushing_cart():
 		if held_item == null:
 			if _target != null and not is_instance_valid(_target.get("inspection_view")):
 				focus_target = _target
