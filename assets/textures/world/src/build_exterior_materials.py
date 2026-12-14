@@ -87,27 +87,29 @@ SHADERS = {
     """,
 
     "trash_bin_galvanized": """
-        // Sage-green-grey painted/galvanized outdoor metal bin with zinc spangle, scratches and wear.
-        float spangle = arch_noise(uv * 48.0) * 0.6 + arch_noise(uv * 96.0) * 0.4;
-        float mottle = arch_fbm(uv * 6.0 + 3.4);
-        float fine = arch_noise(uv * 180.0);
-        float scratches = smoothstep(0.72, 0.91, arch_noise(vec2(uv.x * 84.0, uv.y * 12.0 + arch_fbm(uv * 10.0))));
-        float rust_speck = smoothstep(0.72, 0.84, arch_fbm(uv * 22.0 + 8.7));
+        // Classic galvanized zinc steel: isotropic crystalline zinc spangle, balanced satin reflectance, light wear.
+        float spangle_a = arch_noise(uv * 32.0 + 1.3);
+        float spangle_b = arch_noise(uv * 68.0 + 5.7);
+        float spangle_c = arch_noise(uv * 130.0 + 2.1);
+        float spangle = spangle_a * 0.52 + spangle_b * 0.33 + spangle_c * 0.15;
+        float mottle = arch_fbm(uv * 4.5 + 3.4);
+        float fine = arch_noise(uv * 220.0);
+        float dull_spot = smoothstep(0.68, 0.92, arch_fbm(uv * 11.0 + 8.7));
 
-        vec3 sage_dark = vec3(0.34, 0.40, 0.34);
-        vec3 sage_light = vec3(0.47, 0.54, 0.46);
-        vec3 galv_shine = vec3(0.60, 0.65, 0.60);
-        vec3 rust_col = vec3(0.36, 0.25, 0.16);
+        vec3 zinc_dark = vec3(0.49, 0.50, 0.51);
+        vec3 zinc_mid = vec3(0.60, 0.61, 0.62);
+        vec3 zinc_bright = vec3(0.73, 0.74, 0.75);
+        vec3 oxide_col = vec3(0.44, 0.44, 0.43);
 
-        vec3 albedo = mix(sage_dark, sage_light, mottle * 0.6 + spangle * 0.4);
-        albedo = mix(albedo, galv_shine, scratches * 0.45);
-        albedo = mix(albedo, rust_col, rust_speck * 0.55);
-        albedo *= 0.96 + fine * 0.07;
+        vec3 albedo = mix(zinc_dark, zinc_mid, mottle * 0.50 + spangle * 0.50);
+        albedo = mix(albedo, zinc_bright, smoothstep(0.55, 0.88, spangle) * 0.38);
+        albedo = mix(albedo, oxide_col, dull_spot * 0.22);
+        albedo *= 0.97 + fine * 0.06;
 
-        float metallic = clamp(0.40 + scratches * 0.35 - rust_speck * 0.28, 0.10, 0.85);
-        float roughness = clamp(0.46 + (1.0 - spangle) * 0.16 + rust_speck * 0.28 - scratches * 0.14, 0.28, 0.86);
-        float h = 0.5 + fine * 0.010 + rust_speck * 0.016 - scratches * 0.018;
-        float ao = clamp(1.0 - rust_speck * 0.18 - scratches * 0.08, 0.6, 1.0);
+        float metallic = clamp(0.50 + (spangle - 0.5) * 0.14 - dull_spot * 0.12, 0.34, 0.64);
+        float roughness = clamp(0.44 + (1.0 - spangle) * 0.14 + dull_spot * 0.14, 0.32, 0.68);
+        float h = 0.5 + fine * 0.006 + spangle * 0.007;
+        float ao = clamp(1.0 - dull_spot * 0.10, 0.80, 1.0);
     """,
 
     "gas_cylinder_paint": """
@@ -161,8 +163,10 @@ SHADERS = {
 
 
 def main():
+    targets = sys.argv[1:] or list(SHADERS.keys())
     graphs = []
-    for name, shader in SHADERS.items():
+    for name in targets:
+        shader = SHADERS[name]
         size = 9 if name in ("brass_aged", "traffic_cone_pvc") else 10
         graph = MaterialMakerGraph(name, size=size)
         graph.build_pbr_graph(shader, global_code=GLOBAL_FUNCS)

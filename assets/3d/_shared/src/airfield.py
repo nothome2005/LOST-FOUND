@@ -3,6 +3,7 @@
 import math
 
 from airliner_model import build_airliner
+from find_mesh import lathe, rounded_box, sweep_tube, torus
 from modeling import box, cylinder, empty, material, mesh, panel, rings, sphere, tube
 
 
@@ -185,22 +186,336 @@ def _baggage_tug(root, m):
     box("WorkLightGlass", (-1.11, 0, 1.70), (.02, .15, .08), m["white"], root, .003)
 
 
+def _catmull_rom_chain(controls, samples_per_seg=8):
+    """Interpolate a smooth open spline through control points while keeping endpoints exact."""
+    pts = [list(p) for p in controls]
+    if len(pts) < 3:
+        return [tuple(p) for p in pts]
+    padded = [pts[0]] + pts + [pts[-1]]
+    out = []
+    for idx in range(len(pts) - 1):
+        p0, p1, p2, p3 = padded[idx], padded[idx + 1], padded[idx + 2], padded[idx + 3]
+        steps = samples_per_seg if idx < len(pts) - 2 else samples_per_seg + 1
+        for s in range(steps):
+            t = s / samples_per_seg
+            t2 = t * t
+            t3 = t2 * t
+            pos = tuple(
+                0.5 * (
+                    2.0 * p1[k]
+                    + (-p0[k] + p2[k]) * t
+                    + (2.0 * p0[k] - 5.0 * p1[k] + 4.0 * p2[k] - p3[k]) * t2
+                    + (-p0[k] + 3.0 * p1[k] - 3.0 * p2[k] + p3[k]) * t3
+                )
+                for k in range(3)
+            )
+            out.append(pos)
+    return out
+
+
+def _cable_reel_flange(cx, side_sign, mats, root):
+    """Build one planked, chamfered wooden cable reel flange with steel hub and tie-rod hardware."""
+    import bmesh
+    import bpy
+
+    wood_a, wood_b, wood_dark, steel, steel_dark, hazard = mats
+    zc = 0.56
+
+    # Smooth 48-seg chamfered wooden outer rim tire (r = 0.466..0.560, 7.0 cm thick with 8 mm edge bevels)
+    rim_profile = [
+        (0.466, -0.025),
+        (0.474, -0.035),
+        (0.550, -0.035),
+        (0.560, -0.025),
+        (0.560,  0.025),
+        (0.550,  0.035),
+        (0.474,  0.035),
+        (0.466,  0.025),
+        (0.466, -0.025),
+    ]
+    lathe(
+        "ReelOuterRim",
+        rim_profile,
+        wood_a,
+        root,
+        pos=(cx, 0.0, zc),
+        segments=48,
+        axis="X",
+        split_angle=35.0,
+        cap_bottom=False,
+        cap_top=False,
+    )
+
+    # Dark inner recessed core backing ring (bored at r=0.048 so center axle is genuinely see-through hollow)
+    core_disc_profile = [
+        (0.048, -0.019),
+        (0.472, -0.019),
+        (0.472,  0.019),
+        (0.048,  0.019),
+        (0.048, -0.019),
+    ]
+    lathe(
+        "FlangeCore",
+        core_disc_profile,
+        wood_dark,
+        root,
+        pos=(cx, 0.0, zc),
+        segments=40,
+        axis="X",
+        split_angle=35.0,
+        cap_bottom=False,
+        cap_top=False,
+    )
+
+    def _extrude_plank_poly(poly_yz, mat):
+        bm = bmesh.new()
+        bot_v = [bm.verts.new((cx - 0.031, y, z)) for y, z in poly_yz]
+        top_v = [bm.verts.new((cx + 0.031, y, z)) for y, z in poly_yz]
+        bm.faces.new(tuple(reversed(bot_v)))
+        bm.faces.new(tuple(top_v))
+        n_v = len(poly_yz)
+        for v_i in range(n_v):
+            v_j = (v_i + 1) % n_v
+            bm.faces.new((bot_v[v_i], bot_v[v_j], top_v[v_j], top_v[v_i]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        mesh_data = bpy.data.meshes.new("FlangePlank")
+        bm.to_mesh(mesh_data)
+        bm.free()
+        mesh_data.materials.append(mat)
+        p_obj = bpy.data.objects.new("FlangePlank", mesh_data)
+        bpy.context.collection.objects.link(p_obj)
+        p_obj.parent = root
+        mod = p_obj.modifiers.new("Bevel", "BEVEL")
+        mod.width = 0.0040
+        mod.segments = 2
+        mod.limit_method = "ANGLE"
+        mod.angle_limit = math.radians(32.0)
+
+    # Seven vertical beveled timber planks trimmed inside outer rim (center plank split around hollow r=0.048 axle)
+    r_clip = 0.474
+    r_bore = 0.048
+    plank_pitch = 0.132
+    plank_w = 0.124
+    for idx in range(-3, 4):
+        yc = idx * plank_pitch
+        y0 = max(-r_clip + 0.008, yc - plank_w * 0.5)
+        y1 = min(r_clip - 0.008, yc + plank_w * 0.5)
+        if y1 - y0 < 0.02:
+            continue
+        p_mat = wood_a if (idx % 2 == 0) else wood_b
+        samples = 10
+        arc_top = []
+        arc_bot = []
+        for s in range(samples + 1):
+            yy = y0 + (y1 - y0) * (s / samples)
+            zz = math.sqrt(max(0.0, r_clip * r_clip - yy * yy))
+            arc_top.append((yy, zc + zz))
+            arc_bot.append((yy, zc - zz))
+        if idx == 0:
+            bore_top = [(y1, zc + 0.001)]
+            bore_bot = [(y0, zc - 0.001)]
+            bore_arc_u = [
+                (r_bore * math.cos(a), zc + r_bore * math.sin(a))
+                for a in [math.pi * (s / 8.0) for s in range(9)]
+            ]
+            bore_arc_l = [
+                (r_bore * math.cos(a), zc + r_bore * math.sin(a))
+                for a in [math.pi + math.pi * (s / 8.0) for s in range(9)]
+            ]
+            _extrude_plank_poly(arc_top + bore_top + bore_arc_u + [(y0, zc + 0.001)], p_mat)
+            _extrude_plank_poly(bore_bot + bore_arc_l + [(y1, zc - 0.001)] + list(reversed(arc_bot)), p_mat)
+        else:
+            _extrude_plank_poly(arc_top + list(reversed(arc_bot)), p_mat)
+
+    # Stepped bolted steel center hub plate on the outer face
+    hub_x = cx + side_sign * 0.031
+    hub_profile = [
+        (0.047, 0.0),
+        (0.146, 0.0),
+        (0.146, side_sign * 0.007),
+        (0.138, side_sign * 0.012),
+        (0.082, side_sign * 0.012),
+        (0.075, side_sign * 0.022),
+        (0.050, side_sign * 0.022),
+        (0.047, 0.0),
+    ]
+    if side_sign < 0:
+        hub_profile = list(reversed(hub_profile))
+    lathe(
+        "AxlePlate",
+        hub_profile,
+        steel_dark,
+        root,
+        pos=(hub_x, 0.0, zc),
+        segments=28,
+        axis="X",
+        split_angle=35.0,
+        cap_bottom=False,
+        cap_top=False,
+    )
+    for b_idx in range(4):
+        ang = b_idx * math.tau / 4.0 + math.pi * 0.25
+        by = math.cos(ang) * 0.112
+        bz = zc + math.sin(ang) * 0.112
+        cylinder("HubBolt", (hub_x + side_sign * 0.014, by, bz), 0.011, 0.010, steel, root, axis="X", sides=6)
+
+    # Six symmetrical tie-rod washers, hex nuts, and threaded rod stubs centered cleanly in planks
+    for t_idx in range(6):
+        ang = t_idx * math.tau / 6.0
+        ty = math.cos(ang) * 0.295
+        tz = zc + math.sin(ang) * 0.295
+        cylinder("TieWasher", (hub_x + side_sign * 0.003, ty, tz), 0.026, 0.005, steel_dark, root, axis="X", sides=18)
+        cylinder("TieNut", (hub_x + side_sign * 0.012, ty, tz), 0.017, 0.016, steel, root, axis="X", sides=6)
+        cylinder("TieStud", (hub_x + side_sign * 0.022, ty, tz), 0.010, 0.010, steel_dark, root, axis="X", sides=12)
+
+    # Riveted industrial spec/voltage identification placard on the outer flange face
+    tag_x = cx + side_sign * 0.034
+    rounded_box("SpecTagBase", (tag_x, 0.0, zc + 0.365), (0.006, 0.118, 0.056), steel_dark, root, bevel=0.0018, segments=2)
+    rounded_box("SpecTagPlate", (tag_x + side_sign * 0.0025, 0.0, zc + 0.365), (0.003, 0.104, 0.042), hazard, root, bevel=0.001, segments=2)
+    for sy in (-0.045, 0.045):
+        for sz in (-0.015, 0.015):
+            cylinder("SpecRivet", (tag_x + side_sign * 0.0045, sy, zc + 0.365 + sz), 0.0028, 0.003, steel, root, axis="X", sides=8)
+
+
 def _cable_reel(root, m):
-    for x in (-.30, .30):
-        cylinder("ReelFlange", (x, 0, .56), .56, .07, m["wood"], root, axis="X", sides=20)
-        cylinder("FlangeRim", (x * 1.06, 0, .56), .50, .075, m["wood_dark"], root,
-                 axis="X", sides=20)
-    cylinder("ReelCore", (0, 0, .56), .20, .56, m["wood_dark"], root, axis="X", sides=14)
-    cylinder("CableWind", (0, 0, .56), .40, .50, m["rubber"], root, axis="X", sides=18)
-    for x in (-.345, .345):
-        cylinder("AxlePlate", (x, 0, .56), .12, .02, m["steel_dark"], root, axis="X", sides=12)
-    cylinder("Axle", (0, 0, .56), .045, .78, m["steel"], root, axis="X", sides=8)
-    for i in range(6):
-        a = i * math.tau / 6
-        cylinder("FlangeBolt", (.345, math.cos(a) * .30, .56 + math.sin(a) * .30),
-                 .02, .025, m["steel_dark"], root, axis="X", sides=6)
-    tube("CableTail", [(.20, -.38, .30), (.45, -.50, .12), (.70, -.42, .04)],
-         .035, m["rubber"], root, sides=8)
+    wood_b = material("reel_wood_alt", "846239", 0.80, 0.0)
+    rubber_jacket = material("reel_cable_jacket", "24272b", 0.54, 0.04)
+    rubber_inner = material("reel_cable_core", "17191b", 0.82, 0.0)
+    hazard_band = material("reel_cable_tape", "d99b26", 0.48, 0.05)
+    copper_pin = material("reel_copper", "c4733c", 0.35, 0.86)
+    zc = 0.56
+
+    flange_mats = (m["wood"], wood_b, m["wood_dark"], m["steel"], m["steel_dark"], hazard_band)
+    _cable_reel_flange(-0.305, -1.0, flange_mats, root)
+    _cable_reel_flange(0.305, 1.0, flange_mats, root)
+
+    # Hollow-bored inner wooden drum barrel & longitudinal stave ribs peeking near flanges
+    barrel_profile = [
+        (0.048, -0.280),
+        (0.225, -0.280),
+        (0.225,  0.280),
+        (0.048,  0.280),
+        (0.048, -0.280),
+    ]
+    lathe("ReelCore", barrel_profile, m["wood_dark"], root, pos=(0.0, 0.0, zc), segments=28, axis="X",
+          split_angle=35.0, cap_bottom=False, cap_top=False)
+    for s_idx in range(16):
+        ang = s_idx * math.tau / 16.0
+        ry = math.cos(ang) * 0.226
+        rz = zc + math.sin(ang) * 0.226
+        stave = rounded_box("DrumStave", (0.0, ry, rz), (0.556, 0.040, 0.014), m["wood"], root, bevel=0.003, segments=2)
+        stave.rotation_euler.x = ang - math.pi * 0.5
+
+    # Hollow flanged steel center axle tube & end retaining collars
+    axle_profile = [
+        (0.032, -0.394),
+        (0.035, -0.397),
+        (0.045, -0.397),
+        (0.048, -0.394),
+        (0.048,  0.394),
+        (0.045,  0.397),
+        (0.035,  0.397),
+        (0.032,  0.394),
+        (0.032, -0.394),
+    ]
+    lathe("AxlePipe", axle_profile, m["steel"], root, pos=(0.0, 0.0, zc), segments=28, axis="X",
+          split_angle=35.0, cap_bottom=False, cap_top=False)
+    for ax in (-0.378, 0.378):
+        torus("AxleCollar", (ax, 0.0, zc), 0.050, 0.007, m["steel_dark"], root, major_seg=24, minor_seg=8, axis="X")
+
+    # Inner coiled cable backing drum (prevents any light leaks between outer cable coils)
+    core_profile = [
+        (0.330, -0.264),
+        (0.356, -0.258),
+        (0.366, -0.240),
+        (0.366,  0.240),
+        (0.356,  0.258),
+        (0.330,  0.264),
+    ]
+    lathe("CableCoreWrap", core_profile, rubber_inner, root, pos=(0.0, 0.0, zc), segments=36, axis="X", split_angle=45.0)
+
+    # Layer 1: Full-width tightly wound thick rubber power cable coils (11.5 turns)
+    r_cab = 0.0215
+    pts_layer1 = []
+    n1 = 276
+    x1_start, x1_end = -0.244, 0.246
+    turns1 = 11.5
+    for idx in range(n1 + 1):
+        u = idx / n1
+        xx = x1_start + (x1_end - x1_start) * u
+        th = u * turns1 * math.tau
+        yy = 0.378 * math.cos(th)
+        zz = zc + 0.378 * math.sin(th)
+        pts_layer1.append((xx, yy, zz))
+    sweep_tube("CableCoilsInner", pts_layer1, r_cab, rubber_jacket, root, sides=12, cap=True, smooth=True, split_angle=50.0)
+
+    # Layer 2 + Unspooled Tail: Partial second coil layer peeling downward between flanges onto apron
+    pts_layer2 = []
+    n2 = 160
+    x2_start, x2_end = -0.238, 0.090
+    turns2 = 7.45  # ends near theta = 0.90*pi -> tangent heads forward-down (-Y, -Z) clear of drum & flange
+    for idx in range(n2 + 1):
+        u = idx / n2
+        xx = x2_start + (x2_end - x2_start) * u
+        th = u * turns2 * math.tau
+        rad = 0.415 if u < 0.92 else 0.415 + 0.010 * ((u - 0.92) / 0.08)
+        yy = rad * math.cos(th)
+        zz = zc + rad * math.sin(th)
+        pts_layer2.append((xx, yy, zz))
+
+    # Catenary payout from inner drum gap down to concrete ground, curving gradually around front rim (zero flange clip)
+    tail_ctrl = [
+        pts_layer2[-1],
+        (0.115, -0.460, 0.420),
+        (0.148, -0.525, 0.175),
+        (0.205, -0.585, 0.046),
+        (0.300, -0.628, r_cab),
+        (0.455, -0.618, r_cab),
+        (0.645, -0.505, r_cab + 0.002),
+        (0.795, -0.365, 0.035),
+    ]
+    tail_curve = _catmull_rom_chain(tail_ctrl, samples_per_seg=8)
+    sweep_tube(
+        "CableCoilsOuterAndTail",
+        pts_layer2 + tail_curve[1:],
+        r_cab,
+        rubber_jacket,
+        root,
+        sides=12,
+        cap=True,
+        smooth=True,
+        split_angle=50.0,
+    )
+
+    # Industrial heavy-duty booted shore-power plug cleanly capping the unspooled cable tail
+    end_pos = tail_curve[-1]
+    prev_pos = tail_curve[-4]
+    dx = end_pos[0] - prev_pos[0]
+    dy = end_pos[1] - prev_pos[1]
+    plug_yaw = math.atan2(dy, dx)
+    plug_axis = empty("CablePlug", end_pos, root)
+    plug_axis.rotation_euler = (0.0, math.pi * 0.5, plug_yaw)
+    # Tapered strain-relief rubber boot & collar
+    boot_profile = [
+        (0.0218, -0.020),
+        (0.0230, -0.006),
+        (0.0265,  0.008),
+        (0.0320,  0.024),
+        (0.0355,  0.034),
+        (0.0355,  0.088),
+        (0.0380,  0.094),
+        (0.0380,  0.118),
+        (0.0310,  0.118),
+        (0.0300,  0.102),
+        (0.0010,  0.102),
+    ]
+    lathe("CablePlugBody", boot_profile, m["rubber"], plug_axis, segments=20, split_angle=40.0)
+    cylinder("PlugWarningBand", (0.0, 0.0, 0.044), 0.0365, 0.016, hazard_band, plug_axis, sides=20)
+    cylinder("PlugBrassCollar", (0.0, 0.0, 0.072), 0.0365, 0.012, m["brass"], plug_axis, sides=20)
+    for p_idx in range(3):
+        ang = p_idx * math.tau / 3.0 + 0.35
+        cylinder("PlugPin", (math.cos(ang) * 0.014, math.sin(ang) * 0.014, 0.116),
+                 0.0042, 0.028, copper_pin, plug_axis, sides=10)
 
 
 def _build_yard_tire(name, pos, yaw, mats, parent):

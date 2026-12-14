@@ -105,18 +105,18 @@ func is_door_available() -> bool:
 func get_door_name() -> String:
 	var cleared: int = count_archivable()
 	if cleared > 0:
-		return "Conveyor Output Tray  ·  %d cleared" % cleared
-	return "Conveyor Output Tray  ·  %d staged" % count_total()
+		return "Output tray  ·  %d cleared" % cleared
+	return "Output tray  ·  %d staged" % count_total()
 
 
 func get_door_prompt() -> String:
 	var cleared: int = count_archivable()
 	if cleared > 0:
-		return "E  ·  Batch-send %d cleared bag(s) to Archive Lift" % cleared
+		return "E  ·  Archive all cleared bags"
 	var bench: Node = get_tree().get_first_node_in_group(&"workbench")
 	if is_instance_valid(bench) and not is_instance_valid(bench.get("item")):
-		return "E  ·  Send next bag to Workbench"
-	return "Workbench occupied  ·  Pick up a bag directly"
+		return "E  ·  Send next bag to bench"
+	return "Bench busy  ·  Pick up a bag"
 
 
 func toggle_door() -> void:

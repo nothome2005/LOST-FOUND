@@ -55,7 +55,7 @@ _subresources={
 "Trash bin galvanized": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/trash_bin_metal.tres",
-"use_external/path": "res://resources/materials/world/trash_bin_metal.tres"
+"use_external/path": "uid://ca8wjwacbklv0"
 }
 }
 }

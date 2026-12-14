@@ -12,6 +12,8 @@ signal entry_selected(entry_id: StringName)
 
 @onready var _icon_frame: Control = %IconFrame
 @onready var _item_icon: TextureRect = %ItemIcon
+## Text and progress are hidden for unidentified silhouettes.
+@onready var _entry_details: VBoxContainer = %EntryDetails
 @onready var _title_label: Label = %TitleLabel
 @onready var _badge_label: Label = %BadgeLabel
 @onready var _sub_label: Label = %SubLabel
@@ -50,7 +52,11 @@ func configure(
 ) -> void:
 	entry_id = id
 	_is_unlocked = unlocked
-	_title_label.text = title
+	_entry_details.visible = not title.is_empty() or icon_texture == null
+	_title_label.text = title if not title.is_empty() else "?"
+	_badge_label.visible = not badge.is_empty()
+	_sub_label.visible = not subtitle.is_empty()
+	_status_label.visible = not status_text.is_empty()
 	_badge_label.text = badge
 	_sub_label.text = subtitle
 	_status_label.text = status_text

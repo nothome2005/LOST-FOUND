@@ -25,6 +25,8 @@ const TREE_EDGES: Array[Dictionary] = [
 ]
 const CATALOG_EDGES: Array[Dictionary] = [{"from": &"tape_player", "to": &"cassette_set", "idx": 0}]
 
+## Slide the container so it can keep centering the folder on resize.
+@onready var _center: CenterContainer = %Center
 @onready var _desk_stage: Control = %DeskStage
 @onready var _inspector_stack: Control = %InspectorStack
 @onready var _receipt_stack: Control = %ReceiptStack
@@ -33,8 +35,6 @@ const CATALOG_EDGES: Array[Dictionary] = [{"from": &"tape_player", "to": &"casse
 @onready var _tab_bestiary_btn: Button = %TabBestiaryButton
 @onready var _tab_achievements_btn: Button = %TabAchievementsButton
 @onready var _close_btn: Button = %CloseButton
-@onready var _board_heading: Label = %BoardHeading
-@onready var _legend_wrap: Control = %LegendWrap
 @onready var _panel_tree: Control = %PanelTree
 @onready var _panel_catalog: Control = %PanelCatalog
 @onready var _panel_bestiary: ScrollContainer = %PanelBestiary
@@ -48,13 +48,10 @@ const CATALOG_EDGES: Array[Dictionary] = [{"from": &"tape_player", "to": &"casse
 @onready var _tree_connectors: TechTreeConnectors = %TreeConnectors
 @onready var _catalog_connectors: TechTreeConnectors = %CatalogConnectors
 @onready var _balance_stamp_label: Label = %BalanceStampLabel
-@onready var _balance_sub_label: Label = %BalanceSubLabel
 @onready var _insp_category: Label = %InspCategory
 @onready var _insp_title: Label = %InspTitle
 @onready var _insp_desc: Label = %InspDesc
-@onready var _order_head: Label = %OrderHead
-@onready var _spec_keys: Array[Label] = [%SpecKey0, %SpecKey1, %SpecKey2]
-@onready var _insp_id: Label = %InspId
+@onready var _spec_keys: Array[Label] = [%SpecKey1, %SpecKey2]
 @onready var _insp_price: Label = %InspPrice
 @onready var _insp_status: Label = %InspStatus
 @onready var _reqs_head: Label = %ReqsHead
@@ -79,6 +76,8 @@ var _bestiary_cards: Dictionary[StringName, DossierEntryCard] = {}
 var _bestiary_icons: Dictionary[StringName, Texture2D] = {}
 var _bestiary_insp_material: ShaderMaterial
 var _achievement_cards: Dictionary[StringName, DossierEntryCard] = {}
+## Each equipment tab remembers its last selection.
+var _tab_selection: Dictionary[StringName, StringName] = {&"tree": &"turtle", &"catalog": &"uv_light"}
 var _selected_id: StringName = &"turtle"
 var _selected_bestiary_id: StringName = &"alarm_clock"
 var _selected_achievement_id: StringName = &"first_bag"
@@ -93,8 +92,6 @@ var _displayed_balance: int = -1
 var _active_tab: StringName = &"tree"
 var _tutorial_selection: StringName = &""
 var _is_closing: bool = false
-var _desk_rest_pos: Vector2 = Vector2.ZERO
-var _desk_rest_cached: bool = false
 
 
 func get_catalog_tab() -> Control:
@@ -163,13 +160,11 @@ func _ready() -> void:
 	for tab_key: StringName in _tab_buttons:
 		var btn: Button = _tab_buttons[tab_key]
 		btn.pressed.connect(func() -> void: _switch_tab(tab_key, true))
-		UiFeedback.attach_button(btn, 1.03, 0.97, 0.10, true)
 	_close_btn.pressed.connect(close)
 	_buy_btn.pressed.connect(func() -> void: _attempt_purchase(_selected_id))
 	UiFeedback.attach_button(_close_btn, 1.03, 0.97, 0.10, true)
 	UiFeedback.attach_button(_buy_btn, 1.03, 0.97, 0.10, true)
 
-	_tab_bestiary_btn.text = "[03] BESTIARY (%d)" % (FindItemRegistry.ALL_ITEM_IDS.size() + FindItemRegistry.SECRET_ITEM_IDS.size())
 	_build_bestiary_and_achievement_cards()
 
 	if _economy != null:
@@ -189,6 +184,7 @@ func open() -> void:
 		return
 	_is_closing = false
 	_tutorial_selection = &""
+	modulate.a = 0.0
 	visible = true
 	_refresh_all()
 	_queue_redraw_connectors()
@@ -200,22 +196,21 @@ func close() -> void:
 		return
 	_is_closing = true
 	_kill_tween(_folder_tween)
-	var base_pos: Vector2 = _desk_rest_pos if _desk_rest_cached else _desk_stage.position
 	_desk_stage.pivot_offset = _desk_stage.size * 0.5
 	_folder_tween = create_tween().set_parallel(true)
 	_folder_tween.tween_property(_desk_stage, "scale", Vector2(0.94, 0.94), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_folder_tween.tween_property(_desk_stage, "position:y", base_pos.y + 18.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_folder_tween.tween_property(_center, "position:y", 18.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_folder_tween.tween_property(_desk_stage, "modulate:a", 0.0, 0.15)
-	_tween_backdrop(_folder_tween, 0.0, 0.0, 0.15)
+	_folder_tween.tween_property(self, "modulate:a", 0.0, 0.15)
 	_folder_tween.finished.connect(_finish_close, CONNECT_ONE_SHOT)
 
 
 func _finish_close() -> void:
 	_is_closing = false
 	visible = false
+	modulate.a = 1.0
 	_reset_animated_cards()
-	if _desk_rest_cached:
-		_desk_stage.position = _desk_rest_pos
+	_center.position.y = 0.0
 	_desk_stage.scale = Vector2.ONE
 	_desk_stage.modulate.a = 1.0
 	_inspector_stack.modulate.a = 1.0
@@ -227,12 +222,9 @@ func _play_entrance() -> void:
 	if not visible or _is_closing:
 		return
 	_kill_tween(_folder_tween)
-	if not _desk_rest_cached:
-		_desk_rest_pos = _desk_stage.position
-		_desk_rest_cached = true
 	_desk_stage.pivot_offset = _desk_stage.size * 0.5
 	_desk_stage.scale = Vector2(0.92, 0.92)
-	_desk_stage.position = _desk_rest_pos + Vector2(0.0, 26.0)
+	_center.position.y = 26.0
 	_desk_stage.modulate.a = 0.0
 	var insp_target_x: float = _inspector_stack.position.x
 	_inspector_stack.modulate.a = 0.0
@@ -240,15 +232,11 @@ func _play_entrance() -> void:
 
 	_folder_tween = create_tween().set_parallel(true)
 	_folder_tween.tween_property(_desk_stage, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_folder_tween.tween_property(_desk_stage, "position:y", _desk_rest_pos.y, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_folder_tween.tween_property(_center, "position:y", 0.0, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_folder_tween.tween_property(_desk_stage, "modulate:a", 1.0, 0.20)
 	_folder_tween.tween_property(_inspector_stack, "position:x", insp_target_x, 0.24).set_delay(0.06).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_folder_tween.tween_property(_inspector_stack, "modulate:a", 1.0, 0.20).set_delay(0.06)
-	var mat: ShaderMaterial = material as ShaderMaterial
-	if mat != null:
-		mat.set_shader_parameter(&"blur_amount", 0.0)
-		mat.set_shader_parameter(&"vignette_opacity", 0.0)
-		_tween_backdrop(_folder_tween, 2.3, 0.72, 0.24)
+	_folder_tween.tween_property(self, "modulate:a", 1.0, 0.16)
 	_folder_tween.finished.connect(_queue_redraw_connectors, CONNECT_ONE_SHOT)
 	_animate_tab_cards(_active_tab, 0.06)
 	_animate_inspector_refresh()
@@ -258,19 +246,14 @@ func _switch_tab(tab_key: StringName, animate: bool) -> void:
 	if animate and _active_tab == tab_key:
 		return
 	var slide_dir: float = 1.0 if int(TAB_ORDER.get(tab_key, 0)) >= int(TAB_ORDER.get(_active_tab, 0)) else -1.0
+	if _tab_selection.has(_active_tab):
+		_tab_selection[_active_tab] = _selected_id
 	_active_tab = tab_key
+	if _tab_selection.has(tab_key):
+		_selected_id = _tab_selection[tab_key]
 	for k: StringName in _tab_panels:
 		_tab_panels[k].visible = (k == tab_key)
 		_apply_tab_style(_tab_buttons[k], k == tab_key)
-	_legend_wrap.visible = tab_key in [&"tree", &"catalog"]
-
-	var headings: Dictionary[StringName, String] = {
-		&"tree": "[01] AUTOMATION TREE (15)",
-		&"catalog": "[02] TOOLS & AMENITIES (8)",
-		&"bestiary": "[03] ITEM BESTIARY (%d)" % (FindItemRegistry.ALL_ITEM_IDS.size() + FindItemRegistry.SECRET_ITEM_IDS.size()),
-		&"achievements": "[04] ACHIEVEMENTS (12)",
-	}
-	_board_heading.text = headings.get(tab_key, "")
 	_queue_redraw_connectors()
 	_refresh_selection_and_inspector()
 	if not animate:
@@ -278,20 +261,11 @@ func _switch_tab(tab_key: StringName, animate: bool) -> void:
 
 	_kill_tween(_tab_tween)
 	var panel: Control = _tab_panels[tab_key]
-	var btn: Button = _tab_buttons[tab_key]
 	panel.position.x = 24.0 * slide_dir
 	panel.modulate.a = 0.0
-	_board_heading.modulate.a = 0.15
-	btn.pivot_offset = btn.size * 0.5
-	btn.scale = Vector2(1.06, 1.06)
 	_tab_tween = create_tween().set_parallel(true)
 	_tab_tween.tween_property(panel, "position:x", 0.0, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tab_tween.tween_property(panel, "modulate:a", 1.0, 0.18)
-	_tab_tween.tween_property(_board_heading, "modulate:a", 1.0, 0.18)
-	_tab_tween.tween_property(btn, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	if _legend_wrap.visible:
-		_legend_wrap.modulate.a = 0.0
-		_tab_tween.tween_property(_legend_wrap, "modulate:a", 1.0, 0.20).set_delay(0.05)
 	_tab_tween.finished.connect(_queue_redraw_connectors, CONNECT_ONE_SHOT)
 	_animate_tab_cards(tab_key, 0.02)
 	_animate_inspector_refresh()
@@ -300,7 +274,7 @@ func _switch_tab(tab_key: StringName, animate: bool) -> void:
 func _apply_tab_style(btn: Button, selected: bool) -> void:
 	var st: StyleBox = tab_selected_style if selected else tab_unselected_style
 	if st != null:
-		for prop: StringName in [&"normal", &"hover", &"pressed"]:
+		for prop: StringName in [&"normal", &"pressed"]:
 			btn.add_theme_stylebox_override(prop, st)
 
 
@@ -325,13 +299,13 @@ func _attempt_purchase(id: StringName) -> void:
 	if prod == null:
 		return
 	if _economy.purchase_equipment(id):
-		var msg: String = "> GROUND VACUUM: Baggage Turtle dismantled for turbine." if id == &"vacuum" else "> Installed: %s (-%d CR)." % [prod.display_name, prod.price]
+		var msg: String = "Vacuum installed · Turtle dismantled" if id == &"vacuum" else "%s installed · −%d CR" % [prod.display_name, prod.price]
 		_show_toast_log(msg, true)
 		_pop(_receipt_stack, 1.08, 0.24)
 		_pop(_buy_btn, 1.1, 0.22)
 		_pop(_nodes_by_id.get(id) as Control, 1.11, 0.28)
 	else:
-		_show_toast_log("> Order declined (%s)." % prod.display_name, false)
+		_show_toast_log("Order declined · %s" % prod.display_name, false)
 
 
 func _show_toast_log(message: String, is_success: bool) -> void:
@@ -345,7 +319,7 @@ func _show_toast_log(message: String, is_success: bool) -> void:
 	_toast_tween = create_tween().set_parallel(true)
 	_toast_tween.tween_property(_toast_log, "modulate:a", 1.0, 0.14)
 	_toast_tween.tween_property(_toast_log, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_toast_tween.tween_property(_toast_log, "modulate", Color.WHITE, 0.65).set_delay(0.25)
+	_toast_tween.tween_property(_toast_log, "modulate:a", 0.0, 0.35).set_delay(3.0)
 
 
 func _reset_animated_cards() -> void:
@@ -451,8 +425,7 @@ func _update_balance_display(target_balance: int) -> void:
 
 
 func _set_balance_text(val: int) -> void:
-	_balance_stamp_label.text = "CREDITS: %d CR" % val
-	_balance_sub_label.text = "%d CR" % val
+	_balance_stamp_label.text = "%d CR" % val
 
 
 func _refresh_selection_and_inspector() -> void:
@@ -463,7 +436,7 @@ func _refresh_selection_and_inspector() -> void:
 		_refresh_achievement_inspector()
 		return
 
-	_set_inspector_chrome("REQUISITION SPECS", ["Module ID:", "Cost:", "Status:"], "PREREQUISITES", true)
+	_set_inspector_chrome(["Cost:", "Status:"], "REQUIRES", true)
 	_insp_icon.visible = true
 	_insp_icon.material = null
 	for id: StringName in _nodes_by_id:
@@ -474,12 +447,10 @@ func _refresh_selection_and_inspector() -> void:
 		return
 	var prod: EquipmentProduct = card.get_product()
 	var state_key: StringName = card.get_state_key()
-	_set_inspector_fields(prod.category.to_upper(), prod.display_name, prod.description, '&"%s"' % String(prod.id), "%d CR" % prod.price, _status_text(state_key))
+	_set_inspector_fields(prod.category.to_upper(), prod.display_name, prod.description, "%d CR" % prod.price, _status_text(state_key))
 	_insp_icon.texture = card.icon_texture
 
 	var req_entries: Array[Dictionary] = _build_requirement_entries(prod)
-	if req_entries.is_empty():
-		req_entries = [{"text": "Base module (no prerequisites)", "color": COLOR_INK, "icon": null}]
 	_set_req_rows(req_entries)
 
 	var balance: int = _economy.balance if _economy != null else 0
@@ -487,7 +458,7 @@ func _refresh_selection_and_inspector() -> void:
 	match state_key:
 		&"owned": _buy_btn.text = "INSTALLED"
 		&"dismantled": _buy_btn.text = "DISMANTLED (VACUUM)"
-		&"locked": _buy_btn.text = "PREREQUISITE REQUIRED"
+		&"locked": _buy_btn.text = "LOCKED"
 		_: _buy_btn.text = "NEED %d MORE CR" % (prod.price - balance) if balance < prod.price else "INSTALL · %d CR" % prod.price
 
 
@@ -580,11 +551,11 @@ func _get_bestiary_icon(item_id: StringName) -> Texture2D:
 
 
 func _refresh_bestiary_cards() -> void:
-	_refresh_bestiary_group(FindItemRegistry.ALL_ITEM_IDS, _bestiary_std_header, "STANDARD PASSENGER EFFECTS", "???", "---", "Uncataloged Effect", "[ UNDISCOVERED ]")
-	_refresh_bestiary_group(FindItemRegistry.SECRET_ITEM_IDS, _bestiary_sec_header, "CLASSIFIED ANOMALIES", "CLASSIFIED", "???", "Classified Anomaly", "[ CLASSIFIED ]")
+	_refresh_bestiary_group(FindItemRegistry.ALL_ITEM_IDS, _bestiary_std_header, "PERSONAL EFFECTS")
+	_refresh_bestiary_group(FindItemRegistry.SECRET_ITEM_IDS, _bestiary_sec_header, "ANOMALIES")
 
 
-func _refresh_bestiary_group(ids: Array[StringName], header: Label, title: String, h_name: String, h_val: String, h_cat: String, h_tag: String) -> void:
+func _refresh_bestiary_group(ids: Array[StringName], header: Label, title: String) -> void:
 	var found: int = 0
 	for item_id: StringName in ids:
 		var discovered: bool = _economy != null and _economy.is_item_discovered(item_id)
@@ -593,7 +564,7 @@ func _refresh_bestiary_group(ids: Array[StringName], header: Label, title: Strin
 		var data: FindItemData = FindItemRegistry.get_item_data(item_id)
 		var card: DossierEntryCard = _bestiary_cards.get(item_id) as DossierEntryCard
 		if card != null:
-			card.configure(item_id, data.display_name if discovered else h_name, "%d CR" % data.base_value if discovered else h_val, data.category if discovered else h_cat, "[ CATALOGED ]" if discovered else h_tag, discovered, _get_bestiary_icon(item_id))
+			card.configure(item_id, data.display_name if discovered else "", "%d CR" % data.base_value if discovered else "", data.category if discovered else "", "", discovered, _get_bestiary_icon(item_id))
 	header.text = "%s (%d / %d)" % [title, found, ids.size()]
 
 
@@ -607,8 +578,8 @@ func _refresh_achievement_cards() -> void:
 			unlocked_count += 1
 		var card: DossierEntryCard = _achievement_cards.get(aid) as DossierEntryCard
 		if card != null:
-			card.configure(aid, String(entry["title"]), "%d/%d" % [int(entry["progress"]), int(entry["target"])], String(entry["cond"]), "[ UNLOCKED ]" if unlocked else "[ IN PROGRESS ]", unlocked)
-	_achievements_summary.text = "SERVICE COMMENDATIONS: %d / %d UNLOCKED" % [unlocked_count, entries.size()]
+			card.configure(aid, String(entry["title"]), "%d/%d" % [int(entry["progress"]), int(entry["target"])], String(entry["cond"]), "UNLOCKED" if unlocked else "", unlocked)
+	_achievements_summary.text = "%d / %d UNLOCKED" % [unlocked_count, entries.size()]
 
 
 func _refresh_bestiary_inspector() -> void:
@@ -618,7 +589,7 @@ func _refresh_bestiary_inspector() -> void:
 	var discovered: bool = _economy != null and _economy.is_item_discovered(_selected_bestiary_id)
 	var is_secret: bool = FindItemRegistry.SECRET_ITEM_IDS.has(_selected_bestiary_id)
 
-	_set_inspector_chrome("ARCHIVE RECORD", ["Item ID:", "Base Value:", "Rarity:"], "HANDLING NOTES", false)
+	_set_inspector_chrome(["Value:", "Rarity:"], "NOTES", false)
 	var icon_tex: Texture2D = _get_bestiary_icon(_selected_bestiary_id)
 	_insp_icon.visible = (icon_tex != null)
 	_insp_icon.texture = icon_tex
@@ -632,14 +603,15 @@ func _refresh_bestiary_inspector() -> void:
 	_set_inspector_fields(
 		"CLASSIFIED ANOMALY" if is_secret else data.category.to_upper(),
 		data.display_name if discovered else ("Classified Item" if is_secret else "Undiscovered Item"),
-		data.description if (discovered and data.description != "") else "Inspect luggage in the hangar to discover and catalog this item.",
-		String(data.id) if discovered else "???",
+		data.description if (discovered and data.description != "") else "Search luggage to discover this item.",
 		"%d CR" % data.base_value if discovered else "---",
 		{1: "TYPICAL", 2: "UNCOMMON", 3: "RARE"}.get(data.rarity, "ITEM") if discovered else "UNKNOWN"
 	)
-	var rows: Array[Dictionary] = [{"text": "Material: %s" % data.material_type.capitalize() if discovered else "Status: Not yet cataloged", "color": COLOR_INK, "icon": null}]
+	var rows: Array[Dictionary] = []
+	if discovered:
+		rows.append({"text": "Material: %s" % data.material_type.capitalize(), "color": COLOR_INK, "icon": null})
 	if discovered and data.protected_shipment:
-		rows.append({"text": "[!] Protected shipment (operator review)", "color": COLOR_ERR, "icon": null})
+		rows.append({"text": "[!] Protected · Manual review", "color": COLOR_ERR, "icon": null})
 	_set_req_rows(rows)
 
 
@@ -653,31 +625,30 @@ func _refresh_achievement_inspector() -> void:
 			selected = entry
 			break
 	var unlocked: bool = bool(selected.get("unlocked", false))
-	_set_inspector_chrome("COMMENDATION RECORD", ["Award ID:", "Progress:", "Status:"], "REQUIREMENT", false)
+	_set_inspector_chrome(["Progress:", "Status:"], "REQUIREMENT", false)
 	_insp_icon.visible = false
 	_insp_icon.material = null
-	_set_inspector_fields("SERVICE COMMENDATION", String(selected.get("title", "Achievement")), String(selected.get("desc", "")), String(selected.get("id", "")), "%d / %d" % [int(selected.get("progress", 0)), int(selected.get("target", 1))], "UNLOCKED" if unlocked else "LOCKED")
+	_set_inspector_fields("ACHIEVEMENT", String(selected.get("title", "Achievement")), String(selected.get("desc", "")), "%d / %d" % [int(selected.get("progress", 0)), int(selected.get("target", 1))], "UNLOCKED" if unlocked else "LOCKED")
 	_set_req_rows([{"text": "%s  %s" % ["[✓]" if unlocked else "[ ]", String(selected.get("cond", ""))], "color": COLOR_OK if unlocked else COLOR_INK, "icon": null}])
 
 
-func _set_inspector_chrome(order_head: String, keys: Array[String], reqs_head: String, show_buy: bool) -> void:
-	_order_head.text = order_head
+func _set_inspector_chrome(keys: Array[String], reqs_head: String, show_buy: bool) -> void:
 	for i: int in range(_spec_keys.size()):
 		_spec_keys[i].text = keys[i]
 	_reqs_head.text = reqs_head
 	_stamp_btn_wrap.visible = show_buy
 
 
-func _set_inspector_fields(cat: String, title: String, desc: String, id_txt: String, price_txt: String, status_txt: String) -> void:
+func _set_inspector_fields(cat: String, title: String, desc: String, price_txt: String, status_txt: String) -> void:
 	_insp_category.text = cat
 	_insp_title.text = title
 	_insp_desc.text = desc
-	_insp_id.text = id_txt
 	_insp_price.text = price_txt
 	_insp_status.text = status_txt
 
 
 func _set_req_rows(entries: Array[Dictionary]) -> void:
+	_reqs_box.visible = not entries.is_empty()
 	for i: int in range(_req_rows.size()):
 		var has_entry: bool = i < entries.size()
 		_req_rows[i].visible = has_entry
@@ -691,13 +662,6 @@ func _set_req_rows(entries: Array[Dictionary]) -> void:
 		_req_labels[i].visible = true
 		_req_labels[i].text = String(entry["text"])
 		_req_labels[i].add_theme_color_override(&"font_color", entry.get("color", COLOR_INK))
-
-
-func _tween_backdrop(tw: Tween, blur: float, vig: float, dur: float) -> void:
-	var mat: ShaderMaterial = material as ShaderMaterial
-	if mat != null:
-		tw.tween_property(mat, "shader_parameter/blur_amount", blur, dur)
-		tw.tween_property(mat, "shader_parameter/vignette_opacity", vig, dur)
 
 
 func _pop(ctrl: Control, from_scale: float, dur: float) -> void:

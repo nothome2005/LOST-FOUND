@@ -2,6 +2,7 @@
 
 import math
 
+from find_mesh import lathe, loft, rounded_box, sweep_tube
 from modeling import box, cylinder, empty, material, mesh, panel, sphere, tube
 
 
@@ -945,43 +946,235 @@ def _traffic_cone(root, m):
 
 
 def _trash_bin(root, m):
-    # Classic corrugated sage-green galvanized metal garbage can with fluted domed lid.
-    _smooth_obj(cylinder("BaseSkirt", (0, 0, .024), .224, .048, m["bin_galv"], root, upper=.220, sides=48))
-    _smooth_obj(tube("BottomBead", [(math.cos(a * math.tau / 40) * .224, math.sin(a * math.tau / 40) * .224, .012)
-                                    for a in range(40)], .010, m["bin_galv"], root, sides=10, closed=True))
-    _smooth_obj(cylinder("Body", (0, 0, .308), .218, .53, m["bin_galv"], root, upper=.254, sides=48))
-    tilt = math.atan2(.036, .53)
-    for i in range(24):
-        ang = i * math.tau / 24
-        r = .235
-        _smooth_obj(cylinder("Flute", (math.cos(ang) * r, math.sin(ang) * r, .305),
-                             .0125, .44, m["bin_galv"], root, sides=10,
-                             upper=.0115)).rotation_euler = (0, -tilt, ang)
-    for z, r_band in ((.090, .221), (.515, .251)):
-        _smooth_obj(tube("SwageRing", [(math.cos(a * math.tau / 40) * r_band, math.sin(a * math.tau / 40) * r_band, z)
-                                       for a in range(40)], .008, m["bin_galv"], root, sides=8, closed=True))
-    _smooth_obj(tube("TopRolledRim", [(math.cos(a * math.tau / 48) * .258, math.sin(a * math.tau / 48) * .258, .572)
-                                      for a in range(48)], .013, m["bin_galv"], root, sides=12, closed=True))
-    # Riveted side carry handles
-    for sx in (-1, 1):
-        box("HandlePlate", (sx * .252, 0, .465), (.012, .095, .046), m["steel_dark"], root, .003)
-        _smooth_obj(tube("SideHandle", [
-            (sx * .250, -.042, .462),
-            (sx * .288, -.036, .442),
-            (sx * .288, .036, .442),
-            (sx * .250, .042, .462),
-        ], .009, m["steel"], root, sides=10))
-    # Stepped fluted galvanized dome lid with top center loop handle
-    _smooth_obj(cylinder("LidSkirt", (0, 0, .590), .266, .042, m["bin_galv"], root, upper=.262, sides=48))
-    _smooth_obj(cylinder("LidCone", (0, 0, .632), .262, .046, m["bin_galv"], root, upper=.195, sides=48))
-    for i in range(18):
-        ang = i * math.tau / 18
-        box("LidFlute", (math.cos(ang) * .228, math.sin(ang) * .228, .635),
-            (.068, .016, .012), m["bin_galv"], root, .003, rotation=(0, -.58, ang))
-    _smooth_obj(cylinder("LidStep", (0, 0, .666), .192, .024, m["bin_galv"], root, upper=.135, sides=48))
-    _smooth_obj(cylinder("LidCrown", (0, 0, .684), .136, .014, m["bin_galv"], root, upper=.122, sides=48))
-    _smooth_obj(tube("LidHandle", [(-.064, 0, .688), (-.056, 0, .732), (.056, 0, .732), (.064, 0, .688)],
-                     .009, m["steel_dark"], root, sides=10))
+    """Galvanized steel garbage can with stamped arched vertical flutes, D-ring drop handles, and low ribbed lid."""
+    import bmesh
+    import bpy
+    from mathutils import Vector
+
+    galv = m["bin_galv"]
+    bin_grp = empty("GalvanizedBin", (0.0, 0.0, 0.0), root)
+
+    # Unified continuous tapered galvanized body wall (z=0.002..0.564) with 24 stamped C1-smooth arched flutes
+    n_flutes = 24
+    u_samples = (-0.500, -0.390, -0.300, -0.215, -0.108, 0.000, 0.108, 0.215, 0.300, 0.390)
+    n_u = len(u_samples)
+    total_ang = n_flutes * n_u
+
+    # Ring specs: (z, r_offset_ring, flute_on)
+    # Tapered wall radius from bottom r=0.214 up to top rolled rim r=0.256
+    z_rings = [
+        (0.002,  0.000, False),  # Bottom fold inside
+        (0.007,  0.005, False),  # Rolled bottom bead outer lower
+        (0.013,  0.005, False),  # Rolled bottom bead outer upper
+        (0.017,  0.000, False),  # Lower foot collar start
+        (0.042,  0.000, False),  # Foot collar top
+        (0.047,  0.005, False),  # Lower pressed swage bead
+        (0.053,  0.000, False),
+        (0.062,  0.000, True),   # Flute bottom arch base
+        (0.067,  0.000, True),
+        (0.074,  0.000, True),
+        (0.082,  0.000, True),
+        (0.090,  0.000, True),   # Straight fluted wall start
+        (0.165,  0.000, True),
+        (0.255,  0.000, True),
+        (0.345,  0.000, True),
+        (0.418,  0.000, True),   # Flute top arch start
+        (0.426,  0.000, True),
+        (0.434,  0.000, True),
+        (0.441,  0.000, True),
+        (0.447,  0.000, True),   # Flute top arch peak
+        (0.455,  0.000, False),
+        (0.461,  0.004, False),  # Pressed upper shoulder swage bead
+        (0.467,  0.000, False),  # Upper smooth collar band (handle mount zone)
+        (0.514,  0.000, False),
+        (0.548,  0.003, False),  # Under-rim bead
+        (0.556,  0.006, False),  # Top rolled mouth lip
+        (0.564,  0.003, False),
+        (0.562, -0.005, False),  # Inner mouth lip curl
+        (0.530, -0.006, False),
+    ]
+
+    def _base_r(z):
+        t = max(0.0, min(1.0, (z - 0.017) / (0.556 - 0.017)))
+        return 0.214 + (0.256 - 0.214) * t
+
+    def _flute_bulge(u, z):
+        w_u = 0.300
+        if abs(u) >= w_u:
+            return 0.0
+        if 0.090 <= z <= 0.418:
+            v_end = 0.0
+        elif 0.062 < z < 0.090:
+            v_end = (0.090 - z) / (0.090 - 0.062)
+        elif 0.418 < z < 0.447:
+            v_end = (z - 0.418) / (0.447 - 0.418)
+        else:
+            return 0.0
+        r_arch = math.sqrt((u / w_u) ** 2 + v_end ** 2)
+        if r_arch >= 1.0:
+            return 0.0
+        return 0.0105 * 0.5 * (1.0 + math.cos(math.pi * r_arch))
+
+    bm = bmesh.new()
+    v_bot_center = bm.verts.new((0.0, 0.0, 0.002))
+    ring_verts = []
+    for z, r_ring_off, flute_on in z_rings:
+        r0 = _base_r(z) + r_ring_off
+        row = []
+        for f_idx in range(n_flutes):
+            for u in u_samples:
+                ang = (f_idx + 0.5 + u) * (math.tau / n_flutes)
+                bulge = _flute_bulge(u, z) if flute_on else 0.0
+                r = r0 + bulge
+                row.append(bm.verts.new((r * math.cos(ang), r * math.sin(ang), z)))
+        ring_verts.append(row)
+
+    # Bottom closing disc
+    bot_ring = ring_verts[0]
+    for i in range(total_ang):
+        j = (i + 1) % total_ang
+        bm.faces.new((v_bot_center, bot_ring[j], bot_ring[i])).smooth = False
+
+    # Outer & rim wall quads
+    for r_idx in range(len(ring_verts) - 1):
+        r0 = ring_verts[r_idx]
+        r1 = ring_verts[r_idx + 1]
+        for i in range(total_ang):
+            j = (i + 1) % total_ang
+            f = bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+            f.smooth = True
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    body_mesh = bpy.data.meshes.new("TrashBinBody")
+    bm.to_mesh(body_mesh)
+    bm.free()
+    body_mesh.materials.append(galv)
+    body_obj = bpy.data.objects.new("TrashBinBody", body_mesh)
+    bpy.context.collection.objects.link(body_obj)
+    body_obj.parent = bin_grp
+    mod_split = body_obj.modifiers.new("EdgeSplit", "EDGE_SPLIT")
+    mod_split.use_edge_angle = True
+    mod_split.split_angle = math.radians(58.0)
+
+    # Side riveted clip ears + hanging trapezoidal wire D-ring bail handles
+    wall_tilt = math.atan2(0.256 - 0.214, 0.556 - 0.017)
+    for sx in (-1.0, 1.0):
+        # Riveted mounting bracket plate hugging smooth upper band at z=0.506
+        r_clip = _base_r(0.506)
+        rounded_box(
+            "SideHandleClip",
+            (sx * (r_clip + 0.002), 0.0, 0.506),
+            (0.005, 0.048, 0.030),
+            galv,
+            bin_grp,
+            bevel=0.0012,
+            segments=2,
+            rotation=(0.0, sx * wall_tilt, 0.0),
+        )
+        # Rolled horizontal knuckle strap holding upper bar of wire bail
+        rounded_box(
+            "SideHandleKnuckle",
+            (sx * (r_clip + 0.007), 0.0, 0.514),
+            (0.011, 0.038, 0.012),
+            galv,
+            bin_grp,
+            bevel=0.0025,
+            segments=2,
+            rotation=(0.0, sx * wall_tilt, 0.0),
+        )
+        for sy in (-0.015, 0.015):
+            cylinder(
+                "HandleClipRivet",
+                (sx * (r_clip + 0.0055), sy, 0.499),
+                0.0032,
+                0.004,
+                m["steel"],
+                bin_grp,
+                axis="X",
+                sides=10,
+            )
+
+        # Hanging wire D-ring bail angled naturally downward (~14 deg from wall)
+        bail_pts = [
+            (sx * 0.257, -0.025, 0.514),
+            (sx * 0.262, -0.029, 0.510),
+            (sx * 0.270, -0.034, 0.486),
+            (sx * 0.278, -0.031, 0.448),
+            (sx * 0.281, -0.023, 0.431),
+            (sx * 0.281,  0.000, 0.429),
+            (sx * 0.281,  0.023, 0.431),
+            (sx * 0.278,  0.031, 0.448),
+            (sx * 0.270,  0.034, 0.486),
+            (sx * 0.262,  0.029, 0.510),
+            (sx * 0.257,  0.025, 0.514),
+        ]
+        sweep_tube("SideBailRing", bail_pts, 0.0046, galv, bin_grp, sides=10, closed=True, smooth=True, split_angle=50.0)
+
+    # Low-profile stamped galvanized lid with rolled skirt bead and two crisp concentric ribs
+    lid_profile = [
+        (0.257, 0.546),
+        (0.266, 0.544),  # Rolled lower hem curl
+        (0.271, 0.548),
+        (0.269, 0.574),  # Lid outer vertical skirt
+        (0.264, 0.583),  # Rolled lid outer shoulder rim
+        (0.252, 0.586),
+        (0.222, 0.594),
+        (0.214, 0.595),
+        (0.207, 0.604),  # Outer concentric stamped rib (bold ring catchlight)
+        (0.197, 0.604),
+        (0.189, 0.598),
+        (0.162, 0.606),
+        (0.155, 0.615),  # Inner concentric stamped rib
+        (0.145, 0.615),
+        (0.137, 0.611),
+        (0.106, 0.619),
+        (0.095, 0.628),  # Central crown platform
+        (0.086, 0.630),
+        (0.044, 0.632),
+        (0.0005, 0.633),
+    ]
+    lathe("BinLid", lid_profile, galv, bin_grp, segments=48, split_angle=44.0, cap_bottom=False, cap_top=False)
+
+    # Stamped flat steel top handle strap (beveled rectangular cross-section lofted along bent arch)
+    strap_path = [
+        (-0.082, 0.631),
+        (-0.068, 0.631),
+        (-0.056, 0.633),
+        (-0.050, 0.648),
+        (-0.044, 0.669),
+        (-0.036, 0.674),
+        ( 0.000, 0.675),
+        ( 0.036, 0.674),
+        ( 0.044, 0.669),
+        ( 0.050, 0.648),
+        ( 0.056, 0.633),
+        ( 0.068, 0.631),
+        ( 0.082, 0.631),
+    ]
+    half_w = 0.0115
+    half_t = 0.0022
+    cham = 0.0008
+    sections = []
+    for idx, (px, pz) in enumerate(strap_path):
+        p_prev = strap_path[max(0, idx - 1)]
+        p_next = strap_path[min(len(strap_path) - 1, idx + 1)]
+        tx, tz = p_next[0] - p_prev[0], p_next[1] - p_prev[1]
+        tlen = max(1e-6, math.hypot(tx, tz))
+        nx, nz = -tz / tlen, tx / tlen  # normal vector in XZ plane
+        cross_2d = [
+            (-half_w + cham, -half_t),
+            ( half_w - cham, -half_t),
+            ( half_w,        -half_t + cham),
+            ( half_w,         half_t - cham),
+            ( half_w - cham,  half_t),
+            (-half_w + cham,  half_t),
+            (-half_w,         half_t - cham),
+            (-half_w,        -half_t + cham),
+        ]
+        sections.append([(px + nx * ot, oy, pz + nz * ot) for oy, ot in cross_2d])
+    loft("LidStrapHandle", sections, galv, bin_grp, cap_start=True, cap_end=True, split_angle=40.0)
+    for rx in (-0.071, 0.071):
+        cylinder("LidHandleRivet", (rx, 0.0, 0.633), 0.0042, 0.004, m["steel"], bin_grp, sides=10)
 
 
 def _canvas_sack(root, m):
@@ -1113,7 +1306,7 @@ def build_warehouse_model(root, kind):
         "stoop_concrete": material("Stoop concrete", "9B9589", .90, .0),
         "stoop_paint": material("Stoop hazard paint", "D69F34", .72, .0),
         "safety_yellow": material("Safety yellow steel", "DE9E2C", .52, .35),
-        "bin_galv": material("Trash bin galvanized", "687A6D", .46, .48),
+        "bin_galv": material("Trash bin galvanized", "8E9296", .36, .76),
         "cone_pvc": material("Traffic cone PVC", "CC4E28", .58, .0),
         "camera_body": material("Camera housing", "D8D2C4", .52, .12),
         "red_gloss": material("Safety red enamel", "C42F25", .32, .12, coat=.35),

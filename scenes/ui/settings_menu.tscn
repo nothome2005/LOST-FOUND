@@ -195,7 +195,7 @@ columns = 2
 [node name="FrameRateLabel" type="Label" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=2073602068]
 custom_minimum_size = Vector2(260, 40)
 layout_mode = 2
-text = "Frame Rate Limit"
+text = "FPS limit"
 vertical_alignment = 1
 
 [node name="FrameRateOption" type="OptionButton" parent="Tabs/VideoTab/VideoContent/VideoGrid" unique_id=1759960242]
@@ -353,7 +353,7 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.66, 0.58, 0.44, 0.9)
 theme_override_font_sizes/font_size = 12
-text = "Hotkeys: [ / ] or F6 / F7 to switch in-game  ·  \\ or F8 to reset to Original"
+text = "Style   [ / ] or F6 / F7     Reset   \\ or F8"
 horizontal_alignment = 1
 
 [node name="GameplayTab" type="CenterContainer" parent="Tabs" unique_id=1972899263]
@@ -366,7 +366,7 @@ metadata/_tab_index = 2
 unique_name_in_owner = true
 layout_mode = 2
 button_pressed = true
-text = "Show Tutorial Hints"
+text = "Tutorial hints"
 
 [node name="CloseButton" type="Button" parent="." unique_id=1526139450]
 unique_name_in_owner = true
