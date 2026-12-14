@@ -10,7 +10,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.945, 0.902, 0.796, 1)
+bg_color = Color(0.993, 0.963, 0.883, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -48,7 +48,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.735, 0.678, 0.584, 1)
+bg_color = Color(0.922, 0.886, 0.816, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -86,7 +86,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.945, 0.886, 0.616, 1)
+bg_color = Color(0.995, 0.943, 0.715, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -105,7 +105,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.867, 0.82, 0.588, 1)
+bg_color = Color(0.983, 0.918, 0.665, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -135,6 +135,16 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="Gradient" id="Dashes"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.62)
+colors = PackedColorArray(0.31, 0.24, 0.16, 0.56, 0.31, 0.24, 0.16, 0)
+
+[sub_resource type="GradientTexture2D" id="Dash"]
+gradient = SubResource("Dashes")
+width = 6
+height = 1
+
 [node name="TechTreeNode" type="PanelContainer" unique_id=773148398]
 custom_minimum_size = Vector2(226, 62)
 offset_right = 226.0
@@ -155,9 +165,9 @@ style_vacuum_locked = SubResource("StyleVacuumLocked")
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 11
-theme_override_constants/margin_top = 7
+theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 11
-theme_override_constants/margin_bottom = 7
+theme_override_constants/margin_bottom = 6
 
 [node name="VBox" type="VBoxContainer" parent="ContentPad" unique_id=1094759352]
 layout_mode = 2
@@ -188,13 +198,19 @@ theme_override_font_sizes/font_size = 11
 text = "350 CR"
 horizontal_alignment = 2
 
+[node name="Perforation" type="TextureRect" parent="ContentPad/VBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Dash")
+stretch_mode = 1
+
 [node name="WarningLabel" type="Label" parent="ContentPad/VBox" unique_id=680028356]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.18, 0.15, 1)
 theme_override_fonts/font = ExtResource("4_mono_bold")
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 10
 text = "⚠ Dismantles Baggage Turtle"
 autowrap_mode = 3
 
@@ -215,21 +231,14 @@ theme_override_constants/separation = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_mono_bold")
-theme_override_font_sizes/font_size = 9
-text = "[ AVAILABLE ]"
-
-[node name="CategoryLabel" type="Label" parent="ContentPad/VBox/BottomRow/MetaCol" unique_id=1156885038]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
-theme_override_fonts/font = ExtResource("3_mono")
-theme_override_font_sizes/font_size = 9
-text = "Logistics"
+theme_override_font_sizes/font_size = 10
+text = "AVAILABLE"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 
 [node name="IconRect" type="TextureRect" parent="ContentPad/VBox/BottomRow" unique_id=1320727926]
 unique_name_in_owner = true
 texture_filter = 4
-custom_minimum_size = Vector2(54, 32)
+custom_minimum_size = Vector2(50, 28)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2

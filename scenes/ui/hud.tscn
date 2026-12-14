@@ -955,13 +955,6 @@ theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "DOSSIER"
 
-[node name="SubLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row/Labels" unique_id=678494284]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.36, 0.24, 0.14, 0.92)
-theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 9
-text = "BUY UPGRADES"
-
 [node name="Keycap" type="PanelContainer" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row" unique_id=1859839437]
 layout_mode = 2
 size_flags_vertical = 4
@@ -1061,13 +1054,6 @@ size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = -2
 
-[node name="BalanceTitle" type="Label" parent="BalanceCard/Row/Labels" unique_id=1686878783]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.3, 0.17, 0.92)
-theme_override_fonts/font = ExtResource("24_mono_bold")
-theme_override_font_sizes/font_size = 9
-text = "SHIFT FUNDS"
-
 [node name="HudBalanceLabel" type="Label" parent="BalanceCard/Row/Labels" unique_id=1168577740]
 unique_name_in_owner = true
 layout_mode = 2
@@ -1127,7 +1113,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.78, 0.36, 1)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 10
-text = "COMMENDATION UNLOCKED"
+text = "ACHIEVEMENT"
 
 [node name="AchievementToastTitle" type="Label" parent="AchievementToast/Row/TextCol" unique_id=657758941]
 unique_name_in_owner = true
@@ -1526,7 +1512,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.29, 0.19, 0.12, 1)
 button_pressed = true
-text = "Show Tutorial Hints"
+text = "Tutorial hints"
 
 [node name="SettingsMenu" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=2035281209 instance=ExtResource("12_settings")]
 unique_name_in_owner = true

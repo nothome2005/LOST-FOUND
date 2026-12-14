@@ -37,6 +37,8 @@ var _field_manual_open: bool = false
 
 
 func _ready() -> void:
+	_walk_view = camera.transform
+	_walk_fov = camera.fov
 	if _inspection_tools != null and not _inspection_tools.tools_state_changed.is_connected(_on_tools_state_changed):
 		_inspection_tools.tools_state_changed.connect(_on_tools_state_changed)
 	if interaction != null and not interaction.baggage_docked_on_workbench.is_connected(_on_baggage_docked_on_workbench):
@@ -286,7 +288,7 @@ func _notification(what: int) -> void:
 		_last_lmb_click_time = 0
 		if interaction != null:
 			interaction.end_drag_held_item()
-		if _terminal_open or is_inspecting() or (_view_tween != null and _view_tween.is_running()):
+		if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 			_end_inspection(false)
 		else:
 			interaction.release_baggage()

@@ -114,7 +114,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.38, 0.3, 0.24, 1)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 21
-text = "LOST & FOUND SERVICE"
+text = "TERMINAL 04"
 
 [node name="HeaderDivider" type="ColorRect" parent="ContentContainer/VBox" unique_id=892847458]
 custom_minimum_size = Vector2(0, 3)
@@ -213,9 +213,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.42, 0.35, 0.28, 0.8)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 17
-text = "[ ⚷ ]  KEYS: 12 PCS   ·   [ 🔒 ]  SAFE LOCK
-FLIGHT: AN-225   ·   INSPECTION SECTOR #2
-ATTENTION: VERIFY TAGS WITH SECURITY DIRECTIVES"
+text = "AN-225   ·   SECTOR 02"
 
 [node name="HoverSFX" type="AudioStreamPlayer" parent="." unique_id=1073425855]
 unique_name_in_owner = true

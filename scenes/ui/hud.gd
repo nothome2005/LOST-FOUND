@@ -139,7 +139,7 @@ func _on_visual_style_changed(style_id: StringName) -> void:
 		return
 	var preset: VisualStylePreset = _settings.get_visual_style_preset(style_id)
 	var style_name: String = preset.display_name if preset != null else String(style_id)
-	_show_toast("[ STYLE %d/%d: %s  ·  [ / ] switch · \\ reset ]" % [_settings.get_active_visual_style_index() + 1, _settings.get_visual_style_presets().size(), style_name], true)
+	_show_toast(style_name, true)
 
 
 func _on_directives_balance_changed(new_balance: int) -> void:
@@ -164,7 +164,7 @@ func _on_directives_balance_changed(new_balance: int) -> void:
 func _on_directives_notification(title: String, message: String, is_success: bool) -> void:
 	if title == "ACHIEVEMENT UNLOCKED":
 		return
-	_show_toast("[ %s: %s ]" % [title, message], false, Color(0.55, 0.96, 0.68, 1.0) if is_success else Color(1.0, 0.48, 0.44, 1.0))
+	_show_toast("%s · %s" % [title, message], false, Color(0.55, 0.96, 0.68, 1.0) if is_success else Color(1.0, 0.48, 0.44, 1.0))
 	if not is_success and _last_known_balance == 0 and not _tech_tree_open and (title.contains("MISSED") or title.contains("ERROR") or title.contains("BREACH")):
 		_play_balance_feedback(0, true)
 		_spawn_balance_delta(0, true)
@@ -238,7 +238,8 @@ func _spawn_balance_delta(delta: int, is_fine: bool) -> void:
 	var tag_lbl: Label = badge.get_node_or_null("Row/TagLabel") as Label
 	var amt_lbl: Label = badge.get_node_or_null("Row/AmountLabel") as Label
 	if tag_lbl != null:
-		tag_lbl.text = "FINE!" if is_fine else ("CREDIT" if delta > 0 else "ORDER")
+		tag_lbl.text = "FINE" if is_fine else "ORDER"
+		tag_lbl.visible = is_fine or delta < 0
 		tag_lbl.add_theme_color_override(&"font_color", Color(1.0, 0.72, 0.7, 0.95) if is_fine else Color(0.84, 0.9, 0.85, 0.9))
 	if amt_lbl != null:
 		amt_lbl.text = ("-%d CR" % absi(delta)) if is_fine else ("+%d CR" % delta if delta > 0 else "%d CR" % delta)
@@ -373,7 +374,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if tech_tree_overlay == null:
 		return
-	if event.is_action_pressed(&"toggle_tech_tree"):
+	if event.is_action_pressed(&"toggle_tech_tree") and not (event is InputEventKey and (event as InputEventKey).alt_pressed):
 		var skill_check: Node = get_tree().get_first_node_in_group(&"lockpick_skill_check")
 		if get_tree().paused or (skill_check != null and bool(skill_check.call(&"is_active"))):
 			return

@@ -425,7 +425,7 @@ func get_workbench_summon_prompt() -> String:
 	var flagged: int = _review_queue.pending_count()
 	if flagged > 0:
 		return "E  ·  Summon flagged case (%d waiting)" % flagged
-	return "E  ·  Summon next bag from Conveyor (%d staged)" % (_intake_tray.count_unscanned() if is_instance_valid(_intake_tray) else 0)
+	return "E  ·  Summon next bag (%d staged)" % (_intake_tray.count_unscanned() if is_instance_valid(_intake_tray) else 0)
 
 
 func summon_next_bag_to_workbench() -> bool:

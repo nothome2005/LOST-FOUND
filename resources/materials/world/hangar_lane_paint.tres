@@ -18,5 +18,5 @@ shader_parameter/relief = 1.65
 shader_parameter/roughness_gain = 1.1
 shader_parameter/soil_strength = 1.0
 shader_parameter/wall_panel = false
-shader_parameter/lane_paint = false
+shader_parameter/lane_paint = true
 shader_parameter/lane_color = Color(0.95, 0.72, 0.22, 1)
