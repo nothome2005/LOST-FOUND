@@ -38,6 +38,8 @@
 [ext_resource type="Texture2D" uid="uid://xcod33xmn5d" path="res://assets/textures/ui/tech_tree/icons/icon_cassette_set.svg" id="50_cassettes"]
 [ext_resource type="Texture2D" uid="uid://gkvmerw314i1" path="res://assets/textures/ui/tech_tree/icons/icon_coffee_maker.svg" id="51_coffee"]
 [ext_resource type="Texture2D" uid="uid://biir8wv7ltb8m" path="res://assets/textures/ui/tech_tree/icons/icon_desk_fan.svg" id="52_fan"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_cart_bay_2.svg" id="53_cart_bay_2"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/icons/icon_cart_bay_3.svg" id="54_cart_bay_3"]
 
 [ext_resource type="Texture2D" path="res://assets/textures/world/bench_wood_albedo.png" id="wood"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/dossier_paper_albedo.png" id="paper"]
@@ -1155,7 +1157,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 11
 
 [node name="ToolsHeader" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox" unique_id=688603376]
 layout_mode = 2
@@ -1251,6 +1253,47 @@ icon_texture = ExtResource("51_coffee")
 layout_mode = 2
 product_id = &"desk_fan"
 icon_texture = ExtResource("52_fan")
+
+[node name="CartCrease" type="TextureRect" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("17_crease_h")
+expand_mode = 1
+
+[node name="CartHeader" type="HBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/CartHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.11, 0.086, 0.067, 1)
+theme_override_fonts/font = ExtResource("7_mono_bold")
+theme_override_font_sizes/font_size = 12
+text = "TERMINAL CART MODULES"
+
+[node name="Note" type="Label" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/CartHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.24, 0.19, 1)
+theme_override_fonts/font = ExtResource("6_mono")
+theme_override_font_sizes/font_size = 10
+text = "Extends platform beyond yard gate"
+
+[node name="CartGrid" type="GridContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="CartBay2Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/CartGrid" instance=ExtResource("3_node")]
+layout_mode = 2
+product_id = &"cart_bay_2"
+icon_texture = ExtResource("53_cart_bay_2")
+
+[node name="CartBay3Node" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelCatalog/CatalogVBox/CartGrid" instance=ExtResource("3_node")]
+layout_mode = 2
+product_id = &"cart_bay_3"
+icon_texture = ExtResource("54_cart_bay_3")
 
 [node name="PanelBestiary" type="ScrollContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage" unique_id=462607543]
 unique_name_in_owner = true

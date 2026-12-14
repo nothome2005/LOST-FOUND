@@ -117,9 +117,12 @@ func reset_carry_inspection() -> void:
 
 
 func constrain_carry_velocity(vel: Vector3) -> Vector3:
-	if carry_component != null:
-		return carry_component.constrain_carry_velocity(vel)
-	return vel
+	var out_vel: Vector3 = carry_component.constrain_carry_velocity(vel) if carry_component != null else vel
+	if is_pushing_cart() and _pushed_cart.has_method(&"get_push_speed_scale"):
+		var scale_val: float = float(_pushed_cart.call(&"get_push_speed_scale"))
+		out_vel.x *= scale_val
+		out_vel.z *= scale_val
+	return out_vel
 
 
 func pick_up_direct(pickup_item: RigidBody3D) -> void:
@@ -586,9 +589,11 @@ func _update_context() -> void:
 
 func _build_pushing_context(collider: Object) -> Dictionary:
 	_door = _aimed_door(collider)
-	var count: int = int(_pushed_cart.call(&"get_bag_count"))
-	var cap: int = int(_pushed_cart.call(&"get_capacity"))
-	var item_name: String = "%s (%d/%d)" % [str(_pushed_cart.get("display_name")), count, cap]
+	var item_name: String = str(_pushed_cart.get("display_name"))
+	if _pushed_cart.has_method(&"get_bag_count") and _pushed_cart.has_method(&"get_capacity"):
+		var count: int = int(_pushed_cart.call(&"get_bag_count"))
+		var cap: int = int(_pushed_cart.call(&"get_capacity"))
+		item_name = "%s (%d/%d)" % [item_name, count, cap]
 	var action: String = ("%s   RMB  ·  Release Cart" % str(_door.call("get_door_prompt"))) if _door != null else "E  ·  Release Cart"
 	return {"item_name": item_name, "action": action, "cursor": &"pointer"}
 
@@ -763,7 +768,7 @@ func _build_idle_context(collider: Object, inspecting: bool, inspecting_item: Ri
 				item_name = _format_find_title(aimed_find)
 				action = _format_find_action(aimed_find, "E  ·  Take Container" if aimed_find.is_in_group("intake_bin") else "E  ·  Take")
 			else:
-				_cart = _find_ancestor(collider as Node, func(n: Node) -> bool: return n.is_in_group(&"luggage_cart"))
+				_cart = _find_ancestor(collider as Node, func(n: Node) -> bool: return n.is_in_group(&"luggage_cart") or n.is_in_group(&"push_cart"))
 				if _cart != null:
 					item_name = str(_cart.get("display_name"))
 					action = str(_cart.call(&"get_cart_prompt"))

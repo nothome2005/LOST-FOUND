@@ -23,7 +23,10 @@ const TREE_EDGES: Array[Dictionary] = [
 	{"from": &"conveyor", "to": &"vacuum", "idx": 1}, {"from": &"opener", "to": &"laser_cutter", "idx": 0},
 	{"from": &"opener", "to": &"hydraulic_cutters", "idx": 0},
 ]
-const CATALOG_EDGES: Array[Dictionary] = [{"from": &"tape_player", "to": &"cassette_set", "idx": 0}]
+const CATALOG_EDGES: Array[Dictionary] = [
+	{"from": &"tape_player", "to": &"cassette_set", "idx": 0},
+	{"from": &"cart_bay_2", "to": &"cart_bay_3", "idx": 0},
+]
 
 ## Slide the container so it can keep centering the folder on resize.
 @onready var _center: CenterContainer = %Center
