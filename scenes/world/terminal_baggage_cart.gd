@@ -43,6 +43,8 @@ const PILE_DECOR_LAYER: int = 6
 @onready var _cargo_zone_shape: CollisionShape3D = %CargoZoneShape
 @onready var _deck_col: CollisionShape3D = %DeckCollision
 @onready var _wheel_col: CollisionShape3D = %WheelCollision
+@onready var _wheel_front_col: CollisionShape3D = %WheelFrontCollision
+@onready var _wheel_rear_col: CollisionShape3D = %WheelRearCollision
 @onready var _rail_left_col: CollisionShape3D = %SideRailLeft
 @onready var _rail_right_col: CollisionShape3D = %SideRailRight
 @onready var _headboard_rear_col: CollisionShape3D = %HeadboardRearCollision
@@ -62,6 +64,8 @@ var _base_rail_z: float = 1.24
 var _base_zone_z: float = 1.18
 var _base_rear_hb_z: float = 0.625
 var _base_front_hb_z: float = -0.625
+var _base_front_wheel_z: float = -0.515
+var _base_rear_wheel_z: float = 0.515
 var _base_handle_z: float = 0.71
 
 var _bay_count: int = 1
@@ -93,6 +97,8 @@ func _cache_base_dimensions() -> void:
 		_base_zone_z = (_cargo_zone_shape.shape as BoxShape3D).size.z
 	_base_rear_hb_z = _headboard_rear_col.position.z
 	_base_front_hb_z = _headboard_front_col.position.z
+	_base_front_wheel_z = _wheel_front_col.position.z
+	_base_rear_wheel_z = _wheel_rear_col.position.z
 	_base_handle_z = _handle_col.position.z
 	_current_rear_handle_z = rear_handle_base_z
 
@@ -173,6 +179,8 @@ func set_bay_count(count: int) -> void:
 
 	_headboard_rear_col.position.z = _base_rear_hb_z + half_extra
 	_headboard_front_col.position.z = _base_front_hb_z - half_extra
+	_wheel_front_col.position.z = _base_front_wheel_z - half_extra
+	_wheel_rear_col.position.z = _base_rear_wheel_z + half_extra
 	_handle_col.position.z = _base_handle_z + half_extra
 	_current_rear_handle_z = rear_handle_base_z + half_extra
 	bay_count_changed.emit(_bay_count)
