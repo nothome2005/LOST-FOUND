@@ -1242,7 +1242,7 @@ grow_vertical = 2
 
 [node name="FolderWrapper" type="VBoxContainer" parent="PauseOverlay/Center" unique_id=1030976650]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(792, 573)
+custom_minimum_size = Vector2(792, 676)
 layout_mode = 2
 theme_override_constants/separation = 0
 
@@ -1307,6 +1307,7 @@ vertical_alignment = 1
 
 [node name="FolderBody" type="PanelContainer" parent="PauseOverlay/Center/FolderWrapper" unique_id=892658020]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("FolderBodyStyle")
 
 [node name="CardboardTexture" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody" unique_id=2136867694]
@@ -1444,13 +1445,13 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Content" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=14080703]
-custom_minimum_size = Vector2(668, 449)
+custom_minimum_size = Vector2(668, 552)
 layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="PausePage" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=239017510]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(668, 449)
+custom_minimum_size = Vector2(668, 552)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 26
@@ -1517,7 +1518,7 @@ text = "Tutorial hints"
 [node name="SettingsMenu" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=2035281209 instance=ExtResource("12_settings")]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(668, 449)
+custom_minimum_size = Vector2(668, 552)
 layout_mode = 2
 size_flags_vertical = 3
 
