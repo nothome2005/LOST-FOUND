@@ -97,6 +97,8 @@ func start_push(pusher: CharacterBody3D) -> bool:
 	if pusher == null or is_pushed():
 		return false
 	_pusher = pusher
+	_pusher.add_collision_exception_with(self)
+	add_collision_exception_with(_pusher)
 	if latch_audio != null:
 		latch_audio.play()
 	push_state_changed.emit(true)
@@ -106,6 +108,9 @@ func start_push(pusher: CharacterBody3D) -> bool:
 ## Releases the cart where it stands.
 func stop_push() -> void:
 	var was_pushed: bool = _pusher != null
+	if is_instance_valid(_pusher):
+		_pusher.remove_collision_exception_with(self)
+		remove_collision_exception_with(_pusher)
 	_pusher = null
 	velocity.x = 0.0
 	velocity.z = 0.0

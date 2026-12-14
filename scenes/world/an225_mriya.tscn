@@ -29,7 +29,7 @@ size = Vector3(1.6, 4.2, 11.2)
 size = Vector3(2.9, 4.2, 1.9)
 
 [sub_resource type="BoxShape3D" id="Box_ramp_deck"]
-size = Vector3(4.5, 0.22, 11.57)
+size = Vector3(4.5, 0.22, 11.65)
 
 [sub_resource type="BoxShape3D" id="Box_ramp_rail"]
 size = Vector3(0.14, 0.95, 11.57)
@@ -146,7 +146,7 @@ collision_mask = 0
 sync_to_physics = false
 
 [node name="Deck" type="CollisionShape3D" parent="RampCollision" unique_id=462735048 groups=["throw_impact_floor"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, -5.785)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, -5.825)
 shape = SubResource("Box_ramp_deck")
 
 [node name="PortRail" type="CollisionShape3D" parent="RampCollision" unique_id=1862262573]

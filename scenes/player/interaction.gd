@@ -612,15 +612,23 @@ func _build_held_context(collider: Object) -> Dictionary:
 	if _cart == null and is_colliding() and not _is_frozen_luggage(collider):
 		if held_item is FindItem:
 			action = _evaluate_find_placement(collider)
-		elif (collider is StaticBody3D and collider.has_method("get_placement_prompt")) or get_collision_normal().dot(Vector3.UP) > 0.7:
-			if collider is StaticBody3D and collider.has_method("can_accept"):
-				_workbench = collider as StaticBody3D
-				_can_place = _workbench.can_accept(held_item)
-			elif get_collision_normal().dot(Vector3.UP) > 0.7:
-				var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
-				_placement = Transform3D(Basis(Vector3.UP, yaw), get_collision_point() + Vector3.UP * 0.035)
-				_can_place = held_item.can_place(_placement)
-			_drop_gravity = false
+		else:
+			var is_luggage_surface: bool = collider is BaggageBase
+			var normal: Vector3 = get_collision_normal().normalized()
+			var min_up_dot: float = 0.55 if is_luggage_surface else 0.7
+			if (collider is StaticBody3D and collider.has_method("get_placement_prompt")) or normal.dot(Vector3.UP) > min_up_dot:
+				if collider is StaticBody3D and collider.has_method("can_accept"):
+					_workbench = collider as StaticBody3D
+					_can_place = _workbench.can_accept(held_item)
+				elif normal.dot(Vector3.UP) > min_up_dot:
+					var yaw: float = carry_anchor.global_rotation.y if carry_anchor != null else 0.0
+					var place_basis: Basis = Basis(Vector3.UP, yaw)
+					if is_luggage_surface and normal.dot(Vector3.UP) < 0.999:
+						place_basis = (Basis(Quaternion(Vector3.UP, normal)) * place_basis).orthonormalized()
+					var offset: Vector3 = normal * 0.035 if is_luggage_surface else Vector3.UP * 0.035
+					_placement = Transform3D(place_basis, get_collision_point() + offset)
+					_can_place = held_item.can_place(_placement)
+				_drop_gravity = false
 	if held_item is FindItem:
 		var find_held: FindItem = held_item as FindItem
 		item_name = _format_find_title(find_held)
