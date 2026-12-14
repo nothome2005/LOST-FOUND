@@ -80,7 +80,7 @@ _subresources={
 "Window steel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/hangar_window_frame.tres",
-"use_external/path": "res://resources/materials/world/hangar_window_frame.tres"
+"use_external/path": "uid://xdwitw01vl3a"
 }
 }
 }

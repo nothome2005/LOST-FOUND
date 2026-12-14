@@ -53,6 +53,8 @@ func _on_tools_state_changed(_equipped_id: StringName, _uv_active: bool, _carryi
 ## Locks world movement and input while using the workstation terminal UI.
 func set_terminal_open(active: bool) -> void:
 	_terminal_open = active
+	if active and interaction != null and interaction.is_pushing_cart():
+		interaction.stop_pushing_cart()
 
 
 ## Reports whether a terminal or dossier currently owns player input.
@@ -63,6 +65,8 @@ func is_terminal_open() -> bool:
 ## Gives manual page navigation and clicks priority over world input.
 func set_field_manual_open(active: bool) -> void:
 	_field_manual_open = active
+	if active and interaction != null and interaction.is_pushing_cart():
+		interaction.stop_pushing_cart()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -91,6 +95,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _view_tween != null and _view_tween.is_running():
 		return
 	if event.is_action_pressed("inspect_baggage"):
+		if interaction != null and interaction.is_pushing_cart():
+			interaction.stop_pushing_cart()
+			get_viewport().set_input_as_handled()
+			return
 		get_viewport().set_input_as_handled()
 		await get_tree().physics_frame
 		if can_process() and not _terminal_open and not _field_manual_open and not is_inspecting():
@@ -295,6 +303,8 @@ func _notification(what: int) -> void:
 		_last_lmb_click_time = 0
 		if interaction != null:
 			interaction.end_drag_held_item()
+			if interaction.is_pushing_cart():
+				interaction.stop_pushing_cart()
 		if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 			_end_inspection(false)
 		else:

@@ -1,31 +1,1806 @@
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060 Ti
 
-StartButton[P: (867.4686, 300.7493), S: (392.8274, 114.3821)](1920, 1080)
-SettingsButton[P: (884.3062, 429.9953), S: (377.7188, 97.76248)](1920, 1080)
-QuitButton[P: (888.75, 548.8656), S: (377.7188, 97.76245)](1920, 1080)
-AboutButton[P: (1132.045, 663.2922), S: (166.6406, 59.9906)](1920, 1080)
-StartButton[P: (867.4686, 300.7493), S: (392.8274, 114.3821)](1280, 720)
-SettingsButton[P: (884.3062, 429.9953), S: (377.7188, 97.76248)](1280, 720)
-QuitButton[P: (888.75, 548.8656), S: (377.7188, 97.76245)](1280, 720)
-AboutButton[P: (1132.045, 663.2922), S: (166.6406, 59.9906)](1280, 720)
-StartButton[P: (780.4936, 310.7337), S: (353.6, 102.96)](1280, 800)
-SettingsButton[P: (796.0, 427.0), S: (340.0, 87.99997)](1280, 800)
-QuitButton[P: (800.0, 534.0), S: (340.0, 87.99994)](1280, 800)
-AboutButton[P: (1019.0, 637.0001), S: (150.0, 53.99994)](1280, 800)
-Overlay SettingsButton true false
-WARNING: Could not save settings to user://settings.cfg (error 12).
-   at: push_warning (core/variant/variant_utility.cpp:1034)
-   GDScript backtrace (most recent call first):
-       [0] save_settings (res://scripts/settings/game_settings.gd:190)
-       [1] close_menu (res://scenes/ui/settings_menu.gd:114)
-       [2] _unhandled_input (res://scripts/ui/main_menu.gd:74)
-       [3] _verify (res://_DevTest/verify_dossier_menu.gd:40)
-Returned true
-Overlay AboutButton false true
-Returned true
-WARNING: Could not save settings to user://settings.cfg (error 12).
-   at: push_warning (core/variant/variant_utility.cpp:1034)
-   GDScript backtrace (most recent call first):
-       [0] save_settings (res://scripts/settings/game_settings.gd:190)
-       [1] _exit_tree (res://scripts/settings/game_settings.gd:50)
+ERROR: Safe save failed. This may be a permissions problem, but also may happen because you are running a paranoid antivirus. If this is the case, please switch to Windows Defender or disable the 'safe save' option in editor settings. This makes it work, but increases the risk of file corruption in a crash.
+   at: _close (drivers/windows/file_access_windows.cpp:277)
+[   0% ] first_scan_filesystem | Started Инициализация проекта (5 steps)
+[  16% ] first_scan_filesystem | Загрузка глобальных имен классов…
+[  33% ] first_scan_filesystem | Проверка GDExtensions…
+[  50% ] first_scan_filesystem | Создание скриптов автозагрузки…
+[  66% ] first_scan_filesystem | Инициализация плагинов…
+[  83% ] first_scan_filesystem | Начало сканирование файлов…
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started Регистрация глобальных классов… (315 steps)
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   0% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   1% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | 
+[   2% ] update_scripts_classes | GuideCharacterPreview
+[   2% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   3% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   4% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   6% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   7% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   8% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[   9% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  10% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  12% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  13% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  14% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  15% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  17% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  18% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  19% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  20% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  21% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  22% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  23% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  24% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  25% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  26% ] update_scripts_classes | 
+[  27% ] update_scripts_classes | TestArchiveLift
+[  27% ] update_scripts_classes | TestArchiveShaftSafety
+[  27% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  28% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  29% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  30% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  31% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  32% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  33% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  34% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  35% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  36% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  37% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  39% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  40% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  41% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  42% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  43% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  44% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  45% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  46% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  47% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  48% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  49% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  50% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  51% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  52% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  53% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  54% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  56% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  57% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  58% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  59% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  60% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  61% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  62% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  63% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  64% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  65% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  67% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | 
+[  68% ] update_scripts_classes | FindItem
+[  69% ] update_scripts_classes | 
+[  69% ] update_scripts_classes | PileBag
+[  69% ] update_scripts_classes | SortingTube
+[  70% ] update_scripts_classes | Suitcase
+[  70% ] update_scripts_classes | AimAssist
+[  70% ] update_scripts_classes | CameraShake
+[  71% ] update_scripts_classes | CarryComponent
+[  71% ] update_scripts_classes | 
+[  71% ] update_scripts_classes | FootstepAudio
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | WalkBob
+[  73% ] update_scripts_classes | WorkbenchInspectorComponent
+[  73% ] update_scripts_classes | 
+[  73% ] update_scripts_classes | SettingsMenu
+[  74% ] update_scripts_classes | SwitchGraphic
+[  74% ] update_scripts_classes | An225Mriya
+[  74% ] update_scripts_classes | ArchiveHatch
+[  75% ] update_scripts_classes | ArchiveLiftSystem
+[  75% ] update_scripts_classes | ClaimsBoard
+[  75% ] update_scripts_classes | ClaimsBoardSheet
+[  75% ] update_scripts_classes | DisplayShelf
+[  76% ] update_scripts_classes | HangarDoor
+[  76% ] update_scripts_classes | LandingSequence
+[  76% ] update_scripts_classes | 
+[  77% ] update_scripts_classes | RedButton
+[  77% ] update_scripts_classes | TerminalPC
+[  77% ] update_scripts_classes | WallClock
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | 
+[  78% ] update_scripts_classes | ArchiveReceiver
+[  79% ] update_scripts_classes | AutomationStation
+[  79% ] update_scripts_classes | BaggageTurtle
+[  79% ] update_scripts_classes | BenchAutomation
+[  80% ] update_scripts_classes | GroundVacuum
+[  80% ] update_scripts_classes | InspectionTools
+[  80% ] update_scripts_classes | IntakeTray
+[  81% ] update_scripts_classes | ManualReviewQueue
+[  81% ] update_scripts_classes | 
+[  81% ] update_scripts_classes | SortingConveyor
+[  81% ] update_scripts_classes | 
+[  82% ] update_scripts_classes | BaggageBase
+[  82% ] update_scripts_classes | BaggageCompartment
+[  82% ] update_scripts_classes | BaggageLock
+[  83% ] update_scripts_classes | BaggageOpening
+[  83% ] update_scripts_classes | BaggagePacker
+[  83% ] update_scripts_classes | BaggagePalette
+[  84% ] update_scripts_classes | BaggagePuzzle
+[  84% ] update_scripts_classes | CargoGrid
+[  84% ] update_scripts_classes | CargoMultiMeshRenderer
+[  85% ] update_scripts_classes | CargoNodePool
+[  85% ] update_scripts_classes | CargoVolume
+[  85% ] update_scripts_classes | ZipperSlideAudio
+[  86% ] update_scripts_classes | DirectiveEconomy
+[  86% ] update_scripts_classes | 
+[  86% ] update_scripts_classes | LiquidSloshComponent
+[  87% ] update_scripts_classes | ThrowLandingEffect
+[  87% ] update_scripts_classes | AchievementCatalog
+[  87% ] update_scripts_classes | ArrivalDirectivesData
+[  87% ] update_scripts_classes | BaggageContentsData
+[  88% ] update_scripts_classes | BaggageItemPlacement
+[  88% ] update_scripts_classes | BaggagePaletteData
+[  88% ] update_scripts_classes | BaggageSlotRecord
+[  89% ] update_scripts_classes | ContrabandDirectiveData
+[  89% ] update_scripts_classes | ContrabandEntry
+[  89% ] update_scripts_classes | EquipmentCatalog
+[  90% ] update_scripts_classes | EquipmentProduct
+[  90% ] update_scripts_classes | FindItemData
+[  90% ] update_scripts_classes | FindItemRegistry
+[  91% ] update_scripts_classes | TutorialNotebookData
+[  91% ] update_scripts_classes | TutorialPageData
+[  91% ] update_scripts_classes | VisualStyleCatalog
+[  92% ] update_scripts_classes | VisualStylePreset
+[  92% ] update_scripts_classes | GameSettings
+[  92% ] update_scripts_classes | SettingsProfile
+[  93% ] update_scripts_classes | DossierEntryCard
+[  93% ] update_scripts_classes | 
+[  93% ] update_scripts_classes | LockpickSkillCheck
+[  93% ] update_scripts_classes | MainMenu
+[  94% ] update_scripts_classes | MenuNotebookPage
+[  94% ] update_scripts_classes | Notebook3DViewport
+[  94% ] update_scripts_classes | SceneTransitionCanvas
+[  95% ] update_scripts_classes | TechTreeConnectors
+[  95% ] update_scripts_classes | TechTreeNode
+[  95% ] update_scripts_classes | TechTreeOverlay
+[  96% ] update_scripts_classes | TutorialBenchHints
+[  96% ] update_scripts_classes | 
+[  96% ] update_scripts_classes | TutorialKeycaps
+[  97% ] update_scripts_classes | TutorialNotebook
+[  97% ] update_scripts_classes | TutorialObjectives
+[  97% ] update_scripts_classes | UiFeedback
+[  98% ] update_scripts_classes | VortexItemsController
+[  98% ] update_scripts_classes | EnvironmentBlender
+[  98% ] update_scripts_classes | HangarArrivalIntro
+[  99% ] update_scripts_classes | OutdoorAmbience
+[  99% ] update_scripts_classes | VisualStyleApplier
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Сканирование действий… (722 steps)
+[   0% ] _update_scan_actions | eyes_blink.png
+[   0% ] _update_scan_actions | guide_badge.png
+[   0% ] _update_scan_actions | guide_badge.svg
+[   0% ] _update_scan_actions | guide_body.png
+[   0% ] _update_scan_actions | guide_full_nobg.png
+[   0% ] _update_scan_actions | guide_head.png
+[   0% ] _update_scan_actions | mouth_closed.png
+[   0% ] _update_scan_actions | mouth_mid.png
+[   1% ] _update_scan_actions | mouth_open.png
+[   1% ] _update_scan_actions | mouth_smile.png
+[   1% ] _update_scan_actions | mouth_smirk.png
+[   1% ] _update_scan_actions | airfield_grass_albedo.png
+[   1% ] _update_scan_actions | airfield_grass_heightmap.png
+[   1% ] _update_scan_actions | airfield_grass_normal.png
+[   1% ] _update_scan_actions | airfield_grass_orm.png
+[   2% ] _update_scan_actions | yard_dirt_albedo.png
+[   2% ] _update_scan_actions | yard_dirt_normal.png
+[   2% ] _update_scan_actions | yard_dirt_orm.png
+[   2% ] _update_scan_actions | yard_gravel_albedo.png
+[   2% ] _update_scan_actions | yard_gravel_heightmap.png
+[   2% ] _update_scan_actions | yard_gravel_normal.png
+[   2% ] _update_scan_actions | yard_gravel_orm.png
+[   3% ] _update_scan_actions | yard_stain_albedo.png
+[   3% ] _update_scan_actions | yard_stain_orm.png
+[   3% ] _update_scan_actions | 1059.jpeg
+[   3% ] _update_scan_actions | angar_outdoorj.jpg
+[   3% ] _update_scan_actions | Gemini_Generated_Image_3524sm3524sm3524.jpeg
+[   3% ] _update_scan_actions | Gemini_Generated_Image_dvgh2odvgh2odvgh.jpeg
+[   3% ] _update_scan_actions | Gemini_Generated_Image_nlbnwwnlbnwwnlbn.png
+[   4% ] _update_scan_actions | Gemini_Generated_Image_udylg5udylg5udyl.jpeg
+[   4% ] _update_scan_actions | Gemini_Generated_Image_wvbe5wvbe5wvbe5w.jpg
+[   4% ] _update_scan_actions | an225_mriya.glb
+[   4% ] _update_scan_actions | archive_cage.glb
+[   4% ] _update_scan_actions | archive_crane.glb
+[   4% ] _update_scan_actions | archive_hatch.glb
+[   4% ] _update_scan_actions | archive_tag.glb
+[   4% ] _update_scan_actions | archive_tag_color_02.glb
+[   5% ] _update_scan_actions | archive_tag_color_03.glb
+[   5% ] _update_scan_actions | display_shelf.glb
+[   5% ] _update_scan_actions | flight_board.glb
+[   5% ] _update_scan_actions | flight_log.glb
+[   5% ] _update_scan_actions | forklift.glb
+[   5% ] _update_scan_actions | archive_chute.glb
+[   5% ] _update_scan_actions | archive_chute_press_bridge.glb
+[   6% ] _update_scan_actions | archive_receiver.glb
+[   6% ] _update_scan_actions | archive_receiver_auto.glb
+[   6% ] _update_scan_actions | archive_receiver_cap_auto.glb
+[   6% ] _update_scan_actions | archive_receiver_cap_main.glb
+[   6% ] _update_scan_actions | archive_receiver_cap_workshop.glb
+[   6% ] _update_scan_actions | archive_receiver_main.glb
+[   6% ] _update_scan_actions | archive_receiver_workshop_full.glb
+[   7% ] _update_scan_actions | archive_receiver_workshop_press.glb
+[   7% ] _update_scan_actions | baggage_turtle.glb
+[   7% ] _update_scan_actions | bench_opener.glb
+[   7% ] _update_scan_actions | bench_opener_inline.glb
+[   7% ] _update_scan_actions | bench_opener_pedal.glb
+[   7% ] _update_scan_actions | cassette_set.glb
+[   7% ] _update_scan_actions | charging_station.glb
+[   8% ] _update_scan_actions | coffee_maker.glb
+[   8% ] _update_scan_actions | confiscator_arm.glb
+[   8% ] _update_scan_actions | conveyor_analyzer.glb
+[   8% ] _update_scan_actions | conveyor_motor.glb
+[   8% ] _update_scan_actions | desk_fan.glb
+[   8% ] _update_scan_actions | dial_decoder.glb
+[   8% ] _update_scan_actions | ground_vacuum.glb
+[   8% ] _update_scan_actions | hydraulic_cutters.glb
+[   9% ] _update_scan_actions | laser_cutter.glb
+[   9% ] _update_scan_actions | lockpick.glb
+[   9% ] _update_scan_actions | master_key.glb
+[   9% ] _update_scan_actions | padlock.glb
+[   9% ] _update_scan_actions | pneumatic_flipper.glb
+[   9% ] _update_scan_actions | review_rack.glb
+[   9% ] _update_scan_actions | seal_cutters.glb
+[  10% ] _update_scan_actions | security_seal.glb
+[  10% ] _update_scan_actions | sorting_conveyor.glb
+[  10% ] _update_scan_actions | sorting_conveyor_diverter_bay.glb
+[  10% ] _update_scan_actions | sorting_conveyor_entry_manual.glb
+[  10% ] _update_scan_actions | sorting_conveyor_rail_solid.glb
+[  10% ] _update_scan_actions | sorting_conveyor_tray_bridge.glb
+[  10% ] _update_scan_actions | tape_deck.glb
+[  11% ] _update_scan_actions | uv_light.glb
+[  11% ] _update_scan_actions | vacuum_outlet.glb
+[  11% ] _update_scan_actions | duck_bag.glb
+[  11% ] _update_scan_actions | leather_trunk.glb
+[  11% ] _update_scan_actions | metal_case.glb
+[  11% ] _update_scan_actions | spinner_suitcase.glb
+[  11% ] _update_scan_actions | travel_duffel.glb
+[  12% ] _update_scan_actions | airfield_access_road.glb
+[  12% ] _update_scan_actions | airfield_ridge.glb
+[  12% ] _update_scan_actions | airliner.glb
+[  12% ] _update_scan_actions | background_hangar.glb
+[  12% ] _update_scan_actions | ceiling_bay_lamp.glb
+[  12% ] _update_scan_actions | ceiling_duct.glb
+[  12% ] _update_scan_actions | chainlink_fence.glb
+[  13% ] _update_scan_actions | chainlink_gate.glb
+[  13% ] _update_scan_actions | control_tower.glb
+[  13% ] _update_scan_actions | electrical_panel.glb
+[  13% ] _update_scan_actions | fire_extinguisher.glb
+[  13% ] _update_scan_actions | fire_hose_reel.glb
+[  13% ] _update_scan_actions | flagpole.glb
+[  13% ] _update_scan_actions | floodlight_mast.glb
+[  13% ] _update_scan_actions | grass_tuft.glb
+[  14% ] _update_scan_actions | hangar_door.glb
+[  14% ] _update_scan_actions | hangar_floor.glb
+[  14% ] _update_scan_actions | hangar_frame.glb
+[  14% ] _update_scan_actions | hangar_gable.glb
+[  14% ] _update_scan_actions | hangar_moonshaft.glb
+[  14% ] _update_scan_actions | hangar_rolling_door.glb
+[  14% ] _update_scan_actions | hangar_roof.glb
+[  15% ] _update_scan_actions | hangar_roof_ladder.glb
+[  15% ] _update_scan_actions | hangar_sunshaft.glb
+[  15% ] _update_scan_actions | hangar_trim.glb
+[  15% ] _update_scan_actions | hangar_trim_mirror.glb
+[  15% ] _update_scan_actions | hangar_vent_fan.glb
+[  15% ] _update_scan_actions | hangar_wall.glb
+[  15% ] _update_scan_actions | hangar_window.glb
+[  16% ] _update_scan_actions | pendant_lamp.glb
+[  16% ] _update_scan_actions | runway_edge_light.glb
+[  16% ] _update_scan_actions | runway_guard.glb
+[  16% ] _update_scan_actions | security_camera.glb
+[  16% ] _update_scan_actions | service_guardrail.glb
+[  16% ] _update_scan_actions | taxiway_sign.glb
+[  16% ] _update_scan_actions | terminal_block.glb
+[  17% ] _update_scan_actions | wall_clock.glb
+[  17% ] _update_scan_actions | wall_conduit.glb
+[  17% ] _update_scan_actions | wall_speaker.glb
+[  17% ] _update_scan_actions | windsock_mast.glb
+[  17% ] _update_scan_actions | baggage_cart.glb
+[  17% ] _update_scan_actions | baggage_scale.glb
+[  17% ] _update_scan_actions | baggage_scanner.glb
+[  17% ] _update_scan_actions | claims_board.glb
+[  18% ] _update_scan_actions | conveyor_diverter.glb
+[  18% ] _update_scan_actions | conveyor_straight.glb
+[  18% ] _update_scan_actions | floor_scale.glb
+[  18% ] _update_scan_actions | intake_tray.glb
+[  18% ] _update_scan_actions | notice_board.glb
+[  18% ] _update_scan_actions | pegboard.glb
+[  18% ] _update_scan_actions | red_button.glb
+[  19% ] _update_scan_actions | shelving_rack.glb
+[  19% ] _update_scan_actions | sorting_robot.glb
+[  19% ] _update_scan_actions | sorting_tube.glb
+[  19% ] _update_scan_actions | terminal_pc.glb
+[  19% ] _update_scan_actions | toolbox.glb
+[  19% ] _update_scan_actions | workbench.glb
+[  19% ] _update_scan_actions | workbench_intake_bin.glb
+[  20% ] _update_scan_actions | alarm_clock.glb
+[  20% ] _update_scan_actions | anomaly_detector.glb
+[  20% ] _update_scan_actions | anomaly_detector_Echo calibration.png
+[  20% ] _update_scan_actions | ceramic_cat.glb
+[  20% ] _update_scan_actions | cola_bottle.glb
+[  20% ] _update_scan_actions | cola_bottle_cola_bottle_label.png
+[  20% ] _update_scan_actions | companion_cube.glb
+[  21% ] _update_scan_actions | compass.glb
+[  21% ] _update_scan_actions | crowbar.glb
+[  21% ] _update_scan_actions | flashlight.glb
+[  21% ] _update_scan_actions | folded_scarf.glb
+[  21% ] _update_scan_actions | folded_scarf_Plum tartan.png
+[  21% ] _update_scan_actions | gold_bar.glb
+[  21% ] _update_scan_actions | grass_block.glb
+[  21% ] _update_scan_actions | grass_block_grass_block_albedo.png
+[  22% ] _update_scan_actions | headphones.glb
+[  22% ] _update_scan_actions | lime_soda_bottle.glb
+[  22% ] _update_scan_actions | lime_soda_bottle_lime_soda_bottle_label.png
+[  22% ] _update_scan_actions | moon_lamp.glb
+[  22% ] _update_scan_actions | nuka_flask.glb
+[  22% ] _update_scan_actions | nuka_flask_nuka_flask_label.png
+[  22% ] _update_scan_actions | orange_soda_bottle.glb
+[  23% ] _update_scan_actions | orange_soda_bottle_orange_soda_bottle_label.png
+[  23% ] _update_scan_actions | pip_wrist.glb
+[  23% ] _update_scan_actions | pip_wrist_Phosphor trace.png
+[  23% ] _update_scan_actions | pocket_ball.glb
+[  23% ] _update_scan_actions | pocket_notebook.glb
+[  23% ] _update_scan_actions | portal_device.glb
+[  23% ] _update_scan_actions | postcard_set.glb
+[  24% ] _update_scan_actions | retro_cartridge.glb
+[  24% ] _update_scan_actions | retro_cartridge_Arcade print.png
+[  24% ] _update_scan_actions | ski_gloves.glb
+[  24% ] _update_scan_actions | ski_gloves_SkiMittensGripTex.png
+[  24% ] _update_scan_actions | ski_gloves_SkiMittensShellTex.png
+[  24% ] _update_scan_actions | stalker_bolt.glb
+[  24% ] _update_scan_actions | sunglasses.glb
+[  25% ] _update_scan_actions | terminal_souvenir.glb
+[  25% ] _update_scan_actions | terminal_souvenir_Etched brass.png
+[  25% ] _update_scan_actions | toiletry_pouch.glb
+[  25% ] _update_scan_actions | toilet_paper.glb
+[  25% ] _update_scan_actions | toy_duck.glb
+[  25% ] _update_scan_actions | toy_train.glb
+[  25% ] _update_scan_actions | travel_camera.glb
+[  26% ] _update_scan_actions | travel_camera_Film stock.png
+[  26% ] _update_scan_actions | travel_mug.glb
+[  26% ] _update_scan_actions | travel_umbrella.glb
+[  26% ] _update_scan_actions | water_bottle.glb
+[  26% ] _update_scan_actions | water_bottle_water_bottle_label.png
+[  26% ] _update_scan_actions | wristwatch.glb
+[  26% ] _update_scan_actions | combination_lock.glb
+[  26% ] _update_scan_actions | toggle_latch.glb
+[  27% ] _update_scan_actions | zipper_pull.glb
+[  27% ] _update_scan_actions | apron_drain.glb
+[  27% ] _update_scan_actions | archive_binders.glb
+[  27% ] _update_scan_actions | baggage_tug.glb
+[  27% ] _update_scan_actions | cable_reel.glb
+[  27% ] _update_scan_actions | canvas_sack.glb
+[  27% ] _update_scan_actions | cardboard_box.glb
+[  28% ] _update_scan_actions | cardboard_box_open.glb
+[  28% ] _update_scan_actions | coffee_mug.glb
+[  28% ] _update_scan_actions | desk_lamp.glb
+[  28% ] _update_scan_actions | fence_sign.glb
+[  28% ] _update_scan_actions | fence_sign_fence_sign_albedo.png
+[  28% ] _update_scan_actions | fence_sign_fence_sign_normal.png
+[  28% ] _update_scan_actions | fence_sign_fence_sign_orm.png
+[  29% ] _update_scan_actions | gas_cylinder.glb
+[  29% ] _update_scan_actions | gas_cylinder_red.glb
+[  29% ] _update_scan_actions | ground_power_unit.glb
+[  29% ] _update_scan_actions | incoming_shelf_set.glb
+[  29% ] _update_scan_actions | jersey_barrier.glb
+[  29% ] _update_scan_actions | pallet_jack.glb
+[  29% ] _update_scan_actions | potted_plant.glb
+[  30% ] _update_scan_actions | steel_drum.glb
+[  30% ] _update_scan_actions | traffic_cone.glb
+[  30% ] _update_scan_actions | trash_bin.glb
+[  30% ] _update_scan_actions | tyre_stack.glb
+[  30% ] _update_scan_actions | under_bench_bins.glb
+[  30% ] _update_scan_actions | wall_sign_frame.glb
+[  30% ] _update_scan_actions | wheel_chocks.glb
+[  30% ] _update_scan_actions | wire_cage_cart.glb
+[  31% ] _update_scan_actions | wooden_bench.glb
+[  31% ] _update_scan_actions | wooden_pallet.glb
+[  31% ] _update_scan_actions | workbench_clutter.glb
+[  31% ] _update_scan_actions | workshop_stool.glb
+[  31% ] _update_scan_actions | yellow_luggage_cart.glb
+[  31% ] _update_scan_actions | menu_notebook.glb
+[  31% ] _update_scan_actions | unlock_secrets_button.glb
+[  32% ] _update_scan_actions | cassette_01.wav
+[  32% ] _update_scan_actions | cassette_02_jazz.wav
+[  32% ] _update_scan_actions | cassette_03_synthwave.wav
+[  32% ] _update_scan_actions | pneumatic_cycle.wav
+[  32% ] _update_scan_actions | quality_alarm.wav
+[  32% ] _update_scan_actions | scanner_clear.wav
+[  32% ] _update_scan_actions | scanner_hold.wav
+[  33% ] _update_scan_actions | vacuum_intake.wav
+[  33% ] _update_scan_actions | 844296__funkelfang__open-vault.wav
+[  33% ] _update_scan_actions | aircraft_rumble.wav
+[  33% ] _update_scan_actions | bag_drop_1.wav
+[  33% ] _update_scan_actions | bag_drop_2.wav
+[  33% ] _update_scan_actions | bag_drop_3.wav
+[  33% ] _update_scan_actions | bag_hit_1.wav
+[  34% ] _update_scan_actions | bag_hit_2.wav
+[  34% ] _update_scan_actions | bag_hit_3.wav
+[  34% ] _update_scan_actions | bag_hit_4.wav
+[  34% ] _update_scan_actions | bag_hit_5.wav
+[  34% ] _update_scan_actions | bag_open_1.wav
+[  34% ] _update_scan_actions | bag_open_2.wav
+[  34% ] _update_scan_actions | bag_open_3.wav
+[  34% ] _update_scan_actions | bag_open_4.wav
+[  35% ] _update_scan_actions | clock_tick.wav
+[  35% ] _update_scan_actions | clock_tock.wav
+[  35% ] _update_scan_actions | cloth_rustle_1.wav
+[  35% ] _update_scan_actions | cloth_rustle_2.wav
+[  35% ] _update_scan_actions | cloth_rustle_3.wav
+[  35% ] _update_scan_actions | cloth_rustle_4.wav
+[  35% ] _update_scan_actions | cloth_swish_1.wav
+[  36% ] _update_scan_actions | cloth_swish_2.wav
+[  36% ] _update_scan_actions | cloth_swish_3.wav
+[  36% ] _update_scan_actions | coffee_pour_1.wav
+[  36% ] _update_scan_actions | coffee_pour_2.wav
+[  36% ] _update_scan_actions | crane_motor_loop.wav
+[  36% ] _update_scan_actions | desk_fan_loop.wav
+[  36% ] _update_scan_actions | door_close_1.wav
+[  37% ] _update_scan_actions | door_close_2.wav
+[  37% ] _update_scan_actions | door_hinge_1.wav
+[  37% ] _update_scan_actions | door_hinge_2.wav
+[  37% ] _update_scan_actions | engine_idle.wav
+[  37% ] _update_scan_actions | footstep_metal_1.wav
+[  37% ] _update_scan_actions | footstep_metal_2.wav
+[  37% ] _update_scan_actions | footstep_metal_3.wav
+[  38% ] _update_scan_actions | footstep_metal_4.wav
+[  38% ] _update_scan_actions | footstep_metal_5.wav
+[  38% ] _update_scan_actions | footstep_metal_6.wav
+[  38% ] _update_scan_actions | footstep_soft_1.wav
+[  38% ] _update_scan_actions | footstep_soft_2.wav
+[  38% ] _update_scan_actions | hatch_slide.wav
+[  38% ] _update_scan_actions | landing_thud.wav
+[  39% ] _update_scan_actions | latch_click_1.wav
+[  39% ] _update_scan_actions | latch_click_2.wav
+[  39% ] _update_scan_actions | lock_dial_1.wav
+[  39% ] _update_scan_actions | lock_dial_2.wav
+[  39% ] _update_scan_actions | lock_dial_3.wav
+[  39% ] _update_scan_actions | lock_dial_4.wav
+[  39% ] _update_scan_actions | lock_unlock_1.wav
+[  39% ] _update_scan_actions | lock_unlock_2.wav
+[  40% ] _update_scan_actions | main_menu_theme.ogg
+[  40% ] _update_scan_actions | outdoor_ambience.ogg
+[  40% ] _update_scan_actions | outdoor_wind_bed.ogg
+[  40% ] _update_scan_actions | padlock_rattle_1.wav
+[  40% ] _update_scan_actions | padlock_rattle_2.wav
+[  40% ] _update_scan_actions | padlock_rattle_3.wav
+[  40% ] _update_scan_actions | padlock_unlock_1.wav
+[  41% ] _update_scan_actions | padlock_unlock_2.wav
+[  41% ] _update_scan_actions | padlock_unlock_3.wav
+[  41% ] _update_scan_actions | padlock_unlock_4.wav
+[  41% ] _update_scan_actions | ramp_hydraulic.wav
+[  41% ] _update_scan_actions | soda_fizz.wav
+[  41% ] _update_scan_actions | turtle_motor_loop.wav
+[  41% ] _update_scan_actions | zipper_pull_1.wav
+[  42% ] _update_scan_actions | zipper_pull_2.wav
+[  42% ] _update_scan_actions | zipper_pull_3.wav
+[  42% ] _update_scan_actions | zipper_pull_4.wav
+[  42% ] _update_scan_actions | zipper_pull_5.wav
+[  42% ] _update_scan_actions | zipper_pull_6.wav
+[  42% ] _update_scan_actions | zipper_pull_7.wav
+[  42% ] _update_scan_actions | zipper_pull_8.wav
+[  43% ] _update_scan_actions | zipper_pull_9.wav
+[  43% ] _update_scan_actions | zipper_pull_10.wav
+[  43% ] _update_scan_actions | zipper_pull_11.wav
+[  43% ] _update_scan_actions | zipper_pull_12.wav
+[  43% ] _update_scan_actions | zipper_pull_13.wav
+[  43% ] _update_scan_actions | chalk_board.ttf
+[  43% ] _update_scan_actions | death_subway.ttf
+[  43% ] _update_scan_actions | aircraft_interior_albedo.png
+[  44% ] _update_scan_actions | aircraft_interior_heightmap.png
+[  44% ] _update_scan_actions | aircraft_interior_normal.png
+[  44% ] _update_scan_actions | aircraft_interior_orm.png
+[  44% ] _update_scan_actions | aircraft_metal_albedo.png
+[  44% ] _update_scan_actions | aircraft_metal_heightmap.png
+[  44% ] _update_scan_actions | aircraft_metal_normal.png
+[  44% ] _update_scan_actions | aircraft_metal_orm.png
+[  45% ] _update_scan_actions | aircraft_paint_albedo.png
+[  45% ] _update_scan_actions | aircraft_paint_heightmap.png
+[  45% ] _update_scan_actions | aircraft_paint_normal.png
+[  45% ] _update_scan_actions | aircraft_paint_orm.png
+[  45% ] _update_scan_actions | equipment_bakelite_albedo.png
+[  45% ] _update_scan_actions | equipment_bakelite_normal.png
+[  45% ] _update_scan_actions | equipment_bakelite_orm.png
+[  46% ] _update_scan_actions | equipment_ceramic_albedo.png
+[  46% ] _update_scan_actions | equipment_ceramic_normal.png
+[  46% ] _update_scan_actions | equipment_ceramic_orm.png
+[  46% ] _update_scan_actions | equipment_enamel_albedo.png
+[  46% ] _update_scan_actions | equipment_enamel_normal.png
+[  46% ] _update_scan_actions | equipment_enamel_orm.png
+[  46% ] _update_scan_actions | equipment_ochre_albedo.png
+[  47% ] _update_scan_actions | equipment_ochre_normal.png
+[  47% ] _update_scan_actions | equipment_ochre_orm.png
+[  47% ] _update_scan_actions | equipment_rubber_albedo.png
+[  47% ] _update_scan_actions | equipment_rubber_normal.png
+[  47% ] _update_scan_actions | equipment_rubber_orm.png
+[  47% ] _update_scan_actions | equipment_steel_albedo.png
+[  47% ] _update_scan_actions | equipment_steel_normal.png
+[  47% ] _update_scan_actions | equipment_steel_orm.png
+[  48% ] _update_scan_actions | brushed_metal_albedo.png
+[  48% ] _update_scan_actions | brushed_metal_normal.png
+[  48% ] _update_scan_actions | brushed_metal_roughness.png
+[  48% ] _update_scan_actions | canvas_albedo.png
+[  48% ] _update_scan_actions | canvas_normal.png
+[  48% ] _update_scan_actions | canvas_roughness.png
+[  48% ] _update_scan_actions | leather_albedo.png
+[  49% ] _update_scan_actions | leather_normal.png
+[  49% ] _update_scan_actions | leather_roughness.png
+[  49% ] _update_scan_actions | painted_metal_charcoal_albedo.png
+[  49% ] _update_scan_actions | painted_metal_normal.png
+[  49% ] _update_scan_actions | painted_metal_orange_albedo.png
+[  49% ] _update_scan_actions | painted_metal_surface.png
+[  49% ] _update_scan_actions | painted_metal_teal_albedo.png
+[  50% ] _update_scan_actions | polymer_albedo.png
+[  50% ] _update_scan_actions | polymer_normal.png
+[  50% ] _update_scan_actions | polymer_roughness.png
+[  50% ] _update_scan_actions | ripstop_albedo.png
+[  50% ] _update_scan_actions | ripstop_normal.png
+[  50% ] _update_scan_actions | ripstop_roughness.png
+[  50% ] _update_scan_actions | sticker_atlas.png
+[  51% ] _update_scan_actions | tag_atlas.png
+[  51% ] _update_scan_actions | dial.svg
+[  51% ] _update_scan_actions | dial_held.svg
+[  51% ] _update_scan_actions | latch.svg
+[  51% ] _update_scan_actions | latch_held.svg
+[  51% ] _update_scan_actions | lid.svg
+[  51% ] _update_scan_actions | lid_held.svg
+[  52% ] _update_scan_actions | pointer.svg
+[  52% ] _update_scan_actions | zipper.svg
+[  52% ] _update_scan_actions | zipper_held.svg
+[  52% ] _update_scan_actions | button_ripple.svg
+[  52% ] _update_scan_actions | impact_dust.svg
+[  52% ] _update_scan_actions | lock_glint.svg
+[  52% ] _update_scan_actions | manual_find_marks.svg
+[  52% ] _update_scan_actions | sort_accepted.svg
+[  53% ] _update_scan_actions | sort_rejected.svg
+[  53% ] _update_scan_actions | alarm_clock.png
+[  53% ] _update_scan_actions | anomaly_detector.png
+[  53% ] _update_scan_actions | ceramic_cat.png
+[  53% ] _update_scan_actions | cola_bottle.png
+[  53% ] _update_scan_actions | companion_cube.png
+[  53% ] _update_scan_actions | compass.png
+[  54% ] _update_scan_actions | crowbar.png
+[  54% ] _update_scan_actions | flashlight.png
+[  54% ] _update_scan_actions | folded_scarf.png
+[  54% ] _update_scan_actions | gold_bar.png
+[  54% ] _update_scan_actions | grass_block.png
+[  54% ] _update_scan_actions | headphones.png
+[  54% ] _update_scan_actions | lime_soda_bottle.png
+[  55% ] _update_scan_actions | moon_lamp.png
+[  55% ] _update_scan_actions | nuka_flask.png
+[  55% ] _update_scan_actions | orange_soda_bottle.png
+[  55% ] _update_scan_actions | pip_wrist.png
+[  55% ] _update_scan_actions | pocket_ball.png
+[  55% ] _update_scan_actions | pocket_notebook.png
+[  55% ] _update_scan_actions | portal_device.png
+[  56% ] _update_scan_actions | postcard_set.png
+[  56% ] _update_scan_actions | retro_cartridge.png
+[  56% ] _update_scan_actions | ski_gloves.png
+[  56% ] _update_scan_actions | stalker_bolt.png
+[  56% ] _update_scan_actions | sunglasses.png
+[  56% ] _update_scan_actions | terminal_souvenir.png
+[  56% ] _update_scan_actions | toiletry_pouch.png
+[  56% ] _update_scan_actions | toilet_paper.png
+[  57% ] _update_scan_actions | toy_duck.png
+[  57% ] _update_scan_actions | toy_train.png
+[  57% ] _update_scan_actions | travel_camera.png
+[  57% ] _update_scan_actions | travel_mug.png
+[  57% ] _update_scan_actions | travel_umbrella.png
+[  57% ] _update_scan_actions | water_bottle.png
+[  57% ] _update_scan_actions | wristwatch.png
+[  58% ] _update_scan_actions | icon_cassette_set.svg
+[  58% ] _update_scan_actions | icon_chute.svg
+[  58% ] _update_scan_actions | icon_coffee_maker.svg
+[  58% ] _update_scan_actions | icon_confiscator.svg
+[  58% ] _update_scan_actions | icon_conveyor.svg
+[  58% ] _update_scan_actions | icon_decoder.svg
+[  58% ] _update_scan_actions | icon_desk_fan.svg
+[  59% ] _update_scan_actions | icon_fast_motor.svg
+[  59% ] _update_scan_actions | icon_flipper.svg
+[  59% ] _update_scan_actions | icon_hydraulic_cutters.svg
+[  59% ] _update_scan_actions | icon_laser_cutter.svg
+[  59% ] _update_scan_actions | icon_lockpick.svg
+[  59% ] _update_scan_actions | icon_opener.svg
+[  59% ] _update_scan_actions | icon_padlock.svg
+[  60% ] _update_scan_actions | icon_scanner.svg
+[  60% ] _update_scan_actions | icon_seal_cutters.svg
+[  60% ] _update_scan_actions | icon_tape_player.svg
+[  60% ] _update_scan_actions | icon_turtle.svg
+[  60% ] _update_scan_actions | icon_turtle_capacity_2.svg
+[  60% ] _update_scan_actions | icon_turtle_capacity_3.svg
+[  60% ] _update_scan_actions | icon_turtle_speed_2.svg
+[  60% ] _update_scan_actions | icon_turtle_speed_3.svg
+[  61% ] _update_scan_actions | icon_uv_light.svg
+[  61% ] _update_scan_actions | icon_vacuum.svg
+[  61% ] _update_scan_actions | binder_clip.svg
+[  61% ] _update_scan_actions | blueprint_scrap.svg
+[  61% ] _update_scan_actions | desk_bolts.svg
+[  61% ] _update_scan_actions | desk_pencil.svg
+[  61% ] _update_scan_actions | rubber_stamp_kit.svg
+[  62% ] _update_scan_actions | dossier_paper_albedo.png
+[  62% ] _update_scan_actions | dossier_paper_ruled.png
+[  62% ] _update_scan_actions | folder_crease_h.png
+[  62% ] _update_scan_actions | folder_crease_v.png
+[  62% ] _update_scan_actions | ink_splatter.png
+[  62% ] _update_scan_actions | kraft_board_albedo.png
+[  62% ] _update_scan_actions | masking_tape.png
+[  63% ] _update_scan_actions | serrated_receipt.png
+[  63% ] _update_scan_actions | tech_tree_hud_icon.svg
+[  63% ] _update_scan_actions | torn_header_strip.png
+[  63% ] _update_scan_actions | torn_notebook_sheet.png
+[  63% ] _update_scan_actions | tool_decoder.svg
+[  63% ] _update_scan_actions | tool_lockpick.svg
+[  63% ] _update_scan_actions | tool_seal_cutters.svg
+[  64% ] _update_scan_actions | tool_uv_light.svg
+[  64% ] _update_scan_actions | key_1.svg
+[  64% ] _update_scan_actions | key_1_4.svg
+[  64% ] _update_scan_actions | key_2.svg
+[  64% ] _update_scan_actions | key_3.svg
+[  64% ] _update_scan_actions | key_4.svg
+[  64% ] _update_scan_actions | key_a.svg
+[  65% ] _update_scan_actions | key_d.svg
+[  65% ] _update_scan_actions | key_e.svg
+[  65% ] _update_scan_actions | key_enter.svg
+[  65% ] _update_scan_actions | key_f1.svg
+[  65% ] _update_scan_actions | key_f.svg
+[  65% ] _update_scan_actions | key_q.svg
+[  65% ] _update_scan_actions | key_space.svg
+[  65% ] _update_scan_actions | key_tab.svg
+[  66% ] _update_scan_actions | key_v.svg
+[  66% ] _update_scan_actions | mouse_lmb.svg
+[  66% ] _update_scan_actions | mouse_rmb.svg
+[  66% ] _update_scan_actions | binder_clip.svg
+[  66% ] _update_scan_actions | clip_01_inspection.webp
+[  66% ] _update_scan_actions | clip_02_sorting.webp
+[  66% ] _update_scan_actions | clip_03_archive.webp
+[  67% ] _update_scan_actions | clip_04_dossier.webp
+[  67% ] _update_scan_actions | clip_05_fines.webp
+[  67% ] _update_scan_actions | clip_06_latches.webp
+[  67% ] _update_scan_actions | clip_07_dial_locks.webp
+[  67% ] _update_scan_actions | clip_08_uv_ink.webp
+[  67% ] _update_scan_actions | clip_09_seal.webp
+[  67% ] _update_scan_actions | clip_10_padlock.webp
+[  68% ] _update_scan_actions | clip_11_defer.webp
+[  68% ] _update_scan_actions | clip_12_automation.webp
+[  68% ] _update_scan_actions | clip_13_comfort.webp
+[  68% ] _update_scan_actions | clip_14_close_case.webp
+[  68% ] _update_scan_actions | clip_15_leave_bench.webp
+[  68% ] _update_scan_actions | clip_16_launch_lift.webp
+[  68% ] _update_scan_actions | clip_17_unzip_case.webp
+[  69% ] _update_scan_actions | clip_18_open_case.webp
+[  69% ] _update_scan_actions | clip_19_dial_decoder.webp
+[  69% ] _update_scan_actions | clip_20_manual_review.webp
+[  69% ] _update_scan_actions | cord_rope.svg
+[  69% ] _update_scan_actions | cover_emblem.svg
+[  69% ] _update_scan_actions | lined_paper.svg
+[  69% ] _update_scan_actions | scotch_tape.svg
+[  69% ] _update_scan_actions | spiral_rings.svg
+[  70% ] _update_scan_actions | top_paper.svg
+[  70% ] _update_scan_actions | video_placeholder.svg
+[  70% ] _update_scan_actions | archive_about.svg
+[  70% ] _update_scan_actions | archive_exit.svg
+[  70% ] _update_scan_actions | archive_folder.svg
+[  70% ] _update_scan_actions | archive_play.svg
+[  70% ] _update_scan_actions | archive_settings.svg
+[  71% ] _update_scan_actions | barcode.svg
+[  71% ] _update_scan_actions | coffee_ring.png
+[  71% ] _update_scan_actions | credits_emblem.svg
+[  71% ] _update_scan_actions | dark_cardboard_albedo.png
+[  71% ] _update_scan_actions | dark_cardboard_heightmap.png
+[  71% ] _update_scan_actions | dark_cardboard_normal.png
+[  71% ] _update_scan_actions | dark_cardboard_orm.png
+[  72% ] _update_scan_actions | dark_paper_albedo.png
+[  72% ] _update_scan_actions | dark_paper_heightmap.png
+[  72% ] _update_scan_actions | dark_paper_normal.png
+[  72% ] _update_scan_actions | dark_paper_orm.png
+[  72% ] _update_scan_actions | dossier_menu.jpeg
+[  72% ] _update_scan_actions | dossier_tab_about.png
+[  72% ] _update_scan_actions | dossier_tab_exit.png
+[  73% ] _update_scan_actions | dossier_tab_play.png
+[  73% ] _update_scan_actions | dossier_tab_settings.png
+[  73% ] _update_scan_actions | empty_switch.svg
+[  73% ] _update_scan_actions | menu_plate_albedo.png
+[  73% ] _update_scan_actions | paperclip.svg
+[  73% ] _update_scan_actions | paper_rules.png
+[  73% ] _update_scan_actions | punch_hole.svg
+[  73% ] _update_scan_actions | slider_grabber.svg
+[  74% ] _update_scan_actions | slider_grabber_hover.svg
+[  74% ] _update_scan_actions | stamp_pause.png
+[  74% ] _update_scan_actions | stamp_seal.png
+[  74% ] _update_scan_actions | stamp_seal.svg
+[  74% ] _update_scan_actions | switch_off.svg
+[  74% ] _update_scan_actions | switch_on.svg
+[  74% ] _update_scan_actions | vortex_dust_albedo.png
+[  75% ] _update_scan_actions | concrete_floor_worn_001_arm_2k.jpg
+[  75% ] _update_scan_actions | concrete_floor_worn_001_diff_4k.jpg
+[  75% ] _update_scan_actions | concrete_floor_worn_001_nor_gl_4k.jpg
+[  75% ] _update_scan_actions | concrete_wall_007_arm_2k.jpg
+[  75% ] _update_scan_actions | concrete_wall_007_diff_2k.jpg
+[  75% ] _update_scan_actions | concrete_wall_007_nor_gl_2k.jpg
+[  75% ] _update_scan_actions | airfield_asphalt_albedo.png
+[  76% ] _update_scan_actions | airfield_asphalt_heightmap.png
+[  76% ] _update_scan_actions | airfield_asphalt_normal.png
+[  76% ] _update_scan_actions | airfield_asphalt_orm.png
+[  76% ] _update_scan_actions | airfield_grass_albedo.png
+[  76% ] _update_scan_actions | airfield_grass_heightmap.png
+[  76% ] _update_scan_actions | airfield_grass_normal.png
+[  76% ] _update_scan_actions | airfield_grass_orm.png
+[  77% ] _update_scan_actions | archive_crane_cable_albedo.png
+[  77% ] _update_scan_actions | archive_crane_cable_heightmap.png
+[  77% ] _update_scan_actions | archive_crane_cable_normal.png
+[  77% ] _update_scan_actions | archive_crane_cable_orm.png
+[  77% ] _update_scan_actions | archive_crane_cast_iron_albedo.png
+[  77% ] _update_scan_actions | archive_crane_cast_iron_normal.png
+[  77% ] _update_scan_actions | archive_crane_cast_iron_orm.png
+[  78% ] _update_scan_actions | archive_crane_enamel_albedo.png
+[  78% ] _update_scan_actions | archive_crane_enamel_normal.png
+[  78% ] _update_scan_actions | archive_crane_enamel_orm.png
+[  78% ] _update_scan_actions | archive_crane_paint_albedo.png
+[  78% ] _update_scan_actions | archive_crane_paint_heightmap.png
+[  78% ] _update_scan_actions | archive_crane_paint_normal.png
+[  78% ] _update_scan_actions | archive_crane_paint_orm.png
+[  78% ] _update_scan_actions | archive_hatch_steel_albedo.png
+[  79% ] _update_scan_actions | archive_hatch_steel_heightmap.png
+[  79% ] _update_scan_actions | archive_hatch_steel_normal.png
+[  79% ] _update_scan_actions | archive_hatch_steel_orm.png
+[  79% ] _update_scan_actions | archive_hazard_stripes_albedo.png
+[  79% ] _update_scan_actions | archive_hazard_stripes_heightmap.png
+[  79% ] _update_scan_actions | archive_hazard_stripes_normal.png
+[  79% ] _update_scan_actions | archive_hazard_stripes_orm.png
+[  80% ] _update_scan_actions | archive_machined_steel_albedo.png
+[  80% ] _update_scan_actions | archive_machined_steel_normal.png
+[  80% ] _update_scan_actions | archive_machined_steel_orm.png
+[  80% ] _update_scan_actions | bench_wood_albedo.png
+[  80% ] _update_scan_actions | bench_wood_normal.png
+[  80% ] _update_scan_actions | bench_wood_orm.png
+[  80% ] _update_scan_actions | brass_aged_albedo.png
+[  81% ] _update_scan_actions | brass_aged_normal.png
+[  81% ] _update_scan_actions | brass_aged_orm.png
+[  81% ] _update_scan_actions | claims_board_cork_albedo.png
+[  81% ] _update_scan_actions | claims_board_cork_normal.png
+[  81% ] _update_scan_actions | claims_board_cork_orm.png
+[  81% ] _update_scan_actions | claims_sheet_paper_albedo.png
+[  81% ] _update_scan_actions | claims_sheet_paper_normal.png
+[  82% ] _update_scan_actions | claims_sheet_paper_orm.png
+[  82% ] _update_scan_actions | cyanotype_moon_full.png
+[  82% ] _update_scan_actions | cyanotype_moon_shaded.png
+[  82% ] _update_scan_actions | fence_sign_albedo.png
+[  82% ] _update_scan_actions | fence_sign_normal.png
+[  82% ] _update_scan_actions | fence_sign_orm.png
+[  82% ] _update_scan_actions | floor_marking_chevrons.png
+[  82% ] _update_scan_actions | floor_marking_intake.png
+[  83% ] _update_scan_actions | floor_marking_workbench.png
+[  83% ] _update_scan_actions | gas_cylinder_paint_albedo.png
+[  83% ] _update_scan_actions | gas_cylinder_paint_normal.png
+[  83% ] _update_scan_actions | gas_cylinder_paint_orm.png
+[  83% ] _update_scan_actions | gas_decal_grey.png
+[  83% ] _update_scan_actions | gas_decal_red.png
+[  83% ] _update_scan_actions | gas_gauge_dial.png
+[  84% ] _update_scan_actions | gpu_decal_hv.png
+[  84% ] _update_scan_actions | gpu_decal_id.png
+[  84% ] _update_scan_actions | gpu_decal_lf.png
+[  84% ] _update_scan_actions | gpu_gauge_dial.png
+[  84% ] _update_scan_actions | hangar_apron_albedo.png
+[  84% ] _update_scan_actions | hangar_apron_normal.png
+[  84% ] _update_scan_actions | hangar_apron_orm.png
+[  85% ] _update_scan_actions | hangar_cladding_albedo.png
+[  85% ] _update_scan_actions | hangar_cladding_normal.png
+[  85% ] _update_scan_actions | hangar_cladding_orm.png
+[  85% ] _update_scan_actions | hangar_concrete_albedo.png
+[  85% ] _update_scan_actions | hangar_concrete_normal.png
+[  85% ] _update_scan_actions | hangar_concrete_orm.png
+[  85% ] _update_scan_actions | hangar_door_paint_albedo.png
+[  86% ] _update_scan_actions | hangar_door_paint_normal.png
+[  86% ] _update_scan_actions | hangar_door_paint_orm.png
+[  86% ] _update_scan_actions | hangar_door_steel_albedo.png
+[  86% ] _update_scan_actions | hangar_door_steel_normal.png
+[  86% ] _update_scan_actions | hangar_door_steel_orm.png
+[  86% ] _update_scan_actions | hangar_exterior_wall_albedo.png
+[  86% ] _update_scan_actions | hangar_exterior_wall_normal.png
+[  86% ] _update_scan_actions | hangar_exterior_wall_orm.png
+[  87% ] _update_scan_actions | hangar_lane_paint_albedo.png
+[  87% ] _update_scan_actions | hangar_lane_paint_normal.png
+[  87% ] _update_scan_actions | hangar_lane_paint_orm.png
+[  87% ] _update_scan_actions | hangar_roof_rust_albedo.png
+[  87% ] _update_scan_actions | hangar_roof_rust_heightmap.png
+[  87% ] _update_scan_actions | hangar_roof_rust_normal.png
+[  87% ] _update_scan_actions | hangar_roof_rust_orm.png
+[  88% ] _update_scan_actions | hangar_steel_albedo.png
+[  88% ] _update_scan_actions | hangar_steel_normal.png
+[  88% ] _update_scan_actions | hangar_steel_orm.png
+[  88% ] _update_scan_actions | hangar_wall_panels_albedo.png
+[  88% ] _update_scan_actions | hangar_wall_panels_normal.png
+[  88% ] _update_scan_actions | hangar_wall_panels_orm.png
+[  88% ] _update_scan_actions | japan_flag.svg
+[  89% ] _update_scan_actions | red_button_cap_albedo.png
+[  89% ] _update_scan_actions | red_button_cap_heightmap.png
+[  89% ] _update_scan_actions | red_button_cap_normal.png
+[  89% ] _update_scan_actions | red_button_cap_orm.png
+[  89% ] _update_scan_actions | red_button_housing_albedo.png
+[  89% ] _update_scan_actions | red_button_housing_heightmap.png
+[  89% ] _update_scan_actions | red_button_housing_normal.png
+[  90% ] _update_scan_actions | red_button_housing_orm.png
+[  90% ] _update_scan_actions | red_button_lamp_albedo.png
+[  90% ] _update_scan_actions | red_button_lamp_emission.png
+[  90% ] _update_scan_actions | red_button_lamp_heightmap.png
+[  90% ] _update_scan_actions | red_button_lamp_normal.png
+[  90% ] _update_scan_actions | red_button_lamp_orm.png
+[  90% ] _update_scan_actions | safety_yellow_steel_albedo.png
+[  91% ] _update_scan_actions | safety_yellow_steel_normal.png
+[  91% ] _update_scan_actions | safety_yellow_steel_orm.png
+[  91% ] _update_scan_actions | sign_archive.png
+[  91% ] _update_scan_actions | sign_claims.png
+[  91% ] _update_scan_actions | sign_incoming_baggage.png
+[  91% ] _update_scan_actions | sign_nova_poshta.png
+[  91% ] _update_scan_actions | sky_cirrus.png
+[  91% ] _update_scan_actions | sky_cumulus.png
+[  92% ] _update_scan_actions | sky_overcast.png
+[  92% ] _update_scan_actions | sorting_tube_blades_albedo.png
+[  92% ] _update_scan_actions | sorting_tube_blades_normal.png
+[  92% ] _update_scan_actions | sorting_tube_blades_orm.png
+[  92% ] _update_scan_actions | sorting_tube_collar_albedo.png
+[  92% ] _update_scan_actions | sorting_tube_collar_normal.png
+[  92% ] _update_scan_actions | sorting_tube_collar_orm.png
+[  93% ] _update_scan_actions | sorting_tube_enamel_green_albedo.png
+[  93% ] _update_scan_actions | sorting_tube_enamel_green_normal.png
+[  93% ] _update_scan_actions | sorting_tube_enamel_green_orm.png
+[  93% ] _update_scan_actions | sorting_tube_enamel_red_albedo.png
+[  93% ] _update_scan_actions | sorting_tube_enamel_red_normal.png
+[  93% ] _update_scan_actions | sorting_tube_enamel_red_orm.png
+[  93% ] _update_scan_actions | sorting_tube_housing_albedo.png
+[  94% ] _update_scan_actions | sorting_tube_housing_normal.png
+[  94% ] _update_scan_actions | sorting_tube_housing_orm.png
+[  94% ] _update_scan_actions | sorting_tube_label_accept_albedo.png
+[  94% ] _update_scan_actions | sorting_tube_label_accept_emission.png
+[  94% ] _update_scan_actions | sorting_tube_label_accept_normal.png
+[  94% ] _update_scan_actions | sorting_tube_label_accept_orm.png
+[  94% ] _update_scan_actions | sorting_tube_label_reject_albedo.png
+[  95% ] _update_scan_actions | sorting_tube_label_reject_emission.png
+[  95% ] _update_scan_actions | sorting_tube_label_reject_normal.png
+[  95% ] _update_scan_actions | sorting_tube_label_reject_orm.png
+[  95% ] _update_scan_actions | traffic_cone_pvc_albedo.png
+[  95% ] _update_scan_actions | traffic_cone_pvc_normal.png
+[  95% ] _update_scan_actions | traffic_cone_pvc_orm.png
+[  95% ] _update_scan_actions | trash_bin_galvanized_albedo.png
+[  95% ] _update_scan_actions | trash_bin_galvanized_normal.png
+[  96% ] _update_scan_actions | trash_bin_galvanized_orm.png
+[  96% ] _update_scan_actions | workbench_coated_steel_albedo.png
+[  96% ] _update_scan_actions | workbench_coated_steel_normal.png
+[  96% ] _update_scan_actions | workbench_coated_steel_orm.png
+[  96% ] _update_scan_actions | workbench_intake_polymer_albedo.png
+[  96% ] _update_scan_actions | workbench_intake_polymer_normal.png
+[  96% ] _update_scan_actions | workbench_intake_polymer_orm.png
+[  97% ] _update_scan_actions | workbench_laminate_albedo.png
+[  97% ] _update_scan_actions | workbench_laminate_normal.png
+[  97% ] _update_scan_actions | workbench_laminate_orm.png
+[  97% ] _update_scan_actions | workbench_rubber_albedo.png
+[  97% ] _update_scan_actions | workbench_rubber_normal.png
+[  97% ] _update_scan_actions | workbench_rubber_orm.png
+[  97% ] _update_scan_actions | yard_crack_albedo.png
+[  98% ] _update_scan_actions | yard_dirt_albedo.png
+[  98% ] _update_scan_actions | yard_dirt_normal.png
+[  98% ] _update_scan_actions | yard_dirt_orm.png
+[  98% ] _update_scan_actions | yard_gravel_albedo.png
+[  98% ] _update_scan_actions | yard_gravel_heightmap.png
+[  98% ] _update_scan_actions | yard_gravel_normal.png
+[  98% ] _update_scan_actions | yard_gravel_orm.png
+[  99% ] _update_scan_actions | yard_stain_albedo.png
+[  99% ] _update_scan_actions | yard_stain_orm.png
+[  99% ] _update_scan_actions | hangar.exr
+[  99% ] _update_scan_actions | icon.svg
+[  99% ] _update_scan_actions | lost_and_found_lf.png
+[  99% ] _update_scan_actions | lost_and_found_lf.svg
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started Импорт или повторный импорт ассетов (91 steps)
+[   0% ] reimport | Подготовка файлов к повторному импорту…
+[   1% ] reimport | Подготовка файлов к повторному импорту…
+[   2% ] reimport | Подготовка файлов к повторному импорту…
+[   3% ] reimport | Подготовка файлов к повторному импорту…
+[   4% ] reimport | Подготовка файлов к повторному импорту…
+[   5% ] reimport | Подготовка файлов к повторному импорту…
+[   6% ] reimport | Подготовка файлов к повторному импорту…
+[   7% ] reimport | Подготовка файлов к повторному импорту…
+[   8% ] reimport | Подготовка файлов к повторному импорту…
+[   9% ] reimport | Подготовка файлов к повторному импорту…
+[  10% ] reimport | Подготовка файлов к повторному импорту…
+[  11% ] reimport | Подготовка файлов к повторному импорту…
+[  13% ] reimport | Подготовка файлов к повторному импорту…
+[  14% ] reimport | Подготовка файлов к повторному импорту…
+[  15% ] reimport | Подготовка файлов к повторному импорту…
+[  16% ] reimport | Подготовка файлов к повторному импорту…
+[  17% ] reimport | Подготовка файлов к повторному импорту…
+[  18% ] reimport | Подготовка файлов к повторному импорту…
+[  19% ] reimport | Подготовка файлов к повторному импорту…
+[  20% ] reimport | Подготовка файлов к повторному импорту…
+[  21% ] reimport | Подготовка файлов к повторному импорту…
+[  22% ] reimport | Подготовка файлов к повторному импорту…
+[  23% ] reimport | Подготовка файлов к повторному импорту…
+[  25% ] reimport | Подготовка файлов к повторному импорту…
+[  26% ] reimport | Подготовка файлов к повторному импорту…
+[  27% ] reimport | Подготовка файлов к повторному импорту…
+[  28% ] reimport | Подготовка файлов к повторному импорту…
+[  29% ] reimport | Подготовка файлов к повторному импорту…
+[  30% ] reimport | Подготовка файлов к повторному импорту…
+[  31% ] reimport | Подготовка файлов к повторному импорту…
+[  32% ] reimport | Подготовка файлов к повторному импорту…
+[  33% ] reimport | Подготовка файлов к повторному импорту…
+[  34% ] reimport | Подготовка файлов к повторному импорту…
+[  35% ] reimport | Подготовка файлов к повторному импорту…
+[  36% ] reimport | Подготовка файлов к повторному импорту…
+[  38% ] reimport | Подготовка файлов к повторному импорту…
+[  39% ] reimport | Подготовка файлов к повторному импорту…
+[  40% ] reimport | Подготовка файлов к повторному импорту…
+[  41% ] reimport | Подготовка файлов к повторному импорту…
+[  42% ] reimport | Подготовка файлов к повторному импорту…
+[  43% ] reimport | Подготовка файлов к повторному импорту…
+[  44% ] reimport | Подготовка файлов к повторному импорту…
+[  45% ] reimport | Подготовка файлов к повторному импорту…
+[  46% ] reimport | Подготовка файлов к повторному импорту…
+[  47% ] reimport | Подготовка файлов к повторному импорту…
+[  48% ] reimport | Подготовка файлов к повторному импорту…
+[  50% ] reimport | Подготовка файлов к повторному импорту…
+[  51% ] reimport | Подготовка файлов к повторному импорту…
+[  52% ] reimport | Подготовка файлов к повторному импорту…
+[  53% ] reimport | Подготовка файлов к повторному импорту…
+[  54% ] reimport | Подготовка файлов к повторному импорту…
+[  55% ] reimport | Подготовка файлов к повторному импорту…
+[  56% ] reimport | Подготовка файлов к повторному импорту…
+[  57% ] reimport | Подготовка файлов к повторному импорту…
+[  58% ] reimport | Подготовка файлов к повторному импорту…
+[  59% ] reimport | Подготовка файлов к повторному импорту…
+[  60% ] reimport | Подготовка файлов к повторному импорту…
+[  61% ] reimport | Подготовка файлов к повторному импорту…
+[  63% ] reimport | Подготовка файлов к повторному импорту…
+[  64% ] reimport | Подготовка файлов к повторному импорту…
+[  65% ] reimport | Подготовка файлов к повторному импорту…
+[  66% ] reimport | Подготовка файлов к повторному импорту…
+[  67% ] reimport | Подготовка файлов к повторному импорту…
+[  68% ] reimport | Подготовка файлов к повторному импорту…
+[  69% ] reimport | Подготовка файлов к повторному импорту…
+[  70% ] reimport | Подготовка файлов к повторному импорту…
+[  71% ] reimport | Подготовка файлов к повторному импорту…
+[  72% ] reimport | Подготовка файлов к повторному импорту…
+[  73% ] reimport | Подготовка файлов к повторному импорту…
+[  75% ] reimport | Подготовка файлов к повторному импорту…
+[  76% ] reimport | Подготовка файлов к повторному импорту…
+[  77% ] reimport | Подготовка файлов к повторному импорту…
+[  78% ] reimport | Подготовка файлов к повторному импорту…
+[  79% ] reimport | Подготовка файлов к повторному импорту…
+[  80% ] reimport | Подготовка файлов к повторному импорту…
+[  81% ] reimport | Подготовка файлов к повторному импорту…
+[  82% ] reimport | Подготовка файлов к повторному импорту…
+[  83% ] reimport | Подготовка файлов к повторному импорту…
+[  84% ] reimport | Подготовка файлов к повторному импорту…
+[  85% ] reimport | Подготовка файлов к повторному импорту…
+[  86% ] reimport | Подготовка файлов к повторному импорту…
+[  88% ] reimport | Подготовка файлов к повторному импорту…
+[  89% ] reimport | Подготовка файлов к повторному импорту…
+[  90% ] reimport | Подготовка файлов к повторному импорту…
+[  91% ] reimport | Подготовка файлов к повторному импорту…
+[  92% ] reimport | Подготовка файлов к повторному импорту…
+[  93% ] reimport | Подготовка файлов к повторному импорту…
+[  94% ] reimport | Подготовка файлов к повторному импорту…
+[  95% ] reimport | Подготовка файлов к повторному импорту…
+[  96% ] reimport | Подготовка файлов к повторному импорту…
+[  97% ] reimport | Подготовка файлов к повторному импорту…
+[   0% ] reimport | Выполнение предимпортных операций…
+[   0% ] preload_reimporting_scene | Started Подготовка сцен к перезагрузке (1 steps)
+[   0% ] preload_reimporting_scene | Анализ сцены [пусто]
+[  50% ] preload_reimporting_scene | Подготовка завершена.
+[ DONE ] preload_reimporting_scene
+
+[   0% ] reimport | travel_camera.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   1% ] reimport | toy_train.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   2% ] reimport | toy_duck.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   3% ] reimport | toilet_paper.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   4% ] reimport | toiletry_pouch.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   5% ] reimport | terminal_souvenir.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   6% ] reimport | sunglasses.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   7% ] reimport | stalker_bolt.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   8% ] reimport | nuka_flask.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[   9% ] reimport | moon_lamp.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  10% ] reimport | lime_soda_bottle.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  11% ] reimport | headphones.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  13% ] reimport | grass_block.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  14% ] reimport | gold_bar.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  15% ] reimport | folded_scarf.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  16% ] reimport | flashlight.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  17% ] reimport | crowbar.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  18% ] reimport | compass.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  19% ] reimport | companion_cube.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  20% ] reimport | cola_bottle.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  21% ] reimport | ceramic_cat.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  22% ] reimport | anomaly_detector.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  23% ] reimport | pallet_jack.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  25% ] reimport | jersey_barrier.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  26% ] reimport | incoming_shelf_set.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  27% ] reimport | ground_power_unit.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  28% ] reimport | gas_cylinder_red.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  29% ] reimport | gas_cylinder.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  30% ] reimport | fence_sign.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  31% ] reimport | desk_lamp.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  32% ] reimport | coffee_mug.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  33% ] reimport | cardboard_box_open.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  34% ] reimport | cardboard_box.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  35% ] reimport | canvas_sack.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  36% ] reimport | cable_reel.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  38% ] reimport | baggage_tug.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  39% ] reimport | archive_binders.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  40% ] reimport | apron_drain.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  41% ] reimport | zipper_pull.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  42% ] reimport | toggle_latch.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  43% ] reimport | combination_lock.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  44% ] reimport | wristwatch.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  45% ] reimport | water_bottle.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  46% ] reimport | travel_umbrella.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  47% ] reimport | travel_mug.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  48% ] reimport | terminal_block.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  50% ] reimport | taxiway_sign.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  51% ] reimport | service_guardrail.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  52% ] reimport | security_camera.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  53% ] reimport | runway_guard.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  54% ] reimport | runway_edge_light.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  55% ] reimport | pendant_lamp.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  56% ] reimport | hangar_window.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  57% ] reimport | hangar_wall.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  58% ] reimport | hangar_vent_fan.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  59% ] reimport | hangar_trim_mirror.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  60% ] reimport | hangar_trim.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  61% ] reimport | hangar_roof_ladder.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  63% ] reimport | hangar_roof.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  64% ] reimport | hangar_rolling_door.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  65% ] reimport | hangar_moonshaft.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  66% ] reimport | hangar_gable.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  67% ] reimport | hangar_frame.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  68% ] reimport | hangar_floor.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  69% ] reimport | hangar_door.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  70% ] reimport | grass_tuft.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  71% ] reimport | floodlight_mast.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  72% ] reimport | flagpole.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  73% ] reimport | alarm_clock.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  75% ] reimport | workbench_intake_bin.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  76% ] reimport | workbench.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  77% ] reimport | toolbox.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  78% ] reimport | terminal_pc.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  79% ] reimport | sorting_tube.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  80% ] reimport | sorting_robot.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  81% ] reimport | shelving_rack.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  82% ] reimport | red_button.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  83% ] reimport | pegboard.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  84% ] reimport | notice_board.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  85% ] reimport | intake_tray.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  86% ] reimport | floor_scale.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  88% ] reimport | conveyor_straight.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  89% ] reimport | conveyor_diverter.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  90% ] reimport | claims_board.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  91% ] reimport | baggage_scanner.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  92% ] reimport | baggage_scale.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  93% ] reimport | baggage_cart.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  94% ] reimport | windsock_mast.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  95% ] reimport | wall_speaker.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  96% ] reimport | wall_conduit.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  97% ] reimport | wall_clock.glb
+[   0% ] import | Started Импортировать сцену (104 steps)
+[   0% ] import | Импорт сцены…
+[   1% ] import | Запуск пользовательского скрипта…
+[  99% ] import | Сохранение…
+[ DONE ] import
+
+[  98% ] reimport | Завершение импорта активов…
+[ DONE ] reimport
+
+[   0% ] reimport | Started Импорт или повторный импорт ассетов (91 steps)
+[   0% ] reimport | Выполнение операций после реимпорта…
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Загрузка редактора (5 steps)
+[   0% ] loading_editor_layout | Загрузка макета редактора…
+[  16% ] loading_editor_layout | Загрузка док-панели…
+[  33% ] loading_editor_layout | Повторное открытие сцен…
+[  50% ] loading_editor_layout | Загрузка макета центрального редактора…
+[  66% ] loading_editor_layout | Загрузка макета окна плагина…
+[  83% ] loading_editor_layout | Макет редактора готов.
+[ DONE ] loading_editor_layout
+

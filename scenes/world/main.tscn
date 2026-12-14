@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://b7it8ggxu7ylq" path="res://scripts/world/visual_style_applier.gd" id="22_style_applier"]
 [ext_resource type="PackedScene" uid="uid://ce8e8jkdb0x2j" path="res://scenes/ui/tutorial_layer.tscn" id="23_tutorial"]
 [ext_resource type="Script" uid="uid://cf4fysny14xkt" path="res://scripts/world/hangar_arrival_intro.gd" id="24_intro"]
+[ext_resource type="PackedScene" uid="uid://c8luggagecart1" path="res://scenes/world/luggage_cart.tscn" id="25_cart"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -60,6 +61,10 @@ script = ExtResource("22_style_applier")
 [node name="Player" parent="." unique_id=90095316 instance=ExtResource("3_player")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4.5)
+
+[node name="LuggageCart" parent="." instance=ExtResource("25_cart")]
+process_mode = 1
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.45, 0.0, 5.1)
 
 [node name="Baggage" type="Node3D" parent="." unique_id=1700668217]
 process_mode = 1

@@ -70,22 +70,22 @@ _subresources={
 "gpu_decal_hv": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/gpu_decal_hv.tres",
-"use_external/path": "res://resources/materials/world/gpu_decal_hv.tres"
+"use_external/path": "uid://c7tjkp08u2c2g"
 },
 "gpu_decal_id": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/gpu_decal_id.tres",
-"use_external/path": "res://resources/materials/world/gpu_decal_id.tres"
+"use_external/path": "uid://dyol6nkht53s4"
 },
 "gpu_decal_lf": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/gpu_decal_lf.tres",
-"use_external/path": "res://resources/materials/world/gpu_decal_lf.tres"
+"use_external/path": "uid://dsq0xlollcq30"
 },
 "gpu_gauge_dial": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://resources/materials/world/gpu_gauge_dial.tres",
-"use_external/path": "res://resources/materials/world/gpu_gauge_dial.tres"
+"use_external/path": "uid://cqk3vc5rwe40"
 }
 }
 }

@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Audio bus SFX
+%StartButton SFX dB peak -inf
+%QuitButton SFX dB peak -inf
+%AboutButton SFX dB peak -inf
+%SettingsButton SFX dB peak -inf
+press SFX dB peak -4.51892672939158
+dossier_menu checked 25
+main_menu checked 25
+menu_notebook_page checked 5
+Audio verification failed = false
+WARNING: Could not save settings to user://settings.cfg (error 12).
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] save_settings (res://scripts/settings/game_settings.gd:190)
+       [1] _exit_tree (res://scripts/settings/game_settings.gd:50)

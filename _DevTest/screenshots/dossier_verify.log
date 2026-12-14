@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+ERROR: Condition "f.is_null()" is true.
+   at: _save_to_cache (servers/rendering/renderer_rd/shader_rd.cpp:711)
+ERROR: Condition "f.is_null()" is true.
+   at: _save_to_cache (servers/rendering/renderer_rd/shader_rd.cpp:711)
+ERROR: Condition "f.is_null()" is true.
+   at: _save_to_cache (servers/rendering/renderer_rd/shader_rd.cpp:711)
+ERROR: Condition "f.is_null()" is true.
+   at: _save_to_cache (servers/rendering/renderer_rd/shader_rd.cpp:711)
+ERROR: Condition "f.is_null()" is true.
+   at: _save_to_cache (servers/rendering/renderer_rd/shader_rd.cpp:711)
+StartButton[P: (844.5983, 311.7113), S: (394.7305, 142.9946)](1920, 1080)
+SettingsButton[P: (883.084, 447.2838), S: (359.6824, 89.39774)](1920, 1080)
+QuitButton[P: (886.1161, 555.0109), S: (363.8647, 93.58014)](1920, 1080)
+AboutButton[P: (1158.467, 680.9739), S: (117.6287, 58.03015)](1920, 1080)
+StartButton[P: (844.5983, 311.7113), S: (394.7305, 142.9946)](1280, 720)
+SettingsButton[P: (883.084, 447.2838), S: (359.6824, 89.39774)](1280, 720)
+QuitButton[P: (886.1161, 555.0109), S: (363.8647, 93.58014)](1280, 720)
+AboutButton[P: (1158.467, 680.9739), S: (117.6287, 58.03015)](1280, 720)
+StartButton[P: (760.2573, 320.5278), S: (355.313, 128.7153)](1280, 800)
+SettingsButton[P: (794.8999, 442.562), S: (323.7647, 80.47055)](1280, 800)
+QuitButton[P: (797.6291, 539.5316), S: (327.5294, 84.23529)](1280, 800)
+AboutButton[P: (1042.783, 652.9161), S: (105.8823, 52.23529)](1280, 800)
+Overlay SettingsButton true false
+WARNING: Could not save settings to user://settings.cfg (error 12).
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] save_settings (res://scripts/settings/game_settings.gd:190)
+       [1] close_menu (res://scenes/ui/settings_menu.gd:114)
+       [2] _unhandled_input (res://scripts/ui/main_menu.gd:74)
+       [3] _verify (res://_DevTest/verify_dossier_menu.gd:40)
+Returned true
+Overlay AboutButton false true
+Returned true
+WARNING: Could not save settings to user://settings.cfg (error 12).
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] save_settings (res://scripts/settings/game_settings.gd:190)
+       [1] _exit_tree (res://scripts/settings/game_settings.gd:50)
