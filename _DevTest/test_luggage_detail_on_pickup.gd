@@ -77,12 +77,12 @@ func _run() -> void:
 
 		# Test inspection while carried: rotation & zoom
 		interaction.rotate_held_item(Vector2(50.0, -30.0))
-		_check(interaction.get("_is_dragging_held_item"), "%s supports carried 3D inspection dragging" % kind)
+		_check(interaction.carry_component.get("_is_dragging_held_item"), "%s supports carried 3D inspection dragging" % kind)
 		interaction.end_drag_held_item()
 		interaction.zoom_carry(1.0)
-		_check(interaction.carry_zoom_target > 0.0, "%s supports carried zoom-in inspection" % kind)
+		_check(interaction.carry_component.carry_zoom_target > 0.0, "%s supports carried zoom-in inspection" % kind)
 		interaction.reset_carry_inspection()
-		_check(interaction.carry_zoom_target == 0.0, "%s inspection resets cleanly" % kind)
+		_check(interaction.carry_component.carry_zoom_target == 0.0, "%s inspection resets cleanly" % kind)
 
 		# Test throwing or placing the detailed bag
 		interaction.throw_item()

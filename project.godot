@@ -679,6 +679,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [physics]
 
+3d/run_on_separate_thread=true
 3d/physics_engine="Jolt Physics"
 jolt_physics_3d/limits/max_bodies=65536
 jolt_physics_3d/limits/max_contact_constraints=65536

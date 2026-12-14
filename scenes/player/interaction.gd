@@ -153,11 +153,8 @@ func throw_item() -> void:
 func get_inspection_item() -> RigidBody3D:
 	if held_item != null:
 		return null
-	force_raycast_update()
-	if lock_ray != null:
-		lock_ray.force_raycast_update()
-	_update_context()
-	if _target != null and is_instance_valid(_target.get("inspection_view")):
+	_refresh_rays()
+	if is_instance_valid(_target) and is_instance_valid(_target.get("inspection_view")):
 		return _target
 	var area: Area3D = _aimed_baggage_area()
 	return _docked_ancestor(area)
@@ -171,9 +168,7 @@ func set_inspection_item(item: RigidBody3D) -> void:
 	target_position = _body_ray_target
 	if lock_ray != null:
 		lock_ray.target_position = _lock_ray_target
-		lock_ray.force_raycast_update()
-	force_raycast_update()
-	_update_context()
+	_refresh_rays()
 
 
 func aim_inspection_pointer(pointer: Vector2, camera: Camera3D) -> void:
@@ -185,7 +180,17 @@ func aim_inspection_pointer(pointer: Vector2, camera: Camera3D) -> void:
 	_update_context()
 
 
-## Re-evaluates the HUD prompt and cursor immediately after tool changes.
+## Outside physics the enabled rays and context refresh on the next tick.
+func _refresh_rays() -> void:
+	if not Engine.is_in_physics_frame():
+		return
+	force_raycast_update()
+	if lock_ray != null:
+		lock_ray.force_raycast_update()
+	_update_context()
+
+
+## Re-evaluates the HUD prompt and cursor after tool changes.
 func refresh_context() -> void:
 	_update_context()
 
@@ -193,10 +198,7 @@ func refresh_context() -> void:
 func operate_baggage() -> void:
 	if held_item != null or is_dragging():
 		return
-	force_raycast_update()
-	if lock_ray != null:
-		lock_ray.force_raycast_update()
-	_update_context()
+	_refresh_rays()
 	var area: Area3D = _aimed_baggage_area()
 	var lock: BaggageLock = _resolve_lock(area)
 	if lock != null and _inspection_tools != null and lock.apply_inspection_tool(_inspection_tools.equipped, area):
@@ -288,11 +290,15 @@ func release_baggage() -> void:
 
 # --- Interaction & Placement ---
 
+## Resolve the entire action on a physics tick, including aim and placement.
 func interact() -> void:
+	if not Engine.is_in_physics_frame():
+		await get_tree().physics_frame
+		if not can_process():
+			return
 	if is_dragging():
 		return
-	force_raycast_update()
-	_update_context()
+	_refresh_rays()
 	if held_item != null:
 		if _can_place and carry_component != null:
 			var item: RigidBody3D = held_item
@@ -483,6 +489,9 @@ func _format_find_action(find_item: FindItem, prompt: String) -> String:
 # --- Context Prompt Generation ---
 
 func _update_context() -> void:
+	# Aim assist and placement both query the physics space.
+	if not Engine.is_in_physics_frame():
+		return
 	var collider: Object = get_collider() if is_colliding() else null
 	_target = collider as RigidBody3D if collider is Node and collider.is_in_group("luggage") else null
 	var inspecting_item: RigidBody3D = inspector_component.get_inspection_item() if inspector_component != null else null
