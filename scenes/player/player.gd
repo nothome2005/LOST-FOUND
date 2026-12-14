@@ -91,8 +91,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _view_tween != null and _view_tween.is_running():
 		return
 	if event.is_action_pressed("inspect_baggage"):
-		_begin_inspection()
 		get_viewport().set_input_as_handled()
+		await get_tree().physics_frame
+		if can_process() and not _terminal_open and not _field_manual_open and not is_inspecting():
+			_begin_inspection()
 		return
 	if not _is_mouse_captured():
 		return
@@ -188,7 +190,9 @@ func _begin_inspection(target_item: RigidBody3D = null) -> void:
 
 func _show_inspection_pointer() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	interaction.aim_inspection_pointer(get_viewport().get_mouse_position(), camera)
+	await get_tree().physics_frame
+	if is_inspecting():
+		interaction.aim_inspection_pointer(get_viewport().get_mouse_position(), camera)
 
 
 func _end_inspection(animate: bool) -> void:
@@ -244,18 +248,21 @@ func _handle_inspection_input(event: InputEvent) -> void:
 			bench_auto.call(&"trigger_manual_opener")
 			get_viewport().set_input_as_handled()
 			return
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion or (event is InputEventMouseButton and event.is_action("operate_baggage")):
+		if event is InputEventMouseButton:
+			get_viewport().set_input_as_handled()
+		await get_tree().physics_frame
+		if not is_inspecting() or not can_process():
+			return
 		interaction.aim_inspection_pointer(event.position, camera)
-		interaction.drag_baggage(event.relative, camera)
-		interaction.update_lid_grip()
-	elif event is InputEventMouseButton and event.is_action("operate_baggage"):
-		interaction.aim_inspection_pointer(event.position, camera)
-		if event.pressed:
+		if event is InputEventMouseMotion:
+			interaction.drag_baggage(event.relative, camera)
+			interaction.update_lid_grip()
+		elif event.pressed:
 			interaction.operate_baggage()
 		else:
 			interaction.update_lid_grip()
 			interaction.release_baggage()
-		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact"):
 		var aimed_find: FindItem = interaction.get_aimed_find_item()
 		if aimed_find != null and aimed_find.can_pick_up():

@@ -6,14 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://b8y48k2w1l5x1" path="res://scenes/ui/switch_graphic.tscn" id="5_switch_graphic"]
 
 [node name="SettingsMenu" type="VBoxContainer" unique_id=894096019]
-custom_minimum_size = Vector2(668, 380)
+custom_minimum_size = Vector2(668, 552)
 theme = ExtResource("2_theme")
 theme_override_constants/separation = 14
 script = ExtResource("1_script")
 
 [node name="Tabs" type="TabContainer" parent="." unique_id=1727925548]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 310)
+custom_minimum_size = Vector2(0, 490)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 16

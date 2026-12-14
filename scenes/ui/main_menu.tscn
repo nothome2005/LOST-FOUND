@@ -332,7 +332,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="FolderWrapper" type="VBoxContainer" parent="SettingsLayer/Center" unique_id=1827866470]
-custom_minimum_size = Vector2(720, 520)
+custom_minimum_size = Vector2(720, 552)
 layout_mode = 2
 theme = ExtResource("9_folder_theme")
 

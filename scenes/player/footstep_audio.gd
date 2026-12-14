@@ -70,8 +70,8 @@ func _horizontal_speed() -> float:
 	return Vector2(_body.velocity.x, _body.velocity.z).length()
 
 
+## Timer and scripted steps use the last physics result from the enabled ray.
 func _standing_on_metal() -> bool:
-	floor_ray.force_raycast_update()
 	if not floor_ray.is_colliding():
 		return false
 	var node: Node = floor_ray.get_collider() as Node

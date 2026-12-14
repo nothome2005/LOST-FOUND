@@ -80,7 +80,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		get_viewport().set_input_as_handled()
 		return
+	if not event is InputEventMouse or unlock_secrets_3d == null:
+		return
 	if settings_layer.visible or about_layer.visible or secrets_layer.visible:
+		return
+	await get_tree().physics_frame
+	if _is_transitioning or settings_layer.visible or about_layer.visible or secrets_layer.visible:
 		return
 	if event is InputEventMouseMotion:
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if _raycast_unlock_secrets((event as InputEventMouseMotion).position) else Input.CURSOR_ARROW)
@@ -89,7 +94,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed and _raycast_unlock_secrets(mb.position):
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 			_on_secrets_opened()
-			get_viewport().set_input_as_handled()
 
 
 func _start_idle_sway() -> void:
