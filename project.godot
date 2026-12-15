@@ -12,7 +12,7 @@ config_version=5
 
 config/name="LOST&FOUND"
 config/version="0.9.0"
-run/main_scene="res://scenes/ui/main_menu.tscn"
+run/main_scene="res://scenes/ui/dossier_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0.0941176, 0.0745098, 0.0627451, 1)
 boot_splash/stretch_mode=0
