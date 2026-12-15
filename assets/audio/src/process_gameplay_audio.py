@@ -70,8 +70,13 @@ ZIPPER_STROKE_MIN_S = 0.15
 ZIPPER_STROKE_GAP_S = 0.15
 
 FOOTSTEP_PEAK = 0.55
-FOOTSTEP_LENGTH_S = 0.32
-FOOTSTEP_HIGHPASS_HZ = 60.0
+FOOTSTEP_LENGTH_S = 0.28
+FOOTSTEP_RUN_LENGTH_S = 0.22
+FOOTSTEP_SOFT_LEVEL_DB = -27.5
+FOOTSTEP_SOFT_RUN_LEVEL_DB = -25.8
+FOOTSTEP_METAL_LEVEL_DB = -26.5
+FOOTSTEP_METAL_RUN_LEVEL_DB = -24.8
+FOOTSTEP_HIGHPASS_HZ = 75.0
 FOOTSTEP_THRESHOLD = 0.2
 
 LOCK_DIAL_PEAK = 0.7
@@ -530,13 +535,13 @@ def _cut(signal, time_s, length_s, preroll_s, highpass_hz, peak, fade_out_s):
     return _normalize(sample, peak)
 
 
-def _step_sample(signal, onset):
-    """Cuts one footstep with a little pre-roll and a soft release tail."""
-    start = max(0, onset - int(RATE * 0.012))
-    sample = signal[start:start + int(FOOTSTEP_LENGTH_S * RATE)].copy()
+def _step_sample(signal, onset, length_s=FOOTSTEP_LENGTH_S, level_db=FOOTSTEP_SOFT_LEVEL_DB):
+    """Cuts one footstep with a tight attack and loudness-matched level."""
+    start = max(0, onset - int(RATE * 0.002))
+    sample = signal[start:start + int(length_s * RATE)].copy()
     sample = _highpass(sample, FOOTSTEP_HIGHPASS_HZ)
-    sample = _fade_in(_fade_out(sample, 0.09), 0.002)
-    return _normalize(sample, FOOTSTEP_PEAK)
+    sample = _fade_in(_fade_out(sample, 0.075), 0.002)
+    return _loudness_match(sample, level_db, FOOTSTEP_PEAK)
 
 
 def _footstep_onsets(signal):
@@ -551,13 +556,16 @@ def _footstep_onsets(signal):
 
 
 def footsteps():
-    """Splits the sneaker and metal recordings into single randomized steps."""
+    """Splits the sneaker and metal recordings into level-matched walk and run steps."""
     soft = _load_mono(FOOTSTEP_SOFT_SOURCE)
     soft_steps = _footstep_onsets(soft)
     if len(soft_steps) < 2:
         raise RuntimeError("Expected two sneaker steps")
     for index, onset in enumerate(soft_steps[:2], start=1):
-        _write_wav("footstep_soft_%d.wav" % index, _step_sample(soft, onset))
+        _write_wav("footstep_soft_%d.wav" % index,
+                   _step_sample(soft, onset, FOOTSTEP_LENGTH_S, FOOTSTEP_SOFT_LEVEL_DB))
+        _write_wav("footstep_soft_run_%d.wav" % index,
+                   _step_sample(soft, onset, FOOTSTEP_RUN_LENGTH_S, FOOTSTEP_SOFT_RUN_LEVEL_DB))
     metal = _load_mono(FOOTSTEP_METAL_SOURCE)
     metal_steps = [onset for onset in _footstep_onsets(metal) if onset > int(RATE * 0.05)]
     if len(metal_steps) < 6:
@@ -568,7 +576,10 @@ def footsteps():
         reverse=True,
     )[:6]
     for index, onset in enumerate(sorted(loudest), start=1):
-        _write_wav("footstep_metal_%d.wav" % index, _step_sample(metal, onset))
+        _write_wav("footstep_metal_%d.wav" % index,
+                   _step_sample(metal, onset, FOOTSTEP_LENGTH_S, FOOTSTEP_METAL_LEVEL_DB))
+        _write_wav("footstep_metal_run_%d.wav" % index,
+                   _step_sample(metal, onset, FOOTSTEP_RUN_LENGTH_S, FOOTSTEP_METAL_RUN_LEVEL_DB))
 
 
 def lock_audio():

@@ -3,6 +3,8 @@ extends Node
 
 ## Adds a smooth, visible, comfortable walking glide to the first-person camera.
 
+signal foot_planted
+
 @export_group("References")
 ## Player body whose ground contact and horizontal velocity drive the walking glide.
 @export var body: CharacterBody3D
@@ -13,9 +15,9 @@ extends Node
 ## Reference walking speed where amplitude reaches 1.0x.
 @export_range(1.0, 8.0, 0.1, "suffix:m/s") var reference_speed: float = 3.4
 ## Gait cycle speed (radians/sec) at reference_speed; two steps equal TAU radians.
-@export_range(2.0, 10.0, 0.1, "suffix:rad/s") var base_rate: float = 4.9
+@export_range(2.0, 10.0, 0.1, "suffix:rad/s") var base_rate: float = 6.2
 ## Keeps cadence relaxed and smooth even while sprinting.
-@export_range(0.2, 1.0, 0.05) var speed_rate_exponent: float = 0.4
+@export_range(0.2, 1.0, 0.05) var speed_rate_exponent: float = 0.65
 ## Minimum horizontal speed that activates walking motion.
 @export_range(0.05, 2.0, 0.05, "suffix:m/s") var move_threshold: float = 0.35
 
@@ -78,7 +80,10 @@ func step(delta: float) -> void:
 		var speed_ratio: float = horiz_speed / maxf(reference_speed, 0.1)
 		target_weight = minf(speed_ratio, 1.0) + maxf(speed_ratio - 1.0, 0.0) * sprint_scale
 		var cycle_rate: float = base_rate * pow(maxf(speed_ratio, 0.05), speed_rate_exponent)
-		_phase = wrapf(_phase + cycle_rate * delta, 0.0, TAU)
+		var next_phase: float = _phase + cycle_rate * delta
+		if (_phase < PI and next_phase >= PI) or next_phase >= TAU:
+			foot_planted.emit()
+		_phase = wrapf(next_phase, 0.0, TAU)
 
 	var blend_rate: float = blend_in_speed if walking else (blend_out_speed * 2.0 if inspecting else blend_out_speed)
 	_weight = lerpf(_weight, target_weight, 1.0 - exp(-blend_rate * delta))
@@ -110,3 +115,7 @@ func step(delta: float) -> void:
 		_phase = 0.0
 		position_offset = Vector3.ZERO
 		rotation_offset = Vector3.ZERO
+
+
+func reset_step_phase() -> void:
+	_phase = 0.0
