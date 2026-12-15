@@ -37,9 +37,9 @@ func _run() -> void:
 	var tip: RichTextLabel = nb.get_node("%TipLabel")
 	var video: VideoStreamPlayer = nb.get_node("%PreviewVideo")
 	var progress: ProgressBar = nb.get_node("%VideoProgress")
-	if nb.notebook_data.pages.size() != 20:
+	if nb.notebook_data.pages.size() != 21:
 		failures += 1
-		printerr("FAIL: Expected 20 tutorial pages")
+		printerr("FAIL: Expected 21 tutorial pages")
 
 	# Capture closed cover first
 	nb.set_preview_state(0.0, 0.0, 1.555, true, false, false)

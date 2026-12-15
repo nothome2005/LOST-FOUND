@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## Records staged tutorials using the hangar, its props, and the production interaction effects.
-## Run with --write-movie <path.avi> --fixed-fps 30 -- <clip number 1–20>.
+## Run with --write-movie <path.avi> --fixed-fps 30 -- <clip number 1–21>.
 
 const FIND: PackedScene = preload("res://scenes/items/find_item.tscn")
 const METAL_CASE: PackedScene = preload("res://scenes/items/metal_case.tscn")
@@ -79,7 +79,8 @@ func _record() -> void:
 		18: await _lift_lid()
 		19: await _decode_dials()
 		20: await _manual_review()
-		_: _check(false, "Clip number must be 1 through 20.")
+		21: await _cart()
+		_: _check(false, "Clip number must be 1 through 21.")
 	quit(1 if _failed else 0)
 
 
@@ -569,6 +570,43 @@ func _manual_review() -> void:
 	await _wait(0.70)
 	player._begin_inspection(luggage)
 	await _wait(1.6)
+
+
+func _cart() -> void:
+	var cart: TerminalBaggageCart = _world.get_node("TerminalBaggageCart") as TerminalBaggageCart
+	var gate_anim: AnimationPlayer = _world.get_node("Yard/Fence/GateAnim") as AnimationPlayer
+	var aircraft: An225Mriya = _world.get_node("Aircraft") as An225Mriya
+	aircraft.reveal()
+	aircraft.open_ramp()
+	var ramp_anim: AnimationPlayer = aircraft.get_node("%AnimationPlayer") as AnimationPlayer
+	ramp_anim.seek(7.2, true)
+	gate_anim.play(&"gate_open")
+	gate_anim.seek(5.0, true)
+
+	var cam_start: Vector3 = Vector3(17.9, 1.55, 11.4)
+	var look_start: Vector3 = Vector3(24.5, 0.72, 10.2)
+	var cam_end: Vector3 = Vector3(27.8, 1.55, 9.6)
+	var look_end: Vector3 = Vector3(36.0, 1.05, 8.2)
+	var cart_end: Vector3 = Vector3(31.2, 0.0, 8.8)
+
+	_view(cam_start, look_start, 56.0)
+	_point_at(cart)
+	_cue("E", "GRAB TERMINAL CART")
+	await _wait(0.75)
+
+	_point_at(null)
+	_badge("PUSHING CART", Color.GOLD)
+	_cue("WASD", "WHEEL CART TO PLANE")
+	var move_tw: Tween = _world.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	move_tw.tween_property(cart, "global_position", cart_end, 2.2)
+	move_tw.tween_property(cart, "rotation:y", cart.rotation.y - 0.16, 2.2)
+	move_tw.tween_property(_camera, "global_transform", Transform3D(Basis.IDENTITY, cam_end).looking_at(look_end), 2.2)
+	await move_tw.finished
+
+	_point_at(cart)
+	_cue("E", "RELEASE & LOAD BAGS")
+	_badge("HAUL MULTIPLE BAGS", Color.PALE_GREEN)
+	await _wait(1.35)
 
 
 func _comfort() -> void:

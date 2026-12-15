@@ -55,6 +55,7 @@ func _run() -> void:
 	await _check_locks_and_shop()
 	await _check_uv_lesson()
 	await _check_automation_and_shelf()
+	await _check_go_outside_and_mission_banner()
 	_check_media()
 	_world.queue_free()
 	await process_frame
@@ -590,7 +591,7 @@ func _remember_penalty(reason: StringName, amount: int, prohibited: bool) -> voi
 
 func _check_media() -> void:
 	var manual: TutorialNotebookData = load(MANUAL) as TutorialNotebookData
-	_check(manual != null and manual.pages.size() == 20, "The manual contains 20 steps")
+	_check(manual != null and manual.pages.size() == 21, "The manual contains 21 steps")
 	var videos: Array[String] = []
 	var posters: Array[String] = []
 	for page: TutorialPageData in manual.pages:
@@ -627,3 +628,44 @@ func _check(condition: bool, message: String) -> void:
 	if not condition:
 		_failures += 1
 		printerr("FAIL: " + message)
+
+
+func _check_go_outside_and_mission_banner() -> void:
+	await _new_shift(true)
+	_settings.set_show_tutorial_hints(true)
+	_director.set_intro_active(false)
+	var player: CharacterBody3D = _world.get_node("%Player") as CharacterBody3D
+	player.set_physics_process(false)
+	var camera: Camera3D = player.get_node("%Camera3D") as Camera3D
+	var door: HangarDoor = _world.get_node("Hangar/Architecture/Walls/RightFront") as HangarDoor
+	var sequence: LandingSequence = _world.get_node("LandingSequence") as LandingSequence
+	_director._on_interior_changed(false)
+	_check(not _hud.is_mission_banner_active(), "Stepping outside before landing must not announce mission")
+	sequence.lock_duration = 2.0
+	sequence._start_landing()
+	_check(door.is_locked, "Exit door locks during tense AN-225 approach")
+	await create_timer(sequence.lock_duration + 0.35).timeout
+	_check(sequence.is_door_unlocked() and not door.is_locked, "LandingSequence unlocks exit door and emits door_unlocked")
+	_check(_director.get("_flags").get(&"go_outside_active", false), "go_outside tutorial beacon mode activates on unlock")
+	_check(not _notebook.visible, "No tutorial video notebook pops up for opening doors")
+	player.global_position = Vector3(1.5, 0.05, 4.0)
+	camera.look_at(door.global_position + Vector3(0.0, 1.3, 0.0))
+	await process_frame
+	var markers: TutorialObjectives = _director.get_node("%TutorialMarkers") as TutorialObjectives
+	_check(markers.visible and markers.get_node("%TrailBeacons").visible, "Trail beacons project toward the hangar exit")
+	_check(markers.get_node("%Waypoint").visible, "Primary waypoint highlights the exit path")
+	player.global_position = Vector3(10.5, 0.1, 6.2)
+	_director._on_interior_changed(false)
+	await create_timer(0.5).timeout
+	_check(not _hud.is_mission_banner_active(), "MissionBanner waits 4 seconds after leaving hangar")
+	await create_timer(4.0).timeout
+	_check(_hud.is_mission_banner_active(), "Huge outdoor MissionBanner launches 4 seconds after exiting hangar")
+	var banner: MissionBanner = _hud.get_mission_banner()
+	_check(is_equal_approx(banner.intro_duration * 1.15 + banner.hold_duration + banner.outro_duration, 5.0025), "MissionBanner stays visible for ~5 seconds")
+	_check(banner.get_node("%EyebrowLabel").text == "NEW MISSION", "Banner eyebrow reads NEW MISSION")
+	_check(banner.get_node("%HeadlineLabel").text == "SORT 5,000 BAGS", "Banner headline announces SORT 5,000 BAGS")
+	_check("AN-225" in banner.get_node("%SublineLabel").text, "Banner subline names the AN-225 cargo plane")
+	player.global_position = Vector3(47.0, 2.5, 8.0)
+	await process_frame
+	await process_frame
+	_check(_director.get("_flags").get(&"boarded_aircraft", false) and not _director.get("_flags").get(&"go_outside_active", false), "Boarding the AN-225 ramp clears go_outside beacons")

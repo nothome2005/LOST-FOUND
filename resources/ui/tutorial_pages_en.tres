@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://c6s86swos4ba2" path="res://assets/textures/ui/tutorial/clip_18_open_case.webp" id="poster_18"]
 [ext_resource type="Texture2D" uid="uid://dmmle2ytft2gm" path="res://assets/textures/ui/tutorial/clip_19_dial_decoder.webp" id="poster_19"]
 [ext_resource type="Texture2D" uid="uid://dfxwmdhsejk74" path="res://assets/textures/ui/tutorial/clip_20_manual_review.webp" id="poster_20"]
+[ext_resource type="Texture2D" uid="uid://b0x50yk7bdu3y" path="res://assets/textures/ui/tutorial/clip_21_cart.webp" id="poster_21"]
 
 [sub_resource type="Resource" id="Page_1"]
 script = ExtResource("2_page")
@@ -328,9 +329,24 @@ instructions_bbcode = "1. Carry the rare find to the shelf.
 3. [E] Place the find on display."
 tip_text = "You can pick it up again."
 
+[sub_resource type="Resource" id="Page_21"]
+script = ExtResource("2_page")
+step_id = &"jit_baggage_cart"
+step_title = "BAGGAGE CART"
+step_subtitle = "HAUL LOADS FROM THE APRON"
+section_tag = "17. AIRSIDE"
+preview_texture = ExtResource("poster_21")
+preview_video_path = "res://assets/video/tutorial/clip_21_cart.ogv"
+media_badge = "REC 21"
+instructions_heading = "WHEEL A CART:"
+instructions_bbcode = "1. Aim at the cart outside the gate.
+2. [E] Grab and wheel it anywhere.
+3. Load bags inside, [E] to release."
+tip_text = "Works right up the AN-225 cargo ramp."
+
 [resource]
 script = ExtResource("1_notebook")
 cover_title = "FIELD MANUAL"
 cover_subtitle = "BAGGAGE OPS BRIEFING"
-pages = Array[ExtResource("2_page")]([SubResource("Page_1"), SubResource("Page_17"), SubResource("Page_18"), SubResource("Page_2"), SubResource("Page_14"), SubResource("Page_15"), SubResource("Page_3"), SubResource("Page_16"), SubResource("Page_4"), SubResource("Page_5"), SubResource("Page_6"), SubResource("Page_7"), SubResource("Page_8"), SubResource("Page_19"), SubResource("Page_9"), SubResource("Page_10"), SubResource("Page_11"), SubResource("Page_12"), SubResource("Page_20"), SubResource("Page_13")])
+pages = Array[ExtResource("2_page")]([SubResource("Page_1"), SubResource("Page_17"), SubResource("Page_18"), SubResource("Page_2"), SubResource("Page_14"), SubResource("Page_15"), SubResource("Page_3"), SubResource("Page_16"), SubResource("Page_4"), SubResource("Page_5"), SubResource("Page_6"), SubResource("Page_7"), SubResource("Page_8"), SubResource("Page_19"), SubResource("Page_9"), SubResource("Page_10"), SubResource("Page_11"), SubResource("Page_12"), SubResource("Page_20"), SubResource("Page_13"), SubResource("Page_21")])
 confirm_label = "[ENTER] GOT IT"
