@@ -70,6 +70,7 @@ func setup_item(data: FindItemData) -> void:
 			var scene: PackedScene = load(data.model_path) as PackedScene
 			var model: Node3D = scene.instantiate() as Node3D if scene != null else null
 			if model != null:
+				model.scale = Vector3.ONE * data.model_scale
 				model_container.add_child(model)
 				if liquid_slosh != null:
 					liquid_slosh.bind_model(model, data)

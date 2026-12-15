@@ -71,7 +71,7 @@ func _run() -> void:
 	assert(cart.get_pinned_count() == 1, "Only the low bag inside CargoZone must be stabilized; high tower bag stays free (got %d)" % cart.get_pinned_count())
 	assert(low_bag.freeze and low_bag.freeze_mode == RigidBody3D.FREEZE_MODE_KINEMATIC, "Low bag must be kinematic-frozen while pushing")
 	assert(not high_bag.freeze, "High tower bag above containment_top_y must stay dynamic")
-	assert(cart.get_push_speed_scale() < 0.92, "Loaded cart must slightly reduce push speed scale")
+	assert(is_equal_approx(cart.get_push_speed_scale(), 1.0), "Loaded cart must keep full player push speed scale (1.0)")
 
 	cart.stop_push()
 	assert(not cart.is_pushed(), "stop_push must release cart")

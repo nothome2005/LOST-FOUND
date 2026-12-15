@@ -69,12 +69,10 @@ func _lower(tab: Button) -> void:
 	_lift(tab, tab.has_focus() or tab.is_hovered())
 
 
-## Tilt the physical label and warm its highlights without moving its anchors.
+## Tilt the physical label without moving its anchors; hover/focus colors come from the Theme.
 func _lift(tab: Button, raised: bool) -> void:
 	if _motion.has(tab):
 		_motion[tab].kill()
-	var tween: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var tween: Tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_motion[tab] = tween
 	tween.tween_property(tab, "rotation", _rest_angle[tab] - (0.018 if raised else 0.0), 0.18)
-	tween.tween_property(tab, "modulate:r", 1.065 if raised else 1.0, 0.16)
-	tween.tween_property(tab, "modulate:g", 1.045 if raised else 1.0, 0.16)

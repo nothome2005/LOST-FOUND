@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://ifnxwe8s4mm0" path="res://assets/textures/ui/paperclip.svg" id="clip"]
 [ext_resource type="Texture2D" uid="uid://dg0nwsk8oix4y" path="res://assets/textures/ui/dossier_menu.jpeg" id="folder"]
 [ext_resource type="Texture2D" uid="uid://nwn1f1isowx4" path="res://assets/textures/ui/vortex_dust_albedo.png" id="grain"]
-[ext_resource type="Texture2D" uid="uid://b0bonid154aab" path="res://assets/textures/ui/tech_tree/kraft_board_albedo.png" id="kraft"]
 [ext_resource type="Script" uid="uid://die2qg7wg0cb8" path="res://scripts/ui/dossier_motion.gd" id="motion"]
 [ext_resource type="Shader" uid="uid://b24t20si0jhqj" path="res://resources/ui/dossier_menu.gdshader" id="paper"]
 [ext_resource type="PackedScene" uid="uid://csrwrt0ccj4j1" path="res://assets/3d/props/cardboard_box_open/cardboard_box_open.glb" id="prop_box"]
@@ -34,7 +33,6 @@
 [ext_resource type="PackedScene" uid="uid://vmswj45cspd0" path="res://assets/3d/ui/unlock_secrets_button/unlock_secrets_button.glb" id="prop_unlock_secrets"]
 [ext_resource type="PackedScene" uid="uid://eoerf75nsyuw" path="res://assets/3d/environment/wall_clock/wall_clock.glb" id="prop_wall_clock"]
 [ext_resource type="Shader" uid="uid://lo0qotjbmu8q" path="res://resources/materials/vortex/dossier_menu.gdshader" id="spiral"]
-[ext_resource type="Shader" uid="uid://ddbwr4hie22kf" path="res://resources/ui/dossier_tab.gdshader" id="tab"]
 [ext_resource type="Theme" uid="uid://ba4nab8nbak1a" path="res://resources/ui/dossier_menu.tres" id="tags"]
 
 [sub_resource type="Environment" id="Environment_menu"]
@@ -70,54 +68,6 @@ size = Vector3(0.62, 0.28, 0.22)
 [sub_resource type="ShaderMaterial" id="Folder"]
 shader = ExtResource("paper")
 shader_parameter/grain = ExtResource("grain")
-
-[sub_resource type="ShaderMaterial" id="play"]
-shader = ExtResource("tab")
-shader_parameter/kraft = ExtResource("kraft")
-shader_parameter/sheet_size = Vector2(340, 116)
-shader_parameter/stock = Color(0.857, 0.65, 0.366, 1)
-shader_parameter/ink = Color(0.32, 0.17, 0.08, 1)
-shader_parameter/corner_radius = 9.0
-shader_parameter/grain_offset = 0.0
-shader_parameter/brass_eyelet = true
-shader_parameter/index_tab = true
-shader_parameter/note = false
-
-[sub_resource type="ShaderMaterial" id="settings"]
-shader = ExtResource("tab")
-shader_parameter/kraft = ExtResource("kraft")
-shader_parameter/sheet_size = Vector2(324, 80)
-shader_parameter/stock = Color(0.715, 0.561, 0.398, 1)
-shader_parameter/ink = Color(0.32, 0.17, 0.08, 1)
-shader_parameter/corner_radius = 7.0
-shader_parameter/grain_offset = 84.0
-shader_parameter/brass_eyelet = false
-shader_parameter/index_tab = true
-shader_parameter/note = false
-
-[sub_resource type="ShaderMaterial" id="exit"]
-shader = ExtResource("tab")
-shader_parameter/kraft = ExtResource("kraft")
-shader_parameter/sheet_size = Vector2(328, 84)
-shader_parameter/stock = Color(0.363, 0.242, 0.177, 1)
-shader_parameter/ink = Color(0.32, 0.17, 0.08, 1)
-shader_parameter/corner_radius = 6.0
-shader_parameter/grain_offset = 168.0
-shader_parameter/brass_eyelet = false
-shader_parameter/index_tab = false
-shader_parameter/note = false
-
-[sub_resource type="ShaderMaterial" id="about"]
-shader = ExtResource("tab")
-shader_parameter/kraft = ExtResource("kraft")
-shader_parameter/sheet_size = Vector2(108, 52)
-shader_parameter/stock = Color(0.946, 0.849, 0.694, 1)
-shader_parameter/ink = Color(0.32, 0.17, 0.08, 1)
-shader_parameter/corner_radius = 1.0
-shader_parameter/grain_offset = 252.0
-shader_parameter/brass_eyelet = false
-shader_parameter/index_tab = false
-shader_parameter/note = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_about_panel"]
 bg_color = Color(0.91, 0.86, 0.76, 1)
@@ -394,16 +344,89 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"PlayTab"
 text = "PLAY"
 
-[node name="Card" type="ColorRect" parent="MenuLayer/FrontMenu/Fit/Dossier/StartButton" unique_id=1486329329]
+[node name="IndexTab" type="Panel" parent="MenuLayer/FrontMenu/Fit/Dossier/StartButton" unique_id=1486329331]
 show_behind_parent = true
-material = SubResource("play")
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.08
-anchor_top = -0.44
-anchor_right = 1.08
-anchor_bottom = 1.21
+anchor_left = 0.58
+anchor_top = -0.22
+anchor_right = 0.9
+anchor_bottom = 0.06
 mouse_filter = 2
+theme_type_variation = &"PlayIndexTab"
+
+[node name="Slip" type="Panel" parent="MenuLayer/FrontMenu/Fit/Dossier/StartButton/IndexTab" unique_id=1486329332]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = 0.22
+anchor_right = 0.88
+anchor_bottom = 0.95
+mouse_filter = 2
+theme_type_variation = &"IndexTabSlip"
+
+[node name="Line" type="ColorRect" parent="MenuLayer/FrontMenu/Fit/Dossier/StartButton/IndexTab/Slip" unique_id=1486329333]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = 0.42
+anchor_right = 0.88
+anchor_bottom = 0.42
+offset_bottom = 1.5
+mouse_filter = 2
+color = Color(0.35, 0.21, 0.11, 0.38)
+
+[node name="StampFrame" type="Panel" parent="MenuLayer/FrontMenu/Fit/Dossier/StartButton" unique_id=1486329334]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.14
+anchor_right = 0.88
+anchor_bottom = 0.84
+mouse_filter = 2
+theme_type_variation = &"PlayOuterFrame"
+
+[node name="InnerFrame" type="Panel" parent="MenuLayer/FrontMenu/Fit/Dossier/StartButton/StampFrame" unique_id=1486329335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"PlayInnerFrame"
+
+[node name="Eyelet" type="Panel" parent="MenuLayer/FrontMenu/Fit/Dossier/StartButton" unique_id=1486329336]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.5
+anchor_right = 0.075
+anchor_bottom = 0.5
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_type_variation = &"BrassEyelet"
+
+[node name="Rim" type="Panel" parent="MenuLayer/FrontMenu/Fit/Dossier/StartButton/Eyelet" unique_id=1486329337]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"BrassEyeletRim"
 
 [node name="SettingsButton" type="Button" parent="MenuLayer/FrontMenu/Fit/Dossier" unique_id=736951056]
 unique_name_in_owner = true
@@ -418,16 +441,17 @@ rotation = -0.01
 mouse_default_cursor_shape = 2
 text = "SETTINGS"
 
-[node name="Card" type="ColorRect" parent="MenuLayer/FrontMenu/Fit/Dossier/SettingsButton" unique_id=406592860]
-show_behind_parent = true
-material = SubResource("settings")
+[node name="Staple" type="Panel" parent="MenuLayer/FrontMenu/Fit/Dossier/SettingsButton" unique_id=406592861]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.08
-anchor_top = -0.44
-anchor_right = 1.08
-anchor_bottom = 1.21
+anchor_left = 0.048
+anchor_top = 0.26
+anchor_right = 0.048
+anchor_bottom = 0.74
+offset_left = -2.0
+offset_right = 2.5
 mouse_filter = 2
+theme_type_variation = &"MetalStaple"
 
 [node name="QuitButton" type="Button" parent="MenuLayer/FrontMenu/Fit/Dossier" unique_id=461030457]
 unique_name_in_owner = true
@@ -443,16 +467,17 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"ExitTab"
 text = "EXIT"
 
-[node name="Card" type="ColorRect" parent="MenuLayer/FrontMenu/Fit/Dossier/QuitButton" unique_id=1728152525]
-show_behind_parent = true
-material = SubResource("exit")
+[node name="Staple" type="Panel" parent="MenuLayer/FrontMenu/Fit/Dossier/QuitButton" unique_id=1728152526]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.08
-anchor_top = -0.44
-anchor_right = 1.08
-anchor_bottom = 1.21
+anchor_left = 0.048
+anchor_top = 0.26
+anchor_right = 0.048
+anchor_bottom = 0.74
+offset_left = -2.0
+offset_right = 2.5
 mouse_filter = 2
+theme_type_variation = &"MetalStaple"
 
 [node name="AboutButton" type="Button" parent="MenuLayer/FrontMenu/Fit/Dossier" unique_id=661226480]
 unique_name_in_owner = true
@@ -468,16 +493,27 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"Note"
 text = "ABOUT"
 
-[node name="Card" type="ColorRect" parent="MenuLayer/FrontMenu/Fit/Dossier/AboutButton" unique_id=123777169]
-show_behind_parent = true
-material = SubResource("about")
+[node name="TopRule" type="ColorRect" parent="MenuLayer/FrontMenu/Fit/Dossier/AboutButton" unique_id=123777170]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.08
-anchor_top = -0.44
-anchor_right = 1.08
-anchor_bottom = 1.21
+anchor_left = 0.07
+anchor_right = 0.93
+offset_top = 6.0
+offset_bottom = 7.0
 mouse_filter = 2
+color = Color(0.34, 0.19, 0.09, 0.35)
+
+[node name="BottomRule" type="ColorRect" parent="MenuLayer/FrontMenu/Fit/Dossier/AboutButton" unique_id=123777171]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07
+anchor_top = 1.0
+anchor_right = 0.93
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_bottom = -7.0
+mouse_filter = 2
+color = Color(0.34, 0.19, 0.09, 0.35)
 
 [node name="Clip" type="TextureRect" parent="MenuLayer/FrontMenu/Fit/Dossier/AboutButton" unique_id=279985676]
 layout_mode = 1

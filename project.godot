@@ -38,11 +38,14 @@ window/size/window_height_override=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/lost_found_studio/plugin.cfg")
+
 [gui]
 
-theme/custom="res://resources/ui/interface_sounds.tres"
-
 common/auto_focus_strategy=1
+theme/custom="res://resources/ui/interface_sounds.tres"
 
 [input]
 
