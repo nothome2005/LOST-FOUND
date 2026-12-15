@@ -3,7 +3,7 @@ extends Node
 ## Overrides the landing beat timing and can keep the pickup trigger detached.
 
 ## How long the exit stays sealed while the aircraft rolls in.
-@export_range(0.5, 20.0, 0.5, "suffix:s") var lock_duration: float = 7.5
+@export_range(0.5, 30.0, 0.5, "suffix:s") var lock_duration: float = 16.0
 ## Leaves pile pickups unable to start the landing beat.
 @export var detach_pickup_trigger: bool = false
 
