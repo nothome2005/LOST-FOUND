@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://d1a4sxa5j6dbk" path="res://scenes/automation/inspection_toolkit.tscn" id="equipment_tools"]
 [ext_resource type="PackedScene" uid="uid://cy26a21w584ii" path="res://scenes/effects/lid_slam_air.tscn" id="lid_air"]
 [ext_resource type="PackedScene" uid="uid://d2fqal5e350qo" path="res://scenes/effects/manual_find_feedback.tscn" id="manual_marks"]
+[ext_resource type="Script" path="res://scenes/player/carry_component.gd" id="12_carry"]
+[ext_resource type="Script" path="res://scenes/player/workbench_inspector_component.gd" id="13_inspector"]
+[ext_resource type="Script" path="res://scenes/player/interaction_placement.gd" id="14_placement"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.28
@@ -55,6 +58,15 @@ script = ExtResource("2_interaction")
 carry_anchor = NodePath("../CarryAnchor")
 carry_clearance = NodePath("../CarryClearance")
 lock_ray = NodePath("../LockRay")
+
+[node name="CarryComponent" type="Node" parent="ShakePivot/Camera3D/Interaction"]
+script = ExtResource("12_carry")
+
+[node name="WorkbenchInspectorComponent" type="Node" parent="ShakePivot/Camera3D/Interaction"]
+script = ExtResource("13_inspector")
+
+[node name="InteractionPlacement" type="Node" parent="ShakePivot/Camera3D/Interaction"]
+script = ExtResource("14_placement")
 
 [node name="LockRay" type="RayCast3D" parent="ShakePivot/Camera3D" unique_id=917692507]
 target_position = Vector3(0, 0, -3.2)

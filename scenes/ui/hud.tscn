@@ -38,6 +38,11 @@
 [ext_resource type="Texture2D" uid="uid://bve58kx8s3g12" path="res://assets/textures/ui/tech_tree/ink_splatter.png" id="37_ink_splatter"]
 [ext_resource type="Texture2D" uid="uid://dwcoljb51mjyf" path="res://assets/textures/ui/tech_tree/torn_header_strip.png" id="38_torn_strip"]
 [ext_resource type="Texture2D" uid="uid://b0bonid154aab" path="res://assets/textures/ui/tech_tree/kraft_board_albedo.png" id="39_kraft"]
+[ext_resource type="Script" path="res://scenes/ui/hud_balance.gd" id="40_hud_balance"]
+[ext_resource type="Script" path="res://scenes/ui/hud_notifications.gd" id="41_hud_notifications"]
+[ext_resource type="Script" path="res://scenes/ui/hud_tool_hotbar.gd" id="42_hud_hotbar"]
+[ext_resource type="Script" path="res://scenes/ui/hud_pause_menu.gd" id="43_hud_pause"]
+[ext_resource type="Script" path="res://scenes/ui/hud_context_display.gd" id="44_hud_context"]
 
 [sub_resource type="StyleBoxFlat" id="ToolSlotNormalStyle"]
 bg_color = Color(0.11, 0.095, 0.08, 0.9)
@@ -456,6 +461,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 mouse_filter = 2
 theme_override_constants/separation = 0
+script = ExtResource("44_hud_context")
 
 [node name="ContextPanel" type="PanelContainer" parent="Layout/Rows/BodyArea/ContextDock" unique_id=1511144487]
 unique_name_in_owner = true
@@ -633,6 +639,7 @@ pivot_offset = Vector2(130, 34)
 mouse_filter = 2
 theme = ExtResource("2_theme")
 theme_override_styles/panel = SubResource("ToolBarPanelStyle")
+script = ExtResource("42_hud_hotbar")
 
 [node name="TrayGrain" type="TextureRect" parent="ToolHotbar" unique_id=1745201999]
 modulate = Color(0.9, 0.82, 0.7, 0.24)
@@ -995,6 +1002,7 @@ pivot_offset = Vector2(76, 26)
 mouse_filter = 2
 theme = ExtResource("33_paper_theme")
 theme_override_styles/panel = SubResource("BalanceCardStyle")
+script = ExtResource("40_hud_balance")
 
 [node name="BalanceDecor" type="Control" parent="BalanceCard" unique_id=671028729]
 layout_mode = 2
@@ -1086,6 +1094,7 @@ grow_horizontal = 2
 pivot_offset = Vector2(210, 37)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("AchievementToastStyle")
+script = ExtResource("41_hud_notifications")
 
 [node name="Row" type="HBoxContainer" parent="AchievementToast" unique_id=606257267]
 layout_mode = 2
@@ -1231,6 +1240,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("14_folder_theme")
 color = Color(0.04, 0.05, 0.06, 0.85)
+script = ExtResource("43_hud_pause")
 
 [node name="Center" type="CenterContainer" parent="PauseOverlay" unique_id=1993498549]
 layout_mode = 1
@@ -1564,8 +1574,8 @@ texture = ExtResource("15_paperclip")
 expand_mode = 1
 stretch_mode = 5
 
-[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/ResumeButton" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/SettingsButton" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/QuitButton" to="." method="_on_quit_pressed"]
-[connection signal="toggled" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/PauseTutorialHints" to="." method="_on_pause_tutorial_hints_toggled"]
-[connection signal="closed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/SettingsMenu" to="." method="_on_settings_closed"]
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/ResumeButton" to="PauseOverlay" method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/SettingsButton" to="PauseOverlay" method="_on_settings_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/QuitButton" to="PauseOverlay" method="_on_quit_pressed"]
+[connection signal="toggled" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/PauseTutorialHints" to="PauseOverlay" method="_on_pause_tutorial_hints_toggled"]
+[connection signal="closed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/SettingsMenu" to="PauseOverlay" method="_on_settings_closed"]

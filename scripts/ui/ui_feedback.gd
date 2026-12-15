@@ -37,3 +37,25 @@ static func tween_scale(control: Control, target_scale: Vector2, duration: float
 	control.pivot_offset = control.size * 0.5
 	var tween: Tween = control.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(control, "scale", target_scale, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+static func kill_tween(tw: Tween) -> void:
+	if tw != null and tw.is_valid():
+		tw.kill()
+
+
+static func play_popup_toast(ctrl: Control, from_scale: float, in_a: float, in_s: float, hold: float, out_a: float, on_done: Callable) -> Tween:
+	ctrl.visible = true
+	ctrl.reset_size()
+	ctrl.pivot_offset = ctrl.size * 0.5
+	ctrl.modulate.a = 0.0
+	ctrl.scale = Vector2(from_scale, from_scale)
+	var tw: Tween = ctrl.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(ctrl, "modulate:a", 1.0, in_a)
+	tw.tween_property(ctrl, "scale", Vector2.ONE, in_s).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.set_parallel(false)
+	tw.tween_interval(hold)
+	tw.tween_property(ctrl, "modulate:a", 0.0, out_a)
+	tw.tween_callback(on_done)
+	return tw

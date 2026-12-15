@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bbosq7pujob16" path="res://resources/ui/tutorial_pages_en.tres" id="3"]
 [ext_resource type="PackedScene" uid="uid://dmgniyirp2lfi" path="res://scenes/ui/tutorial_markers.tscn" id="4"]
 [ext_resource type="Script" uid="uid://bivceyjcf00fj" path="res://scripts/ui/tutorial_bench_hints.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/tutorial_marker_director.gd" id="6"]
 
 [node name="TutorialCoordinator" type="CanvasLayer" unique_id=815055518]
 process_mode = 3
@@ -24,6 +25,10 @@ handle_keyboard_input = false
 [node name="BenchHints" type="Node" parent="." unique_id=939268374]
 unique_name_in_owner = true
 script = ExtResource("5")
+
+[node name="MarkerDirector" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6")
 
 [node name="StartupTimer" type="Timer" parent="." unique_id=1387675306]
 unique_name_in_owner = true
