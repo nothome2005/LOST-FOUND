@@ -46,35 +46,56 @@ func _run() -> void:
 	_check(sequence.klaxon != null and sequence.rattle != null and sequence.unlock_sfx != null, "Tension audio nodes wired")
 	_check(sequence.warning_siren != null and not sequence.flicker_lights.is_empty(), "WarningSiren 3D mesh & flicker fixtures wired")
 
-	# Trigger landing cleanly via penultimate baggage pickup.
+	# Pick up the triggering bag via Interaction and verify the 0.7s delay -> fright drop -> full UI blackout -> UI restore.
 	var pile: Node3D = main.get_node("Baggage")
 	var bags: Array[RigidBody3D] = []
 	for child: Node in pile.get_children():
 		if child is RigidBody3D:
 			bags.append(child as RigidBody3D)
-	for i: int in range(bags.size() - 1):
+	for i: int in range(bags.size() - 2):
 		sequence._on_item_picked_up(bags[i])
+	var trigger_bag: PileBag = bags[bags.size() - 2] as PileBag
+	sequence._on_item_picked_up(trigger_bag)
+	var live_held: RigidBody3D = trigger_bag.prepare_live()
+	trigger_bag.queue_free()
+	interaction.carry_component.pick_up(live_held, player)
 
-	_check(door.is_locked and not door.is_open, "Hangar exit locked immediately upon approach")
+	await _wait(0.25)
+	_check(not aircraft.visible and not door.is_locked, "Aircraft waits 0.7s after pickup before appearing")
+	_check(is_instance_valid(interaction.held_item) and hud.visible and director.visible, "Player still holds bag and UI stays visible during 0.7s delay")
+	notebook.open_steps([&"inspection_basics"])
+	await process_frame
+	_check(notebook.visible, "Tutorial card is open right before aircraft arrives")
+
+	await _wait(0.60)
+	_check(door.is_locked and not door.is_open, "Hangar exit locked upon AN-225 arrival")
 	_check(sequence.warning_siren.is_alarm_active(), "WarningSiren 3D strobe activated")
 	_check(sequence.rumble.playing and sequence.klaxon.playing, "Approach roar and klaxon playing")
-	_check(aircraft.visible and aircraft.global_position.x < aircraft.landing_position.x, "AN-225 gliding inbound from west")
+	_check(aircraft.visible and aircraft.global_position.x < aircraft.landing_position.x, "AN-225 gliding inbound from west after 0.7s delay")
+	_check(not is_instance_valid(interaction.held_item), "Player drops held item in fright when aircraft arrives")
+	var markers: TutorialObjectives = director.get_node("%TutorialMarkers") as TutorialObjectives
+	_check(not hud.visible and not director.visible and not notebook.visible and not markers.visible and not markers.get_node("%TrailBeacons").visible and not markers.get_node("%Waypoint").visible, "All HUD, tutorial card, and beacons/markers disappear cleanly on shock beat")
+
+	# Wait for the UI shock blackout (~2.4s) to restore UI cleanly while approach continues.
+	await _wait(2.55)
+	_check(hud.visible and director.visible and not notebook.visible, "HUD and tutorial layer reappear cleanly while dismissed tutorial stays closed")
 
 	# Frame the newly modeled wall-mounted red klaxon + caged Fresnel strobe above the EXIT door during lockdown!
 	player.global_position = Vector3(2.25, 0.9, 3.55)
 	camera.look_at(sequence.warning_siren.global_position + Vector3(-0.08, 0.12, 0.0))
-	await _wait(0.82)
+	await _wait(0.5)
 	await _save_png(out_dir + "/verify_warning_siren_active.png")
 
 	# Also look toward the East Middle window as the AN-225 sweeps across the tarmac in approach lights & alarm glow.
 	player.global_position = Vector3(2.8, 0.25, -0.5)
 	camera.look_at(Vector3(38.0, 4.2, 6.0))
-	await _wait(5.9)
+	await _wait(3.8)
 	await _save_png(out_dir + "/verify_landing_approach.png")
 
-	# Wait for the full 16.0s tension sequence to unlock the door cleanly.
-	var remaining: float = maxf(sequence.lock_duration - 6.72 + 0.5, 1.0)
-	await _wait(remaining)
+	# Wait for the full 16.0s tension sequence (+0.7s delay) to unlock the door cleanly.
+	if not sequence.is_door_unlocked():
+		await sequence.door_unlocked
+	await process_frame
 
 	_check(sequence.is_door_unlocked() and not door.is_locked, "Exit door unlocked after full 16s approach & rollout")
 	_check(not sequence.warning_siren.is_alarm_active(), "WarningSiren 3D strobe turned off cleanly at unlock")
@@ -83,14 +104,18 @@ func _run() -> void:
 	_check(director.get("_flags").get(&"go_outside_active", false), "go_outside beacon guidance activated on unlock")
 	_check(not notebook.visible, "No tutorial video notebook pops up for opening exit doors")
 
-	# Open exit door and capture multi-beacon guidance leading outside toward AN-225 ramp.
+	# Wait 1s in the hangar with door closed: aircraft cargo ramp stays closed until player opens the door.
+	await _wait(1.0)
+	_check(not aircraft.is_ramp_open, "Aircraft cargo ramp stays closed while player stays inside with closed door")
+
+	# Open exit door -> aircraft immediately begins opening its rear cargo ramp so player sees it unfold!
 	door.toggle_door()
+	_check(aircraft.is_ramp_open, "Aircraft begins opening its cargo bay at the exact moment player opens the door")
 	await _wait(1.3)
 	player.global_position = Vector3(1.4, 0.05, 4.0)
 	camera.look_at(Vector3(18.0, 1.65, 6.5))
 	await process_frame
 	await process_frame
-	var markers: TutorialObjectives = director.get_node("%TutorialMarkers") as TutorialObjectives
 	var wp_label: RichTextLabel = markers.get_node("%WaypointLabel") as RichTextLabel
 	_check(markers.visible and markers.get_node("%TrailBeacons").visible, "Trail beacons visible through open doorway")
 	_check(markers.get_node("%Waypoint").visible and "OUTSIDE" in wp_label.text, "Waypoint shows OUTSIDE guidance, got: " + wp_label.text)

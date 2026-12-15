@@ -290,6 +290,19 @@ func throw_item(carrier: CharacterBody3D, is_bin_targeted: bool, target_bin: Nod
 		puff.watch(item)
 
 
+## Drops the held item straight down out of startled hands without throwing it forward.
+func drop_held_item(carrier: CharacterBody3D, forward: Vector3) -> RigidBody3D:
+	if held_item == null:
+		return null
+	var item: RigidBody3D = release_held_item()
+	var carrier_vel: Vector3 = Vector3(carrier.velocity.x, 0.0, carrier.velocity.z) if carrier != null else Vector3.ZERO
+	_add_carrier_exceptions(item, carrier)
+	var velocity: Vector3 = forward * 0.45 + Vector3.DOWN * 0.35 + carrier_vel
+	var spin: Vector3 = Vector3(randf_range(-1.4, 1.4), randf_range(-1.1, 1.1), randf_range(-1.4, 1.4))
+	item.throw(velocity, spin)
+	return item
+
+
 func spawn_floor_puff_at(point: Vector3, normal: Vector3) -> void:
 	var puff: ThrowLandingEffect = FLOOR_PUFF.instantiate() as ThrowLandingEffect
 	add_child(puff)
