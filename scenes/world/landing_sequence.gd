@@ -8,6 +8,7 @@ signal sequence_finished
 @export_group("Scene Links")
 @export var bag_root: Node3D
 @export var door: HangarDoor
+@export var yard_gate: AnimationPlayer
 @export var aircraft: An225Mriya
 @export var shake: CameraShake
 @export var rumble: AudioStreamPlayer
@@ -100,6 +101,8 @@ func _on_touchdown_impact() -> void:
 
 func _on_unlock_timer_timeout() -> void:
 	door.unlock()
+	if yard_gate != null and yard_gate.has_animation(&"gate_open"):
+		yard_gate.play(&"gate_open")
 	shake.set_sustain(0.0)
 	shake.add_trauma(0.22)
 	aircraft.open_ramp()

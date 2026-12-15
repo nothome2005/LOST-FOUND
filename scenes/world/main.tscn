@@ -409,11 +409,12 @@ original_pile = NodePath("../Baggage")
 aircraft = NodePath("../Aircraft")
 service_door = NodePath("../Hangar/Architecture/Walls/RightFront")
 
-[node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "aircraft", "shake", "rumble", "thud")]
+[node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "yard_gate", "aircraft", "shake", "rumble", "thud")]
 process_mode = 1
 script = ExtResource("17_sequence")
 bag_root = NodePath("../Baggage")
 door = NodePath("../Hangar/Architecture/Walls/RightFront")
+yard_gate = NodePath("../Yard/Fence/GateAnim")
 aircraft = NodePath("../Aircraft")
 shake = NodePath("../Player/ShakePivot")
 rumble = NodePath("../AircraftRumble")
