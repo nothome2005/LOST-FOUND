@@ -26,11 +26,11 @@ const PILE_DECOR_LAYER: int = 6
 ## Maximum horizontal follow speed.
 @export_range(2.0, 14.0, 0.5, "suffix:m/s") var max_follow_speed: float = 8.0
 ## Base player speed multiplier while pushing an empty cart.
-@export_range(0.5, 1.0, 0.02) var base_speed_scale: float = 0.92
+@export_range(0.5, 1.0, 0.02) var base_speed_scale: float = 1.0
 ## Speed multiplier reduction per stabilized cargo item.
-@export_range(0.0, 0.1, 0.005) var speed_penalty_per_item: float = 0.03
+@export_range(0.0, 0.1, 0.005) var speed_penalty_per_item: float = 0.0
 ## Minimum player speed multiplier under heavy cargo load.
-@export_range(0.4, 0.95, 0.02) var min_speed_scale: float = 0.66
+@export_range(0.4, 1.0, 0.02) var min_speed_scale: float = 1.0
 
 @export_group("Modular Geometry")
 @export_range(1, 3, 1) var default_bay_count: int = 1

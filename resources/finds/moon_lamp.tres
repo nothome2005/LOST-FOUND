@@ -41,6 +41,6 @@ rarity = 3
 base_value = 140
 model_path = "res://assets/3d/finds/moon_lamp/moon_lamp.glb"
 collision_size = Vector3(0.074, 0.0933, 0.0773)
-collision_center = Vector3(0.0, 0.0466, 0.0016)
+collision_center = Vector3(0, 0.0466, 0.0016)
 material_type = "ceramic"
 baggage_placements = Array[ExtResource("placement_script")]([SubResource("Placement_duck_bag"), SubResource("Placement_travel_duffel"), SubResource("Placement_metal_case"), SubResource("Placement_leather_trunk"), SubResource("Placement_spinner_suitcase")])

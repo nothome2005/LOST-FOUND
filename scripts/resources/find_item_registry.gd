@@ -34,8 +34,28 @@ const DEFAULT_POOL: Array[StringName] = [&"sunglasses", &"water_bottle", &"cola_
 
 static var _cache: Dictionary[StringName, FindItemData] = {}
 
-static func get_all_item_ids() -> Array[StringName]:
-	return ALL_ITEM_IDS.duplicate()
+static func get_all_item_ids(include_disabled: bool = false) -> Array[StringName]:
+	var ids: Array[StringName] = []
+	var seen: Dictionary = {}
+	for id: StringName in ALL_ITEM_IDS:
+		seen[id] = true
+		if include_disabled or get_item_data(id).enabled:
+			ids.append(id)
+	var dir: DirAccess = DirAccess.open("res://resources/finds")
+	if dir != null:
+		for file_name: String in dir.get_files():
+			if not file_name.ends_with(".tres"):
+				continue
+			var id: StringName = StringName(file_name.get_basename())
+			if seen.has(id) or SECRET_ITEM_IDS.has(id):
+				continue
+			var data: FindItemData = get_item_data(id)
+			if data.protected_shipment:
+				continue
+			seen[id] = true
+			if include_disabled or data.enabled:
+				ids.append(id)
+	return ids
 
 static func get_item_data(item_id: StringName) -> FindItemData:
 	if _cache.has(item_id):
@@ -82,8 +102,10 @@ static func pick_items_for_bag(bag_kind: String, count: int = -1) -> Array[FindI
 				if selected.size() >= count:
 					break
 				if not chosen_ids.has(secret_id):
-					chosen_ids[secret_id] = true
-					selected.append(get_item_data(secret_id))
+					var secret_data: FindItemData = get_item_data(secret_id)
+					if secret_data.enabled:
+						chosen_ids[secret_id] = true
+						selected.append(secret_data)
 
 	# Guarantee at least 1-2 items from the thematic pool
 	var theme_picks: int = mini(count, preferred_pool.size())
@@ -91,8 +113,10 @@ static func pick_items_for_bag(bag_kind: String, count: int = -1) -> Array[FindI
 	for i: int in range(theme_picks):
 		var id: StringName = preferred_pool[i]
 		if not chosen_ids.has(id):
-			chosen_ids[id] = true
-			selected.append(get_item_data(id))
+			var item_data: FindItemData = get_item_data(id)
+			if item_data.enabled:
+				chosen_ids[id] = true
+				selected.append(item_data)
 		if selected.size() >= count:
 			break
 

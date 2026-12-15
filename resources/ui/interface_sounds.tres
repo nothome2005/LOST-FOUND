@@ -1,6 +1,6 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://qs4c141rd127"]
 
-[ext_resource type="AudioStream" path="res://assets/audio/ui_stamp.wav" id="stamp"]
+[ext_resource type="AudioStream" uid="uid://dlgwkjye4e5br" path="res://assets/audio/ui_stamp.wav" id="stamp"]
 
 [sub_resource type="AudioStreamRandomizer" id="stamp"]
 random_pitch = 1.06
