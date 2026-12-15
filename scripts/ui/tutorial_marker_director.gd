@@ -20,6 +20,7 @@ func update_all(ctx: Dictionary) -> void:
 	markers.caption_right_edge = notebook.get_visible_dock_left()
 	_update_detail_marker(ctx, markers, camera, tool)
 	_update_world_marker(ctx, markers, camera)
+	_update_trail_beacons(ctx, markers, camera)
 	_update_hud_spotlight(ctx, markers, tool)
 
 
@@ -89,8 +90,31 @@ func _update_world_marker(ctx: Dictionary, markers: TutorialObjectives, camera: 
 	var caption: String
 	var height: float = 0.8
 	var hands_available: bool = not is_instance_valid(player.interaction.held_item) or player.interaction.held_item == guided_case
-	if not hud.is_tech_tree_open():
-		if ctx["needs_board_review"]:
+	var banner_active: bool = hud.has_method(&"is_mission_banner_active") and bool(hud.call(&"is_mission_banner_active"))
+	if not hud.is_tech_tree_open() and not banner_active:
+		if flags.get(&"go_outside_active", false):
+			var door: HangarDoor = ctx.get("exit_door") as HangarDoor
+			var outside_wp: Node3D = ctx.get("outside_waypoint") as Node3D
+			var gate_wp: Node3D = ctx.get("gate_waypoint") as Node3D
+			var aircraft: An225Mriya = ctx.get("aircraft") as An225Mriya
+			var px: float = player.global_position.x
+			if is_instance_valid(door) and not door.is_open and px < 4.5:
+				target = door
+				caption = "OPEN EXIT DOOR [E]"
+				height = 1.3
+			elif is_instance_valid(outside_wp) and px < 11.5:
+				target = outside_wp
+				caption = "FOLLOW BEACONS OUTSIDE"
+				height = 0.25
+			elif is_instance_valid(gate_wp) and px < 22.0:
+				target = gate_wp
+				caption = "THROUGH THE GATE"
+				height = 0.25
+			elif is_instance_valid(aircraft) and is_instance_valid(aircraft.ramp_foot):
+				target = aircraft.ramp_foot if px < 39.5 else aircraft.cargo_exit
+				caption = "BOARD AN-225 RAMP" if px < 39.5 else "SORT 5,000 BAGS FROM HOLD"
+				height = 0.65 if px < 39.5 else 0.35
+		elif ctx["needs_board_review"]:
 			target = ctx["board"]; caption = "READ SECURITY BOARD"; height = BOARD_MARKER_HEIGHT
 		elif ctx["start_ready"] and hands_available and not player.is_inspecting() and is_instance_valid(guided_case) and not flags.get(&"bag_docked", false) and not flags.get(&"bag_in_cage", false) and not flags.get(&"lift_used", false) and not progress.is_known_at_start(&"directives_and_tubes"):
 			var carrying: bool = player.interaction.held_item == guided_case
@@ -112,6 +136,34 @@ func _update_world_marker(ctx: Dictionary, markers: TutorialObjectives, camera: 
 		elif ctx["can_summon_bag"] and not progress.is_completed(&"jit_automation") and not progress.is_known_at_start(&"jit_automation"):
 			target = ctx["workbench"]; caption = "SUMMON NEXT BAG [E]"
 	markers.show_waypoint(camera, null if markers.has_detail_marker() else target, caption, height)
+
+
+func _update_trail_beacons(ctx: Dictionary, markers: TutorialObjectives, camera: Camera3D) -> void:
+	var hud: CanvasLayer = ctx["hud"] as CanvasLayer
+	var flags: Dictionary = ctx["flags"]
+	var banner_active: bool = hud.has_method(&"is_mission_banner_active") and bool(hud.call(&"is_mission_banner_active"))
+	if hud.is_tech_tree_open() or ctx["blocked"] or banner_active or not flags.get(&"go_outside_active", false):
+		markers.show_trail_beacons(camera, [])
+		return
+	var player: CharacterBody3D = ctx["player"] as CharacterBody3D
+	var door: HangarDoor = ctx.get("exit_door") as HangarDoor
+	var outside_wp: Node3D = ctx.get("outside_waypoint") as Node3D
+	var gate_wp: Node3D = ctx.get("gate_waypoint") as Node3D
+	var aircraft: An225Mriya = ctx.get("aircraft") as An225Mriya
+	var px: float = player.global_position.x
+	var trail: Array[Vector3] = []
+	if is_instance_valid(door) and px < 5.0:
+		trail.append(door.global_position + Vector3(0.0, 1.35, 0.0))
+	if is_instance_valid(outside_wp) and px < 11.5:
+		trail.append(outside_wp.global_position)
+	if is_instance_valid(gate_wp) and px < 22.0:
+		trail.append(gate_wp.global_position)
+	if is_instance_valid(aircraft):
+		if is_instance_valid(aircraft.ramp_foot) and px < 40.0:
+			trail.append(aircraft.ramp_foot.global_position + Vector3(0.0, 0.4, 0.0))
+		if is_instance_valid(aircraft.cargo_exit):
+			trail.append(aircraft.cargo_exit.global_position)
+	markers.show_trail_beacons(camera, trail)
 
 
 func _update_detail_marker(ctx: Dictionary, markers: TutorialObjectives, camera: Camera3D, tool: StringName) -> void:

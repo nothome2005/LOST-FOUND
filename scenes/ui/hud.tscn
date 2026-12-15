@@ -43,6 +43,7 @@
 [ext_resource type="Script" path="res://scenes/ui/hud_tool_hotbar.gd" id="42_hud_hotbar"]
 [ext_resource type="Script" path="res://scenes/ui/hud_pause_menu.gd" id="43_hud_pause"]
 [ext_resource type="Script" path="res://scenes/ui/hud_context_display.gd" id="44_hud_context"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mission_banner.tscn" id="45_mission_banner"]
 
 [sub_resource type="StyleBoxFlat" id="ToolSlotNormalStyle"]
 bg_color = Color(0.11, 0.095, 0.08, 0.9)
@@ -1222,6 +1223,9 @@ theme_override_font_sizes/font_size = 15
 text = "\"I don't know how to use this, I'm not a hacker.\""
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MissionBanner" parent="." unique_id=1984312055 instance=ExtResource("45_mission_banner")]
+unique_name_in_owner = true
 
 [node name="LockpickSkillCheck" parent="." unique_id=1769889250 instance=ExtResource("29_skill_check")]
 unique_name_in_owner = true

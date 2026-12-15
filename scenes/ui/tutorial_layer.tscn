@@ -55,6 +55,12 @@ process_mode = 1
 wait_time = 0.65
 one_shot = true
 
+[node name="MissionBannerTimer" type="Timer" parent="." unique_id=1892410788]
+unique_name_in_owner = true
+process_mode = 1
+wait_time = 4.0
+one_shot = true
+
 [connection signal="closed" from="TutorialNotebook" to="." method="_on_notebook_closed"]
 [connection signal="confirmed" from="TutorialNotebook" to="." method="_on_notebook_confirmed"]
 [connection signal="secret_found" from="BenchHints" to="." method="_on_secret_found"]
@@ -65,3 +71,4 @@ one_shot = true
 [connection signal="timeout" from="StartupTimer" to="." method="_on_start_timer"]
 [connection signal="timeout" from="BoardTimer" to="." method="_on_board_done"]
 [connection signal="timeout" from="ContextTimer" to="." method="_on_context_timeout"]
+[connection signal="timeout" from="MissionBannerTimer" to="." method="_on_mission_banner_timeout"]

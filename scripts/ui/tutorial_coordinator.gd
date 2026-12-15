@@ -20,6 +20,12 @@ const ARCHIVE_STEPS: Array[StringName] = [&"inspection_basics", &"directives_and
 @export var lift_button: Node3D
 @export var shelf: Node3D
 @export var sorting_operation: Node3D
+@export var landing_sequence: LandingSequence
+@export var exit_door: HangarDoor
+@export var aircraft: An225Mriya
+@export var outside_waypoint: Marker3D
+@export var gate_waypoint: Marker3D
+@export var airside_cart: TerminalBaggageCart
 ## Distance from the bench at which conveyor guidance becomes relevant.
 @export_range(1.0, 6.0, 0.25, "suffix:m") var bench_hint_distance: float = 3.0
 
@@ -30,6 +36,7 @@ const ARCHIVE_STEPS: Array[StringName] = [&"inspection_basics", &"directives_and
 @onready var _board_timer: Timer = %BoardTimer
 @onready var _board_match_timer: Timer = %BoardMatchTimer
 @onready var _context_timer: Timer = %ContextTimer
+@onready var _mission_banner_timer: Timer = %MissionBannerTimer
 @onready var _skill_check: LockpickSkillCheck = get_tree().get_first_node_in_group(&"lockpick_skill_check") as LockpickSkillCheck
 
 var _progress: TutorialProgress = TutorialProgress.new()
@@ -49,6 +56,8 @@ var _dossier_ordered_tool: StringName = &""
 var _shopping_tool: StringName = &""
 var _fine_caption: String
 var _secret_find: FindItem
+var _landing_unlocked: bool = false
+var _mission_announced: bool = false
 
 
 func _ready() -> void:
@@ -64,6 +73,11 @@ func _ready() -> void:
 	archive.cycle_started.connect(_on_lift_started)
 	player.interaction.baggage_action_blocked.connect(_on_baggage_action_blocked)
 	player.inspection_changed.connect(_on_inspection_changed)
+	if landing_sequence != null:
+		landing_sequence.approach_started.connect(_on_landing_approach_started)
+		landing_sequence.door_unlocked.connect(_on_landing_door_unlocked)
+	if airside_cart != null:
+		airside_cart.push_state_changed.connect(_on_airside_cart_push_changed)
 
 
 func _flag(key: StringName) -> bool:
@@ -77,6 +91,7 @@ func _process(_delta: float) -> void:
 	_update_contextual_card(blocked)
 	_notebook.set_surface_visible(not blocked)
 	_notebook.set_bench_pointer_active(not blocked and not _manual and player.is_inspecting())
+	_check_go_outside_progress()
 	_markers.visible = Settings.show_tutorial_hints and not get_tree().paused and (not blocked or hud.is_tech_tree_open())
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if _markers.visible:
@@ -142,7 +157,7 @@ func set_intro_active(active: bool) -> void:
 
 
 func _show_next_card() -> void:
-	if _progress.queue.is_empty() or _notebook.visible or _has_overlay() or not Settings.show_tutorial_hints:
+	if _progress.queue.is_empty() or _notebook.visible or _has_overlay() or hud.is_mission_banner_active() or not Settings.show_tutorial_hints:
 		return
 	for step: StringName in _progress.queue.duplicate():
 		_progress.queue.erase(step)
@@ -216,6 +231,8 @@ func _get_contextual_step() -> StringName:
 		return &"jit_shelf_comfort"
 	if is_instance_valid(player.interaction.held_item):
 		return &""
+	if _flag(&"go_outside_active"):
+		return &""
 	if player.global_position.distance_squared_to(workbench.global_position) > bench_hint_distance * bench_hint_distance:
 		return &""
 	if _needs_manual_review():
@@ -259,6 +276,9 @@ func _on_start_timer() -> void:
 
 
 func _on_pickup(body: RigidBody3D) -> void:
+	if _flag(&"go_outside_active") and is_instance_valid(aircraft) and aircraft.is_ancestor_of(body):
+		_flags[&"boarded_aircraft"] = true
+		_flags[&"go_outside_active"] = false
 	if not body.is_in_group(&"tutorial_starter"):
 		return
 	_guided_case = body
@@ -434,6 +454,62 @@ func _on_find_exhibited(item: FindItem) -> void:
 		_complete_step(&"jit_shelf_comfort")
 
 
+func _on_airside_cart_push_changed(pushing: bool) -> void:
+	if pushing:
+		_complete_step(&"jit_baggage_cart")
+
+
+func _on_landing_approach_started() -> void:
+	_flags[&"review_hint"] = false
+	hud.show_speech("AIRSIDE LOCKDOWN ACTIVE — AN-225 ON FINAL APPROACH!", false)
+
+
+func _on_landing_door_unlocked() -> void:
+	_landing_unlocked = true
+	if not _flag(&"boarded_aircraft"):
+		_flags[&"go_outside_active"] = true
+	hud.show_speech("AN-225 LANDED — FOLLOW THE BEACONS OUTSIDE TO THE RAMP!", false)
+	if not _mission_announced and player.global_position.x > 4.2:
+		_trigger_outdoor_mission_banner()
+
+
+func _on_interior_changed(inside: bool) -> void:
+	if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(player) or not player.is_inside_tree() or player.is_queued_for_deletion():
+		return
+	if inside or not _landing_unlocked or _mission_announced or _intro_active:
+		return
+	_trigger_outdoor_mission_banner()
+
+
+func _trigger_outdoor_mission_banner() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	_mission_announced = true
+	if is_instance_valid(_mission_banner_timer):
+		_mission_banner_timer.start()
+
+
+func _on_mission_banner_timeout() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	hud.show_mission_banner()
+
+
+func _check_go_outside_progress() -> void:
+	if not _landing_unlocked:
+		return
+	if not _mission_announced and not _intro_active and player.global_position.x > 4.35:
+		_trigger_outdoor_mission_banner()
+	if not _flag(&"exited_gate_once") and not _intro_active and player.global_position.x >= 18.2:
+		_flags[&"exited_gate_once"] = true
+		discover(&"jit_baggage_cart")
+	if not _flag(&"go_outside_active") or _flag(&"boarded_aircraft"):
+		return
+	if player.global_position.x >= 45.5 and player.global_position.y >= 1.6:
+		_flags[&"boarded_aircraft"] = true
+		_flags[&"go_outside_active"] = false
+
+
 func _has_secret_in_hand() -> bool:
 	return is_instance_valid(_secret_find) and player.interaction.get_active_find() == _secret_find
 
@@ -465,6 +541,8 @@ func _build_marker_context(camera: Camera3D, blocked: bool) -> Dictionary:
 		"hud": hud, "player": player, "workbench": workbench, "board": board,
 		"red_tube": red_tube, "green_tube": green_tube, "archive": archive,
 		"lift_button": lift_button, "shelf": shelf, "guided_case": _guided_case,
+		"exit_door": exit_door, "aircraft": aircraft,
+		"outside_waypoint": outside_waypoint, "gate_waypoint": gate_waypoint,
 		"progress": _progress, "flags": _flags, "active_step": _active_step,
 		"dossier_ordered_tool": _dossier_ordered_tool, "shopping_tool": _shopping_tool,
 		"fine_caption": _fine_caption, "start_ready": _start_ready,

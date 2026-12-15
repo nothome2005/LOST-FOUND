@@ -20,6 +20,7 @@ signal dossier_opened
 @onready var _balance_card: HudBalance = %BalanceCard
 @onready var _balance_delta_feed: VBoxContainer = %BalanceDeltaFeed
 @onready var _notifications: HudNotifications = %AchievementToast
+@onready var _mission_banner: MissionBanner = %MissionBanner
 @onready var _tool_hotbar: HudToolHotbar = %ToolHotbar
 @onready var _pause_menu: HudPauseMenu = %PauseOverlay
 @onready var _context_display: HudContextDisplay = %ContextDock
@@ -91,6 +92,26 @@ func show_tutorial_review_alert() -> void:
 
 func show_speech(line: String, quoted: bool = true) -> void:
 	_notifications.show_speech(line, quoted)
+
+
+## Displays the full-screen outdoor AN-225 mission title banner.
+func show_mission_banner(
+	headline: String = "SORT 5,000 BAGS",
+	subline: String = "FROM THE AN-225 CARGO PLANE",
+	eyebrow: String = "NEW MISSION",
+	detail: String = "TERMINAL 04  ·  AIRSIDE APRON  ·  5,000 PIECES OF LUGGAGE ABOARD"
+) -> void:
+	_notifications.hide_speech()
+	if _mission_banner != null:
+		_mission_banner.show_banner(headline, subline, eyebrow, detail)
+
+
+func is_mission_banner_active() -> bool:
+	return _mission_banner != null and _mission_banner.is_banner_active()
+
+
+func get_mission_banner() -> MissionBanner:
+	return _mission_banner
 
 
 func show_context(item_name: String, action: String, carrying: bool) -> void:
@@ -219,6 +240,8 @@ func _sync_hud_visibility() -> void:
 	_balance_card.suppress_fx = _tech_tree_open
 	_tool_hotbar.set_overlay_open(_tech_tree_open)
 	_context_display.set_overlay_open(_tech_tree_open)
+	if _mission_banner != null:
+		_mission_banner.set_overlay_open(_tech_tree_open)
 	for ctrl: Control in [_hud_layout, _crosshair_center, _tech_tree_hud_badge, _balance_card, _balance_delta_feed]:
 		if ctrl != null:
 			ctrl.visible = not _tech_tree_open

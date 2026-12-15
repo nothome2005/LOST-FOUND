@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/mission_banner.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://jyfrl8a05t5" path="res://assets/audio/ui_mission_banner.wav" id="2_sfx"]
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="3_mono_bold"]
+
+[sub_resource type="SystemFont" id="Font_headline"]
+font_names = PackedStringArray("Impact", "Bahnschrift Condensed", "Arial Narrow", "Segoe UI")
+font_weight = 900
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="Font_subline"]
+font_names = PackedStringArray("Bahnschrift SemiBold", "Bahnschrift", "Segoe UI Semibold", "Arial")
+font_weight = 700
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_band"]
+content_margin_left = 48.0
+content_margin_top = 26.0
+content_margin_right = 48.0
+content_margin_bottom = 28.0
+bg_color = Color(0.055, 0.06, 0.072, 0.9)
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.72, 0.22, 0.95)
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 22
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_eyebrow_badge"]
+content_margin_left = 18.0
+content_margin_top = 5.0
+content_margin_right = 18.0
+content_margin_bottom = 5.0
+bg_color = Color(0.95, 0.72, 0.22, 0.16)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.96, 0.74, 0.24, 0.85)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="MissionBanner" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="BandPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -165.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_band")
+
+[node name="ContentVBox" type="VBoxContainer" parent="BandPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EyebrowRow" type="HBoxContainer" parent="BandPanel/ContentVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="RuleTopLeft" type="ColorRect" parent="BandPanel/ContentVBox/EyebrowRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 2)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.95, 0.72, 0.22, 0.9)
+
+[node name="EyebrowBadge" type="PanelContainer" parent="BandPanel/ContentVBox/EyebrowRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_eyebrow_badge")
+
+[node name="EyebrowLabel" type="Label" parent="BandPanel/ContentVBox/EyebrowRow/EyebrowBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.78, 0.28, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.02, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_mono_bold")
+theme_override_font_sizes/font_size = 20
+text = "NEW MISSION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RuleTopRight" type="ColorRect" parent="BandPanel/ContentVBox/EyebrowRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 2)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.95, 0.72, 0.22, 0.9)
+
+[node name="HeadlineLabel" type="Label" parent="BandPanel/ContentVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.72)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.03, 0.96)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("Font_headline")
+theme_override_font_sizes/font_size = 92
+text = "SORT 5,000 BAGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SublineLabel" type="Label" parent="BandPanel/ContentVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.74, 0.24, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.03, 0.95)
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("Font_subline")
+theme_override_font_sizes/font_size = 32
+text = "FROM THE AN-225 CARGO PLANE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DetailRow" type="HBoxContainer" parent="BandPanel/ContentVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="RuleBottomLeft" type="ColorRect" parent="BandPanel/ContentVBox/DetailRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.84, 0.74, 0.52, 0.45)
+
+[node name="DetailLabel" type="Label" parent="BandPanel/ContentVBox/DetailRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.81, 0.7, 0.95)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.03, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_mono_bold")
+theme_override_font_sizes/font_size = 15
+text = "TERMINAL 04  ·  AIRSIDE APRON  ·  5,000 PIECES OF LUGGAGE ABOARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RuleBottomRight" type="ColorRect" parent="BandPanel/ContentVBox/DetailRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.84, 0.74, 0.52, 0.45)
+
+[node name="BannerSfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_sfx")
+volume_db = -3.0
+bus = &"SFX"
