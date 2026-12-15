@@ -52,7 +52,7 @@ func _collect_checkboxes(node: Node) -> void:
 			_collect_checkboxes(child)
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var key_event: InputEventKey = event as InputEventKey
