@@ -441,11 +441,6 @@ unique_name_in_owner = true
 wait_time = 0.7
 one_shot = true
 
-[node name="HudRestoreTimer" type="Timer" parent="LandingSequence" unique_id=1892410790]
-unique_name_in_owner = true
-wait_time = 2.4
-one_shot = true
-
 [node name="AircraftRumble" type="AudioStreamPlayer" parent="." unique_id=254985244]
 process_mode = 1
 stream = ExtResource("18_rumble")
@@ -559,7 +554,6 @@ wait_time = 0.42
 [connection signal="sequence_finished" from="LandingSequence" to="SortingOperation" method="_on_aircraft_unloaded"]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 [connection signal="timeout" from="LandingSequence/ApproachDelayTimer" to="LandingSequence" method="_on_approach_delay_timeout"]
-[connection signal="timeout" from="LandingSequence/HudRestoreTimer" to="LandingSequence" method="_on_hud_restore_timeout"]
 [connection signal="manual_open_changed" from="TutorialCoordinator" to="Player" method="set_field_manual_open"]
 [connection signal="finished" from="ArrivalIntro" to="." method="_on_arrival_intro_finished"]
 [connection signal="timeout" from="ArrivalIntro/IntroStepTimer" to="ArrivalIntro" method="_on_intro_step"]

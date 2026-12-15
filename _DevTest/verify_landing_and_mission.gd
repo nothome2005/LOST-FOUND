@@ -76,9 +76,9 @@ func _run() -> void:
 	var markers: TutorialObjectives = director.get_node("%TutorialMarkers") as TutorialObjectives
 	_check(not hud.visible and not director.visible and not notebook.visible and not markers.visible and not markers.get_node("%TrailBeacons").visible and not markers.get_node("%Waypoint").visible, "All HUD, tutorial card, and beacons/markers disappear cleanly on shock beat")
 
-	# Wait for the UI shock blackout (~2.4s) to restore UI cleanly while approach continues.
+	# Mid-approach while siren is still glowing: ALL HUD, hotbar, buttons, and tutorial UI stay hidden!
 	await _wait(2.55)
-	_check(hud.visible and director.visible and not notebook.visible, "HUD and tutorial layer reappear cleanly while dismissed tutorial stays closed")
+	_check(sequence.warning_siren.is_alarm_active() and not hud.visible and not director.visible and not markers.visible, "HUD and tutorial UI stay completely hidden while siren is active")
 
 	# Frame the newly modeled wall-mounted red klaxon + caged Fresnel strobe above the EXIT door during lockdown!
 	player.global_position = Vector3(2.25, 0.9, 3.55)
@@ -90,12 +90,15 @@ func _run() -> void:
 	player.global_position = Vector3(2.8, 0.25, -0.5)
 	camera.look_at(Vector3(38.0, 4.2, 6.0))
 	await _wait(3.8)
+	_check(not hud.visible and not director.visible, "HUD and tutorial UI remain hidden all the way until siren stops")
 	await _save_png(out_dir + "/verify_landing_approach.png")
 
 	# Wait for the full 16.0s tension sequence (+0.7s delay) to unlock the door cleanly.
 	if not sequence.is_door_unlocked():
 		await sequence.door_unlocked
 	await process_frame
+
+	_check(hud.visible and director.visible and not notebook.visible, "HUD and tutorial layer reappear cleanly once siren stops and door unlocks")
 
 	_check(sequence.is_door_unlocked() and not door.is_locked, "Exit door unlocked after full 16s approach & rollout")
 	_check(not sequence.warning_siren.is_alarm_active(), "WarningSiren 3D strobe turned off cleanly at unlock")
