@@ -252,6 +252,13 @@ def process_aircraft() -> None:
     rumble = _fade_in(_fade_out(rumble, 0.80), 0.40)
     _write_wav("aircraft_rumble.wav", _normalize_rms(rumble, -15.0, 0.88))
 
+    # Extended 21-second continuous approach-through-rollout flyby for tense landing sequences.
+    approach = sig[int(22.50 * RATE):int(43.50 * RATE)].copy()
+    approach = _biquad_highpass(approach, 32.0)
+    approach = _biquad_lowpass(approach, 2600.0)
+    approach = _fade_in(_fade_out(approach, 1.20), 0.35)
+    _write_wav("aircraft_approach.wav", _normalize_rms(approach, -14.5, 0.90))
+
     idle = sig[int(36.50 * RATE):int(42.50 * RATE)].copy()
     idle = _biquad_highpass(idle, 35.0)
     idle = _biquad_lowpass(idle, 950.0)

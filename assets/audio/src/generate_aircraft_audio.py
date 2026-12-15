@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Synthesizes the remaining procedural AN-225 audio cues with lostwave.
+"""Synthesizes procedural AN-225 arrival and hangar mechanical audio cues with lostwave.
 
-Only landing_thud.wav and ramp_hydraulic.wav are generated here.
-aircraft_rumble.wav and engine_idle.wav come from recorded audio in
+aircraft_rumble.wav, aircraft_approach.wav and engine_idle.wav come from recorded audio in
 assets/audio/minenoedit/ via process_minenoedit_audio.py and are not touched.
 """
 
@@ -173,7 +172,174 @@ def ramp_hydraulic(seed: int = 23) -> None:
     _save_mono("ramp_hydraulic.wav", sig, target_lufs=-16.0)
 
 
+def landing_klaxon(seed: int = 31) -> None:
+    """Two-pulse industrial hangar airside lockdown warning klaxon."""
+    layers = [
+        {
+            "type": "preset",
+            "name": "relay",
+            "params": {"clicks": 2, "size": 1.6},
+            "at": 0.01,
+            "gain_db": -5.0,
+            "seed": seed + 1,
+        },
+    ]
+    for idx, start_at in enumerate((0.06, 1.08)):
+        layers.append(
+            {
+                "type": "tone",
+                "wave": "saw",
+                "freq": [[0.0, 465.0], [0.12, 440.0], [0.78, 412.0]],
+                "unison": 3,
+                "spread": 18.0,
+                "at": start_at,
+                "dur": 0.80,
+                "env": [[0.0, 0.0], [0.04, 1.0], [0.64, 0.85], [0.80, 0.0]],
+                "filter": {"kind": "bandpass", "freq": 1050.0, "q": 1.4},
+                "drive": 0.40,
+                "gain_db": -3.0,
+                "seed": seed + 10 + idx,
+            }
+        )
+        layers.append(
+            {
+                "type": "tone",
+                "wave": "square",
+                "freq": [[0.0, 232.0], [0.78, 206.0]],
+                "at": start_at,
+                "dur": 0.80,
+                "env": [[0.0, 0.0], [0.05, 0.9], [0.62, 0.75], [0.80, 0.0]],
+                "filter": {"kind": "lowpass", "freq": 820.0, "q": 0.9},
+                "gain_db": -6.5,
+                "seed": seed + 20 + idx,
+            }
+        )
+    spec = {
+        "dur": 2.4,
+        "layers": layers,
+        "fx": {
+            "reverb": {"rt60": 0.95, "mix": 0.24, "size": 1.15, "damp": 2800.0},
+        },
+        "peak_db": -1.5,
+    }
+    sig = lw.design(spec, seed=seed)[: int(2.4 * RATE)]
+    _save_mono("landing_klaxon.wav", sig, target_lufs=-17.5)
+
+
+def hangar_rattle(seed: int = 37) -> None:
+    """Corrugated sheet-metal roof and girder shudder as the AN-225 passes low overhead."""
+    layers = [
+        {
+            "type": "noise",
+            "color": "pink",
+            "at": 0.0,
+            "dur": 4.4,
+            "env": [[0.0, 0.0], [0.6, 0.55], [2.1, 1.0], [3.6, 0.65], [4.4, 0.0]],
+            "filter": {"kind": "bandpass", "freq": [[0.0, 75.0], [2.0, 165.0], [4.4, 85.0]], "q": 1.2},
+            "gain_db": -4.0,
+            "seed": seed + 1,
+        },
+    ]
+    rattle_hits = (
+        (0.18, 0.45, -10.0),
+        (0.54, 0.55, -8.5),
+        (0.92, 0.65, -7.0),
+        (1.38, 0.72, -5.5),
+        (1.75, 0.85, -4.0),
+        (2.14, 0.78, -5.0),
+        (2.58, 0.70, -6.5),
+        (3.04, 0.58, -8.0),
+        (3.52, 0.48, -10.0),
+    )
+    for idx, (at_s, intensity, gain_db) in enumerate(rattle_hits):
+        layers.append(
+            {
+                "type": "hit",
+                "material": "metal",
+                "size": 1.45 + 0.35 * intensity,
+                "hardness": 0.48,
+                "ring": 0.28,
+                "rattle": 0.88,
+                "at": at_s,
+                "dur": 0.55,
+                "filter": {"kind": "bandpass", "freq": 620.0 + idx * 55.0, "q": 0.9},
+                "gain_db": gain_db,
+                "seed": seed + 30 + idx,
+            }
+        )
+    spec = {
+        "dur": 4.5,
+        "layers": layers,
+        "fx": {
+            "reverb": {"rt60": 0.85, "mix": 0.20, "size": 1.2, "damp": 2400.0},
+        },
+        "peak_db": -1.5,
+    }
+    sig = lw.design(spec, seed=seed)[: int(4.5 * RATE)]
+    _save_mono("hangar_rattle.wav", sig, target_lufs=-16.5)
+
+
+def door_unlock(seed: int = 41) -> None:
+    """Solenoid bolt retraction, pneumatic hiss, and clean clearance chime when exit unlocks."""
+    spec = {
+        "dur": 1.3,
+        "layers": [
+            {
+                "type": "hit",
+                "material": "metal",
+                "size": 0.95,
+                "hardness": 0.78,
+                "ring": 0.25,
+                "rattle": 0.35,
+                "at": 0.02,
+                "dur": 0.35,
+                "gain_db": -2.0,
+                "seed": seed + 1,
+            },
+            {
+                "type": "noise",
+                "color": "white",
+                "at": 0.05,
+                "dur": 0.38,
+                "env": [[0.0, 0.0], [0.03, 0.8], [0.38, 0.0]],
+                "filter": {"kind": "bandpass", "freq": 1950.0, "q": 1.0},
+                "gain_db": -9.5,
+                "seed": seed + 2,
+            },
+            {
+                "type": "tone",
+                "wave": "tri",
+                "freq": 523.25,
+                "at": 0.14,
+                "dur": 0.34,
+                "env": [[0.0, 0.0], [0.015, 0.9], [0.34, 0.0]],
+                "gain_db": -5.5,
+                "seed": seed + 3,
+            },
+            {
+                "type": "tone",
+                "wave": "tri",
+                "freq": 659.25,
+                "at": 0.30,
+                "dur": 0.78,
+                "env": [[0.0, 0.0], [0.015, 1.0], [0.78, 0.0]],
+                "gain_db": -4.0,
+                "seed": seed + 4,
+            },
+        ],
+        "fx": {
+            "reverb": {"rt60": 0.65, "mix": 0.18, "size": 0.9, "damp": 3600.0},
+        },
+        "peak_db": -1.5,
+    }
+    sig = lw.design(spec, seed=seed)[: int(1.3 * RATE)]
+    _save_mono("door_unlock.wav", sig, target_lufs=-17.0)
+
+
 if __name__ == "__main__":
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     landing_thud()
     ramp_hydraulic()
+    landing_klaxon()
+    hangar_rattle()
+    door_unlock()
