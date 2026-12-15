@@ -58,6 +58,7 @@ var _fine_caption: String
 var _secret_find: FindItem
 var _landing_unlocked: bool = false
 var _mission_announced: bool = false
+var _cinematic_hidden: bool = false
 
 
 func _ready() -> void:
@@ -92,7 +93,7 @@ func _process(_delta: float) -> void:
 	_notebook.set_surface_visible(not blocked)
 	_notebook.set_bench_pointer_active(not blocked and not _manual and player.is_inspecting())
 	_check_go_outside_progress()
-	_markers.visible = Settings.show_tutorial_hints and not get_tree().paused and (not blocked or hud.is_tech_tree_open())
+	_markers.visible = not _cinematic_hidden and Settings.show_tutorial_hints and not get_tree().paused and (not blocked or hud.is_tech_tree_open())
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if _markers.visible:
 		_marker_director.update_all(_build_marker_context(camera, blocked))
@@ -154,6 +155,24 @@ func set_intro_active(active: bool) -> void:
 	_intro_active = active
 	if active: %StartupTimer.stop()
 	else: %StartupTimer.start()
+
+
+## Hides and dismisses all tutorial UI during dramatic landing shock beats.
+func set_cinematic_hidden(hidden: bool) -> void:
+	_cinematic_hidden = hidden
+	visible = not hidden
+	if hidden:
+		_context_timer.stop()
+		_board_timer.stop()
+		_markers.show_trail_beacons(null, [])
+		_markers.show_waypoint(null, null, "", 0.0)
+		_markers.show_anchor(null, null, "", 0.0)
+		_markers.show_spotlight(null, "")
+		_markers.hide()
+		if _notebook.visible:
+			_notebook.dismiss()
+	elif landing_sequence != null and landing_sequence.has_started() and not landing_sequence.is_door_unlocked():
+		hud.show_speech("AIRSIDE LOCKDOWN ACTIVE — AN-225 ON FINAL APPROACH!", false)
 
 
 func _show_next_card() -> void:
@@ -241,7 +260,7 @@ func _get_contextual_step() -> StringName:
 
 
 func _has_overlay() -> bool:
-	return _intro_active or get_tree().paused or player.is_terminal_open() or (is_instance_valid(_skill_check) and _skill_check.is_active())
+	return _cinematic_hidden or _intro_active or get_tree().paused or player.is_terminal_open() or (is_instance_valid(_skill_check) and _skill_check.is_active())
 
 
 func _on_notebook_confirmed() -> void:
@@ -461,7 +480,8 @@ func _on_airside_cart_push_changed(pushing: bool) -> void:
 
 func _on_landing_approach_started() -> void:
 	_flags[&"review_hint"] = false
-	hud.show_speech("AIRSIDE LOCKDOWN ACTIVE — AN-225 ON FINAL APPROACH!", false)
+	if not _cinematic_hidden:
+		hud.show_speech("AIRSIDE LOCKDOWN ACTIVE — AN-225 ON FINAL APPROACH!", false)
 
 
 func _on_landing_door_unlocked() -> void:

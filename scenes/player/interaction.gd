@@ -149,6 +149,18 @@ func throw_item() -> void:
 	_update_context()
 
 
+## Releases the pushed cart or drops the held item cleanly onto the floor.
+func drop_held_item() -> RigidBody3D:
+	if is_pushing_cart():
+		stop_pushing_cart()
+		return null
+	if held_item == null or carry_component == null:
+		return null
+	var dropped: RigidBody3D = carry_component.drop_held_item(_get_carrier(), -global_transform.basis.z)
+	_update_context()
+	return dropped
+
+
 # --- Workbench Inspection Delegations ---
 
 func get_inspection_item() -> RigidBody3D:

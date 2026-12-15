@@ -15,6 +15,9 @@ signal sequence_finished
 @export var shake: CameraShake
 @export var rumble: AudioStreamPlayer
 @export var thud: AudioStreamPlayer3D
+@export var player_interaction: Node
+@export var hud: CanvasLayer
+@export var tutorial_ui: CanvasLayer
 
 @export_group("Tension FX & Audio")
 @export var klaxon: AudioStreamPlayer
@@ -32,11 +35,15 @@ signal sequence_finished
 @export_range(0.3, 0.85, 0.05) var touchdown_ratio: float = 0.625
 
 @onready var _unlock_timer: Timer = %UnlockTimer
+@onready var _approach_delay_timer: Timer = %ApproachDelayTimer
+@onready var _hud_restore_timer: Timer = %HudRestoreTimer
 
 var _picked_ids: Dictionary = {}
 var _total_bags: int = 0
+var _pending_trigger: bool = false
 var _started: bool = false
 var _door_unlocked: bool = false
+var _ramp_triggered: bool = false
 var _arrived: bool = false
 var _sequence_tween: Tween
 var _audio_tween: Tween
@@ -51,6 +58,8 @@ func _ready() -> void:
 			_total_bags += 1
 	assert(_total_bags > 1, "LandingSequence needs the hangar baggage pile.")
 	_cache_base_lighting()
+	if is_instance_valid(door) and not door.door_opened.is_connected(_on_hangar_door_opened):
+		door.door_opened.connect(_on_hangar_door_opened)
 
 
 func _cache_base_lighting() -> void:
@@ -78,21 +87,35 @@ func is_door_unlocked() -> bool:
 
 ## Called by the interaction ray before the bag leaves the pile.
 func _on_item_picked_up(item: RigidBody3D) -> void:
-	if _started or item == null or not bag_root.is_ancestor_of(item):
+	if _started or _pending_trigger or item == null or not bag_root.is_ancestor_of(item):
 		return
 	var id: int = item.get_instance_id()
 	if _picked_ids.has(id):
 		return
 	_picked_ids[id] = true
 	if _picked_ids.size() == _total_bags - 1:
-		_start_landing()
+		_pending_trigger = true
+		if is_instance_valid(_approach_delay_timer):
+			_approach_delay_timer.start()
+		else:
+			_start_landing()
+
+
+func _on_approach_delay_timeout() -> void:
+	_start_landing()
 
 
 func _start_landing() -> void:
 	if _started or _arrived:
 		return
+	_pending_trigger = false
 	_started = true
 	_door_unlocked = false
+	if is_instance_valid(player_interaction) and player_interaction.has_method(&"drop_held_item"):
+		player_interaction.call(&"drop_held_item")
+	_set_all_ui_visible(false)
+	if is_instance_valid(_hud_restore_timer):
+		_hud_restore_timer.start()
 	door.force_close_and_lock()
 	approach_started.emit()
 
@@ -219,6 +242,9 @@ func _on_touchdown_impact() -> void:
 
 
 func _on_unlock_timer_timeout() -> void:
+	if is_instance_valid(_hud_restore_timer):
+		_hud_restore_timer.stop()
+	_set_all_ui_visible(true)
 	_kill_fx_tweens()
 	_restore_lighting()
 	aircraft.finish_parking()
@@ -233,7 +259,27 @@ func _on_unlock_timer_timeout() -> void:
 		yard_gate.play(&"gate_open")
 	shake.set_sustain(0.0)
 	shake.add_trauma(0.22)
+
+
+func _on_hangar_door_opened() -> void:
+	if not _door_unlocked or _ramp_triggered:
+		return
+	_ramp_triggered = true
 	aircraft.open_ramp()
+
+
+func _on_hud_restore_timeout() -> void:
+	_set_all_ui_visible(true)
+
+
+func _set_all_ui_visible(is_visible_now: bool) -> void:
+	if is_instance_valid(hud):
+		hud.visible = is_visible_now
+	if is_instance_valid(tutorial_ui):
+		if tutorial_ui.has_method(&"set_cinematic_hidden"):
+			tutorial_ui.call(&"set_cinematic_hidden", not is_visible_now)
+		else:
+			tutorial_ui.visible = is_visible_now
 
 
 func _finish_arrival() -> void:

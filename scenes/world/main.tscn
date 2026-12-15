@@ -413,7 +413,7 @@ original_pile = NodePath("../Baggage")
 aircraft = NodePath("../Aircraft")
 service_door = NodePath("../Hangar/Architecture/Walls/RightFront")
 
-[node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "yard_gate", "aircraft", "shake", "rumble", "thud", "klaxon", "rattle", "unlock_sfx", "warning_siren", "hangar_lighting")]
+[node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "yard_gate", "aircraft", "shake", "rumble", "thud", "player_interaction", "hud", "tutorial_ui", "klaxon", "rattle", "unlock_sfx", "warning_siren", "hangar_lighting")]
 process_mode = 1
 script = ExtResource("17_sequence")
 bag_root = NodePath("../Baggage")
@@ -423,6 +423,9 @@ aircraft = NodePath("../Aircraft")
 shake = NodePath("../Player/ShakePivot")
 rumble = NodePath("../AircraftRumble")
 thud = NodePath("../LandingThud")
+player_interaction = NodePath("../Player/ShakePivot/Camera3D/Interaction")
+hud = NodePath("../HUD")
+tutorial_ui = NodePath("../TutorialCoordinator")
 klaxon = NodePath("../KlaxonAudio")
 rattle = NodePath("../RattleAudio")
 unlock_sfx = NodePath("../DoorUnlockAudio")
@@ -431,6 +434,16 @@ hangar_lighting = NodePath("../Hangar/Lighting")
 
 [node name="UnlockTimer" type="Timer" parent="LandingSequence" unique_id=1244256556]
 unique_name_in_owner = true
+one_shot = true
+
+[node name="ApproachDelayTimer" type="Timer" parent="LandingSequence" unique_id=1892410789]
+unique_name_in_owner = true
+wait_time = 0.7
+one_shot = true
+
+[node name="HudRestoreTimer" type="Timer" parent="LandingSequence" unique_id=1892410790]
+unique_name_in_owner = true
+wait_time = 2.4
 one_shot = true
 
 [node name="AircraftRumble" type="AudioStreamPlayer" parent="." unique_id=254985244]
@@ -545,6 +558,8 @@ wait_time = 0.42
 [connection signal="workbench_bag_summoned" from="SortingOperation" to="TutorialCoordinator" method="_on_summoned"]
 [connection signal="sequence_finished" from="LandingSequence" to="SortingOperation" method="_on_aircraft_unloaded"]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
+[connection signal="timeout" from="LandingSequence/ApproachDelayTimer" to="LandingSequence" method="_on_approach_delay_timeout"]
+[connection signal="timeout" from="LandingSequence/HudRestoreTimer" to="LandingSequence" method="_on_hud_restore_timeout"]
 [connection signal="manual_open_changed" from="TutorialCoordinator" to="Player" method="set_field_manual_open"]
 [connection signal="finished" from="ArrivalIntro" to="." method="_on_arrival_intro_finished"]
 [connection signal="timeout" from="ArrivalIntro/IntroStepTimer" to="ArrivalIntro" method="_on_intro_step"]

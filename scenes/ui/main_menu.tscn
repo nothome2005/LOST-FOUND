@@ -422,7 +422,11 @@ theme_override_colors/default_color = Color(0.2, 0.16, 0.12, 1)
 theme_override_fonts/normal_font = ExtResource("11_font")
 theme_override_font_sizes/normal_font_size = 17
 bbcode_enabled = true
-text = "Inspect lost luggage. Check the board for banned items.\n\n[b]WASD[/b]  Move     [b]Shift[/b]  Sprint\n[b]E[/b]  Interact     [b]LMB[/b]  Open locks\n[b]Tab[/b]  Dossier     [b]Esc[/b]  Pause"
+text = "Inspect lost luggage. Check the board for banned items.
+
+[b]WASD[/b]  Move     [b]Shift[/b]  Sprint
+[b]E[/b]  Interact     [b]LMB[/b]  Open locks
+[b]Tab[/b]  Dossier     [b]Esc[/b]  Pause"
 
 [node name="AboutCloseButton" type="Button" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=155837109]
 unique_name_in_owner = true
