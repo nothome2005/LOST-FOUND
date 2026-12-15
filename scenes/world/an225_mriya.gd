@@ -15,6 +15,10 @@ signal cargo_ready
 ## Center-to-center spacing for the incoming bags across the cargo bay.
 @export_range(0.5, 1.5, 0.05, "suffix:m") var shipment_spacing: float = 0.9
 
+@export_group("Cargo Hold")
+## Maximum luggage pieces inside the initial CargoVolume hold (0 = empty, 5000 = full 7x12x60 hold).
+@export_range(0, 5040, 1) var max_aircraft_baggage: int = 5000
+
 @onready var _animation: AnimationPlayer = %AnimationPlayer
 @onready var _engine_audio: AudioStreamPlayer3D = %EngineAudio
 @onready var _hydraulic_audio: AudioStreamPlayer3D = %HydraulicAudio
@@ -27,6 +31,20 @@ signal cargo_ready
 var is_ramp_open: bool = false
 ## True once the ramp finishes lowering and is ready for unloading.
 var cargo_accessible: bool = false
+
+
+func _enter_tree() -> void:
+	if Engine.is_editor_hint():
+		return
+	var volume: CargoVolume = get_node_or_null("CargoHoldBags/CargoVolume") as CargoVolume
+	if volume == null:
+		return
+	if max_aircraft_baggage <= 0:
+		volume.get_parent().remove_child(volume)
+		volume.queue_free()
+		return
+	var per_layer: int = maxi(volume.dimensions.x * volume.dimensions.y, 1)
+	volume.dimensions.z = clampi(ceili(float(max_aircraft_baggage) / float(per_layer)), 1, 60)
 
 
 ## Moves the aircraft into its landing spot and reveals it.
