@@ -82,7 +82,7 @@ func _shop_caption(hud: CanvasLayer, tool: StringName, target: Control) -> Strin
 func _update_world_marker(ctx: Dictionary, markers: TutorialObjectives, camera: Camera3D) -> void:
 	var hud: CanvasLayer = ctx["hud"] as CanvasLayer
 	var player: CharacterBody3D = ctx["player"] as CharacterBody3D
-	var guided_case: RigidBody3D = ctx["guided_case"] as RigidBody3D
+	var guided_case: RigidBody3D = _valid_guided_case(ctx)
 	var progress: TutorialProgress = ctx["progress"] as TutorialProgress
 	var flags: Dictionary = ctx["flags"]
 	var target: Node3D
@@ -122,9 +122,9 @@ func _update_detail_marker(ctx: Dictionary, markers: TutorialObjectives, camera:
 	if ctx["needs_board_review"]:
 		markers.show_focus(camera, board.get_tutorial_portrait(), "WANTED! MATCH THIS", 0.0, 0.11); return
 	var workbench: Node3D = ctx["workbench"] as Node3D
-	var guided_case: RigidBody3D = ctx["guided_case"] as RigidBody3D
+	var guided_case: RigidBody3D = _valid_guided_case(ctx)
 	var progress: TutorialProgress = ctx["progress"] as TutorialProgress
-	if workbench.get("item") == guided_case and progress.is_encountered(&"directives_and_tubes") and not progress.is_completed(&"directives_and_tubes"):
+	if guided_case != null and workbench.get("item") == guided_case and progress.is_encountered(&"directives_and_tubes") and not progress.is_completed(&"directives_and_tubes"):
 		_show_sorting_focus(ctx, markers, camera); return
 	var player: CharacterBody3D = ctx["player"] as CharacterBody3D
 	var current: Suitcase = workbench.get("item") as Suitcase
@@ -165,7 +165,7 @@ func _update_detail_marker(ctx: Dictionary, markers: TutorialObjectives, camera:
 
 func _show_sorting_focus(ctx: Dictionary, markers: TutorialObjectives, camera: Camera3D) -> void:
 	var player: CharacterBody3D = ctx["player"] as CharacterBody3D
-	var guided_case: RigidBody3D = ctx["guided_case"] as RigidBody3D
+	var guided_case: RigidBody3D = _valid_guided_case(ctx)
 	var red_tube: SortingTube = ctx["red_tube"] as SortingTube
 	var green_tube: SortingTube = ctx["green_tube"] as SortingTube
 	var find: FindItem = player.interaction.get_active_find() as FindItem
@@ -186,3 +186,8 @@ func _show_sorting_focus(ctx: Dictionary, markers: TutorialObjectives, camera: C
 		else:
 			var target: SortingTube = green_tube if bool(ctx["banned_quota_met"]) else red_tube
 			markers.show_anchor(camera, target.get_intake_target(), String(ctx["sorting_progress"]), 0.08)
+
+
+func _valid_guided_case(ctx: Dictionary) -> RigidBody3D:
+	var raw: Variant = ctx.get("guided_case")
+	return raw as RigidBody3D if is_instance_valid(raw) else null
