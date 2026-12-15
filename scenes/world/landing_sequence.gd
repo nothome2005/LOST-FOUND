@@ -36,7 +36,6 @@ signal sequence_finished
 
 @onready var _unlock_timer: Timer = %UnlockTimer
 @onready var _approach_delay_timer: Timer = %ApproachDelayTimer
-@onready var _hud_restore_timer: Timer = %HudRestoreTimer
 
 var _picked_ids: Dictionary = {}
 var _total_bags: int = 0
@@ -114,8 +113,6 @@ func _start_landing() -> void:
 	if is_instance_valid(player_interaction) and player_interaction.has_method(&"drop_held_item"):
 		player_interaction.call(&"drop_held_item")
 	_set_all_ui_visible(false)
-	if is_instance_valid(_hud_restore_timer):
-		_hud_restore_timer.start()
 	door.force_close_and_lock()
 	approach_started.emit()
 
@@ -242,8 +239,6 @@ func _on_touchdown_impact() -> void:
 
 
 func _on_unlock_timer_timeout() -> void:
-	if is_instance_valid(_hud_restore_timer):
-		_hud_restore_timer.stop()
 	_set_all_ui_visible(true)
 	_kill_fx_tweens()
 	_restore_lighting()
@@ -268,13 +263,12 @@ func _on_hangar_door_opened() -> void:
 	aircraft.open_ramp()
 
 
-func _on_hud_restore_timeout() -> void:
-	_set_all_ui_visible(true)
-
-
 func _set_all_ui_visible(is_visible_now: bool) -> void:
 	if is_instance_valid(hud):
-		hud.visible = is_visible_now
+		if hud.has_method(&"set_cinematic_hidden"):
+			hud.call(&"set_cinematic_hidden", not is_visible_now)
+		else:
+			hud.visible = is_visible_now
 	if is_instance_valid(tutorial_ui):
 		if tutorial_ui.has_method(&"set_cinematic_hidden"):
 			tutorial_ui.call(&"set_cinematic_hidden", not is_visible_now)

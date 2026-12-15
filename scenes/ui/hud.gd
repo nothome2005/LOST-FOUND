@@ -40,6 +40,7 @@ signal dossier_opened
 
 var _badge_pulse_tween: Tween
 var _tech_tree_open: bool = false
+var _cinematic_hidden: bool = false
 var _inspection_cursor_active: bool = false
 var _pending_tools_state: Dictionary = {}
 
@@ -77,7 +78,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed(&"toggle_tech_tree") and not (event is InputEventKey and (event as InputEventKey).alt_pressed):
 		var skill_check: Node = get_tree().get_first_node_in_group(&"lockpick_skill_check")
-		if get_tree().paused or (skill_check != null and bool(skill_check.call(&"is_active"))):
+		if _cinematic_hidden or get_tree().paused or (skill_check != null and bool(skill_check.call(&"is_active"))):
 			return
 		toggle_tech_tree()
 		get_viewport().set_input_as_handled()
@@ -92,6 +93,14 @@ func show_tutorial_review_alert() -> void:
 
 func show_speech(line: String, quoted: bool = true) -> void:
 	_notifications.show_speech(line, quoted)
+
+
+## Hides or restores the entire HUD layer during cinematic arrival sequences.
+func set_cinematic_hidden(hidden: bool) -> void:
+	_cinematic_hidden = hidden
+	if hidden and _tech_tree_open:
+		close_tech_tree()
+	visible = not hidden
 
 
 ## Displays the full-screen outdoor AN-225 mission title banner.
