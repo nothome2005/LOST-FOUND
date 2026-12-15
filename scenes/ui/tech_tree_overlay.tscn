@@ -43,6 +43,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/textures/world/bench_wood_albedo.png" id="wood"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/tech_tree/dossier_paper_albedo.png" id="paper"]
+[ext_resource type="Script" path="res://scripts/ui/dossier_inspector.gd" id="55_inspector"]
+[ext_resource type="Script" path="res://scripts/ui/dossier_archive_tabs.gd" id="56_archive_tabs"]
 
 [sub_resource type="StyleBoxFlat" id="Eyelet"]
 bg_color = Color(0.21, 0.16, 0.11, 1)
@@ -1305,6 +1307,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
+script = ExtResource("56_archive_tabs")
 
 [node name="BestiaryVBox" type="VBoxContainer" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/BoardArea/BoardStage/PanelBestiary" unique_id=1673145791]
 layout_mode = 2
@@ -1381,6 +1384,7 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
+script = ExtResource("55_inspector")
 
 [node name="InspectorUnder3" type="Panel" parent="Center/DeskStage/ManilaFolder/ContentPad/MainVBox/Workspace/InspectorStack" unique_id=495235764]
 layout_mode = 1
