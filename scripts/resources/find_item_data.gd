@@ -14,6 +14,8 @@ extends Resource
 @export_multiline var description: String = ""
 
 @export_group("Economy & Gameplay")
+## Whether this item is active and allowed to spawn in baggage.
+@export var enabled: bool = true
 ## Rarity tier: 1 = Typical (10-30 cr), 2 = Uncommon (40-90 cr), 3 = Rare (100-220 cr).
 @export_range(1, 3, 1) var rarity: int = 1
 ## Base market value in credits according to GDD.
@@ -24,6 +26,8 @@ extends Resource
 @export_group("Visuals & Physics")
 ## Path to the GLB model asset.
 @export_file("*.glb") var model_path: String = ""
+## Uniform visual scale applied to the loaded GLB model inside FindItem.
+@export_range(0.1, 5.0, 0.05) var model_scale: float = 1.0
 ## Bounding box size for physics collision.
 @export var collision_size: Vector3 = Vector3(0.1, 0.1, 0.1)
 ## Offset of the bounding center relative to model origin.

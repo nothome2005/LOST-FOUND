@@ -3,6 +3,8 @@ extends Node3D
 
 ## Swings the exit door leaf outward and exposes its prompts to the interaction ray.
 
+## Emitted right when the player swings the door open.
+signal door_opened
 ## Emitted after the swinging leaf reaches its end pose.
 signal motion_finished(opened: bool)
 
@@ -44,6 +46,8 @@ func toggle_door() -> void:
 	if is_locked or _animation.is_playing():
 		return
 	is_open = not is_open
+	if is_open:
+		door_opened.emit()
 	if hinge_audio != null:
 		hinge_audio.play()
 	_animation.play("open" if is_open else "close")

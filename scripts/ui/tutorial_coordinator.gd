@@ -4,15 +4,8 @@ extends CanvasLayer
 
 signal manual_open_changed(active: bool)
 
-const BOARD_MARKER_HEIGHT: float = 1.6
 const PRACTICE_LEGAL_REQUIRED: int = 2
 const PRACTICE_BANNED_REQUIRED: int = 1
-const TOOL_CAPTIONS: Dictionary[StringName, String] = {
-	&"uv_light": "UV LAMP [1] / [V]",
-	&"seal_cutters": "SEAL CUTTERS [2] / [Q]",
-	&"lockpick": "LOCKPICK [3] / [Q]",
-	&"decoder": "DIAL DECODER [4] / [Q]",
-}
 const ARCHIVE_STEPS: Array[StringName] = [&"inspection_basics", &"directives_and_tubes", &"close_case", &"leave_bench", &"archive_lift", &"launch_lift"]
 
 @export_group("Scene links")
@@ -27,23 +20,26 @@ const ARCHIVE_STEPS: Array[StringName] = [&"inspection_basics", &"directives_and
 @export var lift_button: Node3D
 @export var shelf: Node3D
 @export var sorting_operation: Node3D
+@export var landing_sequence: LandingSequence
+@export var exit_door: HangarDoor
+@export var aircraft: An225Mriya
+@export var outside_waypoint: Marker3D
+@export var gate_waypoint: Marker3D
+@export var airside_cart: TerminalBaggageCart
 ## Distance from the bench at which conveyor guidance becomes relevant.
 @export_range(1.0, 6.0, 0.25, "suffix:m") var bench_hint_distance: float = 3.0
 
 @onready var _notebook: TutorialNotebook = %TutorialNotebook
-@onready var _replaying_in_editor: bool = OS.has_feature("editor") and _notebook.always_restart_tutorial
 @onready var _markers: TutorialObjectives = %TutorialMarkers
 @onready var _bench_hints: TutorialBenchHints = %BenchHints
+@onready var _marker_director: TutorialMarkerDirector = %MarkerDirector
 @onready var _board_timer: Timer = %BoardTimer
 @onready var _board_match_timer: Timer = %BoardMatchTimer
 @onready var _context_timer: Timer = %ContextTimer
+@onready var _mission_banner_timer: Timer = %MissionBannerTimer
 @onready var _skill_check: LockpickSkillCheck = get_tree().get_first_node_in_group(&"lockpick_skill_check") as LockpickSkillCheck
 
-var _queue: Array[StringName] = []
-var _encountered: Array[StringName] = []
-var _completed_steps: Array[StringName] = []
-var _known_at_start: Array[StringName] = []
-var _replay_seen_steps: Array[StringName] = []
+var _progress: TutorialProgress = TutorialProgress.new()
 var _active_step: StringName = &""
 var _pending_context: StringName = &""
 var _pending_case_id: int = 0
@@ -60,11 +56,14 @@ var _dossier_ordered_tool: StringName = &""
 var _shopping_tool: StringName = &""
 var _fine_caption: String
 var _secret_find: FindItem
+var _landing_unlocked: bool = false
+var _mission_announced: bool = false
+var _cinematic_hidden: bool = false
 
 
 func _ready() -> void:
 	_guided_case = starter_case
-	_known_at_start.assign(_seen_steps())
+	_progress.configure(OS.has_feature("editor") and _notebook.always_restart_tutorial)
 	Settings.tutorial_hints_changed.connect(_on_preference_changed)
 	Directives.equipment_purchased.connect(_on_equipment_purchased)
 	Directives.penalty_incurred.connect(_on_penalty_incurred)
@@ -75,6 +74,11 @@ func _ready() -> void:
 	archive.cycle_started.connect(_on_lift_started)
 	player.interaction.baggage_action_blocked.connect(_on_baggage_action_blocked)
 	player.inspection_changed.connect(_on_inspection_changed)
+	if landing_sequence != null:
+		landing_sequence.approach_started.connect(_on_landing_approach_started)
+		landing_sequence.door_unlocked.connect(_on_landing_door_unlocked)
+	if airside_cart != null:
+		airside_cart.push_state_changed.connect(_on_airside_cart_push_changed)
 
 
 func _flag(key: StringName) -> bool:
@@ -88,13 +92,15 @@ func _process(_delta: float) -> void:
 	_update_contextual_card(blocked)
 	_notebook.set_surface_visible(not blocked)
 	_notebook.set_bench_pointer_active(not blocked and not _manual and player.is_inspecting())
-	_markers.visible = Settings.show_tutorial_hints and not get_tree().paused and (not blocked or hud.is_tech_tree_open())
+	_check_go_outside_progress()
+	_markers.visible = not _cinematic_hidden and Settings.show_tutorial_hints and not get_tree().paused and (not blocked or hud.is_tech_tree_open())
+	var camera: Camera3D = get_viewport().get_camera_3d()
 	if _markers.visible:
-		_update_markers()
+		_marker_director.update_all(_build_marker_context(camera, blocked))
 	if blocked or _manual or not _needs_board_review():
 		_board_timer.stop()
 	else:
-		_update_board_focus(get_viewport().get_camera_3d())
+		_marker_director.update_board_focus(camera, board, _board_timer)
 	_show_next_card()
 
 
@@ -120,25 +126,13 @@ func _input(event: InputEvent) -> void:
 
 
 func discover(step: StringName) -> void:
-	if _encountered.has(step) or _known_at_start.has(step):
-		return
-	_encountered.append(step)
-	if _seen_steps().has(step):
-		return
-	if _completed_steps.has(step) or not Settings.show_tutorial_hints:
-		_mark_step_seen(step)
-		return
-	_queue.append(step)
-	_show_next_card()
+	if _progress.discover(step):
+		_show_next_card()
 
 
 func _complete_step(step: StringName) -> void:
-	if _completed_steps.has(step):
+	if not _progress.complete(step):
 		return
-	_completed_steps.append(step)
-	if _queue.has(step):
-		_queue.erase(step)
-		_mark_step_seen(step)
 	if step == &"directives_and_tubes":
 		_board_match_timer.stop()
 	if _active_step == step:
@@ -149,20 +143,45 @@ func toggle_manual() -> void:
 	if _manual:
 		_notebook.dismiss()
 		return
-	if not _seen_steps().is_empty() and _notebook.open_steps(_seen_steps()):
+	var seen: Array[StringName] = _progress.seen_steps()
+	if not seen.is_empty() and _notebook.open_steps(seen):
 		_manual = true
 		_active_step = &""
 		manual_open_changed.emit(true)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
+func set_intro_active(active: bool) -> void:
+	_intro_active = active
+	if active: %StartupTimer.stop()
+	else: %StartupTimer.start()
+
+
+## Hides and dismisses all tutorial UI during dramatic landing shock beats.
+func set_cinematic_hidden(hidden: bool) -> void:
+	_cinematic_hidden = hidden
+	visible = not hidden
+	if hidden:
+		_context_timer.stop()
+		_board_timer.stop()
+		_markers.show_trail_beacons(null, [])
+		_markers.show_waypoint(null, null, "", 0.0)
+		_markers.show_anchor(null, null, "", 0.0)
+		_markers.show_spotlight(null, "")
+		_markers.hide()
+		if _notebook.visible:
+			_notebook.dismiss()
+	elif landing_sequence != null and landing_sequence.has_started() and not landing_sequence.is_door_unlocked():
+		hud.show_speech("AIRSIDE LOCKDOWN ACTIVE — AN-225 ON FINAL APPROACH!", false)
+
+
 func _show_next_card() -> void:
-	if _queue.is_empty() or _notebook.visible or _has_overlay() or not Settings.show_tutorial_hints:
+	if _progress.queue.is_empty() or _notebook.visible or _has_overlay() or hud.is_mission_banner_active() or not Settings.show_tutorial_hints:
 		return
-	for step: StringName in _queue.duplicate():
-		_queue.erase(step)
+	for step: StringName in _progress.queue.duplicate():
+		_progress.queue.erase(step)
 		if not _is_queued_step_current(step):
-			_mark_step_seen(step)
+			_progress.mark_seen(step)
 			continue
 		_open_card(step)
 		return
@@ -181,7 +200,7 @@ func _open_card(step: StringName) -> void:
 		_active_step = step
 		if step == &"directives_and_tubes":
 			_notebook.set_objective_progress(_sorting_progress_text())
-		_mark_step_seen(step)
+		_progress.mark_seen(step)
 
 
 func _update_contextual_card(blocked: bool) -> void:
@@ -191,8 +210,8 @@ func _update_contextual_card(blocked: bool) -> void:
 	if _active_contextual and step != _active_step:
 		_notebook.dismiss()
 	if step != &"" and not Settings.show_tutorial_hints:
-		_mark_step_seen(step)
-	if blocked or _notebook.visible or _seen_steps().has(step):
+		_progress.mark_seen(step)
+	if blocked or _notebook.visible or _progress.is_seen(step):
 		step = &""
 	var luggage: Suitcase = workbench.get("item") as Suitcase
 	var case_id: int = luggage.get_instance_id() if is_instance_valid(luggage) else 0
@@ -200,10 +219,8 @@ func _update_contextual_card(blocked: bool) -> void:
 		return
 	_pending_context = step
 	_pending_case_id = case_id
-	if step == &"":
-		_context_timer.stop()
-	else:
-		_context_timer.start()
+	if step == &"": _context_timer.stop()
+	else: _context_timer.start()
 
 
 func _on_context_timeout() -> void:
@@ -216,8 +233,8 @@ func _on_context_timeout() -> void:
 		return
 	_open_card(step)
 	_active_contextual = _active_step == step
-	if _active_contextual and not _encountered.has(step):
-		_encountered.append(step)
+	if _active_contextual:
+		_progress.mark_encountered(step)
 
 
 func _get_contextual_step() -> StringName:
@@ -233,6 +250,8 @@ func _get_contextual_step() -> StringName:
 		return &"jit_shelf_comfort"
 	if is_instance_valid(player.interaction.held_item):
 		return &""
+	if _flag(&"go_outside_active"):
+		return &""
 	if player.global_position.distance_squared_to(workbench.global_position) > bench_hint_distance * bench_hint_distance:
 		return &""
 	if _needs_manual_review():
@@ -240,28 +259,8 @@ func _get_contextual_step() -> StringName:
 	return &"jit_automation" if _can_summon_bag() else &""
 
 
-func _seen_steps() -> Array[StringName]:
-	return _replay_seen_steps if _replaying_in_editor else Settings.seen_tutorial_steps
-
-
-func _mark_step_seen(step: StringName) -> void:
-	if _replaying_in_editor:
-		if not _replay_seen_steps.has(step):
-			_replay_seen_steps.append(step)
-	else:
-		Settings.mark_tutorial_step_seen(step)
-
-
 func _has_overlay() -> bool:
-	return _intro_active or get_tree().paused or player.is_terminal_open() or (is_instance_valid(_skill_check) and _skill_check.is_active())
-
-
-func set_intro_active(active: bool) -> void:
-	_intro_active = active
-	if active:
-		%StartupTimer.stop()
-	else:
-		%StartupTimer.start()
+	return _cinematic_hidden or _intro_active or get_tree().paused or player.is_terminal_open() or (is_instance_valid(_skill_check) and _skill_check.is_active())
 
 
 func _on_notebook_confirmed() -> void:
@@ -285,9 +284,7 @@ func _on_notebook_closed() -> void:
 func _on_preference_changed(enabled: bool) -> void:
 	if enabled:
 		return
-	for step: StringName in _queue:
-		_mark_step_seen(step)
-	_queue.clear()
+	_progress.flush_queue_as_seen()
 	_markers.hide()
 	if not _manual:
 		_notebook.dismiss()
@@ -298,12 +295,15 @@ func _on_start_timer() -> void:
 
 
 func _on_pickup(body: RigidBody3D) -> void:
+	if _flag(&"go_outside_active") and is_instance_valid(aircraft) and aircraft.is_ancestor_of(body):
+		_flags[&"boarded_aircraft"] = true
+		_flags[&"go_outside_active"] = false
 	if not body.is_in_group(&"tutorial_starter"):
 		return
 	_guided_case = body
 	_flags[&"starter_picked_up"] = true
 	var luggage: Suitcase = body as Suitcase
-	if luggage != null and luggage.is_empty_for_archive() and _encountered.has(&"directives_and_tubes"):
+	if luggage != null and luggage.is_empty_for_archive() and _progress.is_encountered(&"directives_and_tubes"):
 		_on_starter_ready_for_archive()
 		_finish_starter_sorting()
 
@@ -322,7 +322,7 @@ func _on_docked(body: RigidBody3D) -> void:
 func _on_bench_step(step: StringName) -> void:
 	if step == &"directives_and_tubes":
 		discover(&"inspection_basics")
-		if not _encountered.has(step) and not _known_at_start.has(step):
+		if not _progress.is_encountered(step) and not _progress.is_known_at_start(step):
 			_board_match_timer.start()
 	discover(step)
 
@@ -349,7 +349,7 @@ func _on_inspection_changed(active: bool) -> void:
 func _advance_archive_lesson() -> void:
 	if not _flag(&"archive_ready") or _flag(&"lift_used") or not is_instance_valid(_guided_case):
 		return
-	if not _completed_steps.has(&"directives_and_tubes") and not _known_at_start.has(&"directives_and_tubes"):
+	if not _progress.is_completed(&"directives_and_tubes") and not _progress.is_known_at_start(&"directives_and_tubes"):
 		return
 	var step: StringName = _get_archive_step()
 	for prev: StringName in [&"close_case", &"leave_bench", &"archive_lift"]:
@@ -369,7 +369,7 @@ func _get_archive_step() -> StringName:
 
 
 func _on_item_sorted(item: FindItem, correct_tube: bool, mode: SortingTube.TubeMode) -> void:
-	if not _encountered.has(&"directives_and_tubes") or _completed_steps.has(&"directives_and_tubes"):
+	if not _progress.is_encountered(&"directives_and_tubes") or _progress.is_completed(&"directives_and_tubes"):
 		return
 	if not is_instance_valid(item.source_baggage) or not item.source_baggage.is_in_group(&"tutorial_starter"):
 		return
@@ -432,7 +432,7 @@ func _on_lift_started() -> void:
 func _on_penalty_incurred(reason: StringName, amount: int, _was_prohibited: bool) -> void:
 	_fine_caption = "%s · -%d CR · STREAK RESET" % ["WRONG TUBE" if reason == &"wrong_tube" else "CONTRABAND ARCHIVED", amount]
 	if _has_overlay() or _notebook.visible:
-		_mark_step_seen(&"jit_fines_and_streaks")
+		_progress.mark_seen(&"jit_fines_and_streaks")
 		return
 	discover(&"jit_fines_and_streaks")
 
@@ -473,6 +473,63 @@ func _on_find_exhibited(item: FindItem) -> void:
 		_complete_step(&"jit_shelf_comfort")
 
 
+func _on_airside_cart_push_changed(pushing: bool) -> void:
+	if pushing:
+		_complete_step(&"jit_baggage_cart")
+
+
+func _on_landing_approach_started() -> void:
+	_flags[&"review_hint"] = false
+	if not _cinematic_hidden:
+		hud.show_speech("AIRSIDE LOCKDOWN ACTIVE — AN-225 ON FINAL APPROACH!", false)
+
+
+func _on_landing_door_unlocked() -> void:
+	_landing_unlocked = true
+	if not _flag(&"boarded_aircraft"):
+		_flags[&"go_outside_active"] = true
+	hud.show_speech("AN-225 LANDED — FOLLOW THE BEACONS OUTSIDE TO THE RAMP!", false)
+	if not _mission_announced and player.global_position.x > 4.2:
+		_trigger_outdoor_mission_banner()
+
+
+func _on_interior_changed(inside: bool) -> void:
+	if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(player) or not player.is_inside_tree() or player.is_queued_for_deletion():
+		return
+	if inside or not _landing_unlocked or _mission_announced or _intro_active:
+		return
+	_trigger_outdoor_mission_banner()
+
+
+func _trigger_outdoor_mission_banner() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	_mission_announced = true
+	if is_instance_valid(_mission_banner_timer):
+		_mission_banner_timer.start()
+
+
+func _on_mission_banner_timeout() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	hud.show_mission_banner()
+
+
+func _check_go_outside_progress() -> void:
+	if not _landing_unlocked:
+		return
+	if not _mission_announced and not _intro_active and player.global_position.x > 4.35:
+		_trigger_outdoor_mission_banner()
+	if not _flag(&"exited_gate_once") and not _intro_active and player.global_position.x >= 18.2:
+		_flags[&"exited_gate_once"] = true
+		discover(&"jit_baggage_cart")
+	if not _flag(&"go_outside_active") or _flag(&"boarded_aircraft"):
+		return
+	if player.global_position.x >= 45.5 and player.global_position.y >= 1.6:
+		_flags[&"boarded_aircraft"] = true
+		_flags[&"go_outside_active"] = false
+
+
 func _has_secret_in_hand() -> bool:
 	return is_instance_valid(_secret_find) and player.interaction.get_active_find() == _secret_find
 
@@ -481,13 +538,11 @@ func _can_summon_bag() -> bool:
 	return not is_instance_valid(workbench.get("item")) and sorting_operation.has_workbench_summon_bag()
 
 
-## Follows a flagged shipment waiting at the bench or in the review queue.
 func _needs_manual_review() -> bool:
 	var luggage: Suitcase = workbench.get("item") as Suitcase
 	return _flag(&"review_hint") and (_can_summon_bag() or (is_instance_valid(luggage) and luggage.has_meta(&"manual_review")))
 
 
-## Guides tool selection while the player is inspecting the bench occupant.
 func _get_current_tool() -> StringName:
 	var luggage: Suitcase = workbench.get("item") as Suitcase
 	if is_instance_valid(luggage) and player.is_inspecting(luggage):
@@ -495,154 +550,24 @@ func _get_current_tool() -> StringName:
 	return &""
 
 
-func _update_markers() -> void:
-	_markers.caption_right_edge = _notebook.get_visible_dock_left()
-	var camera: Camera3D = get_viewport().get_camera_3d()
-	var tool: StringName = _get_current_tool()
-	_update_detail_marker(camera, tool)
-	_update_world_marker(camera)
-	_update_hud_spotlight(tool)
-
-
-func _update_hud_spotlight(tool: StringName) -> void:
-	var target: Control
-	var caption: String
-	if hud.is_tech_tree_open():
-		if _dossier_ordered_tool != &"":
-			target = hud.get_tutorial_target(&"close_dossier")
-			caption = "INSTALLED · CLOSE [TAB]"
-		elif _shopping_tool != &"" and not Directives.owns_equipment(_shopping_tool):
-			var selected: StringName = hud.get_dossier_browse_product(false)
-			var rec: StringName = _shopping_tool if selected == &"" else selected
-			target = hud.get_tutorial_target(rec)
-			caption = _shop_caption(rec, target)
-	elif _active_step == &"jit_fines_and_streaks":
-		target = hud.get_tutorial_target(&"balance")
-		caption = _fine_caption
-	elif tool != &"":
-		if not Directives.owns_equipment(tool):
-			target = hud.get_tutorial_target(&"dossier")
-			caption = _shop_caption(tool, null)
-		elif Directives.is_equipment_active(tool) and hud.get_equipped_tool() != tool:
-			target = hud.get_tutorial_target(tool)
-			caption = TOOL_CAPTIONS.get(tool, "")
-	_markers.show_spotlight(target, caption, hud.is_tech_tree_open())
-
-
-func _shop_caption(tool: StringName, target: Control) -> String:
-	var product: EquipmentProduct = DirectiveEconomy.EQUIPMENT_CATALOG.find_product(tool)
-	var label: String = "UV LAMP" if tool == &"uv_light" else product.display_name.to_upper()
-	if not hud.is_tech_tree_open():
-		return "[TAB] %s · %d CR · HAVE %d CR" % [label, product.price, Directives.balance] if Directives.balance < product.price else "[TAB] BUY %s · %d CR" % [label, product.price]
-	if target == hud.get_tutorial_target(&"catalog"): return "OPEN TOOLS & AMENITIES FOR %s" % label
-	if hud.is_tutorial_order_target(target): return "CLICK INSTALL · %d CR" % product.price
-	if hud.is_tutorial_requirement_target(target): return "REQUIREMENTS FOR %s" % label
-	if Directives.owns_equipment(tool): return "INSTALLED · CHOOSE ANOTHER CARD"
-	return "%s · NEED %d MORE CR" % [label, product.price - Directives.balance] if Directives.balance < product.price else "CLICK %s · %d CR" % [label, product.price]
-
-
-func _update_world_marker(camera: Camera3D) -> void:
-	var target: Node3D
-	var caption: String
-	var height: float = 0.8
-	var hands_available: bool = not is_instance_valid(player.interaction.held_item) or player.interaction.held_item == _guided_case
-	if not hud.is_tech_tree_open():
-		if _needs_board_review():
-			target = board; caption = "READ SECURITY BOARD"; height = BOARD_MARKER_HEIGHT
-		elif _start_ready and hands_available and not player.is_inspecting() and is_instance_valid(_guided_case) and not _flag(&"bag_docked") and not _flag(&"bag_in_cage") and not _flag(&"lift_used") and not _known_at_start.has(&"directives_and_tubes"):
-			var carrying: bool = player.interaction.held_item == _guided_case
-			target = workbench if carrying else _guided_case
-			caption = "DROP ON BENCH [E]" if carrying else "GRAB BLUE CASE [E]"
-		elif _needs_manual_review():
-			target = workbench; caption = "SUMMON FLAGGED CASE [E]" if _can_summon_bag() else "INSPECT SUSPECT CASE [F]"
-		elif _has_secret_in_hand():
-			target = shelf; caption = "SHOW OFF ON SHELF [E]"
-		elif _flag(&"archive_ready") and hands_available and not _flag(&"lift_used") and is_instance_valid(_guided_case) and (_completed_steps.has(&"directives_and_tubes") or _known_at_start.has(&"directives_and_tubes")):
-			if _flag(&"bag_in_cage"):
-				target = lift_button; caption = "LAUNCH [E] (OR ADD MORE BAGS)"; height = 0.18
-			elif player.interaction.held_item == _guided_case:
-				target = archive.archive_cage; caption = "TOSS IN CAGE [RMB] (1+ BAGS)"; height = 1.0
-			elif not player.is_inspecting():
-				target = _guided_case
-				var luggage: Suitcase = _guided_case as Suitcase
-				caption = "INSPECT [F]" if luggage != null and luggage.opening.get_lid_progress() > 0.0 else "GRAB CASE [E]"
-		elif _can_summon_bag() and not _completed_steps.has(&"jit_automation") and not _known_at_start.has(&"jit_automation"):
-			target = workbench; caption = "SUMMON NEXT BAG [E]"
-	_markers.show_waypoint(camera, null if _markers.has_detail_marker() else target, caption, height)
-
-
-func _update_detail_marker(camera: Camera3D, tool: StringName) -> void:
-	_markers.show_anchor(camera, null, "", 0.0)
-	if _has_overlay() or camera == null:
-		return
-	if _needs_board_review():
-		_markers.show_focus(camera, board.get_tutorial_portrait(), "WANTED! MATCH THIS", 0.0, 0.11); return
-	if workbench.get("item") == _guided_case and _encountered.has(&"directives_and_tubes") and not _completed_steps.has(&"directives_and_tubes"):
-		_show_sorting_focus(camera); return
-	var current: Suitcase = workbench.get("item") as Suitcase
-	if not is_instance_valid(current) or not player.is_inspecting(current):
-		return
-	var luggage: Suitcase = _guided_case as Suitcase if is_instance_valid(_guided_case) else null
-	if luggage != null and workbench.get("item") == luggage and _flag(&"archive_ready") and not _flag(&"lift_used"):
-		if luggage.opening.get_lid_progress() > 0.0:
-			_markers.show_focus(camera, luggage.opening.lid_grip, "DRAG IT SHUT [LMB]", 0.0, 0.075)
-		else:
-			_markers.show_focus(camera, luggage, "EXIT BENCH VIEW [F]", 0.15, 0.12)
-		return
-	if tool == &"uv_light" and Directives.is_equipment_active(tool):
-		var clue: Node3D = _bench_hints.get_tool_focus(tool)
-		if clue != null:
-			_markers.show_focus(camera, clue, "SHINE UV ON CLUE [V]", 0.03, 0.08); return
-	if tool in [&"seal_cutters", &"lockpick"]:
-		if Directives.is_equipment_active(tool):
-			_markers.show_focus(camera, _bench_hints.get_tool_focus(tool), "CUT SEAL [LMB]" if tool == &"seal_cutters" else "PICK LOCK [LMB]", 0.03, 0.065)
-		return
-	var dial: Node3D = _bench_hints.get_active_dial_target()
-	if dial != null:
-		if tool != &"uv_light":
-			_markers.show_focus(camera, dial, "USE DECODER [LMB]" if tool == &"decoder" else "SPIN DIALS [LMB]", 0.015, 0.12)
-		return
-	var lock: BaggageLock = _bench_hints.get_active_lock()
-	var teaching_starter: bool = current == _guided_case and not _flag(&"archive_ready") and not _known_at_start.has(&"directives_and_tubes")
-	if lock != null and lock.slider != null and (_active_step == &"unzip_case" or teaching_starter):
-		_markers.show_focus(camera, lock.slider, "DRAG ZIPPER [LMB]", 0.0, 0.025)
-	elif lock == null and (_active_step == &"open_case" or teaching_starter):
-		_markers.show_focus(camera, current.opening.lid_grip, "LIFT THE LID [LMB]", 0.0, 0.075)
-	else:
-		_markers.show_focus(camera, _bench_hints.get_active_latch_target(), "RELEASE LATCH [LMB]", 0.0, 0.045)
-
-
-func _show_sorting_focus(camera: Camera3D) -> void:
-	var find: FindItem = player.interaction.get_active_find() as FindItem
-	if is_instance_valid(find) and find.source_baggage == _guided_case:
-		var banned: bool = Directives.is_item_prohibited(find.item_id)
-		var tube: SortingTube = red_tube if banned else green_tube
-		_markers.show_focus(camera, tube.get_intake_target(), ("BANNED! RED TUBE  " if banned else "SAFE! GREEN TUBE  ") + _sorting_progress_text(), 0.0, 0.13)
-	elif player.is_inspecting():
-		if _flag(&"archive_ready") and is_instance_valid(_guided_case) and workbench.get("item") == _guided_case:
-			_markers.show_focus(camera, (_guided_case as Suitcase).opening.lid_grip, "DRAG LID SHUT [LMB]", 0.0, 0.075); return
-		var match_item: FindItem = _bench_hints.get_board_match()
-		if not _board_match_timer.is_stopped() and is_instance_valid(match_item):
-			_markers.show_focus(camera, match_item, "BUSTED! ON THE BOARD", 0.05, 0.07)
-		else:
-			var target: SortingTube = green_tube if _banned_sorted >= PRACTICE_BANNED_REQUIRED else red_tube
-			_markers.show_anchor(camera, target.get_intake_target(), _sorting_progress_text(), 0.08)
-
-
 func _needs_board_review() -> bool:
-	return _flag(&"starter_picked_up") and is_instance_valid(_guided_case) and player.interaction.held_item == _guided_case and not _flag(&"board_done") and not _flag(&"bag_in_cage") and not _flag(&"lift_used") and not _known_at_start.has(&"directives_and_tubes") and not _completed_steps.has(&"inspection_basics")
+	return _flag(&"starter_picked_up") and is_instance_valid(_guided_case) and player.interaction.held_item == _guided_case and not _flag(&"board_done") and not _flag(&"bag_in_cage") and not _flag(&"lift_used") and not _progress.is_known_at_start(&"directives_and_tubes") and not _progress.is_completed(&"inspection_basics")
 
 
-func _update_board_focus(camera: Camera3D) -> void:
-	if camera == null:
-		_board_timer.stop(); return
-	var board_offset: Vector3 = board.global_position + Vector3.UP * BOARD_MARKER_HEIGHT - camera.global_position
-	var gaze: Vector3 = -camera.global_basis.z
-	var alignment: float = gaze.dot(board_offset.normalized())
-	var portrait: Marker3D = board.get_tutorial_portrait()
-	if portrait != null:
-		alignment = maxf(alignment, gaze.dot(camera.global_position.direction_to(portrait.global_position)))
-	if board_offset.length_squared() > 16.0 or alignment < 0.97:
-		_board_timer.stop()
-	elif _board_timer.is_stopped():
-		_board_timer.start()
+func _build_marker_context(camera: Camera3D, blocked: bool) -> Dictionary:
+	return {
+		"markers": _markers, "notebook": _notebook, "bench_hints": _bench_hints,
+		"camera": camera, "blocked": blocked, "tool": _get_current_tool(),
+		"hud": hud, "player": player, "workbench": workbench, "board": board,
+		"red_tube": red_tube, "green_tube": green_tube, "archive": archive,
+		"lift_button": lift_button, "shelf": shelf, "guided_case": _guided_case,
+		"exit_door": exit_door, "aircraft": aircraft,
+		"outside_waypoint": outside_waypoint, "gate_waypoint": gate_waypoint,
+		"progress": _progress, "flags": _flags, "active_step": _active_step,
+		"dossier_ordered_tool": _dossier_ordered_tool, "shopping_tool": _shopping_tool,
+		"fine_caption": _fine_caption, "start_ready": _start_ready,
+		"needs_board_review": _needs_board_review(), "needs_manual_review": _needs_manual_review(),
+		"can_summon_bag": _can_summon_bag(), "has_secret_in_hand": _has_secret_in_hand(),
+		"sorting_progress": _sorting_progress_text(), "banned_quota_met": _banned_sorted >= PRACTICE_BANNED_REQUIRED,
+		"board_match_timer": _board_match_timer,
+	}

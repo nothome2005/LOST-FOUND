@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://c6s86swos4ba2" path="res://assets/textures/ui/tutorial/clip_18_open_case.webp" id="poster_18"]
 [ext_resource type="Texture2D" uid="uid://dmmle2ytft2gm" path="res://assets/textures/ui/tutorial/clip_19_dial_decoder.webp" id="poster_19"]
 [ext_resource type="Texture2D" uid="uid://dfxwmdhsejk74" path="res://assets/textures/ui/tutorial/clip_20_manual_review.webp" id="poster_20"]
+[ext_resource type="Texture2D" uid="uid://b0x50yk7bdu3y" path="res://assets/textures/ui/tutorial/clip_21_cart.webp" id="poster_21"]
 
 [sub_resource type="Resource" id="Page_1"]
 script = ExtResource("2_page")
@@ -33,10 +34,10 @@ preview_texture = ExtResource("poster_1")
 preview_video_path = "res://assets/video/tutorial/clip_01_inspection.ogv"
 media_badge = "REC 01"
 instructions_heading = "DOCK YOUR BAG:"
-instructions_bbcode = "1. Face the clear workbench.
-2. [E] Place the case on the bench.
-3. The camera moves in for inspection."
-tip_text = "TIP: [F] returns to the inspection view."
+instructions_bbcode = "1. Face an empty workbench.
+2. [E] Place the case.
+3. Inspection starts automatically."
+tip_text = "[F] returns to the inspection view."
 
 [sub_resource type="Resource" id="Page_17"]
 script = ExtResource("2_page")
@@ -51,7 +52,7 @@ instructions_heading = "OPEN THE ZIPPER:"
 instructions_bbcode = "1. Aim at the zipper pull.
 2. Hold [LMB] and follow the seam.
 3. Release when the zipper is open."
-tip_text = "TIP: Follow the seam around each corner."
+tip_text = "Keep dragging around corners."
 
 [sub_resource type="Resource" id="Page_18"]
 script = ExtResource("2_page")
@@ -66,7 +67,7 @@ instructions_heading = "OPEN THE LID:"
 instructions_bbcode = "1. Aim at the free edge of the lid.
 2. Hold [LMB] and pull the lid up.
 3. Release the lid once it stays open."
-tip_text = "TIP: The lid moves after all locks release."
+tip_text = "The lid moves after all locks release."
 
 [sub_resource type="Resource" id="Page_2"]
 script = ExtResource("2_page")
@@ -81,7 +82,7 @@ instructions_heading = "SORT FINDS:"
 instructions_bbcode = "1. Check each find against the [b]board[/b].
 2. [E] / Drag legal finds to the [color=#1e7a3c][b]GREEN TUBE[/b][/color].
 3. [E] / Drag banned finds to the [color=#b3261e][b]RED TUBE[/b][/color]."
-tip_text = "TIP: Close the empty case to continue."
+tip_text = "Close the empty case to continue."
 
 [sub_resource type="Resource" id="Page_14"]
 script = ExtResource("2_page")
@@ -97,7 +98,7 @@ instructions_heading = "CLOSE THE LID:"
 instructions_bbcode = "1. [LMB] Hold the edge of the lid.
 2. Drag down until the lid lies flat.
 3. Release [LMB] once the case is shut."
-tip_text = "TIP: A case with an open lid stays on the bench."
+tip_text = "Close the lid before moving the case."
 
 [sub_resource type="Resource" id="Page_15"]
 script = ExtResource("2_page")
@@ -111,9 +112,9 @@ preview_duration = 6.0
 media_badge = "CLIP"
 instructions_heading = "STEP BACK:"
 instructions_bbcode = "1. [F] Leave the workbench close-up.
-2. Wait for the walking view to return.
+2. Step back from the bench.
 3. [F] Re-enter inspection when needed."
-tip_text = "TIP: Esc also leaves the workbench close-up."
+tip_text = "Esc also leaves the workbench close-up."
 
 [sub_resource type="Resource" id="Page_3"]
 script = ExtResource("2_page")
@@ -128,8 +129,8 @@ media_badge = "REC 03"
 instructions_heading = "LOAD THE CAGE:"
 instructions_bbcode = "1. [E] Pick up the closed case.
 2. Aim into the cage. [RMB] Toss the case.
-3. Add more cleared bags if needed."
-tip_text = "TIP: Several bags fit in one lift cycle."
+3. Repeat for other cleared bags."
+tip_text = "Start the lift when ready."
 
 [sub_resource type="Resource" id="Page_16"]
 script = ExtResource("2_page")
@@ -145,7 +146,7 @@ instructions_heading = "SEND THE BAGS:"
 instructions_bbcode = "1. Look at the [color=#b3261e][b]red button[/b][/color] by the cage.
 2. [E] Start the lift cycle.
 3. Wait for the empty cage to return."
-tip_text = "TIP: [color=#9e6300][b]+10 CR[/b][/color] per cleared bag."
+tip_text = "[color=#9e6300][b]+10 CR[/b][/color] per cleared bag."
 
 [sub_resource type="Resource" id="Page_4"]
 script = ExtResource("2_page")
@@ -159,9 +160,9 @@ preview_duration = 7.5
 media_badge = "REC 04"
 instructions_heading = "ORDER A TOOL:"
 instructions_bbcode = "1. [TAB] Open the Dossier.
-2. Open [b]Tools[/b] and choose a product.
-3. Click [b]INSTALL[/b] on that product."
-tip_text = "TIP: The product card shows its price."
+2. Choose a tool in [b]Tools & Amenities[/b].
+3. Click [b]INSTALL[/b]."
+tip_text = "Check the price before buying."
 
 [sub_resource type="Resource" id="Page_5"]
 script = ExtResource("2_page")
@@ -176,7 +177,7 @@ instructions_heading = "AFTER A FINE:"
 instructions_bbcode = "1. A wrong tube costs credits.
 2. The fine resets your sorting streak.
 3. Check the board before the next sort."
-tip_text = "TIP: Banned items belong in the red tube."
+tip_text = "Banned items belong in the red tube."
 
 [sub_resource type="Resource" id="Page_6"]
 script = ExtResource("2_page")
@@ -191,7 +192,7 @@ instructions_heading = "RELEASE THE LATCHES:"
 instructions_bbcode = "1. Aim at a closed latch.
 2. [LMB] Click the latch to release it.
 3. Repeat on the second latch."
-tip_text = "TIP: The lid moves once both latches are open."
+tip_text = "The lid moves once both latches are open."
 
 [sub_resource type="Resource" id="Page_7"]
 script = ExtResource("2_page")
@@ -206,7 +207,7 @@ instructions_heading = "ENTER THE CODE:"
 instructions_bbcode = "1. Check the lock prompt for the clue.
 2. [LMB] Click a wheel to turn it.
 3. Set all three wheels to the code."
-tip_text = "TIP: A click confirms the correct code."
+tip_text = "A click confirms the correct code."
 
 [sub_resource type="Resource" id="Page_8"]
 script = ExtResource("2_page")
@@ -221,7 +222,7 @@ instructions_heading = "LIGHT THE CLUE:"
 instructions_bbcode = "1. [V] Switch on the UV lamp.
 2. Aim the beam at the ink patch.
 3. Read the digits that appear."
-tip_text = "TIP: Keep the beam on the patch to read it."
+tip_text = "Keep the beam on the patch to read it."
 
 [sub_resource type="Resource" id="Page_19"]
 script = ExtResource("2_page")
@@ -236,7 +237,7 @@ instructions_heading = "DECODE THE LOCK:"
 instructions_bbcode = "1. [4] Equip the [b]Dial Decoder[/b].
 2. Aim at one of the code wheels.
 3. [LMB] Click and wait for the release."
-tip_text = "TIP: Keep the case on the bench while it runs."
+tip_text = "Keep the case on the bench while it runs."
 
 [sub_resource type="Resource" id="Page_9"]
 script = ExtResource("2_page")
@@ -251,7 +252,7 @@ instructions_heading = "CUT THE SEAL:"
 instructions_bbcode = "1. [2] Equip the [b]Seal Cutters[/b].
 2. Aim at the seal over the closure.
 3. [LMB] Click to cut the seal."
-tip_text = "TIP: The seal falls away when cut."
+tip_text = "The seal falls away when cut."
 
 [sub_resource type="Resource" id="Page_10"]
 script = ExtResource("2_page")
@@ -266,7 +267,7 @@ instructions_heading = "PICK THE LOCK:"
 instructions_bbcode = "1. [3] Equip the [b]Lockpick[/b].
 2. [LMB] Click the padlock.
 3. [SPACE] Hit inside the bright sector."
-tip_text = "TIP: Missed the sector? Click the lock to retry."
+tip_text = "Missed the sector? Click the lock to retry."
 
 [sub_resource type="Resource" id="Page_11"]
 script = ExtResource("2_page")
@@ -281,7 +282,7 @@ instructions_heading = "SET THE BAG ASIDE:"
 instructions_bbcode = "1. [F] Leave inspection.
 2. [E] Pick up the locked bag.
 3. [RMB] Toss it somewhere safe."
-tip_text = "TIP: Return when you can afford the tool."
+tip_text = "Return when you can afford the tool."
 
 [sub_resource type="Resource" id="Page_12"]
 script = ExtResource("2_page")
@@ -296,7 +297,7 @@ instructions_heading = "CALL THE NEXT BAG:"
 instructions_bbcode = "1. Clear the workbench.
 2. Look at the empty bench.
 3. [E] Summon a waiting bag."
-tip_text = "TIP: The bench prompt shows what's waiting."
+tip_text = "The bench shows the queue."
 
 [sub_resource type="Resource" id="Page_20"]
 script = ExtResource("2_page")
@@ -311,7 +312,7 @@ instructions_heading = "CHECK THE BAG:"
 instructions_bbcode = "1. Watch for the manual review alert.
 2. Bring the flagged case to the bench.
 3. [F] Inspect the case up close."
-tip_text = "TIP: An empty bench can summon flagged bags."
+tip_text = "An empty bench can summon flagged bags."
 
 [sub_resource type="Resource" id="Page_13"]
 script = ExtResource("2_page")
@@ -326,11 +327,26 @@ instructions_heading = "EXHIBIT THE FIND:"
 instructions_bbcode = "1. Carry the rare find to the shelf.
 2. Aim at a free spot on the shelf.
 3. [E] Place the find on display."
-tip_text = "TIP: You can pick it up again."
+tip_text = "You can pick it up again."
+
+[sub_resource type="Resource" id="Page_21"]
+script = ExtResource("2_page")
+step_id = &"jit_baggage_cart"
+step_title = "BAGGAGE CART"
+step_subtitle = "HAUL LOADS FROM THE APRON"
+section_tag = "17. AIRSIDE"
+preview_texture = ExtResource("poster_21")
+preview_video_path = "res://assets/video/tutorial/clip_21_cart.ogv"
+media_badge = "REC 21"
+instructions_heading = "WHEEL A CART:"
+instructions_bbcode = "1. Aim at the cart outside the gate.
+2. [E] Grab and wheel it anywhere.
+3. Load bags inside, [E] to release."
+tip_text = "Works right up the AN-225 cargo ramp."
 
 [resource]
 script = ExtResource("1_notebook")
 cover_title = "FIELD MANUAL"
 cover_subtitle = "BAGGAGE OPS BRIEFING"
-pages = Array[ExtResource("2_page")]([SubResource("Page_1"), SubResource("Page_17"), SubResource("Page_18"), SubResource("Page_2"), SubResource("Page_14"), SubResource("Page_15"), SubResource("Page_3"), SubResource("Page_16"), SubResource("Page_4"), SubResource("Page_5"), SubResource("Page_6"), SubResource("Page_7"), SubResource("Page_8"), SubResource("Page_19"), SubResource("Page_9"), SubResource("Page_10"), SubResource("Page_11"), SubResource("Page_12"), SubResource("Page_20"), SubResource("Page_13")])
+pages = Array[ExtResource("2_page")]([SubResource("Page_1"), SubResource("Page_17"), SubResource("Page_18"), SubResource("Page_2"), SubResource("Page_14"), SubResource("Page_15"), SubResource("Page_3"), SubResource("Page_16"), SubResource("Page_4"), SubResource("Page_5"), SubResource("Page_6"), SubResource("Page_7"), SubResource("Page_8"), SubResource("Page_19"), SubResource("Page_9"), SubResource("Page_10"), SubResource("Page_11"), SubResource("Page_12"), SubResource("Page_20"), SubResource("Page_13"), SubResource("Page_21")])
 confirm_label = "[ENTER] GOT IT"

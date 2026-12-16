@@ -37,6 +37,8 @@ var _field_manual_open: bool = false
 
 
 func _ready() -> void:
+	_walk_view = camera.transform
+	_walk_fov = camera.fov
 	if _inspection_tools != null and not _inspection_tools.tools_state_changed.is_connected(_on_tools_state_changed):
 		_inspection_tools.tools_state_changed.connect(_on_tools_state_changed)
 	if interaction != null and not interaction.baggage_docked_on_workbench.is_connected(_on_baggage_docked_on_workbench):
@@ -51,6 +53,8 @@ func _on_tools_state_changed(_equipped_id: StringName, _uv_active: bool, _carryi
 ## Locks world movement and input while using the workstation terminal UI.
 func set_terminal_open(active: bool) -> void:
 	_terminal_open = active
+	if active and interaction != null and interaction.is_pushing_cart():
+		interaction.stop_pushing_cart()
 
 
 ## Reports whether a terminal or dossier currently owns player input.
@@ -61,6 +65,8 @@ func is_terminal_open() -> bool:
 ## Gives manual page navigation and clicks priority over world input.
 func set_field_manual_open(active: bool) -> void:
 	_field_manual_open = active
+	if active and interaction != null and interaction.is_pushing_cart():
+		interaction.stop_pushing_cart()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -89,8 +95,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _view_tween != null and _view_tween.is_running():
 		return
 	if event.is_action_pressed("inspect_baggage"):
-		_begin_inspection()
+		if interaction != null and interaction.is_pushing_cart():
+			interaction.stop_pushing_cart()
+			get_viewport().set_input_as_handled()
+			return
 		get_viewport().set_input_as_handled()
+		await get_tree().physics_frame
+		if can_process() and not _terminal_open and not _field_manual_open and not is_inspecting():
+			_begin_inspection()
 		return
 	if not _is_mouse_captured():
 		return
@@ -186,7 +198,9 @@ func _begin_inspection(target_item: RigidBody3D = null) -> void:
 
 func _show_inspection_pointer() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	interaction.aim_inspection_pointer(get_viewport().get_mouse_position(), camera)
+	await get_tree().physics_frame
+	if is_inspecting():
+		interaction.aim_inspection_pointer(get_viewport().get_mouse_position(), camera)
 
 
 func _end_inspection(animate: bool) -> void:
@@ -242,18 +256,21 @@ func _handle_inspection_input(event: InputEvent) -> void:
 			bench_auto.call(&"trigger_manual_opener")
 			get_viewport().set_input_as_handled()
 			return
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion or (event is InputEventMouseButton and event.is_action("operate_baggage")):
+		if event is InputEventMouseButton:
+			get_viewport().set_input_as_handled()
+		await get_tree().physics_frame
+		if not is_inspecting() or not can_process():
+			return
 		interaction.aim_inspection_pointer(event.position, camera)
-		interaction.drag_baggage(event.relative, camera)
-		interaction.update_lid_grip()
-	elif event is InputEventMouseButton and event.is_action("operate_baggage"):
-		interaction.aim_inspection_pointer(event.position, camera)
-		if event.pressed:
+		if event is InputEventMouseMotion:
+			interaction.drag_baggage(event.relative, camera)
+			interaction.update_lid_grip()
+		elif event.pressed:
 			interaction.operate_baggage()
 		else:
 			interaction.update_lid_grip()
 			interaction.release_baggage()
-		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact"):
 		var aimed_find: FindItem = interaction.get_aimed_find_item()
 		if aimed_find != null and aimed_find.can_pick_up():
@@ -286,7 +303,9 @@ func _notification(what: int) -> void:
 		_last_lmb_click_time = 0
 		if interaction != null:
 			interaction.end_drag_held_item()
-		if _terminal_open or is_inspecting() or (_view_tween != null and _view_tween.is_running()):
+			if interaction.is_pushing_cart():
+				interaction.stop_pushing_cart()
+		if is_inspecting() or (_view_tween != null and _view_tween.is_running()):
 			_end_inspection(false)
 		else:
 			interaction.release_baggage()

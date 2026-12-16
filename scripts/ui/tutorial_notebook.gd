@@ -363,7 +363,7 @@ func _apply_page_data(index: int) -> void:
 	_instructions_body.text = TutorialKeycaps.format_bbcode(page.instructions_bbcode, 17)
 	_sticky_note.visible = not page.tip_text.strip_edges().is_empty()
 	_tip_label.text = TutorialKeycaps.format_bbcode(page.tip_text, 13)
-	_page_counter_label.text = "Page %d/%d" % [_current_page_index + 1, total]
+	_page_counter_label.text = "%d / %d" % [_current_page_index + 1, total]
 	var multi_page: bool = total > 1
 	_pagination_row.visible = multi_page
 	_prev_page_button.disabled = not multi_page
