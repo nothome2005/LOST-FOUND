@@ -28,7 +28,7 @@ func get_door_prompt() -> String:
 	var bench: Node = get_tree().get_first_node_in_group(&"workbench")
 	var bench_bag: Suitcase = bench.get("item") as Suitcase if is_instance_valid(bench) else null
 	if is_instance_valid(bench_bag):
-		return "E  ·  Archive bench bag" if can_accept(bench_bag) else "Empty the bag or clear it by scanner or arm"
+		return "E  ·  Send workbench bag to archive" if can_accept(bench_bag) else "Empty, scan-clear, or arm-clear the bag first"
 	return "Drop empty or cleared bag onto rollers"
 
 
@@ -51,7 +51,7 @@ func toggle_door() -> void:
 func get_placement_prompt(candidate: RigidBody3D) -> String:
 	if not _is_archive_ready():
 		return "Archive shaft busy"
-	return "E  ·  Archive bag" if can_accept(candidate) else "Empty or cleared bags only"
+	return "E  ·  Send to the archive" if can_accept(candidate) else "Empty, scan-cleared, or arm-cleared bags only"
 
 
 func place_item(candidate: RigidBody3D) -> bool:

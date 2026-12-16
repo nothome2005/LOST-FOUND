@@ -16,7 +16,6 @@ const CAPTION_MARGIN: float = 8.0
 @onready var _spotlight: Panel = %Spotlight
 @onready var _spotlight_caption: PanelContainer = %SpotlightCaption
 @onready var _spotlight_label: RichTextLabel = %SpotlightLabel
-@onready var _trail_beacons: Control = %TrailBeacons
 
 ## Rightmost available point for captions while the notebook occupies the right dock.
 var caption_right_edge: float = INF
@@ -26,37 +25,6 @@ var _spotlight_text: String = ""
 func show_waypoint(camera: Camera3D, target: Node3D, caption: String, height: float) -> void:
 	_project(_waypoint, _waypoint_label, camera, target, caption, height, true)
 	_waypoint_direction.visible = _waypoint.visible
-
-
-## Projects a breadcrumb trail of 3D world beacons leading along a route.
-func show_trail_beacons(camera: Camera3D, world_points: Array[Vector3]) -> void:
-	var shown: int = 0
-	var count: int = _trail_beacons.get_child_count()
-	for i: int in range(count):
-		var node: Control = _trail_beacons.get_child(i) as Control
-		if node != null:
-			node.hide()
-	if not is_instance_valid(camera) or world_points.is_empty():
-		_trail_beacons.hide()
-		return
-	var max_x: float = minf(size.x, caption_right_edge) - 16.0
-	for world_pos: Vector3 in world_points:
-		if shown >= count:
-			break
-		var local: Vector3 = camera.to_local(world_pos)
-		if local.z >= -0.25 or not local.is_finite():
-			continue
-		var screen_pos: Vector2 = camera.unproject_position(world_pos)
-		if not screen_pos.is_finite() or screen_pos.x < 16.0 or screen_pos.x > max_x or screen_pos.y < 16.0 or screen_pos.y > size.y - 16.0:
-			continue
-		var node: Control = _trail_beacons.get_child(shown) as Control
-		var dist: float = camera.global_position.distance_to(world_pos)
-		var factor: float = clampf(1.25 - dist * 0.012, 0.55, 1.15)
-		node.scale = Vector2.ONE * factor
-		node.position = screen_pos - node.pivot_offset
-		node.show()
-		shown += 1
-	_trail_beacons.visible = shown > 0
 
 
 ## Displays an anchor only while its target is in view.

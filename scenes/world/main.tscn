@@ -13,20 +13,13 @@
 [ext_resource type="Material" uid="uid://bvfa233r1xves" path="res://resources/materials/world/warehouse_style.tres" id="15_style"]
 [ext_resource type="PackedScene" uid="uid://cmltkxobmykqj" path="res://scenes/world/an225_mriya.tscn" id="16_aircraft"]
 [ext_resource type="Script" uid="uid://0ax45pq82vtt" path="res://scenes/world/landing_sequence.gd" id="17_sequence"]
-[ext_resource type="AudioStream" uid="uid://bo2lvswlgyyuo" path="res://assets/audio/aircraft_approach.wav" id="18_rumble"]
+[ext_resource type="AudioStream" uid="uid://d4itpnee6rw6x" path="res://assets/audio/aircraft_rumble.wav" id="18_rumble"]
 [ext_resource type="AudioStream" uid="uid://d4bfwjcc6amsk" path="res://assets/audio/landing_thud.wav" id="19_thud"]
 [ext_resource type="PackedScene" uid="uid://cctfi36bvbewt" path="res://scenes/world/outdoor_ambience.tscn" id="20_ambience"]
 [ext_resource type="PackedScene" uid="uid://fl57br5m8y" path="res://scenes/automation/sorting_operation.tscn" id="21_sorting"]
 [ext_resource type="Script" uid="uid://b7it8ggxu7ylq" path="res://scripts/world/visual_style_applier.gd" id="22_style_applier"]
 [ext_resource type="PackedScene" uid="uid://ce8e8jkdb0x2j" path="res://scenes/ui/tutorial_layer.tscn" id="23_tutorial"]
 [ext_resource type="Script" uid="uid://cf4fysny14xkt" path="res://scripts/world/hangar_arrival_intro.gd" id="24_intro"]
-[ext_resource type="PackedScene" uid="uid://38s3sjtm0045" path="res://scenes/world/luggage_cart.tscn" id="25_cart"]
-[ext_resource type="PackedScene" uid="uid://cm26kf6ig5p2a" path="res://scenes/world/terminal_baggage_cart.tscn" id="26_terminal_cart"]
-[ext_resource type="Script" uid="uid://duet16jll2oj6" path="res://scripts/world/baggage_pile.gd" id="27_baggage_pile"]
-[ext_resource type="AudioStream" uid="uid://cgj6inaa2c34k" path="res://assets/audio/landing_klaxon.wav" id="28_klaxon"]
-[ext_resource type="AudioStream" uid="uid://cngnp7b10a4lv" path="res://assets/audio/hangar_rattle.wav" id="29_rattle"]
-[ext_resource type="AudioStream" uid="uid://cl0ibo7ia2qw7" path="res://assets/audio/door_unlock.wav" id="30_unlock_sfx"]
-[ext_resource type="PackedScene" uid="uid://jk8ha75tph0l" path="res://scenes/world/warning_siren.tscn" id="31_warning_siren"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -42,15 +35,6 @@ process_mode = 1
 directional_shadow_split_1 = 0.06
 directional_shadow_split_2 = 0.18
 directional_shadow_split_3 = 0.46
-
-[node name="SunWindowRays" parent="Hangar/Lighting" parent_id_path=PackedInt32Array(1241147942, 1444874443) index="10" unique_id=545403298]
-metadata/_edit_lock_ = true
-
-[node name="HangarSunshaft" parent="Hangar/Lighting/SunWindowRays" index="0" unique_id=1915638424]
-metadata/_edit_lock_ = true
-
-[node name="SunshaftMesh" parent="Hangar/Lighting/SunWindowRays/HangarSunshaft" index="0" unique_id=582114062]
-metadata/_edit_lock_ = true
 
 [node name="Yard" parent="." unique_id=1452443455 instance=ExtResource("2_yard")]
 process_mode = 1
@@ -77,18 +61,8 @@ script = ExtResource("22_style_applier")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4.5)
 
-[node name="LuggageCart" parent="." unique_id=1202506388 instance=ExtResource("25_cart")]
-process_mode = 1
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.45, 0, 5.1)
-
-[node name="TerminalBaggageCart" parent="." unique_id=631069680 instance=ExtResource("26_terminal_cart")]
-process_mode = 1
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 21.2, 0, 10.6)
-
 [node name="Baggage" type="Node3D" parent="." unique_id=1700668217]
 process_mode = 1
-script = ExtResource("27_baggage_pile")
-starting_bag_count = 4
 
 [node name="StarterCase" parent="Baggage" unique_id=643698149 groups=["tutorial_starter"] instance=ExtResource("5_spinner")]
 transform = Transform3D(0.96105546, 0, -0.27635565, 0, 1, 0, 0.27635565, 0, 0.96105546, 1.25, 0.03, 4.55)
@@ -97,18 +71,16 @@ bag_color = Color(0.16, 0.39, 0.56, 1)
 
 [node name="PinkBag" parent="Baggage" unique_id=1452436674 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9553365, 0, -0.29552022, 0, 1, 0, 0.29552022, 0, 0.9553365, -1.75, 1, 3.42)
-visible = false
 
 [node name="ArrivingDuffel" parent="Baggage" unique_id=838279500 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.99680173, 0, 0.07991469, 0, 1, 0, -0.07991469, 0, 0.99680173, -0.55, 0.99, 1.4)
-visible = false
 shipment_seed = -1
 
 [node name="PileTrunkA" parent="Baggage" unique_id=2030570259 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.99280864, 0, 0.119712204, 0, 1, 0, -0.119712204, 0, 0.99280864, -2.9, 0.03, -2.8)
 
 [node name="PileDuffelB" parent="Baggage" unique_id=72093834 instance=ExtResource("9_duffel")]
-transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -2.05, 0.03, -2.7915664)
+transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -2.05, 0.03, -2.9)
 shipment_seed = -1
 
 [node name="PileSpinnerA" parent="Baggage" unique_id=95123248 instance=ExtResource("5_spinner")]
@@ -117,288 +89,239 @@ shipment_seed = -1
 
 [node name="PileMetalA" parent="Baggage" unique_id=1758759498 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -1.05, 0.03, 2.8)
-visible = false
 shipment_seed = -1
 
 [node name="PileDuck" parent="Baggage" unique_id=1057993195 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -2.35, 0.28, 2.75)
-visible = false
 shipment_seed = -1
 
 [node name="PileDuffel" parent="Baggage" unique_id=1857079426 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -1.05, 0.31, 3.5)
-visible = false
 shipment_seed = -1
 
 [node name="PileMetalB" parent="Baggage" unique_id=2109415886 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -2.3, 0.03, 4.1)
-visible = false
 shipment_seed = -1
 
 [node name="PileDuckB" parent="Baggage" unique_id=1405831054 instance=ExtResource("6_duck")]
 transform = Transform3D(0.99875027, 0, 0.04997917, 0, 1, 0, -0.04997917, 0, 0.99875027, -1.75, 0.03, 3.4)
-visible = false
 shipment_seed = -1
 
 [node name="PileSpinnerB" parent="Baggage" unique_id=1995248333 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.0707372, 0, 0.997495, 0, 1, 0, -0.997495, 0, 0.0707372, -1.6, 0.03, 4.15)
-visible = false
 shipment_seed = -1
 
 [node name="LooseDuffel" parent="Baggage" unique_id=701929922 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.9800666, -1.05, 0.03, 3.5)
-visible = false
 
 [node name="LooseMetal" parent="Baggage" unique_id=206782859 instance=ExtResource("8_metal")]
-transform = Transform3D(0.90044713, 0, 0.43496552, 0, 1, 0, -0.43496552, 0, 0.90044713, -1.5, 0.03, -2.1575227)
-visible = false
+transform = Transform3D(0.90044713, 0, 0.43496552, 0, 1, 0, -0.43496552, 0, 0.90044713, -1.5, 0.03, -3.3)
 
 [node name="MoundMetalE" parent="Baggage" unique_id=1533790866 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -2.35, 0.03, 2.75)
-visible = false
 shipment_seed = -1
 
 [node name="MoundTrunkB" parent="Baggage" unique_id=121198483 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.9887711, 0, -0.14943814, 0, 1, 0, 0.14943814, 0, 0.9887711, -1.7, 0.03, 2.7)
-visible = false
 shipment_seed = -1
 
 [node name="MoundMetalA" parent="Baggage" unique_id=983496110 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -1.72, 0.28, 2.72)
-visible = false
 shipment_seed = -1
 
 [node name="MoundSpinnerA" parent="Baggage" unique_id=1557626758 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.3623577, 0, 0.9320391, 0, 1, 0, -0.9320391, 0, 0.3623577, -1.05, 0.18, 2.8)
-visible = false
 
 [node name="MoundDuffelC" parent="Baggage" unique_id=102729779 instance=ExtResource("9_duffel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0.3, 3.45)
-visible = false
 shipment_seed = -1
 
 [node name="MoundDuckA" parent="Baggage" unique_id=2067584645 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -1.75, 0.28, 3.4)
-visible = false
 shipment_seed = -1
 
 [node name="MoundDuffelA" parent="Baggage" unique_id=1083701776 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.9887711, 0, 0.14943814, 0, 1, 0, -0.14943814, 0, 0.9887711, -2.3, 0.18, 4.1)
-visible = false
 shipment_seed = -1
 
 [node name="MoundSpinnerB" parent="Baggage" unique_id=2118546272 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.16996716, 0, 0.98544973, 0, 1, 0, -0.98544973, 0, 0.16996716, -1.6, 0.3, 4.15)
-visible = false
 shipment_seed = -1
 
 [node name="MoundTrunkD" parent="Baggage" unique_id=1886070820 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.9950042, 0, -0.09983342, 0, 1, 0, 0.09983342, 0, 0.9950042, -0.95, 0.19, 4.15)
-visible = false
 shipment_seed = -1
 
 [node name="MoundMetalB" parent="Baggage" unique_id=23152734 instance=ExtResource("8_metal")]
 transform = Transform3D(0.99875027, 0, 0.04997917, 0, 1, 0, -0.04997917, 0, 0.99875027, -2.35, 0.46, 2.78)
-visible = false
 shipment_seed = -1
 
 [node name="MoundSpinnerC" parent="Baggage" unique_id=1174287387 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.31532237, 0, 0.9489846, 0, 1, 0, -0.9489846, 0, 0.31532237, -1.7, 0.45, 2.75)
-visible = false
 shipment_seed = -1
 
 [node name="MoundDuckB" parent="Baggage" unique_id=1440083396 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9800666, 0, -0.19866933, 0, 1, 0, 0.19866933, 0, 0.9800666, -1.05, 0.46, 2.82)
-visible = false
 shipment_seed = -1
 
 [node name="MoundDuckD" parent="Baggage" unique_id=1771670829 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -1.75, 0.46, 3.42)
-visible = false
 shipment_seed = -1
 
 [node name="MoundMetalC" parent="Baggage" unique_id=1642200791 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9887711, 0, -0.14943814, 0, 1, 0, 0.14943814, 0, 0.9887711, -2.38, 0.57, 3.45)
-visible = false
 shipment_seed = -1
 
 [node name="MoundDuffelB" parent="Baggage" unique_id=1510651006 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.9950042, 0, 0.09983342, 0, 1, 0, -0.09983342, 0, 0.9950042, -1.05, 0.48, 3.52)
-visible = false
 shipment_seed = -1
 
 [node name="MoundSpinnerD" parent="Baggage" unique_id=412488389 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.120502725, 0, 0.992713, 0, 1, 0, -0.992713, 0, 0.120502725, -1.6, 0.58, 4.15)
-visible = false
 shipment_seed = -1
 
 [node name="MoundDuckC" parent="Baggage" unique_id=1491069779 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -1.72, 0.73, 2.76)
-visible = false
 shipment_seed = -1
 
 [node name="MoundTrunkF" parent="Baggage" unique_id=1874387191 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.99875027, 0, -0.04997917, 0, 1, 0, 0.04997917, 0, 0.99875027, -1.75, 0.73, 3.42)
-visible = false
 shipment_seed = -1
 
 [node name="MoundMetalD" parent="Baggage" unique_id=2036373739 instance=ExtResource("8_metal")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, -1.6, 0.87, 4.15)
-visible = false
 shipment_seed = -1
 
 [node name="PileDecor" type="Node3D" parent="Baggage" unique_id=217809388]
 
 [node name="DecorDuffelSide" parent="Baggage/PileDecor" unique_id=2112384620 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.20922506, -0.93214417, 0.29552022, 0.9757234, 0.21900666, 0, -0.06472089, 0.288346, 0.9553365, -2.6, 0.55, 3.1)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorSpinnerTop" parent="Baggage/PileDecor" unique_id=1943243362 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.884639, -0.040417783, 0.46452138, 0.17346399, 0.9532584, -0.24740396, -0.43280935, 0.29944092, 0.8503006, -1.55, 1.02, 3.3)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuckTop" parent="Baggage/PileDecor" unique_id=18226796 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9285193, -0.14644086, -0.34118474, 0.119114146, 0.98784876, -0.09983342, 0.3516586, 0.05205733, 0.9346798, -1.85, 1.22, 3.55)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorMetalLean" parent="Baggage/PileDecor" unique_id=2009315759 instance=ExtResource("8_metal")]
 transform = Transform3D(0.86008936, 0.46986896, 0.19866933, -0.47942555, 0.87758255, 0, -0.17434874, -0.09524715, 0.9800666, -0.85, 0.35, 3.3)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuffelTop" parent="Baggage/PileDecor" unique_id=969329384 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.66758597, -0.24503091, 0.70305675, 0.14645933, 0.9690615, 0.19866933, -0.7299853, -0.029659651, 0.68281895, -2.1, 0.95, 3.9)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorTrunkFront" parent="Baggage/PileDecor" unique_id=1947687152 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.96836936, -0.16562635, -0.18662454, 0.09378079, 0.9346798, -0.3428978, 0.2312271, 0.31454992, 0.9206478, -1.35, 0.62, 4.35)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorSpinnerSide" parent="Baggage/PileDecor" unique_id=169313204 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.98718315, -0.11833182, 0.10708403, 0.14110874, 0.33375356, -0.9320391, 0.07455021, 0.9352038, 0.34617355, -2.45, 0.35, 4.3)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuckFront" parent="Baggage/PileDecor" unique_id=1222622860 instance=ExtResource("6_duck")]
 transform = Transform3D(0.816068, -0.12333662, 0.5646425, 0.14943814, 0.9887711, 0, -0.55830216, 0.08437912, 0.8253356, -1.15, 0.18, 4.6)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorSpinnerUpright" parent="Baggage/PileDecor" unique_id=438942004 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.9689124, 0.24139783, 0.054183114, 0, 0.21900666, -0.9757234, -0.24740396, 0.9453905, 0.21219827, -1.05, 0.32, 4.55)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorSpinnerUpright2" parent="Baggage/PileDecor" unique_id=96509969 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.118100695, -0.9729248, 0.19866933, 0.992713, 0.120502725, 0, -0.023940196, 0.19722162, 0.9800666, -2.5, 0.33, 4.6)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorMetalFront" parent="Baggage/PileDecor" unique_id=1026247702 instance=ExtResource("8_metal")]
 transform = Transform3D(0.695453, -0.041777324, 0.7173561, 0.059964005, 0.99820054, 0, -0.7160652, 0.043015543, 0.6967067, -1.5, 0.09, 4.85)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuckFront2" parent="Baggage/PileDecor" unique_id=1760512 instance=ExtResource("6_duck")]
 transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, -2.1, 0.09, 4.9)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuffelFront" parent="Baggage/PileDecor" unique_id=1490097194 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.93261737, -0.11245438, 0.3428978, 0.119712204, 0.99280864, 0, -0.3404319, 0.041049052, 0.9393727, -1.8, 0.15, 5.1)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorSpinnerTop2" parent="Baggage/PileDecor" unique_id=1226469973 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.4534335, 0.2396583, 0.85846484, 0.27219215, 0.87992316, -0.38941833, -0.8487105, 0.41024274, 0.33375356, -2.2, 1.05, 3.2)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuckTop3" parent="Baggage/PileDecor" unique_id=575568529 instance=ExtResource("6_duck")]
 transform = Transform3D(0.88379645, -0.0011848807, 0.46787018, 0.11682683, 0.9688794, -0.21822962, -0.4530512, 0.24753034, 0.85643053, -1.75, 1, 3.42)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuffelTop2" parent="Baggage/PileDecor" unique_id=411885693 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.60681814, -0.17853156, 0.774531, 0.0987124, 0.98383135, 0.14943814, -0.78868735, -0.01422596, 0.61463, -2.38, 0.75, 3.45)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorTrunkTop2" parent="Baggage/PileDecor" unique_id=87887527 instance=ExtResource("7_trunk")]
 transform = Transform3D(0.78816575, -0.004764065, 0.61544466, 0.23635404, 0.9256374, -0.29552022, -0.5682707, 0.37838173, 0.7306817, -1.9, 1.18, 3.42)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorSpinnerTop3" parent="Baggage/PileDecor" unique_id=1685122861 instance=ExtResource("5_spinner")]
 transform = Transform3D(0.9625429, -0.13549617, 0.23484461, 0.2071513, 0.92635643, -0.31456655, -0.17492725, 0.35143214, 0.919726, -1.42, 1.16, 3.55)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorMetalTop" parent="Baggage/PileDecor" unique_id=472506083 instance=ExtResource("8_metal")]
 transform = Transform3D(0.637886, 0.060983315, 0.76771253, 0.14645933, 0.9690615, -0.19866933, -0.75607616, 0.23916703, 0.6092192, -1.7, 1.24, 3.42)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuckTop2" parent="Baggage/PileDecor" unique_id=1489975828 instance=ExtResource("6_duck")]
 transform = Transform3D(0.9222692, -0.03404944, 0.3850456, 0.0987124, 0.98383135, -0.14943814, -0.37373164, 0.17583098, 0.91071844, -1.75, 1.4, 3.42)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorDuffelTop4" parent="Baggage/PileDecor" unique_id=120589547 instance=ExtResource("9_duffel")]
 transform = Transform3D(0.7993044, -0.23425414, 0.5533872, 0.14645933, 0.9690615, 0.19866933, -0.5828054, -0.07774857, 0.80888385, -2.05, 1.38, 3.6)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
 
 [node name="DecorMetalUpright" parent="Baggage/PileDecor" unique_id=1184267275 instance=ExtResource("8_metal")]
 transform = Transform3D(0.0699429, -0.9862942, 0.14943814, 0.997495, 0.0707372, 0, -0.010570835, 0.1490638, 0.9887711, -1.35, 0.33, 4.75)
-visible = false
 collision_layer = 32
 collision_mask = 0
 freeze = true
@@ -413,32 +336,18 @@ original_pile = NodePath("../Baggage")
 aircraft = NodePath("../Aircraft")
 service_door = NodePath("../Hangar/Architecture/Walls/RightFront")
 
-[node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "yard_gate", "aircraft", "shake", "rumble", "thud", "player_interaction", "hud", "tutorial_ui", "klaxon", "rattle", "unlock_sfx", "warning_siren", "hangar_lighting")]
+[node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "aircraft", "shake", "rumble", "thud")]
 process_mode = 1
 script = ExtResource("17_sequence")
 bag_root = NodePath("../Baggage")
 door = NodePath("../Hangar/Architecture/Walls/RightFront")
-yard_gate = NodePath("../Yard/Fence/GateAnim")
 aircraft = NodePath("../Aircraft")
 shake = NodePath("../Player/ShakePivot")
 rumble = NodePath("../AircraftRumble")
 thud = NodePath("../LandingThud")
-player_interaction = NodePath("../Player/ShakePivot/Camera3D/Interaction")
-hud = NodePath("../HUD")
-tutorial_ui = NodePath("../TutorialCoordinator")
-klaxon = NodePath("../KlaxonAudio")
-rattle = NodePath("../RattleAudio")
-unlock_sfx = NodePath("../DoorUnlockAudio")
-warning_siren = NodePath("../WarningSiren")
-hangar_lighting = NodePath("../Hangar/Lighting")
 
 [node name="UnlockTimer" type="Timer" parent="LandingSequence" unique_id=1244256556]
 unique_name_in_owner = true
-one_shot = true
-
-[node name="ApproachDelayTimer" type="Timer" parent="LandingSequence" unique_id=1892410789]
-unique_name_in_owner = true
-wait_time = 0.7
 one_shot = true
 
 [node name="AircraftRumble" type="AudioStreamPlayer" parent="." unique_id=254985244]
@@ -446,27 +355,6 @@ process_mode = 1
 stream = ExtResource("18_rumble")
 volume_db = -60.0
 bus = &"Ambience"
-
-[node name="KlaxonAudio" type="AudioStreamPlayer" parent="." unique_id=1892410721]
-process_mode = 1
-stream = ExtResource("28_klaxon")
-volume_db = -3.0
-bus = &"SFX"
-
-[node name="RattleAudio" type="AudioStreamPlayer" parent="." unique_id=1892410722]
-process_mode = 1
-stream = ExtResource("29_rattle")
-volume_db = -2.0
-bus = &"Ambience"
-
-[node name="DoorUnlockAudio" type="AudioStreamPlayer" parent="." unique_id=1892410723]
-process_mode = 1
-stream = ExtResource("30_unlock_sfx")
-volume_db = -2.0
-bus = &"SFX"
-
-[node name="WarningSiren" parent="." unique_id=1892410724 instance=ExtResource("31_warning_siren")]
-transform = Transform3D(0, 0, 1.3, 0, 1.3, 0, -1.3, 0, 0, 3.92, 3.22, 4)
 
 [node name="LandingThud" type="AudioStreamPlayer3D" parent="." unique_id=1559595339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 8)
@@ -476,15 +364,7 @@ unit_size = 36.0
 max_distance = 500.0
 bus = &"SFX"
 
-[node name="TutorialWaypoints" type="Node3D" parent="." unique_id=1892410725]
-
-[node name="OutsideWaypoint" type="Marker3D" parent="TutorialWaypoints" unique_id=1892410726]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 1.15, 6.2)
-
-[node name="GateWaypoint" type="Marker3D" parent="TutorialWaypoints" unique_id=1892410727]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.15, 10.5)
-
-[node name="TutorialCoordinator" parent="." unique_id=1936725625 node_paths=PackedStringArray("player", "hud", "starter_case", "workbench", "board", "red_tube", "green_tube", "archive", "lift_button", "shelf", "sorting_operation", "landing_sequence", "exit_door", "aircraft", "outside_waypoint", "gate_waypoint", "airside_cart") instance=ExtResource("23_tutorial")]
+[node name="TutorialCoordinator" parent="." unique_id=1936725625 node_paths=PackedStringArray("player", "hud", "starter_case", "workbench", "board", "red_tube", "green_tube", "archive", "lift_button", "shelf", "sorting_operation") instance=ExtResource("23_tutorial")]
 unique_name_in_owner = true
 player = NodePath("../Player")
 hud = NodePath("../HUD")
@@ -497,12 +377,6 @@ archive = NodePath("../Hangar/Equipment/ArchiveLiftSystem")
 lift_button = NodePath("../Hangar/Equipment/RedButton")
 shelf = NodePath("../Hangar/Equipment/DisplayShelf")
 sorting_operation = NodePath("../SortingOperation")
-landing_sequence = NodePath("../LandingSequence")
-exit_door = NodePath("../Hangar/Architecture/Walls/RightFront")
-aircraft = NodePath("../Aircraft")
-outside_waypoint = NodePath("../TutorialWaypoints/OutsideWaypoint")
-gate_waypoint = NodePath("../TutorialWaypoints/GateWaypoint")
-airside_cart = NodePath("../TerminalBaggageCart")
 
 [node name="BenchHints" parent="TutorialCoordinator" index="2" unique_id=939268374 node_paths=PackedStringArray("interaction", "workbench")]
 interaction = NodePath("../../Player/ShakePivot/Camera3D/Interaction")
@@ -533,7 +407,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0.05, 4)
 unique_name_in_owner = true
 wait_time = 0.42
 
-[connection signal="interior_changed" from="Hangar/WorldEnvironment" to="TutorialCoordinator" method="_on_interior_changed"]
 [connection signal="cargo_ready" from="Aircraft" to="LandingSequence" method="_finish_arrival"]
 [connection signal="inspection_changed" from="Player" to="HUD" method="show_inspection"]
 [connection signal="baggage_docked_on_workbench" from="Player/ShakePivot/Camera3D/Interaction" to="TutorialCoordinator" method="_on_docked"]
@@ -553,7 +426,6 @@ wait_time = 0.42
 [connection signal="workbench_bag_summoned" from="SortingOperation" to="TutorialCoordinator" method="_on_summoned"]
 [connection signal="sequence_finished" from="LandingSequence" to="SortingOperation" method="_on_aircraft_unloaded"]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
-[connection signal="timeout" from="LandingSequence/ApproachDelayTimer" to="LandingSequence" method="_on_approach_delay_timeout"]
 [connection signal="manual_open_changed" from="TutorialCoordinator" to="Player" method="set_field_manual_open"]
 [connection signal="finished" from="ArrivalIntro" to="." method="_on_arrival_intro_finished"]
 [connection signal="timeout" from="ArrivalIntro/IntroStepTimer" to="ArrivalIntro" method="_on_intro_step"]

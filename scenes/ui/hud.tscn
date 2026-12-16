@@ -38,12 +38,6 @@
 [ext_resource type="Texture2D" uid="uid://bve58kx8s3g12" path="res://assets/textures/ui/tech_tree/ink_splatter.png" id="37_ink_splatter"]
 [ext_resource type="Texture2D" uid="uid://dwcoljb51mjyf" path="res://assets/textures/ui/tech_tree/torn_header_strip.png" id="38_torn_strip"]
 [ext_resource type="Texture2D" uid="uid://b0bonid154aab" path="res://assets/textures/ui/tech_tree/kraft_board_albedo.png" id="39_kraft"]
-[ext_resource type="Script" path="res://scenes/ui/hud_balance.gd" id="40_hud_balance"]
-[ext_resource type="Script" path="res://scenes/ui/hud_notifications.gd" id="41_hud_notifications"]
-[ext_resource type="Script" path="res://scenes/ui/hud_tool_hotbar.gd" id="42_hud_hotbar"]
-[ext_resource type="Script" path="res://scenes/ui/hud_pause_menu.gd" id="43_hud_pause"]
-[ext_resource type="Script" path="res://scenes/ui/hud_context_display.gd" id="44_hud_context"]
-[ext_resource type="PackedScene" path="res://scenes/ui/mission_banner.tscn" id="45_mission_banner"]
 
 [sub_resource type="StyleBoxFlat" id="ToolSlotNormalStyle"]
 bg_color = Color(0.11, 0.095, 0.08, 0.9)
@@ -462,7 +456,6 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 mouse_filter = 2
 theme_override_constants/separation = 0
-script = ExtResource("44_hud_context")
 
 [node name="ContextPanel" type="PanelContainer" parent="Layout/Rows/BodyArea/ContextDock" unique_id=1511144487]
 unique_name_in_owner = true
@@ -640,7 +633,6 @@ pivot_offset = Vector2(130, 34)
 mouse_filter = 2
 theme = ExtResource("2_theme")
 theme_override_styles/panel = SubResource("ToolBarPanelStyle")
-script = ExtResource("42_hud_hotbar")
 
 [node name="TrayGrain" type="TextureRect" parent="ToolHotbar" unique_id=1745201999]
 modulate = Color(0.9, 0.82, 0.7, 0.24)
@@ -963,6 +955,13 @@ theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "DOSSIER"
 
+[node name="SubLabel" type="Label" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row/Labels" unique_id=678494284]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.24, 0.14, 0.92)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 9
+text = "BUY UPGRADES"
+
 [node name="Keycap" type="PanelContainer" parent="TechTreeHudBadge/TechTreeHudBtn/ContentPad/Row" unique_id=1859839437]
 layout_mode = 2
 size_flags_vertical = 4
@@ -1003,7 +1002,6 @@ pivot_offset = Vector2(76, 26)
 mouse_filter = 2
 theme = ExtResource("33_paper_theme")
 theme_override_styles/panel = SubResource("BalanceCardStyle")
-script = ExtResource("40_hud_balance")
 
 [node name="BalanceDecor" type="Control" parent="BalanceCard" unique_id=671028729]
 layout_mode = 2
@@ -1063,6 +1061,13 @@ size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = -2
 
+[node name="BalanceTitle" type="Label" parent="BalanceCard/Row/Labels" unique_id=1686878783]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.3, 0.17, 0.92)
+theme_override_fonts/font = ExtResource("24_mono_bold")
+theme_override_font_sizes/font_size = 9
+text = "SHIFT FUNDS"
+
 [node name="HudBalanceLabel" type="Label" parent="BalanceCard/Row/Labels" unique_id=1168577740]
 unique_name_in_owner = true
 layout_mode = 2
@@ -1095,7 +1100,6 @@ grow_horizontal = 2
 pivot_offset = Vector2(210, 37)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("AchievementToastStyle")
-script = ExtResource("41_hud_notifications")
 
 [node name="Row" type="HBoxContainer" parent="AchievementToast" unique_id=606257267]
 layout_mode = 2
@@ -1123,7 +1127,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.78, 0.36, 1)
 theme_override_fonts/font = ExtResource("24_mono_bold")
 theme_override_font_sizes/font_size = 10
-text = "ACHIEVEMENT"
+text = "COMMENDATION UNLOCKED"
 
 [node name="AchievementToastTitle" type="Label" parent="AchievementToast/Row/TextCol" unique_id=657758941]
 unique_name_in_owner = true
@@ -1224,9 +1228,6 @@ text = "\"I don't know how to use this, I'm not a hacker.\""
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MissionBanner" parent="." unique_id=1984312055 instance=ExtResource("45_mission_banner")]
-unique_name_in_owner = true
-
 [node name="LockpickSkillCheck" parent="." unique_id=1769889250 instance=ExtResource("29_skill_check")]
 unique_name_in_owner = true
 
@@ -1244,7 +1245,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("14_folder_theme")
 color = Color(0.04, 0.05, 0.06, 0.85)
-script = ExtResource("43_hud_pause")
 
 [node name="Center" type="CenterContainer" parent="PauseOverlay" unique_id=1993498549]
 layout_mode = 1
@@ -1256,7 +1256,7 @@ grow_vertical = 2
 
 [node name="FolderWrapper" type="VBoxContainer" parent="PauseOverlay/Center" unique_id=1030976650]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(792, 676)
+custom_minimum_size = Vector2(792, 573)
 layout_mode = 2
 theme_override_constants/separation = 0
 
@@ -1321,7 +1321,6 @@ vertical_alignment = 1
 
 [node name="FolderBody" type="PanelContainer" parent="PauseOverlay/Center/FolderWrapper" unique_id=892658020]
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_styles/panel = SubResource("FolderBodyStyle")
 
 [node name="CardboardTexture" type="TextureRect" parent="PauseOverlay/Center/FolderWrapper/FolderBody" unique_id=2136867694]
@@ -1459,13 +1458,13 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Content" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet" unique_id=14080703]
-custom_minimum_size = Vector2(668, 552)
+custom_minimum_size = Vector2(668, 449)
 layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="PausePage" type="VBoxContainer" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=239017510]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(668, 552)
+custom_minimum_size = Vector2(668, 449)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 26
@@ -1527,12 +1526,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.29, 0.19, 0.12, 1)
 button_pressed = true
-text = "Tutorial hints"
+text = "Show Tutorial Hints"
 
 [node name="SettingsMenu" parent="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content" unique_id=2035281209 instance=ExtResource("12_settings")]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(668, 552)
+custom_minimum_size = Vector2(668, 449)
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -1578,8 +1577,8 @@ texture = ExtResource("15_paperclip")
 expand_mode = 1
 stretch_mode = 5
 
-[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/ResumeButton" to="PauseOverlay" method="_on_resume_pressed"]
-[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/SettingsButton" to="PauseOverlay" method="_on_settings_pressed"]
-[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/QuitButton" to="PauseOverlay" method="_on_quit_pressed"]
-[connection signal="toggled" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/PauseTutorialHints" to="PauseOverlay" method="_on_pause_tutorial_hints_toggled"]
-[connection signal="closed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/SettingsMenu" to="PauseOverlay" method="_on_settings_closed"]
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/PausePage/Actions/PauseTutorialHints" to="." method="_on_pause_tutorial_hints_toggled"]
+[connection signal="closed" from="PauseOverlay/Center/FolderWrapper/FolderBody/PaperMargin/PaperSheet/Content/SettingsMenu" to="." method="_on_settings_closed"]

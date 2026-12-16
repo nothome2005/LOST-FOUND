@@ -15,6 +15,8 @@ signal quit_requested
 @onready var about_button: Button = %AboutButton
 @onready var quit_button: Button = %QuitButton
 
+@onready var hover_sfx: AudioStreamPlayer = %HoverSFX
+@onready var click_sfx: AudioStreamPlayer = %ClickSFX
 
 var _btn_labels: Dictionary = {}
 
@@ -33,10 +35,15 @@ func _setup_button(btn: Button, target_signal: Signal) -> void:
 
 	btn.mouse_entered.connect(func():
 		btn.text = "->  " + raw_text
+		if hover_sfx != null and hover_sfx.stream != null:
+			hover_sfx.pitch_scale = randf_range(0.95, 1.05)
+			hover_sfx.play()
 	)
 	btn.mouse_exited.connect(func():
 		btn.text = raw_text
 	)
 	btn.pressed.connect(func():
+		if click_sfx != null and click_sfx.stream != null:
+			click_sfx.play()
 		target_signal.emit()
 	)

@@ -12,10 +12,3 @@
 
 # Python caches from the asset processing scripts
 __pycache__/
-
-# Local-only editor plugin (distributed separately as GitHub Release ZIP)
-/addons/lost_found_studio/
-/_DevTest/test_lost_found_studio.gd
-/_DevTest/test_lost_found_studio.gd.uid
-/_DevTest/screenshots/lost_found_studio_*.png
-/lost_found_studio_*.zip

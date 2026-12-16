@@ -9,16 +9,11 @@
 [ext_resource type="Script" uid="uid://027rxrwa5qq8" path="res://scenes/player/footstep_audio.gd" id="7_footsteps"]
 [ext_resource type="AudioStream" uid="uid://cyonfgvcd4yk7" path="res://resources/audio/footsteps_soft.tres" id="8_soft_steps"]
 [ext_resource type="AudioStream" uid="uid://dy7m5vwrxl56r" path="res://resources/audio/footsteps_metal.tres" id="9_metal_steps"]
-[ext_resource type="AudioStream" path="res://resources/audio/footsteps_soft_run.tres" id="15_soft_run_steps"]
-[ext_resource type="AudioStream" path="res://resources/audio/footsteps_metal_run.tres" id="16_metal_run_steps"]
 [ext_resource type="AudioStream" uid="uid://uiatio4lscrl" path="res://resources/audio/cloth_swishes.tres" id="10_cloth_swishes"]
 [ext_resource type="Script" uid="uid://b0fnpayc6kysj" path="res://scenes/player/walk_bob.gd" id="11_walk_bob"]
 [ext_resource type="PackedScene" uid="uid://d1a4sxa5j6dbk" path="res://scenes/automation/inspection_toolkit.tscn" id="equipment_tools"]
 [ext_resource type="PackedScene" uid="uid://cy26a21w584ii" path="res://scenes/effects/lid_slam_air.tscn" id="lid_air"]
 [ext_resource type="PackedScene" uid="uid://d2fqal5e350qo" path="res://scenes/effects/manual_find_feedback.tscn" id="manual_marks"]
-[ext_resource type="Script" path="res://scenes/player/carry_component.gd" id="12_carry"]
-[ext_resource type="Script" path="res://scenes/player/workbench_inspector_component.gd" id="13_inspector"]
-[ext_resource type="Script" path="res://scenes/player/interaction_placement.gd" id="14_placement"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.28
@@ -60,15 +55,6 @@ script = ExtResource("2_interaction")
 carry_anchor = NodePath("../CarryAnchor")
 carry_clearance = NodePath("../CarryClearance")
 lock_ray = NodePath("../LockRay")
-
-[node name="CarryComponent" type="Node" parent="ShakePivot/Camera3D/Interaction"]
-script = ExtResource("12_carry")
-
-[node name="WorkbenchInspectorComponent" type="Node" parent="ShakePivot/Camera3D/Interaction"]
-script = ExtResource("13_inspector")
-
-[node name="InteractionPlacement" type="Node" parent="ShakePivot/Camera3D/Interaction"]
-script = ExtResource("14_placement")
 
 [node name="LockRay" type="RayCast3D" parent="ShakePivot/Camera3D" unique_id=917692507]
 target_position = Vector3(0, 0, -3.2)
@@ -140,15 +126,12 @@ mouse_filter = 2
 unique_name_in_owner = true
 script = ExtResource("5_aim_assist")
 
-[node name="Footsteps" type="Node3D" parent="." unique_id=1101402310 node_paths=PackedStringArray("soft_steps", "soft_run_steps", "metal_steps", "metal_run_steps", "floor_ray", "step_timer", "walk_bob")]
+[node name="Footsteps" type="Node3D" parent="." unique_id=1101402310 node_paths=PackedStringArray("soft_steps", "metal_steps", "floor_ray", "step_timer")]
 script = ExtResource("7_footsteps")
 soft_steps = NodePath("SoftSteps")
-soft_run_steps = NodePath("SoftRunSteps")
 metal_steps = NodePath("MetalSteps")
-metal_run_steps = NodePath("MetalRunSteps")
 floor_ray = NodePath("FloorRay")
 step_timer = NodePath("StepTimer")
-walk_bob = NodePath("../WalkBob")
 
 [node name="SoftSteps" type="AudioStreamPlayer3D" parent="Footsteps" unique_id=43605529]
 stream = ExtResource("8_soft_steps")
@@ -157,23 +140,9 @@ unit_size = 1.4
 max_distance = 18.0
 bus = &"SFX"
 
-[node name="SoftRunSteps" type="AudioStreamPlayer3D" parent="Footsteps"]
-stream = ExtResource("15_soft_run_steps")
-volume_db = -6.0
-unit_size = 1.4
-max_distance = 18.0
-bus = &"SFX"
-
 [node name="MetalSteps" type="AudioStreamPlayer3D" parent="Footsteps" unique_id=750406995]
 stream = ExtResource("9_metal_steps")
 volume_db = -9.0
-unit_size = 1.4
-max_distance = 18.0
-bus = &"SFX"
-
-[node name="MetalRunSteps" type="AudioStreamPlayer3D" parent="Footsteps"]
-stream = ExtResource("16_metal_run_steps")
-volume_db = -8.0
 unit_size = 1.4
 max_distance = 18.0
 bus = &"SFX"

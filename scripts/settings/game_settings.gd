@@ -27,7 +27,7 @@ var frame_rate: int = 0
 var vsync_enabled: bool = true
 var fullscreen_enabled: bool = false
 var visual_style_id: StringName = &"original"
-var cloud_style: int = CloudStyle.CIRRUS
+var cloud_style: int = CloudStyle.CLEAR
 var enhanced_lighting: bool = false
 var secrets_enabled: bool = true
 var secret_event_chances: Dictionary[StringName, float] = {}
@@ -195,7 +195,7 @@ func _load_settings() -> void:
 	vsync_enabled = PROFILE.default_vsync
 	fullscreen_enabled = PROFILE.default_fullscreen
 	visual_style_id = PROFILE.default_visual_style
-	cloud_style = CloudStyle.CIRRUS
+	cloud_style = CloudStyle.CLEAR
 	enhanced_lighting = PROFILE.default_enhanced_lighting
 	secrets_enabled = true
 	for bus_name: StringName in AUDIO_BUSES:
@@ -222,7 +222,7 @@ func _load_settings() -> void:
 	fullscreen_enabled = bool(config.get_value("video", "fullscreen", PROFILE.default_fullscreen))
 	var resolved_style: VisualStylePreset = STYLE_CATALOG.get_preset(StringName(String(config.get_value("video", "visual_style", String(PROFILE.default_visual_style)))))
 	visual_style_id = resolved_style.id if resolved_style != null else PROFILE.default_visual_style
-	cloud_style = _resolve_cloud_style(config.get_value("video", "cloud_style", CloudStyle.CIRRUS))
+	cloud_style = _resolve_cloud_style(config.get_value("video", "cloud_style", CloudStyle.CLEAR))
 	enhanced_lighting = bool(config.get_value("video", "enhanced_lighting", PROFILE.default_enhanced_lighting))
 	secrets_enabled = bool(config.get_value("secrets", "enabled", true))
 	for def: Dictionary in PROFILE.secret_events:
@@ -231,7 +231,7 @@ func _load_settings() -> void:
 
 
 func _resolve_cloud_style(value: Variant) -> int:
-	return value if (value is int and value >= CloudStyle.CLEAR and value <= CloudStyle.OVERCAST) else CloudStyle.CIRRUS
+	return value if (value is int and value >= CloudStyle.CLEAR and value <= CloudStyle.OVERCAST) else CloudStyle.CLEAR
 
 
 func _ensure_audio_buses() -> void:

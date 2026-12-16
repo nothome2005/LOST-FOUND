@@ -98,7 +98,6 @@ style_locked = SubResource("StyleLocked")
 style_selected = SubResource("StyleSelected")
 
 [node name="CardHBox" type="HBoxContainer" parent="." unique_id=1350914961]
-alignment = 1
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
@@ -120,20 +119,19 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EntryDetails" type="VBoxContainer" parent="CardHBox" unique_id=1374528305]
-unique_name_in_owner = true
+[node name="VBox" type="VBoxContainer" parent="CardHBox" unique_id=1374528305]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="TopRow" type="HBoxContainer" parent="CardHBox/EntryDetails" unique_id=1318212674]
+[node name="TopRow" type="HBoxContainer" parent="CardHBox/VBox" unique_id=1318212674]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="TitleLabel" type="Label" parent="CardHBox/EntryDetails/TopRow" unique_id=1660141524]
+[node name="TitleLabel" type="Label" parent="CardHBox/VBox/TopRow" unique_id=1660141524]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -143,7 +141,7 @@ theme_override_font_sizes/font_size = 13
 text = "Entry Title"
 text_overrun_behavior = 3
 
-[node name="BadgeLabel" type="Label" parent="CardHBox/EntryDetails/TopRow" unique_id=1440254037]
+[node name="BadgeLabel" type="Label" parent="CardHBox/VBox/TopRow" unique_id=1440254037]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.18, 0.14, 0.1, 1)
@@ -151,7 +149,7 @@ theme_override_fonts/font = ExtResource("3_mono_bold")
 theme_override_font_sizes/font_size = 12
 text = "15 CR"
 
-[node name="StatusLabel" type="Label" parent="CardHBox/EntryDetails" unique_id=2085959376]
+[node name="StatusLabel" type="Label" parent="CardHBox/VBox" unique_id=2085959376]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.41, 0.22, 1)
@@ -159,7 +157,7 @@ theme_override_fonts/font = ExtResource("3_mono_bold")
 theme_override_font_sizes/font_size = 11
 text = "[ CATALOGED ]"
 
-[node name="SubLabel" type="Label" parent="CardHBox/EntryDetails" unique_id=1967363231]
+[node name="SubLabel" type="Label" parent="CardHBox/VBox" unique_id=1967363231]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.16, 0.12, 1)

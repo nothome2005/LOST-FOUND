@@ -23,6 +23,7 @@ signal purchase_requested(product_id: StringName)
 @onready var _price_label: Label = %PriceLabel
 @onready var _warning_label: Label = %WarningLabel
 @onready var _stamp_label: Label = %StampLabel
+@onready var _category_label: Label = %CategoryLabel
 @onready var _icon_rect: TextureRect = %IconRect
 @onready var _hit_button: Button = %HitButton
 @onready var _economy: DirectiveEconomy = get_node_or_null("/root/Directives") as DirectiveEconomy
@@ -42,6 +43,7 @@ func _ready() -> void:
 	assert(_product != null, "TechTreeNode has invalid product_id: %s" % product_id)
 	_title_label.text = _product.display_name
 	_price_label.text = "%d CR" % _product.price
+	_category_label.text = _product.category
 	_warning_label.visible = not note_warning.is_empty()
 	_warning_label.text = "⚠ " + note_warning
 	pivot_offset = size * 0.5
@@ -104,19 +106,19 @@ func refresh_state() -> void:
 	match state_key:
 		&"owned":
 			_apply_card_style(style_vacuum_ready if is_vacuum else style_owned)
-			_stamp_label.text = "INSTALLED"
+			_stamp_label.text = "[ INSTALLED ]"
 			_stamp_label.modulate = Color(0.61, 0.32, 0.05, 1.0)
 			_icon_rect.texture = icon_texture
 			_icon_rect.modulate = Color.WHITE
 		&"dismantled":
 			_apply_card_style(style_dismantled)
-			_stamp_label.text = "DISMANTLED"
+			_stamp_label.text = "[ DISMANTLED ]"
 			_stamp_label.modulate = Color(0.65, 0.18, 0.15, 1.0)
 			_icon_rect.texture = icon_texture
 			_icon_rect.modulate = Color(0.85, 0.75, 0.72, 0.9)
 		&"ready":
 			_apply_card_style(style_vacuum_ready if is_vacuum else style_ready)
-			_stamp_label.text = "AVAILABLE"
+			_stamp_label.text = "[ AVAILABLE ]"
 			_stamp_label.modulate = Color(0.11, 0.41, 0.22, 1.0)
 			_icon_rect.texture = icon_texture
 			_icon_rect.modulate = Color.WHITE

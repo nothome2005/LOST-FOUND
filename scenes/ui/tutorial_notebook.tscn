@@ -360,7 +360,6 @@ horizontal_alignment = 1
 
 [node name="StepSubtitleLabel" type="Label" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox" unique_id=1365783253]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.28, 0.22, 0.17, 1)
 theme_override_fonts/font = ExtResource("14_font_bold")
@@ -411,7 +410,6 @@ expand = true
 loop = true
 
 [node name="MediaBadge" type="PanelContainer" parent="RightDock/HangingRig/TopHalfContainer/TopPageContent/VBox/PreviewFrame/PreviewStack" unique_id=1438720390]
-visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -580,7 +578,6 @@ theme_override_constants/separation = 6
 
 [node name="InstructionsHeadingLabel" type="RichTextLabel" parent="RightDock/HangingRig/BottomHalfFlip/BottomSubViewport/BottomPageRoot/BottomMargin/BottomVBox" unique_id=557191828]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.14, 0.1, 0.07, 1)

@@ -332,7 +332,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="FolderWrapper" type="VBoxContainer" parent="SettingsLayer/Center" unique_id=1827866470]
-custom_minimum_size = Vector2(720, 552)
+custom_minimum_size = Vector2(720, 520)
 layout_mode = 2
 theme = ExtResource("9_folder_theme")
 
@@ -401,14 +401,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.15, 0.11, 0.08, 1)
 theme_override_fonts/font = ExtResource("10_font_bold")
 theme_override_font_sizes/font_size = 28
-text = "LOST & FOUND"
+text = "LOST & FOUND: LOST BAGGAGE SERVICE"
 
 [node name="Subtitle" type="Label" parent="AboutLayer/Center/AboutPanel/Margin/VBox/HeaderRow/HeaderText" unique_id=1534562946]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.32, 0.25, 1)
 theme_override_fonts/font = ExtResource("11_font")
 theme_override_font_sizes/font_size = 18
-text = "TERMINAL 04"
+text = "VERSION 4.8  ·  AVIATION SECURITY DEPARTMENT"
 
 [node name="Divider" type="ColorRect" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=265564966]
 custom_minimum_size = Vector2(0, 2)
@@ -422,11 +422,14 @@ theme_override_colors/default_color = Color(0.2, 0.16, 0.12, 1)
 theme_override_fonts/normal_font = ExtResource("11_font")
 theme_override_font_sizes/normal_font_size = 17
 bbcode_enabled = true
-text = "Inspect lost luggage. Check the board for banned items.
+text = "Welcome to the airport sorting terminal.
+Your task is to inspect unclaimed luggage, identify contraband according to Security Service circulars, and process valuables.
 
-[b]WASD[/b]  Move     [b]Shift[/b]  Sprint
-[b]E[/b]  Interact     [b]LMB[/b]  Open locks
-[b]Tab[/b]  Dossier     [b]Esc[/b]  Pause"
+[b]CONTROLS:[/b]
+  · [b]W, A, S, D[/b] — Move around the hangar
+  · [b]Shift[/b] — Sprint
+  · [b]E / LMB[/b] — Interact / Pick up item / Open lock
+  · [b]Esc[/b] — Pause and Service Dossier"
 
 [node name="AboutCloseButton" type="Button" parent="AboutLayer/Center/AboutPanel/Margin/VBox" unique_id=155837109]
 unique_name_in_owner = true
@@ -481,14 +484,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.15, 0.11, 0.08, 1)
 theme_override_fonts/font = ExtResource("10_font_bold")
 theme_override_font_sizes/font_size = 26
-text = "SECRET EVENTS"
+text = "CLASSIFIED SECRETS & ANOMALY EVENTS"
 
 [node name="Subtitle" type="Label" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=1969023064]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.32, 0.25, 1)
 theme_override_fonts/font = ExtResource("11_font")
 theme_override_font_sizes/font_size = 16
-text = "Chance per shift"
+text = "Toggle crossover events and tune their spawn probabilities per shift."
 
 [node name="Divider" type="ColorRect" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=603952630]
 custom_minimum_size = Vector2(0, 2)
@@ -502,7 +505,7 @@ theme_override_colors/font_color = Color(0.15, 0.11, 0.08, 1)
 theme_override_fonts/font = ExtResource("10_font_bold")
 theme_override_font_sizes/font_size = 18
 button_pressed = true
-text = "Enable crossovers"
+text = "Enable Secret Crossover Events"
 
 [node name="SecretsList" type="VBoxContainer" parent="SecretsLayer/Center/SecretsPanel/Margin/VBox" unique_id=1677970617]
 unique_name_in_owner = true

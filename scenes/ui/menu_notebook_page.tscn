@@ -5,6 +5,8 @@
 [ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="3_font"]
 [ext_resource type="Texture2D" uid="uid://woc2i3cx840m" path="res://assets/textures/ui/coffee_ring.png" id="4_coffee"]
 [ext_resource type="Texture2D" uid="uid://blexwa7i33yqk" path="res://assets/textures/ui/stamp_seal.png" id="5_stamp"]
+[ext_resource type="AudioStream" uid="uid://dht51mwekx21v" path="res://resources/audio/latch_clicks.tres" id="6_hover_sfx"]
+[ext_resource type="AudioStream" uid="uid://hrttjrgyfp07" path="res://resources/audio/lock_unlocks.tres" id="7_click_sfx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
 
@@ -112,7 +114,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.38, 0.3, 0.24, 1)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 21
-text = "TERMINAL 04"
+text = "LOST & FOUND SERVICE"
 
 [node name="HeaderDivider" type="ColorRect" parent="ContentContainer/VBox" unique_id=892847458]
 custom_minimum_size = Vector2(0, 3)
@@ -211,4 +213,16 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.42, 0.35, 0.28, 0.8)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 17
-text = "AN-225   ·   SECTOR 02"
+text = "[ ⚷ ]  KEYS: 12 PCS   ·   [ 🔒 ]  SAFE LOCK
+FLIGHT: AN-225   ·   INSPECTION SECTOR #2
+ATTENTION: VERIFY TAGS WITH SECURITY DIRECTIVES"
+
+[node name="HoverSFX" type="AudioStreamPlayer" parent="." unique_id=1073425855]
+unique_name_in_owner = true
+stream = ExtResource("6_hover_sfx")
+volume_db = -8.0
+
+[node name="ClickSFX" type="AudioStreamPlayer" parent="." unique_id=310306323]
+unique_name_in_owner = true
+stream = ExtResource("7_click_sfx")
+volume_db = -4.0

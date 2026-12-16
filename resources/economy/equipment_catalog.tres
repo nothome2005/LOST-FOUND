@@ -217,23 +217,6 @@ price = 65
 category = "Amenities"
 description = "Adds a toggleable working desk fan and souvenirs to the hangar counter."
 
-[sub_resource type="Resource" id="Product_22"]
-script = ExtResource("1")
-id = &"cart_bay_2"
-display_name = "Cart · Extension Bay I"
-price = 220
-category = "Logistics"
-description = "Inserts a modular center bay into the Terminal Cart outside the yard gate, extending the bed to ~1.97 m for larger free-form stacks."
-
-[sub_resource type="Resource" id="Product_23"]
-script = ExtResource("1")
-id = &"cart_bay_3"
-display_name = "Cart · Extension Bay II"
-price = 480
-category = "Logistics"
-required_equipment = &"cart_bay_2"
-description = "Inserts a second modular center bay into the Terminal Cart, extending the bed to ~2.62 m."
-
 [resource]
 script = ExtResource("2")
-products = Array[ExtResource("1")]([SubResource("Product_0"), SubResource("Product_1"), SubResource("Product_2"), SubResource("Product_3"), SubResource("Product_4"), SubResource("Product_conveyor"), SubResource("Product_5"), SubResource("Product_6"), SubResource("Product_7"), SubResource("Product_8"), SubResource("Product_9"), SubResource("Product_10"), SubResource("Product_11"), SubResource("Product_12"), SubResource("Product_13"), SubResource("Product_14"), SubResource("Product_15"), SubResource("Product_16"), SubResource("Product_17"), SubResource("Product_18"), SubResource("Product_19"), SubResource("Product_20"), SubResource("Product_21"), SubResource("Product_22"), SubResource("Product_23")])
+products = Array[ExtResource("1")]([SubResource("Product_0"), SubResource("Product_1"), SubResource("Product_2"), SubResource("Product_3"), SubResource("Product_4"), SubResource("Product_conveyor"), SubResource("Product_5"), SubResource("Product_6"), SubResource("Product_7"), SubResource("Product_8"), SubResource("Product_9"), SubResource("Product_10"), SubResource("Product_11"), SubResource("Product_12"), SubResource("Product_13"), SubResource("Product_14"), SubResource("Product_15"), SubResource("Product_16"), SubResource("Product_17"), SubResource("Product_18"), SubResource("Product_19"), SubResource("Product_20"), SubResource("Product_21")])
