@@ -980,8 +980,20 @@ def engine(side, slot, span, z, label):
         (y + 3.72, x, z, 0.56, 0.56),
         (y + 4.15, x, z, 0.18, 0.18),
     ], parent, "DARK_GREY")
-    join_objects([shell, fan, blades, spinner, core],
-                 f"{label}_Engine_{slot}_NacelleAndFan", parent, True)
+    if "--flight-variant" in sys.argv:
+        join_objects([shell, fan, core],
+                     f"{label}_Engine_{slot}_Nacelle", parent, True)
+        rotor = join_objects([blades, spinner],
+                             f"FanRotor_{label}_{slot}", parent, True)
+        # Center rotor origin on the exact turbine shaft so local Z rotation in Godot spins cleanly.
+        rotor_center = Vector((x, y - 2.55, z))
+        for v in rotor.data.vertices:
+            v.co -= rotor_center
+        rotor.location = rotor_center
+        print(f"ENGINE_EXHAUST {label}_{slot} godot_xyz=({x:.2f}, {z:.2f}, {-(y + 3.9):.2f})")
+    else:
+        join_objects([shell, fan, blades, spinner, core],
+                     f"{label}_Engine_{slot}_NacelleAndFan", parent, True)
 
     # The top section is inside the wing. The foot follows the shoulder of the nacelle.
     upper_end = min(leading + 4.55, trailing - 0.35)
@@ -1195,6 +1207,22 @@ def _merge_aircraft_meshes():
             p = p.parent
         return False
 
+    flight_variant = "--flight-variant" in sys.argv
+    gear_root = bpy.data.objects.get("LandingGear_Extended")
+
+    def is_under_gear(obj):
+        p = obj.parent
+        while p is not None:
+            if p == gear_root:
+                return True
+            p = p.parent
+        return False
+
+    if flight_variant and gear_root is not None:
+        for obj in list(model_collection.objects):
+            if obj.type == "MESH" and is_under_gear(obj) and "Sponson" not in obj.name:
+                bpy.data.objects.remove(obj, do_unlink=True)
+
     # Bake all modifiers and convert any non-mesh geometry in model_collection
     for obj in list(model_collection.objects):
         if obj.type in ("MESH", "CURVE", "FONT", "SURFACE"):
@@ -1206,8 +1234,10 @@ def _merge_aircraft_meshes():
 
     bpy.context.view_layer.update()
 
+    fan_rotors = [o for o in model_collection.objects if o.type == "MESH" and o.name.startswith("FanRotor_")]
+    fan_set = set(fan_rotors)
     ramp_meshes = [o for o in model_collection.objects if o.type == "MESH" and is_under_ramp(o)]
-    airframe_meshes = [o for o in model_collection.objects if o.type == "MESH" and not is_under_ramp(o)]
+    airframe_meshes = [o for o in model_collection.objects if o.type == "MESH" and not is_under_ramp(o) and o not in fan_set]
 
     def _join_into(meshes, name, parent):
         if not meshes:
@@ -1227,6 +1257,10 @@ def _merge_aircraft_meshes():
 
     _join_into(ramp_meshes, "RampMesh", ramp_hinge)
     _join_into(airframe_meshes, "AirframeMesh", root)
+    for rotor in fan_rotors:
+        pose = rotor.matrix_world.copy()
+        rotor.parent = root
+        rotor.matrix_world = pose
 
     # Only the hinge is animated by the Godot scene.
     keep = {root, ramp_hinge}
@@ -1235,7 +1269,10 @@ def _merge_aircraft_meshes():
             bpy.data.objects.remove(obj, do_unlink=True)
 
 
-bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
+if "--flight-variant" in sys.argv:
+    EXPORT = EXPORT.with_name("an225_mriya_flight.glb")
+else:
+    bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
 _merge_aircraft_meshes()
 
 EXPORT.parent.mkdir(parents=True, exist_ok=True)

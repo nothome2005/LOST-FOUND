@@ -5,6 +5,10 @@ extends Node3D
 
 ## The aircraft has arrived and its ramp has finished lowering.
 signal cargo_ready
+## All cargo slots inside the hold have been completely excavated.
+signal hold_cleared
+## The player boarded the flight deck within the post-arrival escape window.
+signal cockpit_escape_triggered
 
 ## World position the aircraft occupies once it lands.
 @export var landing_position: Vector3 = Vector3(78, 0, 8)
@@ -27,11 +31,17 @@ signal cargo_ready
 ## Nose-up pitch flare angle at main-gear touchdown.
 @export_range(0.0, 12.0, 0.5, "suffix:deg") var flare_pitch_deg: float = 5.5
 
+@export_group("Endings")
+## Time window after arrival during which the cockpit bulkhead door can trigger the stowaway ending.
+@export_range(5.0, 600.0, 5.0, "suffix:s") var cockpit_escape_window: float = 300.0
+
 @onready var _animation: AnimationPlayer = %AnimationPlayer
 @onready var _engine_audio: AudioStreamPlayer3D = %EngineAudio
 @onready var _hydraulic_audio: AudioStreamPlayer3D = %HydraulicAudio
 @onready var _landing_light: SpotLight3D = %LandingLight
 @onready var _beacon_light: OmniLight3D = %AntiCollisionBeacon
+@onready var _cockpit_door: CockpitDoor = get_node_or_null("%CockpitDoor") as CockpitDoor
+@onready var _cockpit_escape_timer: Timer = get_node_or_null("%CockpitEscapeTimer") as Timer
 @onready var cargo_hold: Node3D = %CargoHoldBags
 @onready var cargo_exit: Marker3D = %CargoExit
 @onready var ramp_foot: Marker3D = %RampFoot
@@ -45,10 +55,15 @@ var cargo_accessible: bool = false
 var _base_rotation: Vector3 = Vector3.ZERO
 var _approach_tween: Tween
 var _beacon_tween: Tween
+var _hold_cleared: bool = false
+var _cockpit_escape_used: bool = false
 
 
 func _ready() -> void:
 	_base_rotation = rotation
+	var volume: CargoVolume = get_node_or_null("CargoHoldBags/CargoVolume") as CargoVolume
+	if volume != null and not volume.volume_emptied.is_connected(_on_cargo_volume_emptied):
+		volume.volume_emptied.connect(_on_cargo_volume_emptied)
 
 
 func _enter_tree() -> void:
@@ -194,30 +209,94 @@ func _on_ramp_animation_finished(clip: StringName) -> void:
 		cargo_ready.emit()
 
 
-## Finds a physical bag in the regular cargo hold or the exposed shell.
+## Reports whether a world-space point lies inside the aircraft cargo hold.
+func is_point_in_hold(world_pos: Vector3) -> bool:
+	var local: Vector3 = to_local(world_pos)
+	return absf(local.x) <= 3.1 and local.y >= 4.4 and local.y <= 9.8 and local.z >= -25.6 and local.z <= -1.2
+
+
+## Reports whether a world-space point lies on the lowered rear cargo ramp.
+func is_point_on_ramp(world_pos: Vector3) -> bool:
+	var local: Vector3 = to_local(world_pos)
+	return absf(local.x) <= 3.1 and local.y >= 0.6 and local.y <= 6.2 and local.z < -25.0 and local.z >= -38.5
+
+
+## Finds a physical bag in the regular cargo hold, loose touched bags in the hold, or the exposed shell.
 func nearest_cargo() -> BaggageBase:
 	if not cargo_accessible:
 		return null
+	var exit_pos: Vector3 = cargo_exit.global_position
+	var loose_nearest: BaggageBase = _nearest_loose_hold_bag(exit_pos)
+	if loose_nearest != null:
+		return loose_nearest
+
 	var nearest: BaggageBase
 	var closest: float = INF
 	for child: Node in cargo_hold.get_children():
 		var bag: BaggageBase = child as BaggageBase
 		if child is CargoVolume:
-			bag = (child as CargoVolume).nearest_exposed_bag(cargo_exit.global_position)
-		if not is_instance_valid(bag) or bag.is_queued_for_deletion() or bag.collision_layer == 0 or not bag.can_pick_up():
+			bag = (child as CargoVolume).nearest_exposed_bag(exit_pos)
+		if not _is_valid_cargo_bag(bag):
 			continue
-		if bag.inspection_view != null or bag.has_meta(&"automation_handled"):
-			continue
-		var distance: float = cargo_exit.global_position.distance_squared_to(bag.global_position)
+		var distance: float = exit_pos.distance_squared_to(bag.global_position)
 		if distance < closest:
 			closest = distance
 			nearest = bag
 	return nearest
 
 
+func _nearest_loose_hold_bag(origin: Vector3) -> BaggageBase:
+	var nearest: BaggageBase
+	var closest: float = INF
+	var tree: SceneTree = get_tree()
+	if tree != null:
+		var push_carts: Array[Node] = tree.get_nodes_in_group(&"push_cart")
+		for node: Node in tree.get_nodes_in_group(&"luggage"):
+			var bag: BaggageBase = node as BaggageBase
+			if not _is_valid_cargo_bag(bag) or bag.freeze or bag.has_meta(&"cargo_coord"):
+				continue
+			if not is_point_in_hold(bag.global_position):
+				continue
+			if _is_bag_on_cart(bag, push_carts):
+				continue
+			var distance: float = origin.distance_squared_to(bag.global_position)
+			if distance < closest:
+				closest = distance
+				nearest = bag
+		if nearest == null:
+			var optimizer: Node = tree.get_first_node_in_group(&"world_baggage_optimizer")
+			if optimizer != null and optimizer.has_method(&"claim_nearest_record_in_hold"):
+				return optimizer.call(&"claim_nearest_record_in_hold", self, origin) as BaggageBase
+	return nearest
+
+
+func _is_bag_on_cart(bag: BaggageBase, push_carts: Array[Node]) -> bool:
+	var cursor: Node = bag.get_parent()
+	while is_instance_valid(cursor):
+		if cursor.is_in_group(&"luggage_cart") or cursor.is_in_group(&"push_cart"):
+			return true
+		cursor = cursor.get_parent()
+	for cart: Node in push_carts:
+		if is_instance_valid(cart) and cart.has_method(&"is_bag_on_cart") and bool(cart.call(&"is_bag_on_cart", bag)):
+			return true
+	return false
+
+
+func _is_valid_cargo_bag(bag: BaggageBase) -> bool:
+	if not is_instance_valid(bag) or bag.is_queued_for_deletion() or not bag.visible or bag.collision_layer == 0:
+		return false
+	if bag.get_collision_layer_value(BaggageBase.PILE_DECOR_LAYER) or not bag.can_pick_up():
+		return false
+	if bag.inspection_view != null or bag.has_meta(&"automation_handled") or bag.has_meta(&"archive_in_transit"):
+		return false
+	if bag.freeze and bag.freeze_mode == RigidBody3D.FREEZE_MODE_KINEMATIC:
+		return false
+	return true
+
+
 ## Restocks the regular hold when its current consignment has been unloaded.
 func replenish_hold() -> void:
-	if not cargo_accessible or shipment_scenes.is_empty():
+	if _hold_cleared or not cargo_accessible or shipment_scenes.is_empty():
 		return
 	for child: Node in cargo_hold.get_children():
 		if child is CargoVolume or (child is BaggageBase and not child.is_queued_for_deletion()):
@@ -229,3 +308,70 @@ func replenish_hold() -> void:
 		bag.shipment_seed = -1
 		bag.position = cargo_hold.to_local(_shipment_row.to_global(Vector3(lateral_offset, 0, 0)))
 		cargo_hold.add_child(bag)
+
+
+## Opens the 5-minute window to board the cockpit bulkhead right after arrival.
+func start_cockpit_escape_window() -> void:
+	if _cockpit_escape_used:
+		return
+	if _cockpit_door != null:
+		_cockpit_door.escape_available = true
+	if _cockpit_escape_timer != null:
+		_cockpit_escape_timer.start(cockpit_escape_window)
+
+
+## Reports whether the secret cockpit bulkhead escape is currently open.
+func is_cockpit_escape_available() -> bool:
+	return _cockpit_door != null and _cockpit_door.escape_available and not _cockpit_escape_used
+
+
+## Reports whether all cargo slots inside the aircraft hold have been cleared.
+func is_hold_cleared() -> bool:
+	return _hold_cleared
+
+
+## Accelerates the empty aircraft down the runway and lifts off into the sky.
+func animate_takeoff(rollout_time: float = 4.2, climb_time: float = 5.5) -> void:
+	if _approach_tween != null:
+		_approach_tween.kill()
+	if _beacon_tween != null:
+		_beacon_tween.kill()
+	_start_approach_lights(rollout_time + climb_time)
+	if is_instance_valid(_engine_audio):
+		if not _engine_audio.playing:
+			_engine_audio.play()
+		var eng_tw: Tween = create_tween().set_parallel(true)
+		eng_tw.tween_property(_engine_audio, "volume_db", 2.0, rollout_time * 0.7)
+		eng_tw.tween_property(_engine_audio, "pitch_scale", 1.24, rollout_time)
+
+	var rotate_pos: Vector3 = global_position + Vector3(82.0, 0.0, 0.0)
+	var liftoff_pos: Vector3 = rotate_pos + Vector3(135.0, 44.0, -8.0)
+	var climb_pitch: float = _base_rotation.x - deg_to_rad(11.5)
+
+	_approach_tween = create_tween()
+	_approach_tween.tween_property(self, "global_position", rotate_pos, rollout_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_approach_tween.set_parallel(true)
+	_approach_tween.tween_property(self, "global_position", liftoff_pos, climb_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_approach_tween.tween_property(self, "rotation:x", climb_pitch, climb_time * 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_approach_tween.tween_property(self, "rotation:z", _base_rotation.z - deg_to_rad(4.5), climb_time * 0.65).set_delay(climb_time * 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _on_cargo_volume_emptied() -> void:
+	if _hold_cleared:
+		return
+	_hold_cleared = true
+	hold_cleared.emit()
+
+
+func _on_cockpit_escape_requested() -> void:
+	if _cockpit_escape_used:
+		return
+	_cockpit_escape_used = true
+	if _cockpit_escape_timer != null:
+		_cockpit_escape_timer.stop()
+	cockpit_escape_triggered.emit()
+
+
+func _on_cockpit_escape_expired() -> void:
+	if _cockpit_door != null:
+		_cockpit_door.escape_available = false
