@@ -326,6 +326,16 @@ func get_lid_progress() -> float:
 	return _lid_progress
 
 
+## Reports whether any lock on this case has already been released or partially operated.
+func has_modified_locks() -> bool:
+	if _unlocked or _lid_progress > 0.01:
+		return true
+	for lock: BaggageLock in locks:
+		if is_instance_valid(lock) and lock.has_progress():
+			return true
+	return false
+
+
 func _get_all_lid_grips() -> Array[Area3D]:
 	var grips: Array[Area3D] = []
 	if lid_grip != null:

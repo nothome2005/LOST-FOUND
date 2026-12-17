@@ -267,6 +267,19 @@ func get_pinned_count() -> int:
 	return _pinned_cargo.size()
 
 
+## Reports whether a luggage body is currently pinned to or resting on/above this cart's bed.
+func is_bag_on_cart(bag: RigidBody3D) -> bool:
+	if not is_instance_valid(bag):
+		return false
+	if is_ancestor_of(bag):
+		return true
+	if _cargo_zone != null and _cargo_zone.overlaps_body(bag):
+		return true
+	var local_pos: Vector3 = to_local(bag.global_position)
+	var half_z: float = (_base_deck_z + float(_bay_count - 1) * BAY_LENGTH) * 0.5 + 0.25
+	return absf(local_pos.x) <= 0.65 and absf(local_pos.z) <= half_z and local_pos.y >= -0.05 and local_pos.y <= containment_top_y + 0.9
+
+
 ## Begins pushing the cart with the given player and stabilizes cargo inside the bed.
 func start_push(pusher: CharacterBody3D) -> bool:
 	if pusher == null or is_pushed():

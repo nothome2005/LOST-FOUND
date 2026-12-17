@@ -10,6 +10,14 @@ signal picked_up
 const STICKER_NAMES: Array[String] = ["Saturn", "Rocket", "UFO", "Satellite", "Duck", "Fragile", "Baggage Tag", "Hazardous Cargo"]
 const TAG_NAMES: Array[String] = ["Flight Tag \"KBP\"", "Tag \"VIP\"", "Tag \"> 23 kg\"", "Tag \"Fragile\"", "Name Card", "Torn Tag"]
 const PILE_DECOR_LAYER: int = 6
+const PERSISTENT_META_KEYS: Array[StringName] = [
+	&"scanner_cleared",
+	&"scanner_hold",
+	&"arm_cleared",
+	&"conveyor_checked",
+	&"manual_review",
+	&"landing_picked",
+]
 
 @export var display_name: String = "Luggage"
 @export var contents_data: BaggageContentsData
@@ -95,6 +103,44 @@ func set_bag_color(color: Color) -> void:
 func _apply_bag_color() -> void: pass
 
 
+## Copies appearance, manifest, seed, and workflow metadata to another representation of this bag.
+func copy_persistent_state_to(target: BaggageBase) -> void:
+	if target == null:
+		return
+	if is_in_group(&"tutorial_starter"):
+		target.add_to_group(&"tutorial_starter")
+	target.bag_color = bag_color
+	target.has_sticker = has_sticker
+	target.sticker_index = sticker_index
+	target.has_tag = has_tag
+	target.tag_index = tag_index
+	target.tag_mount = tag_mount
+	target.display_name = display_name
+	target.disturb_radius = disturb_radius
+	target.shipment_seed = shipment_seed
+	if contents_data != null:
+		target.contents_data = contents_data
+	for key: StringName in PERSISTENT_META_KEYS:
+		if has_meta(key):
+			target.set_meta(key, get_meta(key))
+
+
+## Resolves a safe world parent that never traps loose bags inside a CargoNodePool container.
+func resolve_world_home(candidate: Node = null) -> Node:
+	var target: Node = candidate if candidate != null else (_home if is_instance_valid(_home) else get_parent())
+	var cursor: Node = target
+	while is_instance_valid(cursor):
+		if cursor is CargoNodePool:
+			var volume: Node = cursor.get_parent()
+			if is_instance_valid(volume) and volume is CargoVolume and is_instance_valid(volume.get_parent()):
+				return volume.get_parent()
+			return get_tree().current_scene if is_inside_tree() else null
+		cursor = cursor.get_parent()
+	if is_instance_valid(target) and target.is_inside_tree():
+		return target
+	return get_tree().current_scene if is_inside_tree() else null
+
+
 func _suspend_physics() -> void:
 	inspection_view = null
 	freeze = true
@@ -108,7 +154,7 @@ func pick_up(anchor: Node3D) -> void:
 	if not can_pick_up():
 		return
 	_disturb_pile()
-	_home = get_parent()
+	_home = resolve_world_home(get_parent())
 	_suspend_physics()
 	reparent(anchor)
 	_pickup_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -204,7 +250,8 @@ func _release_into_world() -> void:
 	contact_monitor = false
 	continuous_cd = false
 	cancel_pickup_tween()
-	if _home != null and get_parent() != _home:
+	_home = resolve_world_home(_home)
+	if is_instance_valid(_home) and get_parent() != _home:
 		reparent(_home)
 	collision_layer = 2
 	collision_mask = 7

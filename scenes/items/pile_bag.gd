@@ -29,9 +29,15 @@ extends BaggageBase
 @onready var tag_mount_lid: Marker3D = (%TagMountLid if has_node("%TagMountLid") else get_node_or_null("TagMountLid")) as Marker3D
 @onready var tag_mount_handle: Marker3D = (%TagMountHandle if has_node("%TagMountHandle") else get_node_or_null("TagMountHandle")) as Marker3D
 
+## Set by demote/pool restoration so _ready() preserves exact restored color/sticker/tag state.
+var skip_randomization: bool = false
+
 
 func _ready() -> void:
 	super._ready()
+	if skip_randomization:
+		apply_visual_state()
+		return
 	if bag_color == Color.WHITE:
 		bag_color = _pick_pile_color()
 	_apply_bag_color()
@@ -115,6 +121,13 @@ func _pick_pile_color() -> Color:
 	return BaggagePalette.get_distinct_color(material_category, existing, min_color_step)
 
 
+## Applies color, sticker, and tag parameters (used after pooling or state restoration).
+func apply_visual_state() -> void:
+	_apply_bag_color()
+	_apply_sticker()
+	_apply_tag()
+
+
 ## Builds the full interactive bag and hides this proxy. The caller owns the
 ## returned body and frees this pile bag after docking or picking it up.
 func prepare_live() -> RigidBody3D:
@@ -123,23 +136,14 @@ func prepare_live() -> RigidBody3D:
 	var live: RigidBody3D = live_scene.instantiate() as RigidBody3D
 	if live == null:
 		return null
-	if is_in_group(&"tutorial_starter"):
-		live.add_to_group(&"tutorial_starter")
-	if live.has_method("set_bag_color"):
-		live.call("set_bag_color", bag_color)
-	if has_sticker and live.has_method("set_sticker"):
-		live.call("set_sticker", sticker_index)
-	if "display_name" in live:
-		live.display_name = display_name
-	if live.has_method("set_tag"):
-		live.call("set_tag", tag_index if has_tag else -1, tag_mount)
-	if "disturb_radius" in live:
-		live.disturb_radius = disturb_radius
-	if contents_data != null and "contents_data" in live:
-		live.set("contents_data", contents_data)
 	if live is BaggageBase:
-		(live as BaggageBase).shipment_seed = shipment_seed
-	var parent: Node = _home if _home != null else get_parent()
+		copy_persistent_state_to(live as BaggageBase)
+	else:
+		if is_in_group(&"tutorial_starter"):
+			live.add_to_group(&"tutorial_starter")
+		if "display_name" in live:
+			live.display_name = display_name
+	var parent: Node = resolve_world_home()
 	var pose: Transform3D = global_transform if is_inside_tree() else transform
 	visible = false
 	freeze = true

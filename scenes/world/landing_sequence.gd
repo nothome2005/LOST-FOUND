@@ -88,9 +88,12 @@ func is_door_unlocked() -> bool:
 func _on_item_picked_up(item: RigidBody3D) -> void:
 	if _started or _pending_trigger or item == null or not bag_root.is_ancestor_of(item):
 		return
+	if item.has_meta(&"landing_picked"):
+		return
 	var id: int = item.get_instance_id()
 	if _picked_ids.has(id):
 		return
+	item.set_meta(&"landing_picked", true)
 	_picked_ids[id] = true
 	if _picked_ids.size() == _total_bags - 1:
 		_pending_trigger = true

@@ -323,3 +323,8 @@ func _update_targets() -> void:
 func _set_zipper_progress(progress: float) -> void:
 	_progress = progress
 	ZipperTrack.apply_pose(self, _progress)
+
+
+## Reports whether this mechanism has been released or partially operated.
+func has_progress() -> bool:
+	return _released or _releasing or _progress > 0.01
