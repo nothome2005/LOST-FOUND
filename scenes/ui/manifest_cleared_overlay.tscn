@@ -1,0 +1,449 @@
+[gd_scene format=3 uid="uid://cxcwdhe3xnold"]
+
+[ext_resource type="Script" uid="uid://wc685aj7x0cs" path="res://scripts/ui/manifest_cleared_overlay.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://bnorolur23fii" path="res://resources/ui/pause_folder_theme.tres" id="2_theme"]
+[ext_resource type="Material" uid="uid://dwpkapaikte2a" path="res://resources/ui/pause_blur.tres" id="3_blur"]
+[ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="4_mono"]
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="5_mono_bold"]
+[ext_resource type="AudioStream" uid="uid://cft00nwfevjue" path="res://assets/audio/ui_paper.wav" id="6_paper"]
+[ext_resource type="AudioStream" uid="uid://dlgwkjye4e5br" path="res://assets/audio/ui_stamp.wav" id="7_stamp"]
+[ext_resource type="Texture2D" uid="uid://b0bonid154aab" path="res://assets/textures/ui/tech_tree/kraft_board_albedo.png" id="8_kraft"]
+[ext_resource type="Texture2D" uid="uid://ce51qb3evgwqk" path="res://assets/textures/ui/tech_tree/dossier_paper_ruled.png" id="9_paper_ruled"]
+[ext_resource type="Texture2D" uid="uid://woc2i3cx840m" path="res://assets/textures/ui/coffee_ring.png" id="10_coffee"]
+[ext_resource type="Texture2D" uid="uid://twhnlhq07sid" path="res://assets/textures/ui/tech_tree/props/binder_clip.svg" id="11_binder_clip"]
+[ext_resource type="Texture2D" uid="uid://cugk568wxyrg1" path="res://assets/textures/ui/barcode.svg" id="12_barcode"]
+[ext_resource type="Texture2D" uid="uid://blexwa7i33yqk" path="res://assets/textures/ui/stamp_seal.png" id="13_stamp_seal"]
+[ext_resource type="Texture2D" uid="uid://b1cn3lje4oet8" path="res://assets/textures/ui/tech_tree/masking_tape.png" id="14_tape"]
+[ext_resource type="Texture2D" uid="uid://ifnxwe8s4mm0" path="res://assets/textures/ui/paperclip.svg" id="15_paperclip"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_folder_tab"]
+content_margin_left = 22.0
+content_margin_top = 7.0
+content_margin_right = 26.0
+content_margin_bottom = 5.0
+bg_color = Color(0.62, 0.49, 0.34, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.28, 0.2, 0.12, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_folder_shadow"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.52, 0.4, 0.27, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.28, 0.2, 0.12, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.03, 0.02, 0.01, 0.78)
+shadow_size = 34
+shadow_offset = Vector2(0, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_kraft_folder"]
+texture = ExtResource("8_kraft")
+modulate_color = Color(0.84, 0.72, 0.56, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_paper_frame"]
+bg_color = Color(0.94, 0.9, 0.81, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.56, 0.46, 0.33, 0.8)
+shadow_color = Color(0.12, 0.08, 0.04, 0.36)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_paper_sheet"]
+content_margin_left = 36.0
+content_margin_top = 30.0
+content_margin_right = 36.0
+content_margin_bottom = 26.0
+texture = ExtResource("9_paper_ruled")
+modulate_color = Color(0.96, 0.93, 0.86, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stamp"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.38, 0.2, 0.1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.12, 0.44, 0.22, 0.92)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ManifestClearedOverlay" type="ColorRect" unique_id=852793983]
+process_mode = 3
+visible = false
+material = ExtResource("3_blur")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.05, 0.04, 0.03, 0.52)
+script = ExtResource("1_script")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=365346049]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ReportCard" type="VBoxContainer" parent="CenterContainer" unique_id=1122259931]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TabRow" type="HBoxContainer" parent="CenterContainer/ReportCard" unique_id=420914449]
+layout_mode = 2
+
+[node name="FolderTab" type="PanelContainer" parent="CenterContainer/ReportCard/TabRow" unique_id=827476762]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_folder_tab")
+
+[node name="TabLabel" type="Label" parent="CenterContainer/ReportCard/TabRow/FolderTab" unique_id=471694430]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.1, 0.06, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 13
+text = "CASE FILE  ·  AN-225 CLEARANCE  ·  ENDING 1 / 2"
+
+[node name="FolderShell" type="PanelContainer" parent="CenterContainer/ReportCard" unique_id=185973636]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_folder_shadow")
+
+[node name="KraftTex" type="Panel" parent="CenterContainer/ReportCard/FolderShell" unique_id=602501514]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_kraft_folder")
+
+[node name="PaperFrame" type="PanelContainer" parent="CenterContainer/ReportCard/FolderShell" unique_id=791945885]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_paper_frame")
+
+[node name="PaperSheet" type="PanelContainer" parent="CenterContainer/ReportCard/FolderShell/PaperFrame" unique_id=1739357233]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_paper_sheet")
+
+[node name="DecorLayer" type="Control" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet" unique_id=2061092041]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CoffeeRing" type="TextureRect" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/DecorLayer" unique_id=977186493]
+modulate = Color(0.45, 0.28, 0.14, 0.18)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -152.0
+offset_right = -10.0
+offset_bottom = 6.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("10_coffee")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StampSealBg" type="TextureRect" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/DecorLayer" unique_id=1438716475]
+modulate = Color(0.14, 0.42, 0.22, 0.16)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -195.0
+offset_top = -16.0
+offset_right = -45.0
+offset_bottom = 134.0
+grow_horizontal = 0
+rotation = 0.18
+mouse_filter = 2
+texture = ExtResource("13_stamp_seal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BinderClip" type="TextureRect" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/DecorLayer" unique_id=578087286]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.0
+offset_top = -62.0
+offset_right = 30.0
+offset_bottom = 2.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("11_binder_clip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PaperClip" type="TextureRect" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/DecorLayer" unique_id=103217998]
+layout_mode = 1
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 2.0
+offset_bottom = 26.0
+rotation = -0.16
+mouse_filter = 2
+texture = ExtResource("15_paperclip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TapeCorner" type="TextureRect" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/DecorLayer" unique_id=659680158]
+modulate = Color(0.95, 0.9, 0.76, 0.65)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_top = -42.0
+offset_right = 24.0
+offset_bottom = -8.0
+grow_horizontal = 0
+rotation = 0.34
+mouse_filter = 2
+texture = ExtResource("14_tape")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet" unique_id=33524581]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox" unique_id=536315297]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderTitles" type="VBoxContainer" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/HeaderRow" unique_id=1519716800]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Eyebrow" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/HeaderRow/HeaderTitles" unique_id=283985078]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.32, 0.2, 0.95)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 12
+text = "TERMINAL 04 CUSTOMS AUTHORITY  ·  FORM AN-225-C"
+
+[node name="Title" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/HeaderRow/HeaderTitles" unique_id=215216002]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.1, 0.07, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 30
+text = "SHIFT CLEARANCE REPORT"
+
+[node name="StampBadge" type="PanelContainer" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/HeaderRow" unique_id=1110539169]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBox_stamp")
+
+[node name="StampLabel" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/HeaderRow/StampBadge" unique_id=810880342]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.42, 0.2, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 17
+text = "MANIFEST CLEARED"
+
+[node name="RuleTop" type="ColorRect" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox" unique_id=298605413]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.28, 0.2, 0.13, 0.55)
+
+[node name="EpilogueLabel" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox" unique_id=1752218790]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.13, 0.09, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 15
+text = "All 5,000 pieces of AN-225 cargo have been cleared from the hold. Management commends your tireless dedication and has granted a 15-minute coffee break. Another Mriya is already on final approach."
+autowrap_mode = 3
+
+[node name="StatsGrid" type="GridContainer" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox" unique_id=1907526538]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="BagsLabel" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=1046932655]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.22, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 15
+text = "01. BAGS ARCHIVED ................................"
+
+[node name="BagsValue" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=322362574]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+
+[node name="ConfiscatedLabel" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=1529304384]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.22, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 15
+text = "02. CONTRABAND SEIZED ............................"
+
+[node name="ConfiscatedValue" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=1444474005]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+
+[node name="BalanceLabel" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=1498001038]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.22, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 15
+text = "03. PEAK SHIFT BALANCE ..........................."
+
+[node name="BalanceValue" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=2120022724]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.4, 0.18, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 16
+text = "40 CR"
+horizontal_alignment = 2
+
+[node name="BestiaryLabel" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=164321824]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.22, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 15
+text = "04. BESTIARY CATALOGED ..........................."
+
+[node name="BestiaryValue" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=1599903020]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 16
+text = "0 / 26"
+horizontal_alignment = 2
+
+[node name="EquipmentLabel" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=1523760235]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.22, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 15
+text = "05. EQUIPMENT INSTALLED .........................."
+
+[node name="EquipmentValue" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=1784379095]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+
+[node name="TimeLabel" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=1423682580]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.22, 0.15, 1)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 15
+text = "06. SHIFT DURATION ..............................."
+
+[node name="TimeValue" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/StatsGrid" unique_id=2077701789]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.09, 0.06, 1)
+theme_override_fonts/font = ExtResource("5_mono_bold")
+theme_override_font_sizes/font_size = 16
+text = "00:00"
+horizontal_alignment = 2
+
+[node name="FooterMeta" type="HBoxContainer" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox" unique_id=275314524]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Signature" type="Label" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/FooterMeta" unique_id=2012310562]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.38, 0.28, 0.19, 0.85)
+theme_override_fonts/font = ExtResource("4_mono")
+theme_override_font_sizes/font_size = 12
+text = "INSPECTOR SIGN-OFF: VERIFIED  //  HANGAR 04 ARCHIVE"
+
+[node name="Barcode" type="TextureRect" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/FooterMeta" unique_id=1533614492]
+modulate = Color(0.16, 0.12, 0.08, 0.78)
+custom_minimum_size = Vector2(130, 26)
+layout_mode = 2
+texture = ExtResource("12_barcode")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RuleBottom" type="ColorRect" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox" unique_id=364173192]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.45, 0.34, 0.22, 0.38)
+
+[node name="ButtonRow" type="HBoxContainer" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox" unique_id=883815222]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/ButtonRow" unique_id=663218199]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NEW SHIFT"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/ButtonRow" unique_id=1819250416]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RETURN TO MENU"
+
+[node name="PaperSfx" type="AudioStreamPlayer" parent="." unique_id=1306792334]
+unique_name_in_owner = true
+stream = ExtResource("6_paper")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="StampSfx" type="AudioStreamPlayer" parent="." unique_id=848891336]
+unique_name_in_owner = true
+stream = ExtResource("7_stamp")
+volume_db = 1.0
+bus = &"SFX"
+
+[connection signal="pressed" from="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/ButtonRow/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="CenterContainer/ReportCard/FolderShell/PaperFrame/PaperSheet/VBox/ButtonRow/MenuButton" to="." method="_on_menu_button_pressed"]

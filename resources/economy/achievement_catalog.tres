@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="AchievementCatalog" format=3]
+[gd_resource type="Resource" script_class="AchievementCatalog" format=3 uid="uid://t3eybn8bgxb3"]
 
-[ext_resource type="Script" path="res://scripts/resources/achievement_catalog.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bqyfqjw1t1rbq" path="res://scripts/resources/achievement_catalog.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")
@@ -76,4 +76,16 @@ entries = Array[Dictionary]([{
 "id": &"secret_item",
 "target": 1,
 "title": "Classified Anomaly"
+}, {
+"cond": "Empty the AN-225 cargo hold",
+"desc": "Clear all 5,000 pieces of luggage from the AN-225 Mriya.",
+"id": &"ending_cleared",
+"target": 1,
+"title": "Manifest Cleared"
+}, {
+"cond": "Board the flight deck in 5 min",
+"desc": "Slip past the cargo and reach the cockpit bulkhead within 5 minutes of arrival.",
+"id": &"ending_stowaway",
+"target": 1,
+"title": "Stowaway"
 }])

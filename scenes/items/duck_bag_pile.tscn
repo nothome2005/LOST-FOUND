@@ -37,6 +37,7 @@ mesh = ExtResource("2_mesh")
 
 [node name="Teeth" type="MeshInstance3D" parent="." unique_id=65905737]
 cast_shadow = 0
+visibility_range_end = 12.0
 mesh = ExtResource("6_teeth")
 
 [node name="TagMountLid" type="Marker3D" parent="." unique_id=2070365629]
@@ -50,6 +51,7 @@ transform = Transform3D(-1, 0, 0, 0, 0.374607, -0.927184, 0, -0.927184, -0.37460
 [node name="BaggageTag" type="MeshInstance3D" parent="." unique_id=507314667]
 unique_name_in_owner = true
 transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, -0.17, 0.194, -0.11)
+visibility_range_end = 12.0
 mesh = ExtResource("8_tag_mesh")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=128253552]

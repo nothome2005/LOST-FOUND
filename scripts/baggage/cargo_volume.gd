@@ -12,6 +12,7 @@ const SlotData = CargoGrid.SlotData
 signal slot_excavated(coord: Vector3i, bag: RigidBody3D)
 signal slot_promoted(coord: Vector3i, new_state: CargoGrid.SlotState)
 signal volume_rebuilt(active_count: int, frozen_count: int, virtual_count: int)
+signal volume_emptied
 
 @export_group("Scenes & Meshes")
 @export var pile_scenes: Array[PackedScene] = [
@@ -56,6 +57,8 @@ var _active_slots: Array[CargoGrid.SlotData] = []
 var _check_timer: float = 0.0
 var _is_initialized: bool = false
 var _is_cleaning_up: bool = false
+var _remaining_slots: int = 0
+var _emptied_emitted: bool = false
 
 
 func _ready() -> void:
@@ -97,6 +100,8 @@ func generate_volume() -> void:
 	_cleanup_existing()
 	_setup_components()
 	grid.generate(dimensions, slot_spacing, origin_offset, position_jitter, yaw_jitter_deg, tilt_jitter_deg, generation_seed, pile_scenes.size())
+	_remaining_slots = dimensions.x * dimensions.y * dimensions.z
+	_emptied_emitted = false
 	_is_initialized = true
 	rebuild_shell()
 
@@ -160,8 +165,12 @@ func excavate_slot(coord: Vector3i) -> void:
 				bag.queue_free()
 				bag = null
 	slot_excavated.emit(coord, bag)
+	_remaining_slots = maxi(0, _remaining_slots - 1)
 	_local_promote_behind(coord)
 	_trigger_proximity_collapse(coord)
+	if _remaining_slots == 0 and not _emptied_emitted:
+		_emptied_emitted = true
+		volume_emptied.emit()
 
 
 func _local_promote_behind(coord: Vector3i) -> void:
@@ -304,6 +313,8 @@ func get_slot(coord: Vector3i) -> CargoGrid.SlotData: return grid.get_slot(coord
 func get_manifested_node_count() -> int: return node_pool.get_manifested_node_count() if node_pool != null else 0
 func get_dynamic_body_count() -> int: return node_pool.get_dynamic_body_count() if node_pool != null else 0
 func get_total_slot_count() -> int: return dimensions.x * dimensions.y * dimensions.z
+func get_remaining_slot_count() -> int: return _remaining_slots
+func is_empty() -> bool: return _is_initialized and _remaining_slots <= 0
 func get_virtual_slot_count() -> int: return renderer.get_virtual_slot_count() if renderer != null else 0
 func get_multimesh_instances() -> Array[MultiMeshInstance3D]: return renderer.get_multimesh_instances() if renderer != null else []
 
@@ -317,5 +328,7 @@ func _cleanup_existing() -> void:
 	if grid != null:
 		grid.clear()
 	_active_slots.clear()
+	_remaining_slots = 0
+	_emptied_emitted = false
 	_is_initialized = false
 	_is_cleaning_up = false

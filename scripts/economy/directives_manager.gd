@@ -37,6 +37,8 @@ var sorting_streak: int = 0
 var consecutive_errors: int = 0
 var equipment_available: bool = true
 var archived_luggage: int = 0
+var unlocked_endings: Dictionary[StringName, bool] = {}
+var last_shift_stats: Dictionary = {}
 
 var _loose_finds: LooseFindPool = LooseFindPool.new(MAX_LOOSE_FINDS)
 var _circular_timer: Timer
@@ -327,6 +329,56 @@ func enforce_loose_find_limit() -> void:
 
 func get_achievement_entries() -> Array[Dictionary]:
 	return AchievementTracker.get_entries(self, ACHIEVEMENT_CATALOG)
+
+
+func get_confiscated_count() -> int:
+	var hits: int = 0
+	for entry: Dictionary in confiscation_log:
+		if int(entry.get("reward", 0)) >= 0:
+			hits += 1
+	return hits
+
+
+func record_ending_reached(ending_id: StringName) -> void:
+	if ending_id == &"":
+		return
+	unlocked_endings[ending_id] = true
+	_evaluate_achievements()
+
+
+func capture_shift_stats(shift_seconds: float) -> Dictionary:
+	const FindItemRegistry = preload("res://scripts/resources/find_item_registry.gd")
+	last_shift_stats = {
+		"archived_luggage": archived_luggage,
+		"confiscated_items": get_confiscated_count(),
+		"peak_balance": peak_balance,
+		"bestiary_count": discovered_items.size(),
+		"bestiary_total": FindItemRegistry.ALL_ITEM_IDS.size(),
+		"equipment_count": owned_equipment.size(),
+		"shift_seconds": shift_seconds,
+	}
+	return last_shift_stats
+
+
+func reset_shift() -> void:
+	balance = 40
+	peak_balance = 40
+	active_directives.clear()
+	active_directives.append(DirectiveFactory.create_starter_directive())
+	completed_directives.clear()
+	confiscation_log.clear()
+	owned_equipment.clear()
+	discovered_items.clear()
+	tool_experience.clear()
+	sorting_streak = 0
+	consecutive_errors = 0
+	equipment_available = true
+	archived_luggage = 0
+	_loose_finds = LooseFindPool.new(MAX_LOOSE_FINDS)
+	balance_changed.emit(balance)
+	sorting_streak_changed.emit(0, 1.0)
+	equipment_availability_changed.emit()
+	bestiary_updated.emit()
 
 
 func _evaluate_achievements() -> void:

@@ -12,6 +12,7 @@ signal cloud_style_changed(style: int)
 signal enhanced_lighting_changed(enabled: bool)
 signal secrets_changed
 signal tutorial_hints_changed(enabled: bool)
+signal ending_unlocked(ending_id: StringName)
 
 enum CloudStyle { CLEAR = 0, CIRRUS = 1, CUMULUS = 2, OVERCAST = 3 }
 
@@ -22,12 +23,13 @@ const STYLE_CATALOG: VisualStyleCatalog = preload("res://resources/style_presets
 
 var show_tutorial_hints: bool = true
 var seen_tutorial_steps: Array[StringName] = []
+var unlocked_endings: Array[StringName] = []
 var bus_volumes: Dictionary[StringName, float] = {}
 var frame_rate: int = 0
 var vsync_enabled: bool = true
 var fullscreen_enabled: bool = false
 var visual_style_id: StringName = &"original"
-var cloud_style: int = CloudStyle.CIRRUS
+var cloud_style: int = CloudStyle.OVERCAST
 var enhanced_lighting: bool = false
 var secrets_enabled: bool = true
 var secret_event_chances: Dictionary[StringName, float] = {}
@@ -143,6 +145,18 @@ func mark_tutorial_step_seen(step: StringName) -> void:
 		save_settings()
 
 
+func mark_ending_unlocked(ending_id: StringName) -> void:
+	if ending_id == &"" or unlocked_endings.has(ending_id):
+		return
+	unlocked_endings.append(ending_id)
+	save_settings()
+	ending_unlocked.emit(ending_id)
+
+
+func is_ending_unlocked(ending_id: StringName) -> bool:
+	return unlocked_endings.has(ending_id)
+
+
 func set_secrets_enabled(enabled: bool) -> void:
 	if secrets_enabled == enabled:
 		return
@@ -181,6 +195,7 @@ func save_settings() -> void:
 	config.set_value("video", "enhanced_lighting", enhanced_lighting)
 	config.set_value("tutorial", "show_hints", show_tutorial_hints)
 	config.set_value("tutorial", "seen_steps", seen_tutorial_steps)
+	config.set_value("endings", "unlocked", unlocked_endings)
 	config.set_value("secrets", "enabled", secrets_enabled)
 	for def: Dictionary in PROFILE.secret_events:
 		var ev_id: StringName = def["id"] as StringName
@@ -195,7 +210,7 @@ func _load_settings() -> void:
 	vsync_enabled = PROFILE.default_vsync
 	fullscreen_enabled = PROFILE.default_fullscreen
 	visual_style_id = PROFILE.default_visual_style
-	cloud_style = CloudStyle.CIRRUS
+	cloud_style = CloudStyle.OVERCAST
 	enhanced_lighting = PROFILE.default_enhanced_lighting
 	secrets_enabled = true
 	for bus_name: StringName in AUDIO_BUSES:
@@ -214,6 +229,13 @@ func _load_settings() -> void:
 				var id: StringName = StringName(step)
 				if id != &"" and not seen_tutorial_steps.has(id):
 					seen_tutorial_steps.append(id)
+	var stored_endings: Variant = config.get_value("endings", "unlocked", [])
+	if stored_endings is Array:
+		for entry: Variant in stored_endings:
+			if entry is StringName or entry is String:
+				var eid: StringName = StringName(entry)
+				if eid != &"" and not unlocked_endings.has(eid):
+					unlocked_endings.append(eid)
 	for bus_name: StringName in AUDIO_BUSES:
 		bus_volumes[bus_name] = clampf(float(config.get_value("audio", String(bus_name), _default_volume(bus_name))), 0.0, 1.0)
 	var stored_rate: int = int(config.get_value("video", "frame_rate", PROFILE.default_frame_rate))
@@ -222,7 +244,7 @@ func _load_settings() -> void:
 	fullscreen_enabled = bool(config.get_value("video", "fullscreen", PROFILE.default_fullscreen))
 	var resolved_style: VisualStylePreset = STYLE_CATALOG.get_preset(StringName(String(config.get_value("video", "visual_style", String(PROFILE.default_visual_style)))))
 	visual_style_id = resolved_style.id if resolved_style != null else PROFILE.default_visual_style
-	cloud_style = _resolve_cloud_style(config.get_value("video", "cloud_style", CloudStyle.CIRRUS))
+	cloud_style = _resolve_cloud_style(config.get_value("video", "cloud_style", CloudStyle.OVERCAST))
 	enhanced_lighting = bool(config.get_value("video", "enhanced_lighting", PROFILE.default_enhanced_lighting))
 	secrets_enabled = bool(config.get_value("secrets", "enabled", true))
 	for def: Dictionary in PROFILE.secret_events:
@@ -231,7 +253,7 @@ func _load_settings() -> void:
 
 
 func _resolve_cloud_style(value: Variant) -> int:
-	return value if (value is int and value >= CloudStyle.CLEAR and value <= CloudStyle.OVERCAST) else CloudStyle.CIRRUS
+	return value if (value is int and value >= CloudStyle.CLEAR and value <= CloudStyle.OVERCAST) else CloudStyle.OVERCAST
 
 
 func _ensure_audio_buses() -> void:

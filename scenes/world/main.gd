@@ -4,6 +4,7 @@ extends Node3D
 @onready var _sorting_operation: Node = %SortingOperation
 @onready var _arrival_intro: HangarArrivalIntro = %ArrivalIntro
 @onready var _tutorial: CanvasLayer = %TutorialCoordinator
+@onready var _ending_director: EndingDirector = %EndingDirector
 
 
 func _ready() -> void:
@@ -55,6 +56,9 @@ func _ensure_contraband_systems() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
+		if _ending_director != null and _ending_director.is_running():
+			get_viewport().set_input_as_handled()
+			return
 		if hud.is_settings_open():
 			hud.close_settings()
 		else:
@@ -62,7 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not _arrival_intro.is_running() and not _sorting_operation.call("is_unattended"):
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not _arrival_intro.is_running() and not (_ending_director != null and _ending_director.is_running()) and not _sorting_operation.call("is_unattended"):
 		set_paused(true)
 
 func set_paused(value: bool) -> void:

@@ -27,6 +27,8 @@
 [ext_resource type="AudioStream" uid="uid://cngnp7b10a4lv" path="res://assets/audio/hangar_rattle.wav" id="29_rattle"]
 [ext_resource type="AudioStream" uid="uid://cl0ibo7ia2qw7" path="res://assets/audio/door_unlock.wav" id="30_unlock_sfx"]
 [ext_resource type="PackedScene" uid="uid://jk8ha75tph0l" path="res://scenes/world/warning_siren.tscn" id="31_warning_siren"]
+[ext_resource type="Script" path="res://scripts/world/ending_director.gd" id="32_ending_director"]
+[ext_resource type="Script" path="res://scripts/baggage/world_baggage_optimizer.gd" id="33_baggage_optimizer"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_warehouse_style"]
 size = Vector2(2, 2)
@@ -413,6 +415,15 @@ original_pile = NodePath("../Baggage")
 aircraft = NodePath("../Aircraft")
 service_door = NodePath("../Hangar/Architecture/Walls/RightFront")
 
+[node name="WorldBaggageOptimizer" type="Node3D" parent="." unique_id=1948271635 groups=["world_baggage_optimizer"]]
+process_mode = 1
+script = ExtResource("33_baggage_optimizer")
+
+[node name="TickTimer" type="Timer" parent="WorldBaggageOptimizer" unique_id=1948271636]
+unique_name_in_owner = true
+wait_time = 0.5
+autostart = true
+
 [node name="LandingSequence" type="Node" parent="." unique_id=675040699 node_paths=PackedStringArray("bag_root", "door", "yard_gate", "aircraft", "shake", "rumble", "thud", "player_interaction", "hud", "tutorial_ui", "klaxon", "rattle", "unlock_sfx", "warning_siren", "hangar_lighting")]
 process_mode = 1
 script = ExtResource("17_sequence")
@@ -533,8 +544,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0.05, 4)
 unique_name_in_owner = true
 wait_time = 0.42
 
+[node name="EndingDirector" type="Node3D" parent="." unique_id=1950442001 node_paths=PackedStringArray("aircraft", "player", "player_interaction", "hud", "tutorial_ui", "takeoff_audio")]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("32_ending_director")
+aircraft = NodePath("../Aircraft")
+player = NodePath("../Player")
+player_interaction = NodePath("../Player/ShakePivot/Camera3D/Interaction")
+hud = NodePath("../HUD")
+tutorial_ui = NodePath("../TutorialCoordinator")
+takeoff_audio = NodePath("../AircraftRumble")
+
+[node name="EndingDelayTimer" type="Timer" parent="EndingDirector" unique_id=1950442003]
+unique_name_in_owner = true
+wait_time = 1.4
+one_shot = true
+
+[node name="EndingOverlayLayer" type="CanvasLayer" parent="EndingDirector" unique_id=1950442004]
+layer = 30
+
+[node name="EndingFadeRect" type="ColorRect" parent="EndingDirector/EndingOverlayLayer" unique_id=1950442006]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.05, 1)
+
 [connection signal="interior_changed" from="Hangar/WorldEnvironment" to="TutorialCoordinator" method="_on_interior_changed"]
 [connection signal="cargo_ready" from="Aircraft" to="LandingSequence" method="_finish_arrival"]
+[connection signal="cockpit_escape_triggered" from="Aircraft" to="EndingDirector" method="trigger_stowaway_flight"]
+[connection signal="hold_cleared" from="Aircraft" to="EndingDirector" method="trigger_manifest_cleared"]
 [connection signal="inspection_changed" from="Player" to="HUD" method="show_inspection"]
 [connection signal="baggage_docked_on_workbench" from="Player/ShakePivot/Camera3D/Interaction" to="TutorialCoordinator" method="_on_docked"]
 [connection signal="context_changed" from="Player/ShakePivot/Camera3D/Interaction" to="HUD" method="show_context"]
@@ -551,12 +594,14 @@ wait_time = 0.42
 [connection signal="manual_review_requested" from="SortingOperation" to="TutorialCoordinator" method="_on_review_requested"]
 [connection signal="source_bag_collected" from="SortingOperation" to="LandingSequence" method="_on_item_picked_up"]
 [connection signal="workbench_bag_summoned" from="SortingOperation" to="TutorialCoordinator" method="_on_summoned"]
+[connection signal="door_unlocked" from="LandingSequence" to="Aircraft" method="start_cockpit_escape_window"]
 [connection signal="sequence_finished" from="LandingSequence" to="SortingOperation" method="_on_aircraft_unloaded"]
 [connection signal="timeout" from="LandingSequence/UnlockTimer" to="LandingSequence" method="_on_unlock_timer_timeout"]
 [connection signal="timeout" from="LandingSequence/ApproachDelayTimer" to="LandingSequence" method="_on_approach_delay_timeout"]
 [connection signal="manual_open_changed" from="TutorialCoordinator" to="Player" method="set_field_manual_open"]
 [connection signal="finished" from="ArrivalIntro" to="." method="_on_arrival_intro_finished"]
 [connection signal="timeout" from="ArrivalIntro/IntroStepTimer" to="ArrivalIntro" method="_on_intro_step"]
+[connection signal="timeout" from="EndingDirector/EndingDelayTimer" to="EndingDirector" method="_on_ending_delay_timeout"]
 
 [editable path="Hangar"]
 [editable path="Hangar/Lighting/SunWindowRays"]

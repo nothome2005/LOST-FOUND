@@ -67,5 +67,9 @@ static func get_progress(economy: DirectiveEconomy, aid: StringName) -> int:
 				if economy.discovered_items.has(item_id):
 					return 1
 			return 0
+		&"ending_cleared":
+			return 1 if economy.unlocked_endings.get(&"manifest_cleared", false) else 0
+		&"ending_stowaway":
+			return 1 if economy.unlocked_endings.get(&"stowaway_flight", false) else 0
 		_:
 			return 0

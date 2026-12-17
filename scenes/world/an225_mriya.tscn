@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://ejspw4nu80f1" path="res://scenes/items/metal_case_pile.tscn" id="8_metal"]
 [ext_resource type="PackedScene" uid="uid://7nj36qg0q5k" path="res://scenes/items/travel_duffel_pile.tscn" id="9_duffel"]
 [ext_resource type="Script" uid="uid://dhwg1qfcflblh" path="res://scripts/baggage/cargo_volume.gd" id="10_cargo_volume"]
+[ext_resource type="Script" path="res://scenes/world/cockpit_door.gd" id="11_cockpit_door"]
+[ext_resource type="AudioStream" uid="uid://cl0ibo7ia2qw7" path="res://assets/audio/door_unlock.wav" id="12_cockpit_latch"]
 
 [sub_resource type="BoxShape3D" id="Box_hold_floor"]
 size = Vector3(5.4, 0.24, 23)
@@ -34,6 +36,9 @@ size = Vector3(4.5, 0.22, 11.65)
 
 [sub_resource type="BoxShape3D" id="Box_ramp_rail"]
 size = Vector3(0.14, 0.95, 11.57)
+
+[sub_resource type="BoxShape3D" id="Box_cockpit_door"]
+size = Vector3(1.28, 2.24, 0.24)
 
 [sub_resource type="Animation" id="Animation_close_ramp"]
 resource_name = "close_ramp"
@@ -274,6 +279,29 @@ bus = &"Ambience"
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_ramp")
 
+[node name="CockpitDoor" type="StaticBody3D" parent="." unique_id=1950441101 groups=["door", "door_leaf"]]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.15, -2.18)
+collision_mask = 0
+script = ExtResource("11_cockpit_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CockpitDoor" unique_id=1950441102 groups=["door_leaf"]]
+shape = SubResource("Box_cockpit_door")
+
+[node name="LatchAudio" type="AudioStreamPlayer3D" parent="CockpitDoor" unique_id=1950441103]
+stream = ExtResource("12_cockpit_latch")
+volume_db = -2.0
+unit_size = 4.0
+max_distance = 30.0
+bus = &"SFX"
+
+[node name="CockpitEscapeTimer" type="Timer" parent="." unique_id=1950441104]
+unique_name_in_owner = true
+wait_time = 300.0
+one_shot = true
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_ramp_animation_finished"]
+[connection signal="escape_requested" from="CockpitDoor" to="." method="_on_cockpit_escape_requested"]
+[connection signal="timeout" from="CockpitEscapeTimer" to="." method="_on_cockpit_escape_expired"]
 
 [editable path="Model"]

@@ -1,0 +1,566 @@
+[gd_scene format=3 uid="uid://bnsdkthsiu84i"]
+
+[ext_resource type="Script" uid="uid://bqggonqbckx0h" path="res://scripts/endings/stowaway_flight_ending.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://clliw58pngvtv" path="res://assets/3d/aircraft/an225_mriya/an225_mriya_flight.glb" id="2_aircraft"]
+[ext_resource type="Shader" uid="uid://dr18ovu08wodc" path="res://resources/materials/world/high_altitude_flight_sky.gdshader" id="3_sky_shader"]
+[ext_resource type="Shader" uid="uid://lu342toput7u" path="res://resources/materials/world/contrail_puff.gdshader" id="4_contrail_shader"]
+[ext_resource type="Shader" uid="uid://dns4fdih8h2qr" path="res://resources/materials/world/light_flare.gdshader" id="5_flare_shader"]
+[ext_resource type="AudioStream" uid="uid://wgbcihstxk05" path="res://assets/audio/engine_idle.wav" id="6_engine"]
+[ext_resource type="AudioStream" uid="uid://cb5l4qqc7k6g6" path="res://assets/audio/outdoor_wind_bed.ogg" id="7_wind"]
+[ext_resource type="AudioStream" uid="uid://dn8b7kdemjy03" path="res://assets/audio/main_menu_theme.ogg" id="8_music"]
+[ext_resource type="SystemFont" uid="uid://sp6o2bgcytvp" path="res://resources/ui/fonts/dossier_typewriter.tres" id="9_mono"]
+[ext_resource type="SystemFont" uid="uid://dxxt610tu27sf" path="res://resources/ui/fonts/dossier_typewriter_bold.tres" id="10_mono_bold"]
+
+[sub_resource type="ShaderMaterial" id="SkyMat_volumetric"]
+shader = ExtResource("3_sky_shader")
+shader_parameter/zenith_color = Color(0.05, 0.16, 0.44, 1)
+shader_parameter/mid_sky_color = Color(0.2, 0.45, 0.78, 1)
+shader_parameter/horizon_color = Color(0.98, 0.7, 0.44, 1)
+shader_parameter/sun_tint = Color(1, 0.89, 0.68, 1)
+shader_parameter/cloud_sun_color = Color(1, 0.91, 0.77, 1)
+shader_parameter/cloud_ambient_top = Color(0.56, 0.67, 0.87, 1)
+shader_parameter/cloud_ambient_base = Color(0.2, 0.27, 0.45, 1)
+shader_parameter/flight_speed = 74.0
+shader_parameter/cloud_top_alt = -22.0
+shader_parameter/cloud_bottom_alt = -150.0
+shader_parameter/cloud_scale = 0.0044
+shader_parameter/cloud_coverage = 0.64
+shader_parameter/cloud_density_mult = 0.056
+shader_parameter/march_steps = 44
+
+[sub_resource type="Sky" id="Sky_volumetric"]
+sky_material = SubResource("SkyMat_volumetric")
+process_mode = 3
+
+[sub_resource type="Environment" id="Env_volumetric"]
+background_mode = 2
+sky = SubResource("Sky_volumetric")
+ambient_light_source = 3
+ambient_light_color = Color(0.56, 0.68, 0.9, 1)
+ambient_light_sky_contribution = 0.65
+ambient_light_energy = 0.6
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.06
+tonemap_agx_white = 6.0
+tonemap_agx_contrast = 1.24
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.1
+glow_enabled = true
+glow_intensity = 0.48
+glow_bloom = 0.16
+glow_hdr_threshold = 0.95
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.12
+
+[sub_resource type="StandardMaterial3D" id="Mat_beacon_housing"]
+albedo_color = Color(0.24, 0.25, 0.28, 1)
+metallic = 0.65
+roughness = 0.42
+
+[sub_resource type="CylinderMesh" id="Mesh_beacon_base"]
+material = SubResource("Mat_beacon_housing")
+top_radius = 0.2
+bottom_radius = 0.26
+height = 0.09
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="Mat_beacon_glass"]
+albedo_color = Color(0.55, 0.04, 0.03, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(1, 0.12, 0.06, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="Mesh_beacon_dome"]
+radius = 0.17
+height = 0.32
+radial_segments = 16
+rings = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_beacon_red"]
+render_priority = 0
+shader = ExtResource("5_flare_shader")
+shader_parameter/flare_color = Color(1, 0.14, 0.08, 1)
+shader_parameter/intensity = 2.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_beacon_flare"]
+material = SubResource("ShaderMat_beacon_red")
+size = Vector2(2.1, 2.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_nav_green"]
+render_priority = 0
+shader = ExtResource("5_flare_shader")
+shader_parameter/flare_color = Color(0.18, 1, 0.45, 1)
+shader_parameter/intensity = 2.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_nav_green"]
+material = SubResource("ShaderMat_nav_green")
+size = Vector2(1.8, 1.8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_nav_red"]
+render_priority = 0
+shader = ExtResource("5_flare_shader")
+shader_parameter/flare_color = Color(1, 0.18, 0.14, 1)
+shader_parameter/intensity = 2.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_nav_red"]
+material = SubResource("ShaderMat_nav_red")
+size = Vector2(1.8, 1.8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_strobe_white"]
+render_priority = 0
+shader = ExtResource("5_flare_shader")
+shader_parameter/flare_color = Color(0.96, 0.98, 1, 1)
+shader_parameter/intensity = 4.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_strobe_flare"]
+material = SubResource("ShaderMat_strobe_white")
+size = Vector2(4.2, 4.2)
+
+[sub_resource type="Gradient" id="Grad_contrail"]
+offsets = PackedFloat32Array(0, 0.12, 0.55, 1)
+colors = PackedColorArray(1, 0.94, 0.84, 0, 1, 0.95, 0.88, 0.52, 0.92, 0.91, 0.95, 0.24, 0.9, 0.9, 0.95, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_contrail"]
+gradient = SubResource("Grad_contrail")
+
+[sub_resource type="Curve" id="Curve_contrail_scale"]
+_data = [Vector2(0, 0.42), 0.0, 1.6, 0, 0, Vector2(1, 3.6), 2.4, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTex_contrail_scale"]
+curve = SubResource("Curve_contrail_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="PartMat_contrail"]
+direction = Vector3(0, 0, -1)
+spread = 1.8
+initial_velocity_min = 58.0
+initial_velocity_max = 68.0
+gravity = Vector3(0, 0.25, 0)
+scale_min = 1.5
+scale_max = 2.4
+scale_curve = SubResource("CurveTex_contrail_scale")
+color_ramp = SubResource("GradTex_contrail")
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_contrail"]
+render_priority = 0
+shader = ExtResource("4_contrail_shader")
+shader_parameter/sunlit_color = Color(1, 0.95, 0.87, 1)
+shader_parameter/shadow_color = Color(0.72, 0.78, 0.9, 1)
+shader_parameter/opacity = 0.62
+shader_parameter/softness = 0.48
+
+[sub_resource type="QuadMesh" id="QuadMesh_contrail"]
+material = SubResource("ShaderMat_contrail")
+size = Vector2(2.6, 2.6)
+
+[sub_resource type="Gradient" id="Grad_vortex"]
+offsets = PackedFloat32Array(0, 0.14, 0.72, 1)
+colors = PackedColorArray(1, 0.97, 0.92, 0, 1, 0.97, 0.92, 0.42, 0.94, 0.94, 0.98, 0.12, 0.94, 0.94, 0.98, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_vortex"]
+gradient = SubResource("Grad_vortex")
+
+[sub_resource type="Curve" id="Curve_vortex_scale"]
+_data = [Vector2(0, 0.35), 0.0, 0.8, 0, 0, Vector2(1, 1.9), 1.2, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTex_vortex_scale"]
+curve = SubResource("Curve_vortex_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="PartMat_vortex"]
+direction = Vector3(0, 0, -1)
+spread = 0.8
+initial_velocity_min = 64.0
+initial_velocity_max = 72.0
+gravity = Vector3(0, 0.08, 0)
+scale_min = 0.65
+scale_max = 0.95
+scale_curve = SubResource("CurveTex_vortex_scale")
+color_ramp = SubResource("GradTex_vortex")
+
+[sub_resource type="QuadMesh" id="QuadMesh_vortex"]
+material = SubResource("ShaderMat_contrail")
+size = Vector2(1.4, 1.4)
+
+[sub_resource type="Gradient" id="Grad_mist"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 0.93, 0.84, 0, 1, 0.93, 0.84, 0.34, 0.92, 0.88, 0.9, 0.22, 0.9, 0.88, 0.92, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_mist"]
+gradient = SubResource("Grad_mist")
+
+[sub_resource type="ParticleProcessMaterial" id="PartMat_mist"]
+emission_shape = 3
+emission_box_extents = Vector3(70, 9, 10)
+direction = Vector3(0, 0, -1)
+spread = 2.0
+initial_velocity_min = 95.0
+initial_velocity_max = 125.0
+gravity = Vector3(0, 0, 0)
+scale_min = 12.0
+scale_max = 26.0
+color_ramp = SubResource("GradTex_mist")
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_mist"]
+render_priority = 0
+shader = ExtResource("4_contrail_shader")
+shader_parameter/sunlit_color = Color(1, 0.92, 0.82, 1)
+shader_parameter/shadow_color = Color(0.56, 0.64, 0.8, 1)
+shader_parameter/opacity = 0.32
+shader_parameter/softness = 0.62
+
+[sub_resource type="QuadMesh" id="QuadMesh_mist"]
+material = SubResource("ShaderMat_mist")
+size = Vector2(2.4, 1.1)
+
+[sub_resource type="Gradient" id="Grad_scrim"]
+colors = PackedColorArray(0.02, 0.03, 0.06, 0.72, 0.02, 0.03, 0.06, 0)
+
+[sub_resource type="GradientTexture2D" id="GradTex_scrim"]
+gradient = SubResource("Grad_scrim")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[node name="StowawayFlightEnding" type="Node3D" unique_id=1035323890]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=616337292]
+environment = SubResource("Env_volumetric")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=509190890]
+transform = Transform3D(0.7547096, -0.17101008, -0.63302225, 0, 0.9659258, -0.25881904, 0.656059, 0.19533288, 0.7289686, 0, 40, 0)
+light_color = Color(1, 0.84, 0.62, 1)
+light_energy = 2.25
+shadow_enabled = true
+directional_shadow_max_distance = 180.0
+
+[node name="SkyFill" type="DirectionalLight3D" parent="." unique_id=1926491021]
+transform = Transform3D(-0.76604444, -0.49240386, 0.4131759, 0, 0.64278764, 0.76604444, -0.64278764, 0.58682406, -0.49240386, 0, 30, 0)
+light_color = Color(0.55, 0.72, 1, 1)
+light_energy = 0.45
+
+[node name="AircraftPivot" type="Node3D" parent="." unique_id=1907742883]
+unique_name_in_owner = true
+
+[node name="AircraftModel" parent="AircraftPivot" unique_id=1749874824 instance=ExtResource("2_aircraft")]
+unique_name_in_owner = true
+
+[node name="DorsalBeacon" type="Node3D" parent="AircraftPivot" unique_id=1950443001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.02, 19.5)
+
+[node name="BeaconBase" type="MeshInstance3D" parent="AircraftPivot/DorsalBeacon" unique_id=1950443002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Mesh_beacon_base")
+
+[node name="BeaconDome" type="MeshInstance3D" parent="AircraftPivot/DorsalBeacon" unique_id=1950443003]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+material_override = SubResource("Mat_beacon_glass")
+mesh = SubResource("Mesh_beacon_dome")
+
+[node name="AntiCollisionBeacon" type="OmniLight3D" parent="AircraftPivot/DorsalBeacon" unique_id=2029738188]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+light_color = Color(1, 0.14, 0.08, 1)
+light_energy = 0.0
+omni_range = 4.5
+omni_attenuation = 2.0
+
+[node name="BeaconFlare" type="MeshInstance3D" parent="AircraftPivot/DorsalBeacon" unique_id=1350669834]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_beacon_flare")
+
+[node name="VentralBeacon" type="Node3D" parent="AircraftPivot" unique_id=1950443004]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, 2.25, 16)
+
+[node name="VentralBeaconBase" type="MeshInstance3D" parent="AircraftPivot/VentralBeacon" unique_id=1950443005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Mesh_beacon_base")
+
+[node name="VentralBeaconDome" type="MeshInstance3D" parent="AircraftPivot/VentralBeacon" unique_id=1950443006]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+material_override = SubResource("Mat_beacon_glass")
+mesh = SubResource("Mesh_beacon_dome")
+
+[node name="VentralBeaconFlare" type="MeshInstance3D" parent="AircraftPivot/VentralBeacon" unique_id=1950443007]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_beacon_flare")
+
+[node name="NavGreenStarboard" type="MeshInstance3D" parent="AircraftPivot" unique_id=1964950203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.1, 6.75, -10.8)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nav_green")
+
+[node name="NavRedPort" type="MeshInstance3D" parent="AircraftPivot" unique_id=847070005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.1, 6.75, -10.8)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nav_red")
+
+[node name="StrobeStarboardFlare" type="MeshInstance3D" parent="AircraftPivot" unique_id=2123484603]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 6.8, -11.4)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_strobe_flare")
+
+[node name="StrobePortFlare" type="MeshInstance3D" parent="AircraftPivot" unique_id=379238739]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.2, 6.8, -11.4)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_strobe_flare")
+
+[node name="Contrails" type="Node3D" parent="AircraftPivot" unique_id=542287288]
+
+[node name="ContrailR1" type="GPUParticles3D" parent="AircraftPivot/Contrails" unique_id=1809267245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 6.92, 13.54)
+amount = 64
+lifetime = 2.6
+preprocess = 2.6
+process_material = SubResource("PartMat_contrail")
+draw_pass_1 = SubResource("QuadMesh_contrail")
+
+[node name="ContrailR2" type="GPUParticles3D" parent="AircraftPivot/Contrails" unique_id=540913433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6.32, 8.44)
+amount = 64
+lifetime = 2.6
+preprocess = 2.6
+process_material = SubResource("PartMat_contrail")
+draw_pass_1 = SubResource("QuadMesh_contrail")
+
+[node name="ContrailR3" type="GPUParticles3D" parent="AircraftPivot/Contrails" unique_id=1652639243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 5.68, 3.34)
+amount = 64
+lifetime = 2.6
+preprocess = 2.6
+process_material = SubResource("PartMat_contrail")
+draw_pass_1 = SubResource("QuadMesh_contrail")
+
+[node name="ContrailL1" type="GPUParticles3D" parent="AircraftPivot/Contrails" unique_id=1774605813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 6.92, 13.54)
+amount = 64
+lifetime = 2.6
+preprocess = 2.6
+process_material = SubResource("PartMat_contrail")
+draw_pass_1 = SubResource("QuadMesh_contrail")
+
+[node name="ContrailL2" type="GPUParticles3D" parent="AircraftPivot/Contrails" unique_id=1218094664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 6.32, 8.44)
+amount = 64
+lifetime = 2.6
+preprocess = 2.6
+process_material = SubResource("PartMat_contrail")
+draw_pass_1 = SubResource("QuadMesh_contrail")
+
+[node name="ContrailL3" type="GPUParticles3D" parent="AircraftPivot/Contrails" unique_id=699432174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 5.68, 3.34)
+amount = 64
+lifetime = 2.6
+preprocess = 2.6
+process_material = SubResource("PartMat_contrail")
+draw_pass_1 = SubResource("QuadMesh_contrail")
+
+[node name="VortexStarboard" type="GPUParticles3D" parent="AircraftPivot/Contrails" unique_id=1731730596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 6.75, -11.6)
+amount = 54
+lifetime = 2.0
+preprocess = 2.0
+process_material = SubResource("PartMat_vortex")
+draw_pass_1 = SubResource("QuadMesh_vortex")
+
+[node name="VortexPort" type="GPUParticles3D" parent="AircraftPivot/Contrails" unique_id=925263888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 6.75, -11.6)
+amount = 54
+lifetime = 2.0
+preprocess = 2.0
+process_material = SubResource("PartMat_vortex")
+draw_pass_1 = SubResource("QuadMesh_vortex")
+
+[node name="CloudMistFlyby" type="GPUParticles3D" parent="." unique_id=448903660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 115)
+amount = 48
+lifetime = 2.8
+preprocess = 2.8
+visibility_aabb = AABB(-120, -40, -260, 240, 80, 280)
+process_material = SubResource("PartMat_mist")
+draw_pass_1 = SubResource("QuadMesh_mist")
+
+[node name="FlightCamera" type="Camera3D" parent="." unique_id=495183390]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 15.5, 50)
+current = true
+fov = 44.5
+
+[node name="EngineHum" type="AudioStreamPlayer" parent="." unique_id=1550638247]
+unique_name_in_owner = true
+stream = ExtResource("6_engine")
+volume_db = -38.0
+pitch_scale = 0.94
+bus = &"Ambience"
+
+[node name="WindBed" type="AudioStreamPlayer" parent="." unique_id=193275179]
+unique_name_in_owner = true
+stream = ExtResource("7_wind")
+volume_db = -38.0
+bus = &"Ambience"
+
+[node name="FlightMusic" type="AudioStreamPlayer" parent="." unique_id=1518846297]
+unique_name_in_owner = true
+stream = ExtResource("8_music")
+volume_db = -42.0
+bus = &"Music"
+
+[node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=973382390]
+layer = 20
+
+[node name="BottomScrim" type="TextureRect" parent="OverlayLayer" unique_id=485070322]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -230.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("GradTex_scrim")
+
+[node name="TopBar" type="ColorRect" parent="OverlayLayer" unique_id=553110231]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.03, 0.035, 0.045, 0.96)
+
+[node name="TopHairline" type="ColorRect" parent="OverlayLayer/TopBar" unique_id=476686025]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.92, 0.74, 0.44, 0.28)
+
+[node name="BottomBar" type="ColorRect" parent="OverlayLayer" unique_id=1497555679]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.03, 0.035, 0.045, 0.96)
+
+[node name="BottomHairline" type="ColorRect" parent="OverlayLayer/BottomBar" unique_id=1346827431]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+color = Color(0.92, 0.74, 0.44, 0.28)
+
+[node name="BarMargin" type="MarginContainer" parent="OverlayLayer/BottomBar" unique_id=2093086654]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_right = 48
+
+[node name="BarRow" type="HBoxContainer" parent="OverlayLayer/BottomBar/BarMargin" unique_id=126858951]
+layout_mode = 2
+alignment = 2
+
+[node name="FlightCode" type="Label" parent="OverlayLayer/BottomBar/BarMargin/BarRow" unique_id=737951656]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.68, 0.56, 0.58)
+theme_override_fonts/font = ExtResource("9_mono")
+theme_override_font_sizes/font_size = 12
+text = "AN-225 MRIYA  ·  FL310  ·  DEPARTED TERMINAL 04"
+
+[node name="PressAnyKeyLabel" type="Label" parent="OverlayLayer/BottomBar/BarMargin/BarRow" unique_id=1184509273]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.86, 0.66, 0.92)
+theme_override_fonts/font = ExtResource("10_mono_bold")
+theme_override_font_sizes/font_size = 13
+text = "PRESS ANY KEY TO RETURN TO MENU"
+horizontal_alignment = 2
+
+[node name="TitleBlock" type="MarginContainer" parent="OverlayLayer" unique_id=1041691681]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -188.0
+offset_right = 680.0
+offset_bottom = -64.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="OverlayLayer/TitleBlock" unique_id=680733034]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Eyebrow" type="Label" parent="OverlayLayer/TitleBlock/VBox" unique_id=1436630918]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.8, 0.48, 0.95)
+theme_override_colors/font_shadow_color = Color(0.04, 0.05, 0.08, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("10_mono_bold")
+theme_override_font_sizes/font_size = 12
+text = "S E C R E T   E N D I N G   ·   0 2"
+
+[node name="Title" type="Label" parent="OverlayLayer/TitleBlock/VBox" unique_id=306246096]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.97, 0.93, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.04, 0.07, 0.9)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("10_mono_bold")
+theme_override_font_sizes/font_size = 34
+text = "BOUND FOR THE HORIZON"
+
+[node name="Rule" type="ColorRect" parent="OverlayLayer/TitleBlock/VBox" unique_id=1293568277]
+custom_minimum_size = Vector2(210, 2)
+layout_mode = 2
+size_flags_horizontal = 0
+color = Color(0.96, 0.77, 0.46, 0.82)
+
+[node name="Subtitle" type="Label" parent="OverlayLayer/TitleBlock/VBox" unique_id=66630989]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.91, 0.89, 0.92)
+theme_override_colors/font_shadow_color = Color(0.03, 0.04, 0.07, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("9_mono")
+theme_override_font_sizes/font_size = 14
+text = "Five thousand bags left behind in Terminal 04. Just six engines and an endless sky."
+
+[node name="FadeRect" type="ColorRect" parent="OverlayLayer" unique_id=1502353592]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.04, 1)

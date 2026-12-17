@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://ctnt2wwha0xx7"]
+
+[ext_resource type="Script" uid="uid://cqounvh08vjp8" path="res://scripts/endings/manifest_cleared_ending.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cyhi1gvfhqags" path="res://scenes/world/hangar_yard.tscn" id="2_yard"]
+[ext_resource type="PackedScene" uid="uid://cmltkxobmykqj" path="res://scenes/world/an225_mriya.tscn" id="3_aircraft"]
+[ext_resource type="Environment" uid="uid://c5u2kq8lx8os1" path="res://resources/world/airfield_environment.tres" id="4_env"]
+[ext_resource type="Material" uid="uid://bvfa233r1xves" path="res://resources/materials/world/warehouse_style.tres" id="5_style"]
+[ext_resource type="AudioStream" uid="uid://bo2lvswlgyyuo" path="res://assets/audio/aircraft_approach.wav" id="6_takeoff_sfx"]
+[ext_resource type="PackedScene" uid="uid://cxcwdhe3xnold" path="res://scenes/ui/manifest_cleared_overlay.tscn" id="7_overlay"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_style"]
+size = Vector2(2, 2)
+
+[node name="ManifestClearedEnding" type="Node3D" unique_id=152948081]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=138299880]
+environment = ExtResource("4_env")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=6584330]
+transform = Transform3D(0.76604444, -0.3213938, 0.5566704, 0, 0.8660254, 0.5, -0.64278764, -0.38302222, 0.66341394, 0, 40, 0)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 260.0
+
+[node name="Yard" parent="." unique_id=245257002 instance=ExtResource("2_yard")]
+
+[node name="Aircraft" parent="." unique_id=1610452437 instance=ExtResource("3_aircraft")]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 78, 0, 8)
+max_aircraft_baggage = 0
+
+[node name="WarehouseStyle" type="MeshInstance3D" parent="." unique_id=322006369]
+material_override = ExtResource("5_style")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+ignore_occlusion_culling = true
+gi_mode = 0
+mesh = SubResource("QuadMesh_style")
+
+[node name="TakeoffCamera" type="Camera3D" parent="." unique_id=2048163626]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 3.6, 36)
+current = true
+fov = 44.0
+far = 1400.0
+
+[node name="TakeoffAudio" type="AudioStreamPlayer" parent="." unique_id=2032330258]
+unique_name_in_owner = true
+stream = ExtResource("6_takeoff_sfx")
+volume_db = -24.0
+bus = &"Ambience"
+
+[node name="OverlayLayer" type="CanvasLayer" parent="." unique_id=1525357481]
+layer = 20
+
+[node name="CinemaTopBar" type="ColorRect" parent="OverlayLayer" unique_id=2050466928]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 58.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.04, 0.96)
+
+[node name="CinemaBottomBar" type="ColorRect" parent="OverlayLayer" unique_id=147349804]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.04, 0.96)
+
+[node name="ManifestClearedOverlay" parent="OverlayLayer" unique_id=974584592 instance=ExtResource("7_overlay")]
+unique_name_in_owner = true
+
+[node name="FadeRect" type="ColorRect" parent="OverlayLayer" unique_id=428456767]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.04, 1)

@@ -8,6 +8,10 @@ const BaggageCompartment = preload("res://scripts/baggage/baggage_compartment.gd
 @export var opening: BaggageOpening
 @export var compartment: BaggageCompartment
 @export var puzzle: BaggagePuzzle
+## Path to the lightweight pile proxy scene (stored as path to avoid cyclic PackedScene links).
+@export_file("*.tscn") var pile_scene_path: String = ""
+
+var _cached_pile_scene: PackedScene
 
 
 func _ready() -> void:
@@ -207,3 +211,73 @@ func is_empty_for_archive() -> bool:
 
 func is_point_inside_compartment(global_pos: Vector3) -> bool:
 	return compartment != null and opening != null and opening.is_lid_open() and compartment.is_point_inside(global_pos)
+
+
+## Reports whether this live suitcase can be safely simplified back into a lightweight PileBag.
+func can_demote_to_pile() -> bool:
+	if not is_inside_tree() or is_queued_for_deletion() or not visible or collision_layer == 0:
+		return false
+	if freeze or inspection_view != null or not can_pick_up():
+		return false
+	if is_in_group(&"tutorial_starter") or has_meta(&"automation_handled") or has_meta(&"archive_in_transit"):
+		return false
+	if _is_inside_cart_hierarchy():
+		return false
+	if opening != null and opening.has_modified_locks():
+		return false
+	return resolve_pile_scene() != null
+
+
+func _is_inside_cart_hierarchy() -> bool:
+	var cursor: Node = get_parent()
+	while is_instance_valid(cursor):
+		if cursor.is_in_group(&"luggage_cart") or cursor.is_in_group(&"push_cart"):
+			return true
+		cursor = cursor.get_parent()
+	return false
+
+
+## Resolves the matching lightweight PileBag scene for this suitcase variant.
+func resolve_pile_scene() -> PackedScene:
+	if _cached_pile_scene != null:
+		return _cached_pile_scene
+	var path: String = pile_scene_path
+	if path.is_empty() and not scene_file_path.is_empty() and scene_file_path.ends_with(".tscn"):
+		path = scene_file_path.replace(".tscn", "_pile.tscn")
+	if not path.is_empty() and ResourceLoader.exists(path):
+		_cached_pile_scene = load(path) as PackedScene
+	return _cached_pile_scene
+
+
+## Replaces this full suitcase with its lightweight PileBag proxy while preserving physics and state.
+func demote_to_pile() -> PileBag:
+	if not can_demote_to_pile():
+		return null
+	var target_scene: PackedScene = resolve_pile_scene()
+	if target_scene == null:
+		return null
+	if compartment != null and compartment.contents_data != null:
+		contents_data = compartment.contents_data
+	var pile: PileBag = target_scene.instantiate() as PileBag
+	if pile == null:
+		return null
+	pile.skip_randomization = true
+	copy_persistent_state_to(pile)
+	var parent: Node = resolve_world_home()
+	var pose: Transform3D = global_transform
+	visible = false
+	freeze = true
+	collision_layer = 0
+	collision_mask = 0
+	if parent != null and parent.is_inside_tree():
+		parent.add_child(pile)
+		pile.global_transform = pose
+		pile._home = parent
+	else:
+		pile.transform = pose
+	pile.freeze = false
+	pile.linear_velocity = Vector3.ZERO
+	pile.angular_velocity = Vector3.ZERO
+	pile.sleeping = false
+	queue_free()
+	return pile

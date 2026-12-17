@@ -52,6 +52,7 @@ transform = Transform3D(-1, 0, 0, 0, 0.438371, -0.898794, 0, -0.898794, -0.43837
 [node name="BaggageTag" type="MeshInstance3D" parent="." unique_id=964523414]
 unique_name_in_owner = true
 transform = Transform3D(0, 0, 0.53, 0, 0.53, 0, -0.53, 0, 0, -0.18, 0.182, -0.065)
+visibility_range_end = 12.0
 mesh = ExtResource("9_tag_mesh")
 
 [node name="ClothAudio" type="AudioStreamPlayer3D" parent="." unique_id=1633089310]
