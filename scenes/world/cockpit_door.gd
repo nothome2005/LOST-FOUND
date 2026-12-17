@@ -16,9 +16,13 @@ signal escape_requested
 @export var expired_speech: String = "The pilots already headed to the terminal canteen. Guess I'm stuck sorting."
 
 @onready var _latch_audio: AudioStreamPlayer3D = get_node_or_null("LatchAudio") as AudioStreamPlayer3D
+@onready var _contour_highlight: MeshInstance3D = get_node_or_null("%ContourHighlight") as MeshInstance3D
 
 ## True during the escape window right after aircraft arrival.
-var escape_available: bool = false
+var escape_available: bool = false:
+	set(value):
+		escape_available = value
+		_update_contour_visibility()
 var _triggered: bool = false
 
 
@@ -27,6 +31,7 @@ func _ready() -> void:
 	add_to_group(&"door_leaf")
 	for child: Node in find_children("*", "CollisionShape3D", true, false):
 		child.add_to_group(&"door_leaf")
+	_update_contour_visibility()
 
 
 func get_door_name() -> String:
@@ -46,6 +51,12 @@ func toggle_door() -> void:
 		_latch_audio.play()
 	if escape_available:
 		_triggered = true
+		_update_contour_visibility()
 		escape_requested.emit()
 	else:
 		get_tree().call_group(&"hud", &"show_speech", expired_speech)
+
+
+func _update_contour_visibility() -> void:
+	if _contour_highlight != null:
+		_contour_highlight.visible = escape_available and not _triggered

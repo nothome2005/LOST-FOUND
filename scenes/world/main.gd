@@ -1,5 +1,7 @@
 extends Node3D
 
+const CHEAT_MENU_SCENE_PATH: String = "res://scenes/ui/cheat_menu.tscn"
+
 @onready var hud: CanvasLayer = %HUD
 @onready var _sorting_operation: Node = %SortingOperation
 @onready var _arrival_intro: HangarArrivalIntro = %ArrivalIntro
@@ -10,6 +12,20 @@ extends Node3D
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_ensure_contraband_systems()
+	_attach_cheat_menu_if_enabled()
+
+
+func _attach_cheat_menu_if_enabled() -> void:
+	if not OS.has_feature("cheat_menu"):
+		return
+	if not ResourceLoader.exists(CHEAT_MENU_SCENE_PATH):
+		return
+	var cheat_scene: PackedScene = ResourceLoader.load(CHEAT_MENU_SCENE_PATH) as PackedScene
+	if cheat_scene == null or hud == null:
+		return
+	var cheat_menu: Node = cheat_scene.instantiate()
+	cheat_menu.name = "CheatMenu"
+	hud.add_child(cheat_menu)
 
 
 ## Starts the authored walk when entering the shift from the main menu.

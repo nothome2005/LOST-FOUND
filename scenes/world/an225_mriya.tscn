@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dhwg1qfcflblh" path="res://scripts/baggage/cargo_volume.gd" id="10_cargo_volume"]
 [ext_resource type="Script" path="res://scenes/world/cockpit_door.gd" id="11_cockpit_door"]
 [ext_resource type="AudioStream" uid="uid://cl0ibo7ia2qw7" path="res://assets/audio/door_unlock.wav" id="12_cockpit_latch"]
+[ext_resource type="Material" path="res://resources/materials/world/cockpit_door_contour.tres" id="13_cockpit_contour"]
 
 [sub_resource type="BoxShape3D" id="Box_hold_floor"]
 size = Vector3(5.4, 0.24, 23)
@@ -39,6 +40,10 @@ size = Vector3(0.14, 0.95, 11.57)
 
 [sub_resource type="BoxShape3D" id="Box_cockpit_door"]
 size = Vector3(1.28, 2.24, 0.24)
+
+[sub_resource type="QuadMesh" id="Quad_cockpit_contour"]
+material = ExtResource("13_cockpit_contour")
+size = Vector2(1.44, 2.4)
 
 [sub_resource type="Animation" id="Animation_close_ramp"]
 resource_name = "close_ramp"
@@ -294,6 +299,13 @@ volume_db = -2.0
 unit_size = 4.0
 max_distance = 30.0
 bus = &"SFX"
+
+[node name="ContourHighlight" type="MeshInstance3D" parent="CockpitDoor" unique_id=1950441105]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.055)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Quad_cockpit_contour")
 
 [node name="CockpitEscapeTimer" type="Timer" parent="." unique_id=1950441104]
 unique_name_in_owner = true
