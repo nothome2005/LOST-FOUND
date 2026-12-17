@@ -1,7 +1,39 @@
 extends Control
 
 ## Interactive in-game overlay menu for testing upgrades, equipment, economy, and game states live.
-## Toggle with F1, F2, tilde (~), or by clicking the top-right button.
+## Toggle with F2 or by clicking the top-right button.
+
+const ALL_UPGRADES: Array[StringName] = [
+	&"turtle", &"turtle_capacity_2", &"turtle_capacity_3", &"turtle_speed_2", &"turtle_speed_3", &"vacuum",
+	&"conveyor", &"scanner", &"flipper", &"fast_motor",
+	&"uv_light", &"seal_cutters", &"lockpick", &"decoder",
+	&"opener", &"laser_cutter", &"hydraulic_cutters", &"confiscator", &"chute",
+	&"tape_player", &"cassette_set", &"coffee_maker", &"desk_fan",
+]
+
+const PRESET_UPGRADES: Dictionary = {
+	1: ALL_UPGRADES,
+	2: [&"turtle", &"turtle_capacity_2", &"turtle_capacity_3", &"turtle_speed_2", &"turtle_speed_3", &"vacuum"],
+	3: [&"conveyor", &"scanner", &"flipper", &"fast_motor", &"vacuum", &"opener", &"laser_cutter", &"hydraulic_cutters", &"confiscator", &"chute"],
+	4: [&"uv_light", &"seal_cutters", &"lockpick", &"decoder"],
+	5: [&"opener", &"laser_cutter", &"hydraulic_cutters", &"confiscator", &"chute"],
+	6: [&"tape_player", &"cassette_set", &"coffee_maker", &"desk_fan"],
+	7: [],
+}
+
+const UPGRADE_PREREQUISITES: Dictionary = {
+	&"turtle_capacity_2": [&"turtle"],
+	&"turtle_capacity_3": [&"turtle", &"turtle_capacity_2"],
+	&"turtle_speed_2": [&"turtle"],
+	&"turtle_speed_3": [&"turtle", &"turtle_speed_2"],
+	&"vacuum": [&"turtle", &"conveyor"],
+	&"scanner": [&"conveyor"],
+	&"flipper": [&"conveyor"],
+	&"fast_motor": [&"conveyor"],
+	&"laser_cutter": [&"opener"],
+	&"hydraulic_cutters": [&"opener"],
+	&"cassette_set": [&"tape_player"],
+}
 
 @onready var _panel: PanelContainer = %MenuPanel
 @onready var _open_btn: Button = %OpenButton
@@ -23,9 +55,12 @@ func _ready() -> void:
 
 func _find_dependencies() -> void:
 	var sandbox: Node = get_node_or_null("../..")
-	if sandbox != null:
+	if sandbox != null and sandbox.has_node("Main"):
 		_upgrades_module = sandbox.get_node_or_null("Modules/Upgrades")
 		_main = sandbox.get_node_or_null("Main")
+	elif is_inside_tree() and get_tree().current_scene != null:
+		_upgrades_module = null
+		_main = get_tree().current_scene
 
 
 func _setup_checkbox_references() -> void:
@@ -56,7 +91,7 @@ func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var key_event: InputEventKey = event as InputEventKey
-	if key_event.keycode == KEY_F1 or key_event.keycode == KEY_F2 or key_event.keycode == KEY_QUOTELEFT:
+	if key_event.keycode == KEY_F2:
 		toggle_menu()
 		get_viewport().set_input_as_handled()
 	elif key_event.keycode == KEY_ESCAPE and _panel.visible:
@@ -88,7 +123,25 @@ func close_menu() -> void:
 func _on_upgrade_toggled(id: StringName, enabled: bool) -> void:
 	if _upgrades_module != null and _upgrades_module.has_method("set_equipment_enabled"):
 		_upgrades_module.call("set_equipment_enabled", id, enabled)
+	else:
+		_set_directives_equipment(id, enabled)
 	_refresh_ui()
+
+
+func _set_directives_equipment(id: StringName, enabled: bool) -> void:
+	var economy: DirectiveEconomy = _get_directives()
+	if economy == null:
+		return
+	if enabled:
+		economy.owned_equipment[id] = true
+		economy.equipment_purchased.emit(id)
+		for prereq: StringName in UPGRADE_PREREQUISITES.get(id, []):
+			economy.owned_equipment[prereq] = true
+			economy.equipment_purchased.emit(prereq)
+	else:
+		economy.owned_equipment.erase(id)
+		economy.equipment_purchased.emit(id)
+	economy.equipment_availability_changed.emit()
 
 
 func _refresh_ui() -> void:
@@ -125,7 +178,28 @@ func _refresh_ui() -> void:
 func _on_preset_pressed(preset_index: int) -> void:
 	if _upgrades_module != null and _upgrades_module.has_method("apply_preset"):
 		_upgrades_module.call("apply_preset", preset_index)
+	else:
+		_apply_directives_preset(preset_index)
 	_refresh_ui()
+
+
+func _apply_directives_preset(preset_index: int) -> void:
+	var economy: DirectiveEconomy = _get_directives()
+	if economy == null or not PRESET_UPGRADES.has(preset_index):
+		return
+	var enabled_ids: Array = PRESET_UPGRADES[preset_index]
+	var enabled_set: Dictionary = {}
+	for id: StringName in enabled_ids:
+		enabled_set[id] = true
+		for prereq: StringName in UPGRADE_PREREQUISITES.get(id, []):
+			enabled_set[prereq] = true
+	for id: StringName in ALL_UPGRADES:
+		if enabled_set.get(id, false):
+			economy.owned_equipment[id] = true
+			economy.equipment_purchased.emit(id)
+		else:
+			economy.owned_equipment.erase(id)
+	economy.equipment_availability_changed.emit()
 
 
 func _on_add_money_pressed(amount: int) -> void:

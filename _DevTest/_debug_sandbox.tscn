@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://bkkha5xd1yp5q" path="res://_DevTest/debug_modules/player_module.gd" id="7_os7vj"]
 [ext_resource type="Script" uid="uid://bguurfbvj2iph" path="res://_DevTest/debug_modules/economy_module.gd" id="8_econ"]
 [ext_resource type="Script" uid="uid://w23parp4gnnj" path="res://_DevTest/debug_modules/upgrades_module.gd" id="9_upgr"]
-[ext_resource type="PackedScene" uid="uid://c8qv7x1a5k6p4" path="res://_DevTest/debug_menu.tscn" id="10_menu"]
+[ext_resource type="PackedScene" uid="uid://c8qv7x1a5k6p4" path="res://scenes/ui/cheat_menu.tscn" id="10_menu"]
 [ext_resource type="PackedScene" uid="uid://bv28gm75d6cwa" path="res://_DevTest/render_tuner.tscn" id="11_tuner"]
 
 [node name="DebugSandbox" type="Node3D" unique_id=1937627623]

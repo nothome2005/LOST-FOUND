@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://resources/materials/world/cockpit_door_contour.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 2
+shader = ExtResource("1_shader")
+shader_parameter/line_color = Color(0.72, 0.98, 0.38, 1)
+shader_parameter/intensity = 2.2
+shader_parameter/quad_size = Vector2(1.44, 2.4)
+shader_parameter/contour_size = Vector2(1.36, 2.24)
+shader_parameter/line_width = 0.032
+shader_parameter/glow_width = 0.075
+shader_parameter/glow_strength = 0.35
+shader_parameter/dash_period = 0.26
+shader_parameter/dash_duty = 0.56
+shader_parameter/march_speed = 0.85
+shader_parameter/pulse_speed = 2.6
+shader_parameter/pulse_amount = 0.14

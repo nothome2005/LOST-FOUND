@@ -30,6 +30,7 @@ signal dossier_opened
 @onready var _crosshair: Label = %Crosshair
 @onready var _carry_status: Label = %CarryStatus
 @onready var _tech_tree_hud_badge: PanelContainer = %TechTreeHudBadge
+@onready var _guide_hint_badge: PanelContainer = %GuideHintBadge
 @onready var _tech_tree_hud_btn: Button = %TechTreeHudBtn
 @onready var _tech_tree_notify_dot: ColorRect = %TechTreeNotifyDot
 @onready var _debug_brand: Control = %Brand
@@ -70,7 +71,7 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_F3:
+	if (OS.is_debug_build() or OS.has_feature("cheat_menu")) and event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_F3:
 		set_debug_hud(not debug_hud_enabled)
 		get_viewport().set_input_as_handled()
 		return
@@ -251,7 +252,7 @@ func _sync_hud_visibility() -> void:
 	_context_display.set_overlay_open(_tech_tree_open)
 	if _mission_banner != null:
 		_mission_banner.set_overlay_open(_tech_tree_open)
-	for ctrl: Control in [_hud_layout, _crosshair_center, _tech_tree_hud_badge, _balance_card, _balance_delta_feed]:
+	for ctrl: Control in [_hud_layout, _crosshair_center, _tech_tree_hud_badge, _guide_hint_badge, _balance_card, _balance_delta_feed]:
 		if ctrl != null:
 			ctrl.visible = not _tech_tree_open
 	if _tech_tree_open:

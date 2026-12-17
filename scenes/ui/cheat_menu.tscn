@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8qv7x1a5k6p4"]
 
-[ext_resource type="Script" uid="uid://dioe18pry62i1" path="res://_DevTest/debug_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://dioe18pry62i1" path="res://scenes/ui/cheat_menu.gd" id="1_menu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Menu"]
 content_margin_left = 18.0
@@ -42,7 +42,7 @@ offset_bottom = 48.0
 grow_horizontal = 0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 0.88, 0.5, 1)
-text = "⚙ Upgrades / Cheats (F1)"
+text = "⚙ Upgrades / Cheats (F2)"
 
 [node name="MenuPanel" type="PanelContainer" parent="." unique_id=1823742112]
 unique_name_in_owner = true
@@ -397,7 +397,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_font_sizes/font_size = 12
-text = "Esc / F1 to close"
+text = "Esc / F2 to close"
 
 [connection signal="pressed" from="OpenButton" to="." method="toggle_menu"]
 [connection signal="pressed" from="MenuPanel/VBox/TitleBar/CloseButton" to="." method="close_menu"]

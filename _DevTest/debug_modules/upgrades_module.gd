@@ -359,7 +359,7 @@ func describe() -> String:
 			count += 1
 	var active_str: String = "ACTIVE" if economy.equipment_available else "dormant"
 	var preset_name: String = "ALL" if count == ALL_UPGRADES.size() else ("NONE" if count == 0 else "Custom")
-	return "Upgrades: %d/%d (%s, %s) [F1: Menu]" % [count, ALL_UPGRADES.size(), preset_name, active_str]
+	return "Upgrades: %d/%d (%s, %s) [F2: Menu]" % [count, ALL_UPGRADES.size(), preset_name, active_str]
 
 
 func _sync_property_from_id(id: StringName, value: bool) -> void:
