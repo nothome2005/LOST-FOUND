@@ -16,7 +16,6 @@
 script = ExtResource("1_lpiiy")
 apply_door = true
 apply_player = true
-apply_upgrades = false
 starting_money = 999999
 unlock_apron_feed = true
 
